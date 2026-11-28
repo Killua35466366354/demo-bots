@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-11-28T19:02:00",
+ "stand": "2026-11-28T20:01:58",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Verkauf offen ab 1641.37, Stop 1658.72, Ziel 1606.67, Ausstieg spätestens 2026-11-29 14:00 UTC",
@@ -250,25 +250,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-11-28 20:00:00",
+  "naechste_stunde_endet_utc": "2026-11-28 21:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-28 19:00:00",
+     "grenze": "2026-11-28 20:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 59405.9,
-     "mitte": 59543.0725,
-     "oben": 60146.134486,
-     "unten": 58940.010514,
-     "rsi": 42.675919,
-     "atr": 340.05052,
+     "schluss": 59267.85,
+     "mitte": 59521.055,
+     "oben": 60130.514387,
+     "unten": 58911.595613,
+     "rsi": 39.948662,
+     "atr": 335.732626,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-11-28 19:00:00",
+     "grenze": "2026-11-28 20:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -276,22 +276,22 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 39,
-     "schluss": 59405.9,
-     "mitte": 59543.0725,
-     "oben": 60146.134486,
-     "unten": 58940.010514,
-     "rsi": 42.675919,
-     "atr": 340.05052
+     "schluss": 59267.85,
+     "mitte": 59521.055,
+     "oben": 60130.514387,
+     "unten": 58911.595613,
+     "rsi": 39.948662,
+     "atr": 335.732626
     },
-    "kurs": 59415.85
+    "kurs": 59288.75
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-28 19:00:00",
+     "grenze": "2026-11-28 20:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1647.05
+    "kurs": 1645.34
    }
   }
  }

@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-11-28T21:01:57",
+ "stand": "2026-11-28T22:01:55",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Verkauf offen ab 1641.37, Stop 1658.72, Ziel 1606.67, Ausstieg spätestens 2026-11-29 14:00 UTC",
@@ -250,7 +250,7 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-11-28 22:00:00",
+  "naechste_stunde_endet_utc": "2026-11-28 23:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
@@ -266,32 +266,16 @@
      "atr": 322.223152,
      "dist": null
     },
-    "signal": {
-     "markt": "BTCUSD",
-     "grenze": "2026-11-28 21:00:00",
-     "richtung": 0,
-     "dist": null,
-     "ziel_abstand": null,
-     "ok": false,
-     "warten": false,
-     "ergebnis": "Schluss im Band oder RSI nicht extrem",
-     "tage": 39,
-     "schluss": 59234.05,
-     "mitte": 59500.12,
-     "oben": 60118.742103,
-     "unten": 58881.497897,
-     "rsi": 39.286668,
-     "atr": 322.223152
-    },
-    "kurs": 59221.05
+    "wartet": "Markt zu",
+    "kurs": 59219.35
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-28 21:00:00",
+     "grenze": "2026-11-28 22:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1643.16
+    "kurs": 1641.87
    }
   }
  }

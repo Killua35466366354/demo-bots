@@ -2,10 +2,10 @@
  "bot": "krypto-ausbruch4h",
  "name": "4-Std.-Ausbruch Bitcoin, Ether",
  "konto": "Account 5",
- "stand": "2026-11-29T15:02:08",
+ "stand": "2026-11-29T18:16:52",
  "start": "2026-11-20T16:34:24",
  "pausiert": null,
- "status": "Bitcoin: Verkauf offen ab 58662.95, Stop 60267.3, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1). Ether: Verkauf offen ab 1622.52, Stop 1676.04, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
+ "status": "Ether: Verkauf offen ab 1622.52, Stop 1676.04, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
  "regel": "4-Std.-Ausbruch mit Tagestrend auf Bitcoin und Ether (Fassung ausbruch4h_krypto): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen, kein Ziel. Ausstieg nach 4 fertigen 4-Std.-Kerzen (16 Stunden). Verkauf spiegelbildlich. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
  "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
@@ -15,18 +15,6 @@
   "ETHUSD": "Ether"
  },
  "offen": [
-  {
-   "id": "BTCUSD 2026-11-29T11:00",
-   "markt": "BTCUSD",
-   "epic": "BTCUSD",
-   "richtung": -1,
-   "entry": 58662.95,
-   "stop": 60267.3,
-   "size": 0.0034,
-   "dist": 1581.298397,
-   "opened_utc": "2026-11-29T11:01:59",
-   "kerzen": 1
-  },
   {
    "id": "ETHUSD 2026-11-29T11:00",
    "markt": "ETHUSD",
@@ -41,22 +29,22 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 3,
-  "pf_r": 0.079,
-  "summe_r": -0.73,
-  "trefferquote": 0.333,
-  "summe_eur": -3.56,
+  "trades": 4,
+  "pf_r": 0.035,
+  "summe_r": -1.75,
+  "trefferquote": 0.25,
+  "summe_eur": -8.56,
   "je_markt": {
    "BTCUSD": {
-    "trades": 2,
-    "summe_r": -0.566
+    "trades": 3,
+    "summe_r": -1.582
    },
    "ETHUSD": {
     "trades": 1,
     "summe_r": -0.168
    }
   },
-  "urteil": "läuft (3 von 40 Trades)"
+  "urteil": "läuft (4 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -133,6 +121,31 @@
    "r": -0.629,
    "pnl_waehrung": -3.38,
    "pnl_eur": -3.09
+  },
+  {
+   "id": "BTCUSD 2026-11-29T11:00",
+   "markt": "BTCUSD",
+   "epic": "BTCUSD",
+   "richtung": -1,
+   "grenze": "2026-11-29 11:00:00",
+   "dealId": "00000000-7782-4ae2-049c-701f0015549e",
+   "size": 0.0034,
+   "entry": 58662.95,
+   "stop": 60267.3,
+   "dist": 1581.298397,
+   "opened_utc": "2026-11-29T11:01:59",
+   "spaet_min": 2.0,
+   "kerzen": 1,
+   "seite": "Verkauf",
+   "exit": 60269.5,
+   "grund": "stop",
+   "closed_utc": "2026-11-29T18:15:35",
+   "naechte": 0,
+   "r_roh": -1.016,
+   "gebuehr_r": 0.0,
+   "r": -1.016,
+   "pnl_waehrung": -5.46,
+   "pnl_eur": -5.0
   }
  ],
  "blick": {
@@ -144,7 +157,7 @@
      "grenze": "2026-11-29 15:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 59780.15
+    "kurs": 60541.2
    },
    "ETHUSD": {
     "epic": "ETHUSD",
@@ -152,7 +165,7 @@
      "grenze": "2026-11-29 15:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1654.17
+    "kurs": 1672.2
    }
   }
  }

@@ -45,7 +45,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Vorhersage-Modell Indizes | Account 6 | 2026-11-20 | 9 | +3,75 R | – | +15,45 | läuft (9 von 40 Trades) | suche/VORAB_modell_indizes_bot.yaml | 9 von 100 Demo-Trades, 9 von 61 Tagen |
 | Tag nach einem VIX-Sprung | Account 5 | 2026-11-20 | 5 | +1,85 R | – | +8,87 | läuft (5 von 40 Trades) | suche/VORAB_vix_sprung_bot.yaml | 5 von 100 Demo-Trades, 9 von 61 Tagen |
 | Williams %R | Account 7 | 2026-11-20 | 2 | +1,14 R | – | +4,37 | läuft (2 von 40 Trades) | suche/VORAB_williams_bot.yaml | 2 von 100 Demo-Trades, 9 von 61 Tagen |
-| 4-Std.-Ausbruch Bitcoin, Ether | Account 5 | 2026-11-20 | 3 | -0,73 R | 0,08 | -3,56 | läuft (3 von 40 Trades) | suche/VORAB_krypto_ausbruch4h_bot.yaml | 3 von 100 Demo-Trades, 9 von 61 Tagen |
+| 4-Std.-Ausbruch Bitcoin, Ether | Account 5 | 2026-11-20 | 4 | -1,75 R | 0,03 | -8,56 | läuft (4 von 40 Trades) | suche/VORAB_krypto_ausbruch4h_bot.yaml | 4 von 100 Demo-Trades, 9 von 61 Tagen |
 | Bündel ohne Gold | Vortag USDJPY | 2026-11-20 | 7 | -2,34 R | 0,55 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 7 von 100 Demo-Trades, 9 von 61 Tagen |
 | Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 0 | +0,00 R | – | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 0 von 100 Demo-Trades, 3 von 61 Tagen |
 | V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 0 | +0,00 R | – | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 0 von 100 Demo-Trades, 3 von 61 Tagen |

@@ -2,10 +2,10 @@
  "bot": "krypto-ausbruch4h",
  "name": "4-Std.-Ausbruch Bitcoin, Ether",
  "konto": "Account 5",
- "stand": "2026-11-29T07:02:10",
+ "stand": "2026-11-29T11:01:59",
  "start": "2026-11-20T16:34:24",
  "pausiert": null,
- "status": "kein Trade offen. Letzte Kerze (bis 2026-11-29 07:00 UTC): kein Ausbruch",
+ "status": "Bitcoin: Verkauf offen ab 58662.95, Stop 60267.3, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 0). Ether: Verkauf offen ab 1622.52, Stop 1676.04, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 0)",
  "regel": "4-Std.-Ausbruch mit Tagestrend auf Bitcoin und Ether (Fassung ausbruch4h_krypto): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen, kein Ziel. Ausstieg nach 4 fertigen 4-Std.-Kerzen (16 Stunden). Verkauf spiegelbildlich. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
  "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
@@ -14,7 +14,32 @@
   "BTCUSD": "Bitcoin",
   "ETHUSD": "Ether"
  },
- "offen": [],
+ "offen": [
+  {
+   "id": "BTCUSD 2026-11-29T11:00",
+   "markt": "BTCUSD",
+   "epic": "BTCUSD",
+   "richtung": -1,
+   "entry": 58662.95,
+   "stop": 60267.3,
+   "size": 0.0034,
+   "dist": 1581.298397,
+   "opened_utc": "2026-11-29T11:01:59",
+   "kerzen": 0
+  },
+  {
+   "id": "ETHUSD 2026-11-29T11:00",
+   "markt": "ETHUSD",
+   "epic": "ETHUSD",
+   "richtung": -1,
+   "entry": 1622.52,
+   "stop": 1676.04,
+   "size": 0.103,
+   "dist": 52.925153,
+   "opened_utc": "2026-11-29T11:01:59",
+   "kerzen": 0
+  }
+ ],
  "zusammenfassung": {
   "trades": 3,
   "pf_r": 0.079,
@@ -111,69 +136,69 @@
   }
  ],
  "blick": {
-  "naechste_4h_kerze_endet_utc": "2026-11-29 11:00:00",
+  "naechste_4h_kerze_endet_utc": "2026-11-29 15:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-29 07:00:00",
-     "ergebnis": "kein Ausbruch",
-     "richtung": 0,
-     "schluss": 59386.9,
+     "grenze": "2026-11-29 11:00:00",
+     "ergebnis": "Verkauf eröffnet",
+     "richtung": -1,
+     "schluss": 58433.55,
      "hoch_davor": 62101.2,
      "tief_davor": 58697.45,
-     "trend": null,
-     "dist": null
+     "trend": true,
+     "dist": 1581.298397
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-11-29 07:00:00",
-     "richtung": 0,
-     "trend": null,
-     "dist": null,
-     "ok": false,
+     "grenze": "2026-11-29 11:00:00",
+     "richtung": -1,
+     "trend": true,
+     "dist": 1581.298397,
+     "ok": true,
      "warten": false,
-     "ergebnis": "kein Ausbruch",
+     "ergebnis": "Verkauf-Ausbruch mit dem Tagestrend",
      "tage": 400,
-     "schluss": 59386.9,
+     "schluss": 58433.55,
      "hoch_davor": 62101.2,
      "tief_davor": 58697.45,
      "tagestrend": -1,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 59370.1
+    "kurs": 58686.0
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-29 07:00:00",
-     "ergebnis": "kein Ausbruch",
-     "richtung": 0,
-     "schluss": 1647.59,
+     "grenze": "2026-11-29 11:00:00",
+     "ergebnis": "Verkauf eröffnet",
+     "richtung": -1,
+     "schluss": 1613.44,
      "hoch_davor": 1751.46,
      "tief_davor": 1631.42,
-     "trend": null,
-     "dist": null
+     "trend": true,
+     "dist": 52.925153
     },
     "signal": {
      "markt": "ETHUSD",
-     "grenze": "2026-11-29 07:00:00",
-     "richtung": 0,
-     "trend": null,
-     "dist": null,
-     "ok": false,
+     "grenze": "2026-11-29 11:00:00",
+     "richtung": -1,
+     "trend": true,
+     "dist": 52.925153,
+     "ok": true,
      "warten": false,
-     "ergebnis": "kein Ausbruch",
+     "ergebnis": "Verkauf-Ausbruch mit dem Tagestrend",
      "tage": 400,
-     "schluss": 1647.59,
+     "schluss": 1613.44,
      "hoch_davor": 1751.46,
      "tief_davor": 1631.42,
      "tagestrend": -1,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 1646.26
+    "kurs": 1623.11
    }
   }
  }

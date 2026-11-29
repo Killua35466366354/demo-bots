@@ -5,35 +5,77 @@
  "trades": 3,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-11-29 07:00:00",
+   "trade": {
+    "id": "BTCUSD 2026-11-29T11:00",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": -1,
+    "grenze": "2026-11-29 11:00:00",
+    "dealId": "00000000-7782-4ae2-049c-701f0015549e",
+    "size": 0.0034,
+    "entry": 58662.95,
+    "stop": 60267.3,
+    "dist": 1581.298397,
+    "bid_ein": 58686.0,
+    "opened_utc": "2026-11-29T11:01:59",
+    "spaet_min": 2.0,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-13 11:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.093525,
+    "margin_eur": 91.23
+   },
+   "letzte_grenze": "2026-11-29 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-11-29 07:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 59386.9,
+    "grenze": "2026-11-29 11:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 58433.55,
     "hoch_davor": 62101.2,
     "tief_davor": 58697.45,
-    "trend": null,
-    "dist": null
+    "trend": true,
+    "dist": 1581.298397
    },
    "letzter_schluss": "2026-11-26T07:02:18"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-11-29 07:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-11-29T11:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": -1,
+    "grenze": "2026-11-29 11:00:00",
+    "dealId": "00000000-7782-4afa-049c-701f0015549e",
+    "size": 0.103,
+    "entry": 1622.52,
+    "stop": 1676.04,
+    "dist": 52.925153,
+    "bid_ein": 1623.11,
+    "opened_utc": "2026-11-29T11:01:59",
+    "spaet_min": 2.0,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-13 11:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.093525,
+    "margin_eur": 76.44
+   },
+   "letzte_grenze": "2026-11-29 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-11-29 07:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 1647.59,
+    "grenze": "2026-11-29 11:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 1613.44,
     "hoch_davor": 1751.46,
     "tief_davor": 1631.42,
-    "trend": null,
-    "dist": null
+    "trend": true,
+    "dist": 52.925153
    },
    "letzter_schluss": "2026-11-21T11:03:24"
   }
  },
- "stand": "2026-11-29T07:02:10"
+ "stand": "2026-11-29T11:01:59"
 }

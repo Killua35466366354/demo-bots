@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-11-29T00:02:49",
+ "stand": "2026-11-29T01:01:50",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Verkauf offen ab 1641.37, Stop 1658.72, Ziel 1606.67, Ausstieg spätestens 2026-11-29 14:00 UTC",
@@ -250,25 +250,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-11-29 01:00:00",
+  "naechste_stunde_endet_utc": "2026-11-29 02:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-29 00:00:00",
+     "grenze": "2026-11-29 01:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 59295.15,
-     "mitte": 59405.5075,
-     "oben": 59917.290681,
-     "unten": 58893.724319,
-     "rsi": 41.818074,
-     "atr": 289.660228,
+     "schluss": 59164.05,
+     "mitte": 59370.005,
+     "oben": 59843.951065,
+     "unten": 58896.058935,
+     "rsi": 38.786011,
+     "atr": 282.980926,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-11-29 00:00:00",
+     "grenze": "2026-11-29 01:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -276,22 +276,22 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 59295.15,
-     "mitte": 59405.5075,
-     "oben": 59917.290681,
-     "unten": 58893.724319,
-     "rsi": 41.818074,
-     "atr": 289.660228
+     "schluss": 59164.05,
+     "mitte": 59370.005,
+     "oben": 59843.951065,
+     "unten": 58896.058935,
+     "rsi": 38.786011,
+     "atr": 282.980926
     },
-    "kurs": 59261.45
+    "kurs": 59148.85
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-11-29 00:00:00",
+     "grenze": "2026-11-29 01:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1644.42
+    "kurs": 1639.24
    }
   }
  }

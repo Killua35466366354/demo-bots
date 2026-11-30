@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-11-30T09:16:43.866938",
+ "stand_utc": "2026-11-30T09:31:33.481392",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -201,7 +201,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1071.31,
+   "kontostand": 1071.58,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
    "status": "wartet auf das nächste Signal",
@@ -209,7 +209,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-11-30T09:16:43.866938",
+    "zeit": "2026-11-30T09:31:33.481392",
     "action": "none",
     "why": [
      "wartet bis 10 Uhr London (erste Signalkerze 9 bis 10 Uhr)"
@@ -370,15 +370,35 @@
    "kontostand": 1000.83,
    "start_kontostand": 999.96,
    "start_utc": "2026-11-04T11:47:05.194282",
-   "status": "wartet auf das nächste Signal",
-   "offen": null,
+   "status": "Position offen",
+   "offen": {
+    "dealId": "00000000-777c-67cb-049c-70750015549e",
+    "side": 1,
+    "tag": "2026-11-30",
+    "signal_bar": "2026-11-30 09:15:00",
+    "einstieg_kerze": "2026-11-30 09:30:00",
+    "entry": 159.723,
+    "stop_level": 158.135,
+    "ziel_level": null,
+    "notstop": true,
+    "size": 1000.0,
+    "lot": 1.0,
+    "currency": "JPY",
+    "eur_rate": 174.3775,
+    "opened_utc": "2026-11-30T09:31:35.660",
+    "konto_kurz": "…6542"
+   },
    "orders": null,
-   "position": null,
+   "position": {
+    "upl": -0.07,
+    "stop": 158.135,
+    "ziel": null
+   },
    "letzte_entscheidung": {
-    "zeit": "2026-11-30T09:16:43.866938",
-    "action": "none",
+    "zeit": "2026-11-30T09:31:33.481392",
+    "action": "open",
     "why": [
-     "kein Signal"
+     "Schluss 159.73 über dem Band (159.722)"
     ]
    },
    "zusammenfassung": {
@@ -932,12 +952,12 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-11-30T09:16:43.866938",
+    "zeit": "2026-11-30T09:31:33.481392",
     "action": "none",
     "why": [
-     "wartet bis 4:30 New York"
+     "schon um 18:30 New York ausgebrochen (vor 4:30): heute kein Trade"
     ],
-    "bar": null
+    "bar": "2026-11-30 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,
@@ -1179,12 +1199,12 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-11-30T09:16:43.866938",
+    "zeit": "2026-11-30T09:31:33.481392",
     "action": "none",
     "why": [
-     "wartet bis 4:30 New York"
+     "schon um 18:30 New York ausgebrochen (vor 4:30): heute kein Trade"
     ],
-    "bar": null
+    "bar": "2026-11-30 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,
@@ -1732,12 +1752,12 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-11-30T09:16:43.866938",
+    "zeit": "2026-11-30T09:31:33.481392",
     "action": "none",
     "why": [
-     "wartet bis 4:30 New York"
+     "schon um 18:30 New York ausgebrochen (vor 4:30): heute kein Trade"
     ],
-    "bar": null
+    "bar": "2026-11-30 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,

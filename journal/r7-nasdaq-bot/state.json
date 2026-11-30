@@ -1,6 +1,6 @@
 {
  "status": "wartet auf einen Schluss über dem Band (10:00-15:00 New York)",
- "stand_utc": "2026-11-30T14:46:47.871725",
+ "stand_utc": "2026-11-30T15:01:38.547148",
  "konto_id": "332317231899038878",
  "konto": "…8878",
  "konto_name": "US500",
@@ -8,19 +8,50 @@
  "waehrung": "EUR",
  "start_utc": "2026-11-04T11:47:24.423150",
  "letzte_entscheidung": {
-  "zeit": "2026-11-30T14:46:47.871725",
+  "zeit": "2026-11-30T15:01:38.547148",
   "action": "none",
-  "why": "wartet auf den ersten Prüfpunkt (10:00 New York)",
+  "why": "Markt nicht ruhiger als sonst (Schwankung 1.572 > 0,865): heute kein Trade",
   "bar": null
  },
  "position": null,
  "start_kontostand": 1000.0,
  "plan": {
-  "tag": "2026-11-27",
+  "tag": "2026-11-30",
   "ok": false,
-  "why": "US-Feiertag oder kurzer Börsentag: keine volle Sitzung, heute kein Einstieg",
-  "stundenkerzen": 2896,
-  "kerzen_15": 3131
+  "sig": [
+   0.006353312655583056,
+   0.005574643165507653,
+   0.006211616092864898,
+   0.007594582826822476,
+   0.009486078997778622,
+   0.009272024780336246,
+   0.010051517413114481,
+   0.009592164576446571,
+   0.010733585842822635,
+   0.010760926824207286,
+   0.010625986215749617,
+   0.009419641624175404,
+   0.011187512084218794,
+   0.011368512175019932,
+   0.01224885878786608,
+   0.011835619558560138,
+   0.012479558585000368,
+   0.011968619208622426,
+   0.012267820807791945,
+   0.012377063181608607,
+   0.012727642916576465,
+   0.013108058647098051,
+   0.013409312793612047,
+   0.013691529273146208
+  ],
+  "vorschluss": 26705.3,
+  "letzte_sitzung": "2026-11-27",
+  "schwankung": 1.5723454307191085,
+  "atr14": 987.307142857143,
+  "atr_bis": "2026-11-27",
+  "why": "Markt nicht ruhiger als sonst (Schwankung 1.572 > 0,865): heute kein Trade",
+  "stundenkerzen": 2865,
+  "kerzen_15": 2931
  },
- "tag_erledigt": "2026-11-27"
+ "tag_erledigt": "2026-11-30"
 }

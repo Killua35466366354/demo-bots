@@ -8,7 +8,6 @@
   "r6-vortag-gbpusd": "332325912027944094",
   "r5-ruecksetzer-us30": "332263750966269086",
   "r6-london-gbpusd": "332263759556203678",
-  "r6-noise-usdjpy": "332264120333456542",
   "r6-vortag-eurusd-1atr": "332263729491432606"
  },
  "start": {
@@ -19,7 +18,7 @@
   "332263746671301790": 1000.0,
   "332263750966269086": 1000.0,
   "332263759556203678": 1000.0,
-  "332264120333456542": 999.96,
+  "332264120333456542": 1001.04,
   "332325912027944094": 1000.0,
   "332317231899038878": 1000.0
  },
@@ -48,7 +47,7 @@
    "name": "Account 2",
    "waehrung": "EUR",
    "balance": 969.17,
-   "frei": 939.39,
+   "frei": 939.4,
    "bevorzugt": false,
    "fuer": "r6-vortag-eurusd-1atr"
   },
@@ -74,8 +73,8 @@
    "id": "…9086",
    "name": "Account 5",
    "waehrung": "EUR",
-   "balance": 1054.35,
-   "frei": 1052.02,
+   "balance": 1054.29,
+   "frei": 1051.95,
    "bevorzugt": false,
    "fuer": "r5-ruecksetzer-us30"
   },
@@ -83,8 +82,8 @@
    "id": "…3678",
    "name": "Account 6",
    "waehrung": "EUR",
-   "balance": 1070.43,
-   "frei": 1031.65,
+   "balance": 1071.48,
+   "frei": 1032.66,
    "bevorzugt": false,
    "fuer": "r6-london-gbpusd"
   },
@@ -92,10 +91,10 @@
    "id": "…6542",
    "name": "Account 7",
    "waehrung": "EUR",
-   "balance": 1001.03,
-   "frei": 970.45,
+   "balance": 1001.04,
+   "frei": 1001.04,
    "bevorzugt": false,
-   "fuer": "r6-noise-usdjpy"
+   "fuer": null
   },
   {
    "id": "…8878",
@@ -116,7 +115,7 @@
    "fuer": "r6-vortag-gbpusd"
   }
  ],
- "stand_utc": "2026-11-30T10:01:32.232328",
+ "stand_utc": "2026-11-30T10:16:29.072468",
  "uebergaben": [
   {
    "zeit": "2026-11-04T11:46:39.499621",
@@ -297,6 +296,15 @@
    "von": "r6-vortag-gbpjpy",
    "an": null,
    "kontostand": 1001.03
+  },
+  {
+   "zeit": "2026-11-30T10:16:34.290365",
+   "konto": "…6542",
+   "konto_id": "332264120333456542",
+   "name": "Account 7",
+   "von": "r6-noise-usdjpy",
+   "an": null,
+   "kontostand": 1001.04
   }
  ],
  "abgeloest": {
@@ -304,11 +312,22 @@
    "an": null,
    "seit": "2026-11-10T10:46:37",
    "grund": "Kirons Wort vom 10.11.2026 10:35 UTC: Konto frei machen. Runde-3-Urteil durchgefallen, 0 Trades in rund 4 Handelstagen Labor, 2025 -177 €; Account 1 geht an den nächsten Bot, der seine Prüfung besteht und öfter handelt."
+  },
+  "r6-noise-usdjpy": {
+   "an": null,
+   "seit": "2026-11-30T10:16:27",
+   "grund": "nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6",
+   "messung": {
+    "trades": 15,
+    "pf": 0.42,
+    "summe_r": -0.21
+   }
   }
  },
  "frei": [
   "332263725196465310",
-  "332263742376334494"
+  "332263742376334494",
+  "332264120333456542"
  ],
  "deals": {},
  "labor": {

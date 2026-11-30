@@ -10,12 +10,12 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 4 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 0,8 Trades, +0,09 R | 0 von 100 Demo-Trades, 26 von 61 Tagen |
 | 5 | Trend-Rücksetzer US100 | behalten | 0 | +0,00 | – | +0,00 | 0,9 Trades, +0,09 R | 0 von 100 Demo-Trades, 26 von 61 Tagen |
 | 6 | London GBP/USD | labor | 0 | +0,00 | – | +0,00 | 1,9 Trades, +0,22 R | 0 von 100 Demo-Trades, 25 von 61 Tagen |
-| 7 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | 9,3 Trades, +0,18 R | 15 von 100 Demo-Trades, 25 von 61 Tagen |
-| 8 | Trend-Rücksetzer Dow | labor | 1 | -1,00 | 0,00 | -2,12 | 0,8 Trades, +0,07 R | 1 von 100 Demo-Trades, 25 von 61 Tagen |
-| 9 | Gold nur Long (Teil C) | messung | 1 | -1,01 | 0,00 | -19,16 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
-| 10 | Vortag GBP/USD | behalten | 2 | -2,00 | 0,00 | -8,99 | 5,0 Trades, +0,63 R | 2 von 100 Demo-Trades, 26 von 61 Tagen |
-| 11 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 2 | -2,00 | 0,00 | -16,12 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
-| 12 | Vortag EUR/USD | behalten | 2 | -2,04 | 0,00 | -8,85 | 5,1 Trades, +1,63 R | 2 von 100 Demo-Trades, 26 von 61 Tagen |
+| 7 | Trend-Rücksetzer Dow | labor | 1 | -1,00 | 0,00 | -2,12 | 0,8 Trades, +0,07 R | 1 von 100 Demo-Trades, 25 von 61 Tagen |
+| 8 | Gold nur Long (Teil C) | messung | 1 | -1,01 | 0,00 | -19,16 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
+| 9 | Vortag GBP/USD | behalten | 2 | -2,00 | 0,00 | -8,99 | 5,0 Trades, +0,63 R | 2 von 100 Demo-Trades, 26 von 61 Tagen |
+| 10 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 2 | -2,00 | 0,00 | -16,12 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
+| 11 | Vortag EUR/USD | behalten | 2 | -2,04 | 0,00 | -8,85 | 5,1 Trades, +1,63 R | 2 von 100 Demo-Trades, 26 von 61 Tagen |
+| 12 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
 
 **Kombi (6 Kern-Strategien auf einem Konto):** 8 Trades, -8,12 R, Gewinnfaktor 0,00, Soll bisher 12,8 Trades und +2,65 R. Aufstieg: 8 von 100 Demo-Trades, 26 von 61 Tagen.

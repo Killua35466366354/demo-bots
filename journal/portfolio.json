@@ -1322,7 +1322,7 @@
    "markt": "USDJPY",
    "zeitrahmen": null,
    "konto": "Account 7",
-   "rolle": "labor",
+   "rolle": "abgeloest",
    "ersetzt": "DAX 15 min Long",
    "ersetzt_durch": null,
    "bestanden": true,
@@ -1357,7 +1357,7 @@
     "eur_1000": 46.0
    },
    "zufall_pct": null,
-   "warum": "Labor-Vorwärtstest seit 2026-11-05 (Kirons Entscheidung vom 05.11.2026, suche/VORAB_labor.yaml); nicht im Kern und nicht in der Kombi",
+   "warum": "Demo: nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6. Konto wird frei",
    "monate": [
     {
      "monat": "2025-01",
@@ -1493,10 +1493,10 @@
     }
    ],
    "demo": {
-    "trades": 14,
-    "pf": 0.355,
-    "summe_r": -0.23,
-    "pruefung": "14 von 15 Trades bis zur ersten Prüfung"
+    "trades": 15,
+    "pf": 0.42,
+    "summe_r": -0.21,
+    "pruefung": "abgelöst: nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6"
    }
   },
   {

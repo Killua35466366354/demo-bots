@@ -5,7 +5,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | # | Strategie | Gruppe | Demo-Trades | Summe R | Gewinnfaktor | Demo-€ | Soll bisher | Aufstieg |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Gold-Bot C/B | verbessern | 6 | +8,28 | 3,06 | +134,58 | 5,5 Trades, +1,19 R | 6 von 100 Demo-Trades, 27 von 61 Tagen |
-| 2 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 8 | +1,96 | 1,70 | +0,00 | – | Zwilling: 8 von 40 Trades |
+| 2 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 9 | +1,07 | 1,29 | +0,00 | – | Zwilling: 9 von 40 Trades |
 | 3 | Trend-Rücksetzer US500 | behalten | 0 | +0,00 | – | +0,00 | 1,0 Trades, +0,21 R | 0 von 100 Demo-Trades, 26 von 61 Tagen |
 | 4 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 0,8 Trades, +0,09 R | 0 von 100 Demo-Trades, 26 von 61 Tagen |
 | 5 | Trend-Rücksetzer US100 | behalten | 0 | +0,00 | – | +0,00 | 0,9 Trades, +0,09 R | 0 von 100 Demo-Trades, 26 von 61 Tagen |

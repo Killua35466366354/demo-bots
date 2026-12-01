@@ -1,7 +1,7 @@
 {
  "format": 1,
  "tag": "2026-12-01",
- "letzter_trade_utc": "2026-12-01T15:15:00",
+ "letzter_trade_utc": "2026-12-01T16:00:00",
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
@@ -193,45 +193,6 @@
    "rang": 5
   },
   {
-   "id": "gold-grossbox-weiter125",
-   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
-   "markt": null,
-   "gruppe": "zwilling",
-   "aktiv": true,
-   "konto": "Schatten (keine Order)",
-   "seit": "2026-11-20T00:00:00",
-   "ist": {
-    "trades": 11,
-    "gewonnen": 5,
-    "treffer_pct": 45.5,
-    "summe_r": -0.93,
-    "pf_r": 0.84,
-    "eur": 0,
-    "rueckgang_r": 3.68
-   },
-   "soll": null,
-   "abweichung_r": null,
-   "bewertung": null,
-   "monate": {
-    "2026-11": {
-     "trades": 9,
-     "summe_r": 1.08,
-     "eur": 0.0
-    },
-    "2026-12": {
-     "trades": 2,
-     "summe_r": -2.0,
-     "eur": 0.0
-    }
-   },
-   "aufstieg": {
-    "status": "sammelt",
-    "text": "Zwilling: 11 von 40 Trades",
-    "original": "gold-grossbox"
-   },
-   "rang": 6
-  },
-  {
    "id": "r5-ruecksetzer-us30",
    "name": "Trend-Rücksetzer Dow",
    "markt": "US30",
@@ -271,7 +232,7 @@
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 26 von 61 Tagen"
    },
-   "rang": 7
+   "rang": 6
   },
   {
    "id": "gold-cb-long",
@@ -303,6 +264,45 @@
    "aufstieg": {
     "status": "messung",
     "text": "Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist)"
+   },
+   "rang": 7
+  },
+  {
+   "id": "gold-grossbox-weiter125",
+   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
+   "markt": null,
+   "gruppe": "zwilling",
+   "aktiv": true,
+   "konto": "Schatten (keine Order)",
+   "seit": "2026-11-20T00:00:00",
+   "ist": {
+    "trades": 12,
+    "gewonnen": 5,
+    "treffer_pct": 41.7,
+    "summe_r": -1.7,
+    "pf_r": 0.74,
+    "eur": 0,
+    "rueckgang_r": 4.45
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 9,
+     "summe_r": 1.08,
+     "eur": 0.0
+    },
+    "2026-12": {
+     "trades": 3,
+     "summe_r": -2.77,
+     "eur": 0.0
+    }
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "Zwilling: 12 von 40 Trades",
+    "original": "gold-grossbox"
    },
    "rang": 8
   },

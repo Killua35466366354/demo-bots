@@ -3,7 +3,7 @@
  "name": "Gold Groß-Box, Stop 1,25-fach (Schatten-Zwilling)",
  "konto": "Schatten (keine Order)",
  "original": "gold-grossbox",
- "stand": "2026-12-01T14:11:37+00:00",
+ "stand": "2026-12-01T15:11:34+00:00",
  "start": "2026-11-20T00:00:00",
  "status": "rechnet mit",
  "regel": "Wie die Groß-Box (große Box aus 1-Std.-SuperTrend und 4-Std.-Strukturbruch, Einstiege nur in Boxrichtung, höchstens 3 offen, ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box), nur der Stop ist 1,25-mal so weit weg. Schatten ohne Order.",
@@ -23,44 +23,27 @@
    "tp3": null,
    "r_usd": 59.31,
    "teile": [],
-   "ergebnis_r": -0.116,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  },
-  {
-   "signal": "2026-12-01 11:30:00",
-   "einstieg_zeit": "2026-12-01 11:30:00",
-   "richtung": 1,
-   "art": "c",
-   "einstieg": 3664.71,
-   "stop": 3640.12,
-   "tp1": 3689.3,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 24.59,
-   "teile": [],
-   "ergebnis_r": -0.857,
+   "ergebnis_r": 0.02,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  ],
  "zusammenfassung": {
-  "trades": 9,
-  "pf_r": 1.288,
-  "summe_r": 1.07,
-  "trefferquote": 0.556,
+  "trades": 10,
+  "pf_r": 1.014,
+  "summe_r": 0.07,
+  "trefferquote": 0.5,
   "summe_eur": null,
-  "urteil": "Zwilling: 9 von 40 Trades"
+  "urteil": "Zwilling: 10 von 40 Trades"
  },
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 9 von 40 Trades",
+  "text": "Zwilling: 10 von 40 Trades",
   "zwilling": {
-   "trades": 9,
-   "pf": 1.288,
-   "summe_r": 1.07
+   "trades": 10,
+   "pf": 1.014,
+   "summe_r": 0.07
   },
   "original": {
    "trades": 11,
@@ -316,6 +299,31 @@
    "grund": "neue_box",
    "closed_utc": "2026-11-30T14:00:00",
    "r": -0.894,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-01T11:30:00",
+   "art": "c",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-01 11:30:00",
+   "opened_utc": "2026-12-01T11:30:00",
+   "entry": 3664.71,
+   "stop": 3640.12,
+   "tp1": 3689.3,
+   "dist": 24.59,
+   "teile": [
+    {
+     "grund": "stop",
+     "px": 3640.12,
+     "zeit": "2026-12-01 14:00:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "stop",
+   "closed_utc": "2026-12-01T14:15:00",
+   "r": -1.0,
    "schatten": true
   }
  ],

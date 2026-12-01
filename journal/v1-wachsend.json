@@ -2,9 +2,9 @@
  "bot": "v1-wachsend",
  "name": "V1 mit wachsendem Einsatz",
  "konto": "Account 3",
- "stand": "2026-11-30T20:02:41",
+ "stand": "2026-12-01T00:19:01",
  "start": "2026-11-26T14:32:22",
- "status": "1 Kopie offen, gedachter Kontostand 1000.00 € nach 0 fertigen Kopien",
+ "status": "2 Kopien offen, gedachter Kontostand 1000.00 € nach 0 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der 9 Bots von V1 (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch, Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
  "backtest": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
  "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
@@ -39,6 +39,18 @@
    "risiko_eur": 16.03,
    "margin_eur": 13.5,
    "opened_utc": "2026-11-30T20:02:41"
+  },
+  {
+   "quelle": "gold-zonen",
+   "epic": "GOLD",
+   "richtung": 1,
+   "entry": 3611.49,
+   "stop": 3577.38,
+   "ziel": 3865.3,
+   "size": 0.63,
+   "risiko_eur": 19.69,
+   "margin_eur": 104.51,
+   "opened_utc": "2026-12-01T00:19:01"
   }
  ],
  "zusammenfassung": {

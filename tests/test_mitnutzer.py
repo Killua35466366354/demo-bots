@@ -184,13 +184,17 @@ def test_jeder_bot_aus_dem_5_minuten_lauf_steht_in_der_liste():
 def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel():
     kont = konten.load(ROOT / "journal")
     mit = dp.mitnutzer_konten(kont)
-    from suche import krypto_bollinger_bot
+    from suche import krypto_bollinger_bot, welt4h_bot
     for aid in kont.get("frei") or []:
         if str(aid) == str(krypto_bollinger_bot.KONTO):
             # Account 3 ist frei, seit Vortag GBP/JPY beendet ist (Kirons Wort vom 22.11.2026). Dort handeln der
             # Bollinger-Krypto-Bot und seit dem 26.11.2026 V1 mit wachsendem Einsatz, und die Prüfung vergibt das Konto
             # darum nie.
             assert mit[str(aid)] == [krypto_bollinger_bot.BOT_ID, "v1-wachsend"]
+        elif str(aid) == welt4h_bot.konto_id(kont):
+            # Account 7 ist frei, seit die Prüfung Noise USD/JPY am 30.11.2026 nach 15 Trades abgelöst hat. Dort handeln
+            # der 4-Std.-Ausbruch DAX, FTSE, Nikkei und Williams %R, und die Prüfung vergibt das Konto darum nie.
+            assert mit[str(aid)] == [welt4h_bot.BOT_ID, "williams-us"]
         elif str(aid) in mit:
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)

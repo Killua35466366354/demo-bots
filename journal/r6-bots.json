@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-01T15:01:44.422131",
+ "stand_utc": "2026-12-01T15:16:42.626353",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -214,7 +214,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1065.08,
+   "kontostand": 1057.81,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
    "status": "wartet auf das nächste Signal",
@@ -222,7 +222,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T15:01:44.422131",
+    "zeit": "2026-12-01T15:16:42.626353",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -932,54 +932,27 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…1790",
    "konto_name": "Account 4",
-   "kontostand": 998.31,
+   "kontostand": 995.02,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
-   "status": "Stop-Orders liegen",
+   "status": "wartet auf das nächste Signal",
    "offen": null,
-   "orders": {
-    "tag": "2026-12-01",
-    "ph": 1.09397,
-    "pl": 1.08636,
-    "gelegt_utc": "2026-12-01T09:31:47.804991",
-    "bis_utc": "2026-12-01 21:30:00",
-    "lot": 1.0,
-    "currency": "USD",
-    "eur_rate": 1.091375,
-    "konto_kurz": "…1790",
-    "long": {
-     "dealId": "00000000-77ed-64d0-049c-701e0015549e",
-     "level": 1.09404,
-     "marke": 1.09397,
-     "stop": 1.09374,
-     "ziel": 1.09587,
-     "size": 14900.0
-    },
-    "short": {
-     "dealId": "00000000-77ed-64d9-049c-701e0015549e",
-     "level": 1.08636,
-     "marke": 1.08636,
-     "stop": 1.08659,
-     "ziel": 1.08446,
-     "size": 14900.0
-    },
-    "stop_abstand": 0.00022852520842938138,
-    "atr15": 0.00045705041685876276
-   },
+   "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T15:01:44.422131",
+    "zeit": "2026-12-01T15:16:42.626353",
     "action": "none",
     "why": [
-     "Stop-Orders liegen"
-    ]
+     "heute erledigt"
+    ],
+    "bar": null
    },
    "zusammenfassung": {
-    "trades": 2,
+    "trades": 3,
     "treffer_pct": 0.0,
     "pf": 0.0,
-    "summe_pct": -0.059,
-    "pnl_eur": -8.85
+    "summe_pct": -0.081,
+    "pnl_eur": -12.13
    },
    "letzte_trades": [
     {
@@ -1040,6 +1013,36 @@
      "konto": "…1790",
      "uebernommen": false,
      "nachgeholt": false
+    },
+    {
+     "bot": "r6-vortag-eurusd",
+     "strategie": "vortag_stop_oco",
+     "epic": "EURUSD",
+     "side": "short",
+     "dealId": null,
+     "tag": "2026-12-01",
+     "einstieg_kerze": "2026-12-01 15:00:00",
+     "signal_bar": null,
+     "size": 14900.0,
+     "entry": 1.08636,
+     "exit": 1.0866,
+     "stop_level": 1.08659,
+     "ziel_level": 1.08446,
+     "notstop": false,
+     "opened_utc": "2026-12-01 15:04:53.710000",
+     "closed_utc": "2026-12-01T15:05:02.545000",
+     "reason": "Stop beim Broker",
+     "pct": -0.0221,
+     "r": -1.043,
+     "pnl": -3.576,
+     "waehrung": "USD",
+     "pnl_eur": -3.28,
+     "geschaetzt": false,
+     "rutschen_pips": -0.0,
+     "konto": "…1790",
+     "uebernommen": false,
+     "nachgeholt": false,
+     "einstieg_geschaetzt": false
     }
    ],
    "zwilling": {
@@ -1206,54 +1209,27 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 980.18,
+   "kontostand": 972.38,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
-   "status": "Stop-Orders liegen",
+   "status": "wartet auf das nächste Signal",
    "offen": null,
-   "orders": {
-    "tag": "2026-12-01",
-    "ph": 1.31016,
-    "pl": 1.30143,
-    "gelegt_utc": "2026-12-01T09:31:47.804991",
-    "bis_utc": "2026-12-01 21:30:00",
-    "lot": 1.0,
-    "currency": "USD",
-    "eur_rate": 1.091375,
-    "konto_kurz": "…4094",
-    "long": {
-     "dealId": "00000000-781b-0919-049c-a8a80015549e",
-     "level": 1.31029,
-     "marke": 1.31016,
-     "stop": 1.30988,
-     "ziel": 1.31234,
-     "size": 11800.0
-    },
-    "short": {
-     "dealId": "00000000-781b-092a-049c-a8a80015549e",
-     "level": 1.30143,
-     "marke": 1.30143,
-     "stop": 1.30171,
-     "ziel": 1.29925,
-     "size": 11800.0
-    },
-    "stop_abstand": 0.00027956164804858957,
-    "atr15": 0.0005591232960971791
-   },
+   "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T15:01:44.422131",
+    "zeit": "2026-12-01T15:16:42.626353",
     "action": "none",
     "why": [
-     "Stop-Orders liegen"
-    ]
+     "heute erledigt"
+    ],
+    "bar": null
    },
    "zusammenfassung": {
-    "trades": 2,
+    "trades": 3,
     "treffer_pct": 0.0,
     "pf": 0.0,
-    "summe_pct": -0.061,
-    "pnl_eur": -8.99
+    "summe_pct": -0.083,
+    "pnl_eur": -12.02
    },
    "letzte_trades": [
     {
@@ -1313,6 +1289,36 @@
      "konto": "…4094",
      "uebernommen": false,
      "nachgeholt": false
+    },
+    {
+     "bot": "r6-vortag-gbpusd",
+     "strategie": "vortag_stop_oco",
+     "epic": "GBPUSD",
+     "side": "short",
+     "dealId": null,
+     "tag": "2026-12-01",
+     "einstieg_kerze": "2026-12-01 15:00:00",
+     "signal_bar": null,
+     "size": 11800.0,
+     "entry": 1.30143,
+     "exit": 1.30171,
+     "stop_level": 1.30171,
+     "ziel_level": 1.29925,
+     "notstop": false,
+     "opened_utc": "2026-12-01 15:06:34.889000",
+     "closed_utc": "2026-12-01T15:10:04.390000",
+     "reason": "Stop beim Broker",
+     "pct": -0.0215,
+     "r": -1.0,
+     "pnl": -3.304,
+     "waehrung": "USD",
+     "pnl_eur": -3.03,
+     "geschaetzt": false,
+     "rutschen_pips": -0.0,
+     "konto": "…4094",
+     "uebernommen": false,
+     "nachgeholt": false,
+     "einstieg_geschaetzt": false
     }
    ],
    "zwilling": {
@@ -1781,54 +1787,27 @@
    "konto_vorschlag": "Account 2 (Mess-Bot)",
    "konto": "…2606",
    "konto_name": "Account 2",
-   "kontostand": 974.73,
+   "kontostand": 964.4,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-05T17:32:02.353890",
-   "status": "Stop-Orders liegen",
+   "status": "wartet auf das nächste Signal",
    "offen": null,
-   "orders": {
-    "tag": "2026-12-01",
-    "ph": 1.09397,
-    "pl": 1.08636,
-    "gelegt_utc": "2026-12-01T09:31:47.804991",
-    "bis_utc": "2026-12-01 21:30:00",
-    "lot": 1.0,
-    "currency": "USD",
-    "eur_rate": 1.091375,
-    "konto_kurz": "…2606",
-    "long": {
-     "dealId": "00000000-77ed-6514-049c-701a0015549e",
-     "level": 1.09404,
-     "marke": 1.09397,
-     "stop": 1.09351,
-     "ziel": 1.09587,
-     "size": 14200.0
-    },
-    "short": {
-     "dealId": "00000000-77ed-651c-049c-701a0015549e",
-     "level": 1.08636,
-     "marke": 1.08636,
-     "stop": 1.08682,
-     "ziel": 1.08446,
-     "size": 14200.0
-    },
-    "stop_abstand": 0.00045705041685876276,
-    "atr15": 0.00045705041685876276
-   },
+   "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T15:01:44.422131",
+    "zeit": "2026-12-01T15:16:42.626353",
     "action": "none",
     "why": [
-     "Stop-Orders liegen"
-    ]
+     "heute erledigt"
+    ],
+    "bar": null
    },
    "zusammenfassung": {
-    "trades": 2,
+    "trades": 3,
     "treffer_pct": 0.0,
     "pf": 0.0,
-    "summe_pct": -0.109,
-    "pnl_eur": -16.12
+    "summe_pct": -0.151,
+    "pnl_eur": -22.11
    },
    "letzte_trades": [
     {
@@ -1889,6 +1868,36 @@
      "konto": "…2606",
      "uebernommen": false,
      "nachgeholt": false
+    },
+    {
+     "bot": "r6-vortag-eurusd-1atr",
+     "strategie": "vortag_stop_oco",
+     "epic": "EURUSD",
+     "side": "short",
+     "dealId": null,
+     "tag": "2026-12-01",
+     "einstieg_kerze": "2026-12-01 15:00:00",
+     "signal_bar": null,
+     "size": 14200.0,
+     "entry": 1.08636,
+     "exit": 1.08682,
+     "stop_level": 1.08682,
+     "ziel_level": 1.08446,
+     "notstop": false,
+     "opened_utc": "2026-12-01 15:04:53.710000",
+     "closed_utc": "2026-12-01T15:05:12.088000",
+     "reason": "Stop beim Broker",
+     "pct": -0.0423,
+     "r": -1.0,
+     "pnl": -6.532,
+     "waehrung": "USD",
+     "pnl_eur": -5.99,
+     "geschaetzt": false,
+     "rutschen_pips": -0.0,
+     "konto": "…2606",
+     "uebernommen": false,
+     "nachgeholt": false,
+     "einstieg_geschaetzt": false
     }
    ],
    "zwilling": {

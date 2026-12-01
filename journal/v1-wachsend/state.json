@@ -22,27 +22,6 @@
    "eur_rate": 1.088855,
    "opened_utc": "2026-11-30T20:02:41",
    "quelle_opened_utc": "2026-11-30T20:01:45"
-  },
-  "00000000-7798-f43b-049c-701a0015549e": {
-   "quelle": "gold-zonen",
-   "quelle_deal": "00000000-7798-f43b-049c-701a0015549e",
-   "epic": "GOLD",
-   "richtung": 1,
-   "size": 0.63,
-   "stop": 3606.86,
-   "ziel": 3865.3,
-   "margin_eur": 104.51,
-   "risiko_eur": 19.69,
-   "dealId": "00000000-778f-a2cd-049c-701d0015549e",
-   "entry": 3611.49,
-   "stop_start": 3577.38,
-   "stop_quelle": 3606.86,
-   "ziel_quelle": 3865.3,
-   "quelle_konto": "332263729491432606",
-   "lot": 1.0,
-   "eur_rate": 1.088495,
-   "opened_utc": "2026-12-01T00:19:01",
-   "quelle_opened_utc": "2026-12-01T00:10:49"
   }
  },
  "gesehen": {
@@ -50,16 +29,21 @@
    "bot": "scalp-de40",
    "zeit": "2026-12-01T08:34:30",
    "grund": "Quelle beim Broker schon zu"
+  },
+  "00000000-7798-f43b-049c-701a0015549e": {
+   "bot": "gold-zonen",
+   "zeit": "2026-12-01T15:47:15",
+   "grund": "Quelle beim Broker schon zu"
   }
  },
- "summe_eur": 0.0,
- "summe_r": 0.0,
- "trades": 0,
+ "summe_eur": -2.7,
+ "summe_r": -0.1366,
+ "trades": 1,
  "hoechst": 1000.0,
  "vorab": "VORAB_v1_wachsend_bot.yaml",
  "versuche": {},
  "hedging_versuch": "2026-11-26T14:32:22",
  "hedging": true,
  "raus": {},
- "stand": "2026-12-01T11:47:21"
+ "stand": "2026-12-01T15:47:15"
 }

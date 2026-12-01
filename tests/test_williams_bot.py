@@ -225,16 +225,27 @@ def test_konto_wird_nach_dem_namen_gefunden():
              "zuordnung": {"r6-noise-usdjpy": KONTO7}, "haupt": HAUPT, "frei": []}
     assert wb.konto_id(daten) == KONTO7
     assert wb.konto_id({**daten, "zuordnung": {}}) == ""
+    # nach einer Ablösung des Bots der Prüfung steht das Konto unter "frei" und wird dort gefunden (seit 30.11.2026)
+    assert wb.konto_id({**daten, "zuordnung": {}, "frei": [KONTO7]}) == KONTO7
     assert wb.konto_id({**daten, "konten": daten["konten"] + [{"id": "…7777", "name": "Account 7"}]}) == ""
 
 
-def test_echtes_konto_steht_in_konten_json_und_ist_das_von_noise_usdjpy():
+def test_echtes_konto_steht_in_konten_json_und_bleibt_bei_den_mitnutzern(monkeypatch):
+    """Mit dem echten journal/konten.json. Bis zum 30.11.2026 hielt Noise USD/JPY Account 7 unter der Prüfung nach 15/40
+    Trades. Dann wurde er nach 15 Trades abgelöst, das Konto steht frei, und der Test verlangte noch die alte Zuordnung.
+    Er scheiterte im Schritt des Bots, und Williams handelte nicht (01.12.2026). Darum hängt der Test an keinem Bot der
+    Prüfung mehr: Hält Noise USD/JPY das Konto, ist es seins, sonst steht es frei. In beiden Fällen kann die Prüfung es
+    nicht vergeben, weil Williams und der 4-Std.-Ausbruch dort als Mitnutzer stehen."""
     from gold.bot import konten
-    from suche import welt4h_bot
+    from suche import demo_pruefung, welt4h_bot
     daten = json.loads((ROOT / "journal" / konten.DATEI).read_text(encoding="utf-8"))
     k = wb.konto_id(daten)
     assert k and not k.endswith(wb.HAUPT_ENDUNG) and k.isdigit() and len(k) > 5
-    assert k == welt4h_bot.konto_id(daten) == daten["zuordnung"]["r6-noise-usdjpy"]
+    assert k == welt4h_bot.konto_id(daten)
+    noise = daten["zuordnung"].get("r6-noise-usdjpy")
+    assert str(noise) == k if noise is not None else k in [str(a) for a in daten.get("frei") or []]
+    monkeypatch.setattr(wb, "KONTO", k)              # die Liste der Mitnutzer mit dem echten Konto statt dem erfundenen
+    assert {wb.BOT_ID, welt4h_bot.BOT_ID} <= set(demo_pruefung.mitnutzer_konten(daten)[k])
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -171,14 +171,19 @@ def test_das_echte_konto_ist_vortag_usdjpy_und_keins_der_mitglieder(monkeypatch)
     k = konten.load()
     echt = bb.konto_id(k)
     monkeypatch.setattr(bb, "KONTO", echt)           # die Liste der Mitnutzer mit dem echten Konto des Bündels
-    assert echt and echt == str(k["zuordnung"]["r6-vortag-gbpusd"]) and not echt.endswith(bb.HAUPT_ENDUNG)
-    mitglieder = {str(k["haupt"]), scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
-                  str(k["zuordnung"]["us500-ruecksetzer"]), str(k["zuordnung"]["r5-ruecksetzer-us100"]),
-                  str(k["zuordnung"]["r7-nasdaq-noise-long"])}
+    assert echt and not echt.endswith(bb.HAUPT_ENDUNG)
+    # Hält Vortag GBP/USD das Konto unter der Prüfung, ist es seins. Löst die Prüfung ihn ab, steht es frei. Der Test
+    # hängt an keinem Bot der Prüfung, sonst stünde der Schritt aller drei Kopierer nach jeder Ablösung still (so stand
+    # Williams am 01.12.2026, als Noise USD/JPY abgelöst war).
+    gbp = k["zuordnung"].get("r6-vortag-gbpusd")
+    assert str(gbp) == echt if gbp is not None else echt in [str(a) for a in k.get("frei") or []]
+    mitglieder = {str(k["haupt"]), scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO}
+    mitglieder |= {str(k["zuordnung"][b]) for b in ("us500-ruecksetzer", "r5-ruecksetzer-us100", "r7-nasdaq-noise-long")
+                   if b in k["zuordnung"]}
     assert echt not in mitglieder
     andere = {b for b, aid in k["zuordnung"].items() if str(aid) == echt}
     andere |= {b["bot"] for b in mitnutzer.bots() if b["konto"] == echt}
-    assert andere == {"r6-vortag-gbpusd", "pine-hand", "buendel9", "gold-buendel"}
+    assert andere - {"r6-vortag-gbpusd"} == {"pine-hand", "buendel9", "gold-buendel"}
     assert bb.SPERR_MAERKTE == ("GBPUSD",)
 
 
@@ -801,9 +806,9 @@ def test_v1_echtes_konto_ist_account_3_wie_krypto_bollinger_und_keins_der_mitgli
     echt = bb.v1_konto_id(k)
     assert echt and echt == str(krypto_bollinger_bot.KONTO) and not echt.endswith(bb.HAUPT_ENDUNG)
     assert echt != bb.konto_id(k)                             # nie das Konto der beiden Bündel
-    mitglieder = {str(k["haupt"]), scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
-                  str(k["zuordnung"]["us500-ruecksetzer"]), str(k["zuordnung"]["r5-ruecksetzer-us100"]),
-                  str(k["zuordnung"]["r7-nasdaq-noise-long"])}
+    mitglieder = {str(k["haupt"]), scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO}
+    mitglieder |= {str(k["zuordnung"][b]) for b in ("us500-ruecksetzer", "r5-ruecksetzer-us100", "r7-nasdaq-noise-long")
+                   if b in k["zuordnung"]}                       # ein von der Prüfung abgelöster Bot hat kein Konto mehr
     assert echt not in mitglieder
     andere = {b for b, aid in k["zuordnung"].items() if str(aid) == echt}
     andere |= {b["bot"] for b in mitnutzer.bots() if b["konto"] == echt}

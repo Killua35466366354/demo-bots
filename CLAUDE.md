@@ -224,9 +224,10 @@ Gruppen (Stand 11.11.2026, 20 Bots):
 
 - `suche/williams_bot.py`, Regeln `suche/VORAB_williams_bot.yaml` (versiegelt am 20.11.2026). Die Fassung
   `williams_us` der YouTube-Runde (`suche/VORAB_youtube_runde.yaml`) unverändert auf Account 7, den er mit dem
-  4-Std.-Ausbruch DAX, FTSE, Nikkei und dem Labor-Bot Noise USD/JPY teilt. Die Kontonummer liest er nach dem Namen aus
-  `journal/konten.json`. Der Test ist nicht bestanden (`suche/ergebnis_youtube_runde.md`, 77 Trades, Gewinnfaktor
-  2,66, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3, vor 2024 1,51). Das Plus kam vor allem 2024. Bei 47
+  4-Std.-Ausbruch DAX, FTSE, Nikkei teilt. Der Labor-Bot Noise USD/JPY handelte dort bis zum 30.11.2026, dann löste
+  die Prüfung ihn nach 15 Trades ab. Seitdem steht das Konto frei und bleibt bei den beiden Mitnutzern. Die
+  Kontonummer liest er nach dem Namen aus `journal/konten.json`. Der Test ist nicht bestanden
+  (`suche/ergebnis_youtube_runde.md`, 77 Trades, Gewinnfaktor 2,66, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3, vor 2024 1,51). Das Plus kam vor allem 2024. Bei 47
   von 77 Trades kaufte auch der US500-Rücksetzer. Der Bot läuft als Vorwärtstest auf Kirons Wunsch vom 20.11.2026
   ("baue danach aber weiter aus"), Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt +0,17 R. Das
   Schatten-Labor zählt dieselbe Fassung unverändert weiter.
@@ -362,6 +363,11 @@ Gruppen (Stand 11.11.2026, 20 Bots):
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
   mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer.
+- Ein Test, der das echte `journal/konten.json` liest, verlangt nie, dass ein Bot unter der Prüfung noch sein Konto
+  hält. Die Prüfung kann ihn jederzeit ablösen, dann steht sein Konto frei. Ein solcher Test läuft vor dem Bot im
+  selben Schritt, und wird er rot, handelt der Bot nicht. So stand Williams am 01.12.2026 einen Tag still, weil sein
+  Test noch die Zuordnung von Noise USD/JPY verlangte. Vor einem Push darum auch die Tests der Bot-Schritte mit
+  einem `journal/konten.json` laufen lassen, in dem die Bots der Prüfung abgelöst sind.
 - PR als Entwurf, bis der letzte Push drin ist. Möglichst ein gebündelter PR.
 - Kiron merged erst, wenn der grüne Haken da ist. Zeigt GitHub "Resolve conflicts", wartet er und schreibt dem Thread.
 - Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid, UTC).

@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-01T09:16:53.824420",
+ "stand_utc": "2026-12-01T09:31:47.804991",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -214,7 +214,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1071.44,
+   "kontostand": 1071.63,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
    "status": "wartet auf das nächste Signal",
@@ -222,7 +222,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T09:16:53.824420",
+    "zeit": "2026-12-01T09:31:47.804991",
     "action": "none",
     "why": [
      "wartet bis 10 Uhr London (erste Signalkerze 9 bis 10 Uhr)"
@@ -935,17 +935,45 @@
    "kontostand": 998.31,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
-   "status": "wartet auf das nächste Signal",
+   "status": "Stop-Orders liegen",
    "offen": null,
-   "orders": null,
+   "orders": {
+    "tag": "2026-12-01",
+    "ph": 1.09397,
+    "pl": 1.08636,
+    "gelegt_utc": "2026-12-01T09:31:47.804991",
+    "bis_utc": "2026-12-01 21:30:00",
+    "lot": 1.0,
+    "currency": "USD",
+    "eur_rate": 1.091375,
+    "konto_kurz": "…1790",
+    "long": {
+     "dealId": "00000000-77ed-64d0-049c-701e0015549e",
+     "level": 1.09404,
+     "marke": 1.09397,
+     "stop": 1.09374,
+     "ziel": 1.09587,
+     "size": 14900.0
+    },
+    "short": {
+     "dealId": "00000000-77ed-64d9-049c-701e0015549e",
+     "level": 1.08636,
+     "marke": 1.08636,
+     "stop": 1.08659,
+     "ziel": 1.08446,
+     "size": 14900.0
+    },
+    "stop_abstand": 0.00022852520842938138,
+    "atr15": 0.00045705041685876276
+   },
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T09:16:53.824420",
-    "action": "none",
+    "zeit": "2026-12-01T09:31:47.804991",
+    "action": "orders",
     "why": [
-     "wartet bis 4:30 New York"
+     "kein Ausbruch bis jetzt, Stop-Orders an 1.09397 und 1.08636"
     ],
-    "bar": null
+    "bar": "2026-12-01 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,
@@ -1179,20 +1207,48 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 983.4,
+   "kontostand": 983.76,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
-   "status": "wartet auf das nächste Signal",
+   "status": "Stop-Orders liegen",
    "offen": null,
-   "orders": null,
+   "orders": {
+    "tag": "2026-12-01",
+    "ph": 1.31016,
+    "pl": 1.30143,
+    "gelegt_utc": "2026-12-01T09:31:47.804991",
+    "bis_utc": "2026-12-01 21:30:00",
+    "lot": 1.0,
+    "currency": "USD",
+    "eur_rate": 1.091375,
+    "konto_kurz": "…4094",
+    "long": {
+     "dealId": "00000000-781b-0919-049c-a8a80015549e",
+     "level": 1.31029,
+     "marke": 1.31016,
+     "stop": 1.30988,
+     "ziel": 1.31234,
+     "size": 11800.0
+    },
+    "short": {
+     "dealId": "00000000-781b-092a-049c-a8a80015549e",
+     "level": 1.30143,
+     "marke": 1.30143,
+     "stop": 1.30171,
+     "ziel": 1.29925,
+     "size": 11800.0
+    },
+    "stop_abstand": 0.00027956164804858957,
+    "atr15": 0.0005591232960971791
+   },
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T09:16:53.824420",
-    "action": "none",
+    "zeit": "2026-12-01T09:31:47.804991",
+    "action": "orders",
     "why": [
-     "wartet bis 4:30 New York"
+     "kein Ausbruch bis jetzt, Stop-Orders an 1.31016 und 1.30143"
     ],
-    "bar": null
+    "bar": "2026-12-01 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,
@@ -1727,20 +1783,48 @@
    "konto_vorschlag": "Account 2 (Mess-Bot)",
    "konto": "…2606",
    "konto_name": "Account 2",
-   "kontostand": 977.19,
+   "kontostand": 977.51,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-05T17:32:02.353890",
-   "status": "wartet auf das nächste Signal",
+   "status": "Stop-Orders liegen",
    "offen": null,
-   "orders": null,
+   "orders": {
+    "tag": "2026-12-01",
+    "ph": 1.09397,
+    "pl": 1.08636,
+    "gelegt_utc": "2026-12-01T09:31:47.804991",
+    "bis_utc": "2026-12-01 21:30:00",
+    "lot": 1.0,
+    "currency": "USD",
+    "eur_rate": 1.091375,
+    "konto_kurz": "…2606",
+    "long": {
+     "dealId": "00000000-77ed-6514-049c-701a0015549e",
+     "level": 1.09404,
+     "marke": 1.09397,
+     "stop": 1.09351,
+     "ziel": 1.09587,
+     "size": 14200.0
+    },
+    "short": {
+     "dealId": "00000000-77ed-651c-049c-701a0015549e",
+     "level": 1.08636,
+     "marke": 1.08636,
+     "stop": 1.08682,
+     "ziel": 1.08446,
+     "size": 14200.0
+    },
+    "stop_abstand": 0.00045705041685876276,
+    "atr15": 0.00045705041685876276
+   },
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-01T09:16:53.824420",
-    "action": "none",
+    "zeit": "2026-12-01T09:31:47.804991",
+    "action": "orders",
     "why": [
-     "wartet bis 4:30 New York"
+     "kein Ausbruch bis jetzt, Stop-Orders an 1.09397 und 1.08636"
     ],
-    "bar": null
+    "bar": "2026-12-01 09:15:00"
    },
    "zusammenfassung": {
     "trades": 2,

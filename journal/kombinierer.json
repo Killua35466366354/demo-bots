@@ -40,11 +40,11 @@
  "gruppen": {
   "demo_gruppe": {
    "ohne_grenzen": {
-    "trades": 119,
-    "genommen": 119,
+    "trades": 121,
+    "genommen": 121,
     "verpasst": {},
-    "summe_eur": 196.41,
-    "endstand_eur": 1196.41,
+    "summe_eur": 158.88,
+    "endstand_eur": 1158.88,
     "groesster_rueckgang_eur": 302.17,
     "monate": {
      "2026-11": {
@@ -52,23 +52,23 @@
       "eur": 167.52
      },
      "2026-12": {
-      "trades": 9,
-      "eur": 28.89
+      "trades": 11,
+      "eur": -8.64
      }
     },
-    "schnitt_monat_eur": 98.21,
-    "schnitt_monat_pct": 9.82,
-    "schlechtester_monat_eur": 28.89,
-    "monate_im_minus": 0,
+    "schnitt_monat_eur": 79.44,
+    "schnitt_monat_pct": 7.94,
+    "schlechtester_monat_eur": -8.64,
+    "monate_im_minus": 1,
     "gesamtbremse_seit": null,
     "groesste_margin_eur": 3519.23
    },
    "konto": {
-    "trades": 119,
+    "trades": 121,
     "genommen": 52,
     "verpasst": {
      "hoechstens_offen": 3,
-     "je_markt": 62,
+     "je_markt": 64,
      "tagesstopp": 2
     },
     "summe_eur": -33.16,
@@ -92,10 +92,10 @@
     "groesste_margin_eur": 1868.0
    },
    "konto_weiter": {
-    "trades": 119,
+    "trades": 121,
     "genommen": 73,
     "verpasst": {
-     "je_markt": 40,
+     "je_markt": 42,
      "tagesstopp": 6
     },
     "summe_eur": -37.59,
@@ -119,10 +119,10 @@
     "groesste_margin_eur": 3261.63
    },
    "konto_margin": {
-    "trades": 119,
+    "trades": 121,
     "genommen": 42,
     "verpasst": {
-     "je_markt": 64,
+     "je_markt": 66,
      "margin": 11,
      "tagesstopp": 2
     },
@@ -147,10 +147,10 @@
     "groesste_margin_eur": 287.48
    },
    "konto_margin_50": {
-    "trades": 119,
+    "trades": 121,
     "genommen": 43,
     "verpasst": {
-     "je_markt": 64,
+     "je_markt": 66,
      "margin": 10,
      "tagesstopp": 2
     },
@@ -287,14 +287,14 @@
  "margin_geschaetzt": {
   "demo_gruppe": [
    1,
-   119
+   121
   ],
   "demo_kern": [
    0,
    10
   ]
  },
- "satz": "Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +196 € nach 119 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 52 davon genommen und −33 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 42 Trades und +55 € gewesen.",
+ "satz": "Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +159 € nach 121 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 52 davon genommen und −33 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 42 Trades und +55 € gewesen.",
  "gold_duo": {
   "format": 1,
   "start_utc": "2026-11-25T08:00:00",
@@ -306,9 +306,9 @@
    "mindestens_tage": 61,
    "pf_mindestens": 1.3
   },
-  "trades": 16,
+  "trades": 18,
   "gewonnen": 3,
-  "pf": 0.42,
+  "pf": 0.37,
   "monate": {
    "2026-11": {
     "trades": 14,
@@ -316,9 +316,9 @@
     "pct": -24.6
    },
    "2026-12": {
-    "trades": 2,
-    "eur": 89.2,
-    "pct": 8.9
+    "trades": 4,
+    "eur": 51.82,
+    "pct": 5.2
    }
   },
   "je_bot": {
@@ -327,14 +327,14 @@
     "eur": -92.84
    },
    "pine-k5": {
-    "trades": 14,
-    "eur": -63.9
+    "trades": 16,
+    "eur": -101.28
    }
   },
   "richtung": {
    "kauf": {
-    "trades": 4,
-    "eur": -71.1
+    "trades": 6,
+    "eur": -108.48
    },
    "verkauf": {
     "trades": 12,
@@ -344,7 +344,7 @@
   "beste_tage": [
    [
     "2026-12-01",
-    89.2
+    51.82
    ],
    [
     "2026-11-29",
@@ -352,17 +352,17 @@
    ]
   ],
   "ohne_zwei_beste_tage_eur": -223.04,
-  "offen": 3,
+  "offen": 1,
   "verpasst": {},
-  "summe_eur": -156.74,
-  "endstand_eur": 843.26,
+  "summe_eur": -194.12,
+  "endstand_eur": 805.88,
   "groesster_rueckgang_eur": 269.92,
   "groesste_margin_eur": 739.69,
   "bremse_seit": null,
   "urteil": {
    "status": "sammelt",
-   "text": "16 von 100 Trades, 6 von 61 Tagen"
+   "text": "18 von 100 Trades, 6 von 61 Tagen"
   },
-  "satz": "Das Gold-Duo mit doppeltem Einsatz steht nach 16 Trades und 6 Tagen bei −157 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt."
+  "satz": "Das Gold-Duo mit doppeltem Einsatz steht nach 18 Trades und 6 Tagen bei −194 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt."
  }
 }

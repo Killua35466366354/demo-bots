@@ -7704,7 +7704,7 @@
    "tp3": 3708.89,
    "r_usd": 30.69,
    "teile": [],
-   "ergebnis_r": 0.522,
+   "ergebnis_r": 0.947,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -7719,8 +7719,15 @@
    "tp2": 3672.83,
    "tp3": 3700.84,
    "r_usd": 28.01,
-   "teile": [],
-   "ergebnis_r": 0.572,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3644.82,
+     "zeit": "2026-12-01 06:45:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.025,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -7736,7 +7743,7 @@
    "tp3": null,
    "r_usd": 49.08,
    "teile": [],
-   "ergebnis_r": -0.138,
+   "ergebnis_r": -0.403,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -7752,7 +7759,7 @@
    "tp3": null,
    "r_usd": 30.69,
    "teile": [],
-   "ergebnis_r": 0.522,
+   "ergebnis_r": 0.947,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -7760,13 +7767,13 @@
  },
  "vorhersage": {
   "richtung": 1,
-  "linie": 3620.46,
+  "linie": 3624.27,
   "gerade_gedreht": false,
-  "kerze": "2026-12-01 06:00:00",
-  "kurs": 3632.82,
+  "kerze": "2026-12-01 07:00:00",
+  "kurs": 3645.87,
   "genauer_175": {
    "richtung": 1,
-   "linie": 3622.97,
+   "linie": 3626.68,
    "gerade_gedreht": false
   },
   "grosse_box": 0,
@@ -7826,8 +7833,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-01T06:11:37+00:00",
- "letzte_kerze": "2026-12-01 05:45:00",
+ "stand": "2026-12-01T07:11:32+00:00",
+ "letzte_kerze": "2026-12-01 06:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

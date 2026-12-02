@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-02T13:46:48.665425",
+ "stand_utc": "2026-12-02T14:01:39.827947",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -217,7 +217,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T13:46:48.665425",
+    "zeit": "2026-12-02T14:01:39.827947",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -915,7 +915,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T13:46:48.665425",
+    "zeit": "2026-12-02T14:01:39.827947",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -1204,54 +1204,27 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 977.63,
+   "kontostand": 978.56,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
-   "status": "Stop-Orders liegen",
+   "status": "wartet auf das nächste Signal",
    "offen": null,
-   "orders": {
-    "tag": "2026-12-02",
-    "ph": 1.30918,
-    "pl": 1.30098,
-    "gelegt_utc": "2026-12-02T11:31:39.946490",
-    "bis_utc": "2026-12-02 21:30:00",
-    "lot": 1.0,
-    "currency": "USD",
-    "eur_rate": 1.086935,
-    "konto_kurz": "…4094",
-    "long": {
-     "dealId": "00000000-7839-58d9-049c-a8a80015549e",
-     "level": 1.30931,
-     "marke": 1.30918,
-     "stop": 1.30891,
-     "ziel": 1.31123,
-     "size": 6800.0
-    },
-    "short": {
-     "dealId": "00000000-7839-58e1-049c-a8a80015549e",
-     "level": 1.30098,
-     "marke": 1.30098,
-     "stop": 1.30125,
-     "ziel": 1.29893,
-     "size": 6800.0
-    },
-    "stop_abstand": 0.00027298847938560114,
-    "atr15": 0.0005459769587712023
-   },
+   "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T13:46:48.665425",
+    "zeit": "2026-12-02T14:01:39.827947",
     "action": "none",
     "why": [
-     "Stop-Orders liegen"
-    ]
+     "heute erledigt"
+    ],
+    "bar": null
    },
    "zusammenfassung": {
-    "trades": 3,
+    "trades": 4,
     "treffer_pct": 0.0,
     "pf": 0.0,
-    "summe_pct": -0.083,
-    "pnl_eur": -12.02
+    "summe_pct": -0.104,
+    "pnl_eur": -13.77
    },
    "letzte_trades": [
     {
@@ -1335,6 +1308,36 @@
      "pnl": -3.304,
      "waehrung": "USD",
      "pnl_eur": -3.03,
+     "geschaetzt": false,
+     "rutschen_pips": -0.0,
+     "konto": "…4094",
+     "uebernommen": false,
+     "nachgeholt": false,
+     "einstieg_geschaetzt": false
+    },
+    {
+     "bot": "r6-vortag-gbpusd",
+     "strategie": "vortag_stop_oco",
+     "epic": "GBPUSD",
+     "side": "short",
+     "dealId": null,
+     "tag": "2026-12-02",
+     "einstieg_kerze": "2026-12-02 13:45:00",
+     "signal_bar": null,
+     "size": 6800.0,
+     "entry": 1.30098,
+     "exit": 1.30126,
+     "stop_level": 1.30125,
+     "ziel_level": 1.29893,
+     "notstop": false,
+     "opened_utc": "2026-12-02 13:59:48.205000",
+     "closed_utc": "2026-12-02T14:00:00.163000",
+     "reason": "Stop beim Broker",
+     "pct": -0.0215,
+     "r": -1.037,
+     "pnl": -1.904,
+     "waehrung": "USD",
+     "pnl_eur": -1.75,
      "geschaetzt": false,
      "rutschen_pips": -0.0,
      "konto": "…4094",
@@ -1842,7 +1845,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T13:46:48.665425",
+    "zeit": "2026-12-02T14:01:39.827947",
     "action": "none",
     "why": [
      "heute erledigt"

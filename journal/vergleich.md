@@ -12,20 +12,20 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 6 | Trend-Rücksetzer Dow | labor | 1 | -1,00 | 0,00 | -2,12 | 0,9 Trades, +0,08 R | 1 von 100 Demo-Trades, 27 von 61 Tagen |
 | 7 | Gold nur Long (Teil C) | messung | 1 | -1,01 | 0,00 | -19,16 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
 | 8 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 13 | -2,65 | 0,64 | +0,00 | – | Zwilling: 13 von 40 Trades |
-| 9 | Vortag GBP/USD | behalten | 3 | -3,00 | 0,00 | -12,02 | 5,4 Trades, +0,68 R | 3 von 100 Demo-Trades, 28 von 61 Tagen |
-| 10 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
-| 11 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | 5,5 Trades, +1,76 R | 3 von 100 Demo-Trades, 28 von 61 Tagen |
+| 9 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
+| 10 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | 5,5 Trades, +1,76 R | 3 von 100 Demo-Trades, 28 von 61 Tagen |
+| 11 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | 5,4 Trades, +0,68 R | 4 von 100 Demo-Trades, 28 von 61 Tagen |
 | 12 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
 
-**Kombi (6 Kern-Strategien auf einem Konto):** 10 Trades, -10,16 R, Gewinnfaktor 0,00, Soll bisher 13,6 Trades und +2,85 R. Aufstieg: 10 von 100 Demo-Trades, 28 von 61 Tagen.
+**Kombi (6 Kern-Strategien auf einem Konto):** 11 Trades, -11,20 R, Gewinnfaktor 0,00, Soll bisher 13,6 Trades und +2,85 R. Aufstieg: 11 von 100 Demo-Trades, 28 von 61 Tagen.
 
 | Monat | Kombi-Trades | Summe R | mit 1.000 € bei 1 % |
 |---|---|---|---|
 | 2026-11 | 8 | -8,12 | -81 € |
-| 2026-12 | 2 | -2,04 | -20 € |
+| 2026-12 | 3 | -3,08 | -31 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 124 Trades, +15,12 R, Gewinnfaktor 1,21. Aufstieg: 124 von 100 Demo-Trades, 29 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 125 Trades, +14,08 R, Gewinnfaktor 1,19. Aufstieg: 125 von 100 Demo-Trades, 29 von 61 Tagen.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades

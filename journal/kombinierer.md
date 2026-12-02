@@ -1,6 +1,6 @@
 # Kombinierer, Stand 2026-12-02
 
-Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +176 € nach 126 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 55 davon genommen und −18 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 45 Trades und +93 € gewesen.
+Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +177 € nach 127 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 56 davon genommen und −17 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 45 Trades und +93 € gewesen.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Nur Demokonten, nur Auskunft, kein Bot liest diese Datei.
 
@@ -8,13 +8,13 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 126 von 126 | – | +176 € | −302 € | +88 € (8,8 %) | 3.519 € |
-| Regeln eines echten Kontos | 55 von 126 | schon genug offen 3, Markt schon belegt 65, Tagesstopp 3 | −18 € | −131 € | −9 € (−0,9 %) | 1.868 € |
-| weitere Kontoregeln (nur Vergleich) | 77 von 126 | Markt schon belegt 42, Tagesstopp 7 | −33 € | −142 € | −16 € (−1,6 %) | 3.262 € |
-| Kontoregeln mit Margin-Ampel 30 % | 45 von 126 | Markt schon belegt 67, zu wenig Margin frei 12, Tagesstopp 2 | +93 € | −70 € | +46 € (4,6 %) | 260 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 46 von 126 | Markt schon belegt 67, zu wenig Margin frei 11, Tagesstopp 2 | +96 € | −70 € | +48 € (4,8 %) | 306 € |
+| ohne Grenzen | 127 von 127 | – | +177 € | −302 € | +89 € (8,9 %) | 3.519 € |
+| Regeln eines echten Kontos | 56 von 127 | schon genug offen 3, Markt schon belegt 65, Tagesstopp 3 | −17 € | −131 € | −9 € (−0,9 %) | 2.549 € |
+| weitere Kontoregeln (nur Vergleich) | 78 von 127 | Markt schon belegt 42, Tagesstopp 7 | −32 € | −142 € | −16 € (−1,6 %) | 3.262 € |
+| Kontoregeln mit Margin-Ampel 30 % | 45 von 127 | Markt schon belegt 67, zu wenig Margin frei 13, Tagesstopp 2 | +93 € | −70 € | +46 € (4,6 %) | 260 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 46 von 127 | Markt schon belegt 67, zu wenig Margin frei 12, Tagesstopp 2 | +96 € | −70 € | +48 € (4,8 %) | 306 € |
 
-Bei 1 von 126 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
+Bei 1 von 127 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
 
 ## Kern-Kombi
 
@@ -28,20 +28,20 @@ Bei 1 von 126 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Medi
 
 ## Gold-Duo doppelt (Zählung ohne Order)
 
-Das Gold-Duo mit doppeltem Einsatz steht nach 19 Trades und 7 Tagen bei −182 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt.
+Das Gold-Duo mit doppeltem Einsatz steht nach 20 Trades und 7 Tagen bei −181 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt.
 
 Gold-Bot C/B und Pine-K5 zusammen auf einem gedachten Konto mit 1.000 €, jeder Trade mit der doppelten Größe des Demo-Trades. Gezählt wird ab dem 25.11.2026 um 08.00 Uhr UTC. Ein Trade zählt nur, wenn sein Sicherheitsgeld noch auf das Konto passt. Liegt das Konto 30 % unter seinem Höchststand, ist die Zählung beendet. Die Regeln stehen in suche/VORAB_gold_duo_doppelt.yaml. Nur Demokonten, nur Auskunft, kein Bot liest diese Zahlen.
 
 | Trades gezählt | verpasst | noch offen | Summe | Kontostand | größter Rückgang | größtes Sicherheitsgeld | Gewinnfaktor | Tage | Urteil |
 |---|---|---|---|---|---|---|---|---|---|
-| 19 | – | 1 | −182 € | 818 € | −270 € | 740 € | 0,41 | 7 von 61 | sammelt |
+| 20 | – | 0 | −181 € | 819 € | −270 € | 740 € | 0,41 | 7 von 61 | sammelt |
 
-Stand des Urteils. 19 von 100 Trades, 7 von 61 Tagen.
+Stand des Urteils. 20 von 100 Trades, 7 von 61 Tagen.
 
 | Monat | Trades | Summe | Rendite pro Monat |
 |---|---|---|---|
 | 2026-11 | 14 | −246 € | −24,6 % |
-| 2026-12 | 5 | +64 € | 6,4 % |
+| 2026-12 | 6 | +65 € | 6,5 % |
 
-Auskunft ohne Einfluss auf das Urteil. Ohne die zwei besten Tage läge die Summe bei −246 €. Verkäufe brachten −74 € aus 13 Trades, Käufe −108 € aus 6 Trades. Gold-Bot C/B brachte −93 € aus 2 Trades. Pine-K5 brachte −89 € aus 17 Trades.
+Auskunft ohne Einfluss auf das Urteil. Ohne die zwei besten Tage läge die Summe bei −246 €. Verkäufe brachten −72 € aus 14 Trades, Käufe −108 € aus 6 Trades. Gold-Bot C/B brachte −93 € aus 2 Trades. Pine-K5 brachte −88 € aus 18 Trades.
 

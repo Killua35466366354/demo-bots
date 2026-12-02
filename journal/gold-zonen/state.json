@@ -37,21 +37,29 @@
    ]
   }
  },
- "orders": [
-  {
-   "name": "U2026120120",
-   "d": -1,
-   "linie": 3587.18,
-   "innen": 3615.12,
-   "stop": 3624.83,
-   "ziel": 3210.68,
-   "size": 0.14,
-   "dealId": "00000000-77f7-95e7-049c-701a0015549e",
-   "gelegt_utc": "2026-12-02T03:03:46",
-   "gilt_bis": "2026-12-04T21:45:00"
-  }
- ],
- "trade": null,
+ "orders": [],
+ "trade": {
+  "id": "2026-12-02T03:53",
+  "zone": "U2026120120",
+  "richtung": -1,
+  "linie": 3587.18,
+  "innen": 3615.12,
+  "dealId": "00000000-77f7-f81b-049c-701a0015549e",
+  "size": 0.14,
+  "entry": 3587.23,
+  "stop_plan": 3624.83,
+  "stop": 3624.83,
+  "ziel": 3211.23,
+  "ziel_broker": 3211.23,
+  "r_usd": 37.6,
+  "opened_utc": "2026-12-02T03:53:31",
+  "fuellkerze": "2026-12-02 03:50:00",
+  "bestes": null,
+  "einstand": null,
+  "luecke": false,
+  "ziel_r": 10.0,
+  "gesehen_bis": "2026-12-02T03:53:43"
+ },
  "verbraucht": {
   "U2026110404": {
    "zeit": "2026-11-13T01:18:37",
@@ -72,11 +80,17 @@
   "W2026112620": {
    "zeit": "2026-12-01T00:13:53",
    "grund": "gehandelt"
+  },
+  "U2026120120": {
+   "zeit": "2026-12-02T03:53:43",
+   "grund": "gehandelt"
   }
  },
  "versuche": {},
- "keine_order": [],
- "stand": "2026-12-02T03:03:46",
+ "keine_order": [
+  "ein Trade ist offen"
+ ],
+ "stand": "2026-12-02T03:53:43",
  "letzte_deals": [
   "00000000-7798-f43b-049c-701a0015549e",
   "00000000-76f0-6859-049c-701a0015549e",

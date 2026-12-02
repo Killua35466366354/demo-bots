@@ -4,24 +4,24 @@
  "epic": "US100",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-02T14:43:39",
+ "stand": "2026-12-02T14:48:50",
  "start": "2026-11-10T12:43:38",
  "regel": "Erste 15-Min.-Kerze ab 09:30 Uhr New York: grün Long, rot Short, Einstieg danach, Stop am anderen Ende der Kerze, Ziel 10 R, sonst raus um 16:00 Uhr New York. Nur wenn der Kurs auf der Seite von Jahres-, Quartals-, Monats- und Wochen-Open liegt (Long darüber, Short darunter). 1 R = 5 €.",
  "vorab": "suche/VORAB_scalping_opens.yaml",
  "test": "PF 2,06, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,11, schlägt 99 % der Zufallsläufe",
  "offen": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-01T14:48:42",
-  "tag": "2026-12-01",
+  "zeit": "2026-12-02T14:48:50",
+  "tag": "2026-12-02",
   "action": "none",
-  "why": "Filter: Kurs 27212.5 nicht auf der Long-Seite des quartal-Opens 30441.9",
+  "why": "Kurs schon jenseits des Stops",
   "opens": {
    "jahr": 25259.0,
    "quartal": 30441.9,
    "monat": 27039.6,
    "woche": 26813.6
   },
-  "kurs_filter": 27212.5
+  "kurs_filter": null
  },
  "zusammenfassung": {
   "trades": 1,

@@ -2,9 +2,9 @@
  "bot": "v1-wachsend",
  "name": "V1 mit wachsendem Einsatz",
  "konto": "Account 3",
- "stand": "2026-12-02T11:02:46",
+ "stand": "2026-12-02T16:47:15",
  "start": "2026-11-26T14:32:22",
- "status": "4 Kopien offen, gedachter Kontostand 977.55 € nach 2 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 1033.72 € nach 3 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der 9 Bots von V1 (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch, Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
  "backtest": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
  "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
@@ -24,8 +24,8 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 1000,
- "kontostand_gedacht_eur": 977.55,
- "risiko_naechste_kopie_eur": 19.55,
+ "kontostand_gedacht_eur": 1033.72,
+ "risiko_naechste_kopie_eur": 20.67,
  "hedging": true,
  "offen": [
   {
@@ -53,18 +53,6 @@
    "opened_utc": "2026-12-01T20:03:01"
   },
   {
-   "quelle": "scalp-de40",
-   "epic": "DE40",
-   "richtung": 1,
-   "entry": 25610.4,
-   "stop": 25543.3,
-   "ziel": 26195.6,
-   "size": 0.298,
-   "risiko_eur": 19.55,
-   "margin_eur": 381.57,
-   "opened_utc": "2026-12-02T08:32:13"
-  },
-  {
    "quelle": "welt-ausbruch4h",
    "epic": "UK100",
    "richtung": 1,
@@ -78,11 +66,11 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 2,
-  "summe_r": -1.14,
-  "gewinnfaktor": 0.0,
-  "pf_r": 0.0,
-  "summe_eur": -22.45,
+  "trades": 3,
+  "summe_r": 1.67,
+  "gewinnfaktor": 2.47,
+  "pf_r": 2.47,
+  "summe_eur": 33.72,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": null,
@@ -130,6 +118,27 @@
    "risiko_eur": 19.73,
    "r": -1.0003,
    "eur": -19.75
+  },
+  {
+   "id": "v1-wachsend",
+   "quelle": "scalp-de40",
+   "quelle_deal": "00000000-7816-0127-049c-70190015549e",
+   "dealId": "00000000-7805-d8df-049c-701d0015549e",
+   "epic": "DE40",
+   "richtung": 1,
+   "size": 0.298,
+   "entry": 25610.4,
+   "stop_start": 25543.3,
+   "stop": 25543.3,
+   "ziel": 26195.6,
+   "exit": 25798.9,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-02T08:32:13",
+   "closed_utc": "2026-12-02T16:47:15",
+   "risiko_eur": 19.55,
+   "r": 2.8092,
+   "eur": 56.17
   }
  ]
 }

@@ -6,40 +6,61 @@
  "maerkte": {
   "GRXEUR": {
    "trade": null,
-   "letzte_grenze": "2026-12-02 07:00:00",
+   "letzte_grenze": "2026-12-02 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-02 07:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 25547.2,
+    "grenze": "2026-12-02 11:00:00",
+    "ergebnis": "Kauf-Ausbruch gegen den Tagestrend",
+    "richtung": 1,
+    "schluss": 25670.4,
     "hoch_davor": 25631.7,
-    "tief_davor": 25208.0,
-    "trend": null,
+    "tief_davor": 25216.6,
+    "trend": false,
     "dist": null
    }
   },
   "UKXGBP": {
-   "trade": null,
-   "letzte_grenze": "2026-12-02 07:00:00",
+   "trade": {
+    "id": "UK100 2026-12-02T11:00",
+    "markt": "UKXGBP",
+    "epic": "UK100",
+    "richtung": 1,
+    "grenze": "2026-12-02 11:00:00",
+    "dealId": "00000000-7866-ecad-049c-70750015549e",
+    "size": 0.02,
+    "entry": 10849.5,
+    "stop": 10701.7,
+    "ziel": 10995.3,
+    "dist": 146.750286,
+    "bid_ein": 10848.5,
+    "opened_utc": "2026-12-02T11:01:59",
+    "spaet_min": 2.0,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-16 11:00:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 0.83383
+   },
+   "letzte_grenze": "2026-12-02 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-02 07:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 10794.2,
+    "grenze": "2026-12-02 11:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 10845.9,
     "hoch_davor": 10807.8,
-    "tief_davor": 10608.4,
-    "trend": null,
-    "dist": null
+    "tief_davor": 10616.7,
+    "trend": true,
+    "dist": 146.750286
    }
   },
   "JPXJPY": {
    "trade": null,
-   "letzte_grenze": "2026-12-02 07:00:00",
+   "letzte_grenze": "2026-12-02 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-02 07:00:00",
+    "grenze": "2026-12-02 11:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 60733.5,
+    "schluss": 60863.5,
     "hoch_davor": 61766.2,
     "tief_davor": 57437.9,
     "trend": null,
@@ -48,5 +69,5 @@
    "letzter_schluss": "2026-11-23T11:01:53"
   }
  },
- "stand": "2026-12-02T07:01:59"
+ "stand": "2026-12-02T11:01:59"
 }

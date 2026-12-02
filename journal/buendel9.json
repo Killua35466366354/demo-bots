@@ -2,9 +2,9 @@
  "bot": "buendel9",
  "name": "Bündel ohne Gold (6 Bots)",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-02T08:32:09",
+ "stand": "2026-12-02T11:02:43",
  "start": "2026-11-20T18:03:32",
- "status": "3 Kopien offen, gedachter Kontostand 683.41 € nach 7 fertigen Kopien",
+ "status": "4 Kopien offen, gedachter Kontostand 683.41 € nach 7 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade von 6 Demo-Bots ohne Gold (Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Die Gold-Bots kopiert seit dem 26.11.2026 das Gold-Bündel. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
@@ -68,6 +68,18 @@
    "risiko_eur": 6.98,
    "margin_eur": 129.34,
    "opened_utc": "2026-12-02T08:32:09"
+  },
+  {
+   "quelle": "welt-ausbruch4h",
+   "epic": "UK100",
+   "richtung": 1,
+   "entry": 10853.7,
+   "stop": 10701.7,
+   "ziel": 10995.3,
+   "size": 0.03,
+   "risiko_eur": 5.47,
+   "margin_eur": 19.52,
+   "opened_utc": "2026-12-02T11:02:43"
   }
  ],
  "zusammenfassung": {

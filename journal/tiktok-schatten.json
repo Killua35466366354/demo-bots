@@ -8525,8 +8525,15 @@
    "tp2": null,
    "tp3": null,
    "r_usd": 42.27,
-   "teile": [],
-   "ergebnis_r": 0.339,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3667.32,
+     "zeit": "2026-12-02 13:30:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 0.883,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -8534,13 +8541,13 @@
  },
  "vorhersage": {
   "richtung": 1,
-  "linie": 3627.49,
+  "linie": 3650.77,
   "gerade_gedreht": false,
-  "kerze": "2026-12-02 13:00:00",
-  "kurs": 3639.38,
+  "kerze": "2026-12-02 14:00:00",
+  "kurs": 3659.9,
   "genauer_175": {
    "richtung": 1,
-   "linie": 3629.07,
+   "linie": 3653.0,
    "gerade_gedreht": false
   },
   "grosse_box": 0,
@@ -8600,8 +8607,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-02T13:11:34+00:00",
- "letzte_kerze": "2026-12-02 12:45:00",
+ "stand": "2026-12-02T14:11:25+00:00",
+ "letzte_kerze": "2026-12-02 13:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

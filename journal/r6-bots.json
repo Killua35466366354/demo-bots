@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-02T16:46:45.220186",
+ "stand_utc": "2026-12-02T17:01:42.828948",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -217,7 +217,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T16:46:45.220186",
+    "zeit": "2026-12-02T17:01:42.828948",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -232,7 +232,7 @@
    },
    "letzte_trades": [],
    "zwilling": {
-    "tage": 21,
+    "tage": 22,
     "abweichungen": 0,
     "zusammenfassung": {
      "trades": 0,
@@ -242,25 +242,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-11-25",
-      "strategie": "london_stunde_long",
-      "markt": "GBPUSD",
-      "schatten": false,
-      "schwankung": 1.2059223871851175,
-      "tag_gezaehlt": true,
-      "trades": [],
-      "berechnet_utc": "2026-11-25T17:01:50.341473",
-      "bot_trades": [],
-      "konto": true,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-11-26",
       "strategie": "london_stunde_long",
@@ -340,6 +321,38 @@
       "tag_gezaehlt": true,
       "trades": [],
       "berechnet_utc": "2026-12-01T17:01:42.179591",
+      "bot_trades": [],
+      "konto": true,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-02",
+      "strategie": "london_stunde_long",
+      "markt": "GBPUSD",
+      "schatten": false,
+      "schwankung": 1.0211103192352102,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-02 12:00:00",
+        "side": "long",
+        "einstieg": 1.30307,
+        "pct": -0.1466,
+        "grund": "stop",
+        "ausstieg_kerze": "2026-12-02 13:45:00",
+        "uhrzeit": 720,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.00178
+       }
+      ],
+      "berechnet_utc": "2026-12-02T17:01:42.828948",
       "bot_trades": [],
       "konto": true,
       "vergleich": {
@@ -676,73 +689,16 @@
     }
    ],
    "zwilling": {
-    "tage": 21,
+    "tage": 22,
     "abweichungen": 0,
     "zusammenfassung": {
-     "trades": 18,
-     "treffer_pct": 44.4,
-     "pf": 1.339,
-     "summe_pct": 0.164,
+     "trades": 20,
+     "treffer_pct": 45.0,
+     "pf": 1.33,
+     "summe_pct": 0.196,
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-11-25",
-      "strategie": "noise_band",
-      "markt": "USDJPY",
-      "schatten": false,
-      "schwankung": 0.8514122368620323,
-      "tag_gezaehlt": true,
-      "trades": [
-       {
-        "einstieg_kerze": "2026-11-25 08:30:00",
-        "side": "long",
-        "einstieg": 159.403,
-        "pct": -0.0621,
-        "grund": "zeit",
-        "ausstieg_kerze": "2026-11-25 09:30:00",
-        "uhrzeit": 510,
-        "bedingung": true,
-        "zaehlt": true,
-        "stop_abst": null
-       },
-       {
-        "einstieg_kerze": "2026-11-25 10:00:00",
-        "side": "long",
-        "einstieg": 159.454,
-        "pct": -0.1173,
-        "grund": "zeit",
-        "ausstieg_kerze": "2026-11-25 10:30:00",
-        "uhrzeit": 600,
-        "bedingung": true,
-        "zaehlt": true,
-        "stop_abst": null
-       }
-      ],
-      "berechnet_utc": "2026-11-25T17:01:50.341473",
-      "bot_trades": [
-       {
-        "einstieg_kerze": "2026-11-25 08:30:00",
-        "side": "long",
-        "pct": -0.047,
-        "reason": "Gegensignal (Band/VWAP)"
-       },
-       {
-        "einstieg_kerze": "2026-11-25 10:00:00",
-        "side": "long",
-        "pct": -0.1079,
-        "reason": "Gegensignal (Band/VWAP)"
-       }
-      ],
-      "konto": true,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": -0.1794,
-       "bot_pct": -0.1549
-      }
-     },
      {
       "tag": "2026-11-26",
       "strategie": "noise_band",
@@ -894,6 +850,59 @@
        "zwilling_pct": 0.1992,
        "bot_pct": 0.0
       }
+     },
+     {
+      "tag": "2026-12-02",
+      "strategie": "noise_band",
+      "markt": "USDJPY",
+      "schatten": true,
+      "schwankung": 0.7219523447676941,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-02 08:30:00",
+        "side": "long",
+        "einstieg": 160.966,
+        "pct": 0.141,
+        "grund": "zeit",
+        "ausstieg_kerze": "2026-12-02 13:30:00",
+        "uhrzeit": 510,
+        "bedingung": true,
+        "zaehlt": true,
+        "stop_abst": null
+       },
+       {
+        "einstieg_kerze": "2026-12-02 14:00:00",
+        "side": "long",
+        "einstieg": 161.291,
+        "pct": -0.1091,
+        "grund": "zeit",
+        "ausstieg_kerze": "2026-12-02 14:30:00",
+        "uhrzeit": 840,
+        "bedingung": true,
+        "zaehlt": true,
+        "stop_abst": null
+       }
+      ],
+      "berechnet_utc": "2026-12-02T17:01:42.828948",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": false,
+       "nur_zwilling": [
+        [
+         "2026-12-02 08:30:00",
+         "long"
+        ],
+        [
+         "2026-12-02 14:00:00",
+         "long"
+        ]
+       ],
+       "nur_bot": [],
+       "zwilling_pct": 0.0319,
+       "bot_pct": 0.0
+      }
      }
     ]
    }
@@ -915,7 +924,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T16:46:45.220186",
+    "zeit": "2026-12-02T17:01:42.828948",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -1204,7 +1213,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 983.43,
+   "kontostand": 983.32,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
    "status": "wartet auf das nächste Signal",
@@ -1212,7 +1221,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T16:46:45.220186",
+    "zeit": "2026-12-02T17:01:42.828948",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -1845,7 +1854,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T16:46:45.220186",
+    "zeit": "2026-12-02T17:01:42.828948",
     "action": "none",
     "why": [
      "heute erledigt"

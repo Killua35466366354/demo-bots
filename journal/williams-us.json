@@ -2,10 +2,10 @@
  "bot": "williams-us",
  "name": "Williams %R (US500, US100)",
  "konto": "Account 7",
- "stand": "2026-12-01T21:02:10",
+ "stand": "2026-12-02T21:01:56",
  "start": "2026-11-20T14:18:10",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-01): %R -7.3, kein Kauf (nötig unter -90)",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-02): %R -31.3, kein Kauf (nötig unter -90)",
  "regel": "Williams %R auf US500 und US100 (Fassung williams_us): Schließt Williams %R(2) der Kassa-Sitzung unter -90, kauft der Bot um 16:00 New York. Ausstieg um 16:00 New York am ersten Tag, an dem der Schluss über dem Hoch des Vortags liegt oder %R über -30 schließt, spätestens nach 10 Sitzungen. Notstop 3 Tages-ATR, kein Ziel. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 77 Trades (etwa 2 im Monat), Gewinnfaktor 2,66, mit 1,5-fachen Kosten 2,65, Hälften 2,39 und 3,28, 2026 1,75, 81 % Treffer, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3. US500 4,21 (41 Trades), US100 1,82 (36). Vor 2024 327 Trades, Gewinnfaktor 1,51. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 3,90 € im Monat. Bei 47 von 77 Trades kaufte auch der US500-Rücksetzer. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.",
  "vorab": "suche/VORAB_williams_bot.yaml",
@@ -96,67 +96,67 @@
   }
  ],
  "blick": {
-  "naechste_pruefung_utc": "2026-12-01 21:00:00",
+  "naechste_pruefung_utc": "2026-12-02 21:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-01",
-     "ergebnis": "%R -7.3, kein Kauf (nötig unter -90)",
-     "wr": -7.319224,
-     "schluss": 7409.1,
-     "hoch_vortag": 7372.8,
+     "tag": "2026-12-02",
+     "ergebnis": "%R -31.3, kein Kauf (nötig unter -90)",
+     "wr": -31.331593,
+     "schluss": 7402.8,
+     "hoch_vortag": 7417.4,
      "dist": null,
-     "atr": 173.892857,
+     "atr": 171.335714,
      "sitzungen": null
     },
     "signal": {
      "markt": "SPXUSD",
-     "tag": "2026-12-01",
-     "zeit_utc": "2026-12-01 21:02:10.881946",
+     "tag": "2026-12-02",
+     "zeit_utc": "2026-12-02 21:01:56.673743",
      "kauf": false,
      "raus": false,
      "grund": null,
      "dist": null,
-     "wr": -7.319224,
+     "wr": -31.331593,
      "warten": false,
-     "ergebnis": "%R -7.3, kein Kauf (nötig unter -90)",
-     "tage": 41,
-     "schluss": 7409.1,
-     "hoch_vortag": 7372.8,
-     "atr": 173.892857
+     "ergebnis": "%R -31.3, kein Kauf (nötig unter -90)",
+     "tage": 42,
+     "schluss": 7402.8,
+     "hoch_vortag": 7417.4,
+     "atr": 171.335714
     },
-    "kurs": 7409.2
+    "kurs": 7401.3
    },
    "NSXUSD": {
     "epic": "US100",
     "letzte_pruefung": {
-     "tag": "2026-12-01",
-     "ergebnis": "%R -5.1, kein Kauf (nötig unter -90)",
-     "wr": -5.134576,
-     "schluss": 27534.4,
-     "hoch_vortag": 27192.1,
+     "tag": "2026-12-02",
+     "ergebnis": "%R -42.3, kein Kauf (nötig unter -90)",
+     "wr": -42.266073,
+     "schluss": 27372.4,
+     "hoch_vortag": 27571.6,
      "dist": null,
-     "atr": 980.614286,
+     "atr": 961.585714,
      "sitzungen": null
     },
     "signal": {
      "markt": "NSXUSD",
-     "tag": "2026-12-01",
-     "zeit_utc": "2026-12-01 21:02:10.881946",
+     "tag": "2026-12-02",
+     "zeit_utc": "2026-12-02 21:01:56.673743",
      "kauf": false,
      "raus": false,
      "grund": null,
      "dist": null,
-     "wr": -5.134576,
+     "wr": -42.266073,
      "warten": false,
-     "ergebnis": "%R -5.1, kein Kauf (nötig unter -90)",
-     "tage": 41,
-     "schluss": 27534.4,
-     "hoch_vortag": 27192.1,
-     "atr": 980.614286
+     "ergebnis": "%R -42.3, kein Kauf (nötig unter -90)",
+     "tage": 42,
+     "schluss": 27372.4,
+     "hoch_vortag": 27571.6,
+     "atr": 961.585714
     },
-    "kurs": 27534.0
+    "kurs": 27354.8
    }
   }
  }

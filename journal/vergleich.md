@@ -25,7 +25,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 2 | -2,04 | -20 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 121 Trades, +15,89 R, Gewinnfaktor 1,22. Aufstieg: 121 von 100 Demo-Trades, 29 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 122 Trades, +17,12 R, Gewinnfaktor 1,24. Aufstieg: 122 von 100 Demo-Trades, 29 von 61 Tagen.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades
@@ -50,6 +50,6 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Bündel ohne Gold | Vortag USDJPY | 2026-11-20 | 7 | -2,34 R | 0,55 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 7 von 100 Demo-Trades, 12 von 61 Tagen |
 | Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 1 | -0,13 R | 0,00 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 1 von 100 Demo-Trades, 6 von 61 Tagen |
 | V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 1 | -0,14 R | 0,00 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 1 von 100 Demo-Trades, 6 von 61 Tagen |
-| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 50 | +18,07 R | 1,51 | +88,77 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 50 von 100 Demo-Trades, 22 von 61 Tagen |
+| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 51 | +19,31 R | 1,54 | +94,83 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 51 von 100 Demo-Trades, 22 von 61 Tagen |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

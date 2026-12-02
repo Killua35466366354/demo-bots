@@ -2,9 +2,9 @@
  "bot": "v1-wachsend",
  "name": "V1 mit wachsendem Einsatz",
  "konto": "Account 3",
- "stand": "2026-12-02T04:02:06",
+ "stand": "2026-12-02T08:32:13",
  "start": "2026-11-26T14:32:22",
- "status": "3 Kopien offen, gedachter Kontostand 997.30 € nach 1 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 977.55 € nach 2 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der 9 Bots von V1 (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch, Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
  "backtest": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
  "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
@@ -24,8 +24,8 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 1000,
- "kontostand_gedacht_eur": 997.3,
- "risiko_naechste_kopie_eur": 19.95,
+ "kontostand_gedacht_eur": 977.55,
+ "risiko_naechste_kopie_eur": 19.55,
  "hedging": true,
  "offen": [
   {
@@ -53,24 +53,24 @@
    "opened_utc": "2026-12-01T20:03:01"
   },
   {
-   "quelle": "gold-zonen",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3591.34,
-   "stop": 3624.83,
-   "ziel": 3211.23,
-   "size": 0.64,
-   "risiko_eur": 19.73,
-   "margin_eur": 105.88,
-   "opened_utc": "2026-12-02T04:02:06"
+   "quelle": "scalp-de40",
+   "epic": "DE40",
+   "richtung": 1,
+   "entry": 25610.4,
+   "stop": 25543.3,
+   "ziel": 26195.6,
+   "size": 0.298,
+   "risiko_eur": 19.55,
+   "margin_eur": 381.57,
+   "opened_utc": "2026-12-02T08:32:13"
   }
  ],
  "zusammenfassung": {
-  "trades": 1,
-  "summe_r": -0.14,
+  "trades": 2,
+  "summe_r": -1.14,
   "gewinnfaktor": 0.0,
   "pf_r": 0.0,
-  "summe_eur": -2.7,
+  "summe_eur": -22.45,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": null,
@@ -97,6 +97,27 @@
    "risiko_eur": 19.69,
    "r": -0.1366,
    "eur": -2.7
+  },
+  {
+   "id": "v1-wachsend",
+   "quelle": "gold-zonen",
+   "quelle_deal": "00000000-77f7-f81b-049c-701a0015549e",
+   "dealId": "00000000-7804-8267-049c-701d0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.64,
+   "entry": 3591.34,
+   "stop_start": 3624.83,
+   "stop": 3624.83,
+   "ziel": 3211.23,
+   "exit": 3624.84,
+   "grund": "Stop",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-02T04:02:06",
+   "closed_utc": "2026-12-02T08:32:13",
+   "risiko_eur": 19.73,
+   "r": -1.0003,
+   "eur": -19.75
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-02T11:16:42.542027",
+ "stand_utc": "2026-12-02T11:31:39.946490",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -217,7 +217,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T11:16:42.542027",
+    "zeit": "2026-12-02T11:31:39.946490",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -915,7 +915,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T11:16:42.542027",
+    "zeit": "2026-12-02T11:31:39.946490",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -1204,20 +1204,48 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 972.76,
+   "kontostand": 972.57,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
-   "status": "Fehler: POST /workingorders -> 400: {\"errorCode\":\"error.invalid.stoploss.minvalue: 1.30124\"}",
+   "status": "Stop-Orders liegen",
    "offen": null,
-   "orders": null,
+   "orders": {
+    "tag": "2026-12-02",
+    "ph": 1.30918,
+    "pl": 1.30098,
+    "gelegt_utc": "2026-12-02T11:31:39.946490",
+    "bis_utc": "2026-12-02 21:30:00",
+    "lot": 1.0,
+    "currency": "USD",
+    "eur_rate": 1.086935,
+    "konto_kurz": "…4094",
+    "long": {
+     "dealId": "00000000-7839-58d9-049c-a8a80015549e",
+     "level": 1.30931,
+     "marke": 1.30918,
+     "stop": 1.30891,
+     "ziel": 1.31123,
+     "size": 6800.0
+    },
+    "short": {
+     "dealId": "00000000-7839-58e1-049c-a8a80015549e",
+     "level": 1.30098,
+     "marke": 1.30098,
+     "stop": 1.30125,
+     "ziel": 1.29893,
+     "size": 6800.0
+    },
+    "stop_abstand": 0.00027298847938560114,
+    "atr15": 0.0005459769587712023
+   },
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T11:16:42.542027",
+    "zeit": "2026-12-02T11:31:39.946490",
     "action": "orders",
     "why": [
      "kein Ausbruch bis jetzt, Stop-Orders an 1.30918 und 1.30098"
     ],
-    "bar": "2026-12-02 11:00:00"
+    "bar": "2026-12-02 11:15:00"
    },
    "zusammenfassung": {
     "trades": 3,
@@ -1815,7 +1843,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-02T11:16:42.542027",
+    "zeit": "2026-12-02T11:31:39.946490",
     "action": "none",
     "why": [
      "heute erledigt"

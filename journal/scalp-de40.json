@@ -4,23 +4,12 @@
  "epic": "DE40",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-02T16:23:42",
+ "stand": "2026-12-02T16:33:40",
  "start": "2026-11-10T12:43:38",
  "regel": "Erste 15-Min.-Kerze ab 09:00 Uhr Berlin: grün Long, rot Short, Einstieg danach, Stop am anderen Ende der Kerze, Ziel 10 R, sonst raus um 17:30 Uhr Berlin. Nur wenn der Kurs auf der Seite von Jahres-, Quartals-, Monats- und Wochen-Open liegt (Long darüber, Short darunter). 1 R = 5 €.",
  "vorab": "suche/VORAB_scalping_opens.yaml",
  "test": "PF 1,63, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,13, schlägt 90,5 % der Zufallsläufe",
- "offen": {
-  "dealId": "00000000-7816-0127-049c-70190015549e",
-  "richtung": 1,
-  "size": 0.084,
-  "entry": 25601.1,
-  "stop": 25543.3,
-  "ziel": 26195.59999999999,
-  "dist": 57.8,
-  "opened_utc": "2026-12-02T08:18:36",
-  "aus_utc": "2026-12-02T16:30:00",
-  "tag": "2026-12-02"
- },
+ "offen": null,
  "letzte_entscheidung": {
   "zeit": "2026-12-02T08:18:36",
   "tag": "2026-12-02",
@@ -35,11 +24,11 @@
   "kurs_filter": 25594.3
  },
  "zusammenfassung": {
-  "trades": 4,
-  "pf_r": 0.1,
-  "summe_r": -2.728,
-  "summe_pct": -0.8687,
-  "summe_eur": -13.35,
+  "trades": 5,
+  "pf_r": 1.26,
+  "summe_r": 0.789,
+  "summe_pct": -0.0746,
+  "summe_eur": 3.73,
   "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades"
  },
  "letzte_trades": [
@@ -114,6 +103,24 @@
    "r": -1.029,
    "pct": -0.277,
    "pnl_eur": -5.1
+  },
+  {
+   "dealId": "00000000-7816-0127-049c-70190015549e",
+   "richtung": 1,
+   "size": 0.084,
+   "entry": 25601.1,
+   "stop": 25543.3,
+   "ziel": 26195.59999999999,
+   "dist": 57.8,
+   "opened_utc": "2026-12-02T08:18:36",
+   "aus_utc": "2026-12-02T16:30:00",
+   "tag": "2026-12-02",
+   "exit": 25804.4,
+   "quelle": "Zeit",
+   "closed_utc": "2026-12-02T16:33:40",
+   "r": 3.517,
+   "pct": 0.7941,
+   "pnl_eur": 17.08
   }
  ]
 }

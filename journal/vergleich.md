@@ -25,7 +25,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 3 | -3,08 | -31 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 128 Trades, +19,20 R, Gewinnfaktor 1,26. Aufstieg: 128 von 100 Demo-Trades, 30 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 129 Trades, +18,18 R, Gewinnfaktor 1,24. Aufstieg: 129 von 100 Demo-Trades, 30 von 61 Tagen.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades
@@ -35,7 +35,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Bot | Konto | seit | Demo-Trades | Summe | Gewinnfaktor | Demo-€ | Urteil laut Bot | Regeldatei | Aufstieg |
 |---|---|---|---|---|---|---|---|---|---|
 | Nasdaq Eröffnungskerze | Account 1 | 2026-11-10 | 1 | -1,01 R | 0,00 | -5,05 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 1 von 100 Demo-Trades, 23 von 61 Tagen |
-| DAX Eröffnungskerze | Account 1 | 2026-11-10 | 5 | +0,79 R | 1,26 | +3,73 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 5 von 100 Demo-Trades, 23 von 61 Tagen |
+| DAX Eröffnungskerze | Account 1 | 2026-11-10 | 6 | -0,22 R | 0,95 | -1,30 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 6 von 100 Demo-Trades, 23 von 61 Tagen |
 | Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 5 | -0,55 % | 0,06 | -0,17 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 5 von 100 Demo-Trades, 23 von 61 Tagen |
 | Gold-Staffel | Account 1 | 2026-11-10 | 5 | -0,69 R | 0,62 | -15,21 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 5 von 100 Demo-Trades, 23 von 61 Tagen |
 | Gold Groß-Box | Account 6 | 2026-11-10 | 21 | +5,71 R | 1,52 | +22,72 | läuft (21 von 40 Trades) | suche/VORAB_gold_grossbox.yaml | 21 von 100 Demo-Trades, 23 von 61 Tagen |

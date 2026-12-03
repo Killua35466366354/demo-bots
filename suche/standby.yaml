@@ -1,0 +1,30 @@
+# Demo-Bots im Standby (Regel suche/VORAB_standby.yaml, Code suche/standby.py, tests/test_standby.py).
+# Ein Bot im Standby öffnet nichts Neues, führt eine offene Position nach seinen Regeln zu Ende und behält sein Konto.
+# Einträge kommen und gehen nur per PR, den Kiron merged. Jeder Eintrag braucht "seit" und einen Grund, der mit
+# "Kirons Wort vom TT.MM.JJJJ" beginnt (tests/test_eine_woche.py, tests/test_standby.py).
+#
+# Kirons Wort vom 03.12.2026 13:08 UTC (Projekt-Chat): "halte die die zu viel minus machen auf standby so das sie aktive
+# werden sobald der weltmarkt voerharsage super komtee manager bescheit sagt,.... aus guten gründen".
+# Auswahl am 03.12.2026 (journal/vergleich.json vom 03.12.2026): alle Bots ohne Gold mit einer Summe seit Start von -2 R
+# oder weniger. Das sind diese vier, zusammen -61,63 Euro Spielgeld. Die anderen Bots ohne Gold liegen zusammen bei
+# +31,34 Euro (Modell Indizes +18,36, VIX-Sprung +8,87, Bollinger Krypto +8,36, Williams +4,37, 4-Std.-Ausbruch DAX,
+# FTSE, Nikkei +0,02, die drei Scalper -6,52, Dow-Rücksetzer -2,12) und handeln weiter. Die Rücksetzer US500 und US100,
+# das Noise-Band Nasdaq und London GBP/USD hatten noch keinen Demo-Trade.
+
+standby:
+  r6-vortag-gbpusd:
+    seit: "2026-12-03"
+    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby"
+    zahlen: "4 Demo-Trades, alle am Stop, -4,04 R, -13,77 Euro (Kern-Bot, Test bestanden)"
+  r6-vortag-eurusd:
+    seit: "2026-12-03"
+    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby"
+    zahlen: "3 Demo-Trades, alle am Stop, -3,08 R, -12,13 Euro (Kern-Bot, Test bestanden)"
+  r6-vortag-eurusd-1atr:
+    seit: "2026-12-03"
+    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby"
+    zahlen: "3 Demo-Trades, alle am Stop, -3,00 R, -22,11 Euro (Mess-Bot zu Vortag EUR/USD)"
+  krypto-ausbruch4h:
+    seit: "2026-12-03"
+    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby"
+    zahlen: "5 Demo-Trades, Gewinnfaktor 0,02, -2,76 R, -13,62 Euro (Test nicht bestanden)"

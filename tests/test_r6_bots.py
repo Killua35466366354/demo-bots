@@ -2,12 +2,23 @@
 einem nachgebauten Broker (suche/r6_bots.py). Ohne Netz."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from suche import r6_bots as rb
 from suche import r6_regeln as rg
 from suche import r6_zwilling as zw
 
 NY, LON = "America/New_York", "Europe/London"
+
+
+_ECHTER_STANDBY = rb.standby.grund
+
+
+@pytest.fixture(autouse=True)
+def _ohne_standby(monkeypatch):
+    """Die erfundene Welt hier hat keinen Bot im Standby (suche/standby.yaml gilt nur für den echten Lauf). Den Standby
+    prüfen die Tests am Ende dieser Datei mit einer eigenen Liste."""
+    monkeypatch.setattr(rb.standby, "grund", lambda bot_id, datei=None: None)
 
 
 def utc(datum: str, hhmm: str, tz: str) -> pd.Timestamp:
@@ -1015,3 +1026,68 @@ def test_cockpit_fasst_zusammen():
     zwl = [{"strategie": "vortag_stop_oco", "markt": "EURUSD", "trades": [{"pct": 0.1, "zaehlt": True}]}]
     c = rb.cockpit({"bots": {}}, trades, zwl)
     assert c["bots"][0]["zusammenfassung"]["pf"] == 2.0 and c["schatten"][0]["zusammenfassung"]["trades"] == 1
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Standby (Kirons Wort vom 03.12.2026, suche/VORAB_standby.yaml, suche/standby.yaml)
+
+def standby_liste(monkeypatch, tmp_path, *bots):
+    """Eine eigene Standby-Liste für den Test; der Bot-Code liest sie wie die echte."""
+    datei = tmp_path / "standby.yaml"
+    datei.write_text("standby:\n" + "".join(
+        f'  {b}:\n    seit: "2026-12-03"\n    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: Test"\n' for b in bots),
+        encoding="utf-8")
+    monkeypatch.setattr(rb.standby, "grund", lambda bot_id, datei_=None: _ECHTER_STANDBY(bot_id, datei))
+
+
+def test_vortag_bot_im_standby_loescht_liegende_orders_legt_keine_neuen_und_behaelt_sein_konto(monkeypatch, tmp_path):
+    ohne_zwilling(monkeypatch)
+    standby_liste(monkeypatch, tmp_path, "r6-vortag-eurusd")
+    fb = FakeBroker(namen={HAUPT: "Account", "3678": "Account 4"})
+    fb.wo["3678"] = [{"dealId": "W1", "epic": "EURUSD", "direction": "BUY", "orderLevel": 1.0836},
+                     {"dealId": "W2", "epic": "EURUSD", "direction": "SELL", "orderLevel": 1.0764}]
+    st0 = {"bots": {"r6-vortag-eurusd": {"orders": {"tag": "2026-11-04", "long": {"dealId": "W1"},
+                                                    "short": {"dealId": "W2"}}}}}
+    f = 1.08 / 150.0
+    monkeypatch.setattr(rb, "kerzen", lambda c, e, r, n, t: (vt_bars(t - pd.Timedelta(minutes=1)) * f,
+                                                              pd.Series(dtype=float)))
+    kont = {"haupt": HAUPT, "zuordnung": {"r6-vortag-eurusd": "3678"}}
+    st, neu, log, _ = rb.run(fb, st0, kont, utc("2026-11-04", "04:31", NY))
+    assert {r[2] for r in fb.requests if r[1] == "DELETE"} == {"/workingorders/W1", "/workingorders/W2"}
+    assert not [r for r in fb.requests if r[1] == "POST"] and neu == []
+    assert kont["zuordnung"] == {"r6-vortag-eurusd": "3678"} and "frei" not in kont      # das Konto bleibt beim Bot
+    s = st["bots"]["r6-vortag-eurusd"]
+    assert s["status"].startswith("Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026") and s["orders"] is None
+    assert [e["event"] for e in log if e.get("bot") == "r6-vortag-eurusd"] == ["Standby", "Stop-Orders gelöscht (Standby)"]
+    # Nächster Lauf zur Zeit der Orders: wieder nichts, und "Standby" steht nur einmal im Log.
+    n = len(fb.requests)
+    st, _, log, _ = rb.run(fb, st, kont, utc("2026-11-05", "04:31", NY))
+    assert not [r for r in fb.requests[n:] if r[1] in ("POST", "DELETE")]
+    assert not [e for e in log if e.get("bot") == "r6-vortag-eurusd"]
+    # Aus dem Standby (PR mit Kirons Wort): Der Bot legt am selben Tag wieder Stop-Orders.
+    monkeypatch.setattr(rb.standby, "grund", lambda bot_id, datei_=None: None)
+    st, _, log, _ = rb.run(fb, st, kont, utc("2026-11-05", "04:46", NY))
+    assert [e["event"] for e in log if e.get("bot") == "r6-vortag-eurusd"][0] == "Standby beendet"
+    assert st["bots"]["r6-vortag-eurusd"]["standby"] is None
+
+
+def test_vortag_bot_im_standby_fuehrt_offene_position_nach_seinen_regeln_zu_ende(monkeypatch, tmp_path):
+    ohne_zwilling(monkeypatch)
+    standby_liste(monkeypatch, tmp_path, "r6-vortag-gbpusd")
+    fb = FakeBroker(namen={HAUPT: "Account", GB: "Vortag USDJPY"})
+    fb.pos[GB] = [{"market": {"epic": "GBPUSD"}, "position": {"dealId": "POS1", "direction": "BUY", "size": 1000,
+                                                             "level": 1.2712, "createdDateUTC": "2026-11-04T11:07:12"}}]
+    op = {"dealId": "POS1", "side": 1, "tag": "2026-11-04", "signal_bar": None, "einstieg_kerze": "2026-11-04 11:00:00",
+          "entry": 1.2712, "stop_level": 1.2690, "ziel_level": 1.2750, "size": 1000, "lot": 1, "currency": "USD",
+          "eur_rate": 1.08, "opened_utc": "2026-11-04 11:07:12", "konto_kurz": "…4094"}
+    monkeypatch.setattr(rb, "kerzen", gbp_kerzen)
+    kont = {"haupt": HAUPT, "zuordnung": {"r6-vortag-gbpusd": GB}}
+    st, neu, _, _ = rb.run(fb, {"bots": {"r6-vortag-gbpusd": {"open": op}}}, kont, utc("2026-11-04", "10:01", NY))
+    assert neu == [] and not [r for r in fb.requests if r[1] == "POST"]
+    assert st["bots"]["r6-vortag-gbpusd"]["status"].endswith("; Position läuft noch zu Ende")
+    st, neu, _, _ = rb.run(fb, st, kont, utc("2026-11-04", "16:46", NY))
+    assert (GB, "POS1") in fb.closed and len(neu) == 1 and neu[0]["bot"] == "r6-vortag-gbpusd"
+    assert kont["zuordnung"] == {"r6-vortag-gbpusd": GB}                                  # kein Wechsel, kein freies Konto
+    assert not [r for r in fb.requests if r[1] == "POST"]
+    assert st["bots"]["r6-vortag-gbpusd"]["status"].startswith("Standby seit")
+

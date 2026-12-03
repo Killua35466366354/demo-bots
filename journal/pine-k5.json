@@ -3,69 +3,20 @@
  "name": "Pine-Gold Hand auf Account 5 (Kirons Long A und Short B auf 5 Min., Long und Short gleichzeitig, Kiron geht selbst raus)",
  "konto": "…9086",
  "konto_name": "Account 5",
- "stand": "2026-12-02T23:58:35",
+ "stand": "2026-12-03T00:03:31",
  "start": "2026-11-10T09:28:32",
  "regel": "Kirons Pine A (Long) und B (Short) auf 5-Min.-Gold-Kerzen, Standardwerte, Einstiege 7 bis 20 Uhr UTC, 1 R = 3 x ATR(14), 5 € je R, höchstens 4 Goldpositionen, Long und Short gleichzeitig erlaubt (Hedging). Gold-Prüfer: keine Einstiege 60 Min. vor bis 30 Min. nach wichtigen US-Terminen (keine Sperre nach Kurssprüngen), nichts gegen den Hintergrund (Tag über SMA 50 und 4 Std. über EMA 50). Ohne Stop und Ziel, Kiron geht selbst raus. Trade-Abfänger (seit 10.11.2026): die ersten 4 Std. nichts, danach Stop 0,5 R hinter dem besten Kurs, nur nachgezogen (raus am nächsten Hoch bzw. Tief). Hinweis beim Pine-Ausstiegssignal.",
  "vorab": "suche/VORAB_pine5m_abfang4h.yaml",
  "test": "nicht bestanden (Gewinnfaktor 1,09 mit Hedging, Termin-Pause und Hintergrund, Kontrolle 2022-24 0,76)",
- "offen": [
-  {
-   "dealId": "00000000-782e-27c8-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.56,
-   "entry": 3661.41,
-   "dist": 9.57,
-   "einstieg_kerze": "2026-12-02 19:35:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-02T19:43:31",
-   "nachzieh": {
-    "seit": "2026-12-02T23:48:33",
-    "bestes": 3642.48,
-    "stop_seit": "2026-12-02T23:58:35"
-   },
-   "abfang": {
-    "zeit": "2026-12-02T23:48:33",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3647.26,
-   "ziel": null,
-   "hinweis": "2026-12-02T23:58:35"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 52,
-  "pf_r": 1.544,
-  "summe_r": 19.43,
-  "summe_eur": 95.42,
+  "trades": 53,
+  "pf_r": 1.585,
+  "summe_r": 20.9,
+  "summe_eur": 102.71,
   "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades"
  },
  "letzte_trades": [
-  {
-   "dealId": "00000000-773e-fac0-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.34,
-   "entry": 3635.25,
-   "dist": 15.78,
-   "einstieg_kerze": "2026-11-27 17:35:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-11-27T17:43:27",
-   "nachzieh": {
-    "seit": "2026-11-27T21:48:28",
-    "bestes": 3654.72,
-    "stop_seit": "2026-11-27T21:48:28"
-   },
-   "abfang": {
-    "zeit": "2026-11-27T21:48:28",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3662.61,
-   "ziel": null,
-   "exit": 3662.69,
-   "quelle": "SL",
-   "closed_utc": "2026-11-29T23:08:37",
-   "r": -1.739,
-   "pnl_eur": -8.53
-  },
   {
    "dealId": "00000000-773f-0392-049c-701f0015549e",
    "richtung": -1,
@@ -306,6 +257,33 @@
    "closed_utc": "2026-12-02T19:08:34",
    "r": 0.121,
    "pnl_eur": 0.59
+  },
+  {
+   "dealId": "00000000-782e-27c8-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.56,
+   "entry": 3661.41,
+   "dist": 9.57,
+   "einstieg_kerze": "2026-12-02 19:35:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-02T19:43:31",
+   "nachzieh": {
+    "seit": "2026-12-02T23:48:33",
+    "bestes": 3642.48,
+    "stop_seit": "2026-12-02T23:58:35"
+   },
+   "abfang": {
+    "zeit": "2026-12-02T23:48:33",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3647.26,
+   "ziel": null,
+   "hinweis": "2026-12-02T23:58:35",
+   "exit": 3647.3,
+   "quelle": "SL",
+   "closed_utc": "2026-12-03T00:03:31",
+   "r": 1.474,
+   "pnl_eur": 7.29
   }
  ]
 }

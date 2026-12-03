@@ -2,9 +2,9 @@
  "bot": "gold-buendel",
  "name": "Gold-Bündel aus 3 Bots",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-02T08:32:12",
+ "stand": "2026-12-03T07:17:04",
  "start": "2026-11-26T10:47:13",
- "status": "0 Kopien offen, gedachter Kontostand 692.29 € nach 2 fertigen Kopien",
+ "status": "1 Kopie offen, gedachter Kontostand 692.29 € nach 2 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der drei Gold-Bots (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
@@ -21,7 +21,20 @@
  "kontostand_gedacht_eur": 692.29,
  "risiko_naechste_kopie_eur": 7.0,
  "hedging": true,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "gold-zonen",
+   "epic": "GOLD",
+   "richtung": 1,
+   "entry": 3669.23,
+   "stop": 3643.5,
+   "ziel": 3865.3,
+   "size": 0.29,
+   "risiko_eur": 6.89,
+   "margin_eur": 49.16,
+   "opened_utc": "2026-12-03T07:17:04"
+  }
+ ],
  "zusammenfassung": {
   "trades": 2,
   "summe_r": -1.13,

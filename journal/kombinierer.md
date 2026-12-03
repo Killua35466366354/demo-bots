@@ -34,7 +34,7 @@ Gold-Bot C/B und Pine-K5 zusammen auf einem gedachten Konto mit 1.000 €, jeder
 
 | Trades gezählt | verpasst | noch offen | Summe | Kontostand | größter Rückgang | größtes Sicherheitsgeld | Gewinnfaktor | Tage | Urteil |
 |---|---|---|---|---|---|---|---|---|---|
-| 21 | – | 0 | −166 € | 834 € | −270 € | 740 € | 0,46 | 8 von 61 | sammelt |
+| 21 | – | 1 | −166 € | 834 € | −270 € | 740 € | 0,46 | 8 von 61 | sammelt |
 
 Stand des Urteils. 21 von 100 Trades, 8 von 61 Tagen.
 

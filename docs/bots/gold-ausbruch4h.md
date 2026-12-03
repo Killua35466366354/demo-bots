@@ -1,0 +1,11 @@
+# Gold 4-Std.-Ausbruch
+
+- `gold/ausbruch4h_bot.py`, Regeln `suche/VORAB_gold_ausbruch4h_bot.yaml` (versiegelt am 11.11.2026). Der nächste
+  Kandidat der Gold-Matrix (`ausbruch.4h.trend_hoch.swing_4h.zeit_4h`) auf Account 4, den er mit dem Kern-Bot Vortag
+  EUR/USD teilt. Der Test ist knapp nicht bestanden (`suche/ergebnis_gold_matrix.md`). Der Bot läuft als Vorwärtstest
+  auf Kirons Wahl vom 11.11.2026, Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt nur +0,15 R.
+- Signal, Tagestrend, Sperre und Stop-Abstand rechnen die Funktionen des Tests (`suche/gold_matrix.py`). Alle Zahlen
+  der Regel kommen aus den versiegelten Dateien der Gold-Matrix. `tests/test_ausbruch4h_bot.py` und
+  `python -m suche.gold_ausbruch4h_gegenprobe <Datenordner>` prüfen, dass Bot und Test dieselben Einstiege, Stops und
+  Ausstiege sehen.
+- Höchstens ein Trade. Jede 4-Std.-Kerze bekommt höchstens eine Order, eine gescheiterte Order wird nie wiederholt.

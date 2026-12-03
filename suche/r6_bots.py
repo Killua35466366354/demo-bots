@@ -62,6 +62,7 @@ import numpy as np
 import pandas as pd
 
 from suche import r6_regeln as rg
+from suche import standby
 
 ROOT = Path(__file__).resolve().parents[1]
 JDIR = ROOT / "journal" / "r6-bots"
@@ -978,6 +979,17 @@ def _nach_ende(st: dict) -> str:
     return f"; Konto an {st['uebergeben_an']} übergeben" if st["uebergeben_an"] else "; Konto freigegeben"
 
 
+def stop_orders_loeschen(lauf: Lauf, bot: Bot, st: dict, warum: str) -> None:
+    """Liegende Stop-Orders der Vortags-Regel, die noch nichts eröffnet haben, löschen (beendeter Bot oder Standby)."""
+    orders = st.get("orders")
+    if orders and not st.get("open"):
+        for s in ("long", "short"):
+            if orders.get(s) and lauf.send:
+                loesche_order(lauf.client, orders[s]["dealId"])
+        st["orders"] = None
+        lauf.ereignis(bot, f"Stop-Orders gelöscht ({warum})")
+
+
 def beenden(lauf: Lauf, bot: Bot, st: dict, ende: dict, state: dict) -> None:
     """Ein beendeter oder abgelöster Bot (ende_fuer): nichts Neues; noch liegende Stop-Orders löschen; eine offene
     Position nach seinen Regeln zu Ende führen (Vortag: Stop, Ziel oder 16:46 New York; London: Stop, Ziel oder 17 Uhr
@@ -993,13 +1005,7 @@ def beenden(lauf: Lauf, bot: Bot, st: dict, ende: dict, state: dict) -> None:
     lauf.positionen(aid)
     if bot.strategie == "vortag_stop_oco":
         lauf_vortag(lauf, bot, st, aid, q, neu=False)
-        orders = st.get("orders")
-        if orders and not st.get("open"):                      # noch nicht ausgelöst: nicht mehr nötig
-            for s in ("long", "short"):
-                if orders.get(s) and lauf.send:
-                    loesche_order(lauf.client, orders[s]["dealId"])
-            st["orders"] = None
-            lauf.ereignis(bot, "Stop-Orders gelöscht (Bot beendet)")
+        stop_orders_loeschen(lauf, bot, st, "Bot beendet")      # noch nicht ausgelöst: nicht mehr nötig
     else:
         lauf_markt(lauf, bot, st, state, aid, q, neu=False)
     if st.get("open") or st.get("orders") or not lauf.send:
@@ -1110,11 +1116,21 @@ def run(client, state: dict, kont: dict, now, send_orders: bool = True,
                     else:
                         lauf.ereignis(bot, "keine anderen Märkte mehr auf dem Konto")
                     st["fremd"] = fremd
+                # Standby (Kirons Wort vom 03.12.2026, suche/VORAB_standby.yaml): nichts Neues, liegende Stop-Orders weg,
+                # eine offene Position läuft nach den Regeln zu Ende, das Konto bleibt beim Bot.
+                sb = standby.grund(bot.bot_id)
+                if sb != st.get("standby"):
+                    lauf.ereignis(bot, "Standby" if sb else "Standby beendet", grund=sb or st.get("standby"))
+                st["standby"] = sb
                 if bot.strategie == "vortag_stop_oco":
-                    lauf_vortag(lauf, bot, st, aid, q)
+                    lauf_vortag(lauf, bot, st, aid, q, neu=sb is None)
+                    if sb:
+                        stop_orders_loeschen(lauf, bot, st, "Standby")
                 else:
-                    lauf_markt(lauf, bot, st, state, aid, q)
-                if st.get("open"):
+                    lauf_markt(lauf, bot, st, state, aid, q, neu=sb is None)
+                if sb:
+                    st["status"] = sb + ("; Position läuft noch zu Ende" if st.get("open") else "")
+                elif st.get("open"):
                     st["status"] = "Position offen"
                 elif st.get("orders"):
                     st["status"] = "Stop-Orders liegen"

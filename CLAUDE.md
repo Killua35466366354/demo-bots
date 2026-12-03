@@ -110,6 +110,20 @@ Gruppen (Stand 11.11.2026, 20 Bots):
   `buendel9`, der seitdem nur noch die sechs anderen kopiert (Kirons Wahl "Zwei Bündel auf einem Konto"). Dazu
   `v1-wachsend`, V1 mit wachsendem Einsatz auf Account 3 neben dem Bollinger-Bot Krypto. Er kopiert alle 9 Bots von V1
   mit 2 % des eigenen gedachten Kontostands (Kirons Wahl "Eigener Demo-Bot auf Account 3").
+- **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
+  Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start.
+
+## Standby
+
+- Liste `suche/standby.yaml`, Regel `suche/VORAB_standby.yaml` (versiegelt am 03.12.2026), Helfer `suche/standby.py`.
+  Ein Bot im Standby öffnet nichts Neues, löscht liegende Stop-Orders, führt eine offene Position nach seinen Regeln zu
+  Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
+  fragt, etwas Neues.
+- Den Standby kennen nur `suche/r6_bots.py` (Vortag, London, Noise) und `suche/krypto4h_bot.py`. Ein anderer Bot
+  braucht erst Code dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
+- Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
+  versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
+  Bot auf Daten geprüft ist. Kein Programm nimmt einen Bot von selbst heraus.
 
 ## Gold-Bot C/B
 

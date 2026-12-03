@@ -1,0 +1,55 @@
+# Standby für Demo-Bots mit zu viel Minus (suche/standby.py, Liste suche/standby.yaml, tests/test_standby.py).
+# Nur Capital.com-DEMO, nie echtes Geld.
+#
+# Kirons Wort vom 03.12.2026 13:08 UTC (Projekt-Chat), nach der Zahl "Alle Bots zusammen seit November auf 1.000 €
+# etwa +182 €, ohne die Gold-Bots -54 €": "dann entferne die anderen und tue nur noch "gold traden" oder halte die die
+# zu viel minus machen auf standby so das sie aktive werden sobald der weltmarkt voerharsage super komtee manager
+# bescheit sagt,.... aus guten gründen,...."
+# Auftrag des Koordinators vom 03.12.2026 13:08 UTC: Wieder-Einschalten per Weltvorhersage nur als vorab versiegelte
+# Regel, nicht frei.
+#
+# Festgelegt am 03.12.2026, bevor ein Bot im Standby stand. Prüfsumme im Protokoll journal/strategie-suche-protokoll.md.
+# Diese Datei wird nie geändert. Eine neue Regel bekommt eine neue Datei.
+
+format: 1
+standby:
+  liste: >-
+    suche/standby.yaml. Ein Bot kommt nur per PR hinein oder hinaus, den Kiron merged. Jeder Eintrag nennt "seit",
+    einen Grund, der mit "Kirons Wort vom TT.MM.JJJJ" beginnt, und die Zahlen, nach denen er ausgewählt wurde. Kein
+    Programm setzt einen Bot von selbst in den Standby oder nimmt ihn heraus.
+  bedeutet: >-
+    Der Bot öffnet keinen neuen Trade und legt keine neue Order. Liegende Stop-Orders, die noch nichts eröffnet haben,
+    löscht er. Eine offene Position führt er nach seinen Regeln zu Ende (Stop, Ziel, Zeit-Ausstieg). Sein Konto bleibt
+    ihm (journal/konten.json "zuordnung" ändert sich nicht), Mitnutzer handeln dort weiter. Seine Regel und seine
+    VORAB-Datei bleiben unverändert. Seine bisherigen Demo-Trades zählen weiter, wo sie heute zählen (Kern-Kombi und
+    feste Gruppe nach suche/VORAB_aufstieg_alle.yaml, journal/vergleich.json). Signale, die er im Standby auslässt,
+    schreibt er, wo sein Code sie ohnehin sieht, als "Einstieg ausgelassen" ins Log.
+  liste_nicht_lesbar: Jeder Bot, der fragt, gilt als im Standby. Lieber nichts Neues als ein Trade gegen Kirons Wort.
+  auswahl_03_12_2026: >-
+    Alle Bots ohne Gold mit einer Summe seit Start von -2 R oder weniger nach journal/vergleich.json vom 03.12.2026.
+    Diese Schwelle gilt nur für diese eine Auswahl. Eine spätere Auswahl braucht wieder Kirons Wort.
+  zurueck:
+    kirons_karte: >-
+      Kirons Wahl auf einer Karte und ein PR, der den Eintrag aus suche/standby.yaml nimmt. Geht jederzeit. Die Karte
+      nennt die Zahlen des Bots und, falls es eine gibt, die Zählung derselben Fassung im Schatten-Labor.
+    weltvorhersage: >-
+      Ein Signal der Weltvorhersage holt einen Bot nur zurück, wenn alle drei Bedingungen erfüllt sind.
+      1. Die Quelle des Signals hat vorher ihr eigenes versiegeltes Urteil bestanden. Heute kann das nur das
+      Prognose-Buch sein (portfolio-manager welt/VORAB_prognosebuch.yaml, Urteil V1 und V2, frühestens am 15.01.2027).
+      Die Vorhersagen von Kursrichtungen (Prognose-Kette, Lagebild, Markt-Wetter) sind durchgefallen und zählen nie.
+      2. Für den Bot gibt es eine eigene Regeldatei suche/VORAB_standby_zurueck_<bot>.yaml, die genau ein Signal nennt
+      (Quelle, Frage oder Zahl, Schwelle, wie lange es gilt) und versiegelt ist, bevor damit gerechnet wird.
+      3. Diese Regel hat auf Daten von vor ihrem Siegel gezeigt, dass der Bot nach dem Signal besser handelt als ohne:
+      mindestens 30 Trades des Bots nach dem Signal, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0, Zufallsvergleich
+      zu 95 % geschlagen, Holm über alle Rückkehr-Regeln.
+      Auch dann bekommt Kiron eine Karte, und der Bot kommt nur per PR zurück.
+  nie: >-
+    Kein Bot mit weniger als 7 Tagen seit Start, Kontoübergabe oder letzter Regeländerung (suche/VORAB_eine_woche.yaml),
+    außer mit Kirons datiertem Wort. Kein neues Konto, keine Order durch Claude, kein echtes Geld. Die Prüfung nach 15/40 Trades (suche/VORAB_wechsel.yaml) und alle anderen versiegelten Prüfungen
+    laufen unverändert.
+  ehrlich: >-
+    Die vier Bots der Auswahl vom 03.12.2026 haben je 3 bis 5 Demo-Trades. Das ist für ein Urteil über die Regel zu
+    wenig, zwei davon haben ihren Test bestanden (Vortag EUR/USD und GBP/USD). Standby heißt darum nicht "Regel
+    schlecht", sondern "gerade kein Spielgeld riskieren". Bisher hat keine Vorhersage der Welt gezeigt, dass sie
+    Kursrichtungen besser trifft als der Zufall. Die Bedingungen oben sorgen dafür, dass ein Bot nur aus gutem,
+    geprüftem Grund zurückkommt und nicht nach einer Schlagzeile.

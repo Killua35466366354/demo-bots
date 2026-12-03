@@ -60,6 +60,9 @@ def schreibe_npz(df: pd.DataFrame, ordner: Path) -> None:
              tag=tag.values.astype("datetime64[D]"), prof=np.full(96, 0.0005))
 
 
+_ECHTER_STANDBY = kb.standby_liste.grund
+
+
 @pytest.fixture(autouse=True)
 def _welt(monkeypatch):
     from gold.bot import konten
@@ -67,6 +70,8 @@ def _welt(monkeypatch):
     monkeypatch.setattr(kb, "KONTO", KONTO_V)
     monkeypatch.setattr(rb, "termine_utc", lambda: TERMINE)
     monkeypatch.setattr(konten, "load", lambda *a: {})
+    # die erfundene Welt hat keinen Standby (suche/standby.yaml gilt nur für den echten Lauf, Test dazu am Ende)
+    monkeypatch.setattr(kb.standby_liste, "grund", lambda bot_id, datei=None: None)
 
 
 @pytest.fixture(scope="module")
@@ -625,3 +630,31 @@ def test_ablauf_im_workflow():
     assert "python -m pytest -q tests/test_krypto4h_bot.py" in wf and "python -m suche.krypto4h_bot" in wf
     assert "touch .tests-ok/krypto4h" in wf and "python -m suche.krypto4h_bot --dry-run" in wf
     assert '[ "$n" -ge 16 ]' in wf and "von 16 Testgruppen" in wf and wf.count("touch .tests-ok/") == 16
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Standby (Kirons Wort vom 03.12.2026, suche/VORAB_standby.yaml, suche/standby.yaml)
+
+def test_im_standby_kein_einstieg_aber_der_offene_trade_endet_nach_seiner_regel(w, monkeypatch, tmp_path):
+    datei = tmp_path / "standby.yaml"
+    datei.write_text('standby:\n  krypto-ausbruch4h:\n    seit: "2026-12-03"\n'
+                     '    grund: "Kirons Wort vom 03.12.2026 13:08 UTC: Test"\n', encoding="utf-8")
+    t_g = w.lang[0]
+    k = Konto(w.std, bid=kurs_um(w, t_g))
+    st, _, _, _ = kb.run(k, {}, utc(t_g + MIN))                              # vor dem Standby: Kauf offen
+    assert len(k.posts()) == 1 and btc(st)["trade"]
+    monkeypatch.setattr(kb.standby_liste, "grund", lambda bot_id, datei_=None: _ECHTER_STANDBY(bot_id, datei))
+    t_max = pd.Timestamp(w.test[t_g]["t_max"])
+    st, log, fertig, _ = kb.run(k, st, utc(t_max + MIN))
+    assert fertig and fertig[0]["grund"] == "zeit"                            # Ausstieg nach 4 Kerzen wie immer
+    assert log[0]["event"] == "Standby" and st["standby"].startswith("Standby seit 2026-12-03")
+    assert kb.status(st).startswith("Standby seit 2026-12-03") and kb.cockpit(st, [], {})["standby"] == st["standby"]
+    # ein neues Signal im Standby: keine Order, im Log als ausgelassen mit dem Grund
+    t2 = next(t for t in w.lang if t > t_max)
+    k2 = Konto(w.std, bid=kurs_um(w, t2))
+    st2, log2, _, _ = kb.run(k2, st, utc(t2 + MIN))
+    assert not k2.posts() and btc(st2)["trade"] is None
+    aus = [e for e in log2 if e["event"] == "Einstieg ausgelassen"]
+    assert aus and any(g.startswith("Standby seit 2026-12-03") for g in aus[-1]["gruende"])
+    assert not [e for e in log2 if e["event"] == "Standby"]                    # nur einmal ins Log
+

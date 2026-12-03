@@ -40,6 +40,7 @@ import pandas as pd
 import yaml
 
 from suche import demo_pruefung as dp
+from suche import standby
 from suche import wochenbericht as wb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -295,6 +296,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None
         z = karte.get("zusammenfassung") if isinstance(karte.get("zusammenfassung"), dict) else {}
         seit = str(karte.get("start") or "")[:10] or None
         out.append({"id": bid, "name": str(karte.get("name") or bid).split(" (")[0], "konto": b["konto_name"],
+                    "standby": standby.grund(bid),
                     "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
                     "einheit": "%" if feld == "pct" else "R",
                     "urteil": z.get("urteil"), "vorab": karte.get("vorab"),
@@ -369,6 +371,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         zeilen.append({
             "id": bid, "name": p.get("name") or name, "markt": p.get("markt") or markt or ("Gold" if bid == GOLD else None),
             "gruppe": "zwilling" if bid in zwl else _gruppe(bid, aus, abgeloest, mess), "aktiv": aktiv,
+            "standby": standby.grund(bid) if aktiv else None,     # suche/VORAB_standby.yaml
             "konto": "Hauptkonto" if bid == GOLD else "Schatten (keine Order)" if bid in zwl and str(
                 zwl[bid].get("konto")) == "schatten" and aktiv else konto_name.get("…" + str(zu.get(bid, ""))[-4:])
             if aktiv else None,
@@ -459,7 +462,8 @@ def text(v: dict) -> str:
         i, s = b["ist"], b["soll"]
         soll = "–" if not s else f"{de(s['trades'], 1, False)} Trades, {de(s['summe_r'])} R"
         auf = "–" if not b["aufstieg"] else b["aufstieg"]["text"]
-        z.append(f"| {b['rang']} | {b['name']} | {b['gruppe']} | {i['trades']} | {de(i['summe_r'])} | "
+        name = b["name"] + (" (Standby)" if b.get("standby") else "")
+        z.append(f"| {b['rang']} | {name} | {b['gruppe']} | {i['trades']} | {de(i['summe_r'])} | "
                  f"{de(i['pf_r'], 2, False)} | {de(i['eur'])} | {soll} | {auf} |")
     k = v["kombi"]
     i = k["ist"]
@@ -496,7 +500,8 @@ def text(v: dict) -> str:
             i = b["ist"]
             summe = f"{de(i['summe_r'])} {b.get('einheit') or 'R'}"
             auf = (b.get("aufstieg") or {}).get("text") or "–"
-            z.append(f"| {b['name']} | {b['konto']} | {b['seit'] or '–'} | {i['trades']} | {summe} | "
+            name = b["name"] + (" (Standby)" if b.get("standby") else "")
+            z.append(f"| {name} | {b['konto']} | {b['seit'] or '–'} | {i['trades']} | {summe} | "
                      f"{de(i['pf_r'], 2, False)} | {de(i['eur'])} | {b['urteil'] or '–'} | {b['vorab'] or '–'} | {auf} |")
     z += ["", f"Der Gold-Bot zählt hier ab {GOLD_START[:10]} {GOLD_START[11:16]} UTC (seit dem Stop 1 x ATR). Der "
           "Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen."]

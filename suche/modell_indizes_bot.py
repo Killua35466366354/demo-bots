@@ -105,8 +105,10 @@ NAMEN = {"SPXUSD": "US500", "NSXUSD": "US100", "GRXEUR": "DAX", "UKXGBP": "FTSE 
 # Fremde Reihen: Name im Test (FRED) -> Quelle live. Cboe und das US-Finanzministerium liefern dieselben Zahlen wie FRED
 # (geprüft in suche/modell_indizes_gegenprobe.py), aber noch am selben Abend.
 CBOE = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{name}_History.csv"
-TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-            "{jahr}/all?type=daily_treasury_yield_curve&field_tdr_date_value={jahr}&page&_format=csv")
+# Seit Anfang Dezember 2026 liefert die alte Adresse (.../daily-treasury-rates.csv/{jahr}/all?type=...) nur noch 404. Die
+# Seite des Ministeriums lädt die Zahlen jetzt aus Jahresdateien im selben Format (Date, "2 Yr", "10 Yr", neueste zuerst).
+TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/"
+            "par-yield-curve-rates-{jahr}.csv")
 QUELLEN = {"VIXCLS": ("Cboe", "VIX"), "VXVCLS": ("Cboe", "VIX3M"), "DGS10": ("US-Finanzministerium", "10 Yr"),
            "DGS2": ("US-Finanzministerium", "2 Yr")}
 # Tage ohne Wert in der Reihe, obwohl Werktag (Börse New York und Anleihemarkt geschlossen). Nur bis Ende 2026, denn für

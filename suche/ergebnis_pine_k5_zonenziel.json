@@ -1,0 +1,399 @@
+{
+ "vorab_sha256": "1e5038d54e1cc37e5c8bc1846c6e1d376d9f99e92287339ad4403221949b8c2e",
+ "urteil": {
+  "haupt": "zonenziel",
+  "bestanden": false,
+  "verfehlt": [
+   "Gewinnfaktor 1.05",
+   "1. Hälfte 0.87",
+   "Kontrolle 2022-24 0.84"
+  ],
+  "vergleich": {
+   "zeitraum": {
+    "zonenziel": {
+     "pf_r": 1.05,
+     "summe_r": 72.3
+    },
+    "abfang4h": {
+     "pf_r": 1.1,
+     "summe_r": 112.5
+    }
+   },
+   "kontrolle": {
+    "zonenziel": {
+     "pf_r": 0.84,
+     "summe_r": -244.5
+    },
+    "abfang4h": {
+     "pf_r": 0.83,
+     "summe_r": -236.6
+    }
+   }
+  }
+ },
+ "varianten": {
+  "abfang4h": {
+   "zeitraum": {
+    "trades": 2195,
+    "je_woche": 21.08,
+    "pf_r": 1.1,
+    "summe_r": 112.5,
+    "max_rueckgang_r": 75.5,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.4,
+    "long_r": 113.1,
+    "short_r": -0.6,
+    "long_n": 1233,
+    "short_n": 962,
+    "trefferquote_pct": 60.5,
+    "gruende": {
+     "pine": 1277,
+     "abfang4h": 918
+    },
+    "swap_r": 18.0
+   },
+   "robust": {
+    "trades": 2195,
+    "je_woche": 21.08,
+    "pf_r": 1.05,
+    "summe_r": 60.4,
+    "max_rueckgang_r": 103.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.4,
+    "long_r": 83.1,
+    "short_r": -22.6,
+    "long_n": 1233,
+    "short_n": 962,
+    "trefferquote_pct": 59.7,
+    "gruende": {
+     "pine": 1277,
+     "abfang4h": 918
+    },
+    "swap_r": 18.0
+   },
+   "haelfte_1": {
+    "trades": 1118,
+    "je_woche": 21.44,
+    "pf_r": 1.03,
+    "summe_r": 19.4,
+    "max_rueckgang_r": 75.5,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.4,
+    "long_r": 54.4,
+    "short_r": -35.0,
+    "long_n": 724,
+    "short_n": 394,
+    "trefferquote_pct": 59.9,
+    "gruende": {
+     "pine": 646,
+     "abfang4h": 472
+    },
+    "swap_r": 11.4
+   },
+   "haelfte_2": {
+    "trades": 1077,
+    "je_woche": 20.71,
+    "pf_r": 1.18,
+    "summe_r": 93.1,
+    "max_rueckgang_r": 36.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.4,
+    "long_r": 58.7,
+    "short_r": 34.4,
+    "long_n": 509,
+    "short_n": 568,
+    "trefferquote_pct": 61.1,
+    "gruende": {
+     "pine": 631,
+     "abfang4h": 446
+    },
+    "swap_r": 6.6
+   },
+   "jahr_2026": {
+    "trades": 895,
+    "je_woche": 20.68,
+    "pf_r": 1.15,
+    "summe_r": 68.9,
+    "max_rueckgang_r": 36.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.4,
+    "long_r": 39.0,
+    "short_r": 29.9,
+    "long_n": 377,
+    "short_n": 518,
+    "trefferquote_pct": 60.4,
+    "gruende": {
+     "pine": 517,
+     "abfang4h": 378
+    },
+    "swap_r": 5.8
+   },
+   "kontrolle": {
+    "trades": 2178,
+    "je_woche": 20.86,
+    "pf_r": 0.83,
+    "summe_r": -236.6,
+    "max_rueckgang_r": 285.5,
+    "haltedauer_std_median": 4.1,
+    "haltedauer_std_mittel": 3.6,
+    "long_r": -135.2,
+    "short_r": -101.4,
+    "long_n": 1356,
+    "short_n": 822,
+    "trefferquote_pct": 52.8,
+    "gruende": {
+     "abfang4h": 903,
+     "pine": 1275
+    },
+    "swap_r": 31.0
+   },
+   "groesster_verlust_r": -9.12,
+   "anteil_mit_ziel_pct": 0.0,
+   "anteil_ziel_schliesst_pct": 0.0
+  },
+  "zonenziel": {
+   "zeitraum": {
+    "trades": 2020,
+    "je_woche": 19.4,
+    "pf_r": 1.05,
+    "summe_r": 72.3,
+    "max_rueckgang_r": 209.5,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 5.7,
+    "long_r": 145.8,
+    "short_r": -73.5,
+    "long_n": 1138,
+    "short_n": 882,
+    "trefferquote_pct": 66.1,
+    "gruende": {
+     "pine": 1907,
+     "zone": 113
+    },
+    "swap_r": 32.0
+   },
+   "robust": {
+    "trades": 2020,
+    "je_woche": 19.4,
+    "pf_r": 1.02,
+    "summe_r": 27.8,
+    "max_rueckgang_r": 234.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 5.8,
+    "long_r": 119.7,
+    "short_r": -91.9,
+    "long_n": 1138,
+    "short_n": 882,
+    "trefferquote_pct": 65.4,
+    "gruende": {
+     "pine": 1912,
+     "zone": 108
+    },
+    "swap_r": 32.0
+   },
+   "haelfte_1": {
+    "trades": 1021,
+    "je_woche": 19.58,
+    "pf_r": 0.87,
+    "summe_r": -104.4,
+    "max_rueckgang_r": 209.5,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 5.9,
+    "long_r": 33.5,
+    "short_r": -137.9,
+    "long_n": 670,
+    "short_n": 351,
+    "trefferquote_pct": 64.3,
+    "gruende": {
+     "pine": 964,
+     "zone": 57
+    },
+    "swap_r": 20.0
+   },
+   "haelfte_2": {
+    "trades": 999,
+    "je_woche": 19.21,
+    "pf_r": 1.33,
+    "summe_r": 176.8,
+    "max_rueckgang_r": 40.7,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 5.6,
+    "long_r": 112.3,
+    "short_r": 64.4,
+    "long_n": 468,
+    "short_n": 531,
+    "trefferquote_pct": 67.9,
+    "gruende": {
+     "pine": 943,
+     "zone": 56
+    },
+    "swap_r": 12.1
+   },
+   "jahr_2026": {
+    "trades": 839,
+    "je_woche": 19.38,
+    "pf_r": 1.37,
+    "summe_r": 167.2,
+    "max_rueckgang_r": 40.7,
+    "haltedauer_std_median": 4.1,
+    "haltedauer_std_mittel": 5.6,
+    "long_r": 88.4,
+    "short_r": 78.8,
+    "long_n": 350,
+    "short_n": 489,
+    "trefferquote_pct": 68.1,
+    "gruende": {
+     "pine": 789,
+     "zone": 50
+    },
+    "swap_r": 10.2
+   },
+   "kontrolle": {
+    "trades": 1955,
+    "je_woche": 18.72,
+    "pf_r": 0.84,
+    "summe_r": -244.5,
+    "max_rueckgang_r": 292.3,
+    "haltedauer_std_median": 4.2,
+    "haltedauer_std_mittel": 6.0,
+    "long_r": -126.0,
+    "short_r": -118.5,
+    "long_n": 1238,
+    "short_n": 717,
+    "trefferquote_pct": 58.3,
+    "gruende": {
+     "pine": 1853,
+     "zone": 102
+    },
+    "swap_r": 52.7
+   },
+   "groesster_verlust_r": -14.75,
+   "anteil_mit_ziel_pct": 83.7,
+   "anteil_ziel_schliesst_pct": 5.6
+  },
+  "zonenziel_abfang": {
+   "zeitraum": {
+    "trades": 2201,
+    "je_woche": 21.13,
+    "pf_r": 1.07,
+    "summe_r": 83.0,
+    "max_rueckgang_r": 95.4,
+    "haltedauer_std_median": 3.9,
+    "haltedauer_std_mittel": 3.3,
+    "long_r": 107.0,
+    "short_r": -24.0,
+    "long_n": 1236,
+    "short_n": 965,
+    "trefferquote_pct": 60.7,
+    "gruende": {
+     "pine": 1236,
+     "abfang4h": 880,
+     "zone": 85
+    },
+    "swap_r": 18.0
+   },
+   "robust": {
+    "trades": 2201,
+    "je_woche": 21.13,
+    "pf_r": 1.03,
+    "summe_r": 34.4,
+    "max_rueckgang_r": 122.9,
+    "haltedauer_std_median": 3.9,
+    "haltedauer_std_mittel": 3.3,
+    "long_r": 78.7,
+    "short_r": -44.3,
+    "long_n": 1236,
+    "short_n": 965,
+    "trefferquote_pct": 59.9,
+    "gruende": {
+     "pine": 1241,
+     "abfang4h": 880,
+     "zone": 80
+    },
+    "swap_r": 18.0
+   },
+   "haelfte_1": {
+    "trades": 1120,
+    "je_woche": 21.48,
+    "pf_r": 0.99,
+    "summe_r": -3.7,
+    "max_rueckgang_r": 95.4,
+    "haltedauer_std_median": 3.8,
+    "haltedauer_std_mittel": 3.3,
+    "long_r": 48.6,
+    "short_r": -52.3,
+    "long_n": 724,
+    "short_n": 396,
+    "trefferquote_pct": 60.1,
+    "gruende": {
+     "pine": 622,
+     "abfang4h": 459,
+     "zone": 39
+    },
+    "swap_r": 11.2
+   },
+   "haelfte_2": {
+    "trades": 1081,
+    "je_woche": 20.79,
+    "pf_r": 1.17,
+    "summe_r": 86.8,
+    "max_rueckgang_r": 36.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.3,
+    "long_r": 58.4,
+    "short_r": 28.3,
+    "long_n": 512,
+    "short_n": 569,
+    "trefferquote_pct": 61.3,
+    "gruende": {
+     "pine": 614,
+     "abfang4h": 421,
+     "zone": 46
+    },
+    "swap_r": 6.8
+   },
+   "jahr_2026": {
+    "trades": 897,
+    "je_woche": 20.72,
+    "pf_r": 1.13,
+    "summe_r": 61.0,
+    "max_rueckgang_r": 36.6,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.3,
+    "long_r": 37.9,
+    "short_r": 23.1,
+    "long_n": 378,
+    "short_n": 519,
+    "trefferquote_pct": 60.6,
+    "gruende": {
+     "pine": 499,
+     "abfang4h": 357,
+     "zone": 41
+    },
+    "swap_r": 5.8
+   },
+   "kontrolle": {
+    "trades": 2185,
+    "je_woche": 20.92,
+    "pf_r": 0.83,
+    "summe_r": -239.3,
+    "max_rueckgang_r": 289.1,
+    "haltedauer_std_median": 4.0,
+    "haltedauer_std_mittel": 3.6,
+    "long_r": -117.8,
+    "short_r": -121.5,
+    "long_n": 1360,
+    "short_n": 825,
+    "trefferquote_pct": 53.2,
+    "gruende": {
+     "abfang4h": 867,
+     "pine": 1240,
+     "zone": 78
+    },
+    "swap_r": 30.9
+   },
+   "groesster_verlust_r": -9.12,
+   "anteil_mit_ziel_pct": 84.8,
+   "anteil_ziel_schliesst_pct": 3.9
+  }
+ }
+}

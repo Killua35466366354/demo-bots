@@ -1,0 +1,18 @@
+# V1 mit wachsendem Einsatz
+
+- Kirons Wunsch vom 26.11.2026 13:07 UTC ("alles mal nach den echten Regeln") und seine Wahl 13:36 UTC "Eigener
+  Demo-Bot auf Account 3". Derselbe Code `suche/buendel_bot.py`, Regeln `suche/VORAB_v1_wachsend_bot.yaml`, im
+  Schritt `buendel` des 15-Minuten-Laufs nach `gold-buendel`, mit derselben Anmeldung. Er kopiert jeden neuen Trade der 9 Bots von V1 (die Mitglieder
+  der ersten Regel von `buendel9`) auf Account 3, den er mit `krypto-bollinger` teilt.
+- Einsatz 2 % des eigenen gedachten Kontostands bei der Eröffnung, Start 1.000 €. Gewinne gehen zurück ins Konto, der
+  Einsatz wächst mit, Verluste lassen ihn schrumpfen. Keine Bremse, nur die Grenze des Brokers: Margin aller Kopien
+  höchstens 100 % des gedachten Kontostands, beim Broker bleiben 250 € frei für den Bollinger-Bot. Fällt der gedachte
+  Kontostand auf 0 €, kopiert er nichts mehr.
+- Nie BTCUSD oder ETHUSD, nie eine Position des Bollinger-Bots. Die Kopien der Bündel auf "Vortag USDJPY" sind für ihn
+  nicht fremd (anderes Konto), derselbe Trade kann dort und hier je eine Kopie bekommen. Er steht darum wie die Bündel
+  nicht in der festen Gruppe aller Bots.
+- Vorher geprüft und durchgefallen: drei live erkennbare Gründe für die tiefen Rückgänge von V1
+  (`suche/ergebnis_v1_rueckgang.md`, 0 von 3, umdrehen war überall schlechter). Darum hat er keinen Filter. Rückblick
+  (Auskunft, an denselben Monaten ausgesucht): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, Rückgang 33 %.
+  Urteil nach `suche/VORAB_aufstieg_alle.yaml` einzeln (100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3). Echtes Geld
+  entscheidet nur Kiron.

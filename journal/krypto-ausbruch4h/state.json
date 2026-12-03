@@ -1,70 +1,28 @@
 {
  "format": 1,
  "start": "2026-11-20T16:34:24",
- "summe_r": -2.765,
- "trades": 5,
+ "summe_r": -2.271,
+ "trades": 7,
  "maerkte": {
   "BTCUSD": {
-   "trade": {
-    "id": "BTCUSD 2026-12-03T07:00",
-    "markt": "BTCUSD",
-    "epic": "BTCUSD",
-    "richtung": -1,
-    "grenze": "2026-12-03 07:00:00",
-    "dealId": "00000000-7832-a37b-049c-701f0015549e",
-    "size": 0.0012,
-    "entry": 56841.15,
-    "stop": 61204.15,
-    "dist": 4354.752357,
-    "bid_ein": 56849.4,
-    "opened_utc": "2026-12-03T07:02:17",
-    "spaet_min": 2.3,
-    "kerzen": 3,
-    "halte_kerzen": 4,
-    "bis_utc": "2026-12-17 07:00:00",
-    "satz_nacht": 0.2,
-    "lot": 1.0,
-    "eur_rate": 1.082475,
-    "margin_eur": 31.51
-   },
-   "letzte_grenze": "2026-12-03 19:00:00",
+   "trade": null,
+   "letzte_grenze": "2026-12-03 23:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-03 19:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-03 23:00:00",
+    "ergebnis": "der letzte Trade endete erst nach dem Schluss dieser Kerze"
    },
-   "letzter_schluss": "2026-11-29T18:15:35"
+   "letzter_schluss": "2026-12-03T23:02:09"
   },
   "ETHUSD": {
-   "trade": {
-    "id": "ETHUSD 2026-12-03T07:00",
-    "markt": "ETHUSD",
-    "epic": "ETHUSD",
-    "richtung": -1,
-    "grenze": "2026-12-03 07:00:00",
-    "dealId": "00000000-7832-a3ab-049c-701f0015549e",
-    "size": 0.046,
-    "entry": 1594.64,
-    "stop": 1709.81,
-    "dist": 115.420303,
-    "bid_ein": 1594.39,
-    "opened_utc": "2026-12-03T07:02:17",
-    "spaet_min": 2.3,
-    "kerzen": 3,
-    "halte_kerzen": 4,
-    "bis_utc": "2026-12-17 07:00:00",
-    "satz_nacht": 0.2,
-    "lot": 1.0,
-    "eur_rate": 1.082475,
-    "margin_eur": 33.88
-   },
-   "letzte_grenze": "2026-12-03 19:00:00",
+   "trade": null,
+   "letzte_grenze": "2026-12-03 23:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-03 19:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-03 23:00:00",
+    "ergebnis": "der letzte Trade endete erst nach dem Schluss dieser Kerze"
    },
-   "letzter_schluss": "2026-11-29T18:28:46"
+   "letzter_schluss": "2026-12-03T23:02:09"
   }
  },
- "stand": "2026-12-03T19:02:31",
+ "stand": "2026-12-03T23:02:09",
  "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)"
 }

@@ -78,7 +78,7 @@ class Netz:
             s = self.reihen["VIXCLS" if "/VIX_History" in url else "VXVCLS"]
             zeilen = ["DATE,OPEN,HIGH,LOW,CLOSE"] + [f"{t:%m/%d/%Y},{v:.2f},{v:.2f},{v:.2f},{v:.2f}" for t, v in s.items()]
         else:
-            jahr = int(url.split("field_tdr_date_value=")[1][:4])
+            jahr = int(url.split("par-yield-curve-rates-")[1][:4])
             a, b = self.reihen["DGS10"], self.reihen["DGS2"]
             tage = [t for t in a.index.union(b.index) if t.year == jahr][::-1]       # neueste zuerst wie die echte Datei
             zeilen = ['Date,"1 Mo","2 Yr","10 Yr","30 Yr"'] + [
@@ -230,7 +230,8 @@ def test_vix_und_renditen_wie_die_fred_dateien(w, tmp_path):
     netz = Netz(w.reihen)
     reihen = mb.fremd_holen(pd.Timestamp("2026-02-10 23:01"), netz)
     assert len(netz.urls) == 4 and sum("cboe" in u for u in netz.urls) == 2
-    assert {"2025", "2026"} == {u.split("field_tdr_date_value=")[1][:4] for u in netz.urls if "treasury" in u}
+    assert {"2025", "2026"} == {u.split("par-yield-curve-rates-")[1][:4] for u in netz.urls if "treasury" in u}
+    assert all(u == mb.TREASURY.format(jahr=u.split("par-yield-curve-rates-")[1][:4]) for u in netz.urls if "treasury" in u)
     for name in REIHEN:
         s = reihen[name]
         assert s.index.is_monotonic_increasing and not s.index.has_duplicates

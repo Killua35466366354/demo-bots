@@ -1,0 +1,80 @@
+# Pine-Gold-Hand-Bot auf Account 5 (pine-k5): Ziel an der nächsten Zone des 4-Std.-Charts.
+# Kirons Wunsch vom 01.12.2026 10:53 UTC, frühe "sichere" Take-Profits für Gold zu prüfen. Abgestimmt am 03.12.2026
+# mit dem Gold-Thread (verwies an den Pine-Bots-Thread) und dem Pine-Bots-Thread ("Ja, rechne es so, nur mit neuen
+# Dateien und ohne Bot-Code", mit den Auflagen a bis g, hier eingearbeitet).
+# Festgelegt, bevor etwas gerechnet wurde. Nur Rechnung (suche/pine_k5_zonenziel.py), kein Bot-Code wird geändert.
+
+format: 1
+pine_k5_zonenziel:
+  frage: >-
+    Schließt Pine-K5 besser ab, wenn jeder Trade beim Einstieg ein Ziel an der inneren Linie der nächsten Zone der
+    Gegenseite bekommt? Nur Rechnung, kein Bot, keine Order, keine Regeländerung.
+  basis: >-
+    Einstiege, Filter und Kosten wie die Variante abfang4h aus suche/VORAB_pine5m_abfang4h.yaml (Auflage a):
+    Pine-Signale A (Long) und B (Short) auf XAUUSD, Einstieg zur Eröffnung der nächsten 5-Min.-Kerze, Signalkerzen
+    7 bis 20 UTC, Hedging (nur eine Seite zugleich), Termin-Pause 60/30 Min., Hintergrund-Filter, höchstens 4
+    Positionen, Spread 0,50 $, Swap 5 %/Jahr. 1 R = 3 x ATR(14) der 5-Min.-Kerzen beim Signal, mindestens 4 x Spread.
+    Das Pine-Ausstiegssignal steht für Kirons eigenen Ausstieg, vor und nach allem anderen.
+  daten: >-
+    XAUUSD_1min_utc.csv.gz aus dem Projektordner strategie-suche/daten (1-Min.-Bid-Kerzen in echtem UTC, Befund
+    strategie-suche/daten/LIESMICH_zeit.md), zu 5-Min.-Kerzen zusammengefasst (Beginn der Kerze, leere Kerzen fallen
+    weg). Die alte 5-Min.-Datei steht im EU-Sommer 1 Std. zu spät, darum hier die umgerechnete Datei, damit die
+    Stunden 7 bis 20 UTC und die Termin-Pause stimmen (Auflage e).
+  zonen:
+    rechnung: >-
+      Zonen wie im versiegelten Gold-Zonen-Test (suche/gold_zonen.py, Funktion zonen, VORAB_gold_zonen.yaml):
+      bestätigte Swing-Hochs und Swing-Tiefs des 4-Std.-Charts (Kerzenbeginn 18, 22, 2, 6, 10, 14 Uhr New York),
+      Swing 5 Kerzen, Zonenhöhe vom Swing-Extrem zum Kerzenkörper, begrenzt auf 0,15 bis 0,75 ATR(14) der
+      4-Std.-Kerzen, Zone läuft nach 180 4-Std.-Kerzen ab, ein 4-Std.-Schluss jenseits der äußeren Linie bricht sie.
+    nur_fertige: >-
+      Für einen Einstieg zählen nur Zonen, die am Schluss einer 4-Std.-Kerze bestätigt sind, die vor der
+      Einstiegskerze fertig war, und die bis dahin weder gebrochen noch abgelaufen sind (Auflage d).
+  ziel:
+    setzen: >-
+      Beim Einstieg einmal gesetzt und nie geändert: die innere Linie der nächstgelegenen gültigen Zone der
+      Gegenseite (Long zielt auf einen Widerstand, Short auf eine Unterstützung), die dem Trade bei Füllung
+      mindestens 1 R einbringt. Nähere Zonen werden übersprungen. Gibt es keine solche Zone, hat der Trade kein
+      Ziel und läuft wie die Basis. Der Mindestabstand von 1 R ist in Pine-R gemessen (3 x ATR(14) der
+      5-Min.-Kerzen) und hier vorab festgelegt, nicht aus dem Zonen-Test übernommen (Auflage b, dort 4 R im R des
+      Zonen-Bots).
+    fuellung: >-
+      Long schließt am Ziel, sobald der Bid die Ziellinie erreicht. Short kauft zurück zum Ask (Bid plus Spread),
+      sobald der Bid die Ziellinie erreicht. Eröffnet eine 5-Min.-Kerze jenseits des Ziels, zählt die Eröffnung.
+  varianten:
+    abfang4h: >-
+      Die Basis unverändert auf den UTC-Daten, nur zum Vergleich. Verglichen wird gegen diese Rechnung, nicht gegen
+      die Live-Zahlen, weil Kiron live 15 von 53 Trades selbst geschlossen hat und das kein Rückblick nachbildet
+      (Auflage f).
+    zonenziel: >-
+      Die Haupt-Variante, vorab benannt. Wie die Basis, aber mit Ziel und ohne Abfänger. Im Live-Code schaltet ein
+      gesetztes Ziel den Abfänger ab (Auflage c), darum gilt das auch hier im Modell. Das Pine-Ausstiegssignal
+      bleibt. Ein Trade ohne Ziel läuft nur mit dem Pine-Ausstieg.
+    zonenziel_abfang: >-
+      Nur Auskunft. Ziel und Abfänger zusammen (bräuchte live neuen Code, Auflage c): in den ersten 4 Stunden nur
+      das Ziel, danach dazu der nachgezogene Stop 0,5 R hinter dem besten Kurs wie in VORAB_pine5m_abfang4h.yaml.
+  lesart: >-
+    Kommen Stop und Ziel in derselben 5-Min.-Kerze in Frage, entscheiden die 1-Min.-Kerzen, was zuerst kam. Reicht
+    auch das nicht (beide in derselben 1-Min.-Kerze oder keine 1-Min.-Kerze vorhanden), zählt der Stop, nie das
+    Ziel. Die Lesart liegt nie zugunsten der Strategie (Auflage e, Lehre der Vortag-Bots).
+  zeitraeume: >-
+    Wie VORAB_pine5m: Zeitraum 2024-11-01 bis 2026-10-30, Hälften, 2026 einzeln, Kontrolle 2022-11-01 bis
+    2024-10-31, robust mit 1,5-fachem Spread.
+  masse: >-
+    Wie VORAB_pine5m_konto5, dazu je Variante der Anteil der Trades mit Ziel und der Anteil, den das Ziel schließt.
+  urteil:
+    haupt: >-
+      Es zählt nur die Variante zonenziel. Bestanden wie VORAB_pine5m: mindestens 100 Trades, Gewinnfaktor ab 1,2,
+      mit 1,5-fachem Spread ab 1,0, beide Hälften, 2026 und Kontrolle 2022-24 über 1,0.
+    vergleich: >-
+      Auskunft, kein Urteil: Gewinnfaktor und Summe R von zonenziel gegen abfang4h auf denselben Daten, im Zeitraum
+      und in der Kontrolle.
+    vorbelastung: >-
+      Ein Zonenziel war Teil des durchgefallenen Gold-Zonen-Tests (suche/ergebnis_gold_zonen.md), dort mit anderen
+      Einstiegen (Auflage g). Dieser Test prüft nur das Ziel auf den Pine-Einstiegen.
+  keine_nachbesserung: >-
+    Kein anderer Mindestabstand, keine andere Zonen-Rechnung, keine andere Lesart nach dem Ergebnis. Eine neue
+    Regel bekommt eine neue Datei.
+  live: >-
+    Nichts geht von allein live. Besteht die Haupt-Variante, folgt zuerst eine Zählung ohne Order vorwärts
+    (Kirons Grundsätze vom 18.11.2026), eine Karte an Kiron erst danach. Jede Änderung am Bot pine-k5 nur über
+    einen PR, den Kiron merged.

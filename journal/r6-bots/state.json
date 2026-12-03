@@ -2,7 +2,7 @@
  "bots": {
   "r6-vortag-usdjpy": {
    "status": "beendet am 04.11.2026 (Vergleich 2025 bis heute nicht bestanden: Gewinnfaktor 0,95, vor dem ersten Trade); Konto an r6-vortag-gbpusd übergeben",
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -24,22 +24,22 @@
   },
   "r6-london-gbpusd": {
    "status": "wartet auf das nächste Signal",
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "konto_id": "332263759556203678",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1050.7,
+   "kontostand": 1059.32,
    "waehrung": "EUR",
    "start_utc": "2026-11-04T11:47:05.194282",
    "start_kontostand": 1000.0,
    "letzte_entscheidung": {
-    "zeit": "2026-12-03T09:46:45.583175",
+    "zeit": "2026-12-03T10:01:43.316450",
     "action": "none",
     "why": [
-     "wartet bis 10 Uhr London (erste Signalkerze 9 bis 10 Uhr)"
+     "Markt nicht ruhiger als sonst (Schwankung 1.016 > 0,876): heute kein Trade"
     ]
    },
-   "tag_erledigt": "2026-12-02",
+   "tag_erledigt": "2026-12-03",
    "position": null,
    "uebergeben_an": null,
    "fremd": [
@@ -48,7 +48,7 @@
   },
   "r6-noise-usdjpy": {
    "status": "abgelöst (nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6); Konto freigegeben",
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -118,7 +118,7 @@
   },
   "r6-vortag-eurusd": {
    "status": "wartet auf das nächste Signal",
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "konto_id": "332263746671301790",
    "konto": "…1790",
    "konto_name": "Account 4",
@@ -127,7 +127,7 @@
    "start_utc": "2026-11-04T11:47:05.194282",
    "start_kontostand": 1000.0,
    "letzte_entscheidung": {
-    "zeit": "2026-12-03T09:46:45.583175",
+    "zeit": "2026-12-03T10:01:43.316450",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -149,16 +149,16 @@
   },
   "r6-vortag-gbpusd": {
    "status": "wartet auf das nächste Signal",
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "konto_id": "332325912027944094",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 977.83,
+   "kontostand": 987.53,
    "waehrung": "EUR",
    "start_utc": "2026-11-04T12:02:20.662505",
    "start_kontostand": 1000.0,
    "letzte_entscheidung": {
-    "zeit": "2026-12-03T09:46:45.583175",
+    "zeit": "2026-12-03T10:01:43.316450",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -208,7 +208,7 @@
    "orders": null,
    "status": "beendet am 22.11.2026 (Kirons Wort: größtes Minus nach Pine-Gold TP 3, 4 Trades alle am Stop, -18,09 Euro Spielgeld); Konto freigegeben",
    "position": null,
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "tag_erledigt": "2026-11-20",
    "nachgeprueft": [
     "2026-11-05"
@@ -220,12 +220,12 @@
    "konto_id": "332263729491432606",
    "konto": "…2606",
    "konto_name": "Account 2",
-   "kontostand": 958.13,
+   "kontostand": 962.95,
    "waehrung": "EUR",
    "start_utc": "2026-11-05T17:32:02.353890",
    "start_kontostand": 1000.0,
    "letzte_entscheidung": {
-    "zeit": "2026-12-03T09:46:45.583175",
+    "zeit": "2026-12-03T10:01:43.316450",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -242,7 +242,7 @@
    "orders": null,
    "status": "wartet auf das nächste Signal",
    "position": null,
-   "stand_utc": "2026-12-03T09:46:45.583175",
+   "stand_utc": "2026-12-03T10:01:43.316450",
    "tag_erledigt": "2026-12-03",
    "fremd": [
     "GOLD"
@@ -262,12 +262,6 @@
  "maerkte": {
   "GBPUSD": {
    "tageswerte": {
-    "2026-11-19": {
-     "atr14": 0.007687142857142845,
-     "atr100": 0.006933400000000001,
-     "schwankung": 1.1087118667814988,
-     "bis": "2026-11-18"
-    },
     "2026-11-20": {
      "atr14": 0.007873571428571416,
      "atr100": 0.0069026999999999995,
@@ -321,6 +315,12 @@
      "atr100": 0.006975599999999998,
      "schwankung": 1.0211103192352102,
      "bis": "2026-12-01"
+    },
+    "2026-12-03": {
+     "atr14": 0.006932857142857122,
+     "atr100": 0.006823799999999995,
+     "schwankung": 1.015981878551119,
+     "bis": "2026-12-02"
     }
    }
   },
@@ -389,5 +389,5 @@
    }
   }
  },
- "stand_utc": "2026-12-03T09:46:45.583175"
+ "stand_utc": "2026-12-03T10:01:43.316450"
 }

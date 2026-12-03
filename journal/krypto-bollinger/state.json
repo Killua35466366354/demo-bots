@@ -5,23 +5,77 @@
  "trades": 13,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-03 09:00:00",
+   "trade": {
+    "id": "BTCUSD 2026-12-03T10:00",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": -1,
+    "grenze": "2026-12-03 10:00:00",
+    "dealId": "00000000-7834-4d0e-049c-701d0015549e",
+    "size": 0.0041,
+    "entry": 52950.7,
+    "stop": 54255.14,
+    "ziel": 50340.92,
+    "dist": 1304.741041,
+    "bid_ein": 52950.4,
+    "opened_utc": "2026-12-03T10:02:06",
+    "spaet_min": 2.1,
+    "bis_utc": "2026-12-04 10:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.083985
+   },
+   "letzte_grenze": "2026-12-03 10:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-03 09:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-03 10:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 52909.4,
+    "mitte": 58391.5375,
+    "oben": 61894.327766,
+    "unten": 54888.747234,
+    "rsi": 12.515106,
+    "atr": 869.827361,
+    "dist": 1304.741041
    },
    "letzter_schluss": "2026-12-03T09:27:54"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-03 09:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-03T10:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": -1,
+    "grenze": "2026-12-03 10:00:00",
+    "dealId": "00000000-7834-4d51-049c-701d0015549e",
+    "size": 0.154,
+    "entry": 1530.18,
+    "stop": 1564.36,
+    "ziel": 1459.15,
+    "dist": 35.072091,
+    "bid_ein": 1529.29,
+    "opened_utc": "2026-12-03T10:02:06",
+    "spaet_min": 2.1,
+    "bis_utc": "2026-12-04 10:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.083985
+   },
+   "letzte_grenze": "2026-12-03 10:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-03 09:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-03 10:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 1526.91,
+    "mitte": 1637.5495,
+    "oben": 1722.392984,
+    "unten": 1552.706016,
+    "rsi": 20.197397,
+    "atr": 23.381394,
+    "dist": 35.072091
    },
    "letzter_schluss": "2026-12-03T09:39:38"
   }
  },
- "stand": "2026-12-03T09:46:58"
+ "stand": "2026-12-03T10:02:06"
 }

@@ -61,17 +61,58 @@
      "stop": 3651.83,
      "ziel": 3701.55,
      "ziel_orig": 3701.55,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
+     "offen": false,
+     "exit": 3701.55,
+     "grund": "ziel",
+     "closed_utc": "2026-12-03T10:01:56"
     },
     {
      "dealId": "00000000-786f-b638-049c-70210015549e",
      "size": 0.14,
      "entry": 3676.62,
      "ziel_nr": 2,
-     "stop": 3651.76,
+     "stop": 3676.62,
+     "ziel": null,
+     "ziel_orig": null,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    }
+   ],
+   "tp1": true,
+   "einstand": "2026-12-03T10:01:56",
+   "box_ende": null
+  },
+  {
+   "id": "2026-12-03T10:00",
+   "art": "c",
+   "richtung": 1,
+   "signal": "2026-12-03 10:00:00",
+   "einstieg_zeit": "2026-12-03 10:00:00",
+   "opened_utc": "2026-12-03T10:01:56",
+   "dist": 33.07,
+   "sim_einstieg": 3709.41,
+   "teile": [
+    {
+     "dealId": "00000000-7870-0e6a-049c-70210015549e",
+     "size": 0.05,
+     "entry": 3709.31,
+     "ziel_nr": 1,
+     "stop": 3676.24,
+     "ziel": 3742.38,
+     "ziel_orig": 3742.38,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    },
+    {
+     "dealId": "00000000-7870-0e81-049c-70210015549e",
+     "size": 0.1,
+     "entry": 3709.35,
+     "ziel_nr": 2,
+     "stop": 3676.28,
      "ziel": null,
      "ziel_orig": null,
      "offen": true,
@@ -87,6 +128,6 @@
  ],
  "summe_r": 5.711,
  "trades": 21,
- "stand": "2026-12-03T09:46:51",
- "letzte_kerze": "2026-12-03 09:45:00"
+ "stand": "2026-12-03T10:01:56",
+ "letzte_kerze": "2026-12-03 10:00:00"
 }

@@ -2,9 +2,9 @@
  "bot": "v1-wachsend",
  "name": "V1 mit wachsendem Einsatz",
  "konto": "Account 3",
- "stand": "2026-12-02T16:47:15",
+ "stand": "2026-12-03T03:02:31",
  "start": "2026-11-26T14:32:22",
- "status": "3 Kopien offen, gedachter Kontostand 1033.72 € nach 3 fertigen Kopien",
+ "status": "2 Kopien offen, gedachter Kontostand 1040.53 € nach 4 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der 9 Bots von V1 (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch, Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
  "backtest": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
  "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
@@ -24,8 +24,8 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 1000,
- "kontostand_gedacht_eur": 1033.72,
- "risiko_naechste_kopie_eur": 20.67,
+ "kontostand_gedacht_eur": 1040.53,
+ "risiko_naechste_kopie_eur": 20.81,
  "hedging": true,
  "offen": [
   {
@@ -51,26 +51,14 @@
    "risiko_eur": 18.67,
    "margin_eur": 10.14,
    "opened_utc": "2026-12-01T20:03:01"
-  },
-  {
-   "quelle": "welt-ausbruch4h",
-   "epic": "UK100",
-   "richtung": 1,
-   "entry": 10854.2,
-   "stop": 10701.7,
-   "ziel": 10995.3,
-   "size": 0.1,
-   "risiko_eur": 18.29,
-   "margin_eur": 65.08,
-   "opened_utc": "2026-12-02T11:02:46"
   }
  ],
  "zusammenfassung": {
-  "trades": 3,
-  "summe_r": 1.67,
-  "gewinnfaktor": 2.47,
-  "pf_r": 2.47,
-  "summe_eur": 33.72,
+  "trades": 4,
+  "summe_r": 2.04,
+  "gewinnfaktor": 2.8,
+  "pf_r": 2.8,
+  "summe_eur": 40.53,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": null,
@@ -139,6 +127,27 @@
    "risiko_eur": 19.55,
    "r": 2.8092,
    "eur": 56.17
+  },
+  {
+   "id": "v1-wachsend",
+   "quelle": "welt-ausbruch4h",
+   "quelle_deal": "00000000-7866-ecad-049c-70750015549e",
+   "dealId": "00000000-782a-055e-049c-701d0015549e",
+   "epic": "UK100",
+   "richtung": 1,
+   "size": 0.1,
+   "entry": 10854.2,
+   "stop_start": 10701.7,
+   "stop": 10701.7,
+   "ziel": 10995.3,
+   "exit": 10911.0,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-02T11:02:46",
+   "closed_utc": "2026-12-03T03:02:31",
+   "risiko_eur": 18.29,
+   "r": 0.3725,
+   "eur": 6.81
   }
  ]
 }

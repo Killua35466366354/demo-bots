@@ -2,10 +2,10 @@
  "bot": "modell-indizes",
  "name": "Vorhersage-Modell Indizes (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 6",
- "stand": "2026-12-02T23:16:52",
+ "stand": "2026-12-03T23:17:07",
  "start": "2026-11-20T13:18:01",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-03): VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-04): noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
  "regel": "Vorhersage-Modell auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Fassung modell_indizes): Eine logistische Regression schätzt aus Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt. Ab 54 % Kauf, bis 46 % Verkauf, Einstieg ab 18:00 New York, Stop 2 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_modell_indizes_bot.yaml",
@@ -20,23 +20,23 @@
  "offen": [],
  "ausgelassen": {
   "SPXUSD": {
-   "fremd_alt": 4,
+   "fremd_alt": 5,
    "fremd_fehlt": 2
   },
   "NSXUSD": {
-   "fremd_alt": 4,
+   "fremd_alt": 5,
    "fremd_fehlt": 2
   },
   "GRXEUR": {
-   "fremd_alt": 4,
+   "fremd_alt": 5,
    "fremd_fehlt": 2
   },
   "UKXGBP": {
-   "fremd_alt": 4,
+   "fremd_alt": 5,
    "fremd_fehlt": 2
   },
   "JPXJPY": {
-   "fremd_alt": 4,
+   "fremd_alt": 5,
    "fremd_fehlt": 2
   }
  },
@@ -334,47 +334,157 @@
   }
  ],
  "blick": {
-  "naechster_einstieg_utc": "2026-12-03 23:00:00",
+  "naechster_einstieg_utc": "2026-12-06 23:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-03",
-     "ergebnis": "VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2"
+     "tag": "2026-12-04",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-02",
+       "erwartet": "2026-12-03",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 7378.8
+    "kurs": 7398.9
    },
    "NSXUSD": {
     "epic": "US100",
     "letzte_pruefung": {
-     "tag": "2026-12-03",
-     "ergebnis": "VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2"
+     "tag": "2026-12-04",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-02",
+       "erwartet": "2026-12-03",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 27239.3
+    "kurs": 27588.2
    },
    "GRXEUR": {
     "epic": "DE40",
     "letzte_pruefung": {
-     "tag": "2026-12-03",
-     "ergebnis": "VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2"
+     "tag": "2026-12-04",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-02",
+       "erwartet": "2026-12-03",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 25785.0
+    "kurs": 25850.3
    },
    "UKXGBP": {
     "epic": "UK100",
     "letzte_pruefung": {
-     "tag": "2026-12-03",
-     "ergebnis": "VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2"
+     "tag": "2026-12-04",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-02",
+       "erwartet": "2026-12-03",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 10900.5
+    "kurs": 10944.2
    },
    "JPXJPY": {
     "epic": "J225",
     "letzte_pruefung": {
-     "tag": "2026-12-03",
-     "ergebnis": "VIX oder Renditen nicht lesbar, kein Einstieg: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2"
+     "tag": "2026-12-04",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-03, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-02",
+       "erwartet": "2026-12-03",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-03",
+       "erwartet": "2026-12-03",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 60903.0
+    "kurs": 61698.0
    }
   }
  }

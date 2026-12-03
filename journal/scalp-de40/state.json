@@ -1,7 +1,18 @@
 {
  "format": 1,
- "offen": null,
- "tag_erledigt": "2026-12-02",
+ "offen": {
+  "dealId": "00000000-7852-eef5-049c-70190015549e",
+  "richtung": 1,
+  "size": 0.075,
+  "entry": 25913.3,
+  "stop": 25847.0,
+  "ziel": 26576.299999999992,
+  "dist": 66.3,
+  "opened_utc": "2026-12-03T08:18:35",
+  "aus_utc": "2026-12-03T16:30:00",
+  "tag": "2026-12-03"
+ },
+ "tag_erledigt": "2026-12-03",
  "opens": {
   "jahr:2026": 24503.7,
   "quartal:2026Q4": 25095.0,
@@ -13,8 +24,8 @@
  "summe_pct": -0.0746,
  "summe_eur": 3.73,
  "letzte_entscheidung": {
-  "zeit": "2026-12-02T08:18:36",
-  "tag": "2026-12-02",
+  "zeit": "2026-12-03T08:18:35",
+  "tag": "2026-12-03",
   "action": "open",
   "why": "Signal",
   "opens": {
@@ -23,8 +34,8 @@
    "monat": 25450.0,
    "woche": 25508.8
   },
-  "kurs_filter": 25594.3
+  "kurs_filter": 25916.5
  },
- "stand": "2026-12-03T08:08:40",
+ "stand": "2026-12-03T08:18:35",
  "start": "2026-11-10T12:43:38"
 }

@@ -43,27 +43,6 @@
    "eur_rate": 1.086245,
    "opened_utc": "2026-12-01T20:02:58",
    "quelle_opened_utc": "2026-12-01T20:02:10"
-  },
-  "00000000-7852-eef5-049c-70190015549e": {
-   "quelle": "scalp-de40",
-   "quelle_deal": "00000000-7852-eef5-049c-70190015549e",
-   "epic": "DE40",
-   "richtung": 1,
-   "size": 0.086,
-   "stop": 25847.0,
-   "ziel": 26576.3,
-   "margin_eur": 111.49,
-   "risiko_eur": 6.96,
-   "dealId": "00000000-7841-80fb-049c-a8a80015549e",
-   "entry": 25927.4,
-   "stop_start": 25847.0,
-   "stop_quelle": 25847.0,
-   "ziel_quelle": 26576.3,
-   "quelle_konto": "332263725196465310",
-   "lot": 1.0,
-   "eur_rate": 1.0,
-   "opened_utc": "2026-12-03T08:32:02",
-   "quelle_opened_utc": "2026-12-03T08:18:37"
   }
  },
  "gesehen": {
@@ -86,11 +65,16 @@
    "bot": "gold-zonen",
    "zeit": "2026-12-03T07:17:03",
    "grund": "Mitglied raus: kopiert seit dem 26.11.2026 das Gold-Bündel"
+  },
+  "00000000-7852-eef5-049c-70190015549e": {
+   "bot": "scalp-de40",
+   "zeit": "2026-12-03T09:02:15",
+   "grund": "Quelle beim Broker schon zu"
   }
  },
- "summe_eur": 4.21,
- "summe_r": 0.719,
- "trades": 9,
+ "summe_eur": -2.77,
+ "summe_r": -0.291,
+ "trades": 10,
  "hoechst": 704.21,
  "versuche": {},
  "raus": {
@@ -98,7 +82,7 @@
   "gold-zonen": "kopiert seit dem 26.11.2026 das Gold-Bündel",
   "gold-ausbruch4h": "kopiert seit dem 26.11.2026 das Gold-Bündel"
  },
- "stand": "2026-12-03T08:32:02",
+ "stand": "2026-12-03T09:02:15",
  "hedging_versuch": "2026-11-20T19:03:01",
  "hedging": true,
  "storniert": [

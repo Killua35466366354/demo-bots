@@ -12,6 +12,7 @@
    "markt": "GOLD",
    "gruppe": "verbessern",
    "aktiv": true,
+   "standby": null,
    "konto": "Hauptkonto",
    "seit": "2026-11-03T09:05:00",
    "ist": {
@@ -54,6 +55,7 @@
    "markt": "US500",
    "gruppe": "behalten",
    "aktiv": true,
+   "standby": null,
    "konto": "US500",
    "seit": "2026-11-04T00:00:00",
    "ist": {
@@ -90,6 +92,7 @@
    "markt": "US100",
    "gruppe": "behalten",
    "aktiv": true,
+   "standby": null,
    "konto": "US500",
    "seit": "2026-11-04T11:46:39.499621",
    "ist": {
@@ -126,6 +129,7 @@
    "markt": "US100",
    "gruppe": "behalten",
    "aktiv": true,
+   "standby": null,
    "konto": "US500",
    "seit": "2026-11-04T11:46:39.499621",
    "ist": {
@@ -162,6 +166,7 @@
    "markt": "GBPUSD",
    "gruppe": "labor",
    "aktiv": true,
+   "standby": null,
    "konto": "Account 6",
    "seit": "2026-11-05T11:16:36",
    "ist": {
@@ -198,6 +203,7 @@
    "markt": "US30",
    "gruppe": "labor",
    "aktiv": true,
+   "standby": null,
    "konto": "Account 5",
    "seit": "2026-11-05T11:16:36",
    "ist": {
@@ -273,6 +279,7 @@
    "markt": null,
    "gruppe": "zwilling",
    "aktiv": true,
+   "standby": null,
    "konto": "Schatten (keine Order)",
    "seit": "2026-11-20T00:00:00",
    "ist": {
@@ -312,6 +319,7 @@
    "markt": "EURUSD",
    "gruppe": "messung",
    "aktiv": true,
+   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
    "konto": "Account 2",
    "seit": "2026-11-05T17:31:33",
    "ist": {
@@ -350,6 +358,7 @@
    "markt": "EURUSD",
    "gruppe": "behalten",
    "aktiv": true,
+   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
    "konto": "Account 4",
    "seit": "2026-11-04T11:46:39.499621",
    "ist": {
@@ -397,6 +406,7 @@
    "markt": "GBPUSD",
    "gruppe": "behalten",
    "aktiv": true,
+   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
    "konto": "Vortag USDJPY",
    "seit": "2026-11-04T12:02:20.662505",
    "ist": {
@@ -444,6 +454,7 @@
    "markt": "USDJPY",
    "gruppe": "labor",
    "aktiv": false,
+   "standby": null,
    "konto": null,
    "seit": "2026-11-05T11:16:36",
    "ist": {
@@ -479,6 +490,7 @@
    "markt": "GBPJPY",
    "gruppe": "behalten",
    "aktiv": false,
+   "standby": null,
    "konto": null,
    "seit": "2026-11-05T11:46:30",
    "ist": {
@@ -618,6 +630,7 @@
    "id": "scalp-us100",
    "name": "Nasdaq Eröffnungskerze",
    "konto": "Account 1",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
@@ -642,6 +655,7 @@
    "id": "scalp-de40",
    "name": "DAX Eröffnungskerze",
    "konto": "Account 1",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
@@ -666,6 +680,7 @@
    "id": "scalp-j225",
    "name": "Nikkei letzte halbe Stunde",
    "konto": "Account 1",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
@@ -690,6 +705,7 @@
    "id": "gold-staffel",
    "name": "Gold-Staffel",
    "konto": "Account 1",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
@@ -714,6 +730,7 @@
    "id": "gold-grossbox",
    "name": "Gold Groß-Box",
    "konto": "Account 6",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
@@ -738,6 +755,7 @@
    "id": "gold-zonen",
    "name": "Gold-Zonen Bruch",
    "konto": "Account 2",
+   "standby": null,
    "seit": "2026-11-11",
    "start": "2026-11-11",
    "ist": {
@@ -762,6 +780,7 @@
    "id": "gold-ausbruch4h",
    "name": "Gold 4-Std.-Ausbruch mit Tagestrend",
    "konto": "Account 4",
+   "standby": null,
    "seit": "2026-11-12",
    "start": "2026-11-12",
    "ist": {
@@ -786,6 +805,7 @@
    "id": "welt-ausbruch4h",
    "name": "4-Std.-Ausbruch DAX, FTSE, Nikkei",
    "konto": "Account 7",
+   "standby": null,
    "seit": "2026-11-19",
    "start": "2026-11-19",
    "ist": {
@@ -810,6 +830,7 @@
    "id": "krypto-bollinger",
    "name": "Bollinger Krypto umgedreht",
    "konto": "Account 3",
+   "standby": null,
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -834,6 +855,7 @@
    "id": "modell-indizes",
    "name": "Vorhersage-Modell Indizes",
    "konto": "Account 6",
+   "standby": null,
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -858,6 +880,7 @@
    "id": "vix-sprung",
    "name": "Tag nach einem VIX-Sprung",
    "konto": "Account 5",
+   "standby": null,
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -882,6 +905,7 @@
    "id": "williams-us",
    "name": "Williams %R",
    "konto": "Account 7",
+   "standby": null,
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -906,6 +930,7 @@
    "id": "krypto-ausbruch4h",
    "name": "4-Std.-Ausbruch Bitcoin, Ether",
    "konto": "Account 5",
+   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -930,6 +955,7 @@
    "id": "buendel9",
    "name": "Bündel ohne Gold",
    "konto": "Vortag USDJPY",
+   "standby": null,
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -954,6 +980,7 @@
    "id": "gold-buendel",
    "name": "Gold-Bündel aus 3 Bots",
    "konto": "Vortag USDJPY",
+   "standby": null,
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
@@ -978,6 +1005,7 @@
    "id": "v1-wachsend",
    "name": "V1 mit wachsendem Einsatz",
    "konto": "Account 3",
+   "standby": null,
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
@@ -1002,6 +1030,7 @@
    "id": "pine-k5",
    "name": "Pine-Gold Hand auf Account 5",
    "konto": "Account 5",
+   "standby": null,
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {

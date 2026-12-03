@@ -2,10 +2,11 @@
  "bot": "krypto-ausbruch4h",
  "name": "4-Std.-Ausbruch Bitcoin, Ether",
  "konto": "Account 5",
- "stand": "2026-12-03T11:05:07",
+ "stand": "2026-12-03T13:33:53",
  "start": "2026-11-20T16:34:24",
  "pausiert": null,
- "status": "Bitcoin: Verkauf offen ab 56841.15, Stop 61204.15, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1). Ether: Verkauf offen ab 1594.64, Stop 1709.81, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
+ "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
+ "status": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby). Bitcoin: Verkauf offen ab 56841.15, Stop 61204.15, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1). Ether: Verkauf offen ab 1594.64, Stop 1709.81, kein Ziel, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
  "regel": "4-Std.-Ausbruch mit Tagestrend auf Bitcoin und Ether (Fassung ausbruch4h_krypto): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen, kein Ziel. Ausstieg nach 4 fertigen 4-Std.-Kerzen (16 Stunden). Verkauf spiegelbildlich. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
  "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
@@ -194,7 +195,7 @@
      "grenze": "2026-12-03 11:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 52936.8
+    "kurs": 51853.95
    },
    "ETHUSD": {
     "epic": "ETHUSD",
@@ -202,7 +203,7 @@
      "grenze": "2026-12-03 11:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1519.99
+    "kurs": 1526.48
    }
   }
  }

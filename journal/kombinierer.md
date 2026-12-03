@@ -1,4 +1,4 @@
-# Kombinierer, Stand 2026-12-02
+# Kombinierer, Stand 2026-12-03
 
 Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +177 € nach 127 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 56 davon genommen und −17 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 45 Trades und +93 € gewesen.
 
@@ -28,15 +28,15 @@ Bei 1 von 127 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Medi
 
 ## Gold-Duo doppelt (Zählung ohne Order)
 
-Das Gold-Duo mit doppeltem Einsatz steht nach 20 Trades und 7 Tagen bei −181 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt.
+Das Gold-Duo mit doppeltem Einsatz steht nach 20 Trades und 8 Tagen bei −181 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −270 €, das Urteil heißt sammelt.
 
 Gold-Bot C/B und Pine-K5 zusammen auf einem gedachten Konto mit 1.000 €, jeder Trade mit der doppelten Größe des Demo-Trades. Gezählt wird ab dem 25.11.2026 um 08.00 Uhr UTC. Ein Trade zählt nur, wenn sein Sicherheitsgeld noch auf das Konto passt. Liegt das Konto 30 % unter seinem Höchststand, ist die Zählung beendet. Die Regeln stehen in suche/VORAB_gold_duo_doppelt.yaml. Nur Demokonten, nur Auskunft, kein Bot liest diese Zahlen.
 
 | Trades gezählt | verpasst | noch offen | Summe | Kontostand | größter Rückgang | größtes Sicherheitsgeld | Gewinnfaktor | Tage | Urteil |
 |---|---|---|---|---|---|---|---|---|---|
-| 20 | – | 1 | −181 € | 819 € | −270 € | 740 € | 0,41 | 7 von 61 | sammelt |
+| 20 | – | 1 | −181 € | 819 € | −270 € | 740 € | 0,41 | 8 von 61 | sammelt |
 
-Stand des Urteils. 20 von 100 Trades, 7 von 61 Tagen.
+Stand des Urteils. 20 von 100 Trades, 8 von 61 Tagen.
 
 | Monat | Trades | Summe | Rendite pro Monat |
 |---|---|---|---|

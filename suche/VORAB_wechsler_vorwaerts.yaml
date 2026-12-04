@@ -1,0 +1,119 @@
+# Vorab festgelegt am 04.12.2026 nach Kirons Wahl auf der Karte (13:11 UTC, "Ja, mit 10 Jahren als Erklärung"), bevor
+# eine Zahl dieser Regel gerechnet wurde. Nur Zählung auf dem Papier, kein Bot, kein Konto, keine Order, keine
+# Regeländerung. Diese Datei wird nie geändert. Eine neue Regel bekommt eine neue Datei. Siegel in
+# journal/strategie-suche-protokoll.md ("VORAB_wechsler_vorwaerts sha256 ...").
+#
+# Anlass: Kirons Nachricht vom 04.12.2026 12:03 UTC (Komitee-Thread "Bots je nach Marktlage abwechseln"): die Bots so
+# zusammenstellen, dass sie sich jeden Monat abwechseln, um jeden Monat möglichst viel Gewinn zu machen. Die vier
+# versiegelten Wechsel aus suche/VORAB_wechsler.yaml sind alle durchgefallen (suche/ergebnis_wechsler.md).
+#
+# Vorher bekannt, darum ehrlich genannt: Die Auskunft in suche/ergebnis_wechsler.md hat diese Regel schon auf den
+# Monatsergebnissen der Bots aus den Rückblicken 11/2024 bis 10/2026 gezeigt. Versiegelt war nur die Summe: die drei
+# Vormonats-Sieger 238,8 R gegen 512,6 R aller Bots zusammen, besser in 8 von 23 Monaten. Erst nach dem Ergebnis
+# gerechnet: je Platz 79,6 R gegen 23,8 R für den Durchschnitts-Bot und 3,9 R für die drei Bots mit den meisten Trades
+# im Vormonat, besser in 16 von 23 Monaten. Diese Jahre waren für viele Bots die Suchjahre, und die Regel wurde nach
+# diesen Zahlen vorgeschlagen. Darum zählt hier nur, was ab Januar 2027 neu passiert. Bekannt sind auch die
+# Jahreszahlen je Bot der 10-Jahre-Auskunft (bot-rat/2026-12-04/zehn-jahre/ergebnis.md), nicht aber Ergebnisse je
+# Monat aus diesen Jahren. Schon verworfen und hier nicht neu geprüft: die beste Strategie der letzten 4 Wochen
+# nehmen (ab-4wochen, im Verworfen-Archiv als von Kiron verworfen, ein versiegelter Test dazu wurde nicht gefunden).
+# Diese Regel nimmt den Kalendermonat und drei Bots statt einem. Das ist ein naher Verwandter, darum zählt nur vorwärts.
+#
+# Kirons Regeln: Vorhersagen und Wechsel bewegen kein Geld, bevor sie sich bewährt haben (portfolio-manager
+# board/komitee/ORDNUNG.md Regel 1, Kirons Grundsatz vom 18.11.2026). Die 10 Jahre werden nur gezeigt und erklärt und
+# lassen nichts bestehen oder durchfallen (Kirons Wahl vom 04.12.2026 12:01 UTC). Ein Bestehen führt nur zu einer Karte
+# an Kiron. Für echtes Geld gelten die Aufstiegsregeln (suche/VORAB_aufstieg_alle.yaml) und Kirons Ja.
+
+format: 1
+wechsler_vorwaerts:
+  regel: >-
+    Für jeden Monat M ab 2027-01 werden auf dem Papier nur die drei Bots gezählt, die im Vormonat M-1 die höchste Summe
+    R hatten. Bei Gleichstand zählt der Bot mit mehr Trades in M-1, dann der Name nach dem Alphabet. Keine Mindestzahl an
+    Trades, keine andere Zahl als drei. Alle Bots handeln weiter wie bisher, an keinem Bot ändert sich etwas. Gemessen
+    wird nur, ob die drei Gewählten im Monat M mehr bringen als ein Durchschnitts-Bot und als drei zufällige Bots.
+    Gibt es weniger als drei Kandidaten, zählen alle Kandidaten, und S teilt trotzdem durch 3.
+
+  kandidaten: >-
+    Jeder Bot aus journal/vergleich.json (Listen rangliste und wunsch) mit mindestens einem geschlossenen Trade mit R in
+    M-1, der im Stand vor dem 1. Tag von M nicht im Standby steht (Feld standby leer) und nicht abgeschaltet ist
+    (rangliste: aktiv ist true, wunsch: der Bot steht in der Liste). Bots, die nur in Prozent messen und kein R haben
+    (heute scalp-j225), zählen nicht. Ebenso nicht die Bots, die nur Trades anderer Bots nachbilden, weil sonst
+    dieselben Trades doppelt zählen: die Kopierer buendel9, gold-buendel und v1-wachsend und die Mess-Zeile
+    gold-cb-long (ein Teil der Trades von gold-cb). Ein späterer Bot, der nach seiner Beschreibung in docs/bots/ Trades
+    anderer Bots kopiert, zählt aus demselben Grund nicht und wird im Bericht genannt. Alle anderen Mess-Bots und
+    Zwillinge mit eigenen Trades zählen mit.
+
+  daten: >-
+    Trades je Bot so, wie suche/vergleich.py sie zählt: für die Bots der Rangliste das Feld rangliste[].monate
+    (summe_r und trades je Monat), für die Bots mit festem Konto journal/<bot>/trades.jsonl (Feld r, Monat aus
+    closed_utc, nur Trades mit r, wie _wunsch). Der Monat ist der Monat des Ausstiegs in UTC. Auch Kirons
+    Hand-Ausstiege zählen so, wie sie dort stehen. Gelesen wird aus der Git-Geschichte von main (erster Elternteil):
+    Stand B(M) = letzter Commit vor dem 1. Tag von M um 00:00 UTC. Die Wahl für M kommt aus B(M) (Trades aus M-1,
+    Standby und Abschaltung). Das Ergebnis für M kommt aus B(M+1). Spätere Korrekturen zählen nicht. So ist die Wahl
+    vor jedem Monat festgelegt und kann jederzeit ohne Blick in die Zukunft nachgerechnet werden.
+
+  rechnung: >-
+    suche/wechsler_vorwaerts.py, geschrieben und mit eigenen Tests geprüft vor dem 01.01.2027. Nach dem 01.01.2027 nur
+    Fehlerbehebungen, jede mit einer Zeile im Protokoll. Aufruf "python -m suche.wechsler_vorwaerts --wahl 2027-01"
+    zeigt die Wahl eines Monats, "--urteil" rechnet das Urteil. Braucht die volle Git-Geschichte
+    (git fetch --unshallow).
+
+  messung:
+    sieger_platz: S(M) = Summe R der drei Gewählten in M geteilt durch 3. Ein Gewählter ohne Trade in M zählt 0.
+    durchschnitt: >-
+      A(M) = Summe R aller Bots mit mindestens einem Trade mit R in M geteilt durch ihre Zahl, mit denselben
+      Ausschlüssen wie bei den Kandidaten (kein Prozent-Bot, kein Kopierer, keine Mess-Zeile), auch Bots im Standby,
+      solange sie in M einen Trade schließen.
+    zufall: >-
+      In jedem Monat drei zufällige Bots aus denselben Kandidaten wie die Wahl (ohne Zurücklegen), ihre Summe R in M
+      geteilt durch 3, über die Monate aufsummiert. 2.000 Läufe, Saat 20270101, numpy default_rng, choice ohne
+      Zurücklegen, Kandidaten nach Namen sortiert. p = (1 + Zahl der Läufe mit Summe mindestens Summe S) / 2.001.
+    euro: 10 € je R wie die Seite "Alle Bots in 2 Jahren". Rendite pro Monat auf ein Konto mit 1.000 €.
+
+  urteil:
+    eine_variante: Eine Regel, kein Holm. Zwei Blicke auf dieselbe Regel, darum gilt bei jedem Blick p höchstens 0,025
+      (die 0,05 halbiert).
+    erster_blick: >-
+      Rechnung frühestens am 05.07.2027 über Januar bis Juni 2027 (6 Monate). Bestanden, wenn alle drei gelten: Summe S
+      größer als Summe A, S größer als A in mindestens 4 von 6 Monaten, p höchstens 0,025.
+    zweiter_blick: >-
+      Nur wenn der erste Blick nicht bestanden hat und sein p höchstens 0,20 ist: dieselbe Regel zählt unverändert bis
+      Dezember 2027 weiter, Rechnung frühestens am 05.01.2028 über Januar bis Dezember 2027 (12 Monate). Bestanden, wenn
+      Summe S größer als Summe A, S größer als A in mindestens 8 von 12 Monaten und p höchstens 0,025.
+    sonst: >-
+      Nicht bestanden. Die Regel kommt ins Verworfen-Archiv. Keine andere Zahl, keine andere Auswahl, kein neuer
+      Zeitraum ohne neue Datei und Kirons Karte.
+    was_bestehen_heisst: >-
+      Bestehen heißt nur, dass drei Bots nach dem Vormonat je Platz mehr bringen als ein Durchschnitts-Bot und als drei
+      zufällige Bots. Es heißt nicht, dass drei Bots mehr Euro bringen als alle Bots zusammen. Alle Bots zusammen haben
+      mehr Plätze und damit mehr Einsatz, das ist kein gleicher Vergleich.
+    geld: >-
+      Auch ein Bestehen bewegt kein Geld. Es folgt nur eine Karte an Kiron. Für echtes Geld gelten die Aufstiegsregeln
+      (suche/VORAB_aufstieg_alle.yaml) und Kirons Ja.
+
+  warum_und_wann: >-
+    Warum es gehen könnte: Die Marktlage hält oft einige Wochen. Ein Bot, dessen Markt im Vormonat zu ihm passte (Trend
+    bei Ausbruch-Bots, Rücksetzer bei Kauf-Bots, ruhiges oder wildes Gold), findet im Folgemonat oft noch dieselbe Lage.
+    Wann es scheitern sollte: an Wendepunkten, wenn die Lage zum Monatsanfang kippt (etwa März 2020), bei Bots mit nur
+    einem oder zwei Trades im Vormonat, deren Summe Glück war, und wenn gute Monate eines Bots eher auf schlechte folgen
+    (Rückkehr zur Mitte). Die Auskunft 11/2024 bis 10/2026 zeigte je Platz einen Vorsprung, aber in den Suchjahren.
+
+  auskunft_zehn_jahre: >-
+    Nur Erklärung, lässt nichts bestehen oder durchfallen. Dieselbe Regel (Wahl, Kandidaten mit mindestens einem Trade im
+    Vormonat, S, A, Zufall mit Saat 20270101) auf den Monatsergebnissen der Bots aus den Rückblicken, Monate 05/2015 bis
+    10/2024 (der erste Monat 04/2015 liefert nur die erste Wahl). Gerechnet mit dem Code der 10-Jahre-Auskunft des
+    Bot-Rats (bot-rat/2026-12-04/zehn-jahre/, Regeldatei VORAB_zehn_jahre_auskunft.yaml) und seinen Trade-Ausfuhren,
+    ohne etwas am Code der Bots zu ändern. Monat des Ausstiegs, wo die Rechnung ihn hat, sonst des Einstiegs (steht im
+    Bericht). Bots, deren Code keine einzelnen Trades liefert oder deren Daten nicht so weit reichen, stehen als "nicht
+    rechenbar" mit Grund im Bericht, nichts wird nachgebaut. scalp-j225 zählt nicht (nur Prozent). Erst wird diese
+    Datei versiegelt, dann werden die Monatsergebnisse ausgeführt und gerechnet. Bericht je Jahr: S, A, die Kontrolle
+    "drei Bots mit den meisten Trades im Vormonat" und der Zufallsvergleich, dazu je Bot, ob die Jahre seine Suchjahre
+    waren (Feld suchjahre der 10-Jahre-Auskunft). Dazu zwei bis drei Sätze, in welchen Jahren die Regel half oder
+    schadete und was am Markt anders war.
+
+  weltvorhersage_tipp: >-
+    Getrennt davon und nicht Teil dieses Urteils: Vor jedem Monat ab 2027-01 kann das Samstags-Komitee je Bot-Gruppe
+    (Gold, US-Kauf, Indizes und Scalper, Devisen, Krypto) eine Wahrscheinlichkeit "Gruppe im Plus" mit Grundquote in
+    portfolio-manager board/komitee/bilanz.md schreiben. Das wird vorher mit dem Zukunfts-Radar und dem
+    Prognose-Buch-Thread abgesprochen. Ein Tipp bewegt erst Geld, wenn alle drei Bedingungen der Komitee-Ordnung Regel 1
+    erfüllt sind (mindestens 30 aufgelöste Vorhersagen schlagen die Grundquote, ein versiegelter Bremstest hat bestanden,
+    Kiron sagt auf einer Karte ja).

@@ -25,7 +25,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 3 | -3,08 | -31 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 135 Trades, +18,34 R, Gewinnfaktor 1,23. Aufstieg: 135 von 100 Demo-Trades, 31 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 136 Trades, +18,67 R, Gewinnfaktor 1,23. Aufstieg: 136 von 100 Demo-Trades, 31 von 61 Tagen.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades
@@ -38,7 +38,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | DAX Eröffnungskerze | Account 1 | 2026-11-10 | 6 | -0,22 R | 0,95 | -1,30 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 6 von 100 Demo-Trades, 24 von 61 Tagen |
 | Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 5 | -0,55 % | 0,06 | -0,17 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 5 von 100 Demo-Trades, 24 von 61 Tagen |
 | Gold-Staffel | Account 1 | 2026-11-10 | 5 | -0,69 R | 0,62 | -15,21 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 5 von 100 Demo-Trades, 24 von 61 Tagen |
-| Gold Groß-Box | Account 6 | 2026-11-10 | 21 | +5,71 R | 1,52 | +22,72 | läuft (21 von 40 Trades) | suche/VORAB_gold_grossbox.yaml | 21 von 100 Demo-Trades, 24 von 61 Tagen |
+| Gold Groß-Box | Account 6 | 2026-11-10 | 22 | +6,04 R | 1,55 | +24,25 | läuft (22 von 40 Trades) | suche/VORAB_gold_grossbox.yaml | 22 von 100 Demo-Trades, 24 von 61 Tagen |
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 5 | -4,01 R | 0,00 | -19,42 | läuft (5 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 5 von 100 Demo-Trades, 23 von 61 Tagen |
 | Gold 4-Std.-Ausbruch mit Tagestrend | Account 4 | 2026-11-12 | 5 | +1,62 R | 3,44 | +7,26 | läuft (5 von 40 Trades) | suche/VORAB_gold_ausbruch4h_bot.yaml | 5 von 100 Demo-Trades, 22 von 61 Tagen |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei | Account 7 | 2026-11-19 | 2 | +0,10 R | 1,37 | +0,02 | läuft (2 von 40 Trades) | suche/VORAB_welt_ausbruch4h_bot.yaml | 2 von 100 Demo-Trades, 15 von 61 Tagen |

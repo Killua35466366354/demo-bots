@@ -9453,7 +9453,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 0.923,
+   "ergebnis_r": 0.933,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9476,7 +9476,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 2.957,
+   "ergebnis_r": 2.982,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9486,8 +9486,8 @@
   "richtung": -1,
   "linie": 3651.97,
   "gerade_gedreht": false,
-  "kerze": "2026-12-04 09:00:00",
-  "kurs": 3641.45,
+  "kerze": "2026-12-04 10:00:00",
+  "kurs": 3640.55,
   "genauer_175": {
    "richtung": -1,
    "linie": 3649.62,
@@ -9550,8 +9550,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-04T09:11:33+00:00",
- "letzte_kerze": "2026-12-04 08:45:00",
+ "stand": "2026-12-04T10:11:46+00:00",
+ "letzte_kerze": "2026-12-04 09:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",
@@ -9582,6 +9582,6 @@
    "box_1h": -1.2,
    "box_laufen": 15.71
   },
-  "urteil": "läuft (350 von 200 Trades, Urteil frühestens 2026-12-04)"
+  "urteil": "bestanden am 2026-12-04, Vorschlag an Kiron (350 Trades, PF_R 1.707)"
  }
 }

@@ -4,9 +4,9 @@
  "epic": "GOLD",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-04T19:08:47",
+ "stand": "2026-12-04T19:13:48",
  "start": "2026-11-10T17:08:37",
- "status": "Long offen, Stop 3700.1, TP1 bei 3777.71",
+ "status": "Long offen, Wächter hat den Stop auf TP1 gezogen (3777.71)",
  "regel": "Gleiche Einstiege, Größe und Stop wie der Gold-Bot C/B auf dem Hauptkonto, dazu Take-Profits verteilt: TP1 +2 R, TP2 +4 R, TP3 +6 R beim Broker. Wächter alle 5 Minuten: nach TP1 kommt der Stop auf TP1, nach TP2 auf TP2, so endet ein Trade, der +2 R erreicht hat, nie mehr im Minus. Abfänger wie Account 5: nach 4 Std. Stop 0,5 R hinter dem besten Kurs. Schließt der Gold-Bot, schließt er auch.",
  "vorab_abfang": "suche/VORAB_gold_staffel_abfang.yaml",
  "vorab": "suche/VORAB_gold_staffel.yaml",
@@ -17,16 +17,21 @@
   "richtung": 1,
   "size": 0.99,
   "entry": 3725.97,
-  "stop": 3700.1,
+  "stop": 3777.71,
   "dist": 25.87,
   "tp": [
    3777.71,
    3829.45,
    3881.68
   ],
-  "stufe": 0,
+  "stufe": 1,
   "opened_utc": "2026-12-04T15:13:37",
-  "bester": 3773.72
+  "bester": 3783.54,
+  "abfang": {
+   "zeit": "2026-12-04T19:13:48",
+   "beste": 3782.72
+  },
+  "stop_von": "TP1"
  },
  "zusammenfassung": {
   "trades": 6,

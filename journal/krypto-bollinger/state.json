@@ -1,54 +1,81 @@
 {
  "format": 1,
  "start": "2026-11-20T12:33:05",
- "summe_r": -0.376,
- "trades": 15,
+ "summe_r": 1.606,
+ "trades": 16,
  "maerkte": {
   "BTCUSD": {
    "trade": {
-    "id": "BTCUSD 2026-12-04T19:00",
+    "id": "BTCUSD 2026-12-04T23:00",
     "markt": "BTCUSD",
     "epic": "BTCUSD",
     "richtung": -1,
-    "grenze": "2026-12-04 19:00:00",
-    "dealId": "00000000-78bf-e8ea-049c-701d0015549e",
-    "size": 0.0032,
-    "entry": 48975.65,
-    "stop": 50629.39,
-    "ziel": 45685.57,
-    "dist": 1647.937708,
-    "bid_ein": 48981.45,
-    "opened_utc": "2026-12-04T19:02:24",
-    "spaet_min": 2.4,
-    "bis_utc": "2026-12-05 19:00:00",
+    "grenze": "2026-12-04 23:00:00",
+    "dealId": "00000000-78ff-6473-049c-701d0015549e",
+    "size": 0.0027,
+    "entry": 45872.65,
+    "stop": 47851.83,
+    "ziel": 41937.84,
+    "dist": 1971.332476,
+    "bid_ein": 45880.5,
+    "opened_utc": "2026-12-04T23:02:02",
+    "spaet_min": 2.0,
+    "bis_utc": "2026-12-05 23:00:00",
     "satz_nacht": 0.2,
     "lot": 1.0,
-    "eur_rate": 1.0829550000000001
+    "eur_rate": 1.082715
    },
-   "letzte_grenze": "2026-12-04 22:00:00",
+   "letzte_grenze": "2026-12-04 23:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 22:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-04 23:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 45920.55,
+    "mitte": 50358.23,
+    "oben": 53414.177585,
+    "unten": 47302.282415,
+    "rsi": 19.453957,
+    "atr": 1314.221651,
+    "dist": 1971.332476
    },
-   "letzter_schluss": "2026-12-03T15:34:13"
+   "letzter_schluss": "2026-12-04T22:47:32"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-04 22:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-04T23:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": -1,
+    "grenze": "2026-12-04 23:00:00",
+    "dealId": "00000000-78ff-6490-049c-701d0015549e",
+    "size": 0.095,
+    "entry": 1402.84,
+    "stop": 1459.59,
+    "ziel": 1288.65,
+    "dist": 56.981524,
+    "bid_ein": 1402.61,
+    "opened_utc": "2026-12-04T23:02:02",
+    "spaet_min": 2.0,
+    "bis_utc": "2026-12-05 23:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.082715
+   },
+   "letzte_grenze": "2026-12-04 23:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 22:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1499.71,
-    "mitte": 1554.6325,
-    "oben": 1593.94623,
-    "unten": 1515.31877,
-    "rsi": 30.238788,
-    "atr": 28.633658,
-    "dist": null
+    "grenze": "2026-12-04 23:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 1404.76,
+    "mitte": 1545.538,
+    "oben": 1619.713864,
+    "unten": 1471.362136,
+    "rsi": 18.840035,
+    "atr": 37.987683,
+    "dist": 56.981524
    },
    "letzter_schluss": "2026-12-03T14:06:39"
   }
  },
- "stand": "2026-12-04T22:16:49"
+ "stand": "2026-12-04T23:02:02"
 }

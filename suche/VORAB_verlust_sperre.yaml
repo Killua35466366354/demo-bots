@@ -1,0 +1,132 @@
+# Verlust-Sperre: Lassen sich Verlust-Trades vorher erkennen, so dass derselbe Verlust nicht zwei- oder dreimal passiert?
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Diese Datei legt den Test fest,
+# bevor eine Zahl dieser Varianten gerechnet wird. Sie ist versiegelt, sobald ihre Prüfsumme im Protokoll steht
+# (journal/strategie-suche-protokoll.md, Schlüssel VORAB_verlust_sperre). Eine neue Regel bekommt eine neue Datei.
+#
+# Anlass: Kirons Nachricht vom 04.12.2026 14:38 UTC (über den Koordinator an das Wechsel-Komitee): "es wäre ein
+# bisschen eventuell schöner zu sehen, wenn aus diesen Trades gelernt wird und eventuell, wenn sowas dann doch passiert,
+# also solche Trades nicht 2-3 Mal passieren". Dazu "es muss auch ganz lange ausgewertet sein, bis sowas auch wirklich
+# angenommen wird". Anlass war ein Trade mit −20 € (Gold-Staffel, Kauf, 04.12.2026 14:23 UTC, −1,0 R).
+#
+# Vorher nachgesehen, was schon geprüft ist:
+# - Verlierer umdrehen (Kirons "Reverse-Trade"): dreimal durchgefallen (Gold-Matrix-Umkehr 0 von 8, Spiegel beim
+#   Scalping mit Vorhersage 0 von 8, Bollinger umgedreht), Lehren "Umdrehen" und "Ziel und Stop tauschen" im
+#   Verworfen-Archiv. Wird hier nicht noch einmal gerechnet.
+# - Euro-Verlustgrenzen und Pause nach Verlusten (04.11.2026, nicht versiegelt, auf den Strategien von damals): kostete
+#   mehr, als es sparte. Lehre "Pausen".
+# - Rückgänge von V1 (suche/VORAB_v1_rueckgang.yaml): Gold bei nervösem Gold, Gold bei VIX über 20,67, kein Trade bei 3
+#   offenen Trades, 0 von 3. Lehre "Rückgänge kündigen sich nicht an".
+# - Trend oder Seitwärts je Bot (suche/VORAB_markt_regime.yaml): 0 von 14. Kalender der Groß-Box (Montag, Herbst): 0 von 2.
+# - Gold-Lernjournal: Idee 64 (nach einem Stop wieder einsteigen) −15,1 R, Idee 74 (nach einem Gewinn wieder einsteigen)
+#   −10,5 R, Abstand zur EMA als Sperre verworfen.
+# - Heute im Wechsel-Komitee (suche/VORAB_wechsler.yaml): Pine-K5 in ruhigen Zeiten nicht handeln, US-Trendschalter aus
+#   dem Markt-Wetter, Gold/Silber-Paar, 0 von 4.
+# Nie geprüft wurde, ob ein Bot nach zwei eigenen Verlusten in Folge den nächsten Trade besser auslässt, ob nach einem
+# vollen Stop auf demselben Markt der nächste Trade dort besser wartet, und ob ein Bot zu einer Tageszeit, zu der er im
+# Lernzeitraum verlor, danach besser nicht handelt.
+#
+# Ehrlich vorab: Vor dem Siegel wurden von den Trades dieser Datei nur Trefferquote, Größe der Gewinne und Summe R je
+# Monat der Gold-Bots angesehen (für die Rechnung, wie viele starke Gold-Trades 30 % im Monat bräuchten). Keine
+# Reihenfolge, keine Uhrzeit, kein Ergebnis nach einem Verlust. Die Trades sind Rückblick-Trades. An denselben Monaten
+# wurden die Bots ausgesucht. Ein Trade, der gesperrt wird, fällt einfach weg. Dass ein Bot mit Platzgrenze danach einen
+# anderen Trade nehmen könnte, ist hier nicht nachgebildet.
+
+verlust_sperre:
+  frage: >-
+    Lassen sich Verlust-Trades vorher an den eigenen letzten Verlusten des Bots, an einem frischen Stop auf demselben
+    Markt oder an der Tageszeit erkennen, so dass eine Sperre die Summe R erhöht, mehr als zufälliges Auslassen?
+
+  trades:
+    zeitraum: ["2024-11-01 00:00", "2026-10-31 23:59"]   # Einstieg UTC
+    quellen:
+      - datei: "Projektordner schatten-labor/alle_margin.csv"
+        sha256: f77cabede4a49abd320cead38dc1daa72633fd012d34e187a9c5d2d75ffcc9f0
+        spalten: {bot: id, markt: markt, einstieg: ein, ausstieg: aus, ergebnis: r}
+        ohne: [pine-tp3, r6-vortag-gbpjpy]        # seit 23.11.2026 abgeschaltet
+      - datei: suche/ergebnis_grosse_runde_trades.csv.gz
+        sha256: cd1a0fb737b14b59da247e9c05b557e7903d090deb832c2db7ff1cd7443ede63
+        varianten: {modell_indizes: modell-indizes, vix_sprung_us: vix-sprung}
+      - datei: suche/ergebnis_grosse_runde2_trades.csv.gz
+        sha256: 9c058468b366c5fafbac557592ab023e6a1a8d264d073c9302c93111afa8ff2a
+        varianten: {vix_sprung_welt: vix-sprung}
+      - datei: suche/ergebnis_youtube_runde_trades.csv.gz
+        sha256: f9cd12f57c7a2e344c196adaae22b9a9b8d73c301a156a9a180e435ac9389a6a
+        varianten: {williams_us: williams-us, ausbruch4h_krypto: krypto-ausbruch4h}
+      - datei: suche/ergebnis_notizen_runde_trades.csv.gz
+        sha256: e1a635697db6d6752e6a12409658173603a7e1177d7a56b2e692047e4ee83741
+        varianten: {bollinger_umkehr_krypto_weit: krypto-bollinger}
+        spalten_runden: {einstieg: ein_utc, ausstieg: aus_utc, ergebnis: R, markt: markt}
+    maerkte_gleich: {SPXUSD: US500, NSXUSD: US100, GRXEUR: DE40, UKXGBP: UK100, JPXJPY: J225}
+    wie_wechsler: "Dieselben Bots und Varianten wie suche/wechsler.py (zwei_jahre_trades), ohne die zwei abgeschalteten."
+    bekannt: "Das Ergebnis eines Trades gilt erst ab seiner Ausstiegszeit als bekannt. Für einen Trade zählen nur Trades mit Ausstieg strikt vor seinem Einstieg."
+
+  varianten:
+    bot_zwei_verluste: >-
+      Ein Trade wird gesperrt, wenn die zwei letzten Trades desselben Bots, deren Ausstieg vor seinem Einstieg liegt,
+      beide mit R unter 0 endeten. Gesperrte Trades zählen weiter als letzte Trades mit (im Schatten mitgeschrieben,
+      wie es ein Zwilling live könnte). Die Sperre endet also, sobald ein Trade dieses Bots, gesperrt oder nicht, im
+      Plus endet. Das ist Kirons "nicht 2-3 Mal".
+    markt_stop_24h: >-
+      Ein Trade wird gesperrt, wenn auf demselben Markt in den 24 Stunden vor seinem Einstieg ein Trade irgendeines Bots
+      dieser Liste (auch desselben Bots, gesperrt oder nicht) mit R höchstens −0,9 endete (ein voller Stop).
+    gelernte_stunde: >-
+      Je Bot wird im Lernzeitraum 01.11.2024 bis 31.12.2025 die Einstiegsstunde in UTC in vier Blöcke geteilt (0-5, 6-11,
+      12-17, 18-23 Uhr). Gewählt wird der Block mit der kleinsten Summe R unter den Blöcken mit mindestens 20 Trades,
+      aber nur, wenn diese Summe unter 0 liegt. Ab 01.01.2026 werden die Trades dieses Bots in diesem Block gesperrt.
+      Nur ein Bot mit mindestens zwei Blöcken mit je mindestens 20 Trades im Lernzeitraum kann eine Sperre bekommen,
+      sonst wäre es nur das Abschalten eines ganzen Bots. Ein Bot ohne solchen Block bekommt keine Sperre.
+
+  urteil:
+    zeitraum:
+      bot_zwei_verluste: ["2024-11-01", "2026-10-31"]
+      markt_stop_24h: ["2024-11-01", "2026-10-31"]
+      gelernte_stunde: ["2026-01-01", "2026-10-31"]
+    haelften:
+      bot_zwei_verluste: [["2024-11-01", "2025-10-31"], ["2025-11-01", "2026-10-31"]]
+      markt_stop_24h: [["2024-11-01", "2025-10-31"], ["2025-11-01", "2026-10-31"]]
+      gelernte_stunde: [["2026-01-01", "2026-05-31"], ["2026-06-01", "2026-10-31"]]
+    S: "Summe R aller gesperrten Trades im Urteilszeitraum, über alle Bots. Eine Sperre hilft nur, wenn S unter 0 liegt."
+    streich_vergleich: >-
+      Je Bot ist m die Zahl seiner gesperrten Trades im Urteilszeitraum. In 2.000 Zufallsläufen (Startwert 20261205, numpy
+      default_rng, Bots nach Namen sortiert, Trades nach Einstieg) werden je Bot m zufällige seiner Trades aus dem
+      Urteilszeitraum gesperrt (choice ohne Zurücklegen) und die gesperrten R über alle Bots summiert. p = (1 + Zahl der
+      Läufe mit einer Summe höchstens S) / 2.001.
+    holm: "Über die drei Varianten, Niveau 0,05: das kleinste p höchstens 0,05/3, das nächste höchstens 0,05/2, das letzte höchstens 0,05, schrittweise."
+    bestanden_wenn:
+      - "mindestens 30 gesperrte Trades im Urteilszeitraum"
+      - "S unter 0"
+      - "Holm bestanden"
+      - "in beiden Hälften ist die Summe R der gesperrten Trades unter 0"
+      - "Gewinnfaktor aller übrigen Trades im Urteilszeitraum höher als der Gewinnfaktor aller Trades ohne Sperre"
+    kosten: "Die R der Trades enthalten schon Spread und Kosten des Rückblicks. Keine weiteren Kosten."
+    probelauf: >-
+      Vor dem Urteil: 100 Läufe, in denen die R jedes Bots unter seinen Trades gemischt werden (Startwert 20261206), mit
+      je 500 Zufallsläufen im Streich-Vergleich, für bot_zwei_verluste und markt_stop_24h. Liegt bei einer der beiden der
+      Anteil der Läufe mit p höchstens 0,05 über 12 %, ist der Test nicht brauchbar und keine Variante besteht.
+
+  bericht: >-
+    Je Variante: gesperrte Trades, S, p, Holm, beide Hälften, Gewinnfaktor vorher und nachher, Summe R vorher und
+    nachher, in Euro mit 10 € je R. Je Bot dieselben Zahlen. Die Gold-Bots zusammen als Auskunft, ohne eigenes Urteil.
+    Ergebnis in suche/ergebnis_verlust_sperre.md und im Projektordner komitee-wechsler-2026-12-04/verlust-sperre/.
+
+  auskunft_zehn_jahre: >-
+    Nur Erklärung, lässt nichts bestehen oder durchfallen (Kirons Karte vom 04.12.2026 12:01 UTC). Dieselben drei Sperren
+    auf den Trades 05/2015 bis 10/2024 aus Projektordner komitee-wechsler-2026-12-04/zehn-jahre/ (wie dort rechnen.py,
+    20 Bots). Fehlt dort die Ausstiegszeit (Vortag, London, Rücksetzer, Noise, Eröffnungs-Scalper), gilt das Ergebnis
+    erst ab 00:00 UTC des übernächsten Tags nach dem Einstieg als bekannt. markt_stop_24h nur für die Gold-Bots, weil
+    die Ausfuhren den Markt nicht nennen und die Gold-Bots alle auf Gold handeln. gelernte_stunde lernt an 05/2015 bis
+    12/2019 und wird an 01/2020 bis 10/2024 angesehen. Je Sperre S, p mit 2.000 Läufen und S je Jahr, dazu warum und
+    wann sie half oder schadete.
+
+  keine_nachbesserung: "Keine anderen Zahlen von Verlusten, Stunden, Blöcken, Schwellen, Zeiträumen oder Bots nach dem Ergebnis."
+
+  dann:
+    bestanden: >-
+      Nichts ändert sich an einem Bot. Claude bringt Kiron eine Karte. Erst auf sein Ja baut der Thread, dem ein Bot
+      gehört, einen Zwilling mit Sperre nach suche/VORAB_zwilling.yaml, mit eigener Regeldatei. Nie für gold-cb oder
+      Mess-Bots. Der Zwilling zählt vorwärts, bevor irgendetwas für echtes Geld gilt.
+    durchgefallen: "Kommt ins Archiv der verworfenen Ideen mit dem Ergebnis und, wenn der Grund neu ist, einer Lehre."
+    echtes_geld: "Den Schritt zu echtem Geld entscheidet nur Kiron."
+
+  dateien: "Rechnung suche/verlust_sperre.py, Tests tests/test_verlust_sperre.py, Ergebnis suche/ergebnis_verlust_sperre.md"

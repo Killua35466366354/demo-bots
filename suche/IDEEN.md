@@ -387,3 +387,12 @@ der höchsten Summe R im Vormonat zählen ab Januar 2027 auf dem Papier, ohne Ge
 (`suche/ergebnis_wechsler_vorwaerts_auskunft.md`): 05/2015 bis 10/2024 brachte ein Sieger-Platz +26,2 R, ein
 Durchschnitts-Bot −47,4 R, p 0,055, besser in 6 von 10 Jahren, schlechter 2016 und 2020 bis 2022. Das Plus kam ganz von
 den beiden Vortag-Bots in ihren Suchjahren (+123,5 R), Pine-K5 kostete −78,2 R. Vor dem Urteil nicht neu prüfen.
+
+**Verlust-Sperre (04.12.2026, Kirons Nachricht 14:38 UTC "solche Trades nicht 2-3 Mal"):** Versiegelt in
+`suche/VORAB_verlust_sperre.yaml` (14:44 UTC), Ergebnis `suche/ergebnis_verlust_sperre.md`. Drei Sperren auf 7.740
+Rückblick-Trades von 22 Bots 11/2024 bis 10/2026, 0 von 3 bestanden. Nach zwei eigenen Verlusten aussetzen: die
+gesperrten 2.397 Trades brachten +229,2 R (p 0,22). 24 Std. nach einem vollen Stop auf demselben Markt warten: 3.062
+Trades mit +159,7 R gesperrt, Gewinnfaktor 1,23 auf 1,37, aber Summe kleiner (p 0,021, Holm nein). Gelernte schlechte
+Tageszeit: 2026 +4,6 R gesperrt (p 0,34). In den zehn alten Jahren half Aussetzen nur, weil die Bots damals verloren.
+Starke Gold-Trades: in 24 Monaten nur 2 Trades ab 10 R, die drei größten Gold-Trades je Monat im Schnitt 16,9 R. Ohne
+neue Daten nicht neu prüfen. Verlierer umdrehen wurde nicht noch einmal gerechnet.

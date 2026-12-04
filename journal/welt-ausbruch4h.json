@@ -2,10 +2,10 @@
  "bot": "welt-ausbruch4h",
  "name": "4-Std.-Ausbruch DAX, FTSE, Nikkei",
  "konto": "Account 7",
- "stand": "2026-12-04T15:03:54",
+ "stand": "2026-12-04T19:02:03",
  "start": "2026-11-19T13:18:33",
  "pausiert": null,
- "status": "FTSE 100: Kauf offen ab 10991.2, Stop 10886.7, Ziel 11093.1, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
+ "status": "FTSE 100: Kauf offen ab 10991.2, Stop 10886.7, Ziel 11093.1, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 2)",
  "regel": "4-Std.-Ausbruch mit Tagestrend auf DAX, FTSE 100 und Nikkei 225 (Fassung ausbruch4h_welt_ziel_1r): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen, Ziel 1 R. Ausstieg spätestens nach 4 fertigen 4-Std.-Kerzen. Verkauf spiegelbildlich. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_notizen_runde.md): 2024 bis 2026 393 Trades (etwa 2,7 je Woche), Gewinnfaktor 1,30, 2026 1,66, aber nur 2,26 statt 3 Standardabweichungen über dem Zufall. Dieselbe Regel ohne Ziel war am 18.11. mit 1,24 schon knapp (suche/ergebnis_rueckblick.md).",
  "vorab": "suche/VORAB_welt_ausbruch4h_bot.yaml",
@@ -27,7 +27,7 @@
    "size": 0.04,
    "dist": 103.238772,
    "opened_utc": "2026-12-04T11:01:59",
-   "kerzen": 1
+   "kerzen": 2
   }
  ],
  "zusammenfassung": {
@@ -103,55 +103,55 @@
   }
  ],
  "blick": {
-  "naechste_4h_kerze_endet_utc": "2026-12-04 19:00:00",
+  "naechste_4h_kerze_endet_utc": "2026-12-04 23:00:00",
   "maerkte": {
    "GRXEUR": {
     "epic": "DE40",
     "letzte_pruefung": {
-     "grenze": "2026-12-04 15:00:00",
-     "ergebnis": "Kauf-Ausbruch gegen den Tagestrend",
-     "richtung": 1,
-     "schluss": 25960.9,
-     "hoch_davor": 25942.6,
+     "grenze": "2026-12-04 19:00:00",
+     "ergebnis": "kein Ausbruch",
+     "richtung": 0,
+     "schluss": 25832.8,
+     "hoch_davor": 25997.8,
      "tief_davor": 25426.9,
-     "trend": false,
+     "trend": null,
      "dist": null
     },
     "signal": {
      "markt": "GRXEUR",
-     "grenze": "2026-12-04 15:00:00",
-     "richtung": 1,
-     "trend": false,
+     "grenze": "2026-12-04 19:00:00",
+     "richtung": 0,
+     "trend": null,
      "dist": null,
      "ziel_abstand": null,
      "ok": false,
      "warten": false,
-     "ergebnis": "Kauf-Ausbruch gegen den Tagestrend",
-     "tageskerzen": 284,
-     "schluss": 25960.9,
-     "hoch_davor": 25942.6,
+     "ergebnis": "kein Ausbruch",
+     "tageskerzen": 283,
+     "schluss": 25832.8,
+     "hoch_davor": 25997.8,
      "tief_davor": 25426.9,
      "tagestrend": 0,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 25952.6
+    "kurs": 25826.3
    },
    "UKXGBP": {
     "epic": "UK100",
     "letzte_pruefung": {
-     "grenze": "2026-12-04 15:00:00",
+     "grenze": "2026-12-04 19:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 11015.4
+    "kurs": 10961.5
    },
    "JPXJPY": {
     "epic": "J225",
     "letzte_pruefung": {
-     "grenze": "2026-12-04 15:00:00",
+     "grenze": "2026-12-04 19:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 60293.5,
+     "schluss": 60153.5,
      "hoch_davor": 62153.5,
      "tief_davor": 59751.0,
      "trend": null,
@@ -159,7 +159,7 @@
     },
     "signal": {
      "markt": "JPXJPY",
-     "grenze": "2026-12-04 15:00:00",
+     "grenze": "2026-12-04 19:00:00",
      "richtung": 0,
      "trend": null,
      "dist": null,
@@ -167,15 +167,15 @@
      "ok": false,
      "warten": false,
      "ergebnis": "kein Ausbruch",
-     "tageskerzen": 284,
-     "schluss": 60293.5,
+     "tageskerzen": 283,
+     "schluss": 60153.5,
      "hoch_davor": 62153.5,
      "tief_davor": 59751.0,
      "tagestrend": -1,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 60208.5
+    "kurs": 60128.5
    }
   }
  }

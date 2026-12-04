@@ -5,39 +5,58 @@
  "trades": 15,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-04 18:00:00",
+   "trade": {
+    "id": "BTCUSD 2026-12-04T19:00",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": -1,
+    "grenze": "2026-12-04 19:00:00",
+    "dealId": "00000000-78bf-e8ea-049c-701d0015549e",
+    "size": 0.0032,
+    "entry": 48975.65,
+    "stop": 50629.39,
+    "ziel": 45685.57,
+    "dist": 1647.937708,
+    "bid_ein": 48981.45,
+    "opened_utc": "2026-12-04T19:02:24",
+    "spaet_min": 2.4,
+    "bis_utc": "2026-12-05 19:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.0829550000000001
+   },
+   "letzte_grenze": "2026-12-04 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 18:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 50063.65,
-    "mitte": 51521.485,
-    "oben": 53242.28744,
-    "unten": 49800.68256,
-    "rsi": 34.353611,
-    "atr": 1081.01938,
-    "dist": null
+    "grenze": "2026-12-04 19:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 48901.5,
+    "mitte": 51286.36,
+    "oben": 53087.891712,
+    "unten": 49484.828288,
+    "rsi": 29.167363,
+    "atr": 1098.625138,
+    "dist": 1647.937708
    },
    "letzter_schluss": "2026-12-03T15:34:13"
   },
   "ETHUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-04 18:00:00",
+   "letzte_grenze": "2026-12-04 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 18:00:00",
+    "grenze": "2026-12-04 19:00:00",
     "ergebnis": "Schluss im Band oder RSI nicht extrem",
     "richtung": 0,
-    "schluss": 1549.33,
-    "mitte": 1571.0315,
-    "oben": 1619.975124,
-    "unten": 1522.087876,
-    "rsi": 41.195346,
-    "atr": 25.867948,
+    "schluss": 1538.0,
+    "mitte": 1566.4495,
+    "oben": 1609.376464,
+    "unten": 1523.522536,
+    "rsi": 38.031631,
+    "atr": 26.273809,
     "dist": null
    },
    "letzter_schluss": "2026-12-03T14:06:39"
   }
  },
- "stand": "2026-12-04T18:01:56"
+ "stand": "2026-12-04T19:02:24"
 }

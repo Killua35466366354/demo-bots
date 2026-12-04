@@ -6,15 +6,15 @@
  "maerkte": {
   "GRXEUR": {
    "trade": null,
-   "letzte_grenze": "2026-12-04 15:00:00",
+   "letzte_grenze": "2026-12-04 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 15:00:00",
-    "ergebnis": "Kauf-Ausbruch gegen den Tagestrend",
-    "richtung": 1,
-    "schluss": 25960.9,
-    "hoch_davor": 25942.6,
+    "grenze": "2026-12-04 19:00:00",
+    "ergebnis": "kein Ausbruch",
+    "richtung": 0,
+    "schluss": 25832.8,
+    "hoch_davor": 25997.8,
     "tief_davor": 25426.9,
-    "trend": false,
+    "trend": null,
     "dist": null
    }
   },
@@ -34,28 +34,28 @@
     "bid_ein": 10989.9,
     "opened_utc": "2026-12-04T11:01:59",
     "spaet_min": 2.0,
-    "kerzen": 1,
+    "kerzen": 2,
     "halte_kerzen": 4,
     "bis_utc": "2026-12-18 11:00:00",
     "satz_nacht": 0.065,
     "lot": 1.0,
     "eur_rate": 0.83478
    },
-   "letzte_grenze": "2026-12-04 15:00:00",
+   "letzte_grenze": "2026-12-04 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 15:00:00",
+    "grenze": "2026-12-04 19:00:00",
     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
    },
    "letzter_schluss": "2026-12-03T03:01:51"
   },
   "JPXJPY": {
    "trade": null,
-   "letzte_grenze": "2026-12-04 15:00:00",
+   "letzte_grenze": "2026-12-04 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 15:00:00",
+    "grenze": "2026-12-04 19:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 60293.5,
+    "schluss": 60153.5,
     "hoch_davor": 62153.5,
     "tief_davor": 59751.0,
     "trend": null,
@@ -64,5 +64,5 @@
    "letzter_schluss": "2026-11-23T11:01:53"
   }
  },
- "stand": "2026-12-04T15:03:54"
+ "stand": "2026-12-04T19:02:03"
 }

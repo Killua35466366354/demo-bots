@@ -1,48 +1,28 @@
 {
- "stand_utc": "2026-12-04T19:46:37.613546",
- "status": "Position offen",
+ "stand_utc": "2026-12-04T20:01:56.807818",
+ "status": "wartet auf das nächste Signal (15 Uhr New York)",
  "regel": "Trend-Rücksetzer Dow (US30) (Runde 5b/5c, gleiche Regel wie US500): einmal am Tag um 15 Uhr New York; über dem 200-Tage-Schnitt kaufen, wenn RSI(2) unter 10 schließt, darunter verkaufen bei RSI(2) über 90; raus über/unter dem 5-Tage-Schnitt, beim Gegensignal oder nach 5 Handelstagen; Notstop 3 x ATR(20), kein Ziel, kleinste Größe. Capital.com-Tageskerzen 2025 bis Oktober 2026: 23 Trades, Gewinnfaktor 1,48.",
  "bot": "r5-ruecksetzer-us30",
  "epic": "US30",
  "konto": "…9086",
  "konto_name": "Account 5",
- "kontostand": 1031.27,
+ "kontostand": 1031.04,
  "start_kontostand": 1000.0,
  "start_utc": "2026-11-05T11:17:01.629112",
- "offen": {
-  "dealId": "00000000-773f-b1c8-049c-701f0015549e",
-  "side": -1,
-  "tag": "2026-11-27",
-  "signal_bar": "2026-11-27",
-  "entry": 50784.8,
-  "oben": null,
-  "unten": null,
-  "stop_dist": 2655.5,
-  "tp_dist": null,
-  "size": 0.001,
-  "lot": 1.0,
-  "currency": "USD",
-  "eur_rate": 1.093485,
-  "opened_utc": "2026-11-27T20:02:02.094",
-  "konto_kurz": "…9086"
- },
- "position": {
-  "upl": -0.09,
-  "stop": 53440.3,
-  "ziel": null
- },
+ "offen": null,
+ "position": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-04T19:46:37.613546",
-  "action": "none",
-  "why": "wartet auf 15 Uhr New York",
-  "bar": null
+  "zeit": "2026-12-04T20:01:56.807818",
+  "action": "close",
+  "why": "Ausstieg nach 5 Tagen: {'schluss': 50820.5, 'sma200': 50867.64, 'sma5': 51018.1, 'rsi2': 24.7, 'atr20': 807.09}",
+  "bar": "2026-12-04 19:00:00"
  },
  "zusammenfassung": {
-  "trades": 1,
-  "treffer_pct": 0.0,
-  "pf": 0.0,
-  "summe_pct": -4.497,
-  "pnl_eur": -2.12
+  "trades": 2,
+  "treffer_pct": 50.0,
+  "pf": 0.003,
+  "summe_pct": -4.484,
+  "pnl_eur": -2.11
  },
  "letzte_trades": [
   {
@@ -67,6 +47,31 @@
    "pnl": -2.3218,
    "waehrung": "USD",
    "pnl_eur": -2.12,
+   "geschaetzt": false,
+   "konto": "…9086"
+  },
+  {
+   "bot": "r5-ruecksetzer-us30",
+   "epic": "US30",
+   "side": "short",
+   "dealId": "00000000-773f-b1c8-049c-701f0015549e",
+   "tag": "2026-11-27",
+   "signal_bar": "2026-11-27",
+   "size": 0.001,
+   "entry": 50784.8,
+   "exit": 50778.4,
+   "stop_dist": 2655.5,
+   "tp_dist": null,
+   "oben": null,
+   "unten": null,
+   "opened_utc": "2026-11-27T20:02:02.094",
+   "closed_utc": "2026-12-04T20:01:56.807818",
+   "reason": "Ausstiegssignal (5-Tage-Schnitt oder Gegensignal)",
+   "pct": 0.0126,
+   "r": 0.002,
+   "pnl": 0.0064,
+   "waehrung": "USD",
+   "pnl_eur": 0.01,
    "geschaetzt": false,
    "konto": "…9086"
   }

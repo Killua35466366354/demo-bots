@@ -1,6 +1,6 @@
 # Kombinierer, Stand 2026-12-04
 
-Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +85 € nach 146 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 62 davon genommen und +3 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 49 Trades und +19 € gewesen.
+Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +89 € nach 149 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 59 davon genommen und +67 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 50 Trades und +32 € gewesen.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Nur Demokonten, nur Auskunft, kein Bot liest diese Datei.
 
@@ -8,23 +8,25 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 146 von 146 | – | +85 € | −344 € | +42 € (4,2 %) | 3.519 € |
-| Regeln eines echten Kontos | 62 von 146 | schon genug offen 3, Markt schon belegt 78, Tagesstopp 3 | +3 € | −131 € | +2 € (0,1 %) | 2.549 € |
-| weitere Kontoregeln (nur Vergleich) | 86 von 146 | Markt schon belegt 53, Tagesstopp 7 | −95 € | −188 € | −47 € (−4,7 %) | 3.262 € |
-| Kontoregeln mit Margin-Ampel 30 % | 49 von 146 | Markt schon belegt 81, zu wenig Margin frei 14, Tagesstopp 2 | +19 € | −106 € | +10 € (1,0 %) | 260 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 50 von 146 | Markt schon belegt 81, zu wenig Margin frei 13, Tagesstopp 2 | +22 € | −106 € | +11 € (1,1 %) | 306 € |
+| ohne Grenzen | 149 von 149 | – | +89 € | −344 € | +44 € (4,4 %) | – |
+| Regeln eines echten Kontos | 59 von 149 | schon genug offen 31, Markt schon belegt 57, Tagesstopp 2 | +67 € | −87 € | +33 € (3,3 %) | – |
+| weitere Kontoregeln (nur Vergleich) | 88 von 149 | Markt schon belegt 53, Tagesstopp 8 | −93 € | −188 € | −47 € (−4,7 %) | – |
+| Kontoregeln mit Margin-Ampel 30 % | 50 von 149 | schon genug offen 18, Markt schon belegt 66, zu wenig Margin frei 12, Margin unbekannt 1, Tagesstopp 2 | +32 € | −96 € | +16 € (1,6 %) | 283 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 51 von 149 | schon genug offen 18, Markt schon belegt 66, zu wenig Margin frei 11, Margin unbekannt 1, Tagesstopp 2 | +35 € | −96 € | +17 € (1,8 %) | 306 € |
 
-Bei 2 von 146 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
+Bei 5 von 149 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
 
 ## Kern-Kombi
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 11 von 11 | – | −112 € | −112 € | −56 € (−5,6 %) | 2.466 € |
-| Regeln eines echten Kontos | 11 von 11 | – | −112 € | −112 € | −56 € (−5,6 %) | 2.466 € |
-| weitere Kontoregeln (nur Vergleich) | 11 von 11 | – | −112 € | −112 € | −56 € (−5,6 %) | 2.466 € |
-| Kontoregeln mit Margin-Ampel 30 % | 0 von 11 | zu wenig Margin frei 11 | 0 € | 0 € | 0 € (0,0 %) | – |
-| mit Margin-Ampel 50 % (nur Vergleich) | 0 von 11 | zu wenig Margin frei 11 | 0 € | 0 € | 0 € (0,0 %) | – |
+| ohne Grenzen | 13 von 13 | – | −108 € | −112 € | −54 € (−5,4 %) | – |
+| Regeln eines echten Kontos | 13 von 13 | – | −108 € | −112 € | −54 € (−5,4 %) | – |
+| weitere Kontoregeln (nur Vergleich) | 13 von 13 | – | −108 € | −112 € | −54 € (−5,4 %) | – |
+| Kontoregeln mit Margin-Ampel 30 % | 1 von 13 | zu wenig Margin frei 11, Margin unbekannt 1 | +2 € | 0 € | +2 € (0,2 %) | 50 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 1 von 13 | zu wenig Margin frei 11, Margin unbekannt 1 | +2 € | 0 € | +2 € (0,2 %) | 50 € |
+
+Bei 2 von 13 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
 
 ## Gold-Duo doppelt (Zählung ohne Order)
 

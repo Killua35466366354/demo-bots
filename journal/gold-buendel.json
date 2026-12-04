@@ -2,9 +2,9 @@
  "bot": "gold-buendel",
  "name": "Gold-Bündel aus 3 Bots",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-04T14:17:03",
+ "stand": "2026-12-04T14:32:14",
  "start": "2026-11-26T10:47:13",
- "status": "1 Kopie offen, gedachter Kontostand 694.37 € nach 3 fertigen Kopien",
+ "status": "0 Kopien offen, gedachter Kontostand 687.29 € nach 4 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der drei Gold-Bots (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
@@ -18,29 +18,16 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 700,
- "kontostand_gedacht_eur": 694.37,
+ "kontostand_gedacht_eur": 687.29,
  "risiko_naechste_kopie_eur": 7.0,
  "hedging": true,
- "offen": [
-  {
-   "quelle": "gold-cb",
-   "epic": "GOLD",
-   "richtung": 1,
-   "entry": 3717.56,
-   "stop": 3706.85,
-   "ziel": null,
-   "size": 0.71,
-   "risiko_eur": 6.92,
-   "margin_eur": 121.9,
-   "opened_utc": "2026-12-04T14:17:03"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 3,
-  "summe_r": -0.82,
-  "gewinnfaktor": 0.27,
-  "pf_r": 0.27,
-  "summe_eur": -5.63,
+  "trades": 4,
+  "summe_r": -1.83,
+  "gewinnfaktor": 0.14,
+  "pf_r": 0.14,
+  "summe_eur": -12.71,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": null,
@@ -109,6 +96,27 @@
    "risiko_eur": 6.89,
    "r": 0.302,
    "eur": 2.08
+  },
+  {
+   "id": "gold-buendel",
+   "quelle": "gold-cb",
+   "quelle_deal": "00000000-7894-7451-049b-eb710015549e",
+   "dealId": "00000000-78ae-f4fa-049c-a8a80015549e",
+   "epic": "GOLD",
+   "richtung": 1,
+   "size": 0.71,
+   "entry": 3717.56,
+   "stop_start": 3706.85,
+   "stop": 3706.85,
+   "ziel": null,
+   "exit": 3706.77,
+   "grund": "Stop",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-04T14:17:03",
+   "closed_utc": "2026-12-04T14:32:14",
+   "risiko_eur": 6.92,
+   "r": -1.0075,
+   "eur": -7.08
   }
  ]
 }

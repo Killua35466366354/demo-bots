@@ -6,41 +6,62 @@
  "maerkte": {
   "GRXEUR": {
    "trade": null,
-   "letzte_grenze": "2026-12-04 07:00:00",
+   "letzte_grenze": "2026-12-04 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 07:00:00",
+    "grenze": "2026-12-04 11:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 25812.2,
+    "schluss": 25867.7,
     "hoch_davor": 25942.6,
-    "tief_davor": 25408.6,
+    "tief_davor": 25421.1,
     "trend": null,
     "dist": null
    }
   },
   "UKXGBP": {
-   "trade": null,
-   "letzte_grenze": "2026-12-04 07:00:00",
+   "trade": {
+    "id": "UK100 2026-12-04T11:00",
+    "markt": "UKXGBP",
+    "epic": "UK100",
+    "richtung": 1,
+    "grenze": "2026-12-04 11:00:00",
+    "dealId": "00000000-7880-4dab-049c-70750015549e",
+    "size": 0.04,
+    "entry": 10991.2,
+    "stop": 10886.7,
+    "ziel": 11093.1,
+    "dist": 103.238772,
+    "bid_ein": 10989.9,
+    "opened_utc": "2026-12-04T11:01:59",
+    "spaet_min": 2.0,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-18 11:00:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 0.83478
+   },
+   "letzte_grenze": "2026-12-04 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 07:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 10954.6,
+    "grenze": "2026-12-04 11:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 10986.3,
     "hoch_davor": 10974.7,
-    "tief_davor": 10705.8,
-    "trend": null,
-    "dist": null
+    "tief_davor": 10714.3,
+    "trend": true,
+    "dist": 103.238772
    },
    "letzter_schluss": "2026-12-03T03:01:51"
   },
   "JPXJPY": {
    "trade": null,
-   "letzte_grenze": "2026-12-04 07:00:00",
+   "letzte_grenze": "2026-12-04 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-04 07:00:00",
+    "grenze": "2026-12-04 11:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 60228.5,
+    "schluss": 60368.5,
     "hoch_davor": 62153.5,
     "tief_davor": 59634.7,
     "trend": null,
@@ -49,5 +70,5 @@
    "letzter_schluss": "2026-11-23T11:01:53"
   }
  },
- "stand": "2026-12-04T07:01:54"
+ "stand": "2026-12-04T11:01:59"
 }

@@ -4,14 +4,14 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 
 | # | Strategie | Gruppe | Demo-Trades | Summe R | Gewinnfaktor | Demo-€ | Soll bisher | Aufstieg |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Gold-Bot C/B | verbessern | 6 | +8,28 | 3,06 | +134,58 | 6,4 Trades, +1,37 R | 6 von 100 Demo-Trades, 31 von 61 Tagen |
+| 1 | Gold-Bot C/B | verbessern | 7 | +7,28 | 2,45 | +112,48 | 6,4 Trades, +1,37 R | 7 von 100 Demo-Trades, 31 von 61 Tagen |
 | 2 | Trend-Rücksetzer US500 | behalten | 0 | +0,00 | – | +0,00 | 1,1 Trades, +0,25 R | 0 von 100 Demo-Trades, 30 von 61 Tagen |
 | 3 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 0,9 Trades, +0,10 R | 0 von 100 Demo-Trades, 30 von 61 Tagen |
 | 4 | Trend-Rücksetzer US100 | behalten | 0 | +0,00 | – | +0,00 | 1,0 Trades, +0,10 R | 0 von 100 Demo-Trades, 30 von 61 Tagen |
 | 5 | London GBP/USD | labor | 0 | +0,00 | – | +0,00 | 2,3 Trades, +0,25 R | 0 von 100 Demo-Trades, 29 von 61 Tagen |
 | 6 | Trend-Rücksetzer Dow | labor | 1 | -1,00 | 0,00 | -2,12 | 1,0 Trades, +0,08 R | 1 von 100 Demo-Trades, 29 von 61 Tagen |
-| 7 | Gold nur Long (Teil C) | messung | 1 | -1,01 | 0,00 | -19,16 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
-| 8 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 16 | -1,02 | 0,86 | +0,00 | – | Zwilling: 16 von 40 Trades |
+| 7 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 16 | -1,02 | 0,86 | +0,00 | – | Zwilling: 16 von 40 Trades |
+| 8 | Gold nur Long (Teil C) | messung | 2 | -2,01 | 0,00 | -41,26 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
 | 9 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
 | 10 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 5,9 Trades, +1,88 R | 3 von 100 Demo-Trades, 30 von 61 Tagen |
 | 11 | Vortag GBP/USD (Standby) | behalten | 4 | -4,04 | 0,00 | -13,77 | 5,7 Trades, +0,73 R | 4 von 100 Demo-Trades, 30 von 61 Tagen |
@@ -25,7 +25,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 3 | -3,08 | -31 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 141 Trades, +19,15 R, Gewinnfaktor 1,24. Aufstieg: 141 von 100 Demo-Trades, 31 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 142 Trades, +18,15 R, Gewinnfaktor 1,22. Aufstieg: 142 von 100 Demo-Trades, 31 von 61 Tagen.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades

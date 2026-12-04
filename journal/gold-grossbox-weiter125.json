@@ -3,78 +3,29 @@
  "name": "Gold Groß-Box, Stop 1,25-fach (Schatten-Zwilling)",
  "konto": "Schatten (keine Order)",
  "original": "gold-grossbox",
- "stand": "2026-12-04T03:11:38+00:00",
+ "stand": "2026-12-04T04:11:35+00:00",
  "start": "2026-11-20T00:00:00",
  "status": "rechnet mit",
  "regel": "Wie die Groß-Box (große Box aus 1-Std.-SuperTrend und 4-Std.-Strukturbruch, Einstiege nur in Boxrichtung, höchstens 3 offen, ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box), nur der Stop ist 1,25-mal so weit weg. Schatten ohne Order.",
  "backtest": "Versiegelter Test 11/2024 bis 10/2026: 856 Trades, GF 1,25 statt 1,21, +93,6 R statt +93,4 R, tiefster Rückgang 63,5 R statt 76,7 R. Gleicher Gewinn, ruhigerer Verlauf.",
  "vorab": "suche/VORAB_gold_grossbox_weiter125.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "signal": "2026-12-03 07:00:00",
-   "einstieg_zeit": "2026-12-03 07:00:00",
-   "richtung": 1,
-   "art": "a",
-   "einstieg": 3681.94,
-   "stop": 3619.6,
-   "tp1": 3744.28,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 62.34,
-   "teile": [
-    {
-     "grund": "tp1",
-     "px": 3744.28,
-     "zeit": "2026-12-03 11:15:00",
-     "anteil": 0.333
-    }
-   ],
-   "ergebnis_r": 0.496,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  },
-  {
-   "signal": "2026-12-03 09:45:00",
-   "einstieg_zeit": "2026-12-03 09:45:00",
-   "richtung": 1,
-   "art": "b",
-   "einstieg": 3675.58,
-   "stop": 3645.74,
-   "tp1": 3705.42,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 29.84,
-   "teile": [
-    {
-     "grund": "tp1",
-     "px": 3705.42,
-     "zeit": "2026-12-03 10:00:00",
-     "anteil": 0.333
-    }
-   ],
-   "ergebnis_r": 0.816,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 14,
-  "pf_r": 0.686,
-  "summe_r": -2.33,
-  "trefferquote": 0.429,
+  "trades": 16,
+  "pf_r": 0.862,
+  "summe_r": -1.02,
+  "trefferquote": 0.5,
   "summe_eur": null,
-  "urteil": "Zwilling: 14 von 40 Trades"
+  "urteil": "Zwilling: 16 von 40 Trades"
  },
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 14 von 40 Trades",
+  "text": "Zwilling: 16 von 40 Trades",
   "zwilling": {
-   "trades": 14,
-   "pf": 0.686,
-   "summe_r": -2.33
+   "trades": 16,
+   "pf": 0.862,
+   "summe_r": -1.02
   },
   "original": {
    "trades": 17,
@@ -83,68 +34,6 @@
   }
  },
  "letzte_trades": [
-  {
-   "bot": "gold-grossbox-weiter125",
-   "id": "2026-11-24T18:45:00",
-   "art": "c",
-   "richtung": -1,
-   "seite": "Verkauf",
-   "signal": "2026-11-24 18:45:00",
-   "opened_utc": "2026-11-24T18:45:00",
-   "entry": 3556.22,
-   "stop": 3595.7,
-   "tp1": 3516.74,
-   "dist": 39.48,
-   "teile": [
-    {
-     "grund": "tp1",
-     "px": 3516.74,
-     "zeit": "2026-11-25 06:00:00",
-     "anteil": 0.333
-    },
-    {
-     "grund": "neue_box",
-     "px": 3515.12,
-     "zeit": "2026-11-25 18:00:00",
-     "anteil": 0.667
-    }
-   ],
-   "grund": "neue_box",
-   "closed_utc": "2026-11-25T18:00:00",
-   "r": 1.022,
-   "schatten": true
-  },
-  {
-   "bot": "gold-grossbox-weiter125",
-   "id": "2026-11-27T05:15:00",
-   "art": "c",
-   "richtung": 1,
-   "seite": "Kauf",
-   "signal": "2026-11-27 05:15:00",
-   "opened_utc": "2026-11-27T05:15:00",
-   "entry": 3638.96,
-   "stop": 3606.37,
-   "tp1": 3671.55,
-   "dist": 32.59,
-   "teile": [
-    {
-     "grund": "tp1",
-     "px": 3671.55,
-     "zeit": "2026-11-27 08:15:00",
-     "anteil": 0.333
-    },
-    {
-     "grund": "einstand",
-     "px": 3638.96,
-     "zeit": "2026-11-27 14:00:00",
-     "anteil": 0.667
-    }
-   ],
-   "grund": "einstand",
-   "closed_utc": "2026-11-27T14:15:00",
-   "r": 0.333,
-   "schatten": true
-  },
   {
    "bot": "gold-grossbox-weiter125",
    "id": "2026-11-27T08:15:00",
@@ -349,6 +238,68 @@
    "grund": "einstand",
    "closed_utc": "2026-12-04T03:00:00",
    "r": 0.323,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-03T07:00:00",
+   "art": "a",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-03 07:00:00",
+   "opened_utc": "2026-12-03T07:00:00",
+   "entry": 3681.94,
+   "stop": 3619.6,
+   "tp1": 3744.28,
+   "dist": 62.34,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3744.28,
+     "zeit": "2026-12-03 11:15:00",
+     "anteil": 0.333
+    },
+    {
+     "grund": "neue_box",
+     "px": 3697.7,
+     "zeit": "2026-12-04 03:00:00",
+     "anteil": 0.667
+    }
+   ],
+   "grund": "neue_box",
+   "closed_utc": "2026-12-04T03:00:00",
+   "r": 0.495,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-03T09:45:00",
+   "art": "b",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-03 09:45:00",
+   "opened_utc": "2026-12-03T09:45:00",
+   "entry": 3675.58,
+   "stop": 3645.74,
+   "tp1": 3705.42,
+   "dist": 29.84,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3705.42,
+     "zeit": "2026-12-03 10:00:00",
+     "anteil": 0.333
+    },
+    {
+     "grund": "neue_box",
+     "px": 3697.7,
+     "zeit": "2026-12-04 03:00:00",
+     "anteil": 0.667
+    }
+   ],
+   "grund": "neue_box",
+   "closed_utc": "2026-12-04T03:00:00",
+   "r": 0.813,
    "schatten": true
   }
  ],

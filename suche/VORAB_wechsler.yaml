@@ -1,0 +1,205 @@
+# Vorab festgelegt am 04.12.2026, bevor eine Zahl dieser Prüfungen mit echten Kursen gerechnet wurde. Nur Rechnung,
+# kein Bot, kein Konto, keine Order, keine Regeländerung. Diese Datei wird nie geändert. Eine neue Regel bekommt eine
+# neue Datei. Siegel in journal/strategie-suche-protokoll.md ("VORAB_wechsler sha256 ...").
+#
+# Anlass: Kirons Nachricht vom 04.12.2026 12:03 UTC (Komitee-Thread "Bots je nach Marktlage abwechseln"): aus den
+# Bot-Varianten eine Strategie bauen, die sich jeden Monat abwechselt, um jeden Monat möglichst viel Gewinn zu machen,
+# Gold auch handeln, wenn es nicht stark läuft, die Zeiten mit der Weltvorhersage erkennen, dafür ein großes Komitee.
+#
+# Vorher gelesen: Verworfen-Archiv (179 Einträge) und lehren.json, suche/IDEEN.md, die Gedächtnis-Einträge zu den
+# Phasen- und Wechsel-Tests. Schon durchgefallen und hier NICHT neu geprüft: die beste Strategie des Vormonats nehmen
+# (ab-4wochen), Phasen-Erkenner Schwankung mal Trend oder Richtung (r8-phasen, PR #131), Trend oder Seitwärts je Bot
+# (markt-regime-filter, 0 von 14), ADX, ATR-Median und eigene Bilanz als Gold-Schalter (gold-phasen, PR #128),
+# Megatrend-Schalter für gold-cb (Gold-Ideen 49 bis 52), Rückenwind und Gegenwind der Weltlage (0 von 6, 0 von 17),
+# Tagesrichtung aus Vorhersagen (0 von 6), Einsatz nach Schwankung (ab-n1), Gold-Trades bei hohem GVZ oder VIX
+# auslassen (VORAB_v1_rueckgang), Super-Bündel mit mehr Einsatz (VORAB_buendel_max). Kalender-Filter der Groß-Box sind
+# am 04.12.2026 durchgefallen. Groß-Box, Gold-Zonen, Gold-Staffel (Bot-Rat) und gold-cb (Gold-Thread) bleiben unberührt.
+#
+# Vorher angesehen, nur Marktdaten und keine Bot-Ergebnisse nach Monat: In portfolio-manager journal/marktwetter.json
+# warnt W1 (S&P 500 unter dem Schnitt der letzten 10 Monatsschlüsse) an den Monatsenden 03/2025, 04/2025 und 03/2026,
+# also wären im Hauptfenster die Monate 04/2025, 05/2025 und 04/2026 geschaltet. Bekannt sind außerdem die
+# Jahreszahlen der 10-Jahre-Auskunft vom 04.12.2026 (bot-rat/2026-12-04/zehn-jahre/ergebnis.md), darunter Pine-Gold K5
+# je Jahr mit und ohne Spread und sein Spread-Anteil je Jahr (2015 bis 2019 etwa 17 bis 25 %, 2025 4,9 %, 2026 3,0 %).
+# Darum wird keine Gold-Ruhe-Schwelle in Dollar geprüft, die nach diesen Jahren gewählt wäre. Die Kostenbremse unten
+# nimmt eine runde Schwelle je Trade (10 % Kosten am Risiko). Ehrlich: Sie ist nicht blind gewählt, die Spread-Anteile
+# je Jahr waren bekannt. Der Bot-Rat meldete am 04.12.2026 12:14 UTC (vor dem Siegel, nur Zahl der Trades, kein
+# Ergebnis), dass sie von 11/2024 bis 10/2026 nur 5,8 % der K5-Trades ausließe (2025 5,9 %, 2026 0 %), 2015 bis 2019
+# über 90 %. Im Urteilsfenster misst sie darum nur wenig, vor allem Januar bis Oktober 2024.
+# Der Bot-Rat-Filter "Trend oder Seitwärts" vom 20.11.2026 (markt-regime-filter, 0 von 14) gab Rücksetzer US500/US100
+# und Nasdaq Noise wegen zu weniger Trades gar keinen Filter. Er maß Effizienz über 20 Tage, nicht den 10-Monats-Schnitt.
+# Pine-K5 hat der Demo-Strategien-Thread gebaut (PR #25 und #30). Er und der Gold-Thread haben am 04.12.2026 um 12:18
+# und 12:19 UTC keinen Einwand gegen diese Rechnung, ihre Hinweise stehen unten. Für Pine-K5 schon verworfen: Einstand
+# (Gold-Idee 68), feste Stops 1 bis 4 € (Idee 73), Ziel an der nächsten 4-Std.-Zone (PR #90). Ein Zwilling nur nach
+# Absprache mit dem Demo-Strategien-Thread und Kirons Karte. Pine-K5 hat noch keinen Zwilling.
+#
+# Kirons Regeln: Urteil an 2024 bis 2026 (suche/VORAB_bewertung_2024_26.yaml). Die Jahre davor und ein anderer Markt
+# oder Zeitraum nur als Auskunft mit Erklärung (Kirons Wahl vom 04.12.2026 12:01 UTC "10 Jahre nur zeigen und
+# erklären"). Ein Bestehen führt höchstens zu einer Karte an Kiron für einen Zwilling auf Demo
+# (suche/VORAB_zwilling.yaml) mit eigener Regeldatei und PR, nie zu einer Änderung an einem laufenden Bot.
+# Vorhersagen steuern kein Geld, bevor sie sich bewährt haben (portfolio-manager board/komitee/ORDNUNG.md Regel 1,
+# Kirons Grundsatz vom 18.11.2026). Darum ist die Weltvorhersage hier nur über ihren Baustein W1 dabei, der eine reine
+# Kursregel ist, und alles andere bleibt ein Vorschlag zum Mitschreiben ab Januar 2027.
+
+format: 1
+wechsler:
+  hauptfenster: Einstiege 01.01.2024 bis 30.10.2026 (Ende der Kursdaten). Urteil nur hier.
+  haelften: ["2024-01-01 bis 2025-05-31", "2025-06-01 bis 2026-10-30"]
+  auskunft: Einstiege 01.04.2015 bis 31.12.2023, nur Auskunft, lässt nichts durchfallen und nichts bestehen.
+  euro: 10 € je R wie die Seite "Alle Bots in 2 Jahren". Rendite pro Monat auf ein Konto mit 1.000 €.
+  monat: Monat des Einstiegs in UTC.
+
+  varianten:
+    kostenbremse_pine_k5:
+      basis: >-
+        Pine-Gold K5, Variante abfang4h aus suche/pine5m_abfang4h.py unverändert (Regeldatei
+        suche/VORAB_pine5m_abfang4h.yaml), Kerzen XAUUSD_5min.csv.gz aus strategie-suche/daten ab 01.01.2015. Trades
+        Faktor 1 aus dem Export des Bot-Rats vom 04.12.2026 (bot-rat/2026-12-04/zehn-jahre/trades/pine_k5_trades.csv.gz,
+        Einstiege 01.04.2015 bis 30.10.2026, Spalten r, r_dollar, spread_dollar, spread_anteil_r, gleicher Code). Dazu
+        ein eigener Lauf mit Faktor 1,5 (robust) für das Hauptfenster, Simulation ab 01.01.2024.
+      regel: >-
+        Kostenanteil eines Trades = fester Spread des Tests (spec spread, Faktor 1) geteilt durch 1 R beim Einstieg
+        (r_dist, das Größere von 3 ATR der 5-Min.-Kerzen und 4 Spreads, im Export spread_anteil_r). Liegt der Spread über
+        10 % von 1 R beim Einstieg, wird der Trade ausgelassen. Alles andere bleibt. Gerechnet wird als Streichung aus der
+        Trade-Liste des unveränderten Bots. Für die robuste Rechnung gilt dieselbe Auswahl, bestimmt mit dem Spread mal 1.
+        In den ersten 4 Stunden hat Pine-K5 keinen Stop beim Broker, 1 R ist dort nur die Maßeinheit. Wo die Untergrenze
+        von 4 Spreads greift, liegt der Anteil bei 25 %, diese Trades fallen alle weg, ihr Anteil steht im Bericht. Ein
+        Zwilling nähme für die Entscheidung denselben festen Spread des Tests, nicht den Spread des Laufs, damit er
+        dasselbe misst. Grenze: Live kann ein ausgelassener Trade einen der höchstens 4 Plätze freimachen (Kauf und
+        Verkauf dürfen gleichzeitig offen sein), dann käme ein Trade dazu, den die Streichung nicht kennt. Das zeigt die
+        Zusatz-Auskunft. Der Rückblick enthält keine Hand-Ausstiege Kirons. Live kam der Gewinn von Pine-K5 bisher aus
+        seinen 15 Hand-Ausstiegen (+21,8 R, Hinweis Gold-Thread), die Bremse sagt darüber nichts.
+      warum_und_wann: >-
+        Der Spread ist bei Gold fest in Dollar, der Stop von Pine-K5 hängt an der Schwankung (3 ATR, mindestens 4
+        Spreads). In ruhigen Zeiten ist der Stop klein und der Spread frisst einen großen Teil des Risikos. Vor Kosten
+        liegt Pine-K5 in den meisten Jahren nur knapp über null, also verliert ein Trade mit hohem Kostenanteil im
+        Mittel. 0,10 ist eine runde Grenze: ein Vorteil von wenigen Zehntel R je Trade ist bei 10 % Kosten weitgehend
+        weg. Gehen sollte die Bremse, wenn Gold ruhig wird. Scheitern kann sie, wenn die kleinen Stops gerade die guten
+        Trades sind (ruhige Phasen vor großen Bewegungen) oder wenn 2024 bis 2026 zu wenige Trades über 10 % liegen.
+      streich_vergleich: >-
+        m = Zahl der ausgelassenen Trades im Hauptfenster. 2.000 Zufallsläufe (Seed 20261204, numpy default_rng, choice
+        ohne Zurücklegen) streichen m zufällige Trades des Hauptfensters. p = (1 + Läufe mit Summe R mindestens wie die
+        Variante) / 2.001. m = 0 heißt durchgefallen.
+      zusatz_auskunft: >-
+        Dieselbe Bremse so gerechnet, wie ein Zwilling live handeln würde (der Kandidat wird vor dem Öffnen
+        gestrichen, ein frei gebliebener Platz kann später genutzt werden). Nur Auskunft.
+
+    us_trendschalter:
+      basis: >-
+        Die fünf Kauf-Bots auf US-Indizes, Trades aus dem Export des Bot-Rats vom 04.12.2026
+        (bot-rat/2026-12-04/zehn-jahre/trades/: williams_us_trades.csv.gz und vix_sprung_us_trades.csv.gz Spalte R,
+        us_kauf_kern_trades.csv.gz Spalte r für r5-ruecksetzer-us500, r5-ruecksetzer-us100, r7-nasdaq-noise-long),
+        Einstiege 01.04.2015 bis 30.10.2026 mit dem Code der versiegelten Tests. Gegenprobe im Hauptfenster gegen
+        suche/ergebnis_youtube_runde_trades.csv.gz, suche/ergebnis_grosse_runde_trades.csv.gz und
+        strategie-suche/n1-n2/n1_n2_trades.csv, Abweichungen stehen im Bericht. Zusammen als eine Gruppe, 10 € je R.
+        Sind Verkäufe dabei, bleiben sie und das steht im Bericht.
+      regel: >-
+        Warnt W1 am Ende des Vormonats (portfolio-manager journal/marktwetter.json, Feld verlauf, W1 = 1: S&P 500
+        schließt unter dem Schnitt der letzten 10 Monatsschlüsse), handelt die Gruppe in diesem Monat nicht. Alle
+        Trades mit Einstieg in so einem Monat werden gestrichen. Sonst bleibt alles.
+      warum_und_wann: >-
+        Alle fünf kaufen kurze Rückgänge. Das klappt, wenn die Börse insgesamt steigt und sich schnell erholt. In
+        fallenden Jahren (2015, 2018, 2022) wurden aus Rückgängen größere Rückgänge (10-Jahre-Auskunft Williams %R,
+        VIX-Sprung, Rücksetzer). Der 10-Monats-Schnitt nach Faber 2007 trennt grob steigende von fallenden Börsen.
+        Scheitern kann der Schalter, wenn der Markt nach einem Einbruch schnell dreht, denn dann sperrt er gerade die
+        besten Kaufgelegenheiten (Muster 2020). Im Hauptfenster schaltet er nur drei Monate, das Urteil ist darum grob.
+      monats_vergleich: >-
+        k = Zahl der geschalteten Monate im Hauptfenster (Monate 01/2024 bis 10/2026, 34). Vergleich mit allen
+        Möglichkeiten, k dieser 34 Monate zu streichen (bei k = 3 sind es 5.984, alle werden gerechnet; ab 100.000
+        Möglichkeiten 20.000 Zufallsziehungen mit Seed 20261204). p = Anteil der Möglichkeiten mit Summe R mindestens
+        wie der Schalter, die Möglichkeit des Schalters eingeschlossen. k = 0 heißt nicht prüfbar und durchgefallen.
+
+    gold_silber_tag:
+      regel: &paar >-
+        Gold gegen Silber als Paar, unabhängig davon, wohin Gold läuft. Kerzen XAUUSD und XAGUSD aus
+        python -m suche.rueckblick_daten (echtes UTC, Spread-Profil von Capital.com, Bid-Kerzen). Schnappschuss ist der
+        Schluss einer Kerze, die zur festen Uhrzeit endet, nur wenn beide Märkte diese Kerze haben. L = ln(Gold) minus
+        ln(Silber) am Schnappschuss. Mittel und Standardabweichung (ddof 1) von L über die letzten N Schnappschüsse
+        einschließlich des jetzigen, z = (L minus Mittel) / Standardabweichung. Ohne Position: z mindestens +2,0 heißt
+        Gold verkaufen und Silber kaufen, z höchstens -2,0 heißt Gold kaufen und Silber verkaufen. Ausführung zur
+        Eröffnung der nächsten Kerze, beide Beine mit demselben Betrag P. Kauf zum Ask (Bid plus Spread der Kerze),
+        Verkauf zum Bid. Ausstieg zur Eröffnung der Kerze nach dem Schnappschuss, an dem z die Null erreicht oder
+        überschreitet (Ziel), z mindestens 3,5 beziehungsweise höchstens -3,5 erreicht (Stop) oder H Schnappschüsse
+        seit dem Einstieg vergangen sind (Zeit). Ein R ist P mal 1,5 mal die Standardabweichung am Einstieg.
+        Übernachtgebühr je Kalendernacht über 17:00 New York (Differenz der Handelstage in Kalendertagen): Kauf-Bein
+        6,5 % im Jahr, Verkaufs-Bein 2 % im Jahr (Metall wie suche/VORAB_rueckblick.yaml). Ergebnis in R = (Gewinn
+        beider Beine minus Übernachtgebühr) geteilt durch ein R. Höchstens eine Position. Robust: Spread mal 1,5. Eine
+        Position am Datenende wird zum letzten Schluss bewertet. Einstiege ab 01.04.2015.
+      schnappschuss: Schluss der Kerze, die um 16:00 New York endet (Kerze 15:55), Ausführung zur Kerze 16:00.
+      n: 60
+      h: 20
+      warum_und_wann: &paar_warum >-
+        Gold und Silber hängen an denselben Gründen (Zinsen, Dollar, Angst), Silber schwankt stärker und hängt zusätzlich
+        an der Industrie. Läuft das Verhältnis weit vom Schnitt weg, kehrt es oft zurück, weil Händler beide Metalle
+        gegeneinander tauschen. Die Wette braucht keinen Gold-Trend und passt darum zu Kirons Frage nach ruhigen Zeiten.
+        Scheitern kann sie, wenn sich das Verhältnis für lange in eine Richtung verschiebt (Silber-Knappheit,
+        Industrie-Boom, Krise), wenn zwei Spreads und zwei Übernachtgebühren den Vorteil fressen oder wenn sie zu
+        selten handelt. Eine Studie von 2026 (Pandini, nur als Suchtreffer gelesen) meldet, dass Gold und Silber formale
+        Kointegrationstests nicht bestehen.
+
+    gold_silber_4std:
+      regel: *paar
+      schnappschuss: >-
+        Schluss der Kerzen, die um 00:00, 04:00, 08:00, 12:00, 16:00 und 20:00 New York enden, Ausführung zur
+        nächsten Kerze.
+      n: 360
+      h: 120
+      warum_und_wann: *paar_warum
+
+  huerden:
+    bewertung: >-
+      suche/VORAB_bewertung_2024_26.yaml im Hauptfenster: mindestens 100 Trades, Gewinnfaktor mindestens 1,2, robust
+      mindestens 1,0 (wo es eine robuste Rechnung gibt), beide Hälften und 2026 allein über 1,0 (2026 nur ab 20 Trades).
+    zufall_paar: >-
+      Nur für die beiden Paar-Varianten: 1.000 Zufallsläufe (Seed 20261204) mit so vielen Trades wie die Variante im
+      Hauptfenster, je Trade eine Haltedauer in Schnappschüssen aus den echten Trades (gemischt), ein zufälliger
+      Schnappschuss des Hauptfensters als Einstieg, eine zufällige Richtung, Ausstieg nach der Haltedauer, Kosten und R
+      wie oben. p = (1 + Läufe mit Summe R mindestens wie die Variante) / 1.001.
+    holm: >-
+      Holm über die vier p-Werte (Streich-Vergleich Kostenbremse, Monats-Vergleich Trendschalter, Zufall Paar Tag, Zufall
+      Paar 4 Std.) mit alpha 0,05, schrittweise: das kleinste p höchstens 0,0125, dann 0,0167, 0,025, 0,05. Besteht ein
+      kleineres nicht, besteht keines danach.
+    urteil_schalter: >-
+      Für Kostenbremse und Trendschalter: bestanden heißt Holm bestanden, Summe R und Gewinnfaktor im Hauptfenster höher
+      als ohne Schalter, und die geschaltete Fassung erfüllt die Bewertung (beim Trendschalter ohne robusten Punkt, weil
+      nicht alle fünf eine robuste Rechnung haben). Holm bestanden und besser, aber Bewertung verfehlt, heißt "verbessert,
+      aber unter der Hürde" und zählt als nicht bestanden. Alles andere ist durchgefallen.
+    urteil_paar: >-
+      bestanden heißt alle Bewertungs-Hürden und Holm. Kandidat heißt alle Hürden und p höchstens 0,05, aber Holm
+      verfehlt, zählt als nicht bestanden und ist kein Beleg. Alles andere ist durchgefallen.
+
+  probelauf_ergebnis: >-
+    Gerechnet vor dem Siegel am 04.12.2026 mit suche/wechsler.py probelauf (nur erfundene Daten, 94 s): Kostenbremse
+    ohne Zusammenhang in 4,5 % von 200 Welten p höchstens 0,05, Trendschalter in 2,0 % (alle 5.984 Möglichkeiten
+    gerechnet, eher streng). Paar ohne Rückkehr: in 0 von 8 Welten je Variante p höchstens 0,05, Gewinnfaktor im
+    Median 0,66 (Tag) und 0,73 (4 Std.). Paar mit eingebauter Rückkehr: 8 von 8 gefunden. Dort nur 17 (Tag) und 25
+    (4 Std.) Trades in knapp drei Jahren, also wahrscheinlich auch mit echten Kursen unter 100 Trades. Dann ist das
+    Paar nach der Bewertung nicht bestanden und nur Auskunft. Das steht schon vor dem Rechnen fest.
+  probelauf: >-
+    Vor dem Siegel auf erfundenen Daten ohne Vorteil, ohne echte Kurse: Kostenbremse und Trendschalter mit Trades, deren
+    R nichts mit dem Kostenanteil oder dem Monat zu tun hat (je 200 Welten, der Anteil mit p höchstens 0,05 soll nahe 5 %
+    liegen). Das Paar auf zwei unabhängigen erfundenen Kursen ohne Rückkehr zum Mittel (es soll fast nie bestehen) und
+    auf einem erfundenen Verhältnis mit eingebauter Rückkehr (der Vergleich soll sie oft finden). Ergebnis im Bericht.
+
+  auskunft_ohne_holm:
+    vormonats_sieger: >-
+      Kirons Grundidee als Bild, schon verworfen (ab-4wochen), darum kein Test: Mit den Trades der Seite "Alle Bots in 2
+      Jahren" (bot-rat/2026-12-04/zwei_jahre_daten.py, 24 Bots, 11/2024 bis 10/2026) handeln in jedem Monat ab 12/2024
+      nur die drei Bots mit der höchsten Summe R im Vormonat (bei Gleichstand der mit mehr Trades). Daneben alle Bots
+      immer und, als Traum ohne Nutzen, die drei im Nachhinein besten Bots jedes Monats.
+    wechsel_karte: >-
+      Summe R je Monat und Bot-Gruppe (Gold, US-Kauf, andere Indizes und Scalper, Devisen, Krypto) 11/2024 bis 10/2026,
+      dazu je Monat die mittlere Tagesspanne von Gold in Dollar und W1. Für Pine-K5, die US-Kauf-Bots und das Paar auch
+      die Jahre ab 2015, soweit die Trades vorliegen oder nachgerechnet sind.
+    zehn_jahre: Für jede Variante die Jahre 2015 bis 2023 mit Trades, Gewinnfaktor, Summe R, mit Erklärung je Jahr.
+
+  vorschlag_vorwaerts: >-
+    Kein Teil des Tests. Das Komitee schlägt Kiron vor, ab Januar 2027 vor jedem Monat je Bot-Gruppe eine
+    Wahrscheinlichkeit "Gruppe im Plus" mit Grundquote in portfolio-manager board/komitee/bilanz.md zu schreiben. Erst
+    wenn diese Zeilen besser als die Grundquote sind und ein eigener versiegelter Schalter-Test besteht, darf die
+    Weltvorhersage einen Bot-Monat schalten. Ort und Takt entscheidet Kiron mit dem Samstags-Komitee.
+
+  bericht: >-
+    suche/ergebnis_wechsler.md und Projektordner komitee-wechsler-2026-12-04/ergebnis.json. Je Variante Trades,
+    Gewinnfaktor, Summe R, Euro, Hälften, 2026, robust, p, Holm, Urteil, die Jahre ab 2015 und in einem Satz, was sie zum
+    Ziel beiträgt und wann ihr nächstes Urteil käme. Was durchfällt, kommt ins Verworfen-Archiv.
+  keine_nachbesserung: Keine andere Schwelle, kein anderes Fenster, kein anderer Bot, keine weitere Variante nach dem Ergebnis.

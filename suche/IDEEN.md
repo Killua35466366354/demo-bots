@@ -379,3 +379,11 @@ täglich und 4 Std. klar im Minus. Nur Auskunft, wie versiegelt: Die drei Vormon
 10/2026 zusammen 238,8 R, alle Bots zusammen 512,6 R, besser waren sie in 8 von 23 Monaten. Erst nach dem Ergebnis je
 Platz gerechnet, nur zur Erklärung: 79,6 R je Sieger-Platz gegen 23,8 R für einen durchschnittlichen Bot, an den
 Suchjahren der Bots. Ohne neue versiegelte Regel nicht weiter rechnen.
+
+**Monats-Wechsel vorwärts (04.12.2026, Kirons Wahl 13:11 UTC "Ja, mit 10 Jahren als Erklärung"):** Die drei Bots mit
+der höchsten Summe R im Vormonat zählen ab Januar 2027 auf dem Papier, ohne Geld. Versiegelt in
+`suche/VORAB_wechsler_vorwaerts.yaml` (13:18 UTC), Rechnung `suche/wechsler_vorwaerts.py`. Urteil frühestens 05.07.2027
+über 6 Monate (S über A, 4 von 6 Monaten, p höchstens 0,025). Nur Erklärung, nach dem Siegel gerechnet
+(`suche/ergebnis_wechsler_vorwaerts_auskunft.md`): 05/2015 bis 10/2024 brachte ein Sieger-Platz +26,2 R, ein
+Durchschnitts-Bot −47,4 R, p 0,055, besser in 6 von 10 Jahren, schlechter 2016 und 2020 bis 2022. Das Plus kam ganz von
+den beiden Vortag-Bots in ihren Suchjahren (+123,5 R), Pine-K5 kostete −78,2 R. Vor dem Urteil nicht neu prüfen.

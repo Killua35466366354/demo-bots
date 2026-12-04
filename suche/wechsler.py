@@ -392,7 +392,9 @@ def lade_us() -> pd.DataFrame:
         x = pd.read_csv(EXPORT / f, parse_dates=["ein_utc"])
         teile.append(pd.DataFrame({"bot": bot, "ein": x.ein_utc, "r": x.R, "richtung": x.richtung}))
     k = pd.read_csv(EXPORT / "us_kauf_kern_trades.csv.gz", parse_dates=["einstieg"])
-    teile.append(pd.DataFrame({"bot": k.bot, "ein": k.einstieg, "r": k.r, "richtung": np.sign(k.pct).astype(int)}))
+    # Die Ausfuhr der Rücksetzer- und Noise-Trades hat kein Richtungsfeld (pct ist die Rendite, nicht die Richtung).
+    # Richtung 0 heißt unbekannt (Fehler im ersten Lauf 04.12.2026: das Vorzeichen von pct zählte Verlust-Trades).
+    teile.append(pd.DataFrame({"bot": k.bot, "ein": k.einstieg, "r": k.r, "richtung": 0}))
     return pd.concat(teile).sort_values("ein").reset_index(drop=True)
 
 
@@ -548,6 +550,7 @@ def rechnen(arbeit: pathlib.Path, out: pathlib.Path) -> dict:
     ts = trendschalter(us, w1)
     ts["gegenprobe"] = gegenprobe_us(us)
     ts["verkaeufe"] = int((us.richtung < 0).sum())
+    ts["richtung_unbekannt"] = int((us.richtung == 0).sum())
     res["us_trendschalter"] = ts
     paar = Paar(lade_npz(arbeit / "XAUUSD.npz"), lade_npz(arbeit / "XAGUSD.npz"))
     for name in PAAR:

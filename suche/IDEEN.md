@@ -369,3 +369,13 @@ zeitweise 1.132 € Margin gebraucht, 104 % des Kontostands statt höchstens 80 
 (`suche/ergebnis_buendel_max.md`, Eintrag in `suche/VERWORFEN.md`). Machbar blieb 2026 nur bis 1,5 % Einsatz, das
 brachte 8,3 %, weniger als das heutige Bündel. Nicht mit einer anderen Stufe oder Auswahl nachrechnen, das wäre
 Auswahl danach.
+
+**Bots je nach Marktlage abwechseln (04.12.2026).** Kirons Wunsch: Bots pro Monat abwechseln, Gold auch in ruhigen
+Zeiten handeln und die Weltvorhersage dazunehmen. Versiegelt in `suche/VORAB_wechsler.yaml`, gerechnet mit `python -m
+suche.wechsler rechnen <Arbeit> <out.json>`. 0 von 4 bestanden (`suche/ergebnis_wechsler.md`, Einträge im
+Verworfen-Archiv): Kostenbremse Pine-K5 p 0,29 (in den ruhigen Gold-Jahren 2015 bis 2019 ein Schutz, im Urteilsfenster
+ohne Wirkung), US-Trendschalter mit W1 p 0,13 und weniger Gewinn (2015 bis 2023 kostete er 15 R), Gold/Silber-Paar
+täglich und 4 Std. klar im Minus. Nur Auskunft, wie versiegelt: Die drei Vormonats-Sieger brachten 12/2024 bis
+10/2026 zusammen 238,8 R, alle Bots zusammen 512,6 R, besser waren sie in 8 von 23 Monaten. Erst nach dem Ergebnis je
+Platz gerechnet, nur zur Erklärung: 79,6 R je Sieger-Platz gegen 23,8 R für einen durchschnittlichen Bot, an den
+Suchjahren der Bots. Ohne neue versiegelte Regel nicht weiter rechnen.

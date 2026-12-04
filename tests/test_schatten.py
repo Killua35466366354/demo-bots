@@ -116,3 +116,42 @@ def test_falsche_gesamtzahl_bricht_ab():
     v, z = sch.lade_vorab(pruefen=False), sch.lade_zusatz(pruefen=False)
     with pytest.raises(SystemExit):
         sch.zaehle(sch.ROOT, v, "2026-11-23", pruefen=False, z={**z, "fassungen_gesamt": 54})
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Nachladen: ein Teilmonat von HistData zählt nicht als geladen (Befund vom 04.12.2026, November nur bis 13.11.)
+
+def test_monat_vollstaendig():
+    assert not sch.monat_vollstaendig("2026-11-13 21:55:00", "2026-11")
+    assert sch.monat_vollstaendig("2026-11-30 21:55:00", "2026-11")
+    assert sch.monat_vollstaendig("2026-10-30 20:55:00", "2026-10")          # Monatsende am Samstag
+    assert sch.monat_vollstaendig("2026-12-31 21:55:00", "2026-12")
+    assert not sch.monat_vollstaendig(None, "2026-11")
+
+
+def test_nachladen_speichert_keinen_teilmonat_und_ersetzt_ihn_spaeter(tmp_path, monkeypatch):
+    from suche import daten as hd
+    from suche import rueckblick_daten as rd
+    kurs = tmp_path / "kurs"
+    (kurs / "monate").mkdir(parents=True)
+    (kurs / "SPXUSD_5min.csv.gz").write_bytes(b"")                          # nur die Grunddatei zählt als Markt
+    (kurs / "monate" / "DIX_2026-11.csv").write_text("date,dix\n", encoding="utf-8")   # schon da, kein Netz im Test
+    monkeypatch.setattr(rd, "MAERKTE", ["SPXUSD"])
+    bis = {"wert": "2026-11-13 21:55"}
+
+    def bars(_):
+        t = pd.date_range("2026-11-02", bis["wert"], freq="5min")
+        return pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0}, index=t)
+
+    monkeypatch.setattr(hd, "fetch", lambda *a, **k: b"zip")
+    monkeypatch.setattr(hd, "parse_zip", lambda b: b)
+    monkeypatch.setattr(hd, "to_bars", lambda df, f: bars(df))
+    ziel = kurs / "monate" / "SPXUSD_5min_2026-11.csv.gz"
+    out = sch.nachladen(kurs, "2026-11")
+    assert not ziel.exists() and any("nicht gespeichert" in z for z in out)
+    pd.DataFrame({"utc": ["2026-11-13 21:55:00"], "close": [1.0]}).to_csv(ziel, index=False, compression="gzip")
+    bis["wert"] = "2026-11-30 21:55"                                         # ein alter Teilmonat wird ersetzt
+    out = sch.nachladen(kurs, "2026-11")
+    assert any("geladen bis 2026-11-30" in z for z in out)
+    assert sch.monat_vollstaendig(sch._letzte_kerze(ziel), "2026-11")
+    assert sch.nachladen(kurs, "2026-11") == []                              # ganzer Monat wird nicht neu geholt

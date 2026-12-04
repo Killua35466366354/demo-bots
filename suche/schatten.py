@@ -293,6 +293,23 @@ def schreibe(erg: dict, trades: pd.DataFrame, bis: str, ab: str, ziel: pathlib.P
 # ---------------------------------------------------------------------------------------------------------------------
 # Daten: neuen Monat holen (neue Dateien, nie überschreiben) und den Arbeitsordner bauen
 
+def monat_vollstaendig(letzte: str | pd.Timestamp | None, monat: str, puffer_tage: int = 3) -> bool:
+    """True, wenn die letzte Kerze höchstens puffer_tage vor dem Monatsende liegt. HistData liefert den Vormonat
+    anfangs nur zum Teil (am 04.12.2026 endete der November am 13.11.), ein Teilmonat zählt nicht als geladen."""
+    if letzte is None:
+        return False
+    ende = pd.Timestamp(monat + "-01") + pd.offsets.MonthEnd(0)
+    return pd.Timestamp(letzte).normalize() >= ende - pd.Timedelta(days=puffer_tage)
+
+
+def _letzte_kerze(datei: pathlib.Path) -> str | None:
+    try:
+        u = pd.read_csv(datei, usecols=["utc"])["utc"]
+        return str(u.iloc[-1]) if len(u) else None
+    except Exception:                                    # noqa: BLE001 - kaputte Datei gilt als nicht geladen
+        return None
+
+
 def nachladen(kurs: pathlib.Path, monat: str) -> list[str]:
     import requests
 
@@ -304,14 +321,21 @@ def nachladen(kurs: pathlib.Path, monat: str) -> list[str]:
     s, out = requests.Session(), []
     for sym in rd.MAERKTE:
         ziel = kurs / "monate" / f"{sym}_5min_{monat}.csv.gz"
-        if ziel.exists() or not (kurs / f"{sym}_5min.csv.gz").exists():
+        if not (kurs / f"{sym}_5min.csv.gz").exists():
+            continue
+        if ziel.exists() and monat_vollstaendig(_letzte_kerze(ziel), monat):
             continue
         blob = hd.fetch(s, sym, jahr, mon)
         if blob is None:
             out.append(f"{sym} {monat}: bei HistData noch nicht da")
             continue
-        hd.to_bars(hd.parse_zip(blob), "5min").to_csv(ziel, index_label="utc", compression="gzip")
-        out.append(f"{sym} {monat}: geladen")
+        bars = hd.to_bars(hd.parse_zip(blob), "5min")
+        letzte = str(bars.index.max()) if len(bars) else None
+        if not monat_vollstaendig(letzte, monat):          # Teilmonat nicht speichern, ein späterer Lauf holt ihn ganz
+            out.append(f"{sym} {monat}: bei HistData erst bis {letzte}, nicht gespeichert")
+            continue
+        bars.to_csv(ziel, index_label="utc", compression="gzip")   # ersetzt höchstens einen früheren Teilmonat
+        out.append(f"{sym} {monat}: geladen bis {letzte}")
     roh = kurs / "krypto" / "roh"
     for binance, _epic in yr.KRYPTO.values():
         ziel = roh / f"{binance}-5m-{monat}.zip"

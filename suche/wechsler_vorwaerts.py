@@ -12,6 +12,8 @@ Geschichte (git fetch --unshallow).
     python -m suche.wechsler_vorwaerts --wahl 2027-01        Kandidaten und die drei Gewählten eines Monats
     python -m suche.wechsler_vorwaerts --zwischenstand       Monate bis jetzt, ohne Urteil
     python -m suche.wechsler_vorwaerts --urteil              Urteil, frühestens am 05.07.2027
+    python -m suche.wechsler_vorwaerts --gruppen 2027-01     Summe R je Bot-Gruppe eines Monats (für den Gruppen-Tipp
+                                                             des Samstags-Komitees, nicht Teil dieses Urteils)
 
 Die Funktionen kandidaten, waehle, bewerte und urteil sind reine Rechnung und dienen auch der Auskunft über 2015 bis 2024.
 """
@@ -37,6 +39,12 @@ LAEUFE = 2000
 PLAETZE = 3
 # Bilden nur Trades anderer Bots nach (VORAB, kandidaten): Kopierer und die Mess-Zeile mit einem Teil von gold-cb
 NACHBILDER = frozenset({"buendel9", "gold-buendel", "v1-wachsend", "gold-cb-long"})
+# Bot-Gruppen für den Gruppen-Tipp des Samstags-Komitees (portfolio-manager welt/VORAB_gruppen_tipp.yaml, Absprache vom
+# 04.12.2026). Nur Auskunft für das Komitee, nicht Teil von VORAB_wechsler_vorwaerts.
+GRUPPEN = ("Gold", "US-Kauf", "Indizes und Scalper", "Devisen", "Krypto")
+GRUPPE = {"us500-ruecksetzer": "US-Kauf", "r5-ruecksetzer-us100": "US-Kauf", "r5-ruecksetzer-us30": "US-Kauf",
+          "r7-nasdaq-noise-long": "US-Kauf", "williams-us": "US-Kauf", "vix-sprung": "US-Kauf",
+          "modell-indizes": "Indizes und Scalper", "welt-ausbruch4h": "Indizes und Scalper"}
 ERSTER_BLICK = {"bis": "2027-06", "frueheste_rechnung": "2027-07-05", "monate": 6, "besser_min": 4}
 ZWEITER_BLICK = {"bis": "2027-12", "frueheste_rechnung": "2028-01-05", "monate": 12, "besser_min": 8}
 P_MAX = 0.025
@@ -203,6 +211,43 @@ def urteil(b: dict, blick: dict) -> dict:
             and blick is ERSTER_BLICK and b["p"] <= P_WEITER}
 
 
+def gruppe(bid: str) -> str | None:
+    """Gruppe eines Bots nach Markt. Nachbilder haben keine. Ein unbekannter Bot ohne passenden Namen auch nicht, er
+    steht dann unter ohne_gruppe, damit niemand ihn übersieht."""
+    if bid in NACHBILDER:
+        return None
+    if bid in GRUPPE:
+        return GRUPPE[bid]
+    for vorne, g in (("gold-", "Gold"), ("pine-", "Gold"), ("r6-", "Devisen"), ("scalp-", "Indizes und Scalper"),
+                     ("krypto-", "Krypto")):
+        if bid.startswith(vorne):
+            return g
+    return None
+
+
+def gruppen_ergebnis(werte_start: dict[str, dict], werte_ende: dict[str, dict], monat: str) -> dict:
+    """Mitglieder am Monatsersten eingefroren (alle Bots mit R, nicht abgeschaltet, kein Nachbilder, Standby zählt mit).
+    Summe R und Trades der Mitglieder mit Schluss im Monat aus dem Stand danach. Ohne Trade ist die Gruppe ungültig."""
+    out = {g: {"mitglieder": [], "summe_r": 0.0, "trades": 0} for g in GRUPPEN}
+    ohne = []
+    for bid, w in sorted(werte_start.items()):
+        if not zaehlt(bid, w) or not w.get("aktiv", True):
+            continue
+        g = gruppe(bid)
+        if g is None:
+            ohne.append(bid)
+            continue
+        out[g]["mitglieder"].append(bid)
+        e = ((werte_ende.get(bid) or {}).get("monate") or {}).get(monat)
+        if e:
+            out[g]["summe_r"] = round(out[g]["summe_r"] + float(e["summe_r"]), 4)
+            out[g]["trades"] += int(e["trades"])
+    for g in out.values():
+        g["gueltig"] = g["trades"] > 0
+        g["im_plus"] = g["summe_r"] > 0 if g["gueltig"] else None
+    return {"monat": monat, "gruppen": out, "ohne_gruppe": ohne}
+
+
 # --- Vorwärts aus der Git-Geschichte ---------------------------------------------------------------------------------
 
 def zeile(monat: str, repo: Path = ROOT, ref: str = "origin/main") -> dict:
@@ -224,6 +269,14 @@ def main(argv: list[str]) -> int:
         kand = kandidaten(monatswerte(b), monat_plus(argv[1], -1))
         print(json.dumps({"monat": argv[1], "stand": b, "gewaehlt": waehle(kand), "kandidaten": kand},
                          ensure_ascii=False, indent=1))
+        return 0
+    if argv[:1] == ["--gruppen"] and len(argv) > 1:
+        m = argv[1]
+        b_m, b_n = stand(m), stand(monat_plus(m, 1))
+        if b_m is None or b_n is None or monat_plus(m, 1) > jetzt.strftime("%Y-%m"):
+            raise SystemExit("Der Monat ist noch nicht vorbei oder ein Stand fehlt.")
+        print(json.dumps({**gruppen_ergebnis(monatswerte(b_m), monatswerte(b_n), m), "stand_mitglieder": b_m,
+                          "stand_ergebnis": b_n}, ensure_ascii=False, indent=1))
         return 0
     letzter = monat_plus(jetzt.strftime("%Y-%m"), -1)
     if argv[:1] == ["--zwischenstand"]:

@@ -123,3 +123,27 @@ def test_stand_aus_der_git_geschichte(tmp_path):
     assert wv.waehle(z["kandidaten"]) == ["x", "y"]
     assert z["ergebnis"] == {"x": -1.0, "z": 1.0, "y": 3.0}
     assert wv.stand("2026-12", tmp_path, "main") is None
+
+
+def test_gruppen_zuordnung_der_heutigen_bots():
+    assert wv.gruppe("pine-k5") == "Gold" and wv.gruppe("gold-grossbox-weiter125") == "Gold"
+    assert wv.gruppe("us500-ruecksetzer") == "US-Kauf" and wv.gruppe("r5-ruecksetzer-us30") == "US-Kauf"
+    assert wv.gruppe("r6-vortag-eurusd-1atr") == "Devisen" and wv.gruppe("krypto-bollinger") == "Krypto"
+    assert wv.gruppe("modell-indizes") == "Indizes und Scalper" and wv.gruppe("scalp-de40") == "Indizes und Scalper"
+    assert wv.gruppe("gold-buendel") is None and wv.gruppe("gold-cb-long") is None and wv.gruppe("neu-bot") is None
+
+
+def test_gruppen_ergebnis_friert_mitglieder_ein():
+    start = {"gold-cb": _w({}), "pine-k5": _w({}, standby=True), "r6-alt": _w({}, aktiv=False),
+             "scalp-j225": _w({}, einheit="%"), "buendel9": _w({}), "williams-us": _w({}), "neu-bot": _w({})}
+    ende = {**start, "gold-cb": _w({"2027-01": (2.0, 1)}), "pine-k5": _w({"2027-01": (-3.0, 4)}),
+            "gold-zonen": _w({"2027-01": (9.0, 1)}),               # erst im Monat dazugekommen: zählt nicht
+            "buendel9": _w({"2027-01": (5.0, 2)}), "williams-us": _w({"2027-02": (1.0, 1)})}
+    e = wv.gruppen_ergebnis(start, ende, "2027-01")
+    g = e["gruppen"]
+    assert g["Gold"] == {"mitglieder": ["gold-cb", "pine-k5"], "summe_r": -1.0, "trades": 5, "gueltig": True,
+                         "im_plus": False}
+    assert g["US-Kauf"]["mitglieder"] == ["williams-us"] and not g["US-Kauf"]["gueltig"]
+    assert g["US-Kauf"]["im_plus"] is None
+    assert g["Devisen"]["mitglieder"] == [] and g["Indizes und Scalper"]["mitglieder"] == []
+    assert e["ohne_gruppe"] == ["neu-bot"]

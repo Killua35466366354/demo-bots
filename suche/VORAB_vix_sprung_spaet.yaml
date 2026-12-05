@@ -1,0 +1,181 @@
+# Vorwärtstest "Tag nach einem VIX-Sprung" mit Einstieg ab 22:30 New York, live auf einem Capital.com-DEMOKONTO.
+# Nie echtes Geld. Festgelegt, BEVOR der Bot den ersten Trade nach dieser Regel hatte (Prüfsumme im Protokoll).
+# Code: suche/vix_sprung_bot.py. Ersetzt für diesen Bot suche/VORAB_vix_sprung_bot.yaml (versiegelt am 20.11.2026).
+# Die alte Datei bleibt unverändert im Repo und im Protokoll.
+#
+# Kirons Wort vom 05.12.2026: seine Wahl 11:02 UTC "Ja, später einsteigen" auf der Karte "Soll der VIX-Sprung-Bot
+# erst um 4:30 Uhr Berlin einsteigen?" (Folge auf der Karte: "Neue versiegelte Regeldatei und PR. Er handelt jeden
+# Sprung, etwa 10 statt 2 bis 3 Trades im Monat, je Trade etwas weniger Gewinn. Seine Zählung beginnt neu."). Das ist
+# das datierte Wort, mit dem suche/VORAB_zwilling.yaml die Regel des Originals ändern lässt, statt eines Zwillings.
+# Dazu Kirons Wahl vom 04.12.2026 12:01 UTC "10 Jahre nur zeigen und erklären": Urteil 2024 bis 2026, die 10 Jahre
+# sind Auskunft.
+#
+# Warum: Der Bot braucht zum Einstieg ab 18:00 New York den VIX-Schluss vom selben Tag. Cboe schreibt ihn aber erst
+# später in VIX_History.csv. Gemessen am 05.12.2026: Last-Modified 02:11 UTC, also 21:11 New York (Winterzeit). Darum
+# ließ der Bot an etwa 7 von 10 Tagen aus (ausgelassen, Grund vix_alt). Rechtzeitig kam der Wert nur nach einem
+# Freitag, weil der Einstieg dann erst Sonntag 18:00 New York ist. Yahoo als Ersatz ist gesperrt (antwortet Programmen
+# mit 429), freie Dienste mit Schlüssel passen nicht (nur privat, VIX fehlt oder kostet, keine Zeit vor 18:20 New
+# York). Der Bot-Rat hat darum am 05.12.2026 versiegelt geprüft, was ein späterer Einstieg kostet.
+#
+# Die versiegelte Prüfung (Projektordner bot-rat/2026-12-05/vix-spaeter/, nicht im Repo):
+#   VORAB_vix_spaeter sha256 e7e944fd8e96fb6f6f75cfee78b254d7d380678e602c1dc40573bee2941f02f1,
+#   gesiegelt 2026-12-05T08:40:42Z, erst danach gerechnet. Gegenprobe mit +0 Minuten traf die versiegelten Zahlen der
+#   großen Runde genau (vix_sprung_us 136 Trades, Gewinnfaktor 1,93, vix_sprung_welt 204, 1,41).
+#   Einstieg 270 Minuten später, also ab 22:30 New York, alles andere gleich. 2024-01 bis 2026-10 (zählt):
+#   - vix_sprung_us: 136 Trades, Gewinnfaktor 1,76 statt 1,93, mit 1,5-fachen Kosten 1,75, Hälften 1,39 und 2,44,
+#     2026 1,91, Zufall zu 98,1 % geschlagen, +7,5 R statt +9,2 R. Bleibt Kandidat (wie vorher nicht bestanden).
+#   - vix_sprung_welt: 204 Trades, Gewinnfaktor 1,45 statt 1,41, Hälften 1,02 und 2,15, +7,5 R. Durchgefallen wie
+#     vorher (nur Auskunft).
+#   - Beide Fassungen an genau denselben 68 Tagen wie vorher. Zusammen 340 Trades, Gewinnfaktor 1,57 statt 1,60,
+#     +15,0 R statt +16,6 R, im Schnitt +0,044 R je Trade statt +0,049 R.
+#   - Was der Bot vorher live wirklich handeln konnte (nur Sprünge vom Freitag): 85 Trades, +8,9 R. Mit 22:30 alle 340
+#     Trades, +15,0 R. Bei 5 Euro je R über 34 Monate etwa 75 statt 45 Euro.
+#   - 10 Jahre, nur Auskunft (Kirons Wahl vom 04.12.2026 "10 Jahre nur zeigen und erklären"): vix_sprung_us 2015-2024
+#     mit 22:30 Gewinnfaktor 1,06 (+2,2 R) statt 1,12 (+4,6 R), vix_sprung_welt 0,75 statt 0,82, also verloren.
+#   - Warum und wann: Ein Teil der Erholung nach einem Angst-Sprung kommt schon in den Abendstunden und in Tokio. Darum
+#     verliert der späte Einstieg beim US-Sprung etwa ein Fünftel des Gewinns je Trade. Die Regel lief gut in Jahren
+#     mit kurzen Angst-Schüben in einem steigenden Markt und schlecht in lange fallenden (2022) oder sehr ruhigen Jahren
+#     (2015, 2023, 2024).
+#
+# Ehrlich vorab:
+# - Alles andere aus suche/VORAB_vix_sprung_bot.yaml gilt weiter: beide Fassungen unverändert aus den versiegelten
+#   Runden, 5 Euro Risiko, höchstens ein Trade je Markt, nur Käufe, Ausstieg vor 15:55 New York, Pause ab -25 R. Auch
+#   die Warnungen gelten weiter: nur 68 Sprung-Tage in 34 Monaten, 2024 verloren, kleiner Gewinn je Trade.
+# - Neu ist nur der Einstieg: ab 22:30 New York (4:30 Uhr Berlin, in den Wochen der Zeitumstellung 3:30 Uhr) statt ab
+#   18:00 New York, spätestens 3:00 New York wie vorher.
+# - Ob Cboe im Sommer um 21:11 oder um 22:11 New York schreibt, ist nicht gesehen. Beides liegt vor 22:30. Kommt der
+#   Wert doch später, lässt der Bot den Tag wie vorher aus und zählt es (Grund vix_alt).
+# - Das Urteil zählt neu. Die 5 Trades vom 23.11.2026 mit Einstieg ab 18:00 (+1,85 R) bleiben im Journal und zählen
+#   für dieses Urteil nicht. Der Demo-Vergleich und der Weg zu echtem Geld (suche/vergleich.py,
+#   suche/VORAB_aufstieg_alle.yaml) lesen weiter alle Trades des Bots aus journal/vix-sprung/trades.jsonl, also auch
+#   diese 5. Das ändert diese Datei nicht.
+# - Das Schatten-Labor (suche/VORAB_schatten.yaml) zählt beide Fassungen weiter ohne Order mit Einstieg ab 18:00. Diese
+#   Datei ändert das nicht.
+
+format: 1
+vix_sprung_spaet:
+  bot: vix-sprung
+  ersetzt: suche/VORAB_vix_sprung_bot.yaml
+  konto: >-
+    Account 5, geteilt mit dem Dow-Rücksetzer (US30), Pine-Gold K5 und Gold-Hand (Gold), also andere Märkte. Die
+    Kontonummer liest der Bot nach dem Namen aus journal/konten.json (suche/mitnutzer.konto_nach_name). Nie das
+    Hauptkonto des Gold-Bots.
+  maerkte: >-
+    US500 (Capital.com US500) und US100 (US100) mit der Fassung vix_sprung_us, DAX (DE40), FTSE 100 (UK100) und Nikkei
+    225 (J225) mit der Fassung vix_sprung_welt
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml (Minute 1, 16, 31, 46)
+
+  regel: >-
+    Fassungen vix_sprung_us (suche/VORAB_grosse_runde.yaml, Durchgang 1) und vix_sprung_welt
+    (suche/VORAB_grosse_runde2.yaml, Durchgang 2), unverändert bis auf den Einstieg. Alle übrigen Zahlen liest der Code
+    aus diesen versiegelten Dateien. Kurz: Ist der jüngste VIX-Schluss vor dem Handelstag (Ende 17:00 New York)
+    mindestens 10 % über dem Schluss davor und höchstens 3 Kalendertage alt, kauft der Bot. Einstieg mit dem ersten
+    Kurs ab 22:30 New York am Vorabend des Handelstags (spätestens 3:00 New York), Notstop 3 ATR 14 der Tageskerzen,
+    kein Ziel, Ausstieg zum Markt um 15:55 New York am Handelstag. Nur Käufe. Höchstens ein Trade je Markt, also
+    höchstens fünf zugleich.
+
+  einstieg:
+    spaeter_min: 270                     # Minuten nach dem Einstieg des Tests (18:00 New York), also 22:30 New York
+    ab_new_york: "22:30"
+    bis_new_york: "3:00"                 # wie im Test: Toleranz 540 Minuten ab 18:00, also 540 - 270 ab 22:30
+    regel_seit: "22:30"                  # steht in jedem Trade nach dieser Regel im Feld einstieg_regel
+    rechnung: >-
+      Wie suche/grosse_runde.tages_einstieg, nur mit Beginn pause_min + spaeter_min nach dem Beginn des Handelstags und
+      Toleranz toleranz_min - spaeter_min (vix_sprung_bot._tages_einstieg_spaet). Genau so rechnete die versiegelte
+      Prüfung (spaeter.py). Der Bot nimmt dafür nur Stundenkerzen, die bis 22:30 New York fertig sind.
+
+  ausfuehrung:
+    frist_min: 20
+    vorlauf_tage: 60
+    min_handelstage: 20
+    vix: >-
+      Wie in suche/VORAB_vix_sprung_bot.yaml: Tagesschluss von Cboe (VIX_History.csv), im Format der FRED-Reihe
+      VIXCLS des Tests, gelesen von suche/grosse_runde.richtung_reihe. Werktage ohne VIX-Wert stehen im Code bis Ende
+      2027.
+    abkuerzung: >-
+      Ist der VIX-Wert vom Vortag da und zeigt die Rechnung des Tests keinen Sprung, ist der Handelstag für alle fünf
+      Märkte erledigt, ohne Kerzen vom Broker. Den VIX fragt der Bot erst ab 22:30 New York.
+    einstieg: >-
+      Geprüft wird jeder Handelstag je Markt genau einmal, ab 22:30 New York am Vorabend. Der Bot steigt höchstens
+      frist_min Minuten nach der ersten 5-Min.-Kerze ein, die der Broker ab 22:30 New York zeigt, sonst ist der Tag
+      verfallen. Fehlt der VIX-Wert vom Vortag auch im letzten Lauf der Frist, lässt er den Handelstag auf diesem Markt
+      aus (Grund vix_alt). Bei einem Signal sendet der Bot eine Kauforder zum Markt mit Stop beim Broker, gemessen wie im
+      Test vom aktuellen Bid. Ist auf diesem Markt noch ein Trade des Bots offen, gibt es keinen Einstieg.
+    order: >-
+      Wie vorher: je Handelstag und Markt höchstens eine Order, nie wiederholt. Ohne Bestätigung sucht der Bot die
+      Position an Richtung und Größe und übernimmt sie.
+    ausstieg: >-
+      Wie vorher: Den Stop schließt der Broker. Sonst schließt der Bot zum Markt im ersten Lauf ab 15:40 New York.
+    ergebnis: >-
+      Wie vorher, R je Trade vom Füllkurs zum Ausstieg geteilt durch den Stop-Abstand der Order, minus
+      Übernachtgebühr, falls ein Trade doch über 17:00 New York lief. Jeder Trade trägt seine Fassung und
+      einstieg_regel "22:30". Das Journal schreibt je Trade, wie viele Minuten nach 18:00 New York (nach_18_min, also
+      ab 270) und nach dem ersten Kurs des Brokers ab 22:30 (spaet_min) der Bot einstieg.
+
+  gegenprobe: >-
+    Vor dem Siegel mit den Kursen des Tests gerechnet (python -m suche.vix_sprung_gegenprobe <Arbeit> und mit --ganz),
+    Test und Bot beide mit Einstieg ab 22:30 New York: Aus den 5-Min.-Kerzen des Tests wurden Stundenkerzen wie vom
+    Broker. Die Rechnung des Bots bekam sie zu jedem Handelstag von Januar 2024 bis Oktober 2026 zur Minute des
+    Einstiegs im Test. Auf allen fünf Märkten dieselben 68 Einstiege wie im Test, keiner nur beim Bot, keiner nur im
+    Test, Einstiegskerze und Ausstiegszeit bei allen gleich, Stop-Abstand auf 3e-9 gleich. Mit --ganz dasselbe. Beim
+    DAX wartete der Bot am 02. und 03.01.2024 auf 20 Handelstage (Kursdaten des Tests erst ab 04.12.2023), beim Nikkei
+    hatte der Test an 2 Tagen ohne Sprung keinen Einstieg. Beides wie vorher.
+  gegenprobe_zahlen:
+    SPXUSD: {tage: 730, test: 68, bot: 68, gemeinsam: 68, nur_bot: 0, nur_test: 0, ausstieg_gleich: 68}
+    NSXUSD: {tage: 730, test: 68, bot: 68, gemeinsam: 68, nur_bot: 0, nur_test: 0, ausstieg_gleich: 68}
+    GRXEUR: {tage: 730, test: 68, bot: 68, gemeinsam: 68, nur_bot: 0, nur_test: 0, ausstieg_gleich: 68}
+    UKXGBP: {tage: 729, test: 68, bot: 68, gemeinsam: 68, nur_bot: 0, nur_test: 0, ausstieg_gleich: 68}
+    JPXJPY: {tage: 730, test: 68, bot: 68, gemeinsam: 68, nur_bot: 0, nur_test: 0, ausstieg_gleich: 68}
+
+  abweichungen_vom_test:
+    - >-
+      Cboe-Zeit im Sommer nicht gesehen (siehe oben). Der Zustand zählt je Markt, wie oft und warum ein Tag ausgelassen
+      wurde, das Cockpit zeigt es.
+    - >-
+      Andere Kurse und Handelszeiten als HistData, späterer Einstieg (1 bis 20 Minuten nach dem ersten Kurs ab 22:30)
+      und früherer Ausstieg (ab 15:40 New York), Spread des Augenblicks, Stop zum nächsten Kurs: wie in
+      suche/VORAB_vix_sprung_bot.yaml beschrieben.
+    - >-
+      Ist die kleinste Größe des Brokers zu grob für 5 Euro Risiko, lässt der Bot den Markt an diesem Tag aus (Grund
+      groesse). Fällt ein Lauf aus oder scheitert der Abruf in der ganzen Frist, verfällt der Tag.
+
+  groesse:
+    risiko_eur: 5.0                      # je Trade vom Einstieg bis zum Stop
+    max_risiko_faktor: 2.0
+    margin_anteil: 0.2
+    runden: >-
+      Wie vorher: auf die Schrittweite des Brokers abgerundet, kein Einstieg, wenn das Runden das Risiko mehr als
+      verdoppelt oder die Margin mehr als margin_anteil des freien Gelds braucht (abzüglich der Margin seiner Orders im
+      selben Lauf). An einem Sprung-Tag bis zu fünf Trades zugleich, also bis zu 25 Euro Risiko.
+
+  sperren:
+    - >-
+      Ohne passende Prüfsumme dieser Datei im Protokoll öffnet der Bot nichts. Passt das Siegel von
+      suche/VORAB_grosse_runde.yaml oder suche/VORAB_grosse_runde2.yaml nicht mehr, rechnet er kein Signal.
+    - Fremde Positionen auf seinen Märkten sperren ihn dort, er fasst sie nie an.
+    - Account 5 muss genau einmal in journal/konten.json stehen und darf nie wie das Hauptkonto des Gold-Bots enden.
+    - Ab -25 R seit Start (alle Trades des Bots) nichts Neues mehr. Zurück nur mit Kirons Entscheidung.
+    - Er steht nie in der Zuordnung von journal/konten.json, nur in suche/mitnutzer.py.
+    - Er schreibt nur journal/vix-sprung/ und journal/vix-sprung.json.
+
+  urteil:
+    pause_r: -25.0
+    zaehlt: >-
+      Nur Trades mit einstieg_regel "22:30", also nach dieser Regel. Die Trades mit Einstieg ab 18:00 bis zum Siegel
+      dieser Datei zeigt das Cockpit getrennt (alte_regel_18_uhr).
+    zwischencheck: >-
+      Nach 15 Trades und bei jedem weiteren Trade bis zum Urteil: Gewinnfaktor unter 0,6. Dann Vorschlag an Kiron, den
+      Bot zu stoppen.
+    nach_trades: 40
+    bestanden: >-
+      Gewinnfaktor in R mindestens 1,2 und Summe R über 0, gerechnet über die ersten 40 Trades nach dieser Regel, alle
+      fünf Märkte zusammen. Dann entscheidet Kiron über den nächsten Schritt.
+    durchgefallen: Sonst Vorschlag an Kiron, den Bot zu stoppen. Neue Regeln nur mit neuer Vorab-Datei.
+    dauer: >-
+      Im Test 10 Trades im Monat an etwa 2 Tagen. 40 Trades sind etwa 8 Sprung-Tage, also etwa 4 Monate, grob April
+      2027. Vorher kamen live nur Sprünge vom Freitag an, dann hätte es etwa 16 Monate gedauert. 8 Tage sind sehr
+      wenig. Ein Bestehen nach 40 Trades ist darum kein Beleg, ein Durchfallen auch nicht. Für echtes Geld gilt allein
+      suche/VORAB_aufstieg_alle.yaml (100 Trades, 61 Tage).
+    eine_woche: >-
+      7 Tage ab dem ersten Lauf mit dieser Datei keine Regeländerung und keine Abschaltung
+      (suche/VORAB_eine_woche.yaml).

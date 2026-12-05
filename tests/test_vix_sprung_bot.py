@@ -1,8 +1,9 @@
 """Tests für suche/vix_sprung_bot.py: Der Bot sieht mit Stundenkerzen vom Broker und dem VIX von Cboe dieselben
 Einstiege, Stops und Ausstiege wie der Test der großen Runde (Fassungen vix_sprung_us und vix_sprung_welt) mit
-5-Minuten-Kerzen und der FRED-Reihe. Er kauft nur nach einem VIX-Sprung, nur auf Account 5, höchstens einen Trade je
-Markt, mit Stop beim Broker und ohne Ziel, und steigt vor 15:55 New York aus. An Tagen ohne Sprung fragt er den Broker
-nichts. Alle Kurse, Reihen und Kontonummern hier sind erfunden."""
+5-Minuten-Kerzen und der FRED-Reihe, beide mit Einstieg ab 22:30 New York (suche/VORAB_vix_sprung_spaet.yaml). Er
+kauft nur nach einem VIX-Sprung, nur auf Account 5, höchstens einen Trade je Markt, mit Stop beim Broker und ohne Ziel,
+und steigt vor 15:55 New York aus. An Tagen ohne Sprung fragt er den Broker nichts. Alle Kurse, Reihen und
+Kontonummern hier sind erfunden."""
 import json
 import shutil
 from pathlib import Path
@@ -104,7 +105,8 @@ def w(tmp_path_factory):
     m = gr.Markt(SYM, ordner, cfg, cfg["fenster"]["bis"])
     with mb.fred_ordner(fred):
         rich = gr.richtung_reihe(m.gtag, p)
-    sig = gr._tagestrades(m, cfg, rich, p["stop_atr"])
+    with vb.spaeter_einstieg():
+        sig = gr._tagestrades(m, cfg, rich, p["stop_atr"])
     test = {str(m.gtag[m.gpos[m.tix[s["i0"]]]])[:10]: s for s in sig}
     im = {t: s for t, s in test.items() if VON <= t <= BIS}
     ohne = [str(t)[:10] for t in m.gtag if VON <= str(t)[:10] <= BIS and str(t)[:10] not in test]
@@ -121,7 +123,7 @@ def einstieg(w, tag) -> pd.Timestamp:
 
 
 def einstieg_ohne(w, tag) -> pd.Timestamp:
-    i, _ = gr.tages_einstieg(w.m, w.cfg)
+    i, _ = vb._tages_einstieg_spaet(w.m, w.cfg)
     return pd.Timestamp(w.m.t[i[int(np.searchsorted(w.m.gtag, np.datetime64(tag)))]])
 
 
@@ -143,7 +145,7 @@ def test_die_erfundene_welt_hat_spruenge_auch_nach_einem_freitag(w):
 def test_bot_sieht_dieselben_einstiege_stops_und_ausstiege_wie_der_test(w, sym, abkuerzung):
     cfg, p = w.cfgs[vb.DURCHGANG[sym]], vb.regel(sym, w.cfgs)
     m = gr.Markt(sym, w.ordner, cfg, cfg["fenster"]["bis"])
-    with mb.fred_ordner(w.fred):
+    with mb.fred_ordner(w.fred), vb.spaeter_einstieg():
         test = gr.signale(vb.FASSUNG[sym], m, cfg, np.array([], dtype="datetime64[ns]"))
     res = gp.gegenprobe(sym, w.ordner, w.cfgs, VON, BIS, test_signale=test, fred=w.fred, abkuerzung=abkuerzung)
     assert res["test_signale"] == len(w.test) == 5 and res["fassung"] == vb.FASSUNG[sym]
@@ -271,6 +273,63 @@ def test_echtes_konto_steht_in_konten_json_und_ist_nie_das_hauptkonto():
     assert k and not k.endswith(vb.HAUPT_ENDUNG) and k.isdigit() and len(k) > 5
 
 
+@pytest.mark.parametrize("tag, ab, bis", [
+    ("2026-01-15", "2026-01-15 03:30", "2026-01-15 08:00"),       # Winter: 22:30 und 3:00 New York (UTC-5)
+    ("2026-07-15", "2026-07-15 02:30", "2026-07-15 07:00"),       # Sommer: 22:30 und 3:00 New York (UTC-4)
+    ("2026-03-09", "2026-03-09 02:30", "2026-03-09 07:00"),       # Montag nach der Umstellung in New York
+    ("2026-11-02", "2026-11-02 03:30", "2026-11-02 08:00"),       # Montag nach der Rückstellung
+])
+def test_einstieg_ab_22_30_bis_3_uhr_new_york(w, tag, ab, bis):
+    assert vb.einstieg_ab(pd.Timestamp(tag), w.cfg) == pd.Timestamp(ab)
+    assert vb.einstieg_bis(pd.Timestamp(tag), w.cfg) == pd.Timestamp(bis)
+    assert vb.einstieg_ab(pd.Timestamp(tag), w.cfg) - mb.einstieg_ab(pd.Timestamp(tag), w.cfg) == pd.Timedelta(
+        minutes=270)
+
+
+def test_test_steigt_270_minuten_spaeter_ein_mit_demselben_ausstieg(w):
+    """Die Rechnung des Tests mit spätem Einstieg: Jeder Handelstag beginnt 4:30 Stunden später, um 22:30 New York.
+    Ausstieg, Richtung und Stop-Abstand rechnen dieselben Funktionen wie vorher."""
+    i18, aus18 = gr.tages_einstieg(w.m, w.cfg)
+    i22, aus22 = vb._tages_einstieg_spaet(w.m, w.cfg)
+    beide = (i18 >= 0) & (i22 >= 0)
+    assert beide.sum() > 80 and (aus18 == aus22).all()
+    d = (w.m.t[i22[beide]] - w.m.t[i18[beide]]).astype("timedelta64[m]").astype(int)
+    assert (d == 270).all()
+    for tag in w.tage:
+        ny = einstieg(w, tag).tz_localize("UTC").tz_convert(rb.NY)
+        assert (ny.hour, ny.minute) == (22, 30) and ny.date() == (pd.Timestamp(tag) - pd.Timedelta(days=1)).date()
+
+
+def test_spaeter_einstieg_stellt_die_rechnung_des_tests_wieder_her():
+    alt = gr.tages_einstieg
+    with vb.spaeter_einstieg():
+        assert gr.tages_einstieg is vb._tages_einstieg_spaet
+    assert gr.tages_einstieg is alt
+    with pytest.raises(RuntimeError), vb.spaeter_einstieg():
+        raise RuntimeError("Fehler im Block")
+    assert gr.tages_einstieg is alt
+
+
+def test_urteil_zaehlt_nur_trades_ab_22_30():
+    alt = [{"r": -1.0, "pnl_eur": -5.0, "nach_18_min": 3.1}] * 3 + [{"r": 2.0, "pnl_eur": 10.0}]
+    neu = [{"r": 1.0, "pnl_eur": 5.0, "einstieg_regel": "22:30", "nach_18_min": 272.0}] * 2
+    assert vb.zaehlende(alt + neu) == neu and vb.zaehlende(alt) == []
+    assert vb.alte_regel(alt + neu) == {"trades": 4, "summe_r": -1.0, "summe_eur": -5.0}
+    assert vb.bewertung(vb.zaehlende(alt + neu))["trades"] == 2
+
+
+def test_die_trades_im_journal_vor_der_neuen_regel_zaehlen_nicht():
+    """Die Trades mit Einstieg ab 18:00 New York (bis Dezember 2026) tragen kein einstieg_regel und stiegen alle
+    weniger als 270 Minuten nach 18:00 ein."""
+    datei = ROOT / "journal" / "vix-sprung" / "trades.jsonl"
+    alle = [json.loads(z) for z in datei.read_text(encoding="utf-8").splitlines() if z.strip()]
+    for t in alle:
+        if t.get("einstieg_regel") == vb.REGEL_SEIT:
+            assert float(t["nach_18_min"]) >= 270, t["id"]
+        else:
+            assert t.get("einstieg_regel") is None and float(t["nach_18_min"]) < 270, t["id"]
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # Der Lauf auf dem Demokonto
 
@@ -390,7 +449,8 @@ def test_kauf_nach_dem_sprung_wie_im_test_mit_stop_vom_bid_und_ohne_ziel(w):
     stop = round(k.bid - s["sd"], 1)
     assert tr["richtung"] == 1 and tr["dist"] == pytest.approx(s["sd"], abs=1e-5) and tr["tag"] == tag
     assert tr["fassung"] == "vix_sprung_us" and tr["vix_aenderung"] == pytest.approx(0.15, abs=0.002)
-    assert tr["entry"] == k.offer and tr["stop"] == stop and tr["spaet_min"] == 1.0 and tr["nach_18_min"] == 1.0
+    assert tr["entry"] == k.offer and tr["stop"] == stop and tr["spaet_min"] == 1.0 and tr["nach_18_min"] == 271.0
+    assert tr["einstieg_regel"] == "22:30"
     assert k.posts() == [("POST", "/positions", {"epic": EPIC, "direction": "BUY", "size": vb.groesse(s["sd"], _q())[0],
                                                   "guaranteedStop": False, "stopLevel": stop})]
     assert k.calls[0] == ("konto", KONTO5) and k.account_id == HAUPT              # zurück aufs Hauptkonto
@@ -586,7 +646,7 @@ def test_abrufe_nur_im_einstieg_und_nur_am_sprung_tag(w):
     t_e = einstieg(w, w.tage[0])
     k = Konto(w, bid=kurs_um(w, t_e))
     netz = Netz(w.vix)
-    st, _, _, blick = lauf(w, k, {}, t_e - pd.Timedelta(hours=3), netz)           # Nachmittag New York: nichts zu tun
+    st, _, _, blick = lauf(w, k, {}, t_e - pd.Timedelta(hours=3), netz)           # 19:30 New York: nichts zu tun
     assert not k.abrufe and not netz.urls
     assert pd.Timestamp(blick["naechster_einstieg_utc"]) == vb.einstieg_ab(pd.Timestamp(w.tage[0]), w.cfg)
     lauf(w, k, {}, t_e + MIN, netz)
@@ -613,7 +673,8 @@ def test_schreiben(tmp_path, w):
     assert karte["bot"] == "vix-sprung" and karte["konto"] == "Account 5" and KONTO5 not in c.read_text()
     assert karte["offen"][0]["epic"] == EPIC and karte["zusammenfassung"]["urteil"].startswith("läuft (0 von 40")
     assert set(karte["ausgelassen"]) == set(vb.MAERKTE) and "NICHT bestanden" in karte["backtest"]
-    assert karte["fassungen"]["UKXGBP"] == "vix_sprung_welt"
+    assert karte["fassungen"]["UKXGBP"] == "vix_sprung_welt" and karte["vorab"] == "suche/VORAB_vix_sprung_spaet.yaml"
+    assert karte["alte_regel_18_uhr"] == {"trades": 0, "summe_r": 0.0, "summe_eur": 0.0}
     for fremd in ("konten.json", "modell-indizes.json", "pine-k5.json"):
         with pytest.raises(RuntimeError):
             vb.schreiben(st, log, fertig, blick, j, tmp_path / fremd)
@@ -638,15 +699,20 @@ def test_mitnutzer_kennt_den_bot():
 
 def test_regeln_sind_versiegelt(monkeypatch):
     monkeypatch.undo()
-    assert vb.vorab_ok(), "suche/VORAB_vix_sprung_bot.yaml braucht seine Prüfsumme im Protokoll"
+    assert vb.vorab_ok(), "suche/VORAB_vix_sprung_spaet.yaml braucht seine Prüfsumme im Protokoll"
     vorab = vb.VORAB.read_text(encoding="utf-8")
-    assert vb.KONTO not in vorab and "Account 5" in vorab
-    for wort in ("vix_sprung_us", "vix_sprung_welt", "-25 R", "Test NICHT", "Kandidat", "1,93", "0,85", "68",
-                 "nach_trades: 40", "11:53 UTC", "VORAB_schatten", "21:11 New York"):
+    assert vb.VORAB.name == "VORAB_vix_sprung_spaet.yaml" and vb.KEY == "VORAB_vix_sprung_spaet sha256 "
+    assert vb.KONTO not in vorab and "Account 5" in vorab and "KIRONS_WORT" not in vorab
+    for wort in ("vix_sprung_us", "vix_sprung_welt", "-25 R", "Kandidat", "1,76", "1,93", "1,45", "68", "22:30",
+                 "3:00 New York", "nach_trades: 40", "einstieg_regel", "alte_regel_18_uhr", "21:11 New York",
+                 "e7e944fd8e96fb6f6f75cfee78b254d7d380678e602c1dc40573bee2941f02f1", "Kirons Wort vom",
+                 "10 Jahre nur zeigen und erklären", "VORAB_aufstieg_alle", "VORAB_schatten"):
         assert wort in vorab, wort
     import yaml
-    r = yaml.safe_load(vorab)["vix_sprung_bot"]
-    assert r["bot"] == vb.BOT_ID
+    r = yaml.safe_load(vorab)["vix_sprung_spaet"]
+    assert r["bot"] == vb.BOT_ID and r["ersetzt"] == "suche/VORAB_vix_sprung_bot.yaml"
+    assert r["einstieg"]["spaeter_min"] == vb.SPAETER_MIN == 270 and r["einstieg"]["regel_seit"] == vb.REGEL_SEIT
+    assert (r["einstieg"]["ab_new_york"], r["einstieg"]["bis_new_york"]) == ("22:30", "3:00")
     assert r["groesse"]["risiko_eur"] == vb.RISIKO_EUR and r["groesse"]["margin_anteil"] == vb.MARGE_ANTEIL
     assert r["groesse"]["max_risiko_faktor"] == vb.MAX_RISIKO_FAKTOR
     assert r["ausfuehrung"]["frist_min"] == vb.FRIST.total_seconds() / 60
@@ -654,6 +720,15 @@ def test_regeln_sind_versiegelt(monkeypatch):
     assert r["urteil"]["nach_trades"] == vb.URTEIL_NACH and r["urteil"]["pause_r"] == vb.PAUSE_R
     z = r["gegenprobe_zahlen"]
     assert all(z[m]["nur_bot"] == 0 and z[m]["nur_test"] == 0 and z[m]["gemeinsam"] == 68 for m in vb.MAERKTE)
+
+
+def test_die_alte_regeldatei_bleibt_unveraendert_versiegelt():
+    """suche/VORAB_vix_sprung_bot.yaml (Einstieg ab 18:00 New York) gilt nicht mehr für den Bot, bleibt aber wie sie
+    am 20.11.2026 versiegelt wurde."""
+    from suche.runde1 import journal_lines, last_value
+    alt = (ROOT / "suche" / "VORAB_vix_sprung_bot.yaml").read_text(encoding="utf-8")
+    sha = "fef1cfd0a1d9a8cc07c73ee8484686decc46de889eea6b79ff5c25d27ece4d29"
+    assert vb._sha(alt) == sha == last_value(journal_lines(), "VORAB_vix_sprung_bot sha256 ")
 
 
 def test_ablauf_im_workflow():

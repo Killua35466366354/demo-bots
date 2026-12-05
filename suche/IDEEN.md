@@ -317,6 +317,12 @@ Demo-Bot auf Account 5 (`suche/vix_sprung_bot.py`, `suche/VORAB_vix_sprung_bot.y
 340 Trades des Tests liegen an nur 68 Tagen, 2024 verlor die Regel. Eigenes Urteil nach 40 Demo-Trades, das sind etwa
 8 Sprung-Tage, also etwa Mitte März 2027. Das Schatten-Labor zählt beide Fassungen unverändert weiter.
 
+Dezember 2026: Cboe schreibt den VIX erst gegen 21:11 New York, der Bot kam darum nur nach Sprüngen vom Freitag zum
+Zug. Die versiegelte Prüfung des Bot-Rats vom 05.12.2026 (Projektordner `bot-rat/2026-12-05/vix-spaeter/`) rechnete
+den Einstieg ab 22:30 statt 18:00 New York: `vix_sprung_us` 1,76 statt 1,93 (weiter Kandidat), `vix_sprung_welt` 1,45,
+dieselben 68 Tage. `modell_indizes` mit demselben späten Einstieg fiel durch (1,13), der Modell-Bot bleibt darum wie er
+ist. Seitdem steigt der VIX-Sprung-Bot ab 22:30 ein (`suche/VORAB_vix_sprung_spaet.yaml`), sein Urteil zählt neu.
+
 Derselbe Wunsch: Die Fassung `williams_us` der YouTube-Runde (nicht bestanden, 77 Trades, Gewinnfaktor 2,66, z 2,35,
 vor 2024 1,51) handelt als Demo-Bot auf Account 7 (`suche/williams_bot.py`, `suche/VORAB_williams_bot.yaml`). Kauf um
 16:00 New York nach Williams %R(2) unter -90, Ausstieg um 16:00 nach der Regel. Bei 47 von 77 Trades kaufte auch der

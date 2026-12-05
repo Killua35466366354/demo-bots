@@ -9,7 +9,8 @@ gebaut von python -m suche.youtube_runde2 daten <Arbeit>). Den VIX liest der Tes
 Der Bot bekommt nur Stundenkerzen (vom Broker). Diese Gegenprobe baut aus den 5-Minuten-Kerzen des Tests Stundenkerzen,
 gibt sie der Rechnung des Bots (vix_sprung_bot.signal) zu jedem Handelstag zur Minute des Einstiegs im Test und
 vergleicht Einstieg, Stop-Abstand und Ausstieg mit den Signalen des Tests (vix_sprung_us aus Durchgang 1 für US500 und
-US100, vix_sprung_welt aus Durchgang 2 für DAX, FTSE und Nikkei). Dazu prüft sie die Abkürzung des Bots: An Tagen ohne
+US100, vix_sprung_welt aus Durchgang 2 für DAX, FTSE und Nikkei). Test und Bot steigen dabei beide ab 22:30 New York ein
+(vix_sprung_bot.spaeter_einstieg, seit suche/VORAB_vix_sprung_spaet.yaml). Dazu prüft sie die Abkürzung des Bots: An Tagen ohne
 Sprung erledigt er den Tag schon mit dem VIX allein, ohne Kerzen.
 """
 from __future__ import annotations
@@ -36,10 +37,11 @@ def gegenprobe(sym: str, arbeit: pathlib.Path, cfgs: dict, von: str, bis: str, n
     Rechnung des Bots mit Kerzen (langsamer)."""
     cfg, p = cfgs[vb.DURCHGANG[sym]], vb.regel(sym, cfgs)
     m = gr.Markt(sym, arbeit, cfg, cfg["fenster"]["bis"])
-    if test_signale is None:
-        with vb.mb.fred_ordner(fred):
-            test_signale = gr.signale(vb.FASSUNG[sym], m, cfg, np.array([], dtype="datetime64[ns]"))
-    i_ein, _ = gr.tages_einstieg(m, cfg)
+    with vb.spaeter_einstieg():                                   # Einstieg ab 22:30 New York wie der Bot
+        if test_signale is None:
+            with vb.mb.fred_ordner(fred):
+                test_signale = gr.signale(vb.FASSUNG[sym], m, cfg, np.array([], dtype="datetime64[ns]"))
+        i_ein, _ = gr.tages_einstieg(m, cfg)
     test = {}
     for s in test_signale:
         g = int(m.gpos[m.tix[s["i0"]]])

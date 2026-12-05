@@ -398,10 +398,11 @@ jobs:
       # Tag nach einem VIX-Sprung auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Kirons Wunsch vom 20.11.2026: die
       # stärksten Kandidaten direkt als Demo-Bot, "baue danach aber weiter aus"): die Fassungen vix_sprung_us und
       # vix_sprung_welt der großen Runde, im Test nicht bestanden (Kandidat). Ist der VIX am letzten Handelstag um
-      # mindestens 10 % gestiegen, kauft er ab 18:00 New York. Stop 3 ATR beim Broker, kein Ziel, Ausstieg vor 15:55
-      # New York, 5 € Risiko, höchstens ein Trade je Markt. Nur Demo, Account 5 (geteilt mit pine-k5 und dem
-      # Dow-Rücksetzer), nie das Hauptkonto des Gold-Bots. Regeln in suche/VORAB_vix_sprung_bot.yaml, Code
-      # suche/vix_sprung_bot.py. Er holt den VIX nur ab 18:00 New York. Ohne Sprung ist der Tag damit erledigt, ohne
+      # mindestens 10 % gestiegen, kauft er ab 22:30 New York (seit Dezember 2026, vorher ab 18:00, Cboe schreibt den
+      # VIX erst gegen 21:11 New York). Stop 3 ATR beim Broker, kein Ziel, Ausstieg vor 15:55 New York, 5 € Risiko,
+      # höchstens ein Trade je Markt. Nur Demo, Account 5 (geteilt mit pine-k5 und dem Dow-Rücksetzer), nie das
+      # Hauptkonto des Gold-Bots. Regeln in suche/VORAB_vix_sprung_spaet.yaml, Code suche/vix_sprung_bot.py. Er holt
+      # den VIX nur ab 22:30 New York. Ohne Sprung ist der Tag damit erledigt, ohne
       # Kerzen vom Broker. Er schreibt nur journal/vix-sprung/ und journal/vix-sprung.json. Ein Fehler hier hält die
       # anderen Bots und das Journal nie auf.
       - name: VIX-Sprung (Account 5)

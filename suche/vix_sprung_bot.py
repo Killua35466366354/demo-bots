@@ -1,6 +1,6 @@
 """Tag nach einem VIX-Sprung auf fünf Indizes, live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
 
-    python -m suche.vix_sprung_bot              # ein Lauf: offene Trades führen, nach 18 Uhr New York Einstiege?
+    python -m suche.vix_sprung_bot              # ein Lauf: offene Trades führen, ab 22:30 New York Einstiege?
     python -m suche.vix_sprung_bot --dry-run    # nur rechnen und zeigen, keine Order
 
 Kirons Wunsch vom 20.11.2026 ("Schatten soll direkt Live-Demo sein", 11:44 UTC), seine Wahl auf der Karte "die paar
@@ -12,14 +12,16 @@ derselben Regel unverändert, zusammen in einem Bot:
 - vix_sprung_welt aus suche/VORAB_grosse_runde2.yaml (DAX, FTSE 100, Nikkei 225): Test durchgefallen
   (suche/ergebnis_grosse_runde2.md), 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96, Zufall nur zu 93,1 % geschlagen.
 Beide zählen an denselben 68 Tagen (2024 bis Oktober 2026), also etwa zwei Tage im Monat mit je fünf Trades.
-Regeln des Bots und Urteil stehen in suche/VORAB_vix_sprung_bot.yaml, Prüfsumme im Protokoll vor dem ersten Trade.
-Ohne passende Prüfsumme öffnet der Bot nichts.
+Regeln des Bots und Urteil stehen in suche/VORAB_vix_sprung_spaet.yaml (vorher suche/VORAB_vix_sprung_bot.yaml mit
+Einstieg ab 18:00 New York), Prüfsumme im Protokoll vor dem ersten Trade. Ohne passende Prüfsumme öffnet der Bot nichts.
 
 Regel (für alle fünf Märkte dieselbe):
 - Schließt der VIX (die "Angstzahl" der US-Börse) mindestens 10 % über seinem Schluss vom Vortag, kauft der Bot am
   folgenden Handelstag, einen Handelstag lang. Der jüngste VIX-Wert darf höchstens 3 Kalendertage alt sein.
-- Einstieg mit dem ersten Kurs ab 18:00 New York am Vorabend des Handelstags, Notstop 3 Tages-ATR beim Broker, kein
-  Ziel, Ausstieg zum Markt vor 15:55 New York. Nur Käufe.
+- Einstieg mit dem ersten Kurs ab 22:30 New York am Vorabend des Handelstags, Notstop 3 Tages-ATR beim Broker, kein
+  Ziel, Ausstieg zum Markt vor 15:55 New York. Nur Käufe. Der Test stieg ab 18:00 New York ein. Cboe schreibt den VIX
+  aber erst gegen 21:11 New York, darum ab 22:30 (versiegelte Prüfung des Bot-Rats vom 05.12.2026: vix_sprung_us
+  bleibt Kandidat mit Gewinnfaktor 1,76 statt 1,93, Kirons Wahl auf der Karte vom 05.12.2026).
 - Höchstens ein Trade je Markt, also höchstens fünf zugleich.
 
 Live-Ausführung:
@@ -29,7 +31,7 @@ Live-Ausführung:
   5-Minuten-Zeilen (wie suche/modell_indizes_bot.py), dahinter eine Zeile zur Minute des Einstiegs mit dem Bid.
 - Fehlt beim letzten Lauf in der Frist noch der VIX-Wert vom Vortag, lässt der Bot den Handelstag aus. Mit dem Wert
   von vorgestern wäre es ein anderes Signal als im Test.
-- Der Lauf kommt alle 15 Minuten. Eingestiegen wird höchstens 20 Minuten nach dem ersten Kurs des Handelstags beim
+- Der Lauf kommt alle 15 Minuten. Eingestiegen wird höchstens 20 Minuten nach dem ersten Kurs ab 22:30 New York beim
   Broker. Ausgestiegen wird im ersten Lauf ab 15:40 New York, damit DAX und FTSE (Schluss bei Capital.com um 16:00
   New York) noch offen sind.
 - Nur Account 5, den er mit dem Dow-Rücksetzer (US30), Pine-Gold K5 und Gold-Hand (Gold) teilt (andere Märkte). Die
@@ -77,12 +79,15 @@ URTEIL_NACH, URTEIL_PF = 40, 1.2      # suche/VORAB_wechsel.yaml
 ZWISCHEN_NACH, ZWISCHEN_PF = 15, 0.6
 TAGE_KERZEN = 60                      # so viele Kalendertage Stundenkerzen je Rechnung (ATR 14 der Tageskerzen)
 MIN_TAGE = 20                         # mit weniger gültigen Handelstagen vor dem Einstieg rechnet der Bot nichts
-FRIST = pd.Timedelta(minutes=20)      # so lange nach dem ersten Kurs des Handelstags darf der Bot noch einsteigen
+FRIST = pd.Timedelta(minutes=20)      # so lange nach dem ersten Kurs ab 22:30 New York darf der Bot noch einsteigen
+SPAETER_MIN = 270                     # Einstieg 4:30 Stunden nach dem des Tests (18:00), also ab 22:30 New York
+STUNDE = pd.Timedelta(hours=1)
 TAKT = pd.Timedelta(minutes=15)       # Abstand der Läufe
 AUS_VORLAUF = pd.Timedelta(minutes=15)     # Ausstieg im ersten Lauf ab 15:55 New York minus diese Zeit
 SCHLUSS_WARTEN = pd.Timedelta(hours=1)     # so lange sucht der Bot den Schlusskurs beim Broker, dann schätzt er
-VORAB = ROOT / "suche" / "VORAB_vix_sprung_bot.yaml"
-KEY = "VORAB_vix_sprung_bot sha256 "
+VORAB = ROOT / "suche" / "VORAB_vix_sprung_spaet.yaml"
+KEY = "VORAB_vix_sprung_spaet sha256 "
+REGEL_SEIT = "22:30"                  # steht in jedem neuen Trade (einstieg_regel). Das Urteil zählt nur diese Trades.
 JDIR = ROOT / "journal" / "vix-sprung"
 COCKPIT = ROOT / "journal" / "vix-sprung.json"
 FREMDE_DATEIEN = sb.GOLD_BOT_DATEIEN + ("konten.json", "r6-bots.json", "gold-grossbox.json", "welt-ausbruch4h.json",
@@ -95,13 +100,15 @@ NAMEN = {"SPXUSD": "US500", "NSXUSD": "US100", "GRXEUR": "DAX", "UKXGBP": "FTSE 
 FEIERTAGE = ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
              "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
 REGEL = ("Tag nach einem VIX-Sprung (Fassungen vix_sprung_us und vix_sprung_welt): Schließt der VIX mindestens 10 % über "
-         "dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 18:00 New York, "
+         "dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 22:30 New York, "
          "Notstop 3 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.")
 TEST = ("Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, "
         "Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, "
         "suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen "
         "340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick "
-        "etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.")
+        "etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen. "
+        "Mit Einstieg ab 22:30 New York (Prüfung vom 05.12.2026): vix_sprung_us Gewinnfaktor 1,76, weiter Kandidat, "
+        "vix_sprung_welt 1,45, zusammen Gewinnfaktor 1,57 und +15,0 R statt 1,60 und +16,6 R.")
 
 
 def _roh(nr: int) -> dict:
@@ -162,14 +169,40 @@ def vorab_ok() -> bool:
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# Zeit (wie das Vorhersage-Modell: Handelstag endet 17:00 New York, Einstieg ab 18:00 am Vorabend)
+# Zeit (wie das Vorhersage-Modell: Handelstag endet 17:00 New York), Einstieg ab 22:30 am Vorabend bis 3:00 New York
 
 _ny = mb._ny
 handelstag = mb.handelstag
 tag_von = mb.tag_von
-einstieg_ab = mb.einstieg_ab
-einstieg_bis = mb.einstieg_bis
+einstieg_bis = mb.einstieg_bis          # wie im Test: spätestens 3:00 New York
 ausstieg = mb.ausstieg
+
+
+def einstieg_ab(tag: pd.Timestamp, cfg: dict) -> pd.Timestamp:
+    """Beginn des Einstiegs für den Handelstag: 22:30 New York am Vorabend (18:00 des Tests plus SPAETER_MIN), als UTC."""
+    return mb.einstieg_ab(tag, cfg) + pd.Timedelta(minutes=SPAETER_MIN)
+
+
+def _tages_einstieg_spaet(m, cfg: dict):
+    """Wie suche/grosse_runde.tages_einstieg, nur ab 22:30 statt ab 18:00 New York. Der späteste Einstieg bleibt 3:00 New
+    York (Toleranz des Tests minus SPAETER_MIN), der Ausstieg 15:55 New York."""
+    p = cfg["tageshandel"]
+    start = m.t0[m.gi] + np.timedelta64(int(cfg["daten"]["pause_min"]) + SPAETER_MIN, "m")
+    i = gr.yr._erste_ab(m, start, int(p["toleranz_min"]) - SPAETER_MIN)
+    i = np.where((i >= 0) & (m.tix[np.maximum(i, 0)] == m.gi), i, -1)
+    return i, gr.y2._ny_utc(pd.DatetimeIndex(m.gtag), p["aus_min"])
+
+
+@contextlib.contextmanager
+def spaeter_einstieg():
+    """Für die Dauer des Blocks rechnet der Test (gr._tagestrades, gr.signale) mit dem Einstieg ab 22:30 New York. Genau
+    so wurde die versiegelte Prüfung gerechnet (bot-rat/2026-12-05/vix-spaeter/spaeter.py)."""
+    alt = gr.tages_einstieg
+    gr.tages_einstieg = _tages_einstieg_spaet
+    try:
+        yield
+    finally:
+        gr.tages_einstieg = alt
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -228,7 +261,7 @@ def _prozent(x: float | None) -> str:
 
 def signal(sym: str, stunden: pd.DataFrame, t_e: pd.Timestamp, bid: float, cfgs: dict[int, dict],
            fred: Path | None = None) -> dict:
-    """Was der Test zur Minute t_e (Einstieg nach 18:00 New York) auf diesem Markt sieht. `ok` heißt: Der Test nähme
+    """Was der Test zur Minute t_e (Einstieg ab 22:30 New York) auf diesem Markt sieht. `ok` heißt: Der Test nähme
     diesen Einstieg (ohne die Frage, ob schon ein Trade offen ist), dazu Stop-Abstand und Ausstiegszeit. `warten` heißt:
     Es fehlen Kerzen. fred: Ordner mit VIXCLS.csv im FRED-Format (None: die Dateien des Tests). Die Entscheidung treffen
     allein gr.richtung_reihe und gr._tagestrades."""
@@ -241,8 +274,8 @@ def signal(sym: str, stunden: pd.DataFrame, t_e: pd.Timestamp, bid: float, cfgs:
         return {**out, "ergebnis": "kein Handelstag (Wochenende)"}
     ab = einstieg_ab(tag, cfg)
     if not ab <= t_e <= einstieg_bis(tag, cfg):
-        return {**out, "ergebnis": "außerhalb des Einstiegs (18:00 bis 3:00 New York)"}
-    vorher = stunden[(stunden.index < ab) & (stunden.index >= t_e - pd.Timedelta(days=TAGE_KERZEN))]
+        return {**out, "ergebnis": "außerhalb des Einstiegs (22:30 bis 3:00 New York)"}
+    vorher = stunden[(stunden.index + STUNDE <= ab) & (stunden.index >= t_e - pd.Timedelta(days=TAGE_KERZEN))]
     m, e = mb.markt_live(sym, vorher, t_e, bid, cfg)
     g = int(m.gpos[m.tix[e]])
     fertige = int(np.searchsorted(m.gi, m.tix[e]))               # gültige Handelstage vor dem Tag des Einstiegs
@@ -260,7 +293,8 @@ def signal(sym: str, stunden: pd.DataFrame, t_e: pd.Timestamp, bid: float, cfgs:
     if rich[g] == 0:
         return {**out, "ergebnis": f"kein Trade: VIX {_prozent(v['vix_aenderung'])}, nötig mindestens "
                                    f"{float(p['schwelle']):+.0%}"}
-    treffer = [s for s in gr._tagestrades(m, cfg, rich, p["stop_atr"]) if int(s["i0"]) == e]
+    with spaeter_einstieg():
+        treffer = [s for s in gr._tagestrades(m, cfg, rich, p["stop_atr"]) if int(s["i0"]) == e]
     if not treffer or not treffer[0]["sd"] > 0:
         return {**out, "ergebnis": "VIX-Sprung, aber kein Einstieg nach der Regel (keine ATR)"}
     s = treffer[0]
@@ -285,6 +319,18 @@ def groesse(dist: float, q) -> tuple[float | None, str]:
 
 def pf(r) -> float | None:
     return rb.pf(np.asarray(r, dtype=float)) if len(r) else None
+
+
+def zaehlende(trades: list[dict]) -> list[dict]:
+    """Die Trades, die das Urteil zählt: nur die mit Einstieg ab 22:30 New York (Feld einstieg_regel). Die Trades mit
+    Einstieg ab 18:00 bis Dezember 2026 bleiben im Journal und zählen nicht mit (suche/VORAB_vix_sprung_spaet.yaml)."""
+    return [t for t in trades if t.get("einstieg_regel") == REGEL_SEIT]
+
+
+def alte_regel(trades: list[dict]) -> dict:
+    alt = [t for t in trades if t.get("einstieg_regel") != REGEL_SEIT]
+    return {"trades": len(alt), "summe_r": round(float(sum(float(t["r"]) for t in alt)), 2),
+            "summe_eur": round(float(sum(float(t.get("pnl_eur") or 0) for t in alt)), 2)}
 
 
 def bewertung(trades: list[dict]) -> dict:
@@ -381,7 +427,7 @@ class Lauf:
             return None
 
     def erste_kerze(self, ab: pd.Timestamp) -> pd.Timestamp | None:
-        """Beginn der ersten 5-Minuten-Kerze beim Broker ab `ab` (ab 18:00 New York). So spät stiege der Test ein.
+        """Beginn der ersten 5-Minuten-Kerze beim Broker ab `ab` (ab 22:30 New York). So spät stiege der Test ein.
         Ohne Kerze (der Markt öffnet gerade) die Zeit des Laufs."""
         from suche.demo_bots import frame
         try:
@@ -467,7 +513,8 @@ class Lauf:
         pnl = float(tr["size"]) * float(tr.get("lot") or 1.0) * d * (level - float(tr["entry"]))
         rate = _num(tr.get("eur_rate")) or (self.q.eur_rate if self.q else None)
         rec = {**{k: tr.get(k) for k in ("id", "markt", "epic", "fassung", "richtung", "tag", "dealId", "size", "entry",
-                                         "stop", "dist", "vix_aenderung", "opened_utc", "spaet_min", "nach_18_min")},
+                                         "stop", "dist", "vix_aenderung", "opened_utc", "spaet_min", "nach_18_min",
+                                         "einstieg_regel")},
                "seite": SEITE[d], "exit": round(level, 4), "grund": grund,
                "closed_utc": pd.Timestamp(wann).isoformat(timespec="seconds"), "naechte": naechte,
                "r_roh": round(r_roh, 3), "gebuehr_r": round(gebuehr_r, 3), "r": round(r_roh - gebuehr_r, 3),
@@ -534,7 +581,8 @@ class Lauf:
             "entry": float(level), "stop": _num(p.get("stopLevel")) or plan["stop"], "dist": plan["dist"],
             "bid_ein": plan["bid"], "vix_aenderung": plan["vix_aenderung"], "opened_utc": opened_utc,
             "spaet_min": plan.get("spaet_min"), "nach_18_min": plan.get("nach_18_min"), "bis_utc": plan["bis_utc"],
-            "satz_nacht": plan["satz_nacht"], "lot": plan["lot"], "eur_rate": plan["eur_rate"]}
+            "satz_nacht": plan["satz_nacht"], "lot": plan["lot"], "eur_rate": plan["eur_rate"],
+            "einstieg_regel": plan.get("einstieg_regel")}
         self.ev(SEITE[d] + " eröffnet", **{k: self.mst["trade"][k] for k in ("id", "dealId", "size", "entry", "stop",
                                                                             "dist", "vix_aenderung", "spaet_min")})
 
@@ -554,7 +602,7 @@ class Lauf:
     # ---- Neuer Einstieg ----
 
     def pruefen(self, eigene: list[dict], fremde: list[dict], available_eur: float | None) -> None:
-        """Einmal je Handelstag und Markt, im Einstieg des Tests (ab 18:00 New York am Vorabend): Ist der VIX gesprungen,
+        """Einmal je Handelstag und Markt, im Einstieg der Regel (ab 22:30 New York am Vorabend): Ist der VIX gesprungen,
         und darf der Bot kaufen?"""
         if self.cfgs is None:
             self.warte("Regeldatei der großen Runde nicht lesbar (Siegel passt nicht)")
@@ -625,7 +673,7 @@ class Lauf:
         kurz_info = {k: sig.get(k) for k in ("richtung", "vix", "vix_vorher", "vix_aenderung", "dist", "atr")}
         if not sig["ok"]:
             return fertig(sig["ergebnis"], **kurz_info)
-        kurz_info["nach_18_min"] = round((self.now - ab).total_seconds() / 60, 1)   # Test: meist 0 bis 5 Minuten
+        kurz_info["nach_18_min"] = round((self.now - mb.einstieg_ab(tag, self.cfg)).total_seconds() / 60, 1)  # ab 270
         self.einstieg(sig, tag, eigene, fremde, available_eur, fertig, kurz_info, round(spaet.total_seconds() / 60, 1))
 
     def einstieg(self, sig: dict, tag: pd.Timestamp, eigene: list[dict], fremde: list[dict],
@@ -671,7 +719,7 @@ class Lauf:
         plan = {"tag": str(tag.date()), "richtung": d, "size": size, "dist": round(dist, 6), "stop": stop, "bid": q.bid,
                 "spaet_min": spaet, "nach_18_min": kurz_info.get("nach_18_min"), "bis_utc": sig["bis_utc"],
                 "vix_aenderung": sig["vix_aenderung"], "satz_nacht": float(satz), "lot": q.lot or 1.0,
-                "eur_rate": q.eur_rate}
+                "eur_rate": q.eur_rate, "einstieg_regel": REGEL_SEIT}
         body = {"epic": self.epic, "direction": "BUY", "size": size, "guaranteedStop": False, "stopLevel": stop}
         conf = None
         try:
@@ -788,7 +836,7 @@ def status(st: dict) -> str:
         return ". ".join(teile)
     zuletzt = [m.get("letzte_pruefung") for m in (st.get("maerkte") or {}).values() if m.get("letzte_pruefung")]
     if not zuletzt:
-        return "kein Trade offen, wartet auf 18:00 New York"
+        return "kein Trade offen, wartet auf 22:30 New York"
     p = max(zuletzt, key=lambda x: x["tag"])
     return f"kein Trade offen. Zuletzt (Handelstag {p['tag']}): {p['ergebnis']}"
 
@@ -799,10 +847,11 @@ def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
              for m in (st.get("maerkte") or {}).values() if m.get("trade")]
     return {"bot": BOT_ID, "name": NAME, "konto": KONTO_NAME, "stand": st.get("stand"), "start": st.get("start"),
             "pausiert": st.get("pausiert"), "status": status(st), "regel": REGEL, "backtest": TEST,
-            "vorab": "suche/VORAB_vix_sprung_bot.yaml", "vorab_ok": vorab_ok(),
+            "vorab": "suche/VORAB_vix_sprung_spaet.yaml", "vorab_ok": vorab_ok(),
             "maerkte": {sym: NAMEN.get(sym, sym) for sym in MAERKTE}, "fassungen": dict(FASSUNG), "offen": offen,
             "ausgelassen": {sym: m.get("ausgelassen") or {} for sym, m in (st.get("maerkte") or {}).items()},
-            "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick}
+            "zusammenfassung": bewertung(zaehlende(alle_trades)), "alte_regel_18_uhr": alte_regel(alle_trades),
+            "letzte_trades": alle_trades[-10:], "blick": blick}
 
 
 def _ohne_zeit(st: dict) -> dict:

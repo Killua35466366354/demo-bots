@@ -2,7 +2,7 @@
  "bot": "welt-ausbruch4h",
  "name": "4-Std.-Ausbruch DAX, FTSE, Nikkei",
  "konto": "Account 7",
- "stand": "2026-12-04T23:01:59",
+ "stand": "2026-12-05T03:01:55",
  "start": "2026-11-19T13:18:33",
  "pausiert": null,
  "status": "FTSE 100: Kauf offen ab 10991.2, Stop 10886.7, Ziel 11093.1, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 3)",
@@ -103,7 +103,7 @@
   }
  ],
  "blick": {
-  "naechste_4h_kerze_endet_utc": "2026-12-05 03:00:00",
+  "naechste_4h_kerze_endet_utc": "2026-12-05 07:00:00",
   "maerkte": {
    "GRXEUR": {
     "epic": "DE40",
@@ -111,12 +111,13 @@
      "grenze": "2026-12-04 23:00:00",
      "ergebnis": "Sperre zur ersten Minute nach der Kerze (Handelspause oder Termin)"
     },
+    "wartet": "Markt zu",
     "kurs": 25824.2
    },
    "UKXGBP": {
     "epic": "UK100",
     "letzte_pruefung": {
-     "grenze": "2026-12-04 23:00:00",
+     "grenze": "2026-12-05 03:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
     "kurs": 10958.5
@@ -127,6 +128,7 @@
      "grenze": "2026-12-04 23:00:00",
      "ergebnis": "Sperre zur ersten Minute nach der Kerze (Handelspause oder Termin)"
     },
+    "wartet": "Markt zu",
     "kurs": 60069.5
    }
   }

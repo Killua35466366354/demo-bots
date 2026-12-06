@@ -64,7 +64,7 @@ jobs:
 
       # Tests nur nach einer Code-Änderung und einmal am Tag (Minuten sparen, 05.11.2026): Die Tests brauchten gut die
       # Hälfte jedes 15-Minuten-Laufs, obwohl sich der Code zwischen zwei Läufen fast nie ändert. Der Schlüssel ist der
-      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle sechzehn Testgruppen mit genau diesem Stand
+      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle siebzehn Testgruppen mit genau diesem Stand
       # heute schon grün, springt jede Gruppe darüber. Sonst gilt wie immer: ohne grüne Tests kein Lauf.
       - name: Code-Stand für die Tests
         id: code
@@ -486,6 +486,39 @@ jobs:
             python -m suche.krypto4h_bot
           fi
 
+      # Short nach Spätmeldung (Kirons Wunsch vom 06.12.2026 10:28 UTC, Firmen zu shorten, die stark fallen werden,
+      # seine Wahl 11:42 UTC "Ja, Demo-Bot bauen" und 11:54 UTC "Ja, ich hole den Schlüssel"): der Test H2 aus dem Repo
+      # portfolio-manager (welt/VORAB_forensik_spaetmeldung.yaml, bestanden knapp). Nach der ersten NT 10-Q oder
+      # NT 10-K einer Firma in 90 Tagen (über 5 Dollar, Median-Umsatz über 20 Mio. Dollar) verkauft er die Aktie am
+      # ersten Handelstag danach ab 9:30 New York und kauft US500 im gleichen Dollarwert, kein Stop, kein Ziel, beide
+      # Teile zu am 60. Handelstag ab 15:40 New York. Meldungen von der SEC, Kurse von Tiingo (Secret TIINGO_TOKEN,
+      # höchstens 10 Abrufe je Lauf). Bei Capital.com meldet er sich nur an, wenn etwas fällig ist. Nur Demo, Account 1
+      # (geteilt mit der Gold-Staffel und den Scalpern), nie das Hauptkonto des Gold-Bots. Regeln in
+      # suche/VORAB_spaetmelder_short_bot.yaml, Code suche/spaetmelder_bot.py. Er schreibt nur
+      # journal/spaetmelder-short/ und journal/spaetmelder-short.json. Ein Fehler hier hält die anderen Bots und das
+      # Journal nie auf.
+      - name: Short nach Spätmeldung (Account 1)
+        id: spaetmelder
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          TIINGO_TOKEN: ${{ secrets.TIINGO_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_spaetmelder_bot.py
+            touch .tests-ok/spaetmelder
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m suche.spaetmelder_bot --dry-run
+          else
+            python -m suche.spaetmelder_bot
+          fi
+
       # Die drei Kopierer in einem Schritt mit EINER Anmeldung bei Capital.com (seit 26.11.2026: im ersten Lauf mit V1 um
       # 14:19 UTC antwortete Capital.com den beiden letzten von drei Anmeldungen kurz hintereinander mit "Rate-Limit
       # erreicht für /session"). Keiner erfindet ein Signal, jeder kopiert neue Trades seiner Mitglieder mit Stop und
@@ -530,7 +563,7 @@ jobs:
       # Demo-Vergleich aller Bots und Aufstiegs-Check (Kirons Wunsch vom 05.11.2026: Profite abgleichen und bewerten;
       # suche/vergleich.py, suche/VORAB_aufstieg.yaml). Liest nur das Journal, spricht mit keinem Broker, ein paar
       # Sekunden. Schreibt journal/vergleich.json und journal/vergleich.md; ohne neuen Trade ändern sie sich höchstens
-      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den sechzehn Testgruppen.
+      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den siebzehn Testgruppen.
       - name: Demo-Vergleich aller Bots
         id: vergleich
         if: ${{ !cancelled() && inputs.dry_run != true }}
@@ -585,13 +618,13 @@ jobs:
           fi
           python -m suche.stimmung
 
-      # Nur wenn alle sechzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
+      # Nur wenn alle siebzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}
         run: |
           n=$(ls .tests-ok | wc -l)
-          if [ "$n" -ge 16 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 16 Testgruppen grün"; fi
+          if [ "$n" -ge 17 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 17 Testgruppen grün"; fi
 
       - name: Grünen Stand merken
         if: ${{ !cancelled() && steps.alle.outputs.gruen == 'true' }}
@@ -604,7 +637,7 @@ jobs:
       # Bot-Schritt in Folge gescheitert ist. Die Bot-Schritte laufen mit continue-on-error, ein Fehler dort ließ den
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
       # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Liest nur, ändert
-      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den sechzehn
+      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den siebzehn
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)
         if: ${{ !cancelled() }}

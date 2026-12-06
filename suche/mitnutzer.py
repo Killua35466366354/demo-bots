@@ -67,7 +67,7 @@ def bots() -> list[dict]:
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
     from gold import ausbruch4h_bot, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import buendel_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot
-    from suche import vix_sprung_bot, welt4h_bot, williams_bot
+    from suche import spaetmelder_bot, vix_sprung_bot, welt4h_bot, williams_bot
 
     out = [{"bot": b.bot_id, "konto": scalper_bot.KONTO, "konto_name": scalper_bot.KONTO_NAME, "neu": True,
             "quelle": "suche/scalper_bot.py"} for b in scalper_bot.BOTS]
@@ -100,6 +100,10 @@ def bots() -> list[dict]:
     # eigene Regeldatei, auf "Account 3" neben dem Bollinger-Bot Krypto.
     out.append({"bot": buendel_bot.V1_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
                 "neu": True, "quelle": "suche/buendel_bot.py"})
+    # Short nach Spätmeldung (Kirons Wahl vom 06.12.2026 11:42 UTC "Ja, Demo-Bot bauen"): Aktie gegen US500 auf
+    # "Account 1" neben der Gold-Staffel und den Scalpern (andere Märkte).
+    out.append({"bot": spaetmelder_bot.BOT_ID, "konto": spaetmelder_bot.KONTO,
+                "konto_name": spaetmelder_bot.KONTO_NAME, "neu": True, "quelle": "suche/spaetmelder_bot.py"})
     out += [{"bot": b.bot_id, "konto": b.konto, "konto_name": b.konto_name, "neu": bool(b.neu),
              "quelle": "gold/pine5m_bot.py"} for b in pine5m_bot.BOTS]
     # Der Gold-Hand-Bot öffnet seit dem 10.11.2026 nichts mehr (NEUE_EINSTIEGE), betreut aber offene Trades weiter.

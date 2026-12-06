@@ -1,0 +1,123 @@
+# Vorwärtstest "Short nach Spätmeldung" (Bot spaetmelder-short), live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot seinen ersten Trade hatte (Prüfsumme im Protokoll). Code: suche/spaetmelder_bot.py.
+#
+# Kirons Wort vom 06.12.2026:
+# - 10:28 UTC sein Wunsch, Firmen zu shorten, die sehr stark fallen werden, und das auch in den Trading-Bots zu nutzen.
+# - 11:42 UTC seine Wahl "Ja, Demo-Bot bauen" auf der Karte "Soll ein Demo-Bot Firmen nach verspätetem Pflichtbericht
+#   shorten?" (Folge auf der Karte: "Ich prüfe erst, welche Aktien Capital.com anbietet, dann ein Spielgeld-Bot mit US500
+#   als Gegengewicht. Urteil nach 40 Trades, etwa Ende 2027.").
+# - 11:54 UTC seine Wahl "Ja, ich hole den Schlüssel" auf der Karte "Soll der Bot Börsenumsätze mit einem
+#   Gratis-Schlüssel von Tiingo holen?" (Folge: "Der Bot filtert dann genau wie der Test."), 11:54 UTC "ist geholt und in
+#   github". Yahoo antwortet Programmen mit 429 und wird hier nicht benutzt.
+#
+# Der Test (im privaten Repo portfolio-manager, Siegel über den Commit ee1c37a, PR 303, Thread "Welt-Analyse aus dem
+# Video nachbauen"): welt/VORAB_forensik_spaetmeldung.yaml, Hypothese H2, Gruppe "liquide", 60 Handelstage. Bindend ist
+# die Nachrechnung journal/forensik_spaetmeldung_nachrechnung.json (Preisfilter auf dem echten Kurs am Tag D).
+#   - 2024-01 bis 2026-11 (Urteil): 66 Fälle in 19 Monaten. Short-Ertrag nach Kosten gegen SPY im Mittel +8,35 %,
+#     Median +8,36 %, 67 % der Fälle im Plus, Gewinnfaktor 2,31, Hälften +4,45 % und +12,25 %, Holm-p 0,0444.
+#     Bestanden, aber knapp.
+#   - 20 Handelstage (H1) durchgefallen (Holm-p 0,0504). Große Firmen allein (ab 200 Mio. Dollar Umsatz am Tag) hatten
+#     zu wenig Fälle und verloren 2015 bis 2023 für den Short. Beides im Verworfen-Archiv.
+#   - 2015 bis 2023 (nur Auskunft): 155 Fälle, im Mittel +0,94 %, Gewinnfaktor 1,11, p 0,26. Kein sicherer Vorteil.
+#   - Zufallsvergleich: dieselben Firmen an zufälligen Tagen vorher brachten dem Short -7,1 %. Die Firmen liefen sonst
+#     eher besser als der Markt.
+#   - Forschung vor dem Rechnen: Bartov und Konchitchki 2017 (2.115 Erst-Spätmelder 2000 bis 2008), Tage 3 bis 62 nach
+#     der Meldung etwa -4,9 %, vor allem kleine und mittlere Firmen.
+# Bei Capital.com (Webseite en-eu, eine Seite je Aktie mit dem Kürzel im Titel, gesehen am 06.12.2026): 49 der 56
+# Aktien, also 59 der 66 Fälle. Auf diesen 59 Fällen im Mittel +6,85 %, Gewinnfaktor 1,98 (Auskunft aus den Zahlen des
+# Tests, nicht neu gerechnet). Nicht angeboten: BNAI, DFNS, FLG, IPAR, PRKS, VYX und BAM (nur die Notierung in Kanada).
+# Liste der Fälle: Projektordner demo-check/spaetmelder/ereignisse_66.json.
+# Nach suche/VORAB_bewertung_2024_26.yaml wäre das nicht bestanden, weil es unter 100 Trades sind. Darum ein
+# Vorwärtstest wie bei den anderen Demo-Bots, Urteil nach suche/VORAB_wechsel.yaml.
+#
+# Ehrlich vorab:
+# - Der Vorteil zeigt sich nur 2024 bis 2026. Vorher war er klein und unsicher. Der Test bestand knapp.
+# - Nur 3 bis 4 Fälle im Monat, bei Capital.com eher 3. 40 Trades dauern etwa ein Jahr, 100 Trades über zwei Jahre.
+# - Kein Stop, wie im Test. Der schlechteste Fall im Test kostete den Short 95 % des Einsatzes. Darum ist der Einsatz
+#   klein (etwa 135 Dollar je Aktie, Margin etwa 30 Euro je Paar).
+# - Kosten: Spread beider Teile steckt in den Kursen. R zieht nur die Leihgebühr des Tests ab. Die echten
+#   Übernachtgebühren und Dividenden (Aktie und US500) stehen nur im Kontostand.
+# - Einstieg im ersten Lauf ab 9:30 New York statt zur Eröffnung, Ausstieg im ersten Lauf ab 15:40 statt zum Schluss.
+# - Nur Firmen, die heute gelistet sind, wie im Test.
+# - Die Kurse kommen live von Tiingo, im Test von Yahoo. Schluss mal Stückzahl ist bei beiden der echte Umsatz.
+
+format: 1
+spaetmelder_short_bot:
+  bot: spaetmelder-short
+  konto: >-
+    Account 1, geteilt mit der Gold-Staffel und den Scalpern auf DAX, Nikkei und Nasdaq (Gold, DE40, J225, US100).
+    Dort handelt kein anderer Bot Aktien oder US500. Die Kontonummer liest der Bot nach dem Namen aus
+    journal/konten.json.
+  test:
+    datei: "portfolio-manager welt/VORAB_forensik_spaetmeldung.yaml (Commit ee1c37a)"
+    ergebnis: "portfolio-manager journal/forensik_spaetmeldung_nachrechnung.json, H2"
+    faelle_2024_26: 66
+    mittel_short_prozent: 8.35
+    gewinnfaktor: 2.31
+    holm_p: 0.0444
+  ereignis:
+    quelle: >-
+      SEC EDGAR, Tagesverzeichnis daily-index/<Jahr>/QTR<n>/form.<JJJJMMTT>.idx. Beim ersten Lauf die
+      Quartalsverzeichnisse full-index/<Jahr>/QTR<n>/form.gz der laufenden und der zwei vorigen Quartale, nur für die
+      90-Tage-Regel.
+    formulare: ["NT 10-Q", "NT 10-K"]
+    tag_d: "Datum der Meldung im Verzeichnis (Date Filed)"
+    doppelte_tage: 90
+    doppelte: "Je Firma (CIK) zählt nur die erste Spätmeldung in 90 Kalendertagen, wie im Test."
+    ticker: >-
+      SEC company_tickers_exchange.json vom Tag der Prüfung, nur Börsen Nasdaq, NYSE, NYSE American und CBOE, der erste
+      Eintrag je CIK, Punkt wird Bindestrich (wie im Test). Ohne Ticker kein Trade.
+  filter_am_tag_d:
+    kurse: "Tiingo Tageskurse (close und volume, nicht bereinigt), Schlüssel im Secret TIINGO_TOKEN"
+    preis_min_usd: 5
+    preis: "Schluss am letzten Handelstag bis einschließlich Tag D"
+    umsatz_median_min_usd: 20000000
+    tage_umsatz: 20
+    umsatz: "Median von Schluss mal Stückzahl der 20 Handelstage bis einschließlich Tag D"
+    ohne_kurse: >-
+      Weniger als 21 Handelstage bis einschließlich Tag D (der Test verlangte 20 Tage davor), oder Tiingo hat die Aktie
+      nicht oder bis zum Ende der Einstiegsfrist keinen Kurs vom Tag D: kein Trade, gezählt.
+  einstieg:
+    tag: "erster Handelstag der Börse New York nach Tag D"
+    ab_new_york: "09:30"
+    bis_new_york: "10:15"
+    zu_spaet: "danach verfallen, gezählt"
+    markt: >-
+      Aktie bei Capital.com: Suche nach dem Kürzel, Typ SHARES, Währung USD, Epic gleich dem Kürzel (auch mit Punkt
+      statt Bindestrich oder ohne ihn) oder dem Kürzel mit "us" dahinter. Sonst nicht_bei_capital, gezählt.
+    seite: "Verkauf der Aktie zum Markt, ohne Stop und ohne Ziel"
+    us500_einheiten: 0.02
+    nominal: >-
+      Zielwert der Aktie in Dollar = 0,02 mal US500-Kurs (etwa 135 Dollar). Größe auf die Schrittweite gerundet,
+      mindestens die kleinste Größe. Liegt der Wert dann über 2,5 mal dem Zielwert: zu_teuer, gezählt.
+    max_faktor: 2.5
+    gegengewicht: >-
+      Kauf US500 zum Markt im Dollarwert der Aktie, auf die Schrittweite gerundet, mindestens die kleinste Größe, ohne
+      Stop. Gleich nach dem Verkauf der Aktie.
+    frei_bleibt_eur: 300
+    sperren:
+      - "fremde Position auf derselben Aktie oder auf US500 im Konto"
+      - "nach dem Paar blieben weniger als 300 Euro freies Geld im Konto (für die Mitnutzer)"
+      - "Pause ab -25 R seit Start"
+      - "Regeldatei ohne passende Prüfsumme im Protokoll"
+    nie_wiederholen: "Eine abgelehnte oder unbestätigte Order wird nie wiederholt."
+    gegengewicht_fehlt: >-
+      Wird der Kauf von US500 abgelehnt, schließt der Bot die Aktie sofort wieder. Das steht in abgebrochen.jsonl, nicht
+      als Trade.
+  ausstieg:
+    handelstage: 60
+    tag: "60. Handelstag ab Einstieg (der Einstiegstag ist Tag 1), Handelstage der Börse New York"
+    zeit: "im ersten Lauf ab 15:40 New York (an verkürzten Handelstagen ab 12:40), beide Teile zum Markt"
+    teil_weg: >-
+      Ist ein Teil beim Broker geschlossen (etwa Handelsstopp oder Kapitalmaßnahme), schließt der Bot den anderen im
+      nächsten Lauf mit offenem Markt.
+  r:
+    einheit_prozent: 10
+    ergebnis: >-
+      (Ergebnis der Aktie + Ergebnis von US500, in Dollar) geteilt durch 10 % des Dollarwerts der Aktie bei Einstieg,
+      minus der Leihgebühr des Tests (0,10 % je 5 Handelstage) in R.
+    leihe_prozent_je_5_handelstage: 0.10
+  pause_r: -25
+  urteil: >-
+    suche/VORAB_wechsel.yaml: Frühwarnung nach 15 Trades mit Gewinnfaktor unter 0,6, Urteil nach 40 Trades mit
+    Gewinnfaktor ab 1,2 und Summe über 0. Echtes Geld nur nach suche/VORAB_aufstieg_alle.yaml und Kirons Wort.

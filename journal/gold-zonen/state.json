@@ -4,26 +4,50 @@
  "summe_r": -4.03,
  "trades": 6,
  "plan": {
-  "stunde": "2026-12-04 21:00:00",
-  "gerechnet_bis": "2026-12-04 21:00:00",
-  "kerzen_4h": 329,
-  "letzte_4h": "2026-12-04 19:00:00",
-  "atr_4h": 48.01,
-  "kandidaten": [],
+  "stunde": "2026-12-06 23:00:00",
+  "gerechnet_bis": "2026-12-04 22:00:00",
+  "kerzen_4h": 318,
+  "letzte_4h": "2026-12-04 22:00:00",
+  "atr_4h": 46.7,
+  "kandidaten": [
+   {
+    "name": "W2026120408",
+    "d": 1,
+    "linie": 3777.85,
+    "innen": 3762.14,
+    "stop": 3750.464030151616,
+    "atr_bruch": 46.70387939353507,
+    "bruch": "2026-12-04 21:00:00",
+    "rest": 30,
+    "beruehrt": false
+   }
+  ],
   "linien": {
    "1": [
     3462.297,
     3576.31
    ],
    "-1": [
-    3762.14,
     3865.305,
     4130.06,
     4140.24
    ]
   }
  },
- "orders": [],
+ "orders": [
+  {
+   "name": "W2026120408",
+   "d": 1,
+   "linie": 3777.85,
+   "innen": 3762.14,
+   "stop": 3750.46,
+   "ziel": 4130.06,
+   "size": 0.19,
+   "dealId": "00000000-7910-a280-049c-701a0015549e",
+   "gelegt_utc": "2026-12-06T23:08:51",
+   "gilt_bis": "2026-12-11T21:45:00"
+  }
+ ],
  "trade": null,
  "verbraucht": {
   "U2026110404": {
@@ -64,11 +88,8 @@
   }
  },
  "versuche": {},
- "keine_order": [
-  "Wochenende (Freitag 16:45 bis Sonntag 18:05 Uhr New York)",
-  "Plan älter als 4 Stunden"
- ],
- "stand": "2026-12-06T23:03:49",
+ "keine_order": [],
+ "stand": "2026-12-06T23:08:51",
  "letzte_deals": [
   "00000000-7862-3a17-049c-701a0015549e",
   "00000000-77f7-f81b-049c-701a0015549e",

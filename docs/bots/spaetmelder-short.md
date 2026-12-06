@@ -1,0 +1,48 @@
+# Short nach Spätmeldung
+
+- `suche/spaetmelder_bot.py`, Regeln `suche/VORAB_spaetmelder_short_bot.yaml` (versiegelt am 06.12.2026 vor dem ersten
+  Trade). Kirons Wunsch vom 06.12.2026 10:28 UTC, Firmen zu shorten, die stark fallen werden, und das auch in den
+  Trading-Bots zu nutzen. Seine Wahl 11:42 UTC "Ja, Demo-Bot bauen" und 11:54 UTC "Ja, ich hole den Schlüssel" (Tiingo).
+- Grundlage ist der versiegelte Test im Repo portfolio-manager (`welt/VORAB_forensik_spaetmeldung.yaml`, Commit
+  ee1c37a, Hypothese H2, Gruppe "liquide", 60 Handelstage, bindend ist `journal/forensik_spaetmeldung_nachrechnung.json`).
+  2024 bis November 2026 66 Fälle, Short gegen SPY nach Kosten im Mittel +8,35 %, Gewinnfaktor 2,31, Holm-p 0,0444,
+  also knapp bestanden. 2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Bei Capital.com gibt es
+  49 der 56 Aktien, also 59 der 66 Fälle (dort +6,85 %, Gewinnfaktor 1,98). Nach `suche/VORAB_bewertung_2024_26.yaml`
+  nicht bestanden, weil unter 100 Trades. Darum ein Vorwärtstest, Urteil nach 40 Trades (etwa Ende 2027).
+- Regel: Nach der ersten NT 10-Q oder NT 10-K einer Firma in 90 Kalendertagen (Tag D ist das Datum im Verzeichnis der
+  SEC) prüft er das Kürzel (Nasdaq, NYSE, NYSE American, CBOE), den Schluss am Tag D (mindestens 5 Dollar) und den
+  Median von Schluss mal Stückzahl der 20 Handelstage bis D (mindestens 20 Mio. Dollar). Dann verkauft er die Aktie
+  am ersten Handelstag nach D ab 9:30 New York (bis 10:15) und kauft gleich danach US500 im gleichen Dollarwert. Kein
+  Stop, kein Ziel. Am 60. Handelstag (Einstiegstag ist Tag 1) schließt er beide Teile ab 15:40 New York, an verkürzten
+  Tagen ab 12:40.
+- Größe: Zielwert der Aktie 0,02 mal US500-Kurs (etwa 135 Dollar), auf die Schrittweite gerundet, mindestens die
+  kleinste Größe. Kostet das mehr als das 2,5-fache, lässt er den Fall aus (`zu_teuer`). US500 im Dollarwert der Aktie,
+  meist 0,02. Margin etwa 30 € je Paar. Nach dem Paar müssen 300 € frei bleiben, für die Mitnutzer.
+- 1 R ist 10 % des Dollarwerts der Aktie bei Einstieg. R ist das Ergebnis beider Teile in Dollar geteilt durch R, minus
+  die Leihgebühr des Tests (0,10 % je 5 Handelstage, nach 60 Tagen 0,12 R). Spreads stecken in den Kursen. Echte
+  Übernachtgebühren und Dividenden stehen nur im Kontostand.
+- Quellen: Meldungen aus dem Tagesverzeichnis der SEC (abgerufen ab 20:00 New York am Tag selbst), beim allerersten
+  Lauf die Quartalsverzeichnisse der laufenden und der zwei vorigen Quartale nur für die 90-Tage-Regel. Kürzel aus
+  `company_tickers_exchange.json` der SEC. Kurse und Stückzahlen von Tiingo (nicht bereinigt, Secret `TIINGO_TOKEN`,
+  höchstens 10 Abrufe je Lauf, 45 je Stunde, 900 je Tag und 480 Aktien im Monat). Fehlt der Kurs vom Tag D noch, fragt
+  er nach einer Stunde wieder, bis 10:15 New York am Einstiegstag (danach `ohne_kurse`). Yahoo wird nicht benutzt.
+- Bei Capital.com meldet er sich nur an, wenn etwas fällig ist: ein Einstieg in seiner Frist, ein Ausstieg, ein Teil
+  oder eine Order, die er klären muss, oder der tägliche Abgleich ab 15:40 New York, solange ein Paar offen ist.
+- Account 1 teilt er mit der Gold-Staffel und den Scalpern auf DE40, J225 und US100. Dort handelt kein anderer Bot
+  Aktien oder US500. Liegt eine fremde Position auf derselben Aktie oder auf US500, öffnet er nichts (`sperre`), damit
+  sich nichts verrechnet. Die Kontonummer liest er nach dem Namen aus `journal/konten.json`.
+- Orders werden nie wiederholt. Ohne Bestätigung sucht der nächste Lauf die Position an Markt, Richtung und Größe. Wird
+  der Kauf von US500 abgelehnt oder liegt er auch im nächsten Lauf nicht da, schließt er die Aktie sofort wieder. Das
+  steht in `abgebrochen.jsonl` und zählt nicht als Trade. Fehlt ein Teil beim Broker (Handelsstopp, Kapitalmaßnahme),
+  liest er den Schluss aus der Kontoaktivität (sonst nach einer Stunde der zuletzt gesehene Kurs, `exit_geschaetzt`) und
+  schließt den anderen Teil im nächsten Lauf mit offenem Markt.
+- Jeder Fall mit Kürzel steht mit seinem Ergebnis in `journal/spaetmelder-short/ereignisse.jsonl` (`eroeffnet`,
+  `ohne_kurse`, `zu_billig`, `zu_wenig_umsatz`, `nicht_bei_capital`, `zu_teuer`, `sperre`, `verfallen`, `abgelehnt`).
+  Die Zähler stehen im Zustand und im Cockpit (`journal/spaetmelder-short.json`).
+- Der Kalender der Börse New York steht im Code von 2024 bis 2028 (2024 bis 2026 nur für die Gegenprobe). Ab 2028
+  meldet das Cockpit, dass er ergänzt werden muss.
+- Gegenprobe vor dem Start (Projektordner `demo-check/spaetmelder/`): Die Auswahl des Bots auf den Rohdaten des Tests
+  (Verzeichnisse der SEC, Kürzel-Liste, Kurse) ergibt dieselben Fälle wie der Test.
+- Ab -25 R seit Start öffnet er nichts mehr, zurück nur mit Kirons Entscheidung. Urteil nach `suche/VORAB_wechsel.yaml`
+  (Frühwarnung nach 15 Trades bei Gewinnfaktor unter 0,6, Urteil nach 40 Trades mit Gewinnfaktor ab 1,2 und Summe über
+  0). Echtes Geld nur nach `suche/VORAB_aufstieg_alle.yaml` und Kirons Wort.

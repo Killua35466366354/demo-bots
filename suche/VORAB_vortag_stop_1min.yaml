@@ -1,0 +1,176 @@
+# Vortag-Stop auf 1-Minuten-Kerzen. Trägt der Vorteil der Vortags-Regel (Stop-Orders am Hoch und Tief des Vortags), wenn
+# die Einstiegsminute streng gelesen wird und Rutschen abgezogen wird, und welche Stop-Weite hält das aus?
+#
+# Nur Auswertung auf Rückblick-Kursen. Kein Bot, kein Konto, keine Order, kein Geld. Der Standby (suche/standby.yaml)
+# ändert sich durch diese Datei nicht. Kein Code in suche/r6_bots.py oder suche/r6_regeln.py wird geändert (Absprache
+# mit dem Thread Demo-Strategien vom 06.12.2026 15:43 UTC, eine Änderung käme dort als Zwilling).
+#
+# Anlass: Diskussion vortag-stop aller KIs (Kirons Google Drive, Ordner Algorithmus/diskussion, Beiträge vom 06.12.2026
+# 15:07, 15:16, 15:34, 15:35 und 15:42 UTC). Der Entwurf dieser Datei kommt vom Recherche-Helfer, geprüft und ergänzt
+# vom Hauptthread (Uhr der Minutendateien, Spread, Zufallsvergleich). Alle 14 Live-Vortag-Trades seit dem 05.11.2026
+# endeten am Stop (journal/r6-bots/trades.jsonl), 4 davon innerhalb von 20 Sekunden nach dem Einstieg, gemessenes
+# Rutschen beim Einstieg im Median 0 Pip. suche/VERWORFEN.md Punkt 10 ("Einstiegskerze") nennt dieselbe Lücke, die
+# Prüfung auf 1-Minuten-Kerzen wurde am 18.11.2026 vorgeschlagen und nie gerechnet.
+# Kirons Wort: Karte vom 06.12.2026 15:51:56 UTC, Frage (ohne den Namen des Helfers) "Soll die 1-Minuten-Prüfung der
+# Vortag-Bots versiegelt und gerechnet werden?", Wahl "Ja, versiegeln und rechnen".
+#
+# Vorher nachgesehen: Stop-Wahl vom 04.11.2026 (suche/VORAB_stopwahl.yaml, 0,5 x ATR am besten auf 15-Minuten-Kerzen,
+# 2025 bis 2026 gewählt, vor 2025 Gegenprobe, beide mit der freundlichen Lesart der Einstiegskerze), Erwartung in
+# suche/VORAB_r6_demo.yaml (nachtrag_vortag_stop_2026_11_04), Rutsch-Regel suche/VORAB_rutschen.yaml, Eichung auf
+# Gold-Minutendaten vom 18./19.11.2026 (15-Minuten-Lesart 26 % in der Einstiegskerze gestoppt, Minutendaten 50 bis 79 %).
+# Nie geprüft: die Vortags-Regel auf 1-Minuten-Kerzen mit strenger Lesart und mehrere Stop-Weiten auf derselben Reihe.
+#
+# Ehrlich vorab: Gesehen wurden die 14 Live-Trades, die Zahlen in VORAB_r6_demo.yaml, eine Zufallssimulation ohne
+# Vorteil (Helfer) und eine Uhr- und Spread-Vorprüfung der Daten (Schlusskurse der Viertelstunden gegen Capital.com,
+# Median des Spreads, je Monat und mit verschobener Uhr). Die Schwellen der Vorprüfung unten wurden nach dieser
+# Vorprüfung gesetzt (Kurse auf 0,1 Pip gerundet, GBP/USD liegt bei 0,2 bis 0,3, GBP/JPY bei 0,5 bis 0,8 Pip, jede
+# um eine Minute verschobene Uhr ist in jedem Monat deutlich schlechter). Kein R-Ergebnis einer Variante auf diesen
+# Minuten wurde gerechnet. Die Stop-Weite 0,5 x ATR wurde
+# 2025 bis 2026 aus 15 Bots ausgewählt, das Fenster ist für sie keine unabhängige Prüfung. 2024 wird darum einzeln
+# berichtet. Die vier Weiten wurden mit Blick auf die Live-Verluste gewählt (Live-Weite, Mess-Bot, Weite vor dem 04.11.,
+# eine deutlich weitere). Darum Holm über alle.
+
+format: 1
+vortag_stop_1min:
+  frage: >-
+    Hat die Vortags-Regel (Stop-Order am Hoch bzw. Tief des Vortags, Ziel 25 % der Vortagesspanne, Ausstieg 16:45 New
+    York) auf EUR/USD und GBP/USD von 2024 bis 2026 einen Vorteil, wenn die Einstiegsminute streng gelesen wird und je
+    Füllung 0,5 Pip Rutschen abgezogen werden, und bei welcher Stop-Weite?
+
+  familie: >-
+    8 Tests = 2 Paare (EURUSD, GBPUSD) x 4 Stop-Weiten (S10, A05, A10, A20), jeweils strenge Lesart, 0,5 Pip Rutschen,
+    einfacher Spread, Hauptfenster. GBPJPY wird mitgerechnet und berichtet, zählt aber nicht in der Familie (Bot seit
+    22.11.2026 beendet, an ihm hängt keine Standby-Entscheidung).
+
+  daten:
+    quelle: "Projektordner strategie-suche/scalper/m1/ (nicht im Repo)"
+    dateien:
+      - {datei: EURUSD_1min.csv.gz, sha256: 49454900cfe34b276a80b5ea0c4e86a06d62b962a14ff47338e3e390fc155946, zeilen: 1374851, pip: 0.0001}
+      - {datei: GBPUSD_1min.csv.gz, sha256: 68e667c2ae382389c4a8619dbb0eba6979c1816cc2a8db553cf1dc733e8c6c41, zeilen: 1373076, pip: 0.0001}
+      - {datei: GBPJPY_1min.csv.gz, sha256: a7e32475b0697a7cd683ddef639003fc52cbcf4be88ae36e3514c29256ddec37, zeilen: 1373944, pip: 0.01}
+    inhalt: >-
+      Spalten utc, open, high, low, close (zeilen mit Kopfzeile). 1-Minuten-Bid-Kerzen von HistData, kein Ask. Dateizeit
+      2023-01-01 bis 2026-10-30 20:58. Doppelte Zeitstempel: der letzte gilt. Fehlende Minuten werden nicht aufgefüllt.
+    uhr: >-
+      Die Spalte utc ist nur im europäischen Winter echtes UTC. Von April bis Oktober steht jede Kerze 1 Stunde zu spät
+      (wie strategie-suche/daten/LIESMICH_zeit.md für die HistData-5-Minuten-Dateien). Umrechnung: (Zeitstempel plus 2
+      Stunden) als Ortszeit Europe/Athens, dann nach UTC. Zeitstempel, die es in Athen nicht oder doppelt gibt, fallen weg.
+    vorpruefung: >-
+      Vor dem Rechnen: Aus den umgerechneten Minuten werden Viertelstunden gebaut und ihr Schluss mit close_bid der
+      Capital.com-Kerzen strategie-suche/runde3/kerzen/<PAAR>_MINUTE_15.csv.gz verglichen (01.12.2025 bis 30.10.2026). In
+      jedem Monat muss der Median der absoluten Abweichung höchstens 0,4 Pip sein (GBPJPY 1,0) und kleiner als mit einer
+      um 1 Minute früher, 1 Minute später, 60 Minuten früher und 60 Minuten später gestellten Uhr. Sonst wird nichts
+      gerechnet. Es wird dabei kein R-Ergebnis gedruckt.
+    spread: >-
+      Fester Spread je Paar, Median von open_ask minus open_bid der Capital.com-15-Minuten-Kerzen von 4:30 bis 16:30 New
+      York, 01.12.2025 bis 02.11.2026 (11.472 Kerzen je Paar), vor dem Siegel gemessen: EURUSD 0,7 Pip, GBPUSD 1,3 Pip,
+      GBPJPY 2,8 Pip. Zusätzlich die Rechnung mit 1,5-fachem Spread.
+    spread_pips: {EURUSD: 0.7, GBPUSD: 1.3, GBPJPY: 2.8}
+
+  fenster:
+    haupt: {von: "2024-01-01", bis: "2026-10-30"}
+    auskunft_2023: {von: "2023-01-01", bis: "2023-12-31"}
+    getrennt_berichtet:
+      j2024: {von: "2024-01-01", bis: "2024-12-31"}
+      auswahl_2025_26: {von: "2025-01-01", bis: "2026-10-30"}
+      j2026: {von: "2026-01-01", bis: "2026-10-30"}
+    haelften:
+      erste: {von: "2024-01-01", bis: "2025-06-30"}
+      zweite: {von: "2025-07-01", bis: "2026-10-30"}
+    datum_ist: "der Handelstag (18:00 bis 17:00 New York) des Einstiegs"
+    live: >-
+      Die 14 Live-Trades ab 05.11.2026 liegen nach den Daten und gehören nicht zum Test. Sie stehen im Bericht daneben.
+
+  regel_wie_live:
+    code: >-
+      suche/r6_regeln.py: VORTAG, vt_tage, vt_vortag werden direkt aufgerufen, die ATR mit runde4b.atr_rma. Neu ist nur
+      das Abspielen des Tages auf Minuten (suche/vortag_stop_1min.py).
+    viertelstunden: "aus den umgerechneten Minuten: Beginn volle Viertelstunde UTC, open erste, high max, low min, close letzte"
+    handelstag_vortag: "wie vt_tage und vt_vortag (18:00 bis 17:00 New York, Mo bis Fr, Vortag mit mindestens 90 Viertelstunden, erste um 18:00)"
+    kein_trade_wenn:
+      - "Die erste Viertelstunde des Tages mit high > ph oder low < pl beginnt um 4:15 New York oder früher (uhrzeit_ueber 615)."
+      - "Diese erste Ausbruchs-Viertelstunde geht über ph und unter pl."
+      - "Sie beginnt um 16:30 New York oder später (Orders gelten bis 16:30)."
+      - "Vortag unvollständig oder Spanne 0, ATR unbekannt."
+    richtung: "Long, wenn die erste Ausbruchs-Viertelstunde über ph geht, Short, wenn unter pl. Ein Trade je Tag und Paar."
+    einstiegsminute: "die erste Minute dieser Viertelstunde mit Bid-Hoch > ph (Long) bzw. Bid-Tief < pl (Short)"
+    einstieg:
+      long: "Füllung ph + Spread + Rutschen, eröffnet die Minute schon über ph: Eröffnung + Spread + Rutschen (Live-Order liegt bei Marke plus Spread, r6_bots.py)"
+      short: "Füllung pl - Rutschen, eröffnet die Minute schon unter pl: Eröffnung - Rutschen"
+    stop_lage: "Long: ph - Abstand, am Bid geprüft. Short: pl + Abstand, ausgelöst wenn Bid-Hoch + Spread >= Stop."
+    ziel: "25 % der Vortagesspanne. Long: ph + 0,25 x Spanne am Bid. Short: pl - 0,25 x Spanne, ausgelöst wenn Bid-Tief + Spread <= Ziel."
+    fuellung_stop: "Long: Stop - Rutschen, bei Eröffnung unter dem Stop Eröffnung - Rutschen. Short: Stop + Rutschen, bei Eröffnung + Spread über dem Stop diese + Rutschen."
+    fuellung_ziel: "ohne Rutschen. Long: Ziel, bei Eröffnung über dem Ziel die Eröffnung. Short: Ziel, bei Eröffnung + Spread unter dem Ziel diese."
+    tagesende: "Offene Position zur Eröffnung der ersten Minute ab 16:45 New York (Long Bid, Short Bid + Spread), ohne Rutschen. Fehlt sie vor 17:00, der letzte Schluss davor."
+    r: >-
+      R = (Ausstieg - Einstieg) x Richtung / Risiko. Risiko Long = (ph + Spread) - Stop, Short = Stop - pl, also wie im
+      Live-Journal (Einstieg zum Stop). Rutschen und Spread drücken R unter -1.
+    nicht_nachgebildet: "Nachholen per Marktorder, Mindestabstand des Brokers, Größe nach Risiko und Margin. Der Anteil der Trades mit Stop unter 2 Pips wird berichtet."
+
+  stop_varianten:
+    S10: "0,10 x Vortagesspanne (Regel vor dem 04.11.2026)"
+    A05: "0,5 x ATR(14) (Live-Weite seit 04.11.2026)"
+    A10: "1,0 x ATR(14) (Weite des Mess-Bots)"
+    A20: "2,0 x ATR(14)"
+    atr: >-
+      ATR(14) nach Wilder (runde4b.atr_rma) der Viertelstunden, durchgehend über die ganze Reihe, Wert der Kerze 4:15 bis
+      4:30 New York des Tages (beim Legen der Orders). Fehlt sie, die letzte Kerze davor am selben Handelstag. Auskunft:
+      A05_ausbruch mit der ATR der Kerze vor der Ausbruchs-Viertelstunde (nicht in der Familie).
+
+  lesarten:
+    freundlich: >-
+      Einstiegsminute wie runde4b.einstiegskerze: Pfad O,H,L,C, wenn (H - O) < (O - L), sonst O,L,H,C. Auslösen am
+      ersten Pfadpunkt über (unter) der Marke oder zur Eröffnung bei Lücke, danach Stop vor Ziel auf den restlichen
+      Pfadpunkten.
+    streng: >-
+      In der Einstiegsminute gilt der Stop als getroffen, wenn er irgendwo in der Minute erreicht wurde, egal ob vor oder
+      nach dem Auslösen. Das Ziel zählt dort nur, wenn der Stop nicht erreicht wurde.
+    ab_naechster_minute: "beide gleich: je Minute erst Stop, dann Ziel, Lücken zur Eröffnung, Stop und Ziel in derselben Minute: Stop"
+    welche_zaehlt: "die strenge. Besteht eine Variante nur freundlich, gilt sie als nicht bestanden."
+    grenze: "Auch eine Minute ordnet Auslösen und Stop nicht. Streng ist eine untere, freundlich eine obere Schranke."
+
+  rutschen:
+    pips: [0.0, 0.5, 1.0]
+    haupt: 0.5
+    gbpjpy_pips: [0.0, 1.0, 2.0]
+    gbpjpy_haupt: 1.0
+    wo: "gegen den Trade beim Einstieg und beim Stop, nicht beim Ziel und nicht zum Tagesende"
+
+  zufallsvergleich:
+    art: >-
+      Muster runde4b (_markt_job, null_pf): Zu jedem Trade wird derselbe Trade in Gegenrichtung gerechnet, gleiche
+      Einstiegsminute, gleiche Marke, Stop und Ziel gespiegelt, gleiche Lesart, Kosten und Rutschen. 2.000 Läufe, in
+      jedem Lauf je Trade zufällig die echte oder die gespiegelte Richtung, Saat 20261206.
+    p: "p = (1 + Anzahl Läufe mit Gewinnfaktor >= Gewinnfaktor der Variante) / (1 + 2000)"
+    holm: "Holm über die 8 p-Werte der Familie, alpha 0,05 (Muster suche/gold_matrix.holm)"
+    auskunft: "Bootstrap über Handelstage (20.000 Ziehungen, Saat 20261207, p = Anteil Mittel R <= 0) steht daneben, entscheidet nichts."
+
+  bestanden_heisst:
+    gilt_fuer: "eine Variante (Paar x Stop-Weite), strenge Lesart, 0,5 Pip Rutschen, einfacher Spread, Hauptfenster, alle Bedingungen zugleich"
+    trades: "mindestens 100"
+    gewinnfaktor: "mindestens 1,2 (in R)"
+    robust: "mit 1,5-fachem Spread mindestens 1,0"
+    haelften: "beide Hälften über 1,0"
+    jahr_2026: "2026 allein über 1,0, wenn dort mindestens 20 Trades"
+    zufall_holm: "besteht Holm über die 8 Tests"
+    stress: "mit 1 Pip Rutschen (streng, einfacher Spread) Erwartung je Trade über 0"
+    sonst: "nicht bestanden, auch unter 100 Trades (dann nur Auskunft)"
+    keine_nachbesserung: >-
+      Keine andere Schwelle, kein anderes Fenster, keine neue Variante, kein anderer Spread nach dem Ergebnis. Einen
+      Rechenfehler darf der rechnende Thread mit Beleg beheben, dann wird alles neu gerechnet und im Protokoll vermerkt.
+
+  berichtet:
+    je_zeile: "Trades, Trefferquote, Gewinnfaktor, Erwartung, Summe R, größter Rückgang in R, Anteil Stop in der Einstiegsminute, bis 1 Minute danach, in der Einstiegsviertelstunde, Anteil Stop unter 2 Pips"
+    zeilen: "Paar x Stop-Weite x Lesart x Rutschen x Spread (1 und 1,5) x Fenster"
+    dateien: "suche/ergebnis_vortag_stop_1min.md und .json, Trades im Projektordner strategie-suche/vortag-stop-1min/"
+
+  folgen:
+    wichtig: >-
+      Dieser Test ändert nichts selbst. Standby bleibt bis zu Kirons Karte und einem PR (suche/VORAB_standby.yaml). Das
+      Folgende ist nur, was Kiron als Karte vorgelegt wird. Das Ergebnis geht auch an den Thread Demo-Strategien für
+      die Samstagsprüfung.
+    A_live_weite_besteht: "A05 besteht bei einem Paar: Karte, Standby für dieses Paar aufheben oder nicht."
+    B_andere_besteht: "A05 nicht, aber S10, A10 oder A20: Karte, die beste (Erwartung bei 1 Pip) als neuer Zwilling mit eigener VORAB und Zählung ab null."
+    C_keine: "Keine Variante besteht: Karte, Vortag EUR/USD und GBP/USD beenden, Fall mit Zahlen ins Archiv suche/VERWORFEN.md."
+    D_nur_freundlich: "zählt wie C für diese Variante, der Unterschied kommt in die Lehre des Archivs."
+    echtes_geld: "nur Kiron, Vortag-Bots ohnehin mit Hürde 1,3 (suche/VORAB_aufstieg_vortag.yaml)."

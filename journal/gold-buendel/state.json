@@ -22,37 +22,22 @@
    "eur_rate": 1.082995,
    "opened_utc": "2026-12-04T15:17:07",
    "quelle_opened_utc": "2026-12-04T15:11:35"
-  },
-  "00000000-7911-e481-049c-701a0015549e": {
-   "quelle": "gold-zonen",
-   "quelle_deal": "00000000-7911-e481-049c-701a0015549e",
-   "epic": "GOLD",
-   "richtung": 1,
-   "size": 0.39,
-   "stop": 3750.46,
-   "ziel": 4130.06,
-   "margin_eur": 67.87,
-   "risiko_eur": 6.96,
-   "dealId": "00000000-7930-12bd-049c-a8a80015549e",
-   "entry": 3770.18,
-   "stop_start": 3750.46,
-   "stop_quelle": 3750.46,
-   "ziel_quelle": 4130.06,
-   "quelle_konto": "332263729491432606",
-   "lot": 1.0,
-   "eur_rate": 1.083125,
-   "opened_utc": "2026-12-07T01:17:13",
-   "quelle_opened_utc": "2026-12-07T01:12:46"
   }
  },
- "gesehen": {},
- "summe_eur": -12.71,
- "summe_r": -1.8311,
- "trades": 4,
+ "gesehen": {
+  "00000000-7911-e481-049c-701a0015549e": {
+   "bot": "gold-zonen",
+   "zeit": "2026-12-07T17:32:04",
+   "grund": "Quelle beim Broker schon zu"
+  }
+ },
+ "summe_eur": -19.84,
+ "summe_r": -2.8346,
+ "trades": 5,
  "hoechst": 700.0,
  "vorab": "VORAB_gold_buendel_bot.yaml",
  "versuche": {},
  "hedging": true,
  "raus": {},
- "stand": "2026-12-07T14:32:16"
+ "stand": "2026-12-07T17:32:04"
 }

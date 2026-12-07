@@ -2,13 +2,13 @@
  "bot": "vix-sprung",
  "name": "Tag nach einem VIX-Sprung (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 5",
- "stand": "2026-12-03T23:17:12",
+ "stand": "2026-12-07T03:31:55",
  "start": "2026-11-20T13:48:56",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-04): VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
- "regel": "Tag nach einem VIX-Sprung (Fassungen vix_sprung_us und vix_sprung_welt): Schließt der VIX mindestens 10 % über dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 18:00 New York, Notstop 3 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
- "backtest": "Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen 340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.",
- "vorab": "suche/VORAB_vix_sprung_bot.yaml",
+ "status": "US500: Kauf offen ab 7285.0, Stop 6797.7, Ausstieg vor 2026-12-07 20:55 UTC. US100: Kauf offen ab 26828.9, Stop 24066.2, Ausstieg vor 2026-12-07 20:55 UTC. DAX: Kauf offen ab 25746.0, Stop 24396.8, Ausstieg vor 2026-12-07 20:55 UTC. FTSE 100: Kauf offen ab 10949.9, Stop 10529.8, Ausstieg vor 2026-12-07 20:55 UTC. Nikkei 225: Kauf offen ab 59848.5, Stop 53640.2, Ausstieg vor 2026-12-07 20:55 UTC",
+ "regel": "Tag nach einem VIX-Sprung (Fassungen vix_sprung_us und vix_sprung_welt): Schließt der VIX mindestens 10 % über dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 22:30 New York, Notstop 3 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
+ "backtest": "Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen 340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen. Mit Einstieg ab 22:30 New York (Prüfung vom 05.12.2026): vix_sprung_us Gewinnfaktor 1,76, weiter Kandidat, vix_sprung_welt 1,45, zusammen Gewinnfaktor 1,57 und +15,0 R statt 1,60 und +16,6 R.",
+ "vorab": "suche/VORAB_vix_sprung_spaet.yaml",
  "vorab_ok": true,
  "maerkte": {
   "SPXUSD": "US500",
@@ -24,7 +24,78 @@
   "UKXGBP": "vix_sprung_welt",
   "JPXJPY": "vix_sprung_welt"
  },
- "offen": [],
+ "offen": [
+  {
+   "id": "US500 2026-12-07",
+   "markt": "SPXUSD",
+   "epic": "US500",
+   "fassung": "vix_sprung_us",
+   "richtung": 1,
+   "entry": 7285.0,
+   "stop": 6797.7,
+   "size": 0.01,
+   "dist": 487.007143,
+   "vix_aenderung": 0.173889,
+   "opened_utc": "2026-12-07T03:31:55",
+   "bis_utc": "2026-12-07 20:55:00"
+  },
+  {
+   "id": "US100 2026-12-07",
+   "markt": "NSXUSD",
+   "epic": "US100",
+   "fassung": "vix_sprung_us",
+   "richtung": 1,
+   "entry": 26828.9,
+   "stop": 24066.2,
+   "size": 0.001,
+   "dist": 2761.328571,
+   "vix_aenderung": 0.173889,
+   "opened_utc": "2026-12-07T03:31:55",
+   "bis_utc": "2026-12-07 20:55:00"
+  },
+  {
+   "id": "DE40 2026-12-07",
+   "markt": "GRXEUR",
+   "epic": "DE40",
+   "fassung": "vix_sprung_welt",
+   "richtung": 1,
+   "entry": 25746.0,
+   "stop": 24396.8,
+   "size": 0.003,
+   "dist": 1345.671429,
+   "vix_aenderung": 0.173889,
+   "opened_utc": "2026-12-07T03:31:55",
+   "bis_utc": "2026-12-07 20:55:00"
+  },
+  {
+   "id": "UK100 2026-12-07",
+   "markt": "UKXGBP",
+   "epic": "UK100",
+   "fassung": "vix_sprung_welt",
+   "richtung": 1,
+   "entry": 10949.9,
+   "stop": 10529.8,
+   "size": 0.01,
+   "dist": 417.085714,
+   "vix_aenderung": 0.173889,
+   "opened_utc": "2026-12-07T03:31:55",
+   "bis_utc": "2026-12-07 20:55:00"
+  },
+  {
+   "id": "J225 2026-12-07",
+   "markt": "JPXJPY",
+   "epic": "J225",
+   "fassung": "vix_sprung_welt",
+   "richtung": 1,
+   "entry": 59848.5,
+   "stop": 53640.2,
+   "size": 0.14,
+   "dist": 6198.3,
+   "vix_aenderung": 0.173889,
+   "opened_utc": "2026-12-07T03:31:55",
+   "bis_utc": "2026-12-07 20:55:00"
+  }
+ ],
  "ausgelassen": {
   "SPXUSD": {
    "vix_alt": 7
@@ -43,45 +114,20 @@
   }
  },
  "zusammenfassung": {
+  "trades": 0,
+  "tage": 0,
+  "je_fassung": {},
+  "pf_r": null,
+  "summe_r": 0.0,
+  "trefferquote": null,
+  "summe_eur": 0.0,
+  "je_markt": {},
+  "urteil": "läuft (0 von 40 Trades)"
+ },
+ "alte_regel_18_uhr": {
   "trades": 5,
-  "tage": 1,
-  "je_fassung": {
-   "vix_sprung_us": {
-    "trades": 2,
-    "summe_r": 0.86
-   },
-   "vix_sprung_welt": {
-    "trades": 3,
-    "summe_r": 0.991
-   }
-  },
-  "pf_r": 999.0,
   "summe_r": 1.85,
-  "trefferquote": 1.0,
-  "summe_eur": 8.87,
-  "je_markt": {
-   "SPXUSD": {
-    "trades": 1,
-    "summe_r": 0.45
-   },
-   "NSXUSD": {
-    "trades": 1,
-    "summe_r": 0.41
-   },
-   "GRXEUR": {
-    "trades": 1,
-    "summe_r": 0.389
-   },
-   "UKXGBP": {
-    "trades": 1,
-    "summe_r": 0.297
-   },
-   "JPXJPY": {
-    "trades": 1,
-    "summe_r": 0.305
-   }
-  },
-  "urteil": "läuft (5 von 40 Trades)"
+  "summe_eur": 8.87
  },
  "letzte_trades": [
   {
@@ -221,77 +267,207 @@
   }
  ],
  "blick": {
-  "naechster_einstieg_utc": "2026-12-06 23:00:00",
+  "naechster_einstieg_utc": "2026-12-08 03:30:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "fassung": "vix_sprung_us",
     "letzte_pruefung": {
-     "tag": "2026-12-04",
-     "ergebnis": "VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
+     "tag": "2026-12-07",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_aenderung": 0.173889,
+     "dist": 487.007143,
+     "atr": 162.335714,
+     "nach_18_min": 271.9
+    },
+    "signal": {
+     "markt": "SPXUSD",
+     "fassung": "vix_sprung_us",
+     "tag": "2026-12-07",
+     "einstieg_utc": "2026-12-07 03:31:55.257435",
+     "richtung": 1,
+     "vix_aenderung": 0.173889,
+     "dist": 487.007143,
+     "bis_utc": "2026-12-07 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: VIX +17.4%",
+     "tage": 42,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_datum": "2026-12-04",
+     "vix_vorher_datum": "2026-12-03",
+     "atr": 162.335714,
      "vix_stand": {
-      "datum": "2026-12-02",
-      "erwartet": "2026-12-03",
-      "frisch": false
+      "datum": "2026-12-04",
+      "erwartet": "2026-12-04",
+      "frisch": true
      }
     },
-    "kurs": 7398.2
+    "kurs": 7284.7
    },
    "NSXUSD": {
     "epic": "US100",
     "fassung": "vix_sprung_us",
     "letzte_pruefung": {
-     "tag": "2026-12-04",
-     "ergebnis": "VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
+     "tag": "2026-12-07",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_aenderung": 0.173889,
+     "dist": 2761.328571,
+     "atr": 920.442857,
+     "nach_18_min": 271.9
+    },
+    "signal": {
+     "markt": "NSXUSD",
+     "fassung": "vix_sprung_us",
+     "tag": "2026-12-07",
+     "einstieg_utc": "2026-12-07 03:31:55.257435",
+     "richtung": 1,
+     "vix_aenderung": 0.173889,
+     "dist": 2761.328571,
+     "bis_utc": "2026-12-07 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: VIX +17.4%",
+     "tage": 42,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_datum": "2026-12-04",
+     "vix_vorher_datum": "2026-12-03",
+     "atr": 920.442857,
      "vix_stand": {
-      "datum": "2026-12-02",
-      "erwartet": "2026-12-03",
-      "frisch": false
+      "datum": "2026-12-04",
+      "erwartet": "2026-12-04",
+      "frisch": true
      }
     },
-    "kurs": 27584.4
+    "kurs": 26827.5
    },
    "GRXEUR": {
     "epic": "DE40",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-04",
-     "ergebnis": "VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
+     "tag": "2026-12-07",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_aenderung": 0.173889,
+     "dist": 1345.671429,
+     "atr": 448.557143,
+     "nach_18_min": 271.9
+    },
+    "signal": {
+     "markt": "GRXEUR",
+     "fassung": "vix_sprung_welt",
+     "tag": "2026-12-07",
+     "einstieg_utc": "2026-12-07 03:31:55.257435",
+     "richtung": 1,
+     "vix_aenderung": 0.173889,
+     "dist": 1345.671429,
+     "bis_utc": "2026-12-07 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: VIX +17.4%",
+     "tage": 42,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_datum": "2026-12-04",
+     "vix_vorher_datum": "2026-12-03",
+     "atr": 448.557143,
      "vix_stand": {
-      "datum": "2026-12-02",
-      "erwartet": "2026-12-03",
-      "frisch": false
+      "datum": "2026-12-04",
+      "erwartet": "2026-12-04",
+      "frisch": true
      }
     },
-    "kurs": 25847.0
+    "kurs": 25742.5
    },
    "UKXGBP": {
     "epic": "UK100",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-04",
-     "ergebnis": "VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
+     "tag": "2026-12-07",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_aenderung": 0.173889,
+     "dist": 417.085714,
+     "atr": 139.028571,
+     "nach_18_min": 271.9
+    },
+    "signal": {
+     "markt": "UKXGBP",
+     "fassung": "vix_sprung_welt",
+     "tag": "2026-12-07",
+     "einstieg_utc": "2026-12-07 03:31:55.257435",
+     "richtung": 1,
+     "vix_aenderung": 0.173889,
+     "dist": 417.085714,
+     "bis_utc": "2026-12-07 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: VIX +17.4%",
+     "tage": 42,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_datum": "2026-12-04",
+     "vix_vorher_datum": "2026-12-03",
+     "atr": 139.028571,
      "vix_stand": {
-      "datum": "2026-12-02",
-      "erwartet": "2026-12-03",
-      "frisch": false
+      "datum": "2026-12-04",
+      "erwartet": "2026-12-04",
+      "frisch": true
      }
     },
-    "kurs": 10943.0
+    "kurs": 10946.9
    },
    "JPXJPY": {
     "epic": "J225",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-04",
-     "ergebnis": "VIX vom 2026-12-03 noch nicht veröffentlicht, kein Einstieg",
+     "tag": "2026-12-07",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_aenderung": 0.173889,
+     "dist": 6198.3,
+     "atr": 2066.1,
+     "nach_18_min": 271.9
+    },
+    "signal": {
+     "markt": "JPXJPY",
+     "fassung": "vix_sprung_welt",
+     "tag": "2026-12-07",
+     "einstieg_utc": "2026-12-07 03:31:55.257435",
+     "richtung": 1,
+     "vix_aenderung": 0.173889,
+     "dist": 6198.3,
+     "bis_utc": "2026-12-07 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: VIX +17.4%",
+     "tage": 42,
+     "vix": 21.67,
+     "vix_vorher": 18.46,
+     "vix_datum": "2026-12-04",
+     "vix_vorher_datum": "2026-12-03",
+     "atr": 2066.1,
      "vix_stand": {
-      "datum": "2026-12-02",
-      "erwartet": "2026-12-03",
-      "frisch": false
+      "datum": "2026-12-04",
+      "erwartet": "2026-12-04",
+      "frisch": true
      }
     },
-    "kurs": 61698.0
+    "kurs": 59838.5
    }
   }
  }

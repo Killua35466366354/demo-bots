@@ -18,7 +18,8 @@
   "2026-12-02 03:00:00",
   "2026-12-03 07:00:00",
   "2026-12-03 09:45:00",
-  "2026-12-03 10:00:00"
+  "2026-12-03 10:00:00",
+  "2026-12-04 21:45:00"
  ],
  "trades": [
   {
@@ -462,6 +463,31 @@
    "closed_utc": "2026-12-04T03:00:00",
    "r": 0.813,
    "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-04T21:45:00",
+   "art": "c",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-04 21:45:00",
+   "opened_utc": "2026-12-04T21:45:00",
+   "entry": 3791.23,
+   "stop": 3755.2,
+   "tp1": 3827.26,
+   "dist": 36.03,
+   "teile": [
+    {
+     "grund": "stop",
+     "px": 3755.2,
+     "zeit": "2026-12-07 01:30:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "stop",
+   "closed_utc": "2026-12-07T01:45:00",
+   "r": -1.056,
+   "schatten": true
   }
  ],
  "offen": [
@@ -484,7 +510,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 0.947,
+   "ergebnis_r": 0.747,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -501,44 +527,27 @@
    "tp3": null,
    "r_usd": 45.29,
    "teile": [],
-   "ergebnis_r": 0.169,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  },
-  {
-   "signal": "2026-12-04 21:45:00",
-   "einstieg_zeit": "2026-12-04 21:45:00",
-   "richtung": 1,
-   "art": "c",
-   "einstieg": 3791.23,
-   "stop": 3755.2,
-   "tp1": 3827.26,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 36.03,
-   "teile": [],
-   "ergebnis_r": 0.006,
+   "ergebnis_r": -0.421,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  ],
- "letzte_kerze": "2026-12-07 00:45:00",
- "stand": "2026-12-07T01:11:32+00:00",
- "summe_r": -1.023,
+ "letzte_kerze": "2026-12-07 01:45:00",
+ "stand": "2026-12-07T02:11:33+00:00",
+ "summe_r": -2.079,
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 16 von 40 Trades",
+  "text": "Zwilling: 17 von 40 Trades",
   "zwilling": {
-   "trades": 16,
-   "pf": 0.862,
-   "summe_r": -1.02
+   "trades": 17,
+   "pf": 0.755,
+   "summe_r": -2.08
   },
   "original": {
-   "trades": 18,
-   "pf": 1.59,
-   "summe_r": 4.76
+   "trades": 19,
+   "pf": 1.628,
+   "summe_r": 5.06
   }
  },
  "neue_trades": true

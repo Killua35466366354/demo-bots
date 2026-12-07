@@ -10,8 +10,8 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 4 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 1,0 Trades, +0,11 R | 0 von 100 Demo-Trades, 33 von 61 Tagen |
 | 5 | London GBP/USD | labor | 0 | +0,00 | – | +0,00 | 2,5 Trades, +0,28 R | 0 von 100 Demo-Trades, 32 von 61 Tagen |
 | 6 | Trend-Rücksetzer Dow | labor | 2 | -1,00 | 0,00 | -2,11 | 1,1 Trades, +0,09 R | 2 von 100 Demo-Trades, 32 von 61 Tagen |
-| 7 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 16 | -1,02 | 0,86 | +0,00 | – | Zwilling: 16 von 40 Trades |
-| 8 | Gold nur Long (Teil C) | messung | 2 | -2,01 | 0,00 | -41,26 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
+| 7 | Gold nur Long (Teil C) | messung | 2 | -2,01 | 0,00 | -41,26 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
+| 8 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 17 | -2,08 | 0,75 | +0,00 | – | Zwilling: 17 von 40 Trades |
 | 9 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
 | 10 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 6,5 Trades, +2,08 R | 3 von 100 Demo-Trades, 33 von 61 Tagen |
 | 11 | Vortag GBP/USD (Standby) | behalten | 4 | -4,04 | 0,00 | -13,77 | 6,3 Trades, +0,80 R | 4 von 100 Demo-Trades, 33 von 61 Tagen |

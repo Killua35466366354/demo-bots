@@ -30,15 +30,15 @@ Bei 2 von 13 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Media
 
 ## Gold-Duo doppelt (Zählung ohne Order)
 
-Das Gold-Duo mit doppeltem Einsatz steht nach 33 Trades und 12 Tagen bei −344 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −344 €, das Urteil heißt sammelt.
+Das Gold-Duo mit doppeltem Einsatz steht nach 33 Trades und 12 Tagen bei −344 € auf einem gedachten Konto mit 1.000 €. Der größte Rückgang war −344 €, das Urteil heißt durchgefallen.
 
 Gold-Bot C/B und Pine-K5 zusammen auf einem gedachten Konto mit 1.000 €, jeder Trade mit der doppelten Größe des Demo-Trades. Gezählt wird ab dem 25.11.2026 um 08.00 Uhr UTC. Ein Trade zählt nur, wenn sein Sicherheitsgeld noch auf das Konto passt. Liegt das Konto 30 % unter seinem Höchststand, ist die Zählung beendet. Die Regeln stehen in suche/VORAB_gold_duo_doppelt.yaml. Nur Demokonten, nur Auskunft, kein Bot liest diese Zahlen.
 
 | Trades gezählt | verpasst | noch offen | Summe | Kontostand | größter Rückgang | größtes Sicherheitsgeld | Gewinnfaktor | Tage | Urteil |
 |---|---|---|---|---|---|---|---|---|---|
-| 33 | – | 1 | −344 € | 656 € | −344 € | 740 € | 0,36 | 12 von 61 | sammelt |
+| 33 | – | 1 | −344 € | 656 € | −344 € | 740 € | 0,36 | 12 von 61 | durchgefallen |
 
-Stand des Urteils. 33 von 100 Trades, 12 von 61 Tagen.
+Stand des Urteils. Bremse seit dem 7.12.2026, das gedachte Konto lag 30 % unter seinem Höchststand.
 
 | Monat | Trades | Summe | Rendite pro Monat |
 |---|---|---|---|

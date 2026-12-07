@@ -1,29 +1,60 @@
 {
  "format": 1,
  "start": "2026-11-10T09:28:32",
- "offen": [],
+ "offen": [
+  {
+   "dealId": "00000000-790c-fe5f-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.34,
+   "entry": 3788.63,
+   "dist": 15.89,
+   "einstieg_kerze": "2026-12-07 08:30:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-07T08:38:30"
+  }
+ ],
  "trades": 64,
  "summe_r": 7.344,
  "summe_eur": 36.09,
  "hedging_versuch": "2026-11-10T09:28:32",
  "hedging": true,
- "letzte_kerze": "2026-12-07 08:10:00",
- "letzter_kurs": 3792.57,
- "stand": "2026-12-07T08:18:35",
+ "letzte_kerze": "2026-12-07 08:30:00",
+ "letzter_kurs": 3788.79,
+ "stand": "2026-12-07T08:38:30",
  "ff": {
-  "stand": "2026-12-04T20:58:30",
+  "stand": "2026-12-07T08:38:30",
   "termine": [
    [
-    "2026-12-04T13:30:00",
-    "Average Hourly Earnings m/m"
+    "2026-12-09T19:00:00",
+    "Federal Funds Rate"
    ],
    [
-    "2026-12-04T13:30:00",
-    "Non-Farm Employment Change"
+    "2026-12-09T19:00:00",
+    "FOMC Economic Projections"
    ],
    [
-    "2026-12-04T13:30:00",
-    "Unemployment Rate"
+    "2026-12-09T19:00:00",
+    "FOMC Statement"
+   ],
+   [
+    "2026-12-09T19:30:00",
+    "FOMC Press Conference"
+   ],
+   [
+    "2026-12-10T13:30:00",
+    "Core CPI m/m"
+   ],
+   [
+    "2026-12-10T13:30:00",
+    "Core CPI y/y"
+   ],
+   [
+    "2026-12-10T13:30:00",
+    "CPI m/m"
+   ],
+   [
+    "2026-12-10T13:30:00",
+    "CPI y/y"
    ]
   ]
  },

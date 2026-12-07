@@ -9655,7 +9655,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.835,
+   "ergebnis_r": 1.698,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9670,8 +9670,15 @@
    "tp2": 3848.88,
    "tp3": 3877.7,
    "r_usd": 28.82,
-   "teile": [],
-   "ergebnis_r": 0.56,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3820.05,
+     "zeit": "2026-12-07 00:15:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 0.315,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9700,7 +9707,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.835,
+   "ergebnis_r": 1.698,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9725,7 +9732,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.259,
+    "ergebnis_r": 1.11,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9741,8 +9748,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 36.24,
-    "teile": [],
-    "ergebnis_r": 0.65,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3820.05,
+      "zeit": "2026-12-07 00:15:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 0.455,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9758,8 +9772,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 28.82,
-    "teile": [],
-    "ergebnis_r": 0.56,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3820.05,
+      "zeit": "2026-12-07 00:15:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 0.315,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9785,7 +9806,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.259,
+    "ergebnis_r": 1.11,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9801,8 +9822,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 36.24,
-    "teile": [],
-    "ergebnis_r": 0.65,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3820.05,
+      "zeit": "2026-12-07 00:15:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 0.455,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9818,8 +9846,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 28.82,
-    "teile": [],
-    "ergebnis_r": 0.56,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3820.05,
+      "zeit": "2026-12-07 00:15:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 0.315,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -9843,7 +9878,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.259,
+   "ergebnis_r": 1.11,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -9866,26 +9901,26 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 2.002,
+   "ergebnis_r": 1.728,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  },
  "vorhersage": {
-  "richtung": 1,
-  "linie": 3789.73,
-  "gerade_gedreht": false,
-  "kerze": "2026-12-07 00:00:00",
-  "kurs": 3809.4,
+  "richtung": -1,
+  "linie": 3825.18,
+  "gerade_gedreht": true,
+  "kerze": "2026-12-07 01:00:00",
+  "kurs": 3793.48,
   "genauer_175": {
-   "richtung": 1,
-   "linie": 3792.47,
-   "gerade_gedreht": false
+   "richtung": -1,
+   "linie": 3822.27,
+   "gerade_gedreht": true
   },
   "grosse_box": 1,
-  "text": "Kauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
-  "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
+  "text": "Gerade auf Verkauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
+  "text_175": "Gerade auf Verkauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/1,75, genauerer Nachbau)",
   "text_gross": "Große Box Kauf (gross_box_kerze, nur in dieser Richtung neue Trades)",
   "text_gesamt": "Alle sieben zusammen: 11 Long und 0 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
@@ -9940,8 +9975,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-07T00:11:27+00:00",
- "letzte_kerze": "2026-12-06 23:45:00",
+ "stand": "2026-12-07T01:11:31+00:00",
+ "letzte_kerze": "2026-12-07 00:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

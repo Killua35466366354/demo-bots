@@ -2,7 +2,7 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-07T00:16:45",
+ "stand": "2026-12-07T00:31:47",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
  "status": "3 offen (Kauf ab 3713.01, Kauf ab 3783.75, Kauf ab 3792.58), große Box: Kauf",
@@ -42,20 +42,20 @@
    "richtung": 1,
    "einstieg_zeit": "2026-12-04 19:15:00",
    "dist": 36.24,
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-07T00:31:47",
    "teile": [
     {
      "size": 0.04,
      "entry": 3783.75,
      "stop": 3747.51,
      "ziel": 3819.99,
-     "offen": true
+     "offen": false
     },
     {
      "size": 0.09,
      "entry": 3783.55,
-     "stop": 3747.31,
+     "stop": 3783.55,
      "ziel": null,
      "offen": true
     }
@@ -67,20 +67,20 @@
    "richtung": 1,
    "einstieg_zeit": "2026-12-04 21:45:00",
    "dist": 28.82,
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-07T00:31:47",
    "teile": [
     {
      "size": 0.06,
      "entry": 3792.58,
      "stop": 3763.76,
      "ziel": 3821.4,
-     "offen": true
+     "offen": false
     },
     {
      "size": 0.12,
      "entry": 3792.56,
-     "stop": 3763.74,
+     "stop": 3792.56,
      "ziel": null,
      "offen": true
     }
@@ -458,9 +458,9 @@
   }
  ],
  "blick": {
-  "kerzen": 2286,
-  "letzte_kerze": "2026-12-07 00:00:00",
-  "kurs": 3814.51,
+  "kerzen": 2287,
+  "letzte_kerze": "2026-12-07 00:15:00",
+  "kurs": 3821.79,
   "grosse_box": "Kauf",
   "modell_offen": [
    {

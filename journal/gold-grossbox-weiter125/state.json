@@ -19,6 +19,8 @@
   "2026-12-03 07:00:00",
   "2026-12-03 09:45:00",
   "2026-12-03 10:00:00",
+  "2026-12-04 14:00:00",
+  "2026-12-04 19:15:00",
   "2026-12-04 21:45:00"
  ],
  "trades": [
@@ -488,61 +490,75 @@
    "closed_utc": "2026-12-07T01:45:00",
    "r": -1.056,
    "schatten": true
-  }
- ],
- "offen": [
+  },
   {
-   "signal": "2026-12-04 14:00:00",
-   "einstieg_zeit": "2026-12-04 14:00:00",
-   "richtung": 1,
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-04T14:00:00",
    "art": "a",
-   "einstieg": 3708.42,
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-04 14:00:00",
+   "opened_utc": "2026-12-04T14:00:00",
+   "entry": 3708.42,
    "stop": 3619.28,
    "tp1": 3797.56,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 89.14,
+   "dist": 89.14,
    "teile": [
     {
      "grund": "tp1",
      "px": 3797.56,
      "zeit": "2026-12-06 23:00:00",
      "anteil": 0.333
+    },
+    {
+     "grund": "neue_box",
+     "px": 3754.42,
+     "zeit": "2026-12-07 06:00:00",
+     "anteil": 0.667
     }
    ],
-   "ergebnis_r": 0.655,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
+   "grund": "neue_box",
+   "closed_utc": "2026-12-07T06:00:00",
+   "r": 0.655,
+   "schatten": true
   },
   {
-   "signal": "2026-12-04 19:15:00",
-   "einstieg_zeit": "2026-12-04 19:15:00",
-   "richtung": 1,
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-04T19:15:00",
    "art": "c",
-   "einstieg": 3783.81,
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-04 19:15:00",
+   "opened_utc": "2026-12-04T19:15:00",
+   "entry": 3783.81,
    "stop": 3738.52,
    "tp1": 3829.1,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 45.29,
-   "teile": [],
-   "ergebnis_r": -0.693,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
+   "dist": 45.29,
+   "teile": [
+    {
+     "grund": "neue_box",
+     "px": 3754.42,
+     "zeit": "2026-12-07 06:00:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "neue_box",
+   "closed_utc": "2026-12-07T06:00:00",
+   "r": -0.694,
+   "schatten": true
   }
  ],
- "letzte_kerze": "2026-12-07 05:45:00",
- "stand": "2026-12-07T06:11:44+00:00",
- "summe_r": -2.079,
+ "offen": [],
+ "letzte_kerze": "2026-12-07 06:45:00",
+ "stand": "2026-12-07T07:11:32+00:00",
+ "summe_r": -2.118,
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 17 von 40 Trades",
+  "text": "Zwilling: 19 von 40 Trades",
   "zwilling": {
-   "trades": 17,
-   "pf": 0.755,
-   "summe_r": -2.08
+   "trades": 19,
+   "pf": 0.769,
+   "summe_r": -2.12
   },
   "original": {
    "trades": 20,

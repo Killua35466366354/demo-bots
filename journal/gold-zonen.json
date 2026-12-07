@@ -2,38 +2,23 @@
  "bot": "gold-zonen",
  "name": "Gold-Zonen Bruch (Rollenwechsel)",
  "konto": "Account 2 …2606",
- "stand": "2026-12-07T17:03:54",
+ "stand": "2026-12-07T17:33:48",
  "start": "2026-11-11T11:48:44",
  "pausiert": null,
- "status": "Kauf offen ab 3777.70, Stop 3750.46, Ziel 4130.06",
+ "status": "keine Order, wartet auf den nächsten Bruch einer Zone",
  "regel": "Bruch mit Rollenwechsel: Schließt eine 4-Std.-Kerze jenseits einer Zone, liegt eine Limit-Order auf der alten Linie in Richtung des Bruchs (30 Kerzen gültig). Stop 0,25 ATR hinter der Zone, nach 2 R Einstand, Ziel die nächste Zone der Gegenseite ab 4 R, sonst 10 R, höchstens 14 Tage. Ein Trade und eine Order gleichzeitig, 5 € Risiko.",
  "backtest": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
  "vorab": "suche/VORAB_gold_zonen_bot.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "2026-12-07T01:12",
-   "zone": "W2026120408",
-   "richtung": 1,
-   "entry": 3777.7,
-   "stop": 3750.46,
-   "ziel": 4130.06,
-   "ziel_r": 12.94,
-   "size": 0.19,
-   "r_usd": 27.24,
-   "opened_utc": "2026-12-07T01:12:46",
-   "bestes": 3797.67,
-   "einstand": null
-  }
- ],
+ "offen": [],
  "orders": [],
  "zusammenfassung": {
-  "trades": 6,
+  "trades": 7,
   "pf_r": 0.0,
-  "summe_r": -4.03,
+  "summe_r": -5.03,
   "trefferquote": 0.0,
-  "summe_eur": -19.43,
-  "urteil": "läuft (6 von 40 Trades)"
+  "summe_eur": -24.21,
+  "urteil": "läuft (7 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -191,10 +176,36 @@
    "r": -0.022,
    "pnl_usd": -0.01,
    "pnl_eur": -0.01
+  },
+  {
+   "id": "2026-12-07T01:12",
+   "zone": "W2026120408",
+   "richtung": 1,
+   "linie": 3777.85,
+   "innen": 3762.14,
+   "dealId": "00000000-7911-e481-049c-701a0015549e",
+   "size": 0.19,
+   "entry": 3777.7,
+   "stop_plan": 3750.46,
+   "ziel": 4130.06,
+   "r_usd": 27.24,
+   "opened_utc": "2026-12-07T01:12:46",
+   "bestes": 3797.67,
+   "einstand": null,
+   "seite": "Kauf",
+   "exit": 3750.39,
+   "grund": "stop",
+   "closed_utc": "2026-12-07T17:33:48",
+   "naechte": 0,
+   "r_roh": -1.003,
+   "gebuehr_r": 0.0,
+   "r": -1.003,
+   "pnl_usd": -5.19,
+   "pnl_eur": -4.78
   }
  ],
  "blick": {
-  "kurs": 3758.93,
+  "kurs": 3749.04,
   "plan_von": "2026-12-07 17:00:00",
   "letzte_4h_kerze_bis": "2026-12-07 15:00:00",
   "atr_4h": 45.39,
@@ -208,8 +219,6 @@
     "stand": "verbraucht: gehandelt"
    }
   ],
-  "keine_order_weil": [
-   "ein Trade ist offen"
-  ]
+  "keine_order_weil": []
  }
 }

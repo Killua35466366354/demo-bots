@@ -2,9 +2,9 @@
  "bot": "buendel9",
  "name": "Bündel ohne Gold (6 Bots)",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-07T01:17:11",
+ "stand": "2026-12-07T03:02:33",
  "start": "2026-11-20T18:03:32",
- "status": "1 Kopie offen, gedachter Kontostand 699.50 € nach 12 fertigen Kopien",
+ "status": "0 Kopien offen, gedachter Kontostand 697.03 € nach 13 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade von 6 Demo-Bots ohne Gold (Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Die Gold-Bots kopiert seit dem 26.11.2026 das Gold-Bündel. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
@@ -29,29 +29,16 @@
   "gold-ausbruch4h": "kopiert seit dem 26.11.2026 das Gold-Bündel"
  },
  "kapital_eur": 700,
- "kontostand_gedacht_eur": 699.5,
+ "kontostand_gedacht_eur": 697.03,
  "risiko_naechste_kopie_eur": 7.0,
  "hedging": true,
- "offen": [
-  {
-   "quelle": "welt-ausbruch4h",
-   "epic": "UK100",
-   "richtung": 1,
-   "entry": 10991.9,
-   "stop": 10886.7,
-   "ziel": 11093.1,
-   "size": 0.05,
-   "risiko_eur": 6.3,
-   "margin_eur": 32.92,
-   "opened_utc": "2026-12-04T11:02:42"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 12,
-  "summe_r": 0.09,
-  "gewinnfaktor": 1.01,
-  "pf_r": 1.01,
-  "summe_eur": -0.5,
+  "trades": 13,
+  "summe_r": -0.3,
+  "gewinnfaktor": 0.95,
+  "pf_r": 0.95,
+  "summe_eur": -2.97,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": "2026-11-26T10:34:43",
@@ -62,35 +49,14 @@
   }
  ],
  "seit_regel": {
-  "trades": 5,
-  "summe_r": 2.43,
-  "gewinnfaktor": 3.41,
-  "pf_r": 3.41,
-  "summe_eur": 16.09,
+  "trades": 6,
+  "summe_r": 2.04,
+  "gewinnfaktor": 2.46,
+  "pf_r": 2.46,
+  "summe_eur": 13.62,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "letzte_trades": [
-  {
-   "id": "buendel9",
-   "quelle": "gold-cb",
-   "quelle_deal": "00000000-76f5-ea35-049b-eb710015549e",
-   "dealId": "00000000-76b8-9385-049c-a8a80015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.43,
-   "entry": 3581.25,
-   "stop_start": 3598.85,
-   "stop": 3598.85,
-   "ziel": null,
-   "exit": 3598.85,
-   "grund": "beim Broker zu, Schlusskurs geschätzt (Stop)",
-   "geschaetzt": true,
-   "opened_utc": "2026-11-26T01:17:17",
-   "closed_utc": "2026-11-26T02:31:59",
-   "risiko_eur": 6.89,
-   "r": -1.0,
-   "eur": -6.9
-  },
   {
    "id": "buendel9",
    "quelle": "welt-ausbruch4h",
@@ -279,6 +245,27 @@
    "risiko_eur": 7.0,
    "r": 0.2466,
    "eur": 1.73
+  },
+  {
+   "id": "buendel9",
+   "quelle": "welt-ausbruch4h",
+   "quelle_deal": "00000000-7880-4dab-049c-70750015549e",
+   "dealId": "00000000-78ad-4aea-049c-a8a80015549e",
+   "epic": "UK100",
+   "richtung": 1,
+   "size": 0.05,
+   "entry": 10991.9,
+   "stop_start": 10886.7,
+   "stop": 10886.7,
+   "ziel": 11093.1,
+   "exit": 10950.7,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-04T11:02:42",
+   "closed_utc": "2026-12-07T03:02:33",
+   "risiko_eur": 6.3,
+   "r": -0.3916,
+   "eur": -2.47
   }
  ]
 }

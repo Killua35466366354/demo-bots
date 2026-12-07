@@ -34,21 +34,29 @@
    ]
   }
  },
- "orders": [
-  {
-   "name": "W2026120408",
-   "d": 1,
-   "linie": 3777.85,
-   "innen": 3762.14,
-   "stop": 3750.46,
-   "ziel": 4130.06,
-   "size": 0.19,
-   "dealId": "00000000-7910-a280-049c-701a0015549e",
-   "gelegt_utc": "2026-12-06T23:08:51",
-   "gilt_bis": "2026-12-11T21:45:00"
-  }
- ],
- "trade": null,
+ "orders": [],
+ "trade": {
+  "id": "2026-12-07T01:12",
+  "zone": "W2026120408",
+  "richtung": 1,
+  "linie": 3777.85,
+  "innen": 3762.14,
+  "dealId": "00000000-7911-e481-049c-701a0015549e",
+  "size": 0.19,
+  "entry": 3777.7,
+  "stop_plan": 3750.46,
+  "stop": 3750.46,
+  "ziel": 4130.06,
+  "ziel_broker": 4130.06,
+  "r_usd": 27.24,
+  "opened_utc": "2026-12-07T01:12:46",
+  "fuellkerze": "2026-12-07 01:10:00",
+  "bestes": null,
+  "einstand": null,
+  "luecke": false,
+  "ziel_r": 12.94,
+  "gesehen_bis": "2026-12-07T01:13:43"
+ },
  "verbraucht": {
   "U2026110404": {
    "zeit": "2026-11-13T01:18:37",
@@ -85,11 +93,17 @@
   "W2026112408": {
    "zeit": "2026-12-04T03:48:45",
    "grund": "Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"
+  },
+  "W2026120408": {
+   "zeit": "2026-12-07T01:13:43",
+   "grund": "gehandelt"
   }
  },
  "versuche": {},
- "keine_order": [],
- "stand": "2026-12-07T01:03:45",
+ "keine_order": [
+  "ein Trade ist offen"
+ ],
+ "stand": "2026-12-07T01:13:43",
  "letzte_deals": [
   "00000000-7862-3a17-049c-701a0015549e",
   "00000000-77f7-f81b-049c-701a0015549e",

@@ -561,7 +561,7 @@
    "tp3": null,
    "r_usd": 45.53,
    "teile": [],
-   "ergebnis_r": -0.056,
+   "ergebnis_r": 0.246,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -577,15 +577,22 @@
    "tp2": null,
    "tp3": null,
    "r_usd": 19.05,
-   "teile": [],
-   "ergebnis_r": 0.505,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3788.71,
+     "zeit": "2026-12-09 14:30:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.15,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  ],
- "letzte_kerze": "2026-12-09 13:45:00",
- "stand": "2026-12-09T14:11:29+00:00",
+ "letzte_kerze": "2026-12-09 14:45:00",
+ "stand": "2026-12-09T15:11:32+00:00",
  "summe_r": -2.118,
  "zwilling": {
   "status": "sammelt",

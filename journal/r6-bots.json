@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-09T16:46:43.934362",
+ "stand_utc": "2026-12-09T17:01:41.731800",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -227,7 +227,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1073.22,
+   "kontostand": 1073.46,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
    "status": "wartet auf das nächste Signal",
@@ -235,7 +235,7 @@
    "orders": null,
    "position": null,
    "letzte_entscheidung": {
-    "zeit": "2026-12-09T16:46:43.934362",
+    "zeit": "2026-12-09T17:01:41.731800",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -250,7 +250,7 @@
    },
    "letzte_trades": [],
    "zwilling": {
-    "tage": 26,
+    "tage": 27,
     "abweichungen": 0,
     "zusammenfassung": {
      "trades": 0,
@@ -260,38 +260,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-02",
-      "strategie": "london_stunde_long",
-      "markt": "GBPUSD",
-      "schatten": false,
-      "schwankung": 1.0211103192352102,
-      "tag_gezaehlt": true,
-      "trades": [
-       {
-        "einstieg_kerze": "2026-12-02 12:00:00",
-        "side": "long",
-        "einstieg": 1.30307,
-        "pct": -0.1466,
-        "grund": "stop",
-        "ausstieg_kerze": "2026-12-02 13:45:00",
-        "uhrzeit": 720,
-        "bedingung": false,
-        "zaehlt": false,
-        "stop_abst": 0.00178
-       }
-      ],
-      "berechnet_utc": "2026-12-02T17:01:42.828948",
-      "bot_trades": [],
-      "konto": true,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-03",
       "strategie": "london_stunde_long",
@@ -384,6 +352,38 @@
        }
       ],
       "berechnet_utc": "2026-12-08T17:01:40.163181",
+      "bot_trades": [],
+      "konto": true,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-09",
+      "strategie": "london_stunde_long",
+      "markt": "GBPUSD",
+      "schatten": false,
+      "schwankung": 1.0454300706314616,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-09 12:00:00",
+        "side": "long",
+        "einstieg": 1.30357,
+        "pct": 0.0453,
+        "grund": "zeit",
+        "ausstieg_kerze": "2026-12-09 16:45:00",
+        "uhrzeit": 720,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.00337
+       }
+      ],
+      "berechnet_utc": "2026-12-09T17:01:41.731800",
       "bot_trades": [],
       "konto": true,
       "vergleich": {
@@ -720,7 +720,7 @@
     }
    ],
    "zwilling": {
-    "tage": 26,
+    "tage": 27,
     "abweichungen": 0,
     "zusammenfassung": {
      "trades": 27,
@@ -730,59 +730,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-02",
-      "strategie": "noise_band",
-      "markt": "USDJPY",
-      "schatten": true,
-      "schwankung": 0.7219523447676941,
-      "tag_gezaehlt": true,
-      "trades": [
-       {
-        "einstieg_kerze": "2026-12-02 08:30:00",
-        "side": "long",
-        "einstieg": 160.966,
-        "pct": 0.141,
-        "grund": "zeit",
-        "ausstieg_kerze": "2026-12-02 13:30:00",
-        "uhrzeit": 510,
-        "bedingung": true,
-        "zaehlt": true,
-        "stop_abst": null
-       },
-       {
-        "einstieg_kerze": "2026-12-02 14:00:00",
-        "side": "long",
-        "einstieg": 161.291,
-        "pct": -0.1091,
-        "grund": "zeit",
-        "ausstieg_kerze": "2026-12-02 14:30:00",
-        "uhrzeit": 840,
-        "bedingung": true,
-        "zaehlt": true,
-        "stop_abst": null
-       }
-      ],
-      "berechnet_utc": "2026-12-02T17:01:42.828948",
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": false,
-       "nur_zwilling": [
-        [
-         "2026-12-02 08:30:00",
-         "long"
-        ],
-        [
-         "2026-12-02 14:00:00",
-         "long"
-        ]
-       ],
-       "nur_bot": [],
-       "zwilling_pct": 0.0319,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-03",
       "strategie": "noise_band",
@@ -976,6 +923,25 @@
        ],
        "nur_bot": [],
        "zwilling_pct": -0.1225,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-09",
+      "strategie": "noise_band",
+      "markt": "USDJPY",
+      "schatten": true,
+      "schwankung": 0.7764353282757367,
+      "tag_gezaehlt": true,
+      "trades": [],
+      "berechnet_utc": "2026-12-09T17:01:41.731800",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
        "bot_pct": 0.0
       }
      }
@@ -1274,7 +1240,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…4094",
    "konto_name": "Vortag USDJPY",
-   "kontostand": 973.8,
+   "kontostand": 973.38,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T12:02:20.662505",
    "status": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",

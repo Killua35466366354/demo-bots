@@ -1,7 +1,7 @@
 {
  "format": 1,
  "tag": "2026-12-09",
- "letzter_trade_utc": "2026-12-07T06:00:00",
+ "letzter_trade_utc": "2026-12-09T15:11:26+00:00",
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
@@ -16,12 +16,12 @@
    "konto": "Hauptkonto",
    "seit": "2026-11-03T09:05:00",
    "ist": {
-    "trades": 7,
-    "gewonnen": 2,
-    "treffer_pct": 28.6,
-    "summe_r": 7.28,
-    "pf_r": 2.45,
-    "eur": 112.48,
+    "trades": 8,
+    "gewonnen": 3,
+    "treffer_pct": 37.5,
+    "summe_r": 10.85,
+    "pf_r": 3.16,
+    "eur": 190.64,
     "rueckgang_r": 3.01
    },
    "soll": {
@@ -29,7 +29,7 @@
     "trades": 7.4,
     "summe_r": 1.59
    },
-   "abweichung_r": 5.69,
+   "abweichung_r": 9.26,
    "bewertung": {
     "rang": 12,
     "pf": 1.171,
@@ -43,16 +43,54 @@
      "eur": 134.58
     },
     "2026-12": {
-     "trades": 1,
-     "summe_r": -1.0,
-     "eur": -22.1
+     "trades": 2,
+     "summe_r": 2.57,
+     "eur": 56.06
     }
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "7 von 100 Demo-Trades, 36 von 61 Tagen"
+    "text": "8 von 100 Demo-Trades, 36 von 61 Tagen"
    },
    "rang": 1
+  },
+  {
+   "id": "gold-cb-long",
+   "name": "Gold nur Long (Teil C)",
+   "markt": "Gold",
+   "gruppe": "messung",
+   "aktiv": true,
+   "konto": "Hauptkonto (aus Gold C/B)",
+   "seit": "2026-11-03T09:05:00",
+   "ist": {
+    "trades": 3,
+    "gewonnen": 1,
+    "treffer_pct": 33.3,
+    "summe_r": 1.56,
+    "pf_r": 1.78,
+    "eur": 36.9,
+    "rueckgang_r": 2.01
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 1,
+     "summe_r": -1.01,
+     "eur": -19.16
+    },
+    "2026-12": {
+     "trades": 2,
+     "summe_r": 2.57,
+     "eur": 56.06
+    }
+   },
+   "aufstieg": {
+    "status": "messung",
+    "text": "Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist)"
+   },
+   "rang": 2
   },
   {
    "id": "r5-ruecksetzer-us100",
@@ -95,7 +133,7 @@
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 35 von 61 Tagen"
    },
-   "rang": 2
+   "rang": 3
   },
   {
    "id": "us500-ruecksetzer",
@@ -138,7 +176,7 @@
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 35 von 61 Tagen"
    },
-   "rang": 3
+   "rang": 4
   },
   {
    "id": "r7-nasdaq-noise-long",
@@ -175,7 +213,7 @@
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 35 von 61 Tagen"
    },
-   "rang": 4
+   "rang": 5
   },
   {
    "id": "r6-london-gbpusd",
@@ -212,7 +250,7 @@
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 34 von 61 Tagen"
    },
-   "rang": 5
+   "rang": 6
   },
   {
    "id": "r5-ruecksetzer-us30",
@@ -259,44 +297,6 @@
    "aufstieg": {
     "status": "sammelt",
     "text": "2 von 100 Demo-Trades, 34 von 61 Tagen"
-   },
-   "rang": 6
-  },
-  {
-   "id": "gold-cb-long",
-   "name": "Gold nur Long (Teil C)",
-   "markt": "Gold",
-   "gruppe": "messung",
-   "aktiv": true,
-   "konto": "Hauptkonto (aus Gold C/B)",
-   "seit": "2026-11-03T09:05:00",
-   "ist": {
-    "trades": 2,
-    "gewonnen": 0,
-    "treffer_pct": 0.0,
-    "summe_r": -2.01,
-    "pf_r": 0.0,
-    "eur": -41.26,
-    "rueckgang_r": 2.01
-   },
-   "soll": null,
-   "abweichung_r": null,
-   "bewertung": null,
-   "monate": {
-    "2026-11": {
-     "trades": 1,
-     "summe_r": -1.01,
-     "eur": -19.16
-    },
-    "2026-12": {
-     "trades": 1,
-     "summe_r": -1.0,
-     "eur": -22.1
-    }
-   },
-   "aufstieg": {
-    "status": "messung",
-    "text": "Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist)"
    },
    "rang": 7
   },
@@ -617,12 +617,12 @@
    }
   ],
   "ist": {
-   "trades": 171,
-   "gewonnen": 71,
-   "treffer_pct": 41.5,
-   "summe_r": 11.34,
-   "pf_r": 1.11,
-   "eur": 148.33,
+   "trades": 172,
+   "gewonnen": 72,
+   "treffer_pct": 41.9,
+   "summe_r": 14.91,
+   "pf_r": 1.15,
+   "eur": 226.49,
    "rueckgang_r": 34.39
   },
   "monate": {
@@ -632,9 +632,9 @@
     "eur": 163.33
    },
    "2026-12": {
-    "trades": 61,
-    "summe_r": -5.4,
-    "eur": -15.0
+    "trades": 62,
+    "summe_r": -1.83,
+    "eur": 63.16
    }
   },
   "bestes": "gold",
@@ -649,7 +649,7 @@
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "171 von 100 Demo-Trades, 36 von 61 Tagen"
+   "text": "172 von 100 Demo-Trades, 36 von 61 Tagen"
   }
  },
  "wunsch": [
@@ -1011,11 +1011,11 @@
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
-    "trades": 5,
-    "gewonnen": 1,
-    "treffer_pct": 20.0,
-    "summe_r": -2.83,
-    "pf_r": 0.1,
+    "trades": 6,
+    "gewonnen": 2,
+    "treffer_pct": 33.3,
+    "summe_r": 0.34,
+    "pf_r": 1.11,
     "eur": 0,
     "rueckgang_r": 2.83
    },
@@ -1025,7 +1025,7 @@
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
    "aufstieg": {
     "status": "sammelt",
-    "text": "5 von 100 Demo-Trades, 13 von 61 Tagen"
+    "text": "6 von 100 Demo-Trades, 13 von 61 Tagen"
    }
   },
   {
@@ -1036,11 +1036,11 @@
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
-    "trades": 12,
-    "gewonnen": 5,
-    "treffer_pct": 41.7,
-    "summe_r": -0.96,
-    "pf_r": 0.8,
+    "trades": 13,
+    "gewonnen": 6,
+    "treffer_pct": 46.2,
+    "summe_r": 2.11,
+    "pf_r": 1.44,
     "eur": 0,
     "rueckgang_r": 3.3
    },
@@ -1050,7 +1050,7 @@
    "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
    "aufstieg": {
     "status": "sammelt",
-    "text": "12 von 100 Demo-Trades, 13 von 61 Tagen"
+    "text": "13 von 100 Demo-Trades, 13 von 61 Tagen"
    }
   },
   {

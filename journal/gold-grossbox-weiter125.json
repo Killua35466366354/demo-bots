@@ -3,7 +3,7 @@
  "name": "Gold Groß-Box, Stop 1,25-fach (Schatten-Zwilling)",
  "konto": "Schatten (keine Order)",
  "original": "gold-grossbox",
- "stand": "2026-12-09T19:11:31+00:00",
+ "stand": "2026-12-09T20:11:47+00:00",
  "start": "2026-11-20T00:00:00",
  "status": "rechnet mit",
  "regel": "Wie die Groß-Box (große Box aus 1-Std.-SuperTrend und 4-Std.-Strukturbruch, Einstiege nur in Boxrichtung, höchstens 3 offen, ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box), nur der Stop ist 1,25-mal so weit weg. Schatten ohne Order.",
@@ -12,79 +12,38 @@
  "vorab_ok": true,
  "offen": [
   {
-   "signal": "2026-12-09 05:00:00",
-   "einstieg_zeit": "2026-12-09 05:00:00",
-   "richtung": 1,
-   "art": "a",
-   "einstieg": 3781.81,
-   "stop": 3736.28,
-   "tp1": 3827.34,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 45.53,
-   "teile": [],
-   "ergebnis_r": 0.081,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  },
-  {
-   "signal": "2026-12-09 08:00:00",
-   "einstieg_zeit": "2026-12-09 08:00:00",
+   "signal": "2026-12-09 19:45:00",
+   "einstieg_zeit": "2026-12-09 19:45:00",
    "richtung": 1,
    "art": "b",
-   "einstieg": 3769.66,
-   "stop": 3750.61,
-   "tp1": 3788.71,
+   "einstieg": 3771.19,
+   "stop": 3720.96,
+   "tp1": 3821.42,
    "tp2": null,
    "tp3": null,
-   "r_usd": 19.05,
-   "teile": [
-    {
-     "grund": "tp1",
-     "px": 3788.71,
-     "zeit": "2026-12-09 14:30:00",
-     "anteil": 0.333
-    }
-   ],
-   "ergebnis_r": 0.888,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
-  },
-  {
-   "signal": "2026-12-09 15:00:00",
-   "einstieg_zeit": "2026-12-09 15:00:00",
-   "richtung": 1,
-   "art": "c",
-   "einstieg": 3793.59,
-   "stop": 3763.72,
-   "tp1": 3823.46,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 29.87,
+   "r_usd": 50.23,
    "teile": [],
-   "ergebnis_r": -0.27,
+   "ergebnis_r": 0.392,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  ],
  "zusammenfassung": {
-  "trades": 19,
-  "pf_r": 0.769,
-  "summe_r": -2.12,
-  "trefferquote": 0.474,
+  "trades": 22,
+  "pf_r": 0.661,
+  "summe_r": -3.78,
+  "trefferquote": 0.455,
   "summe_eur": null,
-  "urteil": "Zwilling: 19 von 40 Trades"
+  "urteil": "Zwilling: 22 von 40 Trades"
  },
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 19 von 40 Trades",
+  "text": "Zwilling: 22 von 40 Trades",
   "zwilling": {
-   "trades": 19,
-   "pf": 0.769,
-   "summe_r": -2.12
+   "trades": 22,
+   "pf": 0.661,
+   "summe_r": -3.78
   },
   "original": {
    "trades": 23,
@@ -93,81 +52,6 @@
   }
  },
  "letzte_trades": [
-  {
-   "bot": "gold-grossbox-weiter125",
-   "id": "2026-12-01T11:30:00",
-   "art": "c",
-   "richtung": 1,
-   "seite": "Kauf",
-   "signal": "2026-12-01 11:30:00",
-   "opened_utc": "2026-12-01T11:30:00",
-   "entry": 3664.71,
-   "stop": 3640.12,
-   "tp1": 3689.3,
-   "dist": 24.59,
-   "teile": [
-    {
-     "grund": "stop",
-     "px": 3640.12,
-     "zeit": "2026-12-01 14:00:00",
-     "anteil": 1.0
-    }
-   ],
-   "grund": "stop",
-   "closed_utc": "2026-12-01T14:15:00",
-   "r": -1.0,
-   "schatten": true
-  },
-  {
-   "bot": "gold-grossbox-weiter125",
-   "id": "2026-12-01T15:00:00",
-   "art": "b",
-   "richtung": 1,
-   "seite": "Kauf",
-   "signal": "2026-12-01 15:00:00",
-   "opened_utc": "2026-12-01T15:00:00",
-   "entry": 3652.31,
-   "stop": 3628.14,
-   "tp1": 3676.48,
-   "dist": 24.17,
-   "teile": [
-    {
-     "grund": "stop",
-     "px": 3628.14,
-     "zeit": "2026-12-01 15:00:00",
-     "anteil": 1.0
-    }
-   ],
-   "grund": "stop",
-   "closed_utc": "2026-12-01T15:15:00",
-   "r": -1.0,
-   "schatten": true
-  },
-  {
-   "bot": "gold-grossbox-weiter125",
-   "id": "2026-12-01T08:00:00",
-   "art": "a",
-   "richtung": 1,
-   "seite": "Kauf",
-   "signal": "2026-12-01 08:00:00",
-   "opened_utc": "2026-12-01T08:00:00",
-   "entry": 3650.55,
-   "stop": 3591.24,
-   "tp1": 3709.86,
-   "dist": 59.31,
-   "teile": [
-    {
-     "grund": "neue_box",
-     "px": 3605.06,
-     "zeit": "2026-12-01 16:00:00",
-     "anteil": 1.0
-    }
-   ],
-   "grund": "neue_box",
-   "closed_utc": "2026-12-01T16:00:00",
-   "r": -0.767,
-   "schatten": true
-  },
   {
    "bot": "gold-grossbox-weiter125",
    "id": "2026-12-02T03:00:00",
@@ -365,6 +249,87 @@
    "grund": "neue_box",
    "closed_utc": "2026-12-07T06:00:00",
    "r": -0.694,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-09T05:00:00",
+   "art": "a",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-09 05:00:00",
+   "opened_utc": "2026-12-09T05:00:00",
+   "entry": 3781.81,
+   "stop": 3736.28,
+   "tp1": 3827.34,
+   "dist": 45.53,
+   "teile": [
+    {
+     "grund": "stop",
+     "px": 3736.28,
+     "zeit": "2026-12-09 19:00:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "stop",
+   "closed_utc": "2026-12-09T19:15:00",
+   "r": -1.0,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-09T08:00:00",
+   "art": "b",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-09 08:00:00",
+   "opened_utc": "2026-12-09T08:00:00",
+   "entry": 3769.66,
+   "stop": 3750.61,
+   "tp1": 3788.71,
+   "dist": 19.05,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3788.71,
+     "zeit": "2026-12-09 14:30:00",
+     "anteil": 0.333
+    },
+    {
+     "grund": "einstand",
+     "px": 3769.66,
+     "zeit": "2026-12-09 19:00:00",
+     "anteil": 0.667
+    }
+   ],
+   "grund": "einstand",
+   "closed_utc": "2026-12-09T19:15:00",
+   "r": 0.333,
+   "schatten": true
+  },
+  {
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-09T15:00:00",
+   "art": "c",
+   "richtung": 1,
+   "seite": "Kauf",
+   "signal": "2026-12-09 15:00:00",
+   "opened_utc": "2026-12-09T15:00:00",
+   "entry": 3793.59,
+   "stop": 3763.72,
+   "tp1": 3823.46,
+   "dist": 29.87,
+   "teile": [
+    {
+     "grund": "stop",
+     "px": 3763.72,
+     "zeit": "2026-12-09 19:00:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "stop",
+   "closed_utc": "2026-12-09T19:15:00",
+   "r": -1.0,
    "schatten": true
   }
  ],

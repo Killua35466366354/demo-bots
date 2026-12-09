@@ -2,9 +2,9 @@
  "bot": "buendel9",
  "name": "Bündel ohne Gold (6 Bots)",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-08T07:02:14",
+ "stand": "2026-12-09T08:32:02",
  "start": "2026-11-20T18:03:32",
- "status": "0 Kopien offen, gedachter Kontostand 697.44 € nach 14 fertigen Kopien",
+ "status": "1 Kopie offen, gedachter Kontostand 697.44 € nach 14 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade von 6 Demo-Bots ohne Gold (Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Die Gold-Bots kopiert seit dem 26.11.2026 das Gold-Bündel. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
@@ -32,7 +32,20 @@
  "kontostand_gedacht_eur": 697.44,
  "risiko_naechste_kopie_eur": 7.0,
  "hedging": true,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "scalp-de40",
+   "epic": "DE40",
+   "richtung": 1,
+   "entry": 25922.0,
+   "stop": 25875.3,
+   "ziel": 26489.1,
+   "size": 0.149,
+   "risiko_eur": 6.96,
+   "margin_eur": 193.12,
+   "opened_utc": "2026-12-09T08:32:02"
+  }
+ ],
  "zusammenfassung": {
   "trades": 14,
   "summe_r": -0.24,

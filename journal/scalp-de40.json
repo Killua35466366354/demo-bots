@@ -4,23 +4,12 @@
  "epic": "DE40",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-09T11:23:38",
+ "stand": "2026-12-09T11:43:37",
  "start": "2026-11-10T12:43:38",
  "regel": "Erste 15-Min.-Kerze ab 09:00 Uhr Berlin: grün Long, rot Short, Einstieg danach, Stop am anderen Ende der Kerze, Ziel 10 R, sonst raus um 17:30 Uhr Berlin. Nur wenn der Kurs auf der Seite von Jahres-, Quartals-, Monats- und Wochen-Open liegt (Long darüber, Short darunter). 1 R = 5 €.",
  "vorab": "suche/VORAB_scalping_opens.yaml",
  "test": "PF 1,63, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,13, schlägt 90,5 % der Zufallsläufe",
- "offen": {
-  "dealId": "00000000-79d7-4340-049c-70190015549e",
-  "richtung": 1,
-  "size": 0.089,
-  "entry": 25931.6,
-  "stop": 25875.3,
-  "ziel": 26489.09999999999,
-  "dist": 56.3,
-  "opened_utc": "2026-12-09T08:18:40",
-  "aus_utc": "2026-12-09T16:30:00",
-  "tag": "2026-12-09"
- },
+ "offen": null,
  "letzte_entscheidung": {
   "zeit": "2026-12-09T08:18:40",
   "tag": "2026-12-09",
@@ -35,32 +24,14 @@
   "kurs_filter": 25930.8
  },
  "zusammenfassung": {
-  "trades": 6,
-  "pf_r": 0.95,
-  "summe_r": -0.223,
-  "summe_pct": -0.3335,
-  "summe_eur": -1.3,
+  "trades": 7,
+  "pf_r": 0.75,
+  "summe_r": -1.246,
+  "summe_pct": -0.5556,
+  "summe_eur": -6.43,
   "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades"
  },
  "letzte_trades": [
-  {
-   "dealId": "00000000-7296-cdea-049c-70190015549e",
-   "richtung": 1,
-   "size": 0.049,
-   "entry": 26957.5,
-   "stop": 26859.2,
-   "ziel": 27962.499999999993,
-   "dist": 98.3,
-   "opened_utc": "2026-11-12T08:18:38",
-   "aus_utc": "2026-11-12T16:30:00",
-   "tag": "2026-11-12",
-   "exit": 26858.7,
-   "quelle": "SL",
-   "closed_utc": "2026-11-12T10:58:38",
-   "r": -1.005,
-   "pct": -0.3665,
-   "pnl_eur": -4.84
-  },
   {
    "dealId": "00000000-72ff-3495-049c-70190015549e",
    "richtung": 1,
@@ -132,6 +103,24 @@
    "r": -1.012,
    "pct": -0.2589,
    "pnl_eur": -5.03
+  },
+  {
+   "dealId": "00000000-79d7-4340-049c-70190015549e",
+   "richtung": 1,
+   "size": 0.089,
+   "entry": 25931.6,
+   "stop": 25875.3,
+   "ziel": 26489.09999999999,
+   "dist": 56.3,
+   "opened_utc": "2026-12-09T08:18:40",
+   "aus_utc": "2026-12-09T16:30:00",
+   "tag": "2026-12-09",
+   "exit": 25874.0,
+   "quelle": "SL",
+   "closed_utc": "2026-12-09T11:43:37",
+   "r": -1.023,
+   "pct": -0.2221,
+   "pnl_eur": -5.13
   }
  ]
 }

@@ -11090,7 +11090,7 @@
    "tp3": 3841.23,
    "r_usd": 22.24,
    "teile": [],
-   "ergebnis_r": 0.392,
+   "ergebnis_r": 0.282,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -11105,8 +11105,15 @@
    "tp2": 3800.14,
    "tp3": 3815.38,
    "r_usd": 15.24,
-   "teile": [],
-   "ergebnis_r": 0.89,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3784.9,
+     "zeit": "2026-12-09 10:00:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 0.82,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -11124,7 +11131,7 @@
     "tp3": null,
     "r_usd": 36.42,
     "teile": [],
-    "ergebnis_r": 0.039,
+    "ergebnis_r": -0.028,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -11140,8 +11147,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 15.24,
-    "teile": [],
-    "ergebnis_r": 0.89,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3784.9,
+      "zeit": "2026-12-09 10:00:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 0.82,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -11158,7 +11172,7 @@
    "tp3": null,
    "r_usd": 36.42,
    "teile": [],
-   "ergebnis_r": 0.039,
+   "ergebnis_r": -0.028,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -11174,7 +11188,7 @@
    "tp3": null,
    "r_usd": 22.24,
    "teile": [],
-   "ergebnis_r": 0.392,
+   "ergebnis_r": 0.282,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -11182,13 +11196,13 @@
  },
  "vorhersage": {
   "richtung": 1,
-  "linie": 3764.0,
+  "linie": 3767.23,
   "gerade_gedreht": false,
-  "kerze": "2026-12-09 10:00:00",
-  "kurs": 3783.23,
+  "kerze": "2026-12-09 11:00:00",
+  "kurs": 3780.78,
   "genauer_175": {
    "richtung": 1,
-   "linie": 3766.15,
+   "linie": 3769.38,
    "gerade_gedreht": false
   },
   "grosse_box": 1,
@@ -11248,8 +11262,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-09T10:11:34+00:00",
- "letzte_kerze": "2026-12-09 09:45:00",
+ "stand": "2026-12-09T11:11:35+00:00",
+ "letzte_kerze": "2026-12-09 10:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

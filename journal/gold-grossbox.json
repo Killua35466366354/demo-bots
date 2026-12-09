@@ -2,10 +2,10 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-09T14:46:49",
+ "stand": "2026-12-09T15:01:47",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
- "status": "2 offen (Kauf ab 3780.46, Kauf ab 3764.50), große Box: Kauf",
+ "status": "3 offen (Kauf ab 3780.46, Kauf ab 3764.50, Kauf ab 3793.98), große Box: Kauf",
  "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
  "backtest": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
  "vorab": "suche/VORAB_gold_grossbox.yaml",
@@ -56,6 +56,31 @@
      "size": 0.35,
      "entry": 3764.56,
      "stop": 3764.56,
+     "ziel": null,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09T15:00",
+   "art": "c",
+   "richtung": 1,
+   "einstieg_zeit": "2026-12-09 15:00:00",
+   "dist": 23.89,
+   "tp1": false,
+   "einstand": null,
+   "teile": [
+    {
+     "size": 0.07,
+     "entry": 3793.98,
+     "stop": 3770.09,
+     "ziel": 3817.87,
+     "offen": true
+    },
+    {
+     "size": 0.15,
+     "entry": 3793.97,
+     "stop": 3770.08,
      "ziel": null,
      "offen": true
     }
@@ -433,9 +458,9 @@
   }
  ],
  "blick": {
-  "kerzen": 2160,
-  "letzte_kerze": "2026-12-09 14:30:00",
-  "kurs": 3788.67,
+  "kerzen": 2161,
+  "letzte_kerze": "2026-12-09 14:45:00",
+  "kurs": 3794.18,
   "grosse_box": "Kauf",
   "modell_offen": [
    {
@@ -444,6 +469,13 @@
     "art": "a",
     "einstieg": 3781.81,
     "stop": 3745.39
+   },
+   {
+    "einstieg_zeit": "2026-12-09 15:00:00",
+    "richtung": 1,
+    "art": "c",
+    "einstieg": 3794.68,
+    "stop": 3770.79
    }
   ]
  }

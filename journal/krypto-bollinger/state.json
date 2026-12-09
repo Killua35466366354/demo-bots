@@ -25,30 +25,49 @@
     "lot": 1.0,
     "eur_rate": 1.088295
    },
-   "letzte_grenze": "2026-12-09 14:00:00",
+   "letzte_grenze": "2026-12-09 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-09 14:00:00",
+    "grenze": "2026-12-09 15:00:00",
     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
    },
    "letzter_schluss": "2026-12-06T00:03:23"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-09 14:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-09T15:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": 1,
+    "grenze": "2026-12-09 15:00:00",
+    "dealId": "00000000-7a12-93fc-049c-701d0015549e",
+    "size": 0.189,
+    "entry": 1524.73,
+    "stop": 1494.3,
+    "ziel": 1580.54,
+    "dist": 28.746803,
+    "bid_ein": 1523.05,
+    "opened_utc": "2026-12-09T15:02:11",
+    "spaet_min": 2.2,
+    "bis_utc": "2026-12-10 15:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.087815
+   },
+   "letzte_grenze": "2026-12-09 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-09 14:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1473.48,
-    "mitte": 1434.2645,
-    "oben": 1465.218162,
-    "unten": 1403.310838,
-    "rsi": 65.412305,
-    "atr": 16.573346,
-    "dist": null
+    "grenze": "2026-12-09 15:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 1521.4,
+    "mitte": 1438.464,
+    "oben": 1487.49589,
+    "unten": 1389.43211,
+    "rsi": 75.681573,
+    "atr": 19.164535,
+    "dist": 28.746803
    },
    "letzter_schluss": "2026-12-07T11:46:48"
   }
  },
- "stand": "2026-12-09T14:02:00"
+ "stand": "2026-12-09T15:02:11"
 }

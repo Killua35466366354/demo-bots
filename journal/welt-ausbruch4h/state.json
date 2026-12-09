@@ -5,27 +5,48 @@
  "trades": 4,
  "maerkte": {
   "GRXEUR": {
-   "trade": null,
-   "letzte_grenze": "2026-12-09 11:00:00",
+   "trade": {
+    "id": "DE40 2026-12-09T15:00",
+    "markt": "GRXEUR",
+    "epic": "DE40",
+    "richtung": 1,
+    "grenze": "2026-12-09 15:00:00",
+    "dealId": "00000000-79f4-1d56-049c-70750015549e",
+    "size": 0.013,
+    "entry": 26048.5,
+    "stop": 25669.3,
+    "ziel": 26424.1,
+    "dist": 377.410864,
+    "bid_ein": 26046.7,
+    "opened_utc": "2026-12-09T15:01:56",
+    "spaet_min": 1.9,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-23 15:00:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 1.0
+   },
+   "letzte_grenze": "2026-12-09 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-09 11:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 25922.2,
+    "grenze": "2026-12-09 15:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 26041.9,
     "hoch_davor": 25997.8,
     "tief_davor": 25679.3,
-    "trend": null,
-    "dist": null
+    "trend": true,
+    "dist": 377.410864
    }
   },
   "UKXGBP": {
    "trade": null,
-   "letzte_grenze": "2026-12-09 11:00:00",
+   "letzte_grenze": "2026-12-09 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-09 11:00:00",
+    "grenze": "2026-12-09 15:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 10993.0,
+    "schluss": 11012.9,
     "hoch_davor": 11025.9,
     "tief_davor": 10928.3,
     "trend": null,
@@ -35,13 +56,13 @@
   },
   "JPXJPY": {
    "trade": null,
-   "letzte_grenze": "2026-12-09 11:00:00",
+   "letzte_grenze": "2026-12-09 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-09 11:00:00",
+    "grenze": "2026-12-09 15:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 59392.5,
-    "hoch_davor": 62153.5,
+    "schluss": 60155.0,
+    "hoch_davor": 60998.5,
     "tief_davor": 58553.5,
     "trend": null,
     "dist": null
@@ -49,5 +70,5 @@
    "letzter_schluss": "2026-12-08T07:01:49"
   }
  },
- "stand": "2026-12-09T11:01:51"
+ "stand": "2026-12-09T15:01:56"
 }

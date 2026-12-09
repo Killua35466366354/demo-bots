@@ -11,9 +11,9 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 5 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 1,0 Trades, +0,12 R | 0 von 100 Demo-Trades, 35 von 61 Tagen |
 | 6 | London GBP/USD | labor | 0 | +0,00 | – | +0,00 | 2,7 Trades, +0,30 R | 0 von 100 Demo-Trades, 34 von 61 Tagen |
 | 7 | Trend-Rücksetzer Dow | labor | 2 | -1,00 | 0,00 | -2,11 | 1,2 Trades, +0,10 R | 2 von 100 Demo-Trades, 34 von 61 Tagen |
-| 8 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 19 | -2,12 | 0,77 | +0,00 | – | Zwilling: 19 von 40 Trades |
-| 9 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
-| 10 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 6,9 Trades, +2,20 R | 3 von 100 Demo-Trades, 35 von 61 Tagen |
+| 8 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
+| 9 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 6,9 Trades, +2,20 R | 3 von 100 Demo-Trades, 35 von 61 Tagen |
+| 10 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 22 | -3,78 | 0,66 | +0,00 | – | Zwilling: 22 von 40 Trades |
 | 11 | Vortag GBP/USD (Standby) | behalten | 4 | -4,04 | 0,00 | -13,77 | 6,7 Trades, +0,85 R | 4 von 100 Demo-Trades, 35 von 61 Tagen |
 | 12 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |

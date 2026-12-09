@@ -42,7 +42,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 7 | -5,03 R | 0,00 | -24,21 | läuft (7 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 7 von 100 Demo-Trades, 28 von 61 Tagen |
 | Gold 4-Std.-Ausbruch mit Tagestrend | Account 4 | 2026-11-12 | 5 | +1,62 R | 3,44 | +7,26 | läuft (5 von 40 Trades) | suche/VORAB_gold_ausbruch4h_bot.yaml | 5 von 100 Demo-Trades, 27 von 61 Tagen |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei | Account 7 | 2026-11-19 | 4 | -0,61 R | 0,39 | -3,21 | läuft (4 von 40 Trades) | suche/VORAB_welt_ausbruch4h_bot.yaml | 4 von 100 Demo-Trades, 20 von 61 Tagen |
-| Bollinger Krypto umgedreht | Account 3 | 2026-11-20 | 20 | +5,39 R | 1,48 | +26,99 | läuft (20 von 40 Trades) | suche/VORAB_krypto_bollinger_bot.yaml | 20 von 100 Demo-Trades, 19 von 61 Tagen |
+| Bollinger Krypto umgedreht | Account 3 | 2026-11-20 | 21 | +4,32 R | 1,35 | +21,67 | läuft (21 von 40 Trades) | suche/VORAB_krypto_bollinger_bot.yaml | 21 von 100 Demo-Trades, 19 von 61 Tagen |
 | Vorhersage-Modell Indizes | Account 6 | 2026-11-20 | 20 | +3,93 R | 5,97 | +16,09 | läuft (20 von 40 Trades) | suche/VORAB_modell_indizes_bot.yaml | 20 von 100 Demo-Trades, 19 von 61 Tagen |
 | Tag nach einem VIX-Sprung | Account 5 | 2026-11-20 | 10 | +1,67 R | 5,04 | +8,29 | läuft (5 von 40 Trades) | suche/VORAB_vix_sprung_spaet.yaml | 10 von 100 Demo-Trades, 19 von 61 Tagen |
 | Williams %R | Account 7 | 2026-11-20 | 2 | +1,14 R | – | +4,37 | läuft (2 von 40 Trades) | suche/VORAB_williams_bot.yaml | 2 von 100 Demo-Trades, 19 von 61 Tagen |

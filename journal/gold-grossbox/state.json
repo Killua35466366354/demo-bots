@@ -1,92 +1,9 @@
 {
  "format": 1,
  "start": "2026-11-10T18:47:49",
- "offen": [
-  {
-   "id": "2026-12-09T08:00",
-   "art": "b",
-   "richtung": 1,
-   "signal": "2026-12-09 08:00:00",
-   "einstieg_zeit": "2026-12-09 08:00:00",
-   "opened_utc": "2026-12-09T08:01:49",
-   "dist": 10.17,
-   "sim_einstieg": 3764.59,
-   "teile": [
-    {
-     "dealId": "00000000-79ce-077e-049c-70210015549e",
-     "size": 0.17,
-     "entry": 3764.5,
-     "ziel_nr": 1,
-     "stop": 3754.33,
-     "ziel": 3774.67,
-     "ziel_orig": 3774.67,
-     "offen": false,
-     "exit": 3774.69,
-     "grund": "ziel",
-     "closed_utc": "2026-12-09T09:01:47"
-    },
-    {
-     "dealId": "00000000-79ce-0794-049c-70210015549e",
-     "size": 0.35,
-     "entry": 3764.56,
-     "ziel_nr": 2,
-     "stop": 3764.56,
-     "ziel": null,
-     "ziel_orig": null,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
-    }
-   ],
-   "tp1": true,
-   "einstand": "2026-12-09T09:01:47",
-   "box_ende": null
-  },
-  {
-   "id": "2026-12-09T15:00",
-   "art": "c",
-   "richtung": 1,
-   "signal": "2026-12-09 15:00:00",
-   "einstieg_zeit": "2026-12-09 15:00:00",
-   "opened_utc": "2026-12-09T15:01:47",
-   "dist": 23.89,
-   "sim_einstieg": 3794.68,
-   "teile": [
-    {
-     "dealId": "00000000-79f4-1cbd-049c-70210015549e",
-     "size": 0.07,
-     "entry": 3793.98,
-     "ziel_nr": 1,
-     "stop": 3770.09,
-     "ziel": 3817.87,
-     "ziel_orig": 3817.87,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
-    },
-    {
-     "dealId": "00000000-79f4-1cdf-049c-70210015549e",
-     "size": 0.15,
-     "entry": 3793.97,
-     "ziel_nr": 2,
-     "stop": 3770.08,
-     "ziel": null,
-     "ziel_orig": null,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
-    }
-   ],
-   "tp1": false,
-   "einstand": null,
-   "box_ende": null
-  }
- ],
- "summe_r": 9.139,
- "trades": 28,
- "stand": "2026-12-09T18:46:46",
+ "offen": [],
+ "summe_r": 8.307,
+ "trades": 30,
+ "stand": "2026-12-09T19:01:48",
  "letzte_kerze": "2026-12-09 15:00:00"
 }

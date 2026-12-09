@@ -2,16 +2,27 @@
  "bot": "gold-zonen",
  "name": "Gold-Zonen Bruch (Rollenwechsel)",
  "konto": "Account 2 …2606",
- "stand": "2026-12-09T22:03:45",
+ "stand": "2026-12-09T23:03:54",
  "start": "2026-11-11T11:48:44",
  "pausiert": null,
- "status": "keine Order: Markt gerade nicht handelbar",
+ "status": "Order liegt: Kauf bei 3801.15 (Stop 3775.41)",
  "regel": "Bruch mit Rollenwechsel: Schließt eine 4-Std.-Kerze jenseits einer Zone, liegt eine Limit-Order auf der alten Linie in Richtung des Bruchs (30 Kerzen gültig). Stop 0,25 ATR hinter der Zone, nach 2 R Einstand, Ziel die nächste Zone der Gegenseite ab 4 R, sonst 10 R, höchstens 14 Tage. Ein Trade und eine Order gleichzeitig, 5 € Risiko.",
  "backtest": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
  "vorab": "suche/VORAB_gold_zonen_bot.yaml",
  "vorab_ok": true,
  "offen": [],
- "orders": [],
+ "orders": [
+  {
+   "name": "W2026120908",
+   "d": 1,
+   "linie": 3801.15,
+   "stop": 3775.41,
+   "ziel": 4130.06,
+   "size": 0.21,
+   "gelegt_utc": "2026-12-09T23:03:54",
+   "gilt_bis": "2026-12-11T21:45:00"
+  }
+ ],
  "zusammenfassung": {
   "trades": 7,
   "pf_r": 0.0,
@@ -205,13 +216,28 @@
   }
  ],
  "blick": {
-  "kurs": 3831.76,
-  "plan_von": "2026-12-09 22:00:00",
-  "letzte_4h_kerze_bis": "2026-12-09 19:00:00",
-  "atr_4h": 36.98,
-  "zonen": [],
-  "keine_order_weil": [
-   "Markt gerade nicht handelbar"
-  ]
+  "kurs": 3821.15,
+  "plan_von": "2026-12-09 23:00:00",
+  "letzte_4h_kerze_bis": "2026-12-09 22:00:00",
+  "atr_4h": 44.09,
+  "zonen": [
+   {
+    "zone": "W2026120720",
+    "seite": "Kauf",
+    "linie": 3822.85,
+    "stop": 3785.82,
+    "noch_kerzen": 30,
+    "stand": "verbraucht: Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"
+   },
+   {
+    "zone": "W2026120908",
+    "seite": "Kauf",
+    "linie": 3801.15,
+    "stop": 3775.41,
+    "noch_kerzen": 30,
+    "stand": "Order liegt"
+   }
+  ],
+  "keine_order_weil": []
  }
 }

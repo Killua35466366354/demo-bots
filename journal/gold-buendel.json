@@ -2,9 +2,9 @@
  "bot": "gold-buendel",
  "name": "Gold-Bündel aus 3 Bots",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-10T01:17:26",
+ "stand": "2026-12-10T01:47:03",
  "start": "2026-11-26T10:47:13",
- "status": "1 Kopie offen, gedachter Kontostand 701.67 € nach 6 fertigen Kopien",
+ "status": "0 Kopien offen, gedachter Kontostand 694.65 € nach 7 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade der drei Gold-Bots (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
  "backtest": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
  "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
@@ -18,29 +18,16 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 700,
- "kontostand_gedacht_eur": 701.67,
+ "kontostand_gedacht_eur": 694.65,
  "risiko_naechste_kopie_eur": 7.0,
  "hedging": true,
- "offen": [
-  {
-   "quelle": "gold-zonen",
-   "epic": "GOLD",
-   "richtung": 1,
-   "entry": 3786.96,
-   "stop": 3775.41,
-   "ziel": 4130.06,
-   "size": 0.66,
-   "risiko_eur": 6.98,
-   "margin_eur": 114.8,
-   "opened_utc": "2026-12-10T01:17:26"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 6,
-  "summe_r": 0.34,
-  "gewinnfaktor": 1.11,
-  "pf_r": 1.11,
-  "summe_eur": 1.67,
+  "trades": 7,
+  "summe_r": -0.67,
+  "gewinnfaktor": 0.84,
+  "pf_r": 0.84,
+  "summe_eur": -5.35,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "regel_seit": null,
@@ -172,6 +159,27 @@
    "risiko_eur": 6.75,
    "r": 3.1701,
    "eur": 21.51
+  },
+  {
+   "id": "gold-buendel",
+   "quelle": "gold-zonen",
+   "quelle_deal": "00000000-79ed-4a32-049c-701a0015549e",
+   "dealId": "00000000-7a0a-d632-049c-a8a80015549e",
+   "epic": "GOLD",
+   "richtung": 1,
+   "size": 0.66,
+   "entry": 3786.96,
+   "stop_start": 3775.41,
+   "stop": 3775.41,
+   "ziel": 4130.06,
+   "exit": 3775.38,
+   "grund": "Stop",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-10T01:17:26",
+   "closed_utc": "2026-12-10T01:47:03",
+   "risiko_eur": 6.98,
+   "r": -1.0026,
+   "eur": -7.02
   }
  ]
 }

@@ -1,7 +1,18 @@
 {
  "format": 1,
- "offen": null,
- "tag_erledigt": "2026-12-09",
+ "offen": {
+  "dealId": "00000000-7a2e-1219-049c-70190015549e",
+  "richtung": -1,
+  "size": 0.1,
+  "entry": 59927.5,
+  "stop": null,
+  "ziel": null,
+  "dist": null,
+  "opened_utc": "2026-12-10T06:03:42",
+  "aus_utc": "2026-12-10T06:30:00",
+  "tag": "2026-12-10"
+ },
+ "tag_erledigt": "2026-12-10",
  "opens": {
   "woche:2026W50": 60135.5
  },
@@ -10,15 +21,15 @@
  "summe_pct": -0.5257,
  "summe_eur": -0.16,
  "letzte_entscheidung": {
-  "zeit": "2026-12-09T06:03:40",
-  "tag": "2026-12-09",
-  "action": "none",
-  "why": "Filter: Kurs 59345 nicht auf der Long-Seite des woche-Opens 60135.5",
+  "zeit": "2026-12-10T06:03:42",
+  "tag": "2026-12-10",
+  "action": "open",
+  "why": "Signal",
   "opens": {
    "woche": 60135.5
   },
-  "kurs_filter": 59345.0
+  "kurs_filter": 59937.5
  },
- "stand": "2026-12-10T05:38:39",
+ "stand": "2026-12-10T06:03:42",
  "start": "2026-11-10T12:43:38"
 }

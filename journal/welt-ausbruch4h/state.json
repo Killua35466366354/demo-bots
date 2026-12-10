@@ -1,46 +1,26 @@
 {
  "format": 1,
  "start": "2026-11-19T13:18:33",
- "summe_r": -0.611,
- "trades": 4,
+ "summe_r": -0.976,
+ "trades": 5,
  "maerkte": {
   "GRXEUR": {
-   "trade": {
-    "id": "DE40 2026-12-09T15:00",
-    "markt": "GRXEUR",
-    "epic": "DE40",
-    "richtung": 1,
-    "grenze": "2026-12-09 15:00:00",
-    "dealId": "00000000-79f4-1d56-049c-70750015549e",
-    "size": 0.013,
-    "entry": 26048.5,
-    "stop": 25669.3,
-    "ziel": 26424.1,
-    "dist": 377.410864,
-    "bid_ein": 26046.7,
-    "opened_utc": "2026-12-09T15:01:56",
-    "spaet_min": 1.9,
-    "kerzen": 3,
-    "halte_kerzen": 4,
-    "bis_utc": "2026-12-23 15:00:00",
-    "satz_nacht": 0.065,
-    "lot": 1.0,
-    "eur_rate": 1.0
-   },
-   "letzte_grenze": "2026-12-10 03:00:00",
+   "trade": null,
+   "letzte_grenze": "2026-12-10 07:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 03:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
-   }
+    "grenze": "2026-12-10 07:00:00",
+    "ergebnis": "der letzte Trade endete erst nach dem Schluss dieser Kerze"
+   },
+   "letzter_schluss": "2026-12-10T07:01:56"
   },
   "UKXGBP": {
    "trade": null,
-   "letzte_grenze": "2026-12-10 03:00:00",
+   "letzte_grenze": "2026-12-10 07:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 03:00:00",
+    "grenze": "2026-12-10 07:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 10986.6,
+    "schluss": 10995.9,
     "hoch_davor": 11025.9,
     "tief_davor": 10890.4,
     "trend": null,
@@ -50,12 +30,12 @@
   },
   "JPXJPY": {
    "trade": null,
-   "letzte_grenze": "2026-12-10 03:00:00",
+   "letzte_grenze": "2026-12-10 07:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 03:00:00",
+    "grenze": "2026-12-10 07:00:00",
     "ergebnis": "kein Ausbruch",
     "richtung": 0,
-    "schluss": 59797.5,
+    "schluss": 59975.0,
     "hoch_davor": 60763.5,
     "tief_davor": 58553.5,
     "trend": null,
@@ -64,5 +44,5 @@
    "letzter_schluss": "2026-12-08T07:01:49"
   }
  },
- "stand": "2026-12-10T03:01:54"
+ "stand": "2026-12-10T07:01:56"
 }

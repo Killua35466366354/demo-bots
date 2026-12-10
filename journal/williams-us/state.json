@@ -5,16 +5,35 @@
  "trades": 2,
  "maerkte": {
   "SPXUSD": {
-   "trade": null,
-   "letzter_tag": "2026-12-09",
+   "trade": {
+    "id": "US500 2026-12-10",
+    "markt": "SPXUSD",
+    "epic": "US500",
+    "fassung": "williams_us",
+    "richtung": 1,
+    "tag": "2026-12-10",
+    "dealId": "00000000-7a6e-13f4-049c-70750015549e",
+    "size": 0.01,
+    "entry": 7040.3,
+    "stop": 6597.3,
+    "dist": 442.992857,
+    "bid_ein": 7040.3,
+    "wr": -96.88374,
+    "opened_utc": "2026-12-10T21:02:03",
+    "spaet_min": 2.1,
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 1.075535
+   },
+   "letzter_tag": "2026-12-10",
    "letzte_pruefung": {
-    "tag": "2026-12-09",
-    "ergebnis": "%R -23.6, kein Kauf (nötig unter -90)",
-    "wr": -23.551829,
-    "schluss": 7256.8,
-    "hoch_vortag": 7270.2,
-    "dist": null,
-    "atr": 155.878571,
+    "tag": "2026-12-10",
+    "ergebnis": "Kauf eröffnet",
+    "wr": -96.88374,
+    "schluss": 7045.2,
+    "hoch_vortag": 7287.7,
+    "dist": 442.992857,
+    "atr": 147.664286,
     "sitzungen": null
    },
    "letzter_schluss": "2026-11-23T21:02:03",
@@ -23,16 +42,35 @@
    }
   },
   "NSXUSD": {
-   "trade": null,
-   "letzter_tag": "2026-12-09",
+   "trade": {
+    "id": "US100 2026-12-10",
+    "markt": "NSXUSD",
+    "epic": "US100",
+    "fassung": "williams_us",
+    "richtung": 1,
+    "tag": "2026-12-10",
+    "dealId": "00000000-7a6e-1412-049c-70750015549e",
+    "size": 0.002,
+    "entry": 25949.7,
+    "stop": 23415.7,
+    "dist": 2532.278571,
+    "bid_ein": 25948.0,
+    "wr": -96.666352,
+    "opened_utc": "2026-12-10T21:02:03",
+    "spaet_min": 2.1,
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 1.075535
+   },
+   "letzter_tag": "2026-12-10",
    "letzte_pruefung": {
-    "tag": "2026-12-09",
-    "ergebnis": "%R -12.6, kein Kauf (nötig unter -90)",
-    "wr": -12.64408,
-    "schluss": 26844.7,
-    "hoch_vortag": 26783.7,
-    "dist": null,
-    "atr": 894.1,
+    "tag": "2026-12-10",
+    "ergebnis": "Kauf eröffnet",
+    "wr": -96.666352,
+    "schluss": 25978.2,
+    "hoch_vortag": 26917.1,
+    "dist": 2532.278571,
+    "atr": 844.092857,
     "sitzungen": null
    },
    "letzter_schluss": "2026-11-23T21:02:03",
@@ -41,5 +79,5 @@
    }
   }
  },
- "stand": "2026-12-09T21:02:04"
+ "stand": "2026-12-10T21:02:03"
 }

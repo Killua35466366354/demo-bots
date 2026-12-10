@@ -15,6 +15,8 @@ Gruppen (Stand 11.11.2026, 20 Bots):
   sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese auswerten. `pine-tp3` ist seit dem 22.11.2026
   abgeschaltet (Kirons Wort, der Bot mit dem größten Minus, 48 Demo-Trades, Gewinnfaktor 0,52). Er öffnet nichts Neues,
   ein offener Trade läuft nach seinen Regeln zu Ende. In der festen Gruppe aller Bots zählen seine Trades weiter.
+  `pine-k5` ist ein Hand-Bot (`suche/VORAB_aufstieg_regel.yaml`, Kirons Wort vom 10.12.2026): Kiron macht den Ausstieg
+  selbst. Er steigt nur allein auf, mit allen Trades, und zählt im strengeren Teil von Gruppe und Kombi nicht mit.
   Dazu rechnet der Schatten-Zwilling `gold-grossbox-weiter125` mit (Groß-Box mit 1,25-fachem Stop, keine Order,
   `gold/grossbox_zwilling.py`, `suche/VORAB_gold_grossbox_weiter125.yaml`, Kirons Wahl vom 19.11.2026).
 - **Scalper** (Test durchgefallen, läuft auf Kirons Wunsch): Nasdaq, DAX, Nikkei.

@@ -23,7 +23,11 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    in den letzten 61 Tagen eine Summe über 0 und eine neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots
    und ihre Kombi, 1,3 für alle anderen und die Gruppe. Seit Kirons Wahl vom 21.11.2026 brauchen auch die drei
    Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`). Mess-Bots und Zwillinge nie. Den Schritt zu echtem
-   Geld entscheidet nur Kiron.
+   Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
+   Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
+   von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
+   mit Quelle USER ist nur dann von Hand, wenn das Log des Bots keinen eigenen Schluss zeigt (der Abfänger schließt auch
+   über die Schnittstelle). Jede reif-Karte nennt die Glücks-Zeile aus `suche/VORAB_gluecksrechnung.yaml`.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,

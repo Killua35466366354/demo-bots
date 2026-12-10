@@ -282,3 +282,127 @@ def test_vergleich_gibt_den_vortag_bots_die_huerde_1_3(monkeypatch):
     monkeypatch.setattr(vg, "regel_vortag", lambda: None)
     vg.vergleich(datetime(2026, 11, 21, 12, 0, tzinfo=timezone.utc))
     assert ALLE["einzeln_kern"] in gesehen                         # ohne das neue Siegel wieder 1,2 für die Kern-Bots
+
+
+# ---- Hand-Ausstiege und Hand-Bots (suche/VORAB_aufstieg_regel.yaml, Kirons Wahl vom 10.12.2026 "V2, V3, V6") ----
+HAND = yaml.safe_load(open("suche/VORAB_aufstieg_regel.yaml", encoding="utf-8"))["aufstieg_regel"]
+GLUECK = yaml.safe_load(open("suche/VORAB_gluecksrechnung.yaml", encoding="utf-8"))["gluecksrechnung"]
+
+
+def test_aufstieg_regel_und_gluecksrechnung_sind_versiegelt():
+    assert vg.regel_hand() == HAND, "Prüfsumme von VORAB_aufstieg_regel.yaml fehlt im Protokoll oder ist veraltet"
+    assert vg.regel_glueck() == GLUECK, "Prüfsumme von VORAB_gluecksrechnung.yaml fehlt im Protokoll oder ist veraltet"
+    assert HAND["hand_bots"] == ["pine-k5"] and HAND["hand_ausstieg"]["quellen"] == ["USER"]
+    assert set(HAND["hand_bots"]) <= set(ALLE["gruppe"]["mitglieder"])   # bisher in der Gruppe, darum der neue Abschnitt
+    assert not set(HAND["hand_bots"]) & set(ALLE["kern"])
+    assert GLUECK["laeufe"] == 20000 and GLUECK["saat"] == 20261210 and GLUECK["wenige_werte"] == 30
+    assert vg.regel_alle() == ALLE and vg.regel_vortag() is not None     # die älteren Dateien bleiben, wie sie sind
+
+
+def _log(tmp_path, *ereignisse):
+    log = tmp_path / "log.jsonl"
+    log.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in ereignisse), encoding="utf-8")
+    return log
+
+
+def test_hand_ausstieg_nur_ohne_eigenen_schluss_im_log(tmp_path):
+    log = _log(tmp_path, {"event": "Abfänger schließt", "dealId": "A"}, {"event": "Abfänger gesetzt", "dealId": "B"},
+               {"event": "Notausstieg", "deals": ["C"]}, {"event": "Prüfer schließt", "dealId": "F"})
+    tr = [{"dealId": "A", "quelle": "USER", "r": 2.0}, {"dealId": "B", "quelle": "USER", "r": 3.0},
+          {"dealId": "C", "quelle": "USER", "r": -1.0}, {"dealId": "D", "quelle": "SL", "r": -1.0},
+          {"reason": "von Hand geschlossen", "r": 1.5}, {"dealId": "F", "quelle": "user", "r": 0.5},
+          {"dealId": "G", "reason": "Stop beim Broker", "r": -1.0}]
+    ohne, hand = vg.ohne_hand(tr, HAND, log)
+    assert [t["r"] for t in hand] == [3.0, 1.5]                  # B (nur Stop nachgezogen) und der Trade ohne dealId
+    assert [t.get("dealId") for t in ohne] == ["A", "C", "D", "F", "G"]
+    assert vg.ohne_hand(tr, HAND, None)[1] == [t for t in tr if t.get("dealId") in ("A", "B", "C", "F")
+                                               or t.get("reason") == "von Hand geschlossen"]   # ohne Log zählt nur die Quelle
+    assert vg.ohne_hand(tr, None, log) == (tr, [])                # ohne Siegel gibt es keine Hand-Ausstiege
+    h = vg._hand_info(hand, tr)
+    assert h == {"trades": 2, "summe": 4.5, "regel_trades": 5, "regel_summe": -0.5}
+
+
+def test_streng_reif_nur_wenn_beide_reif():
+    reif, nicht = {"status": "reif", "text": "reif"}, {"status": "nicht_reif", "text": "Gewinnfaktor 0.90 unter 1.3"}
+    sammelt = {"status": "sammelt", "text": "80 von 100 Demo-Trades"}
+    assert vg.streng(reif, reif) is reif and vg.streng(nicht, reif) is nicht and vg.streng(sammelt, nicht) is sammelt
+    assert vg.streng(reif, nicht) == {"status": "nicht_reif", "text": "ohne Hand-Ausstiege: Gewinnfaktor 0.90 unter 1.3"}
+    assert vg.streng(reif, sammelt, "x: ") == {"status": "sammelt", "text": "x: 80 von 100 Demo-Trades"}
+
+
+def test_ein_bot_der_nur_durch_hand_ausstiege_besteht_ist_nicht_reif(tmp_path):
+    e = ALLE["einzeln"]
+    tr = _t([1.0, -1.0] * 50 + [4.0] * 12)                          # 112 Trades, die letzten 12 von Hand
+    for i, t in enumerate(tr):
+        t["dealId"], t["quelle"] = f"d{i}", "USER" if i >= 100 else "SL"
+    ohne, hand = vg.ohne_hand(tr, HAND, _log(tmp_path, {"event": "eröffnet", "dealId": "d1"}))
+    assert len(hand) == 12 and len(ohne) == 100
+    mit = vg.pruefe(tr, e, None, "r", Z, START, pd.Timestamp("2027-05-01"))
+    assert mit["status"] == "reif"
+    a = vg.streng(mit, vg.pruefe(ohne, e, None, "r", Z, START, pd.Timestamp("2027-05-01")))
+    assert a["status"] == "nicht_reif" and a["text"].startswith("ohne Hand-Ausstiege: ")
+
+
+def test_pine_k5_steigt_nur_allein_auf_und_zaehlt_nie_in_gruppe_oder_kombi(monkeypatch):
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_glueck", lambda: None)
+    v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
+    assert v["regel_aufstieg_hand"] == "festgelegt" and "VORAB_aufstieg_regel" in v["hinweis"]
+    pk = next(b for b in v["wunsch"] if b["id"] == "pine-k5")
+    assert pk["hand_bot"] and pk["hand"]["trades"] >= 15 and pk["hand"]["summe"] > pk["hand"]["regel_summe"]
+    assert pk["hand"]["trades"] + pk["hand"]["regel_trades"] == pk["ist"]["trades"]
+    assert pk["aufstieg"]["text"].startswith(f"{pk['ist']['trades']} von 100 Demo-Trades")    # allein mit allen Trades
+    g = v["gruppe"]
+    assert g["fest"] == len(ALLE["gruppe"]["mitglieder"])                                   # die alte Prüfung bleibt
+    assert g["streng"]["fest"] == len(ALLE["gruppe"]["mitglieder"]) - 1
+    assert "pine-k5" not in g["streng"]["mitglieder"] and "pine-k5" not in {d["id"] for d in g["streng"]["draussen"]}
+    assert g["streng"]["ist"]["trades"] < g["ist"]["trades"]
+    assert "pine-k5" not in v["kombi"]["mitglieder"]
+    t = vg.text(v)
+    assert "Hand-Bot, Regel-Ausstiege" in t and "Ohne Hand-Bots und Hand-Ausstiege" in t
+    assert not any("gezaehlt" in b or "huerde" in b for b in v["rangliste"] + v["wunsch"])
+    json.dumps(v)                                                  # bleibt als journal/vergleich.json schreibbar
+
+
+def test_ohne_siegel_bleibt_der_aufstieg_wie_vorher(monkeypatch):
+    monkeypatch.setattr(vg, "regel_hand", lambda: None)
+    monkeypatch.setattr(vg, "regel_glueck", lambda: None)
+    v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
+    assert v["regel_aufstieg_hand"] == "Prüfsumme fehlt" and v["regel_glueck"] == "Prüfsumme fehlt"
+    assert "streng" not in v["gruppe"] and "VORAB_aufstieg_regel" not in v["hinweis"]
+    assert all(b.get("hand") is None for b in v["rangliste"] + v["wunsch"])
+    assert not any("glueck" in (b.get("aufstieg") or {}) for b in v["rangliste"] + v["wunsch"])
+
+
+# ---- Glücks-Rechnung (suche/VORAB_gluecksrechnung.yaml) ----
+
+def test_glueck_ist_fest_und_hoehere_huerde_ist_seltener():
+    w = [1.0, -1.0] * 60
+    a = vg.glueck(w, 1.3, GLUECK)
+    assert a == vg.glueck(w, 1.3, GLUECK) and a["werte"] == "eigene" and a["trades_je_lauf"] == 120
+    assert 0.03 < a["chance"] < 0.2                               # Münzwurf: 1,3 schafft er selten, aber nicht nie
+    assert vg.glueck(w, 1.2, GLUECK)["chance"] > a["chance"] > vg.glueck(w, 1.5, GLUECK)["chance"]
+    assert vg.glueck([x + 0.5 for x in w], 1.3, GLUECK)["chance"] == a["chance"]   # ein Vorteil wird herausgerechnet
+
+
+def test_glueck_nimmt_bei_wenigen_werten_alle_bots():
+    p = vg.glueck([2.0, -1.0] * 10, 1.3, GLUECK, pool=[1.0, -1.0] * 60)
+    assert p["werte"] == "alle Bots" and p["trades_je_lauf"] == 100
+    assert vg.glueck([2.0] * 5, 1.3, GLUECK, pool=[]) is None
+
+
+def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_glueck", lambda: GLUECK)
+    v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
+    assert v["regel_glueck"] == "festgelegt"
+    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
+                                                                                          v["gruppe"]["aufstieg"]]:
+        assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
+    v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
+    gl = v["gruppe"]["aufstieg"].get("glueck")
+    assert v["gruppe"]["aufstieg"]["status"] in ("reif", "nicht_reif") and gl is not None
+    assert gl["huerde"] == ALLE["gruppe"]["pf_mindestens"] and 0 <= gl["chance"] <= 1 and gl["unterwegs"] >= 3
+    assert gl["erwartet"] == round(gl["unterwegs"] * gl["chance"], 1)
+    assert gl["text"].startswith("Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa ")
+    assert f"Unterwegs sind {gl['unterwegs']} Bots" in gl["text"] and gl["text"] in vg.text(v)

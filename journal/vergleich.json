@@ -5,6 +5,8 @@
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
+ "regel_aufstieg_hand": "festgelegt",
+ "regel_glueck": "festgelegt",
  "rangliste": [
   {
    "id": "gold-cb",
@@ -48,6 +50,7 @@
      "eur": 56.06
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "8 von 100 Demo-Trades, 37 von 61 Tagen"
@@ -129,6 +132,7 @@
      "eur": 0.58
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 36 von 61 Tagen"
@@ -172,6 +176,7 @@
      "eur": 0.54
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 36 von 61 Tagen"
@@ -209,6 +214,7 @@
     "bestanden": true
    },
    "monate": {},
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 36 von 61 Tagen"
@@ -246,6 +252,7 @@
     "bestanden": true
    },
    "monate": {},
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 35 von 61 Tagen"
@@ -294,6 +301,7 @@
      "eur": 0.01
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "2 von 100 Demo-Trades, 35 von 61 Tagen"
@@ -333,6 +341,7 @@
      "eur": -5.99
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "messung",
     "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"
@@ -381,6 +390,7 @@
      "eur": -3.28
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "3 von 100 Demo-Trades, 36 von 61 Tagen"
@@ -429,6 +439,7 @@
      "eur": -4.78
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "4 von 100 Demo-Trades, 36 von 61 Tagen"
@@ -468,6 +479,7 @@
      "eur": 0.0
     }
    },
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "Zwilling: 24 von 40 Trades",
@@ -508,6 +520,7 @@
      "eur": -1.86
     }
    },
+   "hand": null,
    "aufstieg": null,
    "rang": 12
   },
@@ -544,6 +557,7 @@
      "eur": -18.09
     }
    },
+   "hand": null,
    "aufstieg": null,
    "rang": 13
   }
@@ -650,6 +664,57 @@
   "aufstieg": {
    "status": "sammelt",
    "text": "184 von 100 Demo-Trades, 37 von 61 Tagen"
+  },
+  "streng": {
+   "fest": 18,
+   "mitglieder": [
+    "r6-vortag-eurusd",
+    "r6-vortag-gbpusd",
+    "us500-ruecksetzer",
+    "r5-ruecksetzer-us100",
+    "r7-nasdaq-noise-long",
+    "r6-vortag-gbpjpy",
+    "r5-ruecksetzer-us30",
+    "r6-london-gbpusd",
+    "r6-noise-usdjpy",
+    "gold-cb",
+    "scalp-us100",
+    "scalp-de40",
+    "scalp-j225",
+    "gold-staffel",
+    "gold-grossbox",
+    "gold-zonen",
+    "gold-ausbruch4h"
+   ],
+   "draussen": [
+    {
+     "id": "pine-tp3",
+     "warum": "Gewinnfaktor 0.52 nach 49 Trades"
+    }
+   ],
+   "ist": {
+    "trades": 98,
+    "gewonnen": 38,
+    "treffer_pct": 38.8,
+    "summe_r": 0.08,
+    "pf_r": 1.0,
+    "eur": 153.77,
+    "rueckgang_r": 17.75
+   },
+   "bestes": "gold",
+   "ohne_bestes": {
+    "trades": 38,
+    "gewonnen": 11,
+    "treffer_pct": 28.9,
+    "summe_r": -14.27,
+    "pf_r": 0.23,
+    "eur": -58.32,
+    "rueckgang_r": 16.19
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "98 von 100 Demo-Trades, 37 von 61 Tagen"
+   }
   }
  },
  "wunsch": [
@@ -673,6 +738,8 @@
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 2,06, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,11, schlägt 99 % der Zufallsläufe",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -698,6 +765,8 @@
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 1,63, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,13, schlägt 90,5 % der Zufallsläufe",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "7 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -723,6 +792,8 @@
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 1,53, 174 Trades in 2 Jahren (1,7 je Woche), Kontrolle 2022-24 nur 0,69, schlägt 100 % der Zufallsläufe",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "8 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -748,6 +819,8 @@
    "urteil": "Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades",
    "vorab": "suche/VORAB_gold_staffel.yaml",
    "test": "Rechnung 2023-25 nur als Auskunft: +32,1 R statt +109,7 R beim Gold-Bot (GF 1,25 statt 1,69), 2026 -7,8 R statt +8,0 R, 2015-22 -99,6 R statt -199,5 R. Mit Abfänger 2023-25 +6,8 R (GF 1,07), 2026 -7,4 R. Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "7 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -773,6 +846,8 @@
    "urteil": "läuft (32 von 40 Trades)",
    "vorab": "suche/VORAB_gold_grossbox.yaml",
    "test": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "32 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -798,6 +873,8 @@
    "urteil": "läuft (8 von 40 Trades)",
    "vorab": "suche/VORAB_gold_zonen_bot.yaml",
    "test": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "8 von 100 Demo-Trades, 29 von 61 Tagen"
@@ -823,6 +900,8 @@
    "urteil": "läuft (5 von 40 Trades)",
    "vorab": "suche/VORAB_gold_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_gold_matrix.md): 2024 bis 2026 153 Trades (1,04 je Woche), GF 2,35, +22,9 R, Trefferquote 62 %, beide Hälften über 2, alle 306 Zufallsläufe geschlagen, aber nur 2,93 statt 3 Standardabweichungen über dem Zufall. 2016 bis 2023 GF 0,83. Im Schnitt +0,15 R je Trade.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "5 von 100 Demo-Trades, 28 von 61 Tagen"
@@ -848,6 +927,8 @@
    "urteil": "läuft (5 von 40 Trades)",
    "vorab": "suche/VORAB_welt_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_notizen_runde.md): 2024 bis 2026 393 Trades (etwa 2,7 je Woche), Gewinnfaktor 1,30, 2026 1,66, aber nur 2,26 statt 3 Standardabweichungen über dem Zufall. Dieselbe Regel ohne Ziel war am 18.11. mit 1,24 schon knapp (suche/ergebnis_rueckblick.md).",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "5 von 100 Demo-Trades, 21 von 61 Tagen"
@@ -873,6 +954,8 @@
    "urteil": "läuft (22 von 40 Trades)",
    "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "22 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -898,6 +981,8 @@
    "urteil": "läuft (20 von 40 Trades)",
    "vorab": "suche/VORAB_modell_indizes_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "20 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -923,6 +1008,8 @@
    "urteil": "läuft (5 von 40 Trades)",
    "vorab": "suche/VORAB_vix_sprung_spaet.yaml",
    "test": "Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen 340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen. Mit Einstieg ab 22:30 New York (Prüfung vom 05.12.2026): vix_sprung_us Gewinnfaktor 1,76, weiter Kandidat, vix_sprung_welt 1,45, zusammen Gewinnfaktor 1,57 und +15,0 R statt 1,60 und +16,6 R.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "10 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -948,6 +1035,8 @@
    "urteil": "läuft (2 von 40 Trades)",
    "vorab": "suche/VORAB_williams_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 77 Trades (etwa 2 im Monat), Gewinnfaktor 2,66, mit 1,5-fachen Kosten 2,65, Hälften 2,39 und 3,28, 2026 1,75, 81 % Treffer, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3. US500 4,21 (41 Trades), US100 1,82 (36). Vor 2024 327 Trades, Gewinnfaktor 1,51. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 3,90 € im Monat. Bei 47 von 77 Trades kaufte auch der US500-Rücksetzer. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "2 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -973,6 +1062,8 @@
    "urteil": "läuft (7 von 40 Trades)",
    "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "7 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -998,6 +1089,8 @@
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_buendel9_ohne_gold.yaml",
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "16 von 100 Demo-Trades, 20 von 61 Tagen"
@@ -1023,6 +1116,8 @@
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_gold_buendel_bot.yaml",
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "7 von 100 Demo-Trades, 14 von 61 Tagen"
@@ -1048,6 +1143,8 @@
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_v1_wachsend_bot.yaml",
    "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "15 von 100 Demo-Trades, 14 von 61 Tagen"
@@ -1073,6 +1170,8 @@
    "urteil": "läuft (0 von 40 Trades)",
    "vorab": "suche/VORAB_spaetmelder_short_bot.yaml",
    "test": "Test im Repo portfolio-manager bestanden, aber knapp (welt/VORAB_forensik_spaetmeldung.yaml, H2): 66 Fälle 2024 bis November 2026, Short gegen SPY nach Kosten im Mittel +8,35 %, Median +8,36 %, 67 % im Plus, Gewinnfaktor 2,31, Holm-p 0,0444. Bei Capital.com 59 der 66 Fälle, dort im Mittel +6,85 %, Gewinnfaktor 1,98. 2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Nach suche/VORAB_bewertung_2024_26.yaml nicht bestanden, weil unter 100 Trades. Etwa 3 Fälle im Monat.",
+   "hand_bot": false,
+   "hand": null,
    "aufstieg": {
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 4 von 61 Tagen"
@@ -1098,6 +1197,13 @@
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_pine5m_abfang4h.yaml",
    "test": "nicht bestanden (Gewinnfaktor 1,09 mit Hedging, Termin-Pause und Hintergrund, Kontrolle 2022-24 0,76)",
+   "hand_bot": true,
+   "hand": {
+    "trades": 15,
+    "summe": 27.41,
+    "regel_trades": 71,
+    "regel_summe": -3.54
+   },
    "aufstieg": {
     "status": "sammelt",
     "text": "86 von 100 Demo-Trades, 30 von 61 Tagen"
@@ -1105,5 +1211,5 @@
   }
  ],
  "wunsch_fehler": null,
- "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml)."
+ "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml). Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml)."
 }

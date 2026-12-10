@@ -1,20 +1,32 @@
 {
  "format": 1,
  "start": "2026-11-12T03:02:46",
- "trade": null,
+ "trade": {
+  "id": "2026-12-10T19:00",
+  "richtung": -1,
+  "grenze": "2026-12-10 19:00:00",
+  "dealId": "00000000-7a44-e737-049c-701e0015549e",
+  "size": 0.03,
+  "entry": 3708.46,
+  "stop": 3858.16,
+  "dist": 149.7,
+  "opened_utc": "2026-12-10T19:01:49",
+  "spaet_min": 1.8,
+  "kerzen": 0
+ },
  "summe_r": 1.625,
  "trades": 5,
- "letzte_grenze": "2026-12-10 15:00:00",
+ "letzte_grenze": "2026-12-10 19:00:00",
  "letzte_pruefung": {
-  "grenze": "2026-12-10 15:00:00",
-  "ergebnis": "kein Ausbruch",
-  "richtung": 0,
-  "schluss": 3765.99,
+  "grenze": "2026-12-10 19:00:00",
+  "ergebnis": "Verkauf eröffnet",
+  "richtung": -1,
+  "schluss": 3713.49,
   "hoch_davor": 3854.01,
   "tief_davor": 3717.49,
-  "trend": null,
-  "dist": null
+  "trend": true,
+  "dist": 149.6953
  },
- "stand": "2026-12-10T15:01:50",
+ "stand": "2026-12-10T19:01:49",
  "letzter_schluss": "2026-11-26T07:01:42"
 }

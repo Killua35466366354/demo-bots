@@ -6,49 +6,70 @@
  "maerkte": {
   "GRXEUR": {
    "trade": null,
-   "letzte_grenze": "2026-12-10 15:00:00",
+   "letzte_grenze": "2026-12-10 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 15:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 25856.7,
+    "grenze": "2026-12-10 19:00:00",
+    "ergebnis": "Verkauf-Ausbruch gegen den Tagestrend",
+    "richtung": -1,
+    "schluss": 25499.8,
     "hoch_davor": 26075.2,
-    "tief_davor": 25681.0,
-    "trend": null,
+    "tief_davor": 25681.3,
+    "trend": false,
     "dist": null
    },
    "letzter_schluss": "2026-12-10T07:01:56"
   },
   "UKXGBP": {
    "trade": null,
-   "letzte_grenze": "2026-12-10 15:00:00",
+   "letzte_grenze": "2026-12-10 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 15:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 10938.8,
+    "grenze": "2026-12-10 19:00:00",
+    "ergebnis": "Verkauf-Ausbruch gegen den Tagestrend",
+    "richtung": -1,
+    "schluss": 10843.9,
     "hoch_davor": 11025.9,
     "tief_davor": 10890.4,
-    "trend": null,
+    "trend": false,
     "dist": null
    },
    "letzter_schluss": "2026-12-07T03:01:51"
   },
   "JPXJPY": {
-   "trade": null,
-   "letzte_grenze": "2026-12-10 15:00:00",
+   "trade": {
+    "id": "J225 2026-12-10T19:00",
+    "markt": "JPXJPY",
+    "epic": "J225",
+    "richtung": -1,
+    "grenze": "2026-12-10 19:00:00",
+    "dealId": "00000000-7a02-325a-049c-70750015549e",
+    "size": 0.38,
+    "entry": 58400.0,
+    "stop": 60666.9,
+    "ziel": 56123.1,
+    "dist": 2271.946764,
+    "bid_ein": 58395.0,
+    "opened_utc": "2026-12-10T19:01:55",
+    "spaet_min": 1.9,
+    "kerzen": 0,
+    "halte_kerzen": 4,
+    "bis_utc": "2026-12-24 19:00:00",
+    "satz_nacht": 0.02,
+    "lot": 1.0,
+    "eur_rate": 174.2155
+   },
+   "letzte_grenze": "2026-12-10 19:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-10 15:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 60245.0,
+    "grenze": "2026-12-10 19:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 58457.5,
     "hoch_davor": 60592.5,
     "tief_davor": 58553.5,
-    "trend": null,
-    "dist": null
+    "trend": true,
+    "dist": 2271.946764
    },
    "letzter_schluss": "2026-12-08T07:01:49"
   }
  },
- "stand": "2026-12-10T15:01:57"
+ "stand": "2026-12-10T19:01:55"
 }

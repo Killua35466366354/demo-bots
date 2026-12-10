@@ -1,7 +1,50 @@
 {
  "format": 1,
  "start": "2026-11-26T14:32:22",
- "kopien": {},
+ "kopien": {
+  "00000000-7a44-e737-049c-701e0015549e": {
+   "quelle": "gold-ausbruch4h",
+   "quelle_deal": "00000000-7a44-e737-049c-701e0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.14,
+   "stop": 3858.16,
+   "ziel": null,
+   "margin_eur": 24.06,
+   "risiko_eur": 19.56,
+   "dealId": "00000000-7a5e-e722-049c-701d0015549e",
+   "entry": 3707.31,
+   "stop_start": 3858.16,
+   "stop_quelle": 3858.16,
+   "ziel_quelle": null,
+   "quelle_konto": "332263746671301790",
+   "lot": 1.0,
+   "eur_rate": 1.078535,
+   "opened_utc": "2026-12-10T19:02:38",
+   "quelle_opened_utc": "2026-12-10T19:01:53"
+  },
+  "00000000-7a02-325a-049c-70750015549e": {
+   "quelle": "welt-ausbruch4h",
+   "quelle_deal": "00000000-7a02-325a-049c-70750015549e",
+   "epic": "J225",
+   "richtung": -1,
+   "size": 1.55,
+   "stop": 60666.9,
+   "ziel": 56123.1,
+   "margin_eur": 25.98,
+   "risiko_eur": 20.26,
+   "dealId": "00000000-7a5e-e72d-049c-701d0015549e",
+   "entry": 58395.0,
+   "stop_start": 60666.9,
+   "stop_quelle": 60666.9,
+   "ziel_quelle": 56123.1,
+   "quelle_konto": "332264120333456542",
+   "lot": 1.0,
+   "eur_rate": 174.214,
+   "opened_utc": "2026-12-10T19:02:38",
+   "quelle_opened_utc": "2026-12-10T19:02:10"
+  }
+ },
  "gesehen": {},
  "summe_eur": 13.83,
  "summe_r": 0.7897,
@@ -12,5 +55,5 @@
  "hedging_versuch": "2026-11-26T14:32:22",
  "hedging": true,
  "raus": {},
- "stand": "2026-12-10T17:32:09"
+ "stand": "2026-12-10T19:02:38"
 }

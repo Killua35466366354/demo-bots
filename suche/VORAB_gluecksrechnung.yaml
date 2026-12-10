@@ -1,0 +1,41 @@
+# Glücks-Rechnung für jede reif-Karte: Wie oft schafft ein Bot ganz ohne Vorteil dieselbe Hürde?
+#
+# Nur Anzeige, entscheidet nichts und ändert keine Hürde. suche/VORAB_aufstieg_alle.yaml verlangt unter "dann" schon,
+# dass die Karte die Glückschance nennt. Bisher stand dort nur eine Zahl für alle Bots (10 bis 12 von 100 bei
+# Gewinnfaktor 1,3, 18 bis 20 bei 1,2, Rechnungen vom 18.11.2026). Diese Datei legt die Rechnung je Bot fest, mit seinen
+# eigenen R-Werten, und dazu, wie viele Bots gleichzeitig unterwegs sind.
+#
+# Kirons Wahl vom 10.12.2026, 16:19 UTC auf der Karte "Mit welchen Verbesserungsvorschlägen soll ich jetzt
+# weitermachen?": "Die drei vor Januar (V2, V3, V6)". V2 heißt "Glücks-Rechnung auf jeder reif-Karte".
+# Festgelegt, bevor irgendein Bot 100 Trades und 61 Tage erreicht hat. Vor dem Siegel lief die Rechnung nur als
+# Probe des Codes auf den Trades vom 10.12.2026 mit einem Prüftag im Januar (Gruppe etwa 16 von 100). Keine Zahl
+# daraus hat diese Datei verändert.
+
+format: 1
+gluecksrechnung:
+  wann: >-
+    Für jeden Bot, die Kombi und die Gruppe, deren Aufstieg den Status reif oder nicht_reif hat (also 100 Trades und 61
+    Tage erreicht). Bei Status sammelt wird nicht gerechnet.
+  werte: >-
+    Die R-Werte, die für den Aufstieg zählen (ist VORAB_aufstieg_regel.yaml versiegelt, ohne Trades mit Hand-Ausstieg,
+    bei einem Hand-Bot alle). Jeder Wert wird um den Mittelwert aller Werte verschoben, so dass der Erwartungswert 0 ist:
+    ein Bot ohne Vorteil, aber mit derselben Form von Gewinnen und Verlusten.
+  wenige_werte: 30                 # unter so vielen eigenen Werten: die gezählten R-Werte aller Bots zusammen, ebenso verschoben
+  laeufe: 20000
+  saat: 20261210
+  trades_je_lauf: Zahl der gezählten Trades (mindestens 100), Ziehen mit Zurücklegen
+  bestanden_wenn: >-
+    Gewinnfaktor mindestens die Hürde des Bots (1,2, 1,3, bei der Gruppe 1,3), Summe über 0 und neuere Hälfte mit
+    Gewinnfaktor mindestens 1,0. Tage, die letzten 61 Tage und der Rückgang zählen hier nicht, weil gezogene Trades keine
+    Zeit haben. Die Chance ist darum eher zu hoch als zu niedrig.
+  chance: Anteil der Läufe, die bestehen, auf drei Stellen
+  unterwegs: >-
+    Zahl der Bots mit Aufstieg am Prüftag (jeder Bot allein mit Status sammelt, nicht_reif oder reif, ohne Mess-Bots,
+    Zwillinge und abgeschaltete Bots) plus Kombi und Gruppe. Die Karte nennt dazu "ohne jeden Vorteil bestünden davon im
+    Mittel etwa Zahl mal Chance". Das ist grob, weil jeder Bot seine eigene Form hat, aber es zeigt, wie viele
+    Glücks-Aufsteiger man erwarten muss.
+  karte: >-
+    Eine Zeile auf jeder reif-Karte, gleich nach den Live-Zahlen: "Ein Bot ohne Vorteil mit denselben Gewinnen und
+    Verlusten schafft diese Hürde in etwa X von 100 Fällen. Unterwegs sind N Bots, ohne jeden Vorteil bestünden davon im
+    Mittel etwa Y."
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Rechnung bekommt eine neue Datei.

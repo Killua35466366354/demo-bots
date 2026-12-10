@@ -1,0 +1,61 @@
+# Aufstieg zu echtem Geld: Hand-Ausstiege zählen nicht, Pine-K5 ist ein Hand-Bot und zählt nur allein.
+#
+# Strenger als suche/VORAB_aufstieg_alle.yaml und suche/VORAB_aufstieg_vortag.yaml, ersetzt keine von beiden. Wer dort
+# reif ist, muss zusätzlich diese Prüfung bestehen. Diese Datei lockert nichts.
+#
+# Kirons Wahl vom 10.12.2026, 16:19 UTC auf der Karte "Mit welchen Verbesserungsvorschlägen soll ich jetzt
+# weitermachen?" im Thread "Ganzen Algorithmus beschreiben und prüfen lassen": "Die drei vor Januar (V2, V3, V6)". Folge
+# auf der Karte: die zuständigen Threads bereiten sie als versiegelte Dateien und Karten vor, bevor um den 10.01.2027
+# die erste reif-Karte kommt. Das war ein Ja zum Vorbereiten. Gelten soll diese Datei erst nach Kirons Ja auf der
+# Karte zu ihr und seinem Merge.
+# Kiron am 10.12.2026, 16:23 UTC über Pine-K5: "bei dem Handbot kannst du dort einfach den Minus sozusagen wegrechnen
+# oder halt den Bot einfach rausnehmen. Also wenn ich diesen Bot überhaupt verwenden wollen würde, dann würde ich ihn
+# alleine verwenden und nicht mit in den anderen Bots sozusagen drin".
+#
+# Anlass (Stand journal/pine-k5/trades.jsonl am 10.12.2026 16:03 UTC): Pine-K5 hat 86 Trades mit +23,87 R. Davon
+# kommen +27,41 R aus 15 Trades, die Kiron von Hand geschlossen hat. Die Regel allein (66 Stops, 5 Schlüsse durch den
+# eigenen Abfänger) steht bei 71 Trades mit -3,54 R. Kein anderer Bot hat bisher einen Hand-Ausstieg. Echtes Geld soll
+# später ohne Kirons Hand laufen (Projektziel vom 04.12.2026: lauffähig ohne Claude).
+# Diese Zahlen waren bekannt, als die Datei geschrieben wurde. Die Regel kommt nicht aus ihnen, sondern aus der Frage,
+# was ein Bot ohne Kirons Hand bringt. Für die Gruppe ist sie strenger: Ohne Pine-K5 fehlen ihr heute +23,87 R.
+
+format: 1
+aufstieg_regel:
+  hand_bots:                       # Kiron macht den Ausstieg selbst, so würde er den Bot auch mit echtem Geld nutzen
+    - pine-k5
+  hand_bot_regel: >-
+    Ein Hand-Bot steigt nur allein auf, mit allen seinen Trades, auch den Hand-Ausstiegen, nach den Hürden aus
+    VORAB_aufstieg_alle.yaml (einzeln). Er zählt nie in der Gruppe aller Bots und nie in der Kombi. Seine Karte nennt
+    die Summe der Hand-Ausstiege und die Summe der Regel-Ausstiege getrennt, die Regel-Summe zuerst.
+  hand_ausstieg:
+    quellen: [USER]                # Quelle des Schlusses in der Kontoaktivität des Brokers (Feld quelle, reason oder grund)
+    texte: ["von Hand geschlossen"]
+    eigene_schluesse:              # Einträge in journal/<bot>/log.jsonl mit derselben dealId: diesen Schluss machte der
+      - Abfänger schließt          # Bot selbst über die Schnittstelle, der Broker bucht ihn trotzdem als USER
+      - Abfänger schließt nochmal
+      - Prüfer schließt
+      - Notausstieg                # Feld deals statt dealId
+    regel: >-
+      Ein Trade endet von Hand, wenn seine Quelle in quellen oder sein Grund in texte steht und das Log des Bots für
+      seine dealId keinen eigenen Schluss zeigt.
+  andere_bots: >-
+    Jeder andere Bot muss die Hürden aus VORAB_aufstieg_alle.yaml (mit VORAB_aufstieg_vortag.yaml) zweimal bestehen,
+    einmal mit allen Trades und einmal ohne die Trades mit Hand-Ausstieg. Ohne sie zählen sie weder als Trade noch mit
+    ihrem R. Tage und Start bleiben wie dort. Reif ist der Bot nur, wenn beide Prüfungen reif sind. Sonst gilt der Text
+    der Prüfung, die nicht reif ist.
+  gruppe: >-
+    Die feste Gruppe aus VORAB_aufstieg_alle.yaml ohne die Hand-Bots und ohne alle Trades mit Hand-Ausstieg, sonst mit
+    denselben Hürden (100 Trades, 61 Tage, Gewinnfaktor 1,3, Ausfall 1,4, ohne bestes Mitglied über 1,0). Reif ist die
+    Gruppe nur, wenn diese Prüfung und die alte reif sind.
+  kombi: >-
+    Die Kombi der Kern-Bots ebenso ohne Hand-Bots und ohne Trades mit Hand-Ausstieg, reif nur, wenn beide Prüfungen
+    reif sind.
+  anzeige: >-
+    suche/vergleich.py zeigt je Bot die Zahl der Hand-Ausstiege und ihre Summe R. Die Anzeige der Trades und R bleibt
+    sonst wie bisher.
+  warum_nicht_nachrechnen: >-
+    Was die Regel ohne Kirons Hand getan hätte, lässt sich für die Vergangenheit nicht sicher nachrechnen. Im Projekt
+    gibt es nach dem 13.11.2026 keine 5-Minuten-Goldkerzen. Weglassen und zweimal prüfen ist die strengere Form.
+  nie_von_selbst: >-
+    Diese Datei ändert sich nie. Eine neue Regel bekommt eine neue Datei. Echtes Geld gibt es weiter nur nach Kirons Ja
+    auf einer Karte und einem PR im privaten Repo, den Kiron selbst merged.

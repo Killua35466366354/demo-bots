@@ -36,7 +36,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 |---|---|---|---|---|---|---|---|---|---|
 | Nasdaq Eröffnungskerze | Account 1 | 2026-11-10 | 1 | -1,01 R | 0,00 | -5,05 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 1 von 100 Demo-Trades, 30 von 61 Tagen |
 | DAX Eröffnungskerze | Account 1 | 2026-11-10 | 7 | -1,25 R | 0,75 | -6,43 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 7 von 100 Demo-Trades, 30 von 61 Tagen |
-| Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 7 | -0,53 % | 0,17 | -0,16 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 7 von 100 Demo-Trades, 30 von 61 Tagen |
+| Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 8 | -0,30 % | 0,52 | -0,08 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 8 von 100 Demo-Trades, 30 von 61 Tagen |
 | Gold-Staffel | Account 1 | 2026-11-10 | 7 | +0,30 R | 1,10 | +11,62 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 7 von 100 Demo-Trades, 30 von 61 Tagen |
 | Gold Groß-Box | Account 6 | 2026-11-10 | 32 | +7,62 R | 1,58 | +31,71 | läuft (32 von 40 Trades) | suche/VORAB_gold_grossbox.yaml | 32 von 100 Demo-Trades, 30 von 61 Tagen |
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 8 | -6,03 R | 0,00 | -29,14 | läuft (8 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 8 von 100 Demo-Trades, 29 von 61 Tagen |

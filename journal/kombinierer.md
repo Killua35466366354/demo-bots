@@ -1,6 +1,6 @@
 # Kombinierer, Stand 2026-12-10
 
-Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +173 € nach 181 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 66 davon genommen und +57 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 56 Trades und +1 € gewesen.
+Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +183 € nach 182 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 67 davon genommen und +67 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 57 Trades und +11 € gewesen.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Nur Demokonten, nur Auskunft, kein Bot liest diese Datei.
 
@@ -8,13 +8,13 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 181 von 181 | – | +173 € | −344 € | +87 € (8,7 %) | – |
-| Regeln eines echten Kontos | 66 von 181 | schon genug offen 36, Markt schon belegt 77, Tagesstopp 2 | +57 € | −87 € | +28 € (2,8 %) | – |
-| weitere Kontoregeln (nur Vergleich) | 100 von 181 | Markt schon belegt 71, Tagesstopp 10 | −126 € | −200 € | −63 € (−6,3 %) | – |
-| Kontoregeln mit Margin-Ampel 30 % | 56 von 181 | schon genug offen 21, Markt schon belegt 84, zu wenig Margin frei 15, Margin unbekannt 1, Tagesstopp 4 | +1 € | −124 € | +0 € (0,0 %) | 284 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 58 von 181 | schon genug offen 21, Markt schon belegt 84, zu wenig Margin frei 13, Margin unbekannt 1, Tagesstopp 4 | +7 € | −122 € | +3 € (0,3 %) | 479 € |
+| ohne Grenzen | 182 von 182 | – | +183 € | −344 € | +92 € (9,2 %) | – |
+| Regeln eines echten Kontos | 67 von 182 | schon genug offen 36, Markt schon belegt 77, Tagesstopp 2 | +67 € | −87 € | +33 € (3,3 %) | – |
+| weitere Kontoregeln (nur Vergleich) | 101 von 182 | Markt schon belegt 71, Tagesstopp 10 | −116 € | −200 € | −58 € (−5,8 %) | – |
+| Kontoregeln mit Margin-Ampel 30 % | 57 von 182 | schon genug offen 21, Markt schon belegt 84, zu wenig Margin frei 15, Margin unbekannt 1, Tagesstopp 4 | +11 € | −124 € | +5 € (0,5 %) | 284 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 59 von 182 | schon genug offen 21, Markt schon belegt 84, zu wenig Margin frei 13, Margin unbekannt 1, Tagesstopp 4 | +17 € | −122 € | +8 € (0,8 %) | 479 € |
 
-Bei 5 von 181 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
+Bei 5 von 182 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
 
 ## Kern-Kombi
 
@@ -36,7 +36,7 @@ Gold-Bot C/B und Pine-K5 zusammen auf einem gedachten Konto mit 1.000 €, jeder
 
 | Trades gezählt | verpasst | noch offen | Summe | Kontostand | größter Rückgang | größtes Sicherheitsgeld | Gewinnfaktor | Tage | Urteil |
 |---|---|---|---|---|---|---|---|---|---|
-| 34 | Bremse 19 | 0 | −187 € | 813 € | −344 € | 740 € | 0,65 | 15 von 61 | durchgefallen |
+| 34 | Bremse 20 | 0 | −187 € | 813 € | −344 € | 740 € | 0,65 | 15 von 61 | durchgefallen |
 
 Stand des Urteils. Bremse seit dem 7.12.2026, das gedachte Konto lag 30 % unter seinem Höchststand.
 

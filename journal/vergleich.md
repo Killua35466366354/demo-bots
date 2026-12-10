@@ -13,7 +13,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 7 | Trend-Rücksetzer Dow | labor | 2 | -1,00 | 0,00 | -2,11 | 1,2 Trades, +0,10 R | 2 von 100 Demo-Trades, 35 von 61 Tagen |
 | 8 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
 | 9 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 7,1 Trades, +2,27 R | 3 von 100 Demo-Trades, 36 von 61 Tagen |
-| 10 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 22 | -3,78 | 0,66 | +0,00 | – | Zwilling: 22 von 40 Trades |
+| 10 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 23 | -3,46 | 0,69 | +0,00 | – | Zwilling: 23 von 40 Trades |
 | 11 | Vortag GBP/USD (Standby) | behalten | 4 | -4,04 | 0,00 | -13,77 | 6,9 Trades, +0,88 R | 4 von 100 Demo-Trades, 36 von 61 Tagen |
 | 12 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "tag": "2026-12-10",
- "letzter_trade_utc": "2026-12-10T01:45:00",
+ "letzter_trade_utc": "2026-12-10T02:00:00",
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
@@ -388,46 +388,6 @@
    "rang": 9
   },
   {
-   "id": "gold-grossbox-weiter125",
-   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
-   "markt": null,
-   "gruppe": "zwilling",
-   "aktiv": true,
-   "standby": null,
-   "konto": "Schatten (keine Order)",
-   "seit": "2026-11-20T00:00:00",
-   "ist": {
-    "trades": 23,
-    "gewonnen": 11,
-    "treffer_pct": 47.8,
-    "summe_r": -3.46,
-    "pf_r": 0.69,
-    "eur": 0,
-    "rueckgang_r": 6.53
-   },
-   "soll": null,
-   "abweichung_r": null,
-   "bewertung": null,
-   "monate": {
-    "2026-11": {
-     "trades": 9,
-     "summe_r": 1.08,
-     "eur": 0.0
-    },
-    "2026-12": {
-     "trades": 14,
-     "summe_r": -4.54,
-     "eur": 0.0
-    }
-   },
-   "aufstieg": {
-    "status": "sammelt",
-    "text": "Zwilling: 23 von 40 Trades",
-    "original": "gold-grossbox"
-   },
-   "rang": 10
-  },
-  {
    "id": "r6-vortag-gbpusd",
    "name": "Vortag GBP/USD",
    "markt": "GBPUSD",
@@ -472,6 +432,46 @@
    "aufstieg": {
     "status": "sammelt",
     "text": "4 von 100 Demo-Trades, 36 von 61 Tagen"
+   },
+   "rang": 10
+  },
+  {
+   "id": "gold-grossbox-weiter125",
+   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
+   "markt": null,
+   "gruppe": "zwilling",
+   "aktiv": true,
+   "standby": null,
+   "konto": "Schatten (keine Order)",
+   "seit": "2026-11-20T00:00:00",
+   "ist": {
+    "trades": 24,
+    "gewonnen": 11,
+    "treffer_pct": 45.8,
+    "summe_r": -4.23,
+    "pf_r": 0.65,
+    "eur": 0,
+    "rueckgang_r": 6.97
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 9,
+     "summe_r": 1.08,
+     "eur": 0.0
+    },
+    "2026-12": {
+     "trades": 15,
+     "summe_r": -5.31,
+     "eur": 0.0
+    }
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "Zwilling: 24 von 40 Trades",
+    "original": "gold-grossbox"
    },
    "rang": 11
   },

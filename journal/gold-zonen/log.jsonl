@@ -112,3 +112,6 @@
 {"time": "2026-12-09T23:03:54", "event": "Zone verbraucht", "zone": "W2026120720", "grund": "Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"}
 {"time": "2026-12-09T23:03:54", "event": "Order gelegt", "zone": "W2026120908", "seite": "Kauf", "linie": 3801.15, "stop": 3775.41, "ziel": 4130.06, "size": 0.21, "risiko_usd": 25.74, "dealId": "00000000-79ec-2062-049c-701a0015549e", "gilt_bis": "2026-12-11T21:45:00"}
 {"time": "2026-12-10T00:03:43", "event": "Plan neu", "kerzen_4h": 318, "atr_4h": 44.09, "wartend": [{"zone": "W2026120720", "seite": "Kauf", "linie": 3822.85, "stop": 3785.82, "rest": 30, "beruehrt": true}, {"zone": "W2026120908", "seite": "Kauf", "linie": 3801.15, "stop": 3775.41, "rest": 30, "beruehrt": false}]}
+{"time": "2026-12-10T01:13:48", "event": "Zone verbraucht", "zone": "W2026120908", "grund": "gehandelt"}
+{"time": "2026-12-10T01:13:48", "event": "Kauf gefüllt", "trade": "2026-12-10T01:13", "zone": "W2026120908", "entry": 3800.91, "linie": 3801.15, "stop": 3775.41, "size": 0.21, "dealId": "00000000-79ed-4a32-049c-701a0015549e"}
+{"time": "2026-12-10T01:13:48", "event": "keine neue Order", "gruende": ["ein Trade ist offen"]}

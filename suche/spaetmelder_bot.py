@@ -102,6 +102,15 @@ FREMDE_DATEIEN = sb.GOLD_BOT_DATEIEN + ("konten.json", "r6-bots.json", "gold-sta
                                         "modell-indizes.json", "williams-us.json", "vergleich.json")
 ZEILE = re.compile(r"^(.{12})(.*?)\s+(\d+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s*$")   # Quartalsverzeichnis
 ZEILE_TAG = re.compile(r"^(.{12})(.*?)\s+(\d+)\s+(\d{8})\s+(\S+)\s*$")          # Tagesverzeichnis
+ZEILE_FIRMA = re.compile(r"^(.*?)\s+(\d+)\s+(\d{8})\s+(\S+)\s*$")   # Tagesverzeichnis nach Firmen, ab Spalte Form
+# Eine Datei, die es (noch) nicht gibt, beantwortet die SEC unter /Archives mit 403 und dieser Fehlermeldung ihres
+# Speichers, nicht mit 404. Eine Sperre der SEC sieht anders aus und bleibt ein Fehler.
+SEC_FEHLT = (b"<Code>AccessDenied</Code>", b"<Code>NoSuchKey</Code>")
+# Alarm (Lauf endet mit Fehler, die Wache meldet nach 3 Läufen): SEC über 26 Std. nicht lesbar oder mindestens 3
+# Handelstage vor heute ungelesen. Gefunden am 11.12.2026: Ab 07.12. gab es form.*.idx nicht mehr, der Bot war drei
+# Tage blind, ohne dass es auffiel.
+ALARM_STUNDEN = 26
+ALARM_TAGE = 3
 # Börse New York: ganze Feiertage und verkürzte Tage (Schluss 13:00) 2024 bis 2028. 2024 bis 2026 braucht nur die
 # Gegenprobe gegen den Test. Ab 2029 fehlt der Kalender, der Bot meldet das im Cockpit.
 FEIERTAGE = frozenset([
@@ -244,6 +253,25 @@ def meldungen_aus(text: str) -> list[dict]:
     return raus
 
 
+def meldungen_aus_firmen(text: str) -> list[dict]:
+    """Dasselbe aus dem Tagesverzeichnis nach Firmen (company.<JJJJMMTT>.idx). Es hat dieselben Zeilen wie form.*.idx,
+    nur nach Firma sortiert und mit der Firma vorn. Die Spalte der Form steht in der Kopfzeile. Sortiert nach Form,
+    damit die Reihenfolge der von form.*.idx gleicht (dort nach Form, dann Firma)."""
+    raus, spalte = [], None
+    for zeile in text.splitlines():
+        if spalte is None:
+            if zeile.startswith("Company Name") and "Form Type" in zeile:
+                spalte = zeile.index("Form Type")
+            continue
+        m = ZEILE_FIRMA.match(zeile[spalte:])
+        if not m or m.group(1).strip() not in FORMS:
+            continue
+        d = m.group(3)
+        raus.append({"form": m.group(1).strip(), "cik": str(int(m.group(2))), "firma": zeile[:spalte].strip(),
+                     "datum": f"{d[:4]}-{d[4:6]}-{d[6:]}", "datei": m.group(4)})
+    return sorted(raus, key=lambda x: x["form"])
+
+
 def zaehlen(meldungen: list[dict], letzte: dict[str, str]) -> list[dict]:
     """Die erste Spätmeldung je Firma (CIK) in 90 Kalendertagen, wie spaetmeldungen() im Test. `letzte` (CIK -> Datum
     der letzten gezählten Meldung) wird fortgeschrieben. Die Uhr beginnt nur bei einer gezählten Meldung neu."""
@@ -286,9 +314,10 @@ def quartale(heute, n: int = QUARTALE_ERSTER_LAUF) -> list[tuple[int, int]]:
     return out[::-1]
 
 
-def url_tag(d) -> str:
+def url_tag(d, art: str = "form") -> str:
+    """Tagesverzeichnis der SEC, sortiert nach Form ("form") oder nach Firma ("company")."""
     d = _tag(d)
-    return f"{SEC}/daily-index/{d.year}/QTR{(d.month - 1) // 3 + 1}/form.{d:%Y%m%d}.idx"
+    return f"{SEC}/daily-index/{d.year}/QTR{(d.month - 1) // 3 + 1}/{art}.{d:%Y%m%d}.idx"
 
 
 def url_quartal(j: int, q: int) -> str:
@@ -454,9 +483,12 @@ class Lauf:
         return self._get(url, **kw)
 
     def hol_sec(self, url: str) -> bytes | None:
-        """Datei von der SEC. None bei 404 (noch nicht da oder kein Verzeichnis an dem Tag), sonst ein Fehler."""
+        """Datei von der SEC. None, wenn es sie nicht gibt (noch nicht da oder kein Verzeichnis an dem Tag): 404 oder
+        403 mit der Meldung des Speichers (SEC_FEHLT). Sonst ein Fehler."""
         r = self.get(url, headers={"User-Agent": UA_SEC}, timeout=60)
         if r.status_code == 404:
+            return None
+        if r.status_code == 403 and any(s in (r.content or b"")[:1000] for s in SEC_FEHLT):
             return None
         if r.status_code != 200:
             raise RuntimeError(f"SEC {url.rsplit('/', 1)[-1]} -> {r.status_code}")
@@ -526,10 +558,13 @@ class Lauf:
                 continue
             if d == self.heute and self.ny.time() < INDEX_AB:
                 break
-            roh = self.hol_sec(url_tag(d))
+            roh, art = self.hol_sec(url_tag(d)), "form"
+            if roh is None:                  # seit 07.12.2026 schreibt die SEC teils nur company.*.idx (gleiche Zeilen)
+                roh, art = self.hol_sec(url_tag(d, "company")), "company"
             n += 1
             if roh is not None:              # fehlt ein Tag davor, war die SEC dort zu (Feiertag des Bundes)
-                self.tag_lesen(d, roh.decode("latin-1"))
+                text = roh.decode("latin-1")
+                self.tag_lesen(d, meldungen_aus(text) if art == "form" else meldungen_aus_firmen(text), art)
                 sec["gesehen_bis"] = d.isoformat()
             d += timedelta(days=1)
 
@@ -541,9 +576,8 @@ class Lauf:
             self._karte = ticker_karte(json.loads(roh))
         return self._karte
 
-    def tag_lesen(self, d: date, text: str) -> None:
+    def tag_lesen(self, d: date, rows: list[dict], art: str = "form") -> None:
         sec = self.st["sec"]
-        rows = meldungen_aus(text)
         letzte = dict(sec.get("letzte") or {})
         gezaehlt = zaehlen(rows, letzte)
         karte = self.karte() if gezaehlt else {}    # ohne Kürzel-Liste bleibt der Tag ungelesen
@@ -563,7 +597,31 @@ class Lauf:
                 neu.append(tic)
         sec["letzte"] = kuerzen(letzte, d)
         self.ev("Tagesverzeichnis gelesen", tag=d.isoformat(), spaetmeldungen=len(rows), gezaehlt=len(gezaehlt),
-                mit_kuerzel=neu)
+                mit_kuerzel=neu, **({} if art == "form" else {"datei": f"{art}.idx"}))
+
+    def alarm(self) -> None:
+        """Merkt sich einen Alarm im Zustand (st["alarm"]), wenn die SEC zu lange nicht lesbar ist oder Tage fehlen.
+        main() endet dann mit Fehler, damit die Wache es zählt und nach 3 Läufen meldet."""
+        sec = self.st["sec"]
+        grund = None
+        f = sec.get("fehler")
+        if f and self.now - pd.Timestamp(f["seit"]) > timedelta(hours=ALARM_STUNDEN):
+            grund = f"SEC seit {f['seit'][:16]} UTC nicht lesbar ({f.get('text', '')})"
+        elif sec.get("gesehen_bis"):
+            von = _tag(sec["gesehen_bis"]) + timedelta(days=1)
+            bis = self.heute - timedelta(days=1)
+            fehlen = handelstage(von, bis) if von <= bis else 0
+            if fehlen >= ALARM_TAGE:
+                grund = f"Tagesverzeichnis der SEC seit {sec['gesehen_bis']} nicht gelesen ({fehlen} Handelstage)"
+        alt = self.st.get("alarm")
+        if grund and grund != alt:
+            self.ev("Alarm", grund=grund)
+        elif alt and not grund:
+            self.ev("Alarm vorbei", war=alt)
+        if grund:
+            self.st["alarm"] = grund
+        else:
+            self.st.pop("alarm", None)
 
     # ---- 2. Kurse von Tiingo ----
 
@@ -1123,6 +1181,7 @@ def run(state: dict, now: datetime, send_orders: bool = True, get=None, token: s
         except Exception as err:            # noqa: BLE001 - Zustand wird trotzdem geschrieben, der nächste Lauf klärt
             lauf.ev("Fehler beim Broker", fehler=f"{type(err).__name__}: {str(err)[:200]}")
     lauf.ablauf()
+    lauf.alarm()
     lauf.st["stand"] = lauf.stamp
     return lauf
 
@@ -1144,7 +1203,7 @@ def r_jetzt(p: dict) -> float | None:
 def status(st: dict) -> str:
     if st.get("pausiert"):
         return "Pause: " + st["pausiert"]["grund"]
-    teile = []
+    teile = [f"Alarm: {st['alarm']}"] if st.get("alarm") else []
     paare = st.get("paare") or []
     if paare:
         naechster = min(paare, key=lambda p: p["aus_tag"])
@@ -1155,7 +1214,7 @@ def status(st: dict) -> str:
         teile.append(f"{len(k)} Fall{'' if len(k) == 1 else 'e'} in Prüfung ("
                      + ", ".join(f"{x['ticker']} {x['status']}" for x in k[:5]) + ")")
     fehler = (st.get("sec") or {}).get("fehler")
-    if fehler:
+    if fehler and not st.get("alarm"):
         teile.append(f"SEC nicht lesbar seit {fehler['seit'][:16]} UTC")
     if not teile:
         bis = (st.get("sec") or {}).get("gesehen_bis")
@@ -1241,6 +1300,9 @@ def main(argv: list[str]) -> int:
                       "status": status(lauf.st), "blick": lauf.blick}, ensure_ascii=False, default=str))
     if not args.dry_run:
         schreiben(lauf)
+    if lauf.st.get("alarm"):
+        print("Alarm:", lauf.st["alarm"], file=sys.stderr)
+        return 1
     return 0
 
 

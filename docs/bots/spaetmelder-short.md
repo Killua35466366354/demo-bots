@@ -26,6 +26,11 @@
   `company_tickers_exchange.json` der SEC. Kurse und Stückzahlen von Tiingo (nicht bereinigt, Secret `TIINGO_TOKEN`,
   höchstens 10 Abrufe je Lauf, 45 je Stunde, 900 je Tag und 480 Aktien im Monat). Fehlt der Kurs vom Tag D noch, fragt
   er nach einer Stunde wieder, bis 10:15 New York am Einstiegstag (danach `ohne_kurse`). Yahoo wird nicht benutzt.
+- Fehlt das Tagesverzeichnis nach Form (`form.<JJJJMMTT>.idx`), liest er das nach Firmen (`company.<JJJJMMTT>.idx`).
+  Es hat dieselben Zeilen (geprüft an fünf Tagen mit 1 bis 125 Spätmeldungen). Vom 07. bis 11.12.2026 gab es bei der
+  SEC nur dieses, und der Bot las nichts. Eine Datei, die es nicht gibt, beantwortet die SEC mit 403 und "AccessDenied",
+  das zählt als "noch nicht da". Ist die SEC über 26 Stunden nicht lesbar oder fehlen 3 Handelstage vor heute, endet
+  der Lauf mit Fehler (`Alarm` im Zustand und im Cockpit), und die Wache meldet es nach 3 Läufen.
 - Bei Capital.com meldet er sich nur an, wenn etwas fällig ist: ein Einstieg in seiner Frist, ein Ausstieg, ein Teil
   oder eine Order, die er klären muss, oder der tägliche Abgleich ab 15:40 New York, solange ein Paar offen ist.
 - Account 1 teilt er mit der Gold-Staffel und den Scalpern auf DE40, J225 und US100. Dort handelt kein anderer Bot

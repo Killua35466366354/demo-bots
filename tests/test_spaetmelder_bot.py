@@ -40,6 +40,25 @@ def verzeichnis(zeilen, tages=True):
     return KOPF + "\n".join(zeile(*z, tages=tages) for z in zeilen) + "\n"
 
 
+# Tagesverzeichnis nach Firmen (company.*.idx), Kopf wie bei der SEC über zwei Zeilen umbrochen
+KOPF_FIRMA = ("Description:           Daily Index of EDGAR Dissemination Feed by Company Name\n"
+              "Last Data Received:    Dec 7, 2026\n\n\n"
+              f"{'Company Name':<62}Form Type   CIK\n      Date Filed  File Name\n" + "-" * 141 + "\n")
+
+
+def verzeichnis_firma(zeilen):
+    """Dieselben Zeilen wie verzeichnis(), nach Firma sortiert, Firma vorn."""
+    z = sorted(zeilen, key=lambda x: (x[1], x[0]))
+    return KOPF_FIRMA + "\n".join(
+        f"{firma:<62}{form:<17}{cik:<12}{datum.replace('-', ''):<12}edgar/data/{cik}/0000000000-26-000001.txt"
+        for form, firma, cik, datum in z) + "\n"
+
+
+# So beantwortet die SEC unter /Archives eine Datei, die es nicht gibt (gesehen am 11.12.2026)
+FEHLT = (b'<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message>'
+         b'<RequestId>X</RequestId><HostId>Y</HostId></Error>')
+
+
 KARTE = {"fields": ["cik", "name", "ticker", "exchange"],
          "data": [[222, "ABC CORP", "ABC", "Nasdaq"], [222, "ABC CORP", "ABCW", "Nasdaq"],
                   [444, "BERK", "BRK.B", "NYSE"], [555, "OTC CO", "OTCC", "OTC"], [111, "OLD CO", "OLD", "NYSE"],
@@ -92,7 +111,7 @@ class Netz:
                 return Antwort(200, gzip.compress(self.quartale[url].encode("latin-1")))
             if url in self.tage:
                 return Antwort(200, self.tage[url].encode("latin-1"))
-            return Antwort(404)
+            return Antwort(403, FEHLT) if url.startswith(sb.SEC) else Antwort(404)
         assert url.startswith("https://api.tiingo.com/tiingo/daily/") and url.endswith("/prices")
         assert headers["Authorization"] == f"Token {TOKEN}"
         tic = url.split("/daily/")[1].split("/")[0]
@@ -676,6 +695,97 @@ def test_sec_feiertag_wird_uebersprungen_und_fehler_gemeldet():
     lauf = w2.lauf(ny("2026-12-07", "10:00"))
     assert any(e["event"] == "SEC nicht lesbar" for e in lauf.log) and "SEC nicht lesbar seit" in sb.status(w2.st)
     assert not any(e["event"] == "SEC nicht lesbar" for e in w2.lauf(ny("2026-12-07", "10:15")).log)
+
+
+def test_verzeichnis_nach_firmen_gibt_dieselben_meldungen_wie_nach_form():
+    zeilen = [("NT 10-K", "ZETA FUND, L.P.", 1804011, "2026-12-07"), ("NT 10-Q", "ABC CORP", 222, "2026-12-07"),
+              ("NT 10-Q/A", "ABC CORP", 222, "2026-12-07"), ("10-Q", "IRGENDWER", 5, "2026-12-07"),
+              ("NT 10-Q", "A" * 61, 77, "2026-12-07"), ("NT 10-K", "ABC CORP", 222, "2026-12-07"),
+              ("NT N-CEN", "FONDS", 3, "2026-12-07"), ("SC 13D", "13D HOLDING", 9, "2026-12-07")]
+    nach_form = sorted(zeilen, key=lambda x: (x[0], x[1]))
+    a = sb.meldungen_aus(verzeichnis(nach_form))
+    b = sb.meldungen_aus_firmen(verzeichnis_firma(zeilen))
+    assert a == b and len(a) == 4 and [m["form"] for m in a] == ["NT 10-K", "NT 10-K", "NT 10-Q", "NT 10-Q"]
+    assert sb.zaehlen(a, {}) == sb.zaehlen(b, {})          # gleiche Reihenfolge, also auch gleiche 90-Tage-Regel
+    assert sb.url_tag("2026-12-07", "company").endswith("/daily-index/2026/QTR4/company.20261207.idx")
+
+
+def test_fehlt_das_verzeichnis_nach_form_liest_er_das_nach_firmen():
+    """Ab 07.12.2026 gab es bei der SEC nur noch company.*.idx. Der Bot las bis zum 11.12. nichts mehr."""
+    w = Welt()
+    tag = w.netz.tage.pop(sb.url_tag("2026-12-07"))
+    zeilen = [("NT 10-Q", "ABC CORP", 222, "2026-12-07"), ("NT 10-K", "OLD CO", 111, "2026-12-07")]
+    assert "ABC CORP" in tag
+    w.netz.tage[sb.url_tag("2026-12-07", "company")] = verzeichnis_firma(zeilen)
+    w.lauf(ny("2026-12-07", "10:00"))
+    lauf = w.lauf(ny("2026-12-07", "21:00"))
+    gelesen = [e for e in lauf.log if e["event"] == "Tagesverzeichnis gelesen"]
+    assert gelesen and gelesen[0]["datei"] == "company.idx" and gelesen[0]["mit_kuerzel"] == ["ABC"]
+    assert w.st["sec"]["gesehen_bis"] == "2026-12-07" and "fehler" not in w.st["sec"]
+    assert [k["id"] for k in w.st["kandidaten"]] == ["ABC 2026-12-07"]
+    w.lauf(ny("2026-12-08", "09:31"))
+    assert [(c[2]["epic"], c[2]["direction"]) for c in w.konto.posts()] == [("ABC", "SELL"), ("US500", "BUY")]
+
+
+def test_fehlende_datei_ist_kein_fehler_eine_sperre_schon():
+    w = Welt()
+    tag = w.netz.tage.pop(sb.url_tag("2026-12-07"))
+    w.lauf(ny("2026-12-07", "10:00"))
+    assert all(e["event"] != "SEC nicht lesbar" for e in w.lauf(ny("2026-12-07", "20:05")).log)   # noch nicht da
+    assert "fehler" not in w.st["sec"] and w.st["sec"]["gesehen_bis"] == "2026-12-04"
+    w.netz.tage[sb.url_tag("2026-12-07")] = tag                                # um 22:02 New York da
+    w.lauf(ny("2026-12-07", "22:15"))
+    assert w.st["sec"]["gesehen_bis"] == "2026-12-07" and w.st["kandidaten"][0]["ticker"] == "ABC"
+    sperre = Welt()
+    alt = sperre.netz.__call__
+
+    def gesperrt(url, **kw):
+        if url.startswith(sb.SEC + "/daily-index/"):
+            return Antwort(403, b"<html>Your Request Originates from an Undeclared Automated Tool</html>")
+        return alt(url, **kw)
+    sperre.netz = gesperrt
+    sperre.lauf(ny("2026-12-07", "10:00"))
+    lauf = sperre.lauf(ny("2026-12-07", "21:00"))
+    assert [e["fehler"] for e in lauf.log if e["event"] == "SEC nicht lesbar"] == ["SEC form.20261207.idx -> 403"]
+
+
+def test_alarm_wenn_die_sec_zu_lange_nicht_lesbar_ist_oder_tage_fehlen(monkeypatch):
+    w = Welt()
+    w.lauf(ny("2026-12-07", "10:00"))
+    w.netz.sec_status = 403
+    w.lauf(ny("2026-12-07", "21:00"))
+    assert "alarm" not in w.st and w.st["sec"]["fehler"]["seit"].startswith("2026-12-08T02")
+    lauf = w.lauf(ny("2026-12-09", "10:00"))                  # 26 Std. vorbei
+    assert w.st["alarm"].startswith("SEC seit 2026-12-08T02") and sb.status(w.st).startswith("Alarm: SEC seit")
+    assert [e["event"] for e in lauf.log].count("Alarm") == 1
+    assert "Alarm" not in [e["event"] for e in w.lauf(ny("2026-12-09", "10:15")).log]     # nur einmal ins Log
+    w.netz.sec_status = 200
+    lauf = w.lauf(ny("2026-12-09", "21:00"))
+    assert "alarm" not in w.st and "Alarm vorbei" in [e["event"] for e in lauf.log]
+    assert w.st["sec"]["gesehen_bis"] == "2026-12-07"          # 08.12. und 09.12. gibt es im Test nicht
+    # Ohne Fehler, aber ohne Dateien: ab 3 ungelesenen Handelstagen vor heute
+    stumm = Welt()
+    stumm.lauf(ny("2026-12-07", "10:00"))
+    stumm.netz.tage.clear()
+    stumm.lauf(ny("2026-12-10", "10:00"))                     # 07., 08., 09. fehlen
+    assert stumm.st["alarm"].startswith("Tagesverzeichnis der SEC seit 2026-12-04 nicht gelesen (3 Handelstage)")
+    vorher = Welt()
+    vorher.lauf(ny("2026-12-07", "10:00"))
+    vorher.netz.tage.clear()
+    vorher.lauf(ny("2026-12-09", "23:00"))                    # 07. und 08. fehlen: noch kein Alarm
+    assert "alarm" not in vorher.st
+
+
+def test_main_endet_mit_fehler_bei_alarm(monkeypatch, capsys):
+    class FakeLauf:
+        log, fertige, ereignisse, blick = [], [], [], {}
+        st = {"alarm": "SEC seit 2026-12-08T01:02 UTC nicht lesbar", "sec": {}}
+    monkeypatch.setattr(sb, "run", lambda *a, **k: FakeLauf())
+    monkeypatch.delenv("TIINGO_TOKEN", raising=False)
+    assert sb.main(["--dry-run"]) == 1
+    FakeLauf.st = {"sec": {}}
+    assert sb.main(["--dry-run"]) == 0
+    assert "Alarm: SEC seit" in capsys.readouterr().err
 
 
 def test_kuerzel_liste_fehlt_dann_bleibt_der_tag_ungelesen():

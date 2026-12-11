@@ -1,6 +1,6 @@
 # Kombinierer, Stand 2026-12-11
 
-Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +165 € nach 191 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 70 davon genommen und +32 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 60 Trades und −24 € gewesen.
+Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +164 € nach 192 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 71 davon genommen und +31 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 60 Trades und −24 € gewesen.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Nur Demokonten, nur Auskunft, kein Bot liest diese Datei.
 
@@ -8,13 +8,13 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 191 von 191 | – | +165 € | −344 € | +82 € (8,2 %) | – |
-| Regeln eines echten Kontos | 70 von 191 | schon genug offen 36, Markt schon belegt 83, Tagesstopp 2 | +32 € | −87 € | +16 € (1,6 %) | – |
-| weitere Kontoregeln (nur Vergleich) | 106 von 191 | Markt schon belegt 75, Tagesstopp 10 | −142 € | −216 € | −71 € (−7,1 %) | – |
-| Kontoregeln mit Margin-Ampel 30 % | 60 von 191 | schon genug offen 21, Markt schon belegt 90, zu wenig Margin frei 15, Margin unbekannt 1, Tagesstopp 4 | −24 € | −149 € | −12 € (−1,2 %) | 284 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 62 von 191 | schon genug offen 21, Markt schon belegt 90, zu wenig Margin frei 13, Margin unbekannt 1, Tagesstopp 4 | −18 € | −146 € | −9 € (−0,9 %) | 479 € |
+| ohne Grenzen | 192 von 192 | – | +164 € | −344 € | +82 € (8,2 %) | – |
+| Regeln eines echten Kontos | 71 von 192 | schon genug offen 36, Markt schon belegt 83, Tagesstopp 2 | +31 € | −87 € | +15 € (1,5 %) | – |
+| weitere Kontoregeln (nur Vergleich) | 106 von 192 | Gesamtbremse 1, Markt schon belegt 75, Tagesstopp 10 | −142 € | −216 € | −71 € (−7,1 %) | – |
+| Kontoregeln mit Margin-Ampel 30 % | 60 von 192 | schon genug offen 21, Markt schon belegt 90, zu wenig Margin frei 16, Margin unbekannt 1, Tagesstopp 4 | −24 € | −149 € | −12 € (−1,2 %) | 284 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 62 von 192 | schon genug offen 21, Markt schon belegt 90, zu wenig Margin frei 14, Margin unbekannt 1, Tagesstopp 4 | −18 € | −146 € | −9 € (−0,9 %) | 479 € |
 
-Bei 5 von 191 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
+Bei 5 von 192 Trades fehlt der Stop-Abstand im Journal, ihre Margin ist der Median desselben Bots oder Marktes.
 
 ## Kern-Kombi
 

@@ -14,7 +14,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 8 | Vortag EUR/USD 1 x ATR (Mess-Bot) (Standby) | messung | 3 | -3,00 | 0,00 | -22,11 | – | Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg |
 | 9 | Vortag EUR/USD (Standby) | behalten | 3 | -3,08 | 0,00 | -12,13 | 7,3 Trades, +2,33 R | 3 von 100 Demo-Trades, 37 von 61 Tagen |
 | 10 | Vortag GBP/USD (Standby) | behalten | 4 | -4,04 | 0,00 | -13,77 | 7,1 Trades, +0,90 R | 4 von 100 Demo-Trades, 37 von 61 Tagen |
-| 11 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 25 | -5,23 | 0,60 | +0,00 | – | Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6 |
+| 11 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6 |
 | 12 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
 

@@ -20,17 +20,17 @@
      "stop": 3773.2,
      "ziel": 3644.58,
      "ziel_orig": 3644.58,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
+     "offen": false,
+     "exit": 3644.56,
+     "grund": "ziel",
+     "closed_utc": "2026-12-11T03:01:49"
     },
     {
      "dealId": "00000000-7a02-3028-049c-70210015549e",
      "size": 0.05,
      "entry": 3708.9,
      "ziel_nr": 2,
-     "stop": 3773.21,
+     "stop": 3708.9,
      "ziel": null,
      "ziel_orig": null,
      "offen": true,
@@ -39,8 +39,8 @@
      "closed_utc": null
     }
    ],
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-11T03:01:49",
    "box_ende": null
   },
   {
@@ -87,6 +87,6 @@
  ],
  "summe_r": 7.617,
  "trades": 32,
- "stand": "2026-12-11T02:46:44",
+ "stand": "2026-12-11T03:01:49",
  "letzte_kerze": "2026-12-11 02:15:00"
 }

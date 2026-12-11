@@ -27,6 +27,7 @@
   "2026-12-09 15:00:00",
   "2026-12-09 19:45:00",
   "2026-12-09 20:45:00",
+  "2026-12-10 19:00:00",
   "2026-12-11 02:15:00"
  ],
  "trades": [
@@ -714,30 +715,37 @@
    "closed_utc": "2026-12-11T08:00:00",
    "r": -1.0,
    "schatten": true
-  }
- ],
- "offen": [
+  },
   {
-   "signal": "2026-12-10 19:00:00",
-   "einstieg_zeit": "2026-12-10 19:00:00",
-   "richtung": -1,
+   "bot": "gold-grossbox-weiter125",
+   "id": "2026-12-10T19:00:00",
    "art": "a",
-   "einstieg": 3713.46,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "signal": "2026-12-10 19:00:00",
+   "opened_utc": "2026-12-10T19:00:00",
+   "entry": 3713.46,
    "stop": 3788.44,
    "tp1": 3638.48,
-   "tp2": null,
-   "tp3": null,
-   "r_usd": 74.98,
-   "teile": [],
-   "ergebnis_r": 0.17,
-   "grund": "offen",
-   "ende": null,
-   "offen": true
+   "dist": 74.98,
+   "teile": [
+    {
+     "grund": "neue_box",
+     "px": 3700.44,
+     "zeit": "2026-12-11 08:00:00",
+     "anteil": 1.0
+    }
+   ],
+   "grund": "neue_box",
+   "closed_utc": "2026-12-11T08:00:00",
+   "r": 0.171,
+   "schatten": true
   }
  ],
- "letzte_kerze": "2026-12-11 07:45:00",
- "stand": "2026-12-11T08:11:33+00:00",
- "summe_r": -5.229,
+ "offen": [],
+ "letzte_kerze": "2026-12-11 08:45:00",
+ "stand": "2026-12-11T09:11:31+00:00",
+ "summe_r": -5.058,
  "zwilling": {
   "status": "frueh_ende",
   "text": "Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6",
@@ -752,5 +760,5 @@
    "summe_r": 3.86
   }
  },
- "neue_trades": true
+ "neue_trades": false
 }

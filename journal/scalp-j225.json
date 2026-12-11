@@ -4,21 +4,21 @@
  "epic": "J225",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-11T05:38:39",
+ "stand": "2026-12-11T06:03:45",
  "start": "2026-11-10T12:43:38",
  "regel": "30 Min. vor Schluss (15:00 Uhr Tokio) gegen die Bewegung seit dem Vortagsschluss, ohne Stop, raus um 15:30 Uhr Tokio. Nur wenn der Kurs auf der Seite des Wochen-Opens liegt (Long darüber, Short darunter). Kleinste Größe.",
  "vorab": "suche/VORAB_scalping_opens.yaml",
  "test": "PF 1,53, 174 Trades in 2 Jahren (1,7 je Woche), Kontrolle 2022-24 nur 0,69, schlägt 100 % der Zufallsläufe",
  "offen": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-10T06:03:42",
-  "tag": "2026-12-10",
-  "action": "open",
-  "why": "Signal",
+  "zeit": "2026-12-11T06:03:45",
+  "tag": "2026-12-11",
+  "action": "none",
+  "why": "Filter: Kurs 57757.5 nicht auf der Long-Seite des woche-Opens 60135.5",
   "opens": {
    "woche": 60135.5
   },
-  "kurs_filter": 59937.5
+  "kurs_filter": 57757.5
  },
  "zusammenfassung": {
   "trades": 8,

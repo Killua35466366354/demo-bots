@@ -59,14 +59,21 @@ def test_report_ranks_live_bots_and_kombi_only_holds_kept_strategies():
     assert set(v["kombi"]["mitglieder"]) | {d["id"] for d in v["kombi"]["draussen"]} <= set(aus["behalten"])
     assert v["regel_aufstieg"] == "festgelegt"
     assert all(b["aufstieg"]["status"] in ("sammelt", "nicht_reif", "reif") for b in v["rangliste"]
-               if b["aktiv"] and b["gruppe"] != "messung")
+               if b["aktiv"] and b["gruppe"] not in ("messung", "zwilling"))
+    # Zwillinge haben ihren eigenen Stand nach suche/VORAB_zwilling.yaml (suche/zwilling.stand), auch wenn sie nach der
+    # Regel früh enden. So endete der Groß-Box-Zwilling am 11.12.2026 nach 25 Trades (Gewinnfaktor unter 0,6).
+    zw_status = ("sammelt", "frist", "reif", "frueh_ende", "nicht_besser", "beendet", "keine_regel")
+    for b in v["rangliste"]:
+        if b["gruppe"] == "zwilling":
+            assert b["aufstieg"]["status"] in zw_status
+            assert b["aktiv"] or b["aufstieg"]["status"] == "beendet"       # nur mit ende_utc nicht mehr aktiv
     # Mess-Zeile "Gold nur Long" (suche/VORAB_messbots.yaml): nur C-Trades, nie ein Aufstieg, nie in der Kombi
     gl = next(b for b in v["rangliste"] if b["id"] == vg.GOLD_LONG)
     g = next(b for b in v["rangliste"] if b["id"] == vg.GOLD)
     assert gl["gruppe"] == "messung" and gl["aufstieg"]["status"] == "messung" and gl["ist"]["trades"] <= g["ist"]["trades"]
     assert vg.GOLD_LONG not in v["kombi"]["mitglieder"]
     assert vg.GOLD_START == "2026-11-03T09:05:00"               # fürs Urteil zählt nur die jetzige Regel (1-ATR-Stop)
-    assert all(b["aufstieg"] is None for b in v["rangliste"] if not b["aktiv"])
+    assert all(b["aufstieg"] is None for b in v["rangliste"] if not b["aktiv"] and b["gruppe"] != "zwilling")
     assert "| # | Strategie |" in vg.text(v) and v["tag"] == "2026-11-07"
 
 

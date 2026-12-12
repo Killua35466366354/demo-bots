@@ -313,7 +313,30 @@ def test_vortag_gbpjpy_ist_seit_dem_22_11_beendet_und_gibt_sein_konto_frei():
     assert ev and kont["uebergaben"][-1]["von"] == "r6-vortag-gbpjpy" and kont["uebergaben"][-1]["an"] is None
     assert "r6-vortag-gbpjpy" not in kont["zuordnung"] and kont["zuordnung"]["krypto-bollinger"] == "111111110003"
     assert kont["frei"] == ["111111110003"]
-    assert rb.ende_fuer("r6-vortag-gbpusd", {}) is None and rb.ende_fuer("r6-vortag-eurusd", {}) is None
+    # Vortag GBP/USD und EUR/USD sind seit dem 12.12.2026 auch beendet (eigener Test unten), London läuft weiter.
+    assert rb.ende_fuer("r6-london-gbpusd", {}) is None
+
+
+def test_vortag_eurusd_gbpusd_und_mess_bot_sind_seit_dem_12_12_beendet():
+    """Kirons Wort vom 12.12.2026 08:50 UTC (Karte, Wahl "Beenden"): Vortag EUR/USD, Vortag GBP/USD und der Mess-Bot
+    Vortag EUR/USD 1-ATR öffnen nichts Neues und haben keinen Nachfolger. Ihre Konten gehen unter frei, die Mitnutzer
+    handeln dort weiter, und die Prüfung vergibt sie nie (suche/mitnutzer.py)."""
+    from suche import demo_pruefung as dp
+    drei = ("r6-vortag-eurusd", "r6-vortag-gbpusd", "r6-vortag-eurusd-1atr")
+    for bot_id in drei:
+        e = rb.ende_fuer(bot_id, {})
+        assert e is not None and e["an"] is None and e["seit"] == "2026-12-12", bot_id
+        assert dp.kirons_wort(e["grund"]) and "12.12.2026" in e["grund"] and "12.12.2026" in e["status"], bot_id
+        assert dp._r6_beendet()[bot_id] == {"an": None}
+        assert bot_id in {b.bot_id for b in rb.BOTS}, f"{bot_id}: der Lauf muss ihn kennen, um ihn zu Ende zu führen"
+    kont = {"zuordnung": {"r6-vortag-eurusd": "111111110004", "gold-ausbruch4h": "111111110004"}}
+    ev = rb.uebergabe(kont, "r6-vortag-eurusd", None, [{"accountId": "111111110004", "accountName": "Account 4",
+                                                        "balance": {"balance": 994.0}}], "2026-12-12T10:00:00")
+    assert ev and kont["uebergaben"][-1]["von"] == "r6-vortag-eurusd" and kont["uebergaben"][-1]["an"] is None
+    assert "r6-vortag-eurusd" not in kont["zuordnung"] and kont["zuordnung"]["gold-ausbruch4h"] == "111111110004"
+    assert kont["frei"] == ["111111110004"]
+    # Andere Runde-6-Bots bleiben, wie sie sind
+    assert rb.ende_fuer("r6-london-gbpusd", {}) is None and rb.ende_fuer("r6-noise-usdjpy", {}) is None
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -359,8 +382,19 @@ def test_mess_bot_stop_ist_1_atr_bei_bot_und_zwilling():
     assert abs(z1["trades"][0]["stop_abst"] - 2 * z0["trades"][0]["stop_abst"]) < 1e-9
 
 
+NEU_BEENDET_12_12 = ("r6-vortag-eurusd", "r6-vortag-gbpusd", "r6-vortag-eurusd-1atr")
+
+
+def vor_dem_12_12(monkeypatch):
+    """Diese Tests spielen Läufe vor dem 12.12.2026 nach, als Vortag EUR/USD, GBP/USD und der Mess-Bot noch handelten
+    (seit Kirons Wort vom 12.12.2026 stehen sie in BEENDET). Sie prüfen den Ablauf mit Konto, Übergabe und Standby,
+    nicht die Liste BEENDET. Die hat ihren eigenen Test."""
+    monkeypatch.setattr(rb, "BEENDET", {k: v for k, v in rb.BEENDET.items() if k not in NEU_BEENDET_12_12})
+
+
 def test_zwilling_eurusd_gbpusd_schatten_bis_zum_konto(monkeypatch):
     """Ohne Konto bleiben EUR/USD und GBP/USD Schatten wie bisher; mit Konto vergleicht der Zwilling mit dem Bot."""
+    vor_dem_12_12(monkeypatch)
     monkeypatch.setattr(rb, "kerzen", lambda *a, **k: (pd.DataFrame(), pd.Series(dtype=float)))
     monkeypatch.setattr(rb, "kerzen_zeitraum", lambda *a, **k: (pd.DataFrame(), pd.Series(dtype=float)))
     monkeypatch.setattr(rb, "tageswerte", lambda *a, **k: {"schwankung": 0.5})
@@ -770,6 +804,7 @@ def test_ohne_konto_wartet_der_bot_und_handelt_nirgends(monkeypatch):
 
 
 def test_vortag_eurusd_handelt_auf_dem_zugeordneten_konto(monkeypatch):
+    vor_dem_12_12(monkeypatch)
     ohne_zwilling(monkeypatch)
     fb = FakeBroker(namen={HAUPT: "Account", ANDERER: "Account 1", "3678": "Account 6"})
     f = 1.08 / 150.0                                    # dieselben Kerzen, auf EUR/USD-Kurse umgerechnet
@@ -801,6 +836,7 @@ def gbp_kerzen(c, e, r, n, t):
 def test_beendeter_vortag_bot_loescht_orders_und_gibt_sein_konto_weiter(monkeypatch):
     """Vortag USD/JPY ist beendet (Vergleich 2025 bis heute nicht bestanden). Liegende Stop-Orders löscht er, legt keine
     neuen und gibt sein leeres Konto im selben Lauf an Vortag GBP/USD; der handelt dort sofort."""
+    vor_dem_12_12(monkeypatch)
     ohne_zwilling(monkeypatch)
     fb = FakeBroker(namen={HAUPT: "Account", ANDERER: "Account 1", GB: "Vortag USDJPY"})
     fb.wo[GB] = [{"dealId": "W1", "epic": "USDJPY", "direction": "BUY", "orderLevel": 150.51},
@@ -886,6 +922,7 @@ def test_vortag_stop_rueckt_auf_den_mindestabstand_des_brokers(monkeypatch):
 
 def test_beendeter_vortag_bot_fuehrt_offene_position_zu_ende(monkeypatch):
     """Mit offener Position bleibt das Konto beim alten Bot, bis sie zu ist (hier um 16:46 New York); dann geht es weiter."""
+    vor_dem_12_12(monkeypatch)
     ohne_zwilling(monkeypatch)
     fb = FakeBroker(namen={HAUPT: "Account", ANDERER: "Account 1", GB: "Vortag USDJPY"})
     fb.pos[GB] = [{"market": {"epic": "USDJPY"}, "position": {"dealId": "POS1", "direction": "BUY", "size": 1000,
@@ -1041,6 +1078,7 @@ def standby_liste(monkeypatch, tmp_path, *bots):
 
 
 def test_vortag_bot_im_standby_loescht_liegende_orders_legt_keine_neuen_und_behaelt_sein_konto(monkeypatch, tmp_path):
+    vor_dem_12_12(monkeypatch)
     ohne_zwilling(monkeypatch)
     standby_liste(monkeypatch, tmp_path, "r6-vortag-eurusd")
     fb = FakeBroker(namen={HAUPT: "Account", "3678": "Account 4"})
@@ -1072,6 +1110,7 @@ def test_vortag_bot_im_standby_loescht_liegende_orders_legt_keine_neuen_und_beha
 
 
 def test_vortag_bot_im_standby_fuehrt_offene_position_nach_seinen_regeln_zu_ende(monkeypatch, tmp_path):
+    vor_dem_12_12(monkeypatch)
     ohne_zwilling(monkeypatch)
     standby_liste(monkeypatch, tmp_path, "r6-vortag-gbpusd")
     fb = FakeBroker(namen={HAUPT: "Account", GB: "Vortag USDJPY"})

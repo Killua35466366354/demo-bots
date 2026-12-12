@@ -103,6 +103,8 @@ auswerten.
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
   versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
   Bot auf Daten geprüft ist. Kein Programm nimmt einen Bot von selbst heraus.
+- Vortag EUR/USD, Vortag GBP/USD und der Mess-Bot 1-ATR sind seit dem 12.12.2026 beendet (Kirons Wahl "Beenden", `BEENDET`
+  in `suche/r6_bots.py` geht vor dem Standby). Ihre Einträge in `suche/standby.yaml` bleiben als Beleg vom 03.12.2026.
 
 ## Die Bots einzeln
 

@@ -17,8 +17,12 @@ Gruppen (Stand 11.11.2026, 20 Bots):
   ein offener Trade läuft nach seinen Regeln zu Ende. In der festen Gruppe aller Bots zählen seine Trades weiter.
   `pine-k5` ist ein Hand-Bot (`suche/VORAB_aufstieg_regel.yaml`, Kirons Wort vom 10.12.2026): Kiron macht den Ausstieg
   selbst. Er steigt nur allein auf, mit allen Trades, und zählt im strengeren Teil von Gruppe und Kombi nicht mit.
-  Dazu rechnet der Schatten-Zwilling `gold-grossbox-weiter125` mit (Groß-Box mit 1,25-fachem Stop, keine Order,
-  `gold/grossbox_zwilling.py`, `suche/VORAB_gold_grossbox_weiter125.yaml`, Kirons Wahl vom 19.11.2026).
+  Bis zum 11.12.2026 rechnete der Schatten-Zwilling `gold-grossbox-weiter125` mit (Groß-Box mit 1,25-fachem Stop,
+  keine Order, `gold/grossbox_zwilling.py`, `suche/VORAB_gold_grossbox_weiter125.yaml`, Kirons Wahl vom 19.11.2026).
+  Er endete früh nach `suche/VORAB_zwilling.yaml` (Gewinnfaktor 0,60 nach 25 Trades, `suche/zwillinge.yaml`).
+  Ab dem 13.12.2026 wird auf den Trades von Groß-Box und `gold-zonen` nur gezählt, ob die Unruhe-Sperre sie verboten
+  hätte (`suche/VORAB_unruhe_gold_vorwaerts.yaml`, Kirons "ja" vom 12.12.2026). Kein Bot ändert sich, erster Blick
+  frühestens am 05.07.2027.
 - **Scalper** (Test durchgefallen, läuft auf Kirons Wunsch): Nasdaq, DAX, Nikkei.
 - **Seit 19.11.2026:** `welt-ausbruch4h`, der 4-Std.-Ausbruch auf DAX, FTSE und Nikkei (Kandidat, Kirons Wahl).
 - **Seit 20.11.2026:** `krypto-bollinger`, Bollinger und RSI auf Bitcoin und Ether umgedreht (Test durchgefallen,

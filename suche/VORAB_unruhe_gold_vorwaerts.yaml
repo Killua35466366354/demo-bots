@@ -1,0 +1,116 @@
+# Unruhe-Sperre auf den beiden Gold-Bots, nur gezählt nach vorn. Vorab festgelegt am 12.12.2026, bevor ein Trade ab dem
+# Start nach Unruhe geteilt wurde (der erste mögliche Trade kommt mit der Öffnung am Sonntag, 13.12.2026, 23:00 UTC).
+# Nur Zählung auf dem Papier, kein Bot, kein Konto, keine Order, keine Regeländerung. Diese Datei wird nie geändert.
+# Eine neue Regel bekommt eine neue Datei. Siegel in journal/strategie-suche-protokoll.md
+# ("VORAB_unruhe_gold_vorwaerts sha256 ...").
+#
+# Anlass: Kiron am 11.12.2026 13:07 UTC im Bot-Rat-Thread: schlechte Monate erklären, vorher erkennen und herausnehmen,
+# Filter auf alle Strategien legen, bei laufenden Bots verbessern. Die versiegelte Unruhe-Sperre über 65 Paare ist
+# durchgefallen (Projektordner bot-rat/2026-12-11-unruhe/, VORAB_unruhe sha256 a7165b47..., T -0,0055, p 0,43). Auf
+# Gold war sie vor jenem Siegel angesehen worden und sah gut aus. Darum die Frage an Kiron am 11.12.2026: "Soll ich die
+# Unruhe-Sperre für die beiden Gold-Bots als Zählung nach vorn vorbereiten?" Kirons Antwort am 12.12.2026 08:51 UTC
+# im Bot-Rat-Thread: "ja".
+#
+# Vorher bekannt, darum ehrlich genannt (bot-rat/2026-12-11-unruhe/ergebnis.json, Abschnitt auskunft.gesehen, nur
+# Rückblick, nichts davon zählt hier): Groß-Box auf Gold 2024 bis 2026 1.385 Trades, 556 gesperrt, Summe +91,2 R ohne
+# und +88,6 R mit Sperre, Minus-Monate 17 statt 10, m -0,061. 2015 bis 2023 m -0,130. Gold-Zonen 2024 bis 2026 183
+# Trades, 76 gesperrt, +34,2 R ohne und +53,8 R mit Sperre, Minus-Monate 17 statt 13, m -0,446. 2015 bis 2023 m -0,137.
+# Die Grenze 1,25 wurde nach dem Ansehen gewählt. Die Live-Trades vor dem Start (34 Groß-Box, 8 Gold-Zonen bis
+# 12.12.2026) wurden nicht nach Unruhe geteilt und zählen nie. Angesehen wurden vor dem Siegel nur Kurse, keine
+# Trade-Ergebnisse: die Datenprüfung unten und die Werte von q bis 11.12.2026 (seit dem 02.12. über 1,25).
+
+format: 1
+unruhe_gold_vorwaerts:
+  bots: [gold-grossbox, gold-zonen]          # die laufenden Originale, kein Zwilling, kein Kopierer
+  start: "2026-12-13T00:00:00Z"              # zählt jeder Trade mit Einstieg (opened_utc) ab hier
+
+  daten:
+    trades: >-
+      journal/gold-grossbox/trades.jsonl und journal/gold-zonen/trades.jsonl im Stand des Blicks (Git-Geschichte von
+      main, erster Elternteil, letzter Commit vor dem Zeitpunkt des Blicks). Je Trade opened_utc (Einstieg in UTC),
+      closed_utc, r (Ergebnis in R, wie der Bot es bucht) und pnl_eur (nur Auskunft). Spätere Korrekturen zählen nicht.
+    kurse_bis_30_10_2026: >-
+      Tages-Tabelle im Projektordner bot-rat/unruhe-gold-vorwaerts/tage_histdata.csv (732 Handelstage 02.01.2024 bis
+      30.10.2026), gebaut mit "python -m suche.unruhe_gold_vorwaerts --tage-histdata" aus
+      strategie-suche/daten/XAUUSD_1min_utc.csv.gz (1-Min.-Bid-Kerzen, echtes UTC).
+    tages_tabelle_sha256: ec9bccc23debbced85611092c3346ee957725837432ccae66e2521ceae34dd34
+    quelle_sha256: 04a2c7f9a4a21c4937b61a198e90f985ff327a58b7df026628c98971ff165574
+    kurse_ab_02_11_2026: >-
+      Stundenkerzen GOLD (Bid, Capital.com-Demokonto) aus den Fassungen von journal/gold-chart.json bis zum Stand des
+      Blicks, je Kalendertag (UTC) die letzte Fassung. Die letzte Kerze jeder Fassung kann noch laufen und zählt nie.
+      Steht eine Kerze in mehreren Fassungen, gilt die neueste. Ein Handelstag zählt mit mindestens 12 Stundenkerzen,
+      sonst fehlt er. Fassungen mit anderem Markt, anderer Zeitebene, anderem Preis oder anderen Spalten zählen nicht.
+      Schreibt der Gold-Bot die Datei nicht mehr, fehlen die Tage. Eine andere Quelle braucht eine neue versiegelte
+      Datei, bevor ein Tag aus ihr in ein Urteil eingeht.
+    handelstag: >-
+      Datum der Uhrzeit in New York plus 7 Stunden. Der Tag beginnt also um 17:00 New York, wie die Spalte tag im
+      versiegelten Lauf VORAB_unruhe.
+    datenpruefung_vor_dem_siegel: >-
+      Auf den 23 Handelstagen 07.10. bis 06.11.2026, für die es beide Quellen gibt, ist die Spanne aus den
+      Capital-Stundenkerzen im Median 1,0004-mal die Spanne aus den 1-Min.-Kerzen, Korrelation 0,996. Von 02.11. bis
+      11.12.2026 fehlt in journal/gold-chart.json kein Werktag. Dafür wurde kein Trade angesehen.
+
+  mass: >-
+    Wie im versiegelten Lauf bot-rat/2026-12-11-unruhe/unruhe.py. Je Handelstag die Spanne (Hoch minus Tief) geteilt
+    durch den Schluss, Tage mit Hoch gleich Tief fallen weg. q = Mittel der Spanne über die 10 Handelstage vor dem
+    Kalendertag des Einstiegs (UTC) geteilt durch den Median der Spanne über die 250 Handelstage davor (mindestens
+    120). Der Tag des Einstiegs selbst geht nie ein. Neu ist nur ein Schutz gegen fehlende Kurse: Liegt der letzte
+    Handelstag mit q mehr als 5 Kalendertage vor dem Tag des Einstiegs, hat der Trade kein q.
+  sperre: "Ein Trade gilt als gesperrt, wenn q über 1,25 liegt. Trades ohne q gelten als behalten und werden gezählt."
+
+  zaehlen: >-
+    Es zählen die Trades beider Bots mit Einstieg ab dem Start und vor dem Ende des Fensters, die im Stand des Blicks
+    geschlossen sind und ein r haben. Ein Trade, der dann noch offen ist, zählt nicht. Nicht zählen Hand-Ausstiege wie
+    in suche/VORAB_aufstieg_regel.yaml: Ein Trade endet von Hand, wenn sein Grund oder der Grund eines seiner Teile die
+    Quelle USER nennt (die beiden Bots schreiben dann "beim Broker (USER)") oder "von Hand geschlossen" sagt. Beide
+    Bots schließen über die Schnittstelle nur mit eigenem Grund (stop, ziel, einstand, neue_box).
+
+  messung:
+    kennzahl: >-
+      S = Summe R aller gesperrten Trades beider Bots. Die Sperre hilft, wenn S unter 0 liegt (ohne die gesperrten
+      Trades wäre die Summe höher) und kleiner ist als bei einer zufälligen Sperre gleicher Größe.
+    zufall: >-
+      10.000 Läufe, Saat 20261213, numpy default_rng, Bots nach Namen sortiert. Je Lauf werden in jedem Bot genauso
+      viele seiner zählenden Trades zufällig als gesperrt gezogen (choice ohne Zurücklegen), Summe über beide Bots.
+      p = (1 + Zahl der Läufe mit Summe kleiner oder gleich S) geteilt durch 10.001.
+
+  urteil:
+    eine_regel: "Eine Regel, eine Grenze, kein Holm. Zwei Blicke auf dieselbe Regel, darum gilt bei jedem Blick p höchstens 0,025."
+    bestanden: >-
+      Alle drei. (1) S unter 0. (2) p höchstens 0,025. (3) Mindestens 30 gesperrte und 30 behaltene Trades. Haben mehr
+      als 10 Prozent der Trades kein q, gibt es bei diesem Blick kein Urteil (Kurse fehlen).
+    erster_blick: >-
+      Trades mit Einstieg vom 13.12.2026 bis 30.06.2027, Stand des Blicks letzter Commit vor dem 05.07.2027 00:00 UTC,
+      Rechnung frühestens am 05.07.2027.
+    zweiter_blick: >-
+      Nur wenn der erste Blick nicht bestanden hat und sein p höchstens 0,20 ist oder er kein Urteil hatte (zu wenig
+      Trades, Kurse fehlen). Dieselbe Regel zählt unverändert weiter: Trades mit Einstieg vom 13.12.2026 bis
+      31.12.2027, Stand vor dem 05.01.2028 00:00 UTC, Rechnung frühestens am 05.01.2028. Danach kein dritter Blick.
+
+  staerke_ehrlich: >-
+    Mit den Zahlen des Rückblicks (Groß-Box Streuung 1,47 R je Trade, Gold-Zonen 2,79 R, gut 40 Prozent der Trades
+    gesperrt) und dem Live-Tempo (Groß-Box gut 30, Gold-Zonen etwa 8 Trades im Monat) erreicht S nach 6 Monaten etwa
+    das 1-Fache seiner Zufalls-Streuung, nach 12 Monaten etwa das 1,4-Fache, wenn die Sperre so wirkt wie früher.
+    Bestehen würde sie dann mit beiden Blicken zusammen nur etwa in einem von drei Fällen. Ein Durchfallen heißt also
+    nicht sicher, dass sie nichts taugt, ein Bestehen aber wäre ein echter Beleg.
+
+  auskunft: >-
+    Ohne Einfluss auf das Urteil, bei jedem Blick und als Zwischenstand im Sonntags-Bot-Rat (ab Januar 2027, ohne p und
+    ohne frühes Urteil): je Bot Trades, gesperrt, behalten, ohne q, Summe R alle, gesperrt und behalten, m (Schnitt R
+    der gesperrten minus Schnitt aller), Gewinnfaktor alle und behalten, Euro (pnl_eur) alle und behalten, Minus-Monate
+    und schlechtester Monat alle und behalten (Monat des Ausstiegs in UTC). Dazu der letzte Kurstag und die weggelassenen
+    Trades je Grund.
+
+  rechnung: >-
+    suche/unruhe_gold_vorwaerts.py mit tests/test_unruhe_gold_vorwaerts.py, geschrieben und geprüft vor dem Start.
+    Danach nur Fehlerbehebungen, jede mit einer Zeile im Protokoll. Aufruf "python -m suche.unruhe_gold_vorwaerts
+    --zwischenstand <Tages-Tabelle>" und "--urteil <Tages-Tabelle>". Braucht die volle Git-Geschichte.
+
+  folge: >-
+    Kein Bot ändert sich durch dieses Ergebnis. Bestanden heißt nur, dass Claude Kiron eine Karte vorlegt: ein Zwilling
+    mit Unruhe-Sperre nach suche/VORAB_zwilling.yaml für jeden der beiden Bots, bei dem m unter 0 liegt, mit eigener
+    versiegelter Datei und PR, den Kiron merged. Durchgefallen beim letzten Blick heißt Eintrag im Verworfen-Archiv
+    (unruhe-sperre-gold-vorwaerts).
+  nie: >-
+    Keine Order, kein Konto, keine Regeländerung an gold-grossbox oder gold-zonen, kein früheres Urteil als oben, keine
+    andere Grenze als 1,25 und kein anderer Start. Echtes Geld nur nach suche/VORAB_aufstieg_alle.yaml und Kirons Ja.

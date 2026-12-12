@@ -309,144 +309,6 @@
    "rang": 7
   },
   {
-   "id": "r6-vortag-eurusd-1atr",
-   "name": "Vortag EUR/USD 1 x ATR (Mess-Bot)",
-   "markt": "EURUSD",
-   "gruppe": "messung",
-   "aktiv": true,
-   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
-   "konto": "Account 2",
-   "seit": "2026-11-05T17:31:33",
-   "ist": {
-    "trades": 3,
-    "gewonnen": 0,
-    "treffer_pct": 0.0,
-    "summe_r": -3.0,
-    "pf_r": 0.0,
-    "eur": -22.11,
-    "rueckgang_r": 3.0
-   },
-   "soll": null,
-   "abweichung_r": null,
-   "bewertung": null,
-   "monate": {
-    "2026-11": {
-     "trades": 2,
-     "summe_r": -2.0,
-     "eur": -16.12
-    },
-    "2026-12": {
-     "trades": 1,
-     "summe_r": -1.0,
-     "eur": -5.99
-    }
-   },
-   "hand": null,
-   "aufstieg": {
-    "status": "messung",
-    "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"
-   },
-   "rang": 8
-  },
-  {
-   "id": "r6-vortag-eurusd",
-   "name": "Vortag EUR/USD",
-   "markt": "EURUSD",
-   "gruppe": "behalten",
-   "aktiv": true,
-   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
-   "konto": "Account 4",
-   "seit": "2026-11-04T11:46:39.499621",
-   "ist": {
-    "trades": 3,
-    "gewonnen": 0,
-    "treffer_pct": 0.0,
-    "summe_r": -3.08,
-    "pf_r": 0.0,
-    "eur": -12.13,
-    "rueckgang_r": 3.08
-   },
-   "soll": {
-    "wochen": 5.4,
-    "trades": 7.5,
-    "summe_r": 2.4
-   },
-   "abweichung_r": -5.48,
-   "bewertung": {
-    "rang": 4,
-    "pf": 1.671,
-    "eur_1000": 426.0,
-    "bestanden": true
-   },
-   "monate": {
-    "2026-11": {
-     "trades": 2,
-     "summe_r": -2.04,
-     "eur": -8.85
-    },
-    "2026-12": {
-     "trades": 1,
-     "summe_r": -1.04,
-     "eur": -3.28
-    }
-   },
-   "hand": null,
-   "aufstieg": {
-    "status": "sammelt",
-    "text": "3 von 100 Demo-Trades, 38 von 61 Tagen"
-   },
-   "rang": 9
-  },
-  {
-   "id": "r6-vortag-gbpusd",
-   "name": "Vortag GBP/USD",
-   "markt": "GBPUSD",
-   "gruppe": "behalten",
-   "aktiv": true,
-   "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
-   "konto": "Vortag USDJPY",
-   "seit": "2026-11-04T12:02:20.662505",
-   "ist": {
-    "trades": 4,
-    "gewonnen": 0,
-    "treffer_pct": 0.0,
-    "summe_r": -4.04,
-    "pf_r": 0.0,
-    "eur": -13.77,
-    "rueckgang_r": 4.04
-   },
-   "soll": {
-    "wochen": 5.4,
-    "trades": 7.3,
-    "summe_r": 0.93
-   },
-   "abweichung_r": -4.97,
-   "bewertung": {
-    "rang": 9,
-    "pf": 1.215,
-    "eur_1000": 165.0,
-    "bestanden": true
-   },
-   "monate": {
-    "2026-11": {
-     "trades": 2,
-     "summe_r": -2.0,
-     "eur": -8.99
-    },
-    "2026-12": {
-     "trades": 2,
-     "summe_r": -2.04,
-     "eur": -4.78
-    }
-   },
-   "hand": null,
-   "aufstieg": {
-    "status": "sammelt",
-    "text": "4 von 100 Demo-Trades, 38 von 61 Tagen"
-   },
-   "rang": 10
-  },
-  {
    "id": "r6-noise-usdjpy",
    "name": "Noise USD/JPY",
    "markt": "USDJPY",
@@ -477,6 +339,127 @@
      "trades": 15,
      "summe_r": -0.21,
      "eur": -1.86
+    }
+   },
+   "hand": null,
+   "aufstieg": null,
+   "rang": 8
+  },
+  {
+   "id": "r6-vortag-eurusd-1atr",
+   "name": "Vortag EUR/USD 1 x ATR (Mess-Bot)",
+   "markt": "EURUSD",
+   "gruppe": "messung",
+   "aktiv": false,
+   "standby": null,
+   "konto": null,
+   "seit": "2026-11-05T17:31:33",
+   "ist": {
+    "trades": 3,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -3.0,
+    "pf_r": 0.0,
+    "eur": -22.11,
+    "rueckgang_r": 3.0
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 2,
+     "summe_r": -2.0,
+     "eur": -16.12
+    },
+    "2026-12": {
+     "trades": 1,
+     "summe_r": -1.0,
+     "eur": -5.99
+    }
+   },
+   "hand": null,
+   "aufstieg": null,
+   "rang": 9
+  },
+  {
+   "id": "r6-vortag-eurusd",
+   "name": "Vortag EUR/USD",
+   "markt": "EURUSD",
+   "gruppe": "behalten",
+   "aktiv": false,
+   "standby": null,
+   "konto": null,
+   "seit": "2026-11-04T11:46:39.499621",
+   "ist": {
+    "trades": 3,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -3.08,
+    "pf_r": 0.0,
+    "eur": -12.13,
+    "rueckgang_r": 3.08
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": {
+    "rang": 4,
+    "pf": 1.671,
+    "eur_1000": 426.0,
+    "bestanden": true
+   },
+   "monate": {
+    "2026-11": {
+     "trades": 2,
+     "summe_r": -2.04,
+     "eur": -8.85
+    },
+    "2026-12": {
+     "trades": 1,
+     "summe_r": -1.04,
+     "eur": -3.28
+    }
+   },
+   "hand": null,
+   "aufstieg": null,
+   "rang": 10
+  },
+  {
+   "id": "r6-vortag-gbpusd",
+   "name": "Vortag GBP/USD",
+   "markt": "GBPUSD",
+   "gruppe": "behalten",
+   "aktiv": false,
+   "standby": null,
+   "konto": null,
+   "seit": "2026-11-04T12:02:20.662505",
+   "ist": {
+    "trades": 4,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -4.04,
+    "pf_r": 0.0,
+    "eur": -13.77,
+    "rueckgang_r": 4.04
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": {
+    "rang": 9,
+    "pf": 1.215,
+    "eur_1000": 165.0,
+    "bestanden": true
+   },
+   "monate": {
+    "2026-11": {
+     "trades": 2,
+     "summe_r": -2.0,
+     "eur": -8.99
+    },
+    "2026-12": {
+     "trades": 2,
+     "summe_r": -2.04,
+     "eur": -4.78
     }
    },
    "hand": null,
@@ -594,8 +577,8 @@
    }
   },
   "soll": {
-   "trades": 18.6,
-   "summe_r": 3.9
+   "trades": 3.8,
+   "summe_r": 0.57
   },
   "aufstieg": {
    "status": "sammelt",

@@ -447,47 +447,6 @@
    "rang": 10
   },
   {
-   "id": "gold-grossbox-weiter125",
-   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
-   "markt": null,
-   "gruppe": "zwilling",
-   "aktiv": true,
-   "standby": null,
-   "konto": "Schatten (keine Order)",
-   "seit": "2026-11-20T00:00:00",
-   "ist": {
-    "trades": 26,
-    "gewonnen": 12,
-    "treffer_pct": 46.2,
-    "summe_r": -5.06,
-    "pf_r": 0.61,
-    "eur": 0,
-    "rueckgang_r": 7.97
-   },
-   "soll": null,
-   "abweichung_r": null,
-   "bewertung": null,
-   "monate": {
-    "2026-11": {
-     "trades": 9,
-     "summe_r": 1.08,
-     "eur": 0.0
-    },
-    "2026-12": {
-     "trades": 17,
-     "summe_r": -6.14,
-     "eur": 0.0
-    }
-   },
-   "hand": null,
-   "aufstieg": {
-    "status": "frueh_ende",
-    "text": "Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6",
-    "original": "gold-grossbox"
-   },
-   "rang": 11
-  },
-  {
    "id": "r6-noise-usdjpy",
    "name": "Noise USD/JPY",
    "markt": "USDJPY",
@@ -522,7 +481,7 @@
    },
    "hand": null,
    "aufstieg": null,
-   "rang": 12
+   "rang": 11
   },
   {
    "id": "r6-vortag-gbpjpy",
@@ -559,6 +518,47 @@
    },
    "hand": null,
    "aufstieg": null,
+   "rang": 12
+  },
+  {
+   "id": "gold-grossbox-weiter125",
+   "name": "Gold Groß-Box, Stop 1,25-fach (Schatten)",
+   "markt": null,
+   "gruppe": "zwilling",
+   "aktiv": false,
+   "standby": null,
+   "konto": null,
+   "seit": "2026-11-20T00:00:00",
+   "ist": {
+    "trades": 26,
+    "gewonnen": 12,
+    "treffer_pct": 46.2,
+    "summe_r": -5.06,
+    "pf_r": 0.61,
+    "eur": 0,
+    "rueckgang_r": 7.97
+   },
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 9,
+     "summe_r": 1.08,
+     "eur": 0.0
+    },
+    "2026-12": {
+     "trades": 17,
+     "summe_r": -6.14,
+     "eur": 0.0
+    }
+   },
+   "hand": null,
+   "aufstieg": {
+    "status": "beendet",
+    "text": "beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R)",
+    "original": "gold-grossbox"
+   },
    "rang": 13
   }
  ],

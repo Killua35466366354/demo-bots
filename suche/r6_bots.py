@@ -177,6 +177,24 @@ BEENDET = {
                          "grund": "Kirons Wort vom 22.11.2026 13:40 UTC: die Bots mit dem größten Minus rausnehmen",
                          "status": "beendet am 22.11.2026 (Kirons Wort: größtes Minus nach Pine-Gold TP 3, 4 Trades "
                                    "alle am Stop, -18,09 Euro Spielgeld)"},
+    # Kirons Wort vom 12.12.2026 08:50 UTC (Karte "Sollen die Vortag-Bots ganz enden oder im Standby bleiben?", Wahl
+    # "Beenden"). Alle drei standen seit dem 03.12.2026 im Standby (suche/standby.yaml). Die versiegelte Prüfung auf
+    # 1-Minuten-Kerzen fiel 0 von 8 durch (suche/VORAB_vortag_stop_1min.yaml, Fall C, suche/ergebnis_vortag_stop_1min.md),
+    # live lagen 14 von 14 Trades am Stop. Ohne Nachfolger: Account 4 behält Gold 4-Std.-Ausbruch, Account 2 Gold-Zonen,
+    # "Vortag USDJPY" die beiden Bündel (suche/mitnutzer.py), die Prüfung vergibt diese Konten nie. Die Trades zählen in
+    # Kombi und Gruppe weiter. BEENDET geht vor dem Standby, die Einträge in suche/standby.yaml bleiben als Beleg.
+    "r6-vortag-eurusd": {"an": None, "seit": "2026-12-12",
+                         "grund": "Kirons Wort vom 12.12.2026 08:50 UTC: die Vortag-Bots beenden",
+                         "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 3 Demo-Trades alle "
+                                   "am Stop, -3,08 R)"},
+    "r6-vortag-gbpusd": {"an": None, "seit": "2026-12-12",
+                         "grund": "Kirons Wort vom 12.12.2026 08:50 UTC: die Vortag-Bots beenden",
+                         "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 4 Demo-Trades alle "
+                                   "am Stop, -4,04 R)"},
+    "r6-vortag-eurusd-1atr": {"an": None, "seit": "2026-12-12",
+                              "grund": "Kirons Wort vom 12.12.2026 08:50 UTC: die Vortag-Bots beenden",
+                              "status": "beendet am 12.12.2026 (Kirons Wort: Mess-Bot zu Vortag EUR/USD, 3 Demo-Trades "
+                                        "alle am Stop, -3,00 R)"},
 }
 
 

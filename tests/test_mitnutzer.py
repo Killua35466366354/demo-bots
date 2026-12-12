@@ -137,13 +137,16 @@ def test_liste_kommt_aus_dem_code_der_bots():
     from suche.r6_bots import BEENDET
     kern = ("us500-ruecksetzer", "r5-ruecksetzer-us100", "r7-nasdaq-noise-long", "r6-vortag-eurusd", "r6-vortag-gbpusd",
             "r6-vortag-gbpjpy")
-    # Ohne Konto darf nur ein beendeter Kern-Bot sein (Vortag GBP/JPY seit 22.11.2026), jeder laufende braucht eines
+    # Ohne Konto darf nur ein beendeter Kern-Bot sein (Vortag GBP/JPY seit 22.11.2026, Vortag EUR/USD und GBP/USD seit
+    # dem 12.12.2026), jeder laufende braucht eines
     assert all(b in zuordnung or b in BEENDET for b in kern)
     assert krypto4h_bot.KONTO not in [zuordnung[b] for b in kern if b in zuordnung]
     bu = alle["buendel9"]
-    # Das Bündel kopiert die Trades von 9 Bots auf "Vortag USDJPY". Das Konto teilt es mit Vortag GBP/USD (GBPUSD, dort
-    # kopiert es nie) und dem ruhenden pine-hand, nie mit einem seiner Mitglieder
-    assert bu["konto"] == buendel_bot.KONTO == str(zuordnung["r6-vortag-gbpusd"]) and bu["konto_name"] == "Vortag USDJPY"
+    # Das Bündel kopiert die Trades von 9 Bots auf "Vortag USDJPY". Das Konto teilt es mit dem ruhenden pine-hand und
+    # bis zum 12.12.2026 mit Vortag GBP/USD (GBPUSD, dort kopiert es nie, seit Kirons Wort vom 12.12.2026 beendet). Hält
+    # Vortag GBP/USD sein Konto noch, bis eine offene Position zu ist, dann genau dieses. Nie teilt es ein Mitglied.
+    assert bu["konto"] == buendel_bot.KONTO and bu["konto_name"] == "Vortag USDJPY"
+    assert str(zuordnung.get("r6-vortag-gbpusd", buendel_bot.KONTO)) == buendel_bot.KONTO
     assert buendel_bot.KONTO not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
                                      str(zuordnung["us500-ruecksetzer"]), str(zuordnung["r5-ruecksetzer-us100"]),
                                      str(zuordnung["r7-nasdaq-noise-long"])]
@@ -184,7 +187,8 @@ def test_jeder_bot_aus_dem_5_minuten_lauf_steht_in_der_liste():
 def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel():
     kont = konten.load(ROOT / "journal")
     mit = dp.mitnutzer_konten(kont)
-    from suche import krypto_bollinger_bot, welt4h_bot
+    from gold import ausbruch4h_bot, zonen_bot
+    from suche import buendel_bot, krypto_bollinger_bot, welt4h_bot
     for aid in kont.get("frei") or []:
         if str(aid) == str(krypto_bollinger_bot.KONTO):
             # Account 3 ist frei, seit Vortag GBP/JPY beendet ist (Kirons Wort vom 22.11.2026). Dort handeln der
@@ -195,6 +199,18 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             # Account 7 ist frei, seit die Prüfung Noise USD/JPY am 30.11.2026 nach 15 Trades abgelöst hat. Dort handeln
             # der 4-Std.-Ausbruch DAX, FTSE, Nikkei und Williams %R, und die Prüfung vergibt das Konto darum nie.
             assert mit[str(aid)] == [welt4h_bot.BOT_ID, "williams-us"]
+        elif str(aid) == str(ausbruch4h_bot.KONTO):
+            # Account 4 ist frei, seit Vortag EUR/USD beendet ist (Kirons Wort vom 12.12.2026). Dort handelt Gold
+            # 4-Std.-Ausbruch, und die Prüfung vergibt das Konto darum nie.
+            assert mit[str(aid)] == [ausbruch4h_bot.BOT_ID]
+        elif str(aid) == str(zonen_bot.KONTO):
+            # Account 2 ist frei, seit der Mess-Bot Vortag EUR/USD 1-ATR beendet ist (Kirons Wort vom 12.12.2026). Dort
+            # handelt Gold-Zonen.
+            assert mit[str(aid)] == [zonen_bot.BOT_ID]
+        elif str(aid) == str(buendel_bot.KONTO):
+            # "Vortag USDJPY" ist frei, seit Vortag GBP/USD beendet ist (Kirons Wort vom 12.12.2026). Dort handeln die
+            # beiden Bündel, pine-hand ruht dort.
+            assert mit[str(aid)] == [buendel_bot.BOT_ID, buendel_bot.GOLD_ID, "pine-hand (ruht)"]
         elif str(aid) in mit:
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)

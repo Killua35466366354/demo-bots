@@ -7,10 +7,12 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 Gruppen (Stand 11.11.2026, 20 Bots):
 
 - **Kern und Kombi** (Test bestanden): US500- und US100-Rücksetzer, Nasdaq Noise-Band, Vortag EUR/USD, GBP/USD, GBP/JPY. Vortag
-  GBP/JPY ist seit dem 22.11.2026 beendet (Kirons Wort, größtes Minus, `BEENDET` in `suche/r6_bots.py`), seine Trades
-  zählen in Kombi und Gruppe weiter.
+  GBP/JPY ist seit dem 22.11.2026 beendet (Kirons Wort, größtes Minus, `BEENDET` in `suche/r6_bots.py`), Vortag EUR/USD
+  und GBP/USD seit dem 12.12.2026 (Kirons Wahl "Beenden" nach der 1-Minuten-Prüfung mit 0 von 8). Ihre Trades zählen in
+  Kombi und Gruppe weiter.
 - **Labor** (knapp durchgefallen, läuft auf Kirons Wunsch): Dow-Rücksetzer, London GBP/USD, Noise USD/JPY.
-- **Mess-Bot:** Vortag EUR/USD mit 1-ATR-Stop. Misst nur, wird nie verbessert.
+- **Mess-Bot:** Vortag EUR/USD mit 1-ATR-Stop. Misst nur, wird nie verbessert. Seit dem 12.12.2026 beendet, zusammen mit
+  Vortag EUR/USD und GBP/USD.
 - **Gold:** `gold-cb`, Gold-Staffel, Groß-Box, `pine-k5`, `gold-zonen`, `gold-ausbruch4h`. Sechs Bots auf einem Markt,
   sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese auswerten. `pine-tp3` ist seit dem 22.11.2026
   abgeschaltet (Kirons Wort, der Bot mit dem größten Minus, 48 Demo-Trades, Gewinnfaktor 0,52). Er öffnet nichts Neues,
@@ -37,4 +39,6 @@ Gruppen (Stand 11.11.2026, 20 Bots):
   bestanden, aber knapp, unter 100 Fälle). Er verkauft eine Aktie nach einer NT 10-Q oder NT 10-K und kauft US500 im
   gleichen Dollarwert, 60 Handelstage lang (Kirons Wahl "Ja, Demo-Bot bauen"). Erster Bot mit Aktien.
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
-  Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start.
+  Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
+  Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge
+  in `suche/standby.yaml` bleiben als Beleg). Im Standby bleibt `krypto-ausbruch4h`.

@@ -7,3 +7,6 @@
   offenen Trade schließen. Das nie lockern.
 - Die Rechnung (Zonen, wartende Orders, Ziel) kommt aus `suche/gold_zonen.py`, denselben Funktionen wie im Test.
   `tests/test_gold_zonen.py` prüft, dass Bot und Test dieselbe Order sehen.
+- Ab dem 13.12.2026 zählt `suche/unruhe_gold_vorwaerts.py` auf seinen Trades und denen der Groß-Box nur mit, ob die
+  Unruhe-Sperre (q über 1,25) sie verboten hätte (`suche/VORAB_unruhe_gold_vorwaerts.yaml`, Kirons "ja" vom
+  12.12.2026). Der Bot ändert sich dadurch nicht. Erster Blick frühestens am 05.07.2027.

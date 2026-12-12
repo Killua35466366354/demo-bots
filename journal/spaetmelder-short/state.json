@@ -4,7 +4,7 @@
  "summe_r": 0.0,
  "trades": 0,
  "sec": {
-  "gesehen_bis": "2026-12-10",
+  "gesehen_bis": "2026-12-11",
   "letzte": {
    "1023994": "2026-11-16",
    "1089815": "2026-11-16",
@@ -320,7 +320,10 @@
    "1071840": "2026-12-01",
    "1045810": "2026-12-04",
    "1091326": "2026-12-07",
-   "1505952": "2026-12-10"
+   "1505952": "2026-12-10",
+   "1378140": "2026-12-11",
+   "1949864": "2026-12-11",
+   "799850": "2026-12-11"
   },
   "erster_lauf": {
    "am": "2026-12-06T13:34:33",
@@ -333,13 +336,38 @@
    "gezaehlt": 995
   }
  },
- "tiingo": {},
- "kandidaten": [],
+ "tiingo": {
+  "stunde": "2026-12-12T03",
+  "n_stunde": 2,
+  "tag": "2026-12-12",
+  "n_tag": 2,
+  "monat": "2026-12",
+  "symbole": [
+   "CRMT",
+   "OPTT"
+  ]
+ },
+ "kandidaten": [
+  {
+   "id": "CRMT 2026-12-11",
+   "ticker": "CRMT",
+   "cik": "799850",
+   "firma": "AMERICAS CARMART INC",
+   "form": "NT 10-Q",
+   "tag_d": "2026-12-11",
+   "einstieg_tag": "2026-12-14",
+   "status": "kurse",
+   "seit": "2026-12-12T03:17:01",
+   "warte": "Kurs vom 2026-12-11 noch nicht bei Tiingo",
+   "naechster_versuch": "2026-12-12T04:17:01"
+  }
+ ],
  "paare": [],
  "zaehler": {
-  "meldungen": 2,
-  "ohne_ticker": 1,
-  "ohne_kurse": 1
+  "meldungen": 5,
+  "ohne_ticker": 2,
+  "ohne_kurse": 1,
+  "zu_billig": 1
  },
- "stand": "2026-12-12T02:32:10"
+ "stand": "2026-12-12T03:17:01"
 }

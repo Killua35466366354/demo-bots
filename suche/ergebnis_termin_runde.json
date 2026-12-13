@@ -1,0 +1,132 @@
+{
+ "kopf": {
+  "modus": "Rechnung",
+  "vorab_sha256": "8f4b45c22d090e4b693242330e217447c33701b5544b95747dc8cf3fba5dc599",
+  "kalender_sha256": "ad768fb657a4a22bc62993336a54feb8ff206fea0420e6de51dd96ddc26619f6",
+  "fenster": {
+   "von": "2024-01-01",
+   "bis": "2026-10-30",
+   "mitte": "2025-06-01",
+   "aeltere_jahre": "Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.",
+   "eine_stufe": "Es gibt keine Auswahl-Stufe. Die eine Variante steht hier fest und wird einmal gerechnet."
+  }
+ },
+ "varianten": {
+  "termin_ruhig": {
+   "regel": "termin_ruhig",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY"
+   ],
+   "trades": 140,
+   "trades_je_woche": 0.95,
+   "gewinnfaktor": 1.33,
+   "summe_R": 3.07,
+   "R_je_trade": 0.022,
+   "trefferquote": 0.57,
+   "gewinnfaktor_robust": 1.31,
+   "haelfte_1": {
+    "trades": 74,
+    "gewinnfaktor": 1.69
+   },
+   "haelfte_2": {
+    "trades": 66,
+    "gewinnfaktor": 1.04
+   },
+   "jahr_2026": {
+    "trades": 36,
+    "gewinnfaktor": 0.9
+   },
+   "long": {
+    "trades": 140,
+    "gewinnfaktor": 1.33,
+    "summe_R": 3.07
+   },
+   "short": {
+    "trades": 0,
+    "gewinnfaktor": null,
+    "summe_R": 0.0
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 1.07,
+    "summe_R": 0.65
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 28,
+     "gewinnfaktor": 1.61,
+     "summe_R": 0.83
+    },
+    "NSXUSD": {
+     "trades": 28,
+     "gewinnfaktor": 1.37,
+     "summe_R": 0.62
+    },
+    "GRXEUR": {
+     "trades": 31,
+     "gewinnfaktor": 1.31,
+     "summe_R": 0.77
+    },
+    "UKXGBP": {
+     "trades": 16,
+     "gewinnfaktor": 2.72,
+     "summe_R": 0.7
+    },
+    "JPXJPY": {
+     "trades": 37,
+     "gewinnfaktor": 1.05,
+     "summe_R": 0.16
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 324,
+    "gewinnfaktor": 0.93,
+    "summe_R": -1.61
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 74.0,
+    "p": 0.26119402985074625,
+    "mittel_R": 0.75,
+    "streuung_R": 3.38,
+    "z": 0.69,
+    "summe_fuer_z3": 10.9
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -0.621,
+    "mittlerer_gewinn_R": 0.154,
+    "tiefstes_tal_R": -1.28,
+    "haltedauer_tage_mittel": 1.11,
+    "haltedauer_tage_max": 3.0
+   },
+   "je_teil": {
+    "ezb": {
+     "trades": 21,
+     "gewinnfaktor": 1.46,
+     "summe_R": 0.81
+    },
+    "ezb+feiertag": {
+     "trades": 2,
+     "gewinnfaktor": 13.18,
+     "summe_R": 0.17
+    },
+    "feiertag": {
+     "trades": 117,
+     "gewinnfaktor": 1.28,
+     "summe_R": 2.09
+    }
+   }
+  }
+ }
+}

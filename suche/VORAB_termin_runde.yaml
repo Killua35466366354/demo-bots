@@ -1,0 +1,164 @@
+# Ruhiger Termin-Bot vom 13.12.2026: der Tag vor einem Börsenfeiertag auf fünf Indizes und der Tag vor dem EZB-Entscheid
+# auf dem DAX, als EINE Regel. Festgelegt, BEVOR diese Regel mit Kursen ab 2024 gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/termin_runde.py. Termine: suche/termin_kalender.yaml (Prüfsumme
+# unten, die Datei wird nie geändert).
+#
+# Woher die Idee kommt:
+# - Kirons Wunsch vom 11.12.2026 (Bot-Rat): ein Bündel aus einem Dauer-Bot und einem ruhigen Bot, der nur zu bestimmten
+#   Terminen, Uhrzeiten oder Umständen handelt. Ideen dafür sollte Grok suchen (Auftrag 2026-12-11-maerkte-botrat).
+# - Die Antwort von Grok wurde am 13.12.2026 Quelle für Quelle selbst geprüft (18 Zeilen geprüft, 14 bestätigt, 3 teils,
+#   0 falsch, 1 nicht prüfbar). Zwei Zeilen haben eine Wirkung auf einen Test, und genau diese zwei stehen hier.
+#   B1 Vor-EZB auf dem DAX. Quantpedia, Beitrag vom 22.04.2025 zur Drift vor dem EZB-Entscheid. Kauf zum Schluss zwei
+#   Börsentage vor dem Entscheid, Verkauf zum Schluss am Tag davor, kein Stop. Die Zahlen stehen dort nur als Bild.
+#   B2 Vor-Feiertag. Be The Puck (Kauf zum Schluss zwei Börsentage vor einem NYSE-Feiertag, Verkauf zum letzten Schluss
+#   davor, SPY seit 2005 etwa 2,1 % im Jahr bei 4 % Zeit im Markt), dazu die Studien Ariel 1990 und Lakonishok und Smidt
+#   1988 (US-Aktien). Kim und Park 1994 (Journal of Financial and Quantitative Analysis) fanden denselben Effekt in
+#   London und Tokio, jeweils für die eigenen Feiertage. Diese Studie ist nur aus der Literatur bekannt, nicht gelesen.
+#
+# Ehrlich vorab:
+# - suche/IDEEN.md führt Feiertage als "nicht gerechnet (unter 100 Trades)". Allein erreicht kein Teil 100 Trades im
+#   Hauptfenster. Darum sind fünf Märkte und der EZB-Teil EINE Regel mit EINER Variante. Die Hürde von 100 Trades wird
+#   nicht gesenkt. Geschätzt (Befehl "tage", ohne Kurse) gibt es im Hauptfenster etwa 140 Paare von Tagen.
+# - US500 und US100 handeln an denselben Tagen, Karfreitag und Weihnachten fallen in New York, London und Frankfurt
+#   zusammen. Die Trades sind darum weniger unabhängig, als ihre Zahl aussieht.
+# - Verwandt und verworfen: Tag vor der Fed (Archiv Nr. 53, 2021 bis 2026 Gewinnfaktor 1,80, aber 2025 und 2026 nur
+#   0,49), Zahlentage (Gewinnfaktor 1,01) und Verfallstag-Morgen (0,75). Die Drift vor der EZB ist dieselbe Familie wie
+#   die vor der Fed. Feiertage wurden im Projekt noch nie gerechnet, der EZB-Termin auch nicht.
+# - Die Seite Be The Puck rechnet SPY bis 2025 und deckt damit einen Teil des Hauptfensters ab. Gelesen wurde nur die
+#   Zusammenfassung über alle Jahre seit 2005, keine Zahl für 2024 bis 2026. Das steht hier, damit es niemand übersieht.
+# - Kein Teil hat eine eigene Schwelle. Alle Zahlen außer dem Notstop kommen aus den Quellen (Tage) oder aus der
+#   festen Rechnung des Labors (Schlusszeiten suche/rueckblick.SCHLUSS, Kosten wie suche/VORAB_grosse_runde2.yaml).
+#
+# Prüfung des Programms vor dem Siegel (13.12.2026, nichts davon ist ein Ergebnis): steht unten unter "vor_dem_siegel".
+
+format: 1
+termin_runde:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    aeltere_jahre: Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.
+    eine_stufe: Es gibt keine Auswahl-Stufe. Die eine Variante steht hier fest und wird einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py.
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab:
+      GRXEUR: "2023-12-04"       # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+    pause_min: 60
+    kalender: suche/termin_kalender.yaml
+    kalender_sha256: ad768fb657a4a22bc62993336a54feb8ff206fea0420e6de51dd96ddc26619f6
+    feiertage: >-
+      Paket holidays 0.110 (PyPI), financial_holidays mit den Codes NYSE, XLON, XETR und XJPX, nur Montag bis Freitag,
+      Jahre 2014 bis 2026. Für Xetra 2024 mit dem Handelskalender der Deutschen Börse abgeglichen (gleich). Die Trauertage
+      der NYSE (05.12.2018, 09.01.2025) zählen mit, sie standen einige Tage vorher fest. Xetra-Feiertage vor 2024 spielen
+      keine Rolle, weil die DAX-Kurse erst ab 04.12.2023 zählen.
+    ezb: >-
+      Tage der geldpolitischen EZB-Entscheide 2015 bis 2026 (jeweils der Tag der Pressekonferenz). Quelle
+      https://www.ecb.europa.eu/press/tvservices/webcast/html/index.en.html, wörtlich gelesen am 13.12.2026, alle 95 Tage
+      bis 29.10.2026 gleich. Der 17.12.2026 aus dem Sitzungskalender der EZB liegt nach dem Ende der Kurse.
+
+  trend:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die Regel nutzt den Tagestrend nicht, er wird nur mitgerechnet.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht zwischen den Handelstagen von Einstieg und Ausstieg (Wochenende drei)
+      index: {long: 0.065, short: 0.02}
+    kerze: Berührt eine Kerze den Stop, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: >-
+      Je Markt höchstens ein Trade gleichzeitig. Beginnt ein Paar von Tagen an dem Tag, an dem ein anderes desselben
+      Markts endet (zum Beispiel EZB am 17.04.2025, Karfreitag am 18.04.2025), wird durchgehalten. Das ist dann ein Trade
+      vom früheren Einstieg bis zum späteren Ausstieg mit dem Teil "ezb+feiertag".
+
+  regeln:
+    termin_ruhig:
+      art: termin
+      regel: >-
+        Termine sind die Feiertage der eigenen Börse (Montag bis Freitag) und beim DAX zusätzlich die Tage der
+        EZB-Entscheide. Zu jedem Termin gehört der letzte Börsentag davor (Tag D-1) und der Börsentag davor (Tag D-2).
+        Gekauft wird zur Schlusszeit der eigenen Börse an D-2, verkauft zur Schlusszeit an D-1. Mehrere Termine mit
+        demselben D-1 (Karfreitag und Ostermontag, Golden Week, Weihnachten und zweiter Feiertag) geben einen Trade.
+        Notstop 3 ATR (ATR 14 der Tage bis zum Vortag des Einstiegs), kein Ziel, nur Kauf.
+      boersentag: Montag bis Freitag ohne die Feiertage der Börse aus suche/termin_kalender.yaml.
+      schlusszeit: >-
+        Erste 5-Minuten-Kerze ab der Schlusszeit (binnen 10 Minuten, am selben Handelstag). Gibt es sie nicht, weil der
+        Markt an diesem Tag früher schließt (Heiligabend, Silvester, der Tag vor dem 4. Juli), gilt die letzte Kerze des
+        Handelstags vor der Schlusszeit. Gehandelt wird zur Eröffnung dieser Kerze.
+      gueltig: D-2 und D-1 müssen gültige Handelstage in den Kursen sein (mindestens 60 Kerzen), sonst kein Trade.
+      eigene_festlegung: >-
+        Der Notstop von 3 ATR (wie die anderen Ein-Tages-Regeln des Labors, die Quellen haben keinen Stop), die
+        Schlusszeiten aus suche/rueckblick.SCHLUSS und für Tokio 15:00 auch nach dem 05.11.2024 (seitdem schließt die
+        Börse um 15:30). Kein Teil, kein Markt und kein Jahr wird nach dem Ergebnis weggelassen.
+      toleranz_min: 10
+      stop_atr: 3.0
+      ort:
+        SPXUSD: {boerse: NYSE, zone: America/New_York, schluss_min: 960}
+        NSXUSD: {boerse: NYSE, zone: America/New_York, schluss_min: 960}
+        GRXEUR: {boerse: XETR, zone: Europe/Berlin, schluss_min: 1050, ezb: true}
+        UKXGBP: {boerse: XLON, zone: Europe/London, schluss_min: 990}
+        JPXJPY: {boerse: XJPX, zone: Asia/Tokyo, schluss_min: 900}
+
+  varianten:                     # genau diese eine
+    termin_ruhig: {regel: termin_ruhig, maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY]}
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Variante wandert als Block um k gültige Handelstage nach vorn, je Markt.
+    schwankung: Stop-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    verschiebungen: 1 bis N minus 61, N ist die kleinste Zahl gültiger Handelstage im Fenster über die Märkte der Variante.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Indizes steigen im Mittel. Verschobene Tage haben diese Drift auch. Der Vergleich misst also, ob die Tage vor einem
+      Termin mehr bringen als beliebige andere Tage mit derselben Uhrzeit und Haltedauer.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die große Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 1               # eine Variante
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber z unter 3. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: Kein anderes Fenster, keine andere Schlusszeit, kein Teil weniger und keine zweite Fassung nach dem Ergebnis.
+
+  folge:
+    bestanden: >-
+      Nur eine Karte an Kiron für einen Demo-Bot "Termin-Bot" (ruhiger Bot im Bündel nach seinem Wunsch vom 11.12.2026),
+      mit Urteil nach suche/VORAB_wechsel.yaml. Live nur nach Kirons Wahl und über einen PR.
+    kandidat: höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Kein Bot.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+
+  melden:
+    je_variante: >-
+      Trades, Trades je Woche, Gewinnfaktor, Summe in R, Trefferquote, robust, Hälften, 2026, je Markt, je Teil
+      (feiertag, ezb), ohne die 5 besten Trades, Zufallsvergleich (Rang, p, z), Auskunft vor dem Fenster, dazu der
+      größte Verlust, der mittlere Gewinn, das tiefste Tal und die mittlere und längste Haltedauer.
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro.
+
+  vor_dem_siegel:
+    entwicklung: >-
+      Kurse von 2019 bis 2023 (Auskunft-Jahre, der DAX zählt erst ab 04.12.2023 und hat dort 1 Trade). Das Programm läuft
+      und handelt auf allen Märkten. 183 Trades, Gewinnfaktor 1,25, mit 1,5-fachen Kosten 1,20, besser als 81 % der
+      verschobenen Läufe (z 0,86). Je Markt US500 1,80, US100 1,65, FTSE 1,07, Nikkei 0,83. Keine Zahl der Regel wurde
+      danach geändert. Das ist kein Ergebnis.
+    probelaeufe: >-
+      40 Läufe auf erfundenen Märkten ohne Vorteil (jede 5-Minuten-Kerze bekommt ein zufälliges Vorzeichen). Je Lauf 140
+      Trades im Hauptfenster, die Zahl hängt nicht vom Kurs ab. z im Mittel 0,07 mit Streuung 1,13, also keine Verzerrung,
+      aber etwas breiter als 1. 5 von 40 Läufen schlugen 95 % der Verschiebungen (zu erwarten wären 2). 4 von 40 wurden
+      Kandidat, keiner bestanden (größtes z 2,35). Gewinnfaktor ohne Vorteil zwischen 0,47 und 1,80. Ein Kandidat zählt
+      bei dieser Regel darum wenig. Bestehen verlangt z mindestens 3.

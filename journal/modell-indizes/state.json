@@ -5,33 +5,36 @@
  "trades": 20,
  "maerkte": {
   "SPXUSD": {
-   "trade": null,
-   "letzter_tag": "2026-12-11",
+   "trade": {
+    "id": "US500 2026-12-14",
+    "markt": "SPXUSD",
+    "epic": "US500",
+    "richtung": 1,
+    "tag": "2026-12-14",
+    "dealId": "00000000-7ab0-1455-049c-70210015549e",
+    "size": 0.02,
+    "entry": 7090.0,
+    "stop": 6831.7,
+    "dist": 258.342857,
+    "bid_ein": 7090.0,
+    "wahrscheinlichkeit": 0.577739,
+    "opened_utc": "2026-12-13T23:02:03",
+    "spaet_min": 2.1,
+    "nach_18_min": 2.1,
+    "bis_utc": "2026-12-14 20:55:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 1.07871
+   },
+   "letzter_tag": "2026-12-14",
    "letzte_pruefung": {
-    "tag": "2026-12-11",
-    "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-10, kein Einstieg",
-    "fremd": {
-     "VIXCLS": {
-      "datum": "2026-12-09",
-      "erwartet": "2026-12-10",
-      "frisch": false
-     },
-     "VXVCLS": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS10": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS2": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     }
-    }
+    "tag": "2026-12-14",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "wahrscheinlichkeit": 0.577739,
+    "dist": 258.342857,
+    "atr": 129.171429,
+    "nach_18_min": 2.1
    },
    "letzter_schluss": "2026-12-07T20:46:52",
    "ausgelassen": {
@@ -41,33 +44,36 @@
    "fremd": []
   },
   "NSXUSD": {
-   "trade": null,
-   "letzter_tag": "2026-12-11",
+   "trade": {
+    "id": "US100 2026-12-14",
+    "markt": "NSXUSD",
+    "epic": "US100",
+    "richtung": 1,
+    "tag": "2026-12-14",
+    "dealId": "00000000-7ab0-1469-049c-70210015549e",
+    "size": 0.003,
+    "entry": 26386.5,
+    "stop": 24901.0,
+    "dist": 1484.971429,
+    "bid_ein": 26386.0,
+    "wahrscheinlichkeit": 0.572765,
+    "opened_utc": "2026-12-13T23:02:03",
+    "spaet_min": 2.1,
+    "nach_18_min": 2.1,
+    "bis_utc": "2026-12-14 20:55:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 1.07871
+   },
+   "letzter_tag": "2026-12-14",
    "letzte_pruefung": {
-    "tag": "2026-12-11",
-    "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-10, kein Einstieg",
-    "fremd": {
-     "VIXCLS": {
-      "datum": "2026-12-09",
-      "erwartet": "2026-12-10",
-      "frisch": false
-     },
-     "VXVCLS": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS10": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS2": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     }
-    }
+    "tag": "2026-12-14",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "wahrscheinlichkeit": 0.572765,
+    "dist": 1484.971429,
+    "atr": 742.485714,
+    "nach_18_min": 2.1
    },
    "letzter_schluss": "2026-12-07T20:46:52",
    "ausgelassen": {
@@ -111,33 +117,36 @@
    }
   },
   "UKXGBP": {
-   "trade": null,
-   "letzter_tag": "2026-12-11",
+   "trade": {
+    "id": "UK100 2026-12-14",
+    "markt": "UKXGBP",
+    "epic": "UK100",
+    "richtung": 1,
+    "tag": "2026-12-14",
+    "dealId": "00000000-7ab0-1496-049c-70210015549e",
+    "size": 0.01,
+    "entry": 10774.7,
+    "stop": 10536.9,
+    "dist": 233.971429,
+    "bid_ein": 10770.9,
+    "wahrscheinlichkeit": 0.56518,
+    "opened_utc": "2026-12-13T23:02:03",
+    "spaet_min": 2.1,
+    "nach_18_min": 2.1,
+    "bis_utc": "2026-12-14 20:55:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 0.83492
+   },
+   "letzter_tag": "2026-12-14",
    "letzte_pruefung": {
-    "tag": "2026-12-11",
-    "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-10, kein Einstieg",
-    "fremd": {
-     "VIXCLS": {
-      "datum": "2026-12-09",
-      "erwartet": "2026-12-10",
-      "frisch": false
-     },
-     "VXVCLS": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS10": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS2": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     }
-    }
+    "tag": "2026-12-14",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "wahrscheinlichkeit": 0.56518,
+    "dist": 233.971429,
+    "atr": 116.985714,
+    "nach_18_min": 2.1
    },
    "letzter_schluss": "2026-12-07T20:46:52",
    "ausgelassen": {
@@ -146,33 +155,36 @@
    }
   },
   "JPXJPY": {
-   "trade": null,
-   "letzter_tag": "2026-12-11",
+   "trade": {
+    "id": "J225 2026-12-14",
+    "markt": "JPXJPY",
+    "epic": "J225",
+    "richtung": 1,
+    "tag": "2026-12-14",
+    "dealId": "00000000-7ab0-14c9-049c-70210015549e",
+    "size": 0.25,
+    "entry": 58742.5,
+    "stop": 55288.4,
+    "dist": 3436.142857,
+    "bid_ein": 58724.5,
+    "wahrscheinlichkeit": 0.547371,
+    "opened_utc": "2026-12-13T23:02:03",
+    "spaet_min": 2.1,
+    "nach_18_min": 2.1,
+    "bis_utc": "2026-12-14 20:55:00",
+    "satz_nacht": 0.065,
+    "lot": 1.0,
+    "eur_rate": 174.10399999999998
+   },
+   "letzter_tag": "2026-12-14",
    "letzte_pruefung": {
-    "tag": "2026-12-11",
-    "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-10, kein Einstieg",
-    "fremd": {
-     "VIXCLS": {
-      "datum": "2026-12-09",
-      "erwartet": "2026-12-10",
-      "frisch": false
-     },
-     "VXVCLS": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS10": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     },
-     "DGS2": {
-      "datum": "2026-12-10",
-      "erwartet": "2026-12-10",
-      "frisch": true
-     }
-    }
+    "tag": "2026-12-14",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "wahrscheinlichkeit": 0.547371,
+    "dist": 3436.142857,
+    "atr": 1718.071429,
+    "nach_18_min": 2.1
    },
    "letzter_schluss": "2026-12-07T20:46:52",
    "ausgelassen": {
@@ -181,7 +193,7 @@
    }
   }
  },
- "stand": "2026-12-10T23:16:52",
+ "stand": "2026-12-13T23:02:03",
  "storniert": [
   {
    "dealId": "00000000-772a-9b9a-049c-70210015549e",

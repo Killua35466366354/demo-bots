@@ -402,3 +402,10 @@ Trades mit +159,7 R gesperrt, Gewinnfaktor 1,23 auf 1,37, aber Summe kleiner (p 
 Tageszeit: 2026 +4,6 R gesperrt (p 0,34). In den zehn alten Jahren half Aussetzen nur, weil die Bots damals verloren.
 Starke Gold-Trades: in 24 Monaten nur 2 Trades ab 10 R, die drei größten Gold-Trades je Monat im Schnitt 16,9 R. Ohne
 neue Daten nicht neu prüfen. Verlierer umdrehen wurde nicht noch einmal gerechnet.
+
+**Ruhiger Termin-Bot (13.12.2026, Kirons Wunsch vom 11.12. nach einem ruhigen Bot im Bündel):** Der Tag vor einem
+Börsenfeiertag auf US500, US100, DAX, FTSE und Nikkei und der Tag vor dem EZB-Entscheid auf dem DAX, als eine Regel.
+Versiegelt in `suche/VORAB_termin_runde.yaml` (08:47 UTC), Ergebnis `suche/ergebnis_termin_runde.md`. 140 Trades von
+2024 bis 10/2026, Gewinnfaktor 1,33, aber 2026 nur 0,90 und besser als nur 74 % der verschobenen Tage (z 0,69). 2015 bis
+2023 Gewinnfaktor 0,93. Durchgefallen, das Plus ist die normale Aufwärtsdrift der Indizes. Tage vor Feiertagen und vor
+Notenbank-Terminen auf diesen Indizes nicht noch einmal rechnen.

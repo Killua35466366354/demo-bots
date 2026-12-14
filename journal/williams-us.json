@@ -2,7 +2,7 @@
  "bot": "williams-us",
  "name": "Williams %R (US500, US100)",
  "konto": "Account 7",
- "stand": "2026-12-11T21:02:03",
+ "stand": "2026-12-14T21:02:02",
  "start": "2026-11-20T14:18:10",
  "pausiert": null,
  "status": "US500: Kauf offen seit 2026-12-10 ab 7040.3, Stop 6597.3, Ausstieg um 16:00 New York nach der Regel. US100: Kauf offen seit 2026-12-10 ab 25949.7, Stop 23415.7, Ausstieg um 16:00 New York nach der Regel",
@@ -125,69 +125,69 @@
   }
  ],
  "blick": {
-  "naechste_pruefung_utc": "2026-12-11 21:00:00",
+  "naechste_pruefung_utc": "2026-12-14 21:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-11",
-     "ergebnis": "%R -85.7, bleibt offen (1 von 10 Sitzungen)",
-     "wr": -85.690377,
-     "schluss": 7062.7,
-     "hoch_vortag": 7267.5,
-     "dist": null,
-     "atr": 144.171429,
-     "sitzungen": 1
+     "tag": "2026-12-14",
+     "ergebnis": "%R -99.4, bleibt offen (2 von 10 Sitzungen), Kauf (unter -90)",
+     "wr": -99.443285,
+     "schluss": 6982.9,
+     "hoch_vortag": 7124.5,
+     "dist": 387.514286,
+     "atr": 129.171429,
+     "sitzungen": 2
     },
     "signal": {
      "markt": "SPXUSD",
-     "tag": "2026-12-11",
-     "zeit_utc": "2026-12-11 21:02:03.105043",
-     "kauf": false,
+     "tag": "2026-12-14",
+     "zeit_utc": "2026-12-14 21:02:02.022630",
+     "kauf": true,
      "raus": false,
      "grund": null,
-     "dist": null,
-     "wr": -85.690377,
+     "dist": 387.514286,
+     "wr": -99.443285,
      "warten": false,
-     "ergebnis": "%R -85.7, bleibt offen (1 von 10 Sitzungen)",
-     "tage": 43,
-     "schluss": 7062.7,
-     "hoch_vortag": 7267.5,
-     "atr": 144.171429,
-     "sitzungen": 1
+     "ergebnis": "%R -99.4, bleibt offen (2 von 10 Sitzungen), Kauf (unter -90)",
+     "tage": 41,
+     "schluss": 6982.9,
+     "hoch_vortag": 7124.5,
+     "atr": 129.171429,
+     "sitzungen": 2
     },
-    "kurs": 7063.9
+    "kurs": 6979.4
    },
    "NSXUSD": {
     "epic": "US100",
     "letzte_pruefung": {
-     "tag": "2026-12-11",
-     "ergebnis": "%R -66.5, bleibt offen (1 von 10 Sitzungen)",
-     "wr": -66.474643,
-     "schluss": 26297.9,
-     "hoch_vortag": 27001.8,
-     "dist": null,
-     "atr": 811.435714,
-     "sitzungen": 1
+     "tag": "2026-12-14",
+     "ergebnis": "%R -99.4, bleibt offen (2 von 10 Sitzungen), Kauf (unter -90)",
+     "wr": -99.419372,
+     "schluss": 25948.1,
+     "hoch_vortag": 26501.0,
+     "dist": 2227.457143,
+     "atr": 742.485714,
+     "sitzungen": 2
     },
     "signal": {
      "markt": "NSXUSD",
-     "tag": "2026-12-11",
-     "zeit_utc": "2026-12-11 21:02:03.105043",
-     "kauf": false,
+     "tag": "2026-12-14",
+     "zeit_utc": "2026-12-14 21:02:02.022630",
+     "kauf": true,
      "raus": false,
      "grund": null,
-     "dist": null,
-     "wr": -66.474643,
+     "dist": 2227.457143,
+     "wr": -99.419372,
      "warten": false,
-     "ergebnis": "%R -66.5, bleibt offen (1 von 10 Sitzungen)",
-     "tage": 43,
-     "schluss": 26297.9,
-     "hoch_vortag": 27001.8,
-     "atr": 811.435714,
-     "sitzungen": 1
+     "ergebnis": "%R -99.4, bleibt offen (2 von 10 Sitzungen), Kauf (unter -90)",
+     "tage": 41,
+     "schluss": 25948.1,
+     "hoch_vortag": 26501.0,
+     "atr": 742.485714,
+     "sitzungen": 2
     },
-    "kurs": 26289.9
+    "kurs": 25924.9
    }
   }
  }

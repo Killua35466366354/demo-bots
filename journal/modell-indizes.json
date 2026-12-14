@@ -2,10 +2,10 @@
  "bot": "modell-indizes",
  "name": "Vorhersage-Modell Indizes (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 6",
- "stand": "2026-12-13T23:16:48",
+ "stand": "2026-12-14T20:46:58",
  "start": "2026-11-20T13:18:01",
  "pausiert": null,
- "status": "US500: Kauf offen ab 7090.0, Stop 6831.7, Ausstieg vor 2026-12-14 20:55 UTC. US100: Kauf offen ab 26386.5, Stop 24901.0, Ausstieg vor 2026-12-14 20:55 UTC. DAX: Kauf offen ab 25319.6, Stop 24588.4, Ausstieg vor 2026-12-14 20:55 UTC. FTSE 100: Kauf offen ab 10774.7, Stop 10536.9, Ausstieg vor 2026-12-14 20:55 UTC. Nikkei 225: Kauf offen ab 58742.5, Stop 55288.4, Ausstieg vor 2026-12-14 20:55 UTC",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-14): Kauf eröffnet",
  "regel": "Vorhersage-Modell auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Fassung modell_indizes): Eine logistische Regression schätzt aus Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt. Ab 54 % Kauf, bis 46 % Verkauf, Einstieg ab 18:00 New York, Stop 2 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_modell_indizes_bot.yaml",
@@ -17,73 +17,7 @@
   "UKXGBP": "FTSE 100",
   "JPXJPY": "Nikkei 225"
  },
- "offen": [
-  {
-   "id": "US500 2026-12-14",
-   "markt": "SPXUSD",
-   "epic": "US500",
-   "richtung": 1,
-   "entry": 7090.0,
-   "stop": 6831.7,
-   "size": 0.02,
-   "dist": 258.342857,
-   "wahrscheinlichkeit": 0.577739,
-   "opened_utc": "2026-12-13T23:02:03",
-   "bis_utc": "2026-12-14 20:55:00"
-  },
-  {
-   "id": "US100 2026-12-14",
-   "markt": "NSXUSD",
-   "epic": "US100",
-   "richtung": 1,
-   "entry": 26386.5,
-   "stop": 24901.0,
-   "size": 0.003,
-   "dist": 1484.971429,
-   "wahrscheinlichkeit": 0.572765,
-   "opened_utc": "2026-12-13T23:02:03",
-   "bis_utc": "2026-12-14 20:55:00"
-  },
-  {
-   "id": "DE40 2026-12-14",
-   "markt": "GRXEUR",
-   "epic": "DE40",
-   "richtung": 1,
-   "entry": 25319.6,
-   "stop": 24588.4,
-   "size": 0.006,
-   "dist": 722.885714,
-   "wahrscheinlichkeit": 0.562972,
-   "opened_utc": "2026-12-13T23:16:48",
-   "bis_utc": "2026-12-14 20:55:00"
-  },
-  {
-   "id": "UK100 2026-12-14",
-   "markt": "UKXGBP",
-   "epic": "UK100",
-   "richtung": 1,
-   "entry": 10774.7,
-   "stop": 10536.9,
-   "size": 0.01,
-   "dist": 233.971429,
-   "wahrscheinlichkeit": 0.56518,
-   "opened_utc": "2026-12-13T23:02:03",
-   "bis_utc": "2026-12-14 20:55:00"
-  },
-  {
-   "id": "J225 2026-12-14",
-   "markt": "JPXJPY",
-   "epic": "J225",
-   "richtung": 1,
-   "entry": 58742.5,
-   "stop": 55288.4,
-   "size": 0.25,
-   "dist": 3436.142857,
-   "wahrscheinlichkeit": 0.547371,
-   "opened_utc": "2026-12-13T23:02:03",
-   "bis_utc": "2026-12-14 20:55:00"
-  }
- ],
+ "offen": [],
  "ausgelassen": {
   "SPXUSD": {
    "fremd_alt": 9,
@@ -107,166 +41,36 @@
   }
  },
  "zusammenfassung": {
-  "trades": 20,
-  "pf_r": 5.967,
-  "summe_r": 3.93,
-  "trefferquote": 0.8,
-  "summe_eur": 16.09,
+  "trades": 25,
+  "pf_r": 2.81,
+  "summe_r": 3.04,
+  "trefferquote": 0.64,
+  "summe_eur": 12.3,
   "je_markt": {
    "SPXUSD": {
-    "trades": 4,
-    "summe_r": 0.817
+    "trades": 5,
+    "summe_r": 0.508
    },
    "NSXUSD": {
-    "trades": 4,
-    "summe_r": 0.779
+    "trades": 5,
+    "summe_r": 0.582
    },
    "GRXEUR": {
-    "trades": 4,
-    "summe_r": 0.803
+    "trades": 5,
+    "summe_r": 0.696
    },
    "UKXGBP": {
-    "trades": 4,
-    "summe_r": 0.919
+    "trades": 5,
+    "summe_r": 0.769
    },
    "JPXJPY": {
-    "trades": 4,
-    "summe_r": 0.611
+    "trades": 5,
+    "summe_r": 0.485
    }
   },
-  "urteil": "läuft (20 von 40 Trades)"
+  "urteil": "läuft (25 von 40 Trades)"
  },
  "letzte_trades": [
-  {
-   "id": "US500 2026-11-30",
-   "markt": "SPXUSD",
-   "epic": "US500",
-   "richtung": 1,
-   "tag": "2026-11-30",
-   "dealId": "00000000-7779-2c9f-049c-70210015549e",
-   "size": 0.01,
-   "entry": 7303.3,
-   "stop": 6960.4,
-   "dist": 351.885714,
-   "wahrscheinlichkeit": 0.62182,
-   "opened_utc": "2026-11-29T23:01:56",
-   "spaet_min": 1.9,
-   "nach_18_min": 1.9,
-   "seite": "Kauf",
-   "exit": 7361.6,
-   "grund": "zeit",
-   "closed_utc": "2026-11-30T20:46:58",
-   "naechte": 0,
-   "r_roh": 0.166,
-   "gebuehr_r": 0.0,
-   "r": 0.166,
-   "pnl_waehrung": 0.58,
-   "pnl_eur": 0.53
-  },
-  {
-   "id": "US100 2026-11-30",
-   "markt": "NSXUSD",
-   "epic": "US100",
-   "richtung": 1,
-   "tag": "2026-11-30",
-   "dealId": "00000000-7779-2d2a-049c-70210015549e",
-   "size": 0.002,
-   "entry": 26782.3,
-   "stop": 24810.6,
-   "dist": 1974.614286,
-   "wahrscheinlichkeit": 0.612565,
-   "opened_utc": "2026-11-29T23:01:56",
-   "spaet_min": 1.9,
-   "nach_18_min": 1.9,
-   "seite": "Kauf",
-   "exit": 27126.3,
-   "grund": "zeit",
-   "closed_utc": "2026-11-30T20:46:58",
-   "naechte": 0,
-   "r_roh": 0.174,
-   "gebuehr_r": 0.0,
-   "r": 0.174,
-   "pnl_waehrung": 0.69,
-   "pnl_eur": 0.63
-  },
-  {
-   "id": "DE40 2026-11-30",
-   "markt": "GRXEUR",
-   "epic": "DE40",
-   "richtung": 1,
-   "tag": "2026-11-30",
-   "dealId": "00000000-7779-2e15-049c-70210015549e",
-   "size": 0.005,
-   "entry": 25510.4,
-   "stop": 24580.7,
-   "dist": 916.157143,
-   "wahrscheinlichkeit": 0.605552,
-   "opened_utc": "2026-11-29T23:01:56",
-   "spaet_min": 1.9,
-   "nach_18_min": 1.9,
-   "seite": "Kauf",
-   "exit": 25467.7,
-   "grund": "zeit",
-   "closed_utc": "2026-11-30T20:46:58",
-   "naechte": 0,
-   "r_roh": -0.047,
-   "gebuehr_r": 0.0,
-   "r": -0.047,
-   "pnl_waehrung": -0.21,
-   "pnl_eur": -0.21
-  },
-  {
-   "id": "UK100 2026-11-30",
-   "markt": "UKXGBP",
-   "epic": "UK100",
-   "richtung": 1,
-   "tag": "2026-11-30",
-   "dealId": "00000000-7779-2eaf-049c-70210015549e",
-   "size": 0.01,
-   "entry": 10721.4,
-   "stop": 10441.0,
-   "dist": 278.871429,
-   "wahrscheinlichkeit": 0.595646,
-   "opened_utc": "2026-11-29T23:01:56",
-   "spaet_min": 1.9,
-   "nach_18_min": 1.9,
-   "seite": "Kauf",
-   "exit": 10732.4,
-   "grund": "zeit",
-   "closed_utc": "2026-11-30T20:46:58",
-   "naechte": 0,
-   "r_roh": 0.039,
-   "gebuehr_r": 0.0,
-   "r": 0.039,
-   "pnl_waehrung": 0.11,
-   "pnl_eur": 0.13
-  },
-  {
-   "id": "J225 2026-11-30",
-   "markt": "JPXJPY",
-   "epic": "J225",
-   "richtung": 1,
-   "tag": "2026-11-30",
-   "dealId": "00000000-7779-2f11-049c-70210015549e",
-   "size": 0.2,
-   "entry": 59132.2,
-   "stop": 54758.6,
-   "dist": 4358.1,
-   "wahrscheinlichkeit": 0.582004,
-   "opened_utc": "2026-11-29T23:01:56",
-   "spaet_min": 1.9,
-   "nach_18_min": 1.9,
-   "seite": "Kauf",
-   "exit": 60079.7,
-   "grund": "zeit",
-   "closed_utc": "2026-11-30T20:46:58",
-   "naechte": 0,
-   "r_roh": 0.217,
-   "gebuehr_r": 0.0,
-   "r": 0.217,
-   "pnl_waehrung": 189.5,
-   "pnl_eur": 1.09
-  },
   {
    "id": "US500 2026-12-07",
    "markt": "SPXUSD",
@@ -396,6 +200,136 @@
    "r": -0.273,
    "pnl_waehrung": -237.3,
    "pnl_eur": -1.36
+  },
+  {
+   "id": "US500 2026-12-14",
+   "markt": "SPXUSD",
+   "epic": "US500",
+   "richtung": 1,
+   "tag": "2026-12-14",
+   "dealId": "00000000-7ab0-1455-049c-70210015549e",
+   "size": 0.02,
+   "entry": 7090.0,
+   "stop": 6831.7,
+   "dist": 258.342857,
+   "wahrscheinlichkeit": 0.577739,
+   "opened_utc": "2026-12-13T23:02:03",
+   "spaet_min": 2.1,
+   "nach_18_min": 2.1,
+   "seite": "Kauf",
+   "exit": 7010.3,
+   "grund": "zeit",
+   "closed_utc": "2026-12-14T20:46:58",
+   "naechte": 0,
+   "r_roh": -0.309,
+   "gebuehr_r": 0.0,
+   "r": -0.309,
+   "pnl_waehrung": -1.59,
+   "pnl_eur": -1.48
+  },
+  {
+   "id": "US100 2026-12-14",
+   "markt": "NSXUSD",
+   "epic": "US100",
+   "richtung": 1,
+   "tag": "2026-12-14",
+   "dealId": "00000000-7ab0-1469-049c-70210015549e",
+   "size": 0.003,
+   "entry": 26386.5,
+   "stop": 24901.0,
+   "dist": 1484.971429,
+   "wahrscheinlichkeit": 0.572765,
+   "opened_utc": "2026-12-13T23:02:03",
+   "spaet_min": 2.1,
+   "nach_18_min": 2.1,
+   "seite": "Kauf",
+   "exit": 26094.7,
+   "grund": "zeit",
+   "closed_utc": "2026-12-14T20:46:58",
+   "naechte": 0,
+   "r_roh": -0.197,
+   "gebuehr_r": 0.0,
+   "r": -0.197,
+   "pnl_waehrung": -0.88,
+   "pnl_eur": -0.81
+  },
+  {
+   "id": "DE40 2026-12-14",
+   "markt": "GRXEUR",
+   "epic": "DE40",
+   "richtung": 1,
+   "tag": "2026-12-14",
+   "dealId": "00000000-7ab0-2bd8-049c-70210015549e",
+   "size": 0.006,
+   "entry": 25319.6,
+   "stop": 24588.4,
+   "dist": 722.885714,
+   "wahrscheinlichkeit": 0.562972,
+   "opened_utc": "2026-12-13T23:16:48",
+   "spaet_min": 16.8,
+   "nach_18_min": 16.8,
+   "seite": "Kauf",
+   "exit": 25242.2,
+   "grund": "zeit",
+   "closed_utc": "2026-12-14T20:46:58",
+   "naechte": 0,
+   "r_roh": -0.107,
+   "gebuehr_r": 0.0,
+   "r": -0.107,
+   "pnl_waehrung": -0.46,
+   "pnl_eur": -0.46
+  },
+  {
+   "id": "UK100 2026-12-14",
+   "markt": "UKXGBP",
+   "epic": "UK100",
+   "richtung": 1,
+   "tag": "2026-12-14",
+   "dealId": "00000000-7ab0-1496-049c-70210015549e",
+   "size": 0.01,
+   "entry": 10774.7,
+   "stop": 10536.9,
+   "dist": 233.971429,
+   "wahrscheinlichkeit": 0.56518,
+   "opened_utc": "2026-12-13T23:02:03",
+   "spaet_min": 2.1,
+   "nach_18_min": 2.1,
+   "seite": "Kauf",
+   "exit": 10739.5,
+   "grund": "zeit",
+   "closed_utc": "2026-12-14T20:46:58",
+   "naechte": 0,
+   "r_roh": -0.15,
+   "gebuehr_r": 0.0,
+   "r": -0.15,
+   "pnl_waehrung": -0.35,
+   "pnl_eur": -0.42
+  },
+  {
+   "id": "J225 2026-12-14",
+   "markt": "JPXJPY",
+   "epic": "J225",
+   "richtung": 1,
+   "tag": "2026-12-14",
+   "dealId": "00000000-7ab0-14c9-049c-70210015549e",
+   "size": 0.25,
+   "entry": 58742.5,
+   "stop": 55288.4,
+   "dist": 3436.142857,
+   "wahrscheinlichkeit": 0.547371,
+   "opened_utc": "2026-12-13T23:02:03",
+   "spaet_min": 2.1,
+   "nach_18_min": 2.1,
+   "seite": "Kauf",
+   "exit": 58310.0,
+   "grund": "zeit",
+   "closed_utc": "2026-12-14T20:46:58",
+   "naechte": 0,
+   "r_roh": -0.126,
+   "gebuehr_r": 0.0,
+   "r": -0.126,
+   "pnl_waehrung": -108.12,
+   "pnl_eur": -0.62
   }
  ],
  "blick": {
@@ -412,7 +346,7 @@
      "atr": 129.171429,
      "nach_18_min": 2.1
     },
-    "kurs": 7093.3
+    "kurs": 7010.3
    },
    "NSXUSD": {
     "epic": "US100",
@@ -425,7 +359,7 @@
      "atr": 742.485714,
      "nach_18_min": 2.1
     },
-    "kurs": 26382.3
+    "kurs": 26094.9
    },
    "GRXEUR": {
     "epic": "DE40",
@@ -438,49 +372,7 @@
      "atr": 361.442857,
      "nach_18_min": 16.8
     },
-    "signal": {
-     "markt": "GRXEUR",
-     "tag": "2026-12-14",
-     "einstieg_utc": "2026-12-13 23:16:48.275415",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.562972,
-     "dist": 722.885714,
-     "bis_utc": "2026-12-14 20:55:00",
-     "ok": true,
-     "warten": false,
-     "ergebnis": "Kauf: 56.3% für steigt",
-     "tage": 298,
-     "fremd_datum": {
-      "VIXCLS": "2026-12-11",
-      "VXVCLS": "2026-12-11",
-      "DGS10": "2026-12-11",
-      "DGS2": "2026-12-11"
-     },
-     "atr": 361.442857,
-     "fremd": {
-      "VIXCLS": {
-       "datum": "2026-12-11",
-       "erwartet": "2026-12-11",
-       "frisch": true
-      },
-      "VXVCLS": {
-       "datum": "2026-12-11",
-       "erwartet": "2026-12-11",
-       "frisch": true
-      },
-      "DGS10": {
-       "datum": "2026-12-11",
-       "erwartet": "2026-12-11",
-       "frisch": true
-      },
-      "DGS2": {
-       "datum": "2026-12-11",
-       "erwartet": "2026-12-11",
-       "frisch": true
-      }
-     }
-    },
-    "kurs": 25311.3
+    "kurs": 25242.2
    },
    "UKXGBP": {
     "epic": "UK100",
@@ -493,7 +385,7 @@
      "atr": 116.985714,
      "nach_18_min": 2.1
     },
-    "kurs": 10775.8
+    "kurs": 10739.5
    },
    "JPXJPY": {
     "epic": "J225",
@@ -506,7 +398,7 @@
      "atr": 1718.071429,
      "nach_18_min": 2.1
     },
-    "kurs": 58704.5
+    "kurs": 58310.0
    }
   }
  }

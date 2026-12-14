@@ -4,7 +4,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 
 | # | Strategie | Gruppe | Demo-Trades | Summe R | Gewinnfaktor | Demo-€ | Soll bisher | Aufstieg |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Gold-Bot C/B | verbessern | 8 | +10,85 | 3,16 | +190,64 | 8,5 Trades, +1,81 R | 8 von 100 Demo-Trades, 41 von 61 Tagen |
+| 1 | Gold-Bot C/B | verbessern | 9 | +9,85 | 2,64 | +170,13 | 8,5 Trades, +1,81 R | 9 von 100 Demo-Trades, 41 von 61 Tagen |
 | 2 | Gold nur Long (Teil C) | messung | 3 | +1,56 | 1,78 | +36,90 | – | Mess-Zeile: C allein gegen C und B, Urteil mit dem Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist) |
 | 3 | Trend-Rücksetzer US100 | behalten | 1 | +0,25 | – | +0,58 | 1,4 Trades, +0,14 R | 1 von 100 Demo-Trades, 40 von 61 Tagen |
 | 4 | Trend-Rücksetzer US500 | behalten | 1 | +0,13 | – | +0,54 | 1,5 Trades, +0,33 R | 1 von 100 Demo-Trades, 40 von 61 Tagen |
@@ -25,8 +25,8 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 5 | -2,70 | -27 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 192 Trades, +16,36 R, Gewinnfaktor 1,14. Aufstieg: 192 von 100 Demo-Trades, 41 von 61 Tagen.
-Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 102 Trades, -0,89 R, Gewinnfaktor 0,98.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 193 Trades, +15,36 R, Gewinnfaktor 1,13. Aufstieg: 193 von 100 Demo-Trades, 41 von 61 Tagen.
+Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 103 Trades, -1,89 R, Gewinnfaktor 0,96.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades

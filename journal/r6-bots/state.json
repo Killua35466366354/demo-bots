@@ -2,7 +2,7 @@
  "bots": {
   "r6-vortag-usdjpy": {
    "status": "beendet am 04.11.2026 (Vergleich 2025 bis heute nicht bestanden: Gewinnfaktor 0,95, vor dem ersten Trade); Konto an r6-vortag-gbpusd übergeben",
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -24,16 +24,16 @@
   },
   "r6-london-gbpusd": {
    "status": "wartet auf das nächste Signal",
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "konto_id": "332263759556203678",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1060.32,
+   "kontostand": 1059.4,
    "waehrung": "EUR",
    "start_utc": "2026-11-04T11:47:05.194282",
    "start_kontostand": 1000.0,
    "letzte_entscheidung": {
-    "zeit": "2026-12-14T16:46:36.554129",
+    "zeit": "2026-12-14T17:01:37.335758",
     "action": "none",
     "why": [
      "heute erledigt"
@@ -54,7 +54,7 @@
   },
   "r6-noise-usdjpy": {
    "status": "abgelöst (nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6); Konto freigegeben",
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -124,7 +124,7 @@
   },
   "r6-vortag-eurusd": {
    "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 3 Demo-Trades alle am Stop, -3,08 R); Konto freigegeben",
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -157,7 +157,7 @@
   },
   "r6-vortag-gbpusd": {
    "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 4 Demo-Trades alle am Stop, -4,04 R); Konto freigegeben",
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -216,7 +216,7 @@
    "orders": null,
    "status": "beendet am 22.11.2026 (Kirons Wort: größtes Minus nach Pine-Gold TP 3, 4 Trades alle am Stop, -18,09 Euro Spielgeld); Konto freigegeben",
    "position": null,
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "tag_erledigt": "2026-11-20",
    "nachgeprueft": [
     "2026-11-05"
@@ -250,7 +250,7 @@
    "orders": null,
    "status": "beendet am 12.12.2026 (Kirons Wort: Mess-Bot zu Vortag EUR/USD, 3 Demo-Trades alle am Stop, -3,00 R); Konto freigegeben",
    "position": null,
-   "stand_utc": "2026-12-14T16:46:36.554129",
+   "stand_utc": "2026-12-14T17:01:37.335758",
    "tag_erledigt": "2026-12-03",
    "fremd": [],
    "open": null,
@@ -260,8 +260,8 @@
  },
  "zwilling": {
   "vortag_stop_oco|USDJPY": "2026-12-11",
-  "london_stunde_long|GBPUSD": "2026-12-11",
-  "noise_band|USDJPY": "2026-12-11",
+  "london_stunde_long|GBPUSD": "2026-12-14",
+  "noise_band|USDJPY": "2026-12-14",
   "vortag_stop_oco|EURUSD": "2026-12-11",
   "vortag_stop_oco|GBPUSD": "2026-12-11",
   "vortag_stop_oco|GBPJPY": "2026-12-11",
@@ -334,12 +334,6 @@
   },
   "USDJPY": {
    "tageswerte": {
-    "2026-11-30": {
-     "atr14": 0.7938571428571412,
-     "atr100": 1.0515499999999995,
-     "schwankung": 0.754939986550465,
-     "bis": "2026-11-27"
-    },
     "2026-12-01": {
      "atr14": 0.7518571428571416,
      "atr100": 1.0475199999999996,
@@ -393,9 +387,15 @@
      "atr100": 1.0723999999999991,
      "schwankung": 0.76563915383386,
      "bis": "2026-12-10"
+    },
+    "2026-12-14": {
+     "atr14": 0.8026428571428588,
+     "atr100": 1.0769099999999994,
+     "schwankung": 0.7453202748074206,
+     "bis": "2026-12-11"
     }
    }
   }
  },
- "stand_utc": "2026-12-14T16:46:36.554129"
+ "stand_utc": "2026-12-14T17:01:37.335758"
 }

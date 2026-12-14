@@ -3,7 +3,7 @@
  "name": "Gold Groß-Box, Stop 1,25-fach (Schatten-Zwilling)",
  "konto": "Schatten (keine Order)",
  "original": "gold-grossbox",
- "stand": "2026-12-11T22:11:37+00:00",
+ "stand": "2026-12-14T00:11:34+00:00",
  "start": "2026-11-20T00:00:00",
  "status": "keine neuen Trades",
  "regel": "Wie die Groß-Box (große Box aus 1-Std.-SuperTrend und 4-Std.-Strukturbruch, Einstiege nur in Boxrichtung, höchstens 3 offen, ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box), nur der Stop ist 1,25-mal so weit weg. Schatten ohne Order.",
@@ -17,21 +17,11 @@
   "summe_r": -5.06,
   "trefferquote": 0.462,
   "summe_eur": null,
-  "urteil": "Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6"
+  "urteil": "beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R)"
  },
  "zwilling": {
-  "status": "frueh_ende",
-  "text": "Zwilling endet: Gewinnfaktor 0.60 nach 25 Trades unter 0.6",
-  "zwilling": {
-   "trades": 25,
-   "pf": 0.596,
-   "summe_r": -5.23
-  },
-  "original": {
-   "trades": 27,
-   "pf": 1.345,
-   "summe_r": 3.86
-  }
+  "status": "beendet",
+  "text": "beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R)"
  },
  "letzte_trades": [
   {

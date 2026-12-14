@@ -42,10 +42,51 @@
    "tp1": false,
    "einstand": null,
    "box_ende": null
+  },
+  {
+   "id": "2026-12-14T10:30",
+   "art": "c",
+   "richtung": -1,
+   "signal": "2026-12-14 10:30:00",
+   "einstieg_zeit": "2026-12-14 10:30:00",
+   "opened_utc": "2026-12-14T10:31:49",
+   "dist": 21.77,
+   "sim_einstieg": 3679.62,
+   "teile": [
+    {
+     "dealId": "00000000-7ab3-9956-049c-70210015549e",
+     "size": 0.08,
+     "entry": 3679.9,
+     "ziel_nr": 1,
+     "stop": 3701.67,
+     "ziel": 3658.13,
+     "ziel_orig": 3658.13,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    },
+    {
+     "dealId": "00000000-7ab3-9965-049c-70210015549e",
+     "size": 0.16,
+     "entry": 3679.9,
+     "ziel_nr": 2,
+     "stop": 3701.67,
+     "ziel": null,
+     "ziel_orig": null,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    }
+   ],
+   "tp1": false,
+   "einstand": null,
+   "box_ende": null
   }
  ],
  "summe_r": 6.901,
  "trades": 34,
- "stand": "2026-12-14T10:16:48",
- "letzte_kerze": "2026-12-14 09:00:00"
+ "stand": "2026-12-14T10:31:49",
+ "letzte_kerze": "2026-12-14 10:30:00"
 }

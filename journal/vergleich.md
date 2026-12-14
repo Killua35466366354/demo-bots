@@ -25,7 +25,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 5 | -2,70 | -27 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 196 Trades, +19,09 R, Gewinnfaktor 1,17. Aufstieg: 196 von 100 Demo-Trades, 41 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 197 Trades, +19,89 R, Gewinnfaktor 1,17. Aufstieg: 197 von 100 Demo-Trades, 41 von 61 Tagen.
 Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 104 Trades, -2,89 R, Gewinnfaktor 0,94.
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
@@ -43,7 +43,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 8 | -6,03 R | 0,00 | -29,14 | läuft (8 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 8 von 100 Demo-Trades, 33 von 61 Tagen |
 | Gold 4-Std.-Ausbruch mit Tagestrend | Account 4 | 2026-11-12 | 6 | +1,48 R | 2,83 | +6,67 | läuft (6 von 40 Trades) | suche/VORAB_gold_ausbruch4h_bot.yaml | 6 von 100 Demo-Trades, 32 von 61 Tagen |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei | Account 7 | 2026-11-19 | 6 | -0,79 R | 0,42 | -4,00 | läuft (6 von 40 Trades) | suche/VORAB_welt_ausbruch4h_bot.yaml | 6 von 100 Demo-Trades, 25 von 61 Tagen |
-| Bollinger Krypto umgedreht | Account 3 | 2026-11-20 | 23 | +2,11 R | 1,14 | +10,82 | läuft (23 von 40 Trades) | suche/VORAB_krypto_bollinger_bot.yaml | 23 von 100 Demo-Trades, 24 von 61 Tagen |
+| Bollinger Krypto umgedreht | Account 3 | 2026-11-20 | 24 | +1,09 R | 1,07 | +5,76 | läuft (24 von 40 Trades) | suche/VORAB_krypto_bollinger_bot.yaml | 24 von 100 Demo-Trades, 24 von 61 Tagen |
 | Vorhersage-Modell Indizes | Account 6 | 2026-11-20 | 25 | +3,04 R | 2,81 | +12,30 | läuft (25 von 40 Trades) | suche/VORAB_modell_indizes_bot.yaml | 25 von 100 Demo-Trades, 24 von 61 Tagen |
 | Tag nach einem VIX-Sprung | Account 5 | 2026-11-20 | 15 | +1,95 R | 4,93 | +9,55 | läuft (10 von 40 Trades) | suche/VORAB_vix_sprung_spaet.yaml | 15 von 100 Demo-Trades, 24 von 61 Tagen |
 | Williams %R | Account 7 | 2026-11-20 | 2 | +1,14 R | – | +4,37 | läuft (2 von 40 Trades) | suche/VORAB_williams_bot.yaml | 2 von 100 Demo-Trades, 24 von 61 Tagen |
@@ -52,6 +52,6 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 9 | -1,82 R | 0,66 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 9 von 100 Demo-Trades, 18 von 61 Tagen |
 | V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 18 | -0,17 R | 0,98 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 18 von 100 Demo-Trades, 18 von 61 Tagen |
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 8 von 61 Tagen |
-| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 92 | +21,98 R | 1,33 | +109,17 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 92 von 100 Demo-Trades, 34 von 61 Tagen. Hand-Bot, Regel-Ausstiege 77 Trades -5,43 R, Hand-Ausstiege 15 Trades +27,41 R |
+| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 93 | +22,78 R | 1,35 | +113,14 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 93 von 100 Demo-Trades, 34 von 61 Tagen. Hand-Bot, Regel-Ausstiege 78 Trades -4,64 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

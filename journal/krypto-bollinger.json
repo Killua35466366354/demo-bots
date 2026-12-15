@@ -2,10 +2,10 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-15T06:01:56",
+ "stand": "2026-12-15T06:47:02",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
- "status": "Bitcoin: Verkauf offen ab 45153.6, Stop 45836.09, Ziel 43787.12, Ausstieg spätestens 2026-12-16 03:00 UTC. Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
+ "status": "Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -15,19 +15,6 @@
   "ETHUSD": "Ether"
  },
  "offen": [
-  {
-   "id": "BTCUSD 2026-12-15T03:00",
-   "markt": "BTCUSD",
-   "epic": "BTCUSD",
-   "richtung": -1,
-   "entry": 45153.6,
-   "stop": 45836.09,
-   "ziel": 43787.12,
-   "size": 0.0078,
-   "dist": 682.990045,
-   "opened_utc": "2026-12-15T03:02:00",
-   "bis_utc": "2026-12-16 03:00:00"
-  },
   {
    "id": "ETHUSD 2026-12-14T23:00",
    "markt": "ETHUSD",
@@ -43,49 +30,24 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 24,
-  "pf_r": 1.07,
-  "summe_r": 1.09,
-  "trefferquote": 0.375,
-  "summe_eur": 5.76,
+  "trades": 25,
+  "pf_r": 1.199,
+  "summe_r": 3.1,
+  "trefferquote": 0.4,
+  "summe_eur": 15.73,
   "je_markt": {
    "BTCUSD": {
-    "trades": 12,
-    "summe_r": 1.493
+    "trades": 13,
+    "summe_r": 3.501
    },
    "ETHUSD": {
     "trades": 12,
     "summe_r": -0.401
    }
   },
-  "urteil": "läuft (24 von 40 Trades)"
+  "urteil": "läuft (25 von 40 Trades)"
  },
  "letzte_trades": [
-  {
-   "id": "BTCUSD 2026-12-03T10:00",
-   "markt": "BTCUSD",
-   "epic": "BTCUSD",
-   "richtung": -1,
-   "grenze": "2026-12-03 10:00:00",
-   "dealId": "00000000-7834-4d0e-049c-701d0015549e",
-   "size": 0.0041,
-   "entry": 52950.7,
-   "stop": 54255.14,
-   "ziel": 50340.92,
-   "dist": 1304.741041,
-   "opened_utc": "2026-12-03T10:02:06",
-   "spaet_min": 2.1,
-   "seite": "Verkauf",
-   "exit": 54255.15,
-   "grund": "stop",
-   "closed_utc": "2026-12-03T15:34:13",
-   "naechte": 0,
-   "r_roh": -1.0,
-   "gebuehr_r": 0.0,
-   "r": -1.0,
-   "pnl_waehrung": -5.35,
-   "pnl_eur": -4.93
-  },
   {
    "id": "BTCUSD 2026-12-04T19:00",
    "markt": "BTCUSD",
@@ -310,6 +272,31 @@
    "r": -1.021,
    "pnl_waehrung": -5.43,
    "pnl_eur": -5.06
+  },
+  {
+   "id": "BTCUSD 2026-12-15T03:00",
+   "markt": "BTCUSD",
+   "epic": "BTCUSD",
+   "richtung": -1,
+   "grenze": "2026-12-15 03:00:00",
+   "dealId": "00000000-7ac7-7afd-049c-701d0015549e",
+   "size": 0.0078,
+   "entry": 45153.6,
+   "stop": 45836.09,
+   "ziel": 43787.12,
+   "dist": 682.990045,
+   "opened_utc": "2026-12-15T03:02:00",
+   "spaet_min": 2.0,
+   "seite": "Verkauf",
+   "exit": 43781.95,
+   "grund": "ziel",
+   "closed_utc": "2026-12-15T06:41:01",
+   "naechte": 0,
+   "r_roh": 2.008,
+   "gebuehr_r": 0.0,
+   "r": 2.008,
+   "pnl_waehrung": 10.7,
+   "pnl_eur": 9.97
   }
  ],
  "blick": {
@@ -321,7 +308,7 @@
      "grenze": "2026-12-15 06:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 44302.6
+    "kurs": 43715.5
    },
    "ETHUSD": {
     "epic": "ETHUSD",
@@ -329,7 +316,7 @@
      "grenze": "2026-12-15 06:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1370.85
+    "kurs": 1357.97
    }
   }
  }

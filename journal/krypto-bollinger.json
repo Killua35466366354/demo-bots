@@ -2,10 +2,10 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-15T06:47:02",
+ "stand": "2026-12-15T07:01:59",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
- "status": "Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
+ "status": "Bitcoin: Verkauf offen ab 43855.6, Stop 44616.44, Ziel 42408.78, Ausstieg spätestens 2026-12-16 07:00 UTC. Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -15,6 +15,19 @@
   "ETHUSD": "Ether"
  },
  "offen": [
+  {
+   "id": "BTCUSD 2026-12-15T07:00",
+   "markt": "BTCUSD",
+   "epic": "BTCUSD",
+   "richtung": -1,
+   "entry": 43855.6,
+   "stop": 44616.44,
+   "ziel": 42408.78,
+   "size": 0.0072,
+   "dist": 735.886851,
+   "opened_utc": "2026-12-15T07:01:59",
+   "bis_utc": "2026-12-16 07:00:00"
+  },
   {
    "id": "ETHUSD 2026-12-14T23:00",
    "markt": "ETHUSD",
@@ -300,23 +313,48 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-15 07:00:00",
+  "naechste_stunde_endet_utc": "2026-12-15 08:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-15 06:00:00",
-     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+     "grenze": "2026-12-15 07:00:00",
+     "ergebnis": "Verkauf eröffnet",
+     "richtung": -1,
+     "schluss": 43631.3,
+     "mitte": 45927.1875,
+     "oben": 47809.476697,
+     "unten": 44044.898303,
+     "rsi": 17.457111,
+     "atr": 490.591234,
+     "dist": 735.886851
     },
-    "kurs": 43715.5
+    "signal": {
+     "markt": "BTCUSD",
+     "grenze": "2026-12-15 07:00:00",
+     "richtung": -1,
+     "dist": 735.886851,
+     "ziel_abstand": 1471.773701,
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Verkauf: Schluss unter dem unteren Band, umgedreht",
+     "tage": 40,
+     "schluss": 43631.3,
+     "mitte": 45927.1875,
+     "oben": 47809.476697,
+     "unten": 44044.898303,
+     "rsi": 17.457111,
+     "atr": 490.591234
+    },
+    "kurs": 43880.55
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-15 06:00:00",
+     "grenze": "2026-12-15 07:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1357.97
+    "kurs": 1359.88
    }
   }
  }

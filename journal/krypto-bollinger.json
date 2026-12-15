@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-15T00:03:49",
+ "stand": "2026-12-15T01:01:58",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
@@ -300,25 +300,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-15 01:00:00",
+  "naechste_stunde_endet_utc": "2026-12-15 02:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-15 00:00:00",
+     "grenze": "2026-12-15 01:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 45676.15,
-     "mitte": 46716.6625,
-     "oben": 47736.397524,
-     "unten": 45696.927476,
-     "rsi": 32.686249,
-     "atr": 478.490012,
+     "schluss": 45651.5,
+     "mitte": 46637.4425,
+     "oben": 47727.281479,
+     "unten": 45547.603521,
+     "rsi": 32.439685,
+     "atr": 465.590725,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-12-15 00:00:00",
+     "grenze": "2026-12-15 01:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -326,22 +326,22 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 45676.15,
-     "mitte": 46716.6625,
-     "oben": 47736.397524,
-     "unten": 45696.927476,
-     "rsi": 32.686249,
-     "atr": 478.490012
+     "schluss": 45651.5,
+     "mitte": 46637.4425,
+     "oben": 47727.281479,
+     "unten": 45547.603521,
+     "rsi": 32.439685,
+     "atr": 465.590725
     },
-    "kurs": 45748.25
+    "kurs": 45482.55
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-15 00:00:00",
+     "grenze": "2026-12-15 01:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1384.36
+    "kurs": 1385.52
    }
   }
  }

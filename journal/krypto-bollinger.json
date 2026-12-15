@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-14T23:46:47",
+ "stand": "2026-12-15T00:03:49",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Verkauf offen ab 1368.34, Stop 1394.32, Ziel 1316.89, Ausstieg spätestens 2026-12-15 23:00 UTC",
@@ -300,39 +300,48 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-15 00:00:00",
+  "naechste_stunde_endet_utc": "2026-12-15 01:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-14 23:00:00",
-     "ergebnis": "Verkauf eröffnet",
-     "richtung": -1,
-     "schluss": 45267.5,
-     "mitte": 46797.8875,
-     "oben": 47728.018966,
-     "unten": 45867.756034,
-     "rsi": 23.766605,
-     "atr": 454.735397,
-     "dist": 682.103096
+     "grenze": "2026-12-15 00:00:00",
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
+     "richtung": 0,
+     "schluss": 45676.15,
+     "mitte": 46716.6625,
+     "oben": 47736.397524,
+     "unten": 45696.927476,
+     "rsi": 32.686249,
+     "atr": 478.490012,
+     "dist": null
     },
-    "kurs": 45673.35
+    "signal": {
+     "markt": "BTCUSD",
+     "grenze": "2026-12-15 00:00:00",
+     "richtung": 0,
+     "dist": null,
+     "ziel_abstand": null,
+     "ok": false,
+     "warten": false,
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
+     "tage": 40,
+     "schluss": 45676.15,
+     "mitte": 46716.6625,
+     "oben": 47736.397524,
+     "unten": 45696.927476,
+     "rsi": 32.686249,
+     "atr": 478.490012
+    },
+    "kurs": 45748.25
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-14 23:00:00",
-     "ergebnis": "Verkauf eröffnet",
-     "richtung": -1,
-     "schluss": 1373.66,
-     "mitte": 1451.3135,
-     "oben": 1499.43608,
-     "unten": 1403.19092,
-     "rsi": 20.219849,
-     "atr": 17.207496,
-     "dist": 25.811243
+     "grenze": "2026-12-15 00:00:00",
+     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1383.05
+    "kurs": 1384.36
    }
   }
  }

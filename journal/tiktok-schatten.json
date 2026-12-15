@@ -13350,7 +13350,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.001,
+   "ergebnis_r": 0.584,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -13373,7 +13373,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.085,
+   "ergebnis_r": 0.616,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -13389,7 +13389,7 @@
    "tp3": null,
    "r_usd": 39.11,
    "teile": [],
-   "ergebnis_r": 0.503,
+   "ergebnis_r": 0.189,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -13412,26 +13412,26 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.001,
+   "ergebnis_r": 0.584,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  },
  "vorhersage": {
-  "richtung": 1,
-  "linie": 3705.51,
-  "gerade_gedreht": false,
-  "kerze": "2026-12-15 20:00:00",
-  "kurs": 3715.05,
+  "richtung": -1,
+  "linie": 3722.37,
+  "gerade_gedreht": true,
+  "kerze": "2026-12-15 21:00:00",
+  "kurs": 3702.75,
   "genauer_175": {
-   "richtung": 1,
-   "linie": 3707.68,
-   "gerade_gedreht": false
+   "richtung": -1,
+   "linie": 3720.44,
+   "gerade_gedreht": true
   },
   "grosse_box": 0,
-  "text": "Kauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
-  "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
+  "text": "Gerade auf Verkauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
+  "text_175": "Gerade auf Verkauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/1,75, genauerer Nachbau)",
   "text_gross": "Keine große Box, 1 Std. und 4 Std. uneinig (gross_box_kerze, nur in dieser Richtung neue Trades)",
   "text_gesamt": "Alle sieben zusammen: 4 Long und 0 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
@@ -13486,8 +13486,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-15T20:11:42+00:00",
- "letzte_kerze": "2026-12-15 19:45:00",
+ "stand": "2026-12-15T21:11:31+00:00",
+ "letzte_kerze": "2026-12-15 20:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

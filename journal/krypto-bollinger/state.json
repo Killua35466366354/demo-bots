@@ -6,38 +6,57 @@
  "maerkte": {
   "BTCUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-16 14:00:00",
+   "letzte_grenze": "2026-12-16 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-16 14:00:00",
+    "grenze": "2026-12-16 15:00:00",
     "ergebnis": "Schluss im Band oder RSI nicht extrem",
     "richtung": 0,
-    "schluss": 43718.1,
-    "mitte": 44520.4575,
-    "oben": 45606.953401,
-    "unten": 43433.961599,
-    "rsi": 36.244734,
-    "atr": 520.655523,
+    "schluss": 43371.05,
+    "mitte": 44424.77,
+    "oben": 45561.094153,
+    "unten": 43288.445847,
+    "rsi": 32.651138,
+    "atr": 526.630129,
     "dist": null
    },
    "letzter_schluss": "2026-12-15T08:47:00"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-16 14:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-16T15:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": -1,
+    "grenze": "2026-12-16 15:00:00",
+    "dealId": "00000000-7b63-ded6-049c-701d0015549e",
+    "size": 0.209,
+    "entry": 1330.88,
+    "stop": 1356.42,
+    "ziel": 1279.84,
+    "dist": 25.525538,
+    "bid_ein": 1330.89,
+    "opened_utc": "2026-12-16T15:02:11",
+    "spaet_min": 2.2,
+    "bis_utc": "2026-12-17 15:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.070345
+   },
+   "letzte_grenze": "2026-12-16 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-16 14:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1367.61,
-    "mitte": 1388.514,
-    "oben": 1415.849718,
-    "unten": 1361.178282,
-    "rsi": 38.974182,
-    "atr": 15.440642,
-    "dist": null
+    "grenze": "2026-12-16 15:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 1335.94,
+    "mitte": 1385.2725,
+    "oben": 1420.314979,
+    "unten": 1350.230021,
+    "rsi": 28.812433,
+    "atr": 17.017025,
+    "dist": 25.525538
    },
    "letzter_schluss": "2026-12-15T12:29:44"
   }
  },
- "stand": "2026-12-16T14:01:58"
+ "stand": "2026-12-16T15:02:11"
 }

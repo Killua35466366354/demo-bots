@@ -2,7 +2,7 @@
  "bot": "gold-zonen",
  "name": "Gold-Zonen Bruch (Rollenwechsel)",
  "konto": "Account 2 …2606",
- "stand": "2026-12-16T18:08:42",
+ "stand": "2026-12-16T19:08:38",
  "start": "2026-11-11T11:48:44",
  "pausiert": null,
  "status": "keine Order, wartet auf den nächsten Bruch einer Zone",
@@ -257,25 +257,33 @@
   }
  ],
  "blick": {
-  "kurs": 3615.21,
-  "plan_von": "2026-12-16 18:00:00",
-  "letzte_4h_kerze_bis": "2026-12-16 15:00:00",
-  "atr_4h": 35.66,
+  "kurs": 3640.63,
+  "plan_von": "2026-12-16 19:00:00",
+  "letzte_4h_kerze_bis": "2026-12-16 19:00:00",
+  "atr_4h": 35.58,
   "zonen": [
    {
     "zone": "U2026120812",
     "seite": "Verkauf",
     "linie": 3747.24,
     "stop": 3770.08,
-    "noch_kerzen": 7,
+    "noch_kerzen": 6,
     "stand": "verbraucht: gehandelt"
+   },
+   {
+    "zone": "U2026121400",
+    "seite": "Verkauf",
+    "linie": 3641.12,
+    "stop": 3656.72,
+    "noch_kerzen": 30,
+    "stand": "verbraucht: Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"
    },
    {
     "zone": "U2026121520",
     "seite": "Verkauf",
     "linie": 3652.22,
     "stop": 3674.03,
-    "noch_kerzen": 29,
+    "noch_kerzen": 28,
     "stand": "verbraucht: Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"
    }
   ],

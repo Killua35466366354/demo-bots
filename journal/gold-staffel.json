@@ -4,60 +4,22 @@
  "epic": "GOLD",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-17T12:48:41",
+ "stand": "2026-12-17T13:03:40",
  "start": "2026-11-10T17:08:37",
- "status": "Short offen, Stop 3694.74, TP1 bei 3657.57",
+ "status": "wartet auf den nächsten Trade des Gold-Bots",
  "regel": "Gleiche Einstiege, Größe und Stop wie der Gold-Bot C/B auf dem Hauptkonto, dazu Take-Profits verteilt: TP1 +2 R, TP2 +4 R, TP3 +6 R beim Broker. Wächter alle 5 Minuten: nach TP1 kommt der Stop auf TP1, nach TP2 auf TP2, so endet ein Trade, der +2 R erreicht hat, nie mehr im Minus. Abfänger wie Account 5: nach 4 Std. Stop 0,5 R hinter dem besten Kurs. Schließt der Gold-Bot, schließt er auch.",
  "vorab_abfang": "suche/VORAB_gold_staffel_abfang.yaml",
  "vorab": "suche/VORAB_gold_staffel.yaml",
  "test": "Rechnung 2023-25 nur als Auskunft: +32,1 R statt +109,7 R beim Gold-Bot (GF 1,25 statt 1,69), 2026 -7,8 R statt +8,0 R, 2015-22 -99,6 R statt -199,5 R. Mit Abfänger 2023-25 +6,8 R (GF 1,07), 2026 -7,4 R. Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
- "offen": {
-  "dealId": "00000000-7b7c-1536-049c-70190015549e",
-  "gold_deal": "00000000-7bab-ec85-049b-eb710015549e",
-  "richtung": -1,
-  "size": 1.0,
-  "entry": 3682.35,
-  "stop": 3694.74,
-  "dist": 12.39,
-  "tp": [
-   3657.57,
-   3632.79,
-   3608.01
-  ],
-  "stufe": 0,
-  "opened_utc": "2026-12-17T10:13:31",
-  "bester": 3672.39
- },
+ "offen": null,
  "zusammenfassung": {
-  "trades": 8,
-  "pf_r": 1.06,
-  "summe_r": 0.186,
-  "summe_eur": 9.25,
+  "trades": 9,
+  "pf_r": 0.79,
+  "summe_r": -0.82,
+  "summe_eur": -2.39,
   "urteil": "Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades"
  },
  "letzte_trades": [
-  {
-   "dealId": "00000000-76c6-da1c-049c-70190015549e",
-   "gold_deal": "00000000-76f5-ea35-049b-eb710015549e",
-   "richtung": -1,
-   "size": 0.89,
-   "entry": 3571.63,
-   "stop": 3598.85,
-   "dist": 27.22,
-   "tp": [
-    3517.19,
-    3462.75,
-    3408.94
-   ],
-   "stufe": 0,
-   "opened_utc": "2026-11-26T01:13:40",
-   "bester": 3554.63,
-   "exit": 3598.86,
-   "quelle": "Stop",
-   "closed_utc": "2026-11-26T02:38:42",
-   "r": -1.0,
-   "pnl_eur": -22.09
-  },
   {
    "dealId": "00000000-76c8-c4af-049c-70190015549e",
    "gold_deal": "00000000-76f8-d04d-049b-eb710015549e",
@@ -159,6 +121,28 @@
    "closed_utc": "2026-12-11T18:03:44",
    "r": -0.111,
    "pnl_eur": -2.37
+  },
+  {
+   "dealId": "00000000-7b7c-1536-049c-70190015549e",
+   "gold_deal": "00000000-7bab-ec85-049b-eb710015549e",
+   "richtung": -1,
+   "size": 1.0,
+   "entry": 3682.35,
+   "stop": 3694.74,
+   "dist": 12.39,
+   "tp": [
+    3657.57,
+    3632.79,
+    3608.01
+   ],
+   "stufe": 0,
+   "opened_utc": "2026-12-17T10:13:31",
+   "bester": 3672.39,
+   "exit": 3694.82,
+   "quelle": "Stop",
+   "closed_utc": "2026-12-17T13:03:40",
+   "r": -1.006,
+   "pnl_eur": -11.64
   }
  ]
 }

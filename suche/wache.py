@@ -13,6 +13,10 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
    (journal/wache.json, für den 5-Minuten-Lauf journal/pine-wache.json). Ab ALARM_AB Läufen in Folge meldet der
    15-Minuten-Lauf das an healthchecks.io (Check "bot-schritte"). Ein einzelner Aussetzer der Börsen-Schnittstelle
    löst nichts aus. Die Dateien ändern sich nur, wenn sich die Zählung ändert.
+   Seit dem 17.12.2026 zählt die Wache zusätzlich je Schritt die Fehler in 24 Stunden (Schlüssel "tag"). Ab
+   TAG_ALARM_AB Fehlern meldet sie auch dann, wenn der Schritt nie ALARM_AB Läufe in Folge scheitert. Anlass: Der
+   Gold-Zonen-Schritt scheiterte seit dem 14.12.2026 bis zu 90-mal am Tag an der Anmeldung, aber immer nur jeden dritten
+   Lauf, und niemand bekam eine Meldung.
 
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
@@ -30,7 +34,7 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +43,9 @@ PROTOKOLL = "journal/strategie-suche-protokoll.md"
 # steht dort in journal/gold-backtest-protokoll.md. Der Schlüssel "VORAB sha256 " gehört in diesem Repo suche/VORAB.yaml.
 AUSNAHMEN = {"gold/backtest/VORAB.yaml": "Siegel im privaten Repo (journal/gold-backtest-protokoll.md)"}
 ALARM_AB = 3                               # so viele Läufe in Folge muss ein Schritt scheitern
+TAG_ALARM_AB = 6                           # oder so viele Fehler in einem Fenster von TAG_FENSTER
+TAG_FENSTER = timedelta(hours=24)
+STAMP = "%Y-%m-%dT%H:%MZ"
 ZUSTAND = {"demo-bots": "journal/wache.json", "pine5m": "journal/pine-wache.json"}
 CHECK_SIEGEL = "siegel"
 CHECK_SCHRITTE = "bot-schritte"
@@ -108,6 +115,65 @@ def zaehlen(alt, fehler: list[str], stamp: str) -> dict:
     return neu
 
 
+def _zeit(stamp) -> datetime | None:
+    try:
+        return datetime.strptime(str(stamp), STAMP).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def tag_zaehlen(alt_tag, alt_schritte, fehler: list[str], stamp: str) -> dict:
+    """Fehler je Schritt in einem Fenster von 24 Stunden ab seinem ersten Fehler (höchstens TAG_ALARM_AB, damit die
+    Datei danach still bleibt). Ein abgelaufenes Fenster fällt heraus, der nächste Fehler beginnt ein neues. Ein Fehler
+    zählt nicht, solange der Schritt schon ALARM_AB Läufe in Folge gescheitert ist, denn dann steht der Alarm ohnehin."""
+    alt_tag = alt_tag if isinstance(alt_tag, dict) else {}
+    alt_schritte = alt_schritte if isinstance(alt_schritte, dict) else {}
+    jetzt = _zeit(stamp)
+    neu = {}
+    for sid, v in alt_tag.items():
+        if not isinstance(v, dict):
+            continue
+        seit = _zeit(v.get("seit"))
+        if jetzt is not None and seit is not None and jetzt - seit >= TAG_FENSTER:
+            continue
+        try:
+            n = int(v.get("fehler") or 0)
+        except (TypeError, ValueError):
+            continue
+        neu[sid] = {"seit": v.get("seit"), "fehler": min(n, TAG_ALARM_AB)}
+    for sid in fehler:
+        a = alt_schritte.get(sid)
+        try:
+            in_folge = int(a.get("in_folge") or 0) if isinstance(a, dict) else 0
+        except (TypeError, ValueError):
+            in_folge = 0
+        if in_folge >= ALARM_AB:
+            continue
+        if sid in neu:
+            neu[sid]["fehler"] = min(neu[sid]["fehler"] + 1, TAG_ALARM_AB)
+        else:
+            neu[sid] = {"seit": stamp, "fehler": 1}
+    return neu
+
+
+def tag_alarm(tag) -> list[str]:
+    if not isinstance(tag, dict):
+        return []
+    out = []
+    for k, v in tag.items():
+        try:
+            if isinstance(v, dict) and int(v.get("fehler") or 0) >= TAG_ALARM_AB:
+                out.append(k)
+        except (TypeError, ValueError):
+            pass
+    return sorted(out)
+
+
+def alle_alarme(zustand: dict) -> list[str]:
+    """Schritte mit ALARM_AB Läufen in Folge oder TAG_ALARM_AB Fehlern im 24-Std.-Fenster."""
+    return sorted(set(alarm(zustand.get("schritte"))) | set(tag_alarm(zustand.get("tag"))))
+
+
 def alarm(schritte) -> list[str]:
     if not isinstance(schritte, dict):
         return []
@@ -124,7 +190,11 @@ def lesen(pfad: Path) -> dict:
 
 def zustand_neu(lauf: str, alt: dict, steps, siegel: list[dict] | None, stamp: str) -> dict:
     """Der neue Inhalt der Zustandsdatei. Ohne Uhrzeit des Laufs, damit ein ruhiger Lauf nichts ändert."""
-    neu = {"format": 1, "lauf": lauf, "schritte": zaehlen(alt.get("schritte"), gescheitert(steps), stamp)}
+    fehler = gescheitert(steps)
+    neu = {"format": 1, "lauf": lauf, "schritte": zaehlen(alt.get("schritte"), fehler, stamp)}
+    tag = tag_zaehlen(alt.get("tag"), alt.get("schritte"), fehler, stamp)
+    if tag:
+        neu["tag"] = tag
     if siegel is not None:
         neu["siegel"] = [s["text"] for s in siegel]
     return neu
@@ -155,7 +225,7 @@ def ping(slug: str, ok: bool, key: str | None, text: str = "", senden=None) -> b
 def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trocken: bool = False,
          stamp: str | None = None, senden=None) -> dict:
     """Ein Durchgang der Wache für den Lauf `name`. Rückgabe: was geprüft, gespeichert und gemeldet wurde."""
-    stamp = stamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    stamp = stamp or datetime.now(timezone.utc).strftime(STAMP)
     pfad = root / ZUSTAND[name]
     alt = lesen(pfad)
     siegel = siegel_pruefen(root) if name == "demo-bots" else None
@@ -164,11 +234,11 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     if geaendert and not trocken:
         pfad.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     out = {"lauf": name, "gescheitert": gescheitert(steps), "zustand": neu, "gespeichert": geaendert and not trocken,
-           "siegel": siegel, "alarm": alarm(neu["schritte"])}
+           "siegel": siegel, "alarm": alle_alarme(neu)}
     if name != "demo-bots":
         return out
     # Der 15-Minuten-Lauf meldet auch für den 5-Minuten-Lauf, so gibt es je Check nur einen Absender.
-    pine = alarm(lesen(root / ZUSTAND["pine5m"]).get("schritte"))
+    pine = alle_alarme(lesen(root / ZUSTAND["pine5m"]))
     out["alarm"] = out["alarm"] + [f"pine5m/{s}" for s in pine]
     if trocken:
         return out
@@ -176,7 +246,8 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
          "alle Siegel stimmen" if not siegel else "\n".join(s["text"] for s in siegel), senden)
     ping(CHECK_SCHRITTE, not out["alarm"], key,
          "kein Schritt scheitert wiederholt" if not out["alarm"]
-         else f"{ALARM_AB} Läufe in Folge gescheitert: " + ", ".join(out["alarm"]), senden)
+         else (f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
+               + ", ".join(out["alarm"])), senden)
     return out
 
 

@@ -865,3 +865,59 @@ def test_bot_steht_als_mitnutzer_auf_account_2_und_nie_in_der_zuordnung():
     kont = konten.load(zb.ROOT / "journal")
     assert zb.BOT_ID not in (kont.get("zuordnung") or {})
     assert "gold-zonen" in mn.konten()[zb.KONTO]                  # so vergibt die Prüfung Account 2 nie neu
+
+
+# --- Anmeldung mit späteren Runden (17.12.2026) ---------------------------------------------------------------------
+
+class _AnmeldeKunde:
+    def __init__(self, fehler):
+        self.fehler, self.versuche = fehler, 0
+
+    def login(self):
+        from gold.bot.capital import CapitalRateLimit
+        self.versuche += 1
+        if self.versuche <= self.fehler:
+            raise CapitalRateLimit("Rate-Limit erreicht für /session")
+        return {"currentAccountId": "A1"}
+
+
+def test_anmelden_versucht_es_nach_rate_limit_spaeter_noch_einmal():
+    from gold import zonen_bot as zb
+    k, gewartet = _AnmeldeKunde(2), []
+    zb.anmelden(k, schlafen=gewartet.append)
+    assert k.versuche == 3 and gewartet == [20.0, 40.0]
+
+
+def test_anmelden_gibt_nach_drei_runden_auf_und_wartet_hoechstens_eine_minute():
+    import pytest
+    from gold import zonen_bot as zb
+    from gold.bot.capital import CapitalRateLimit
+    k, gewartet = _AnmeldeKunde(5), []
+    with pytest.raises(CapitalRateLimit):
+        zb.anmelden(k, schlafen=gewartet.append)
+    assert k.versuche == 3 and sum(gewartet) <= 60
+
+
+def test_anmelden_wiederholt_andere_fehler_nicht():
+    import pytest
+    from gold import zonen_bot as zb
+    from gold.bot.capital import CapitalError
+
+    class Kaputt:
+        versuche = 0
+
+        def login(self):
+            self.versuche += 1
+            raise CapitalError("POST /session -> 401")
+
+    k, gewartet = Kaputt(), []
+    with pytest.raises(CapitalError):
+        zb.anmelden(k, schlafen=gewartet.append)
+    assert k.versuche == 1 and gewartet == []
+
+
+def test_main_meldet_sich_ueber_anmelden_an():
+    import inspect
+    from gold import zonen_bot as zb
+    quelle = inspect.getsource(zb.main)
+    assert "anmelden(client)" in quelle and "client.login()" not in quelle

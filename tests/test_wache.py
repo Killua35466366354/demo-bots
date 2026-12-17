@@ -239,3 +239,51 @@ def test_fuenf_minuten_lauf_hat_wache_und_lebenszeichen():
     assert leb["name"] == "Lebenszeichen" and leb["continue-on-error"] is True and "!cancelled()" in leb["if"]
     assert "hc-ping.com/${HC_PING_KEY}/pine5m${pfad}?create=1" in leb["run"]
     assert leb["env"] == {"HC_PING_KEY": "${{ secrets.HC_PING_KEY }}", "ERGEBNIS": "${{ job.status }}"}
+
+
+# ---------- Fehler in 24 Stunden (17.12.2026) ----------
+
+def _stempel(minuten):
+    from datetime import datetime, timedelta, timezone
+    return (datetime(2026, 12, 14, 0, 3, tzinfo=timezone.utc) + timedelta(minutes=minuten)).strftime(wache.STAMP)
+
+
+def test_tag_zaehlung_fenster_und_deckel():
+    z = {}
+    for i in range(1, 8):
+        z = wache.tag_zaehlen(z, {}, ["zonen"], _stempel(15 * i))
+    assert z == {"zonen": {"seit": _stempel(15), "fehler": wache.TAG_ALARM_AB}}
+    assert wache.tag_alarm(z) == ["zonen"]
+    assert wache.tag_zaehlen(z, {}, [], _stempel(15 + 24 * 60 - 1)) == z           # Fenster läuft noch
+    assert wache.tag_zaehlen(z, {}, [], _stempel(15 + 24 * 60)) == {}              # Fenster vorbei
+    neu = wache.tag_zaehlen(z, {}, ["zonen"], _stempel(15 + 24 * 60))
+    assert neu == {"zonen": {"seit": _stempel(15 + 24 * 60), "fehler": 1}} and wache.tag_alarm(neu) == []
+    # schon ALARM_AB Läufe in Folge: der Alarm steht, das Fenster zählt nicht weiter
+    voll = {"zonen": {"in_folge": wache.ALARM_AB, "seit": "x"}}
+    assert wache.tag_zaehlen({"zonen": {"seit": _stempel(0), "fehler": 3}}, voll, ["zonen"], _stempel(5)) == \
+        {"zonen": {"seit": _stempel(0), "fehler": 3}}
+    assert wache.tag_zaehlen({"zonen": "kaputt", "x": {"fehler": "y"}}, "kaputt", [], _stempel(0)) == {}
+    assert wache.tag_alarm("kaputt") == [] and wache.tag_alarm({"a": {"fehler": "nix"}}) == []
+
+
+def test_jeder_dritte_lauf_scheitert_und_wird_trotzdem_gemeldet(tmp_path):
+    """So scheiterte Gold-Zonen seit dem 14.12.2026: nie drei Läufe in Folge, also bisher nie eine Meldung."""
+    post, senden = _welt(tmp_path)
+    alarme = []
+    for i in range(18):
+        ergebnis = "failure" if i % 3 == 0 else "success"
+        out = wache.lauf("pine5m", tmp_path, _steps(zonen=ergebnis, staffel="success"), "KEY",
+                         stamp=_stempel(5 * i), senden=senden)
+        alarme.append(out["alarm"])
+        assert out["zustand"]["schritte"].get("zonen", {}).get("in_folge", 0) < wache.ALARM_AB
+    assert alarme[14] == [] and alarme[15] == ["zonen"] and alarme[-1] == ["zonen"]
+    assert post == []                                         # der 5-Minuten-Lauf meldet nie selbst
+    out = wache.lauf("demo-bots", tmp_path, _steps(r6="success"), "KEY", stamp=_stempel(90), senden=senden)
+    assert out["alarm"] == ["pine5m/zonen"]
+    url, text = post[-1]
+    assert url.endswith("/bot-schritte/fail?create=1") and "pine5m/zonen" in text and "24 Stunden" in text
+    # nach 24 Stunden ohne neuen Fehler ist alles wieder still
+    wache.lauf("pine5m", tmp_path, _steps(zonen="success"), "KEY", stamp=_stempel(24 * 60), senden=senden)
+    out = wache.lauf("demo-bots", tmp_path, _steps(r6="success"), "KEY", stamp=_stempel(24 * 60 + 1), senden=senden)
+    assert out["alarm"] == [] and post[-1][0].endswith("/bot-schritte?create=1")
+    assert "tag" not in json.loads((tmp_path / wache.ZUSTAND["pine5m"]).read_text(encoding="utf-8"))

@@ -6,15 +6,35 @@
  "waehrung": "EUR",
  "start_utc": "2026-11-04T11:47:00.693559",
  "letzte_entscheidung": {
-  "zeit": "2026-12-17T19:46:35.775854",
-  "action": "none",
-  "why": "wartet auf 15 Uhr New York",
-  "bar": null
+  "zeit": "2026-12-17T20:01:37.244332",
+  "action": "open",
+  "why": "Short: {'schluss': 27349.7, 'sma200': 28326.57, 'sma5': 26420.74, 'rsi2': 92.5, 'atr20': 795.79}",
+  "bar": "2026-12-17 19:00:00"
  },
- "status": "wartet auf das nächste Signal (15 Uhr New York)",
- "position": null,
- "stand_utc": "2026-12-17T19:46:35.775854",
+ "status": "Position offen",
+ "position": {
+  "upl": 0,
+  "stop": 29749.8,
+  "ziel": null
+ },
+ "stand_utc": "2026-12-17T20:01:37.244332",
  "start_kontostand": 1000.0,
- "tag_erledigt": "2026-12-16",
- "open": null
+ "tag_erledigt": "2026-12-17",
+ "open": {
+  "dealId": "00000000-7bcf-dc85-049c-a0c30015549e",
+  "side": -1,
+  "tag": "2026-12-17",
+  "signal_bar": "2026-12-17",
+  "entry": 27362.4,
+  "oben": null,
+  "unten": null,
+  "stop_dist": 2387.4,
+  "tp_dist": null,
+  "size": 0.001,
+  "lot": 1.0,
+  "currency": "USD",
+  "eur_rate": 1.072725,
+  "opened_utc": "2026-12-17T20:01:41.136",
+  "konto_kurz": "…8878"
+ }
 }

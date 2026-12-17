@@ -46,7 +46,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Bollinger Krypto umgedreht | Account 3 | 2026-11-20 | 30 | -2,05 R | 0,90 | -9,89 | läuft (30 von 40 Trades) | suche/VORAB_krypto_bollinger_bot.yaml | 30 von 100 Demo-Trades, 27 von 61 Tagen |
 | Vorhersage-Modell Indizes | Account 6 | 2026-11-20 | 25 | +3,04 R | 2,81 | +12,30 | läuft (25 von 40 Trades) | suche/VORAB_modell_indizes_bot.yaml | 25 von 100 Demo-Trades, 27 von 61 Tagen |
 | Tag nach einem VIX-Sprung | Account 5 | 2026-11-20 | 15 | +1,95 R | 4,93 | +9,55 | läuft (10 von 40 Trades) | suche/VORAB_vix_sprung_spaet.yaml | 15 von 100 Demo-Trades, 27 von 61 Tagen |
-| Williams %R | Account 7 | 2026-11-20 | 3 | +1,22 R | – | +4,81 | läuft (3 von 40 Trades) | suche/VORAB_williams_bot.yaml | 3 von 100 Demo-Trades, 27 von 61 Tagen |
+| Williams %R | Account 7 | 2026-11-20 | 4 | +1,55 R | – | +6,27 | läuft (4 von 40 Trades) | suche/VORAB_williams_bot.yaml | 4 von 100 Demo-Trades, 27 von 61 Tagen |
 | 4-Std.-Ausbruch Bitcoin, Ether (Standby) | Account 5 | 2026-11-20 | 7 | -2,27 R | 0,27 | -11,18 | läuft (7 von 40 Trades) | suche/VORAB_krypto_ausbruch4h_bot.yaml | 7 von 100 Demo-Trades, 27 von 61 Tagen |
 | Bündel ohne Gold | Vortag USDJPY | 2026-11-20 | 17 | -1,40 R | 0,82 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 17 von 100 Demo-Trades, 27 von 61 Tagen |
 | Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 12 | -0,86 R | 0,88 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 12 von 100 Demo-Trades, 21 von 61 Tagen |

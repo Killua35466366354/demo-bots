@@ -2,10 +2,10 @@
  "bot": "williams-us",
  "name": "Williams %R (US500, US100)",
  "konto": "Account 7",
- "stand": "2026-12-16T21:02:12",
+ "stand": "2026-12-17T21:02:10",
  "start": "2026-11-20T14:18:10",
  "pausiert": null,
- "status": "US500: Kauf offen seit 2026-12-10 ab 7040.3, Stop 6597.3, Ausstieg um 16:00 New York nach der Regel",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-17): %R -0.0, Ausstieg: Schluss über dem Vortageshoch oder %R über -30. Gleiche Kerze wie ein neuer Einstieg: der Test kauft heute nicht",
  "regel": "Williams %R auf US500 und US100 (Fassung williams_us): Schließt Williams %R(2) der Kassa-Sitzung unter -90, kauft der Bot um 16:00 New York. Ausstieg um 16:00 New York am ersten Tag, an dem der Schluss über dem Hoch des Vortags liegt oder %R über -30 schließt, spätestens nach 10 Sitzungen. Notstop 3 Tages-ATR, kein Ziel. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 77 Trades (etwa 2 im Monat), Gewinnfaktor 2,66, mit 1,5-fachen Kosten 2,65, Hälften 2,39 und 3,28, 2026 1,75, 81 % Treffer, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3. US500 4,21 (41 Trades), US100 1,82 (36). Vor 2024 327 Trades, Gewinnfaktor 1,51. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 3,90 € im Monat. Bei 47 von 77 Trades kaufte auch der US500-Rücksetzer. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.",
  "vorab": "suche/VORAB_williams_bot.yaml",
@@ -14,22 +14,7 @@
   "SPXUSD": "US500",
   "NSXUSD": "US100"
  },
- "offen": [
-  {
-   "id": "US500 2026-12-10",
-   "markt": "SPXUSD",
-   "epic": "US500",
-   "fassung": "williams_us",
-   "richtung": 1,
-   "tag": "2026-12-10",
-   "entry": 7040.3,
-   "stop": 6597.3,
-   "size": 0.01,
-   "dist": 442.992857,
-   "wr": -96.88374,
-   "opened_utc": "2026-12-10T21:02:03"
-  }
- ],
+ "offen": [],
  "ausgelassen": {
   "SPXUSD": {
    "markt_zu": 2
@@ -39,22 +24,22 @@
   }
  },
  "zusammenfassung": {
-  "trades": 3,
+  "trades": 4,
   "pf_r": 999.0,
-  "summe_r": 1.22,
+  "summe_r": 1.55,
   "trefferquote": 1.0,
-  "summe_eur": 4.81,
+  "summe_eur": 6.27,
   "je_markt": {
    "SPXUSD": {
-    "trades": 1,
-    "summe_r": 0.596
+    "trades": 2,
+    "summe_r": 0.931
    },
    "NSXUSD": {
     "trades": 2,
     "summe_r": 0.623
    }
   },
-  "urteil": "läuft (3 von 40 Trades)"
+  "urteil": "läuft (4 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -134,72 +119,97 @@
    "r": 0.083,
    "pnl_waehrung": 0.48,
    "pnl_eur": 0.44
+  },
+  {
+   "id": "US500 2026-12-10",
+   "markt": "SPXUSD",
+   "epic": "US500",
+   "fassung": "williams_us",
+   "richtung": 1,
+   "tag": "2026-12-10",
+   "dealId": "00000000-7a6e-13f4-049c-70750015549e",
+   "size": 0.01,
+   "entry": 7040.3,
+   "stop": 6597.3,
+   "dist": 442.992857,
+   "wr": -96.88374,
+   "opened_utc": "2026-12-10T21:02:03",
+   "spaet_min": 2.1,
+   "seite": "Kauf",
+   "exit": 7197.5,
+   "grund": "regel",
+   "closed_utc": "2026-12-17T21:02:10",
+   "naechte": 7,
+   "r_roh": 0.355,
+   "gebuehr_r": 0.02,
+   "r": 0.335,
+   "pnl_waehrung": 1.57,
+   "pnl_eur": 1.46
   }
  ],
  "blick": {
-  "naechste_pruefung_utc": "2026-12-16 21:00:00",
+  "naechste_pruefung_utc": "2026-12-17 21:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-16",
-     "ergebnis": "%R -41.7, bleibt offen (4 von 10 Sitzungen)",
-     "wr": -41.684211,
-     "schluss": 6968.3,
-     "hoch_vortag": 7027.7,
+     "tag": "2026-12-17",
+     "ergebnis": "%R -0.0, Ausstieg: Schluss über dem Vortageshoch oder %R über -30. Gleiche Kerze wie ein neuer Einstieg: der Test kauft heute nicht",
+     "wr": -0.0,
+     "schluss": 7200.7,
+     "hoch_vortag": 6994.2,
      "dist": null,
-     "atr": 124.442857,
-     "sitzungen": 4
+     "atr": 129.235714,
+     "sitzungen": 5
     },
     "signal": {
      "markt": "SPXUSD",
-     "tag": "2026-12-16",
-     "zeit_utc": "2026-12-16 21:02:12.681895",
-     "kauf": false,
-     "raus": false,
-     "grund": null,
-     "dist": null,
-     "wr": -41.684211,
-     "warten": false,
-     "ergebnis": "%R -41.7, bleibt offen (4 von 10 Sitzungen)",
-     "tage": 42,
-     "schluss": 6968.3,
-     "hoch_vortag": 7027.7,
-     "atr": 124.442857,
-     "sitzungen": 4
-    },
-    "kurs": 6960.6
-   },
-   "NSXUSD": {
-    "epic": "US100",
-    "letzte_pruefung": {
-     "tag": "2026-12-16",
-     "ergebnis": "%R -20.1, Ausstieg: Schluss über dem Vortageshoch oder %R über -30. Gleiche Kerze wie ein neuer Einstieg: der Test kauft heute nicht",
-     "wr": -20.120911,
-     "schluss": 26233.4,
-     "hoch_vortag": 26252.6,
-     "dist": null,
-     "atr": 673.914286,
-     "sitzungen": 4
-    },
-    "signal": {
-     "markt": "NSXUSD",
-     "tag": "2026-12-16",
-     "zeit_utc": "2026-12-16 21:02:12.681895",
+     "tag": "2026-12-17",
+     "zeit_utc": "2026-12-17 21:02:10.778665",
      "kauf": false,
      "raus": true,
      "grund": "regel",
      "dist": null,
-     "wr": -20.120911,
+     "wr": -0.0,
      "warten": false,
-     "ergebnis": "%R -20.1, Ausstieg: Schluss über dem Vortageshoch oder %R über -30",
-     "tage": 42,
-     "schluss": 26233.4,
-     "hoch_vortag": 26252.6,
-     "atr": 673.914286,
-     "sitzungen": 4
+     "ergebnis": "%R -0.0, Ausstieg: Schluss über dem Vortageshoch oder %R über -30",
+     "tage": 43,
+     "schluss": 7200.7,
+     "hoch_vortag": 6994.2,
+     "atr": 129.235714,
+     "sitzungen": 5
     },
-    "kurs": 26184.6
+    "kurs": 7198.2
+   },
+   "NSXUSD": {
+    "epic": "US100",
+    "letzte_pruefung": {
+     "tag": "2026-12-17",
+     "ergebnis": "%R -0.1, kein Kauf (nötig unter -90)",
+     "wr": -0.079838,
+     "schluss": 27409.6,
+     "hoch_vortag": 26363.2,
+     "dist": null,
+     "atr": 702.0,
+     "sitzungen": null
+    },
+    "signal": {
+     "markt": "NSXUSD",
+     "tag": "2026-12-17",
+     "zeit_utc": "2026-12-17 21:02:10.778665",
+     "kauf": false,
+     "raus": false,
+     "grund": null,
+     "dist": null,
+     "wr": -0.079838,
+     "warten": false,
+     "ergebnis": "%R -0.1, kein Kauf (nötig unter -90)",
+     "tage": 43,
+     "schluss": 27409.6,
+     "hoch_vortag": 26363.2,
+     "atr": 702.0
+    },
+    "kurs": 27355.1
    }
   }
  }

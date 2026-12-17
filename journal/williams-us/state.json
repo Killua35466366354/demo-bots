@@ -1,59 +1,39 @@
 {
  "format": 1,
  "start": "2026-11-20T14:18:10",
- "summe_r": 1.219,
- "trades": 3,
+ "summe_r": 1.554,
+ "trades": 4,
  "maerkte": {
   "SPXUSD": {
-   "trade": {
-    "id": "US500 2026-12-10",
-    "markt": "SPXUSD",
-    "epic": "US500",
-    "fassung": "williams_us",
-    "richtung": 1,
-    "tag": "2026-12-10",
-    "dealId": "00000000-7a6e-13f4-049c-70750015549e",
-    "size": 0.01,
-    "entry": 7040.3,
-    "stop": 6597.3,
-    "dist": 442.992857,
-    "bid_ein": 7040.3,
-    "wr": -96.88374,
-    "opened_utc": "2026-12-10T21:02:03",
-    "spaet_min": 2.1,
-    "satz_nacht": 0.065,
-    "lot": 1.0,
-    "eur_rate": 1.075535,
-    "geprueft_bis": "2026-12-16"
-   },
-   "letzter_tag": "2026-12-16",
+   "trade": null,
+   "letzter_tag": "2026-12-17",
    "letzte_pruefung": {
-    "tag": "2026-12-16",
-    "ergebnis": "%R -41.7, bleibt offen (4 von 10 Sitzungen)",
-    "wr": -41.684211,
-    "schluss": 6968.3,
-    "hoch_vortag": 7027.7,
+    "tag": "2026-12-17",
+    "ergebnis": "%R -0.0, Ausstieg: Schluss über dem Vortageshoch oder %R über -30. Gleiche Kerze wie ein neuer Einstieg: der Test kauft heute nicht",
+    "wr": -0.0,
+    "schluss": 7200.7,
+    "hoch_vortag": 6994.2,
     "dist": null,
-    "atr": 124.442857,
-    "sitzungen": 4
+    "atr": 129.235714,
+    "sitzungen": 5
    },
-   "letzter_schluss": "2026-11-23T21:02:03",
+   "letzter_schluss": "2026-12-17T21:02:10",
    "ausgelassen": {
     "markt_zu": 2
    }
   },
   "NSXUSD": {
    "trade": null,
-   "letzter_tag": "2026-12-16",
+   "letzter_tag": "2026-12-17",
    "letzte_pruefung": {
-    "tag": "2026-12-16",
-    "ergebnis": "%R -20.1, Ausstieg: Schluss über dem Vortageshoch oder %R über -30. Gleiche Kerze wie ein neuer Einstieg: der Test kauft heute nicht",
-    "wr": -20.120911,
-    "schluss": 26233.4,
-    "hoch_vortag": 26252.6,
+    "tag": "2026-12-17",
+    "ergebnis": "%R -0.1, kein Kauf (nötig unter -90)",
+    "wr": -0.079838,
+    "schluss": 27409.6,
+    "hoch_vortag": 26363.2,
     "dist": null,
-    "atr": 673.914286,
-    "sitzungen": 4
+    "atr": 702.0,
+    "sitzungen": null
    },
    "letzter_schluss": "2026-12-16T21:02:12",
    "ausgelassen": {
@@ -61,5 +41,5 @@
    }
   }
  },
- "stand": "2026-12-16T21:02:12"
+ "stand": "2026-12-17T21:02:10"
 }

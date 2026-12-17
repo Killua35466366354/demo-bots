@@ -884,6 +884,29 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], blick: dict, jdir:
     return True
 
 
+ANMELDEN_SPAETER = (20.0, 40.0)        # Sekunden bis zur zweiten und dritten Anmelde-Runde nach "Rate-Limit"
+
+
+def anmelden(client, warten: tuple = ANMELDEN_SPAETER, schlafen=None) -> None:
+    """Anmeldung mit zwei späteren Runden (17.12.2026). Seit dem 14.12.2026 scheitert die Anmeldung dieses Bots
+    mehrmals am Tag an "Rate-Limit erreicht für /session", auch nach den kurzen Wiederholungen in gold/bot/capital.py
+    (zusammen höchstens 12 s), vermutlich weil zur selben Minute andere Bots mit demselben Schlüssel anmelden. Der Lauf
+    fiel dann ganz aus. Eine Anmeldung ändert beim Broker nichts, darum versucht es der Bot nach 20 s und nach
+    weiteren 40 s noch einmal. Andere Fehler gehen sofort weiter, Orders werden nie wiederholt."""
+    import time
+    from gold.bot.capital import CapitalRateLimit
+    schlafen = schlafen or time.sleep
+    for pause in (*warten, None):
+        try:
+            client.login()
+            return
+        except CapitalRateLimit:
+            if pause is None:
+                raise
+            print(f"Anmeldung: Rate-Limit, neue Runde in {pause:.0f} s")
+            schlafen(pause)
+
+
 def main(argv: list[str]) -> int:
     from gold.bot.capital import CapitalClient
     from gold.bot.runner import CRED_KEYS, clean_credentials
@@ -898,7 +921,7 @@ def main(argv: list[str]) -> int:
     path = JDIR / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     client = CapitalClient(*creds, environment="demo")
-    client.login()
+    anmelden(client)
     try:
         st, log, fertige, blick = run(client, state, datetime.now(timezone.utc), send_orders=not args.dry_run)
     finally:

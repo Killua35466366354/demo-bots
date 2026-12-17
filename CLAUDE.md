@@ -64,7 +64,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | `tests.yml` | bei jedem PR | alle Tests |
 
 Angestoßen wird von außen über cron-job.org. Bot-Schritte laufen mit `continue-on-error`, damit ein Fehler die anderen
-nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Läufen in Folge.
+nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Läufen in Folge oder ab 6 Fehlern
+in 24 Stunden (seit 17.12.2026, ein Schritt scheiterte jeden dritten Lauf und blieb unbemerkt).
 
 Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` (Lebenszeichen), `siegel`,
 `bot-schritte`. Zeitplan und Wartezeit richtet `ops/lebenszeichen.py` im privaten Repo ein.

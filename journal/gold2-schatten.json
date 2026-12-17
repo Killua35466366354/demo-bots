@@ -95,31 +95,32 @@
    "usd_oz": 7.03,
    "r": 0.333,
    "why": "ziel"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-17 14:00:00",
+   "in": "2026-12-17 15:00:00",
+   "out": "2026-12-17 17:00:00",
+   "in_px": 3668.29,
+   "out_px": 3690.48,
+   "stop_usd": 22.19,
+   "usd_oz": -22.19,
+   "r": -1.0,
+   "why": "stop"
   }
  ],
  "start": "2026-11-02 12:00:00",
- "cursor": "2026-12-17 16:00:00",
- "updated_utc": "2026-12-17T17:11:29+00:00",
- "open_detail": {
-  "side": "short",
-  "signal": "2026-12-17 14:00:00",
-  "atr": 14.8,
-  "in": "2026-12-17 15:00:00",
-  "in_px": 3668.29,
-  "stop": 3690.48,
-  "ziel": 3660.89,
-  "stunden": 2,
-  "jetzt_r": -0.57,
-  "stand": "offen"
- },
- "richtung": -1,
+ "cursor": "2026-12-17 17:00:00",
+ "updated_utc": "2026-12-17T18:11:29+00:00",
+ "open_detail": null,
+ "richtung": 0,
  "summary": {
-  "trades": 8,
-  "win_pct": 75.0,
-  "sum_r": -0.02,
-  "pf_r": 0.99,
-  "usd_oz": -22.99,
-  "konto_eur": 249.76,
+  "trades": 9,
+  "win_pct": 66.7,
+  "sum_r": -1.02,
+  "pf_r": 0.66,
+  "usd_oz": -45.18,
+  "konto_eur": 244.76,
   "konto_start_eur": 250.0,
   "vorwaerts_ziel": "Auswertung nach 30 Trades: Summe R über 0 und Gewinnfaktor mindestens 1,2"
  },
@@ -131,7 +132,7 @@
  "termine_bis": "2027-12-10 13:30:00",
  "warnungen": [],
  "forexfactory": {
-  "abgerufen_utc": "2026-12-17T17:11:29+00:00",
+  "abgerufen_utc": "2026-12-17T18:11:29+00:00",
   "naechste": [],
   "nicht_in_termine_yaml": [
    "2026-12-15 13:30 Core PPI m/m",
@@ -150,8 +151,5 @@
   "richtung": true,
   "news": true
  },
- "open": {
-  "side": -1,
-  "t_sig": "2026-12-17 14:00:00"
- }
+ "open": null
 }

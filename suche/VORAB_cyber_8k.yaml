@@ -1,0 +1,114 @@
+# Vorab festgelegt am 17.12.2026, BEVOR ein Kurs nach einer dieser Meldungen angesehen wurde. Nur Rechnung, kein Bot,
+# kein Konto, keine Order, keine Regeländerung. Programm: suche/cyber_8k.py.
+#
+# Anlass: Kirons drei TikTok-Videos vom 17.12.2026 (Thread "TikTok-Videos auswerten und Ideen testen"). Er schrieb: Wenn
+# du da wertvolle Informationen rausziehen kannst, teste sie und wende sie an, wenn sie etwas bringen. Eines der Videos
+# (Neal K. Shah, etwa 13.12.2026, 31 Minuten) handelt von Hackerangriffen auf US-Finanzfirmen und Behörden. Belegt ist
+# davon Principal Financial: verdächtige Aktivität ab 02.12.2026, Sperre der 401(k)-Konten ab 03.12.2026, Meldung an die
+# SEC am 15.12.2026 (8-K mit den Punkten 5.04, 8.01, 9.01). Die Frage dieser Datei: Fallen US-Aktien in den Wochen NACH
+# der Meldung eines Hackerangriffs bei der SEC weiter, gemessen gegen den Markt?
+#
+# Seit dem 18.12.2023 müssen US-Firmen einen wesentlichen Cyber-Vorfall als 8-K, Punkt 1.05, melden. Unwesentliche
+# Vorfälle melden viele unter Punkt 8.01. Beide Arten sind in der Volltextsuche der SEC mit Datum zu finden, also eine
+# vollständige, öffentliche Liste ohne eigene Auswahl.
+#
+# Was die Forschung vorher sagt (gelesen VOR dem Rechnen, nur zur fairen Erwartung): Kamiya, Kang, Kim, Milidonis und
+# Stulz 2021 (Journal of Financial Economics) finden um die Bekanntgabe erfolgreicher Angriffe im Mittel etwa -1 % in
+# drei Tagen, vor allem wenn Kundendaten verloren gingen. Ein klarer weiterer Kursverfall in den Wochen danach ist nicht
+# belegt. Oft ist ein Angriff vor der SEC-Meldung schon aus den Nachrichten bekannt (bei Principal kam die Meldung erst
+# nach dem Kurssturz). Erwartung vor dem Rechnen: Short-Ertrag gegen SPY nach 20 Handelstagen 0 bis +1,5 %, eher nahe 0.
+#
+# Ehrlich vorab:
+# - Vor dem Siegel angesehen: die Liste der Meldungen (Firmennamen, Tage, Punkte), aber kein Kurs nach einer Meldung.
+#   Dazu die Dezember-Kurse von Principal (PFG), JPMorgan, SPY und dem Cyber-ETF CIBR (01. bis 16.12.2026). Principal
+#   liegt außerhalb des Urteilszeitraums und fällt wegen Punkt 5.04 ohnehin heraus.
+# - Nur Firmen, die heute gelistet sind (Ticker aus der SEC-Liste von heute). Firmen, die danach verschwanden, fehlen.
+# - Kurse von Yahoo (bereinigte Schlusskurse, Eröffnung mit demselben Faktor). Preisfilter auf dem Schluss nach
+#   Aktiensplits (Yahoo "close"), Umsatz = dieser Schluss mal Stückzahl.
+# - Vor 2024 gab es Punkt 1.05 nicht. Die Jahre 2015 bis 2023 (nur Punkt 8.01) sind nur Auskunft.
+# - Was im Projekt schon verworfen ist und hier NICHT wiederholt wird: Short nach einem Kurssturz mit eigener Meldung
+#   (Jagd-Labor Runde 7). Hier ist der Auslöser die Meldungsart, nicht der Kurssturz. Die IV-Wände aus dem zweiten
+#   Video sind schon dreimal durchgefallen (Archiv tt-iv, Karten 23 bis 25) und werden nicht neu gerechnet.
+
+format: 1
+cyber_8k:
+  herkunft: "Kirons TikTok-Videos vom 17.12.2026, Video von Neal K. Shah zu Hackerangriffen"
+  meldungen:
+    quelle: "SEC-Volltextsuche efts.sec.gov/LATEST/search-index, Formular 8-K, Jahr für Jahr abgefragt"
+    phrasen: ["Item 1.05", "cybersecurity incident"]
+    von: "2015-01-01"
+    bis: "2026-12-16"
+    auswahl: >-
+      Nur Erstmeldungen (Formular 8-K, nicht 8-K/A). Die Punkte der Meldung stammen nur aus 1.05, 7.01, 8.01, 9.01
+      (also kein Quartalsbericht 2.02 und keine Übernahme 1.01). Entweder Punkt 1.05, oder Punkt 8.01 und die Fundstelle
+      der Phrase liegt im Hauptdokument (file_type 8-K, nicht in einer Anlage wie einer Präsentation).
+    gruppe_105: "Meldungen mit Punkt 1.05 (wesentlicher Vorfall)"
+    doppelte_tage: 365
+    doppelte: "Je Firma (CIK) zählt nur die erste Meldung in 365 Kalendertagen (ein Angriff bringt oft mehrere Meldungen)"
+    ticker: >-
+      SEC company_tickers_exchange.json vom 17.12.2026, nur Börsen Nasdaq, NYSE, NYSE American und CBOE, der erste
+      Eintrag je CIK, Punkt wird Bindestrich. Ohne Ticker kein Fall (gezählt).
+    liste: "suche/cyber_8k_ereignisse.json"
+    liste_sha256: "68d7dbc0b2263ef355b5344c45ebad946682a674c81435cade84e2d8a69434d9"
+  daten:
+    kurse: "Yahoo Finance chart API, Tageskerzen 2013-06-01 bis einschließlich 2026-12-16"
+    kurse_bis: "2026-12-17"
+    markt: "SPY, gleiche Quelle"
+  filter_am_tag_d:
+    preis_min_usd: 5
+    tage_umsatz: 20
+    umsatz_median_min_usd: 20000000
+    erklaerung: >-
+      Schluss am letzten Handelstag bis einschließlich Tag D mindestens 5 Dollar, Median des Tagesumsatzes der 20
+      Handelstage bis einschließlich D mindestens 20 Mio. Dollar (Gruppe "liquide" wie beim Test, aus dem
+      spaetmelder-short wurde). Weniger als 20 Handelstage Kurse bis D: kein Fall (gezählt).
+  ereignis:
+    tag_d: "Datum der Meldung (file_date)"
+    einstieg: "Eröffnung des ersten Handelstags NACH Tag D (Meldungen kommen oft nach Börsenschluss)"
+    ausstieg: "Schluss des n-ten Handelstags ab Einstieg (Einstiegstag = Tag 1), n = 20 oder 60"
+    short_ertrag: "-(Rendite der Aktie - Rendite von SPY im selben Fenster, Eröffnung bis Schluss) - Kosten"
+    fehlendes_fenster: "Reichen die Kurse nicht bis zum Ausstieg, zählt der Fall für diese Haltezeit nicht"
+  kosten_short:
+    hin_und_zurueck_prozent: 0.30
+    leihe_prozent_je_5_handelstage: 0.10
+  test:
+    urteil_von: "2024-01-01"
+    urteil_bis: "2026-11-30"
+    auskunft_von: "2015-01-01"
+    auskunft_bis: "2023-12-31"
+    handelstage: [20, 60]
+    hypothesen:
+      H1: {handelstage: 20, nur_105: false, text: "alle Meldungen, liquide, 20 Handelstage: Short-Ertrag im Mittel über 0"}
+      H2: {handelstage: 60, nur_105: false, text: "alle Meldungen, liquide, 60 Handelstage: Short-Ertrag im Mittel über 0"}
+      H3: {handelstage: 20, nur_105: true, text: "nur Punkt 1.05, liquide, 20 Handelstage: Short-Ertrag im Mittel über 0"}
+      H4: {handelstage: 60, nur_105: true, text: "nur Punkt 1.05, liquide, 60 Handelstage: Short-Ertrag im Mittel über 0"}
+    statistik: >-
+      Je Kalendermonat (nach Tag D) der Mittelwert der Short-Erträge nach Kosten. Einseitiger t-Test, ob der Mittelwert
+      dieser Monatswerte über 0 liegt. Holm über H1 bis H4.
+    kosten_robust_faktor: 1.5
+    zufall:
+      laeufe: 200
+      saat: 20261217
+      vorher_handelstage: [100, 300]
+      text: >-
+        Dieselben Firmen, Einstieg an einem zufälligen Handelstag 100 bis 300 Handelstage VOR Tag D, gleiche Haltezeit,
+        200 Wiederholungen. Zeigt, ob die Firmen sowieso schwach waren.
+    bestanden_wenn:
+      min_faelle: 30
+      holm_p_unter: 0.05
+      min_gewinnfaktor: 1.2
+      min_gewinnfaktor_kosten15: 1.0
+      haelften: "beide Hälften (nach Tag D geordnet) mit mittlerem Short-Ertrag über 0"
+      jahr_2026: "Fälle mit Tag D in 2026 im Mittel über 0"
+      zufall: "Mittel der Fälle über dem 95-%-Wert der 200 Zufallsmittel"
+    folgen_wenn_bestanden: >-
+      Nichts handelt automatisch. Bestanden erlaubt nur einen Vorschlag an Kiron auf einer Karte: ein Demo-Short-Bot nach
+      eigener versiegelter Datei wie spaetmelder-short (Urteil nach suche/VORAB_wechsel.yaml), und für die Aktien-Jagd ein
+      Kauf-Veto "keine Aktie mit Cyber-Meldung in 60 Tagen" über den Jagd-Labor-Thread. Echtes Geld nur über PR und
+      Kirons Ja. Unter 100 Fällen gilt suche/VORAB_bewertung_2024_26.yaml nicht als bestanden, dann nur Vorwärtstest.
+    folgen_wenn_durchgefallen: "Eintrag ins Verworfen-Archiv mit Grund. Cyber-Meldungen bleiben eine Nachricht, kein Signal."
+  protokoll_text: >-
+    Prüfung "Short nach gemeldetem Hackerangriff" (8-K Punkt 1.05 oder 8.01 mit Cyber-Vorfall) festgelegt, bevor ein
+    Kurs nach einer der Meldungen angesehen wurde. Anlass Kirons TikTok-Videos vom 17.12.2026 (Neal K. Shah zu
+    Hackerangriffen). Liste der Meldungen suche/cyber_8k_ereignisse.json (Prüfsumme in der Regeldatei), Kurse Yahoo bis
+    16.12.2026, Urteil 2024-01 bis 2026-11, H1 bis H4 mit Holm. Nur Rechnung, kein Bot, keine Order.

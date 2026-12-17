@@ -13953,7 +13953,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 0.704,
+   "ergebnis_r": 0.601,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -13982,7 +13982,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.457,
+   "ergebnis_r": 1.382,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -13998,7 +13998,7 @@
    "tp3": null,
    "r_usd": 42.5,
    "teile": [],
-   "ergebnis_r": 0.006,
+   "ergebnis_r": -0.086,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14021,7 +14021,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 0.704,
+   "ergebnis_r": 0.601,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14031,16 +14031,16 @@
   "richtung": 1,
   "linie": 3654.2,
   "gerade_gedreht": false,
-  "kerze": "2026-12-17 00:00:00",
-  "kurs": 3660.1,
+  "kerze": "2026-12-17 01:00:00",
+  "kurs": 3656.18,
   "genauer_175": {
-   "richtung": 1,
-   "linie": 3656.29,
-   "gerade_gedreht": false
+   "richtung": -1,
+   "linie": 3671.06,
+   "gerade_gedreht": true
   },
   "grosse_box": 0,
   "text": "Kauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
-  "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
+  "text_175": "Gerade auf Verkauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/1,75, genauerer Nachbau)",
   "text_gross": "Keine große Box, 1 Std. und 4 Std. uneinig (gross_box_kerze, nur in dieser Richtung neue Trades)",
   "text_gesamt": "Alle sieben zusammen: 4 Long und 0 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
@@ -14095,8 +14095,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-17T00:11:43+00:00",
- "letzte_kerze": "2026-12-16 23:45:00",
+ "stand": "2026-12-17T01:11:50+00:00",
+ "letzte_kerze": "2026-12-17 00:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

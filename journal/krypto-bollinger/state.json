@@ -6,38 +6,57 @@
  "maerkte": {
   "BTCUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-17 14:00:00",
+   "letzte_grenze": "2026-12-17 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-17 14:00:00",
+    "grenze": "2026-12-17 15:00:00",
     "ergebnis": "Schluss im Band oder RSI nicht extrem",
     "richtung": 0,
-    "schluss": 45482.6,
-    "mitte": 44662.795,
-    "oben": 46025.117903,
-    "unten": 43300.472097,
-    "rsi": 62.637648,
-    "atr": 452.694688,
+    "schluss": 45925.2,
+    "mitte": 44792.93,
+    "oben": 46114.912737,
+    "unten": 43470.947263,
+    "rsi": 67.532751,
+    "atr": 497.816496,
     "dist": null
    },
    "letzter_schluss": "2026-12-16T18:53:54"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-17 14:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-17T15:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": 1,
+    "grenze": "2026-12-17 15:00:00",
+    "dealId": "00000000-7beb-d5ca-049c-701d0015549e",
+    "size": 0.202,
+    "entry": 1487.93,
+    "stop": 1459.28,
+    "ziel": 1538.43,
+    "dist": 26.384054,
+    "bid_ein": 1485.66,
+    "opened_utc": "2026-12-17T15:02:14",
+    "spaet_min": 2.2,
+    "bis_utc": "2026-12-18 15:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.069225
+   },
+   "letzte_grenze": "2026-12-17 15:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-17 14:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1444.67,
-    "mitte": 1389.224,
-    "oben": 1451.37096,
-    "unten": 1327.07704,
-    "rsi": 75.680356,
-    "atr": 14.715475,
-    "dist": null
+    "grenze": "2026-12-17 15:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 1477.21,
+    "mitte": 1396.101,
+    "oben": 1464.877883,
+    "unten": 1327.324117,
+    "rsi": 81.74858,
+    "atr": 17.589369,
+    "dist": 26.384054
    },
    "letzter_schluss": "2026-12-16T20:37:08"
   }
  },
- "stand": "2026-12-17T14:01:57"
+ "stand": "2026-12-17T15:02:14"
 }

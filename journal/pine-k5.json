@@ -3,7 +3,7 @@
  "name": "Pine-Gold Hand auf Account 5 (Kirons Long A und Short B auf 5 Min., Long und Short gleichzeitig, Kiron geht selbst raus)",
  "konto": "…9086",
  "konto_name": "Account 5",
- "stand": "2026-12-18T20:48:31",
+ "stand": "2026-12-18T20:53:35",
  "start": "2026-11-10T09:28:32",
  "regel": "Kirons Pine A (Long) und B (Short) auf 5-Min.-Gold-Kerzen, Standardwerte, Einstiege 7 bis 20 Uhr UTC, 1 R = 3 x ATR(14), 5 € je R, höchstens 4 Goldpositionen, Long und Short gleichzeitig erlaubt (Hedging). Gold-Prüfer: keine Einstiege 60 Min. vor bis 30 Min. nach wichtigen US-Terminen (keine Sperre nach Kurssprüngen), nichts gegen den Hintergrund (Tag über SMA 50 und 4 Std. über EMA 50). Ohne Stop und Ziel, Kiron geht selbst raus. Trade-Abfänger (seit 10.11.2026): die ersten 4 Std. nichts, danach Stop 0,5 R hinter dem besten Kurs, nur nachgezogen (raus am nächsten Hoch bzw. Tief). Hinweis beim Pine-Ausstiegssignal.",
  "vorab": "suche/VORAB_pine5m_abfang4h.yaml",
@@ -20,14 +20,14 @@
    "opened_utc": "2026-12-18T16:43:29",
    "nachzieh": {
     "seit": "2026-12-18T20:43:32",
-    "bestes": 3653.03,
-    "stop_seit": "2026-12-18T20:48:31"
+    "bestes": 3651.59,
+    "stop_seit": "2026-12-18T20:53:35"
    },
    "abfang": {
     "zeit": "2026-12-18T20:43:32",
     "warum": "4 Std. ohne Ausstieg"
    },
-   "stop": 3660.64,
+   "stop": 3659.2,
    "ziel": null
   },
   {
@@ -38,7 +38,18 @@
    "dist": 14.68,
    "einstieg_kerze": "2026-12-18 16:40:00",
    "strategie": "B Short",
-   "opened_utc": "2026-12-18T16:48:53"
+   "opened_utc": "2026-12-18T16:48:53",
+   "nachzieh": {
+    "seit": "2026-12-18T20:53:35",
+    "bestes": 3651.59,
+    "stop_seit": "2026-12-18T20:53:35"
+   },
+   "abfang": {
+    "zeit": "2026-12-18T20:53:35",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3658.93,
+   "ziel": null
   }
  ],
  "zusammenfassung": {

@@ -2,10 +2,10 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-18T13:32:15",
+ "stand": "2026-12-18T13:46:47",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
- "status": "2 offen (Verkauf ab 3673.70, Verkauf ab 3669.57), große Box: Verkauf",
+ "status": "3 offen (Verkauf ab 3673.70, Verkauf ab 3669.57, Verkauf ab 3647.63), große Box: Verkauf",
  "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
  "backtest": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
  "vorab": "suche/VORAB_gold_grossbox.yaml",
@@ -17,20 +17,20 @@
    "richtung": -1,
    "einstieg_zeit": "2026-12-18 04:00:00",
    "dist": 36.46,
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-18T13:46:47",
    "teile": [
     {
      "size": 0.04,
      "entry": 3673.7,
      "stop": 3710.16,
      "ziel": 3637.24,
-     "offen": true
+     "offen": false
     },
     {
      "size": 0.09,
      "entry": 3673.7,
-     "stop": 3710.16,
+     "stop": 3673.7,
      "ziel": null,
      "offen": true
     }
@@ -56,6 +56,31 @@
      "size": 0.33,
      "entry": 3669.57,
      "stop": 3669.57,
+     "ziel": null,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18T13:45",
+   "art": "b",
+   "richtung": -1,
+   "einstieg_zeit": "2026-12-18 13:45:00",
+   "dist": 7.15,
+   "tp1": false,
+   "einstand": null,
+   "teile": [
+    {
+     "size": 0.24,
+     "entry": 3647.63,
+     "stop": 3654.78,
+     "ziel": 3640.48,
+     "offen": true
+    },
+    {
+     "size": 0.49,
+     "entry": 3647.64,
+     "stop": 3654.79,
      "ziel": null,
      "offen": true
     }
@@ -434,8 +459,8 @@
  ],
  "blick": {
   "kerzen": 2268,
-  "letzte_kerze": "2026-12-18 13:15:00",
-  "kurs": 3645.99,
+  "letzte_kerze": "2026-12-18 13:30:00",
+  "kurs": 3647.5,
   "grosse_box": "Verkauf",
   "modell_offen": [
    {
@@ -451,6 +476,13 @@
     "art": "c",
     "einstieg": 3667.6,
     "stop": 3680.12
+   },
+   {
+    "einstieg_zeit": "2026-12-18 13:45:00",
+    "richtung": -1,
+    "art": "b",
+    "einstieg": 3647.5,
+    "stop": 3654.65
    }
   ]
  }

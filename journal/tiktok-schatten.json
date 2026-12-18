@@ -14465,9 +14465,15 @@
      "px": 3671.91,
      "zeit": "2026-12-18 04:15:00",
      "anteil": 0.333
+    },
+    {
+     "grund": "tp2",
+     "px": 3652.51,
+     "zeit": "2026-12-18 09:00:00",
+     "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.202,
+   "ergebnis_r": 1.651,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14488,9 +14494,15 @@
      "px": 3673.9,
      "zeit": "2026-12-18 04:00:00",
      "anteil": 0.333
+    },
+    {
+     "grund": "tp2",
+     "px": 3656.48,
+     "zeit": "2026-12-18 09:00:00",
+     "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.301,
+   "ergebnis_r": 1.725,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14508,7 +14520,7 @@
     "tp3": null,
     "r_usd": 32.59,
     "teile": [],
-    "ergebnis_r": 0.349,
+    "ergebnis_r": 0.737,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14524,8 +14536,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 12.52,
-    "teile": [],
-    "ergebnis_r": 0.125,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3655.08,
+      "zeit": "2026-12-18 09:00:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 1.089,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14544,7 +14563,7 @@
     "tp3": null,
     "r_usd": 32.59,
     "teile": [],
-    "ergebnis_r": 0.349,
+    "ergebnis_r": 0.737,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14560,8 +14579,15 @@
     "tp2": null,
     "tp3": null,
     "r_usd": 12.52,
-    "teile": [],
-    "ergebnis_r": 0.125,
+    "teile": [
+     {
+      "grund": "tp1",
+      "px": 3655.08,
+      "zeit": "2026-12-18 09:00:00",
+      "anteil": 0.333
+     }
+    ],
+    "ergebnis_r": 1.089,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14578,7 +14604,7 @@
    "tp3": null,
    "r_usd": 32.59,
    "teile": [],
-   "ergebnis_r": 0.349,
+   "ergebnis_r": 0.737,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14601,7 +14627,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.202,
+   "ergebnis_r": 1.636,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14609,13 +14635,13 @@
  },
  "vorhersage": {
   "richtung": -1,
-  "linie": 3678.87,
+  "linie": 3663.42,
   "gerade_gedreht": false,
-  "kerze": "2026-12-18 09:00:00",
-  "kurs": 3665.54,
+  "kerze": "2026-12-18 10:00:00",
+  "kurs": 3652.91,
   "genauer_175": {
    "richtung": -1,
-   "linie": 3677.36,
+   "linie": 3661.79,
    "gerade_gedreht": false
   },
   "grosse_box": -1,
@@ -14675,8 +14701,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-18T09:11:31+00:00",
- "letzte_kerze": "2026-12-18 08:45:00",
+ "stand": "2026-12-18T10:11:47+00:00",
+ "letzte_kerze": "2026-12-18 09:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

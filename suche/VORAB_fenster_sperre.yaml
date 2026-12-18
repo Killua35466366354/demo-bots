@@ -1,0 +1,103 @@
+# Fenster-Sperre: Handelt ein Bot besser nur dann, wenn seine letzten Trades gut liefen?
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Diese Datei legt den Test fest,
+# bevor eine Zahl dieser Varianten gerechnet wird. Sie ist versiegelt, sobald ihre Prüfsumme im Protokoll steht
+# (journal/strategie-suche-protokoll.md, Schlüssel VORAB_fenster_sperre). Eine neue Regel bekommt eine neue Datei.
+#
+# Anlass: Kirons Nachrichten vom 17.12.2026 (über den Koordinator an den Bot-Rat). 21:03 UTC: "wenn die Strategie in
+# den letzten 3, 4 Trades profitabel war, dann ist das so gut". 21:06 UTC: "Dann vielleicht nicht 3 bis 4, sondern eher
+# so 5 bis 10 oder 10 bis 20 ... von 10 bis 20 halt auf jeden Fall irgendwie 15 oder so profitabel". 21:08 UTC: "Ja,
+# 15 in seinen letzten 20 Trades im Plus waren oder halt eventuell ein bisschen mehr oder weniger. Versucht da eine
+# berechtigte Grenze zu finden ... Und es müssen auch nicht unbedingt 20 Trades, können auch mehr oder weniger sein."
+# Die vier Varianten unten wurden Kiron am 17.12.2026 gegen 21:10 UTC vor dem Rechnen so angekündigt.
+#
+# Vorher nachgesehen, was schon geprüft ist (Verworfen-Archiv):
+# - ab-4wochen (die Strategie des besten letzten Monats nehmen): "Ein guter Monat sagt den nächsten nicht voraus".
+# - ab-verlustgrenze (Pause nach 100 € Verlust oder einer Verlustserie): kostet mehr, als es spart.
+# - Verlust-Sperre (suche/VORAB_verlust_sperre.yaml, 04.12.2026, gleiche Trades): nach zwei eigenen Verlusten aussetzen
+#   p 0,22, nach einem vollen Stop auf dem Markt 24 Stunden warten p 0,021, gelernte Tageszeit p 0,34, Holm über drei,
+#   0 von 3. Lehre "Nach Verlusten aussetzen verpasst die Gewinner".
+# - Gewinn-Sperre (Monatsziel, Wochensperre, halbes Risiko nach guten Monaten), 0 von 7. Lehre "Aufhören, wenn es gut
+#   läuft, kostet die besten Wochen". Wechsler (Monat für Monat den besten Bot nehmen) zählt ab 01/2027 nur vorwärts.
+# Nie geprüft wurde, ob ein Bot nur handeln soll, solange ein längeres Fenster seiner eigenen letzten Trades gut war
+# (die Hälfte und mehr seiner letzten 10 bis 40 Trades statt nur der letzten zwei).
+#
+# Ehrlich vorab: Vor dem Siegel wurde von den Trades dieser Datei nur die Trefferquote je Bot angesehen (Anteil der
+# Trades mit R über 0, 17.12.2026 21:07 UTC). Gold-Zonen 16 %, Gold-C/B 27 %, alle zusammen 51 %, nur Williams %R,
+# die zwei Rücksetzer und Nasdaq-Noise über 70 %. Darum ist schon vorher klar, dass Variante kiron_15_von_20 bei den
+# meisten Bots fast jeden Trade sperrt. Sie wird trotzdem gerechnet, weil es Kirons Wortlaut ist. Keine Reihenfolge,
+# keine Summe je Fenster, kein Ergebnis nach guten oder schlechten Fenstern wurde angesehen. Bekannt sind die
+# Ergebnisse der Verlust-Sperre vom 04.12.2026 (siehe oben). Die Trades sind Rückblick-Trades, an denselben Monaten
+# wurden die Bots ausgesucht. Ein gesperrter Trade fällt einfach weg.
+
+fenster_sperre:
+  frage: >-
+    Steigt die Summe R, wenn ein Bot nur dann handelt, wenn seine eigenen letzten 10, 20 oder 40 Trades zusammen im
+    Plus waren oder mindestens 15 seiner letzten 20 Trades im Plus endeten, und zwar mehr als bei zufälligem Auslassen
+    gleich vieler Trades?
+
+  trades:
+    zeitraum: ["2024-11-01 00:00", "2026-10-31 23:59"]   # Einstieg UTC
+    quellen: "Genau die Quellen, Prüfsummen, Spalten und Varianten aus suche/VORAB_verlust_sperre.yaml (trades.quellen), geladen mit suche.verlust_sperre.laden. Weicht eine Prüfsumme ab, wird nichts gerechnet."
+    bekannt: "Das Ergebnis eines Trades gilt erst ab seiner Ausstiegszeit als bekannt. Für einen Trade zählen nur Trades desselben Bots mit Ausstieg strikt vor seinem Einstieg, nach Ausstiegszeit geordnet (bei gleicher Zeit nach Einstieg)."
+    schatten: "Gesperrte Trades zählen im Fenster weiter mit (im Schatten mitgeschrieben, wie es ein Zwilling live könnte). Sonst käme ein gesperrter Bot nie mehr frei."
+    anfang: "Hat ein Bot vor einem Trade weniger abgeschlossene Trades als das Fenster lang ist, wird dieser Trade nicht gesperrt. Trades vor dem 01.11.2024 zählen nicht."
+
+  varianten:
+    kiron_15_von_20: "Ein Trade wird gesperrt, wenn von den 20 letzten Trades des Bots weniger als 15 mit R über 0 endeten. Kirons Wortlaut."
+    summe_20: "Ein Trade wird gesperrt, wenn die Summe R der 20 letzten Trades des Bots höchstens 0 ist."
+    summe_10: "Ein Trade wird gesperrt, wenn die Summe R der 10 letzten Trades des Bots höchstens 0 ist."
+    summe_40: "Ein Trade wird gesperrt, wenn die Summe R der 40 letzten Trades des Bots höchstens 0 ist."
+
+  urteil:
+    zeitraum: ["2024-11-01", "2026-10-31"]
+    haelften: [["2024-11-01", "2025-10-31"], ["2025-11-01", "2026-10-31"]]
+    S: "Summe R aller gesperrten Trades im Urteilszeitraum, über alle Bots. Eine Sperre hilft nur, wenn S unter 0 liegt."
+    streich_vergleich: >-
+      Wie in suche/VORAB_verlust_sperre.yaml (suche.verlust_sperre.streich_p): je Bot m zufällige seiner Trades aus dem
+      Urteilszeitraum sperren, m = Zahl seiner gesperrten Trades, 2.000 Zufallsläufe, ein Generator numpy default_rng
+      mit Startwert 20261218 für alle vier Varianten nacheinander in der Reihenfolge kiron_15_von_20, summe_20,
+      summe_10, summe_40, Bots nach Namen sortiert, Trades nach Einstieg. p = (1 + Zahl der Läufe mit einer Summe
+      höchstens S) / 2.001.
+    holm: >-
+      Über sieben p-Werte, Niveau 0,05, schrittweise: die vier neuen Varianten und die drei p-Werte der Verlust-Sperre
+      vom 04.12.2026 (gleiche Trades, gleiche Familie "Sperre nach der eigenen Vorgeschichte"), fest aus
+      /mnt/project-files/komitee-wechsler-2026-12-04/verlust-sperre/ergebnis.json: bot_zwei_verluste 0,2249,
+      markt_stop_24h 0,0205, gelernte_stunde 0,3368. Das kleinste p muss höchstens 0,05/7 sein, das nächste höchstens
+      0,05/6 und so weiter. Nur die vier neuen Varianten bekommen hier ein Urteil.
+    bestanden_wenn:
+      - "mindestens 30 gesperrte Trades im Urteilszeitraum"
+      - "S unter 0"
+      - "Holm bestanden"
+      - "in beiden Hälften ist die Summe R der gesperrten Trades unter 0"
+      - "Gewinnfaktor aller übrigen Trades im Urteilszeitraum höher als der Gewinnfaktor aller Trades ohne Sperre"
+    kosten: "Die R der Trades enthalten schon Spread und Kosten des Rückblicks. Keine weiteren Kosten."
+    probelauf: >-
+      Vor dem Urteil: 100 Läufe, in denen die R jedes Bots unter seinen Trades gemischt werden (Startwert 20261219,
+      ein Generator für Mischen und Streich-Vergleich), je Lauf alle vier Sperren neu und je 500 Zufallsläufe im
+      Streich-Vergleich. Liegt bei einer der vier der Anteil der Läufe mit p höchstens 0,05 über 12 %, ist der Test
+      nicht brauchbar und keine Variante besteht.
+
+  bericht: >-
+    Je Variante: gesperrte Trades, S, p, Holm, beide Hälften, Gewinnfaktor vorher und nachher, Summe R vorher und
+    nachher, in Euro mit 10 € je R. Je Bot dieselben Zahlen. Die Gold-Bots zusammen als Auskunft, ohne eigenes Urteil.
+    Ein Bild für Kiron. Ergebnis in suche/ergebnis_fenster_sperre.md und im Projektordner
+    bot-rat/2026-12-18-fenster-sperre/.
+
+  auskunft_zehn_jahre: >-
+    Nur Erklärung, lässt nichts bestehen oder durchfallen (Kirons Karte vom 04.12.2026 12:01 UTC). Dieselben vier
+    Sperren auf den Trades 05/2015 bis 10/2024, geladen mit suche.verlust_sperre.zehn_jahre_laden (fehlt die
+    Ausstiegszeit, gilt das Ergebnis erst ab 00:00 UTC des übernächsten Tags nach dem Einstieg als bekannt). Je Sperre
+    S, p mit 2.000 Läufen (Startwert 20261218, neuer Generator), Gewinnfaktor vorher und nachher, S je Jahr.
+
+  keine_nachbesserung: "Keine anderen Fensterlängen, Grenzen, Zählweisen, Zeiträume oder Bots nach dem Ergebnis."
+
+  dann:
+    bestanden: >-
+      Nichts ändert sich an einem Bot. Claude bringt Kiron eine Karte. Erst auf sein Ja baut der Thread, dem ein Bot
+      gehört, einen Zwilling mit Sperre nach suche/VORAB_zwilling.yaml, mit eigener Regeldatei. Nie für gold-cb oder
+      Mess-Bots. Der Zwilling zählt vorwärts, bevor irgendetwas für echtes Geld gilt.
+    durchgefallen: "Kommt ins Archiv der verworfenen Ideen mit dem Ergebnis und, wenn der Grund neu ist, einer Lehre."
+    echtes_geld: "Den Schritt zu echtem Geld entscheidet nur Kiron."
+
+  dateien: "Rechnung suche/fenster_sperre.py, Tests tests/test_fenster_sperre.py, Ergebnis suche/ergebnis_fenster_sperre.md"

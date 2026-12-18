@@ -6,38 +6,57 @@
  "maerkte": {
   "BTCUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-18 21:00:00",
+   "letzte_grenze": "2026-12-18 22:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-18 21:00:00",
+    "grenze": "2026-12-18 22:00:00",
     "ergebnis": "Schluss im Band oder RSI nicht extrem",
     "richtung": 0,
-    "schluss": 45605.75,
-    "mitte": 44867.59,
-    "oben": 45883.756659,
-    "unten": 43851.423341,
-    "rsi": 59.036877,
-    "atr": 524.139362,
+    "schluss": 45958.9,
+    "mitte": 44908.1775,
+    "oben": 46025.57002,
+    "unten": 43790.78498,
+    "rsi": 63.368345,
+    "atr": 536.750836,
     "dist": null
    },
    "letzter_schluss": "2026-12-16T18:53:54"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-18 21:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-18T22:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": 1,
+    "grenze": "2026-12-18 22:00:00",
+    "dealId": "00000000-7c0f-2bcc-049c-701d0015549e",
+    "size": 0.168,
+    "entry": 1525.74,
+    "stop": 1492.58,
+    "ziel": 1587.79,
+    "dist": 31.737166,
+    "bid_ein": 1524.32,
+    "opened_utc": "2026-12-18T22:17:20",
+    "spaet_min": 17.3,
+    "bis_utc": "2026-12-19 22:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.066645
+   },
+   "letzte_grenze": "2026-12-18 22:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-18 21:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1496.76,
-    "mitte": 1451.52,
-    "oben": 1513.070185,
-    "unten": 1389.969815,
-    "rsi": 67.205772,
-    "atr": 19.311811,
-    "dist": null
+    "grenze": "2026-12-18 22:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 1525.55,
+    "mitte": 1455.4305,
+    "oben": 1524.855647,
+    "unten": 1386.005353,
+    "rsi": 73.754102,
+    "atr": 21.15811,
+    "dist": 31.737166
    },
    "letzter_schluss": "2026-12-17T15:23:02"
   }
  },
- "stand": "2026-12-18T21:02:04"
+ "stand": "2026-12-18T22:17:20"
 }

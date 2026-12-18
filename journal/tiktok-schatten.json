@@ -14688,7 +14688,23 @@
    "tp3": 3705.46,
    "r_usd": 18.48,
    "teile": [],
-   "ergebnis_r": -0.153,
+   "ergebnis_r": 0.367,
+   "grund": "offen",
+   "ende": null,
+   "offen": true
+  },
+  "gross_klein_3": {
+   "signal": "2026-12-18 21:00:00",
+   "einstieg_zeit": "2026-12-18 21:00:00",
+   "richtung": -1,
+   "einstieg": 3647.17,
+   "stop": 3663.32,
+   "tp1": 3631.02,
+   "tp2": 3614.87,
+   "tp3": 3598.72,
+   "r_usd": 16.15,
+   "teile": [],
+   "ergebnis_r": -0.708,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14704,7 +14720,7 @@
    "tp3": 3699.72,
    "r_usd": 16.57,
    "teile": [],
-   "ergebnis_r": -0.171,
+   "ergebnis_r": 0.41,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14729,7 +14745,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 0.941,
+    "ergebnis_r": 0.718,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14753,7 +14769,24 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.394,
+    "ergebnis_r": 0.812,
+    "grund": "offen",
+    "ende": null,
+    "offen": true
+   },
+   {
+    "signal": "2026-12-18 21:00:00",
+    "einstieg_zeit": "2026-12-18 21:00:00",
+    "richtung": -1,
+    "art": "c",
+    "einstieg": 3647.17,
+    "stop": 3663.32,
+    "tp1": 3631.02,
+    "tp2": null,
+    "tp3": null,
+    "r_usd": 16.15,
+    "teile": [],
+    "ergebnis_r": -0.708,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14779,7 +14812,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 0.941,
+    "ergebnis_r": 0.718,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14803,7 +14836,24 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.394,
+    "ergebnis_r": 0.812,
+    "grund": "offen",
+    "ende": null,
+    "offen": true
+   },
+   {
+    "signal": "2026-12-18 21:00:00",
+    "einstieg_zeit": "2026-12-18 21:00:00",
+    "richtung": -1,
+    "art": "c",
+    "einstieg": 3647.17,
+    "stop": 3663.32,
+    "tp1": 3631.02,
+    "tp2": null,
+    "tp3": null,
+    "r_usd": 16.15,
+    "teile": [],
+    "ergebnis_r": -0.708,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -14827,7 +14877,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 0.941,
+   "ergebnis_r": 0.718,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14843,7 +14893,7 @@
    "tp3": null,
    "r_usd": 18.48,
    "teile": [],
-   "ergebnis_r": -0.153,
+   "ergebnis_r": 0.367,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -14851,10 +14901,10 @@
  },
  "vorhersage": {
   "richtung": 1,
-  "linie": 3644.79,
+  "linie": 3644.84,
   "gerade_gedreht": false,
-  "kerze": "2026-12-18 21:00:00",
-  "kurs": 3647.19,
+  "kerze": "2026-12-18 22:00:00",
+  "kurs": 3656.81,
   "genauer_175": {
    "richtung": 1,
    "linie": 3646.59,
@@ -14864,7 +14914,7 @@
   "text": "Kauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
   "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
   "text_gross": "Große Box Verkauf (gross_box_kerze, nur in dieser Richtung neue Trades)",
-  "text_gesamt": "Alle sieben zusammen: 3 Long und 5 Short offen (Gesamt-Strategie, alle Teile zugleich)"
+  "text_gesamt": "Alle sieben zusammen: 3 Long und 8 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
  "zusammenfassung": {
   "stream_box": {
@@ -14917,8 +14967,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-18T21:11:36+00:00",
- "letzte_kerze": "2026-12-18 20:45:00",
+ "stand": "2026-12-18T22:11:55+00:00",
+ "letzte_kerze": "2026-12-18 21:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",
@@ -14939,7 +14989,7 @@
   "kaeufe": 256,
   "verkaeufe": 291,
   "offen_long": 3,
-  "offen_short": 5,
+  "offen_short": 8,
   "je_teil": {
    "gross_box_kerze": 24.86,
    "gross_box": 27.49,

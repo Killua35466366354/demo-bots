@@ -409,3 +409,21 @@ Versiegelt in `suche/VORAB_termin_runde.yaml` (08:47 UTC), Ergebnis `suche/ergeb
 2024 bis 10/2026, Gewinnfaktor 1,33, aber 2026 nur 0,90 und besser als nur 74 % der verschobenen Tage (z 0,69). 2015 bis
 2023 Gewinnfaktor 0,93. Durchgefallen, das Plus ist die normale Aufwärtsdrift der Indizes. Tage vor Feiertagen und vor
 Notenbank-Terminen auf diesen Indizes nicht noch einmal rechnen.
+
+**Swing-Runde (19.12.2026, Kirons Sprachtext 11:17 UTC "beim letzten Tief kaufen, beim letzten Hoch verkaufen"):** Am
+letzten bestätigten Swing-Tief der Stunden- oder 4-Std.-Kerzen kaufen, am letzten Swing-Hoch verkaufen, Ziel das
+gegenüberliegende Swing, raus nach 2 oder 3 Kerzen, je mit und ohne Tagestrend, auf US500, US100, DAX, FTSE, Nikkei,
+Gold, EUR/USD, GBP/USD und USD/JPY. Versiegelt in `suche/VORAB_swing_runde.yaml` (11:31 UTC), Ergebnis
+`suche/ergebnis_swing_runde.md`. 01/2024 bis 10/2026 0 von 8 bestanden, Gewinnfaktor 0,82 bis 0,86 bei 2.068 bis
+16.815 Trades. Vor den Kosten lagen die Trades fast bei null, der Spread allein kostete auf der Stunde 0,066 R je Trade.
+Longs etwas besser als Shorts, kein Markt über 1,1. Kauf am letzten Tief und Verkauf am letzten Hoch mit kurzem
+Zeit-Ausstieg nicht noch einmal rechnen.
+
+**Sicherheitsgurt für wachsenden Einsatz (19.12.2026, gleicher Sprachtext, Einsatz mit dem Konto erhöhen und dabei
+wenig Minus):** Auf den 996 Rückblick-Trades der neun Bots von V1 (11/2024 bis 10/2026) bei 2 % vom Kontostand der
+Einsatz halbiert, solange das Konto 10 % unter seinem Hoch liegt, oder in Stufen ab 10, 20 und 30 %. Versiegelt in
+`suche/VORAB_sicherheitsgurt.yaml` (11:36 UTC), Ergebnis `suche/ergebnis_sicherheitsgurt.md`. 0 von 2 bestanden. Im
+ganzen Fenster besser als ein fester kleinerer Einsatz mit gleich tiefem Tal (+39 % und +4 %), aber in der zweiten
+Hälfte und 2026 schlechter (−16 % und −25 %, 2026 −10 % und −18 %), und nicht besser als zufällige Reihenfolgen (p 0,16
+und 0,41). Die Höhe des Einsatzes entscheidet über das Tal: 2 % fest ließen 11.112 € bei −50 % Tal, 1 % 3.967 € bei
+−28 %. Gurte nach dem Abstand vom Hoch nicht noch einmal auf diesen Trades rechnen.

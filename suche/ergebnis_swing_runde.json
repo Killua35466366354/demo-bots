@@ -1,0 +1,1023 @@
+{
+ "kopf": {
+  "modus": "Rechnung",
+  "vorab_sha256": "f9945666e948e65c46323a58f7bc220aeef0c7ff8835ed061fba06cd3e8d1349",
+  "fenster": {
+   "von": "2024-01-01",
+   "bis": "2026-10-30",
+   "mitte": "2025-06-01",
+   "aeltere_jahre": "Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.",
+   "eine_stufe": "Es gibt keine Auswahl-Stufe. Alle acht Varianten stehen hier fest und werden einmal gerechnet."
+  }
+ },
+ "varianten": {
+  "swing_1h_2": {
+   "regel": "swing_1h_2",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 16815,
+   "trades_je_woche": 113.94,
+   "gewinnfaktor": 0.82,
+   "summe_R": -1329.17,
+   "R_je_trade": -0.079,
+   "trefferquote": 0.44,
+   "gewinnfaktor_robust": 0.75,
+   "haelfte_1": {
+    "trades": 8409,
+    "gewinnfaktor": 0.82
+   },
+   "haelfte_2": {
+    "trades": 8406,
+    "gewinnfaktor": 0.83
+   },
+   "jahr_2026": {
+    "trades": 4913,
+    "gewinnfaktor": 0.84
+   },
+   "long": {
+    "trades": 8059,
+    "gewinnfaktor": 0.88,
+    "summe_R": -437.24
+   },
+   "short": {
+    "trades": 8756,
+    "gewinnfaktor": 0.77,
+    "summe_R": -891.93
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.82,
+    "summe_R": -1360.05
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 1701,
+     "gewinnfaktor": 0.89,
+     "summe_R": -82.37
+    },
+    "NSXUSD": {
+     "trades": 1672,
+     "gewinnfaktor": 0.91,
+     "summe_R": -64.54
+    },
+    "GRXEUR": {
+     "trades": 1739,
+     "gewinnfaktor": 0.85,
+     "summe_R": -116.1
+    },
+    "UKXGBP": {
+     "trades": 1789,
+     "gewinnfaktor": 0.92,
+     "summe_R": -70.1
+    },
+    "JPXJPY": {
+     "trades": 1671,
+     "gewinnfaktor": 0.68,
+     "summe_R": -244.58
+    },
+    "XAUUSD": {
+     "trades": 1946,
+     "gewinnfaktor": 0.71,
+     "summe_R": -266.14
+    },
+    "EURUSD": {
+     "trades": 2125,
+     "gewinnfaktor": 0.86,
+     "summe_R": -127.34
+    },
+    "GBPUSD": {
+     "trades": 2109,
+     "gewinnfaktor": 0.79,
+     "summe_R": -198.45
+    },
+    "USDJPY": {
+     "trades": 2063,
+     "gewinnfaktor": 0.82,
+     "summe_R": -159.53
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 48383,
+    "gewinnfaktor": 0.7,
+    "summe_R": -7042.7
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 57.1,
+    "p": 0.4298507462686567,
+    "mittel_R": -1347.35,
+    "streuung_R": 137.57,
+    "z": 0.13,
+    "summe_fuer_z3": -934.63
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -5.735,
+    "mittlerer_gewinn_R": 0.853,
+    "tiefstes_tal_R": -1338.25,
+    "haltedauer_tage_mittel": 0.08,
+    "haltedauer_tage_max": 3.2
+   }
+  },
+  "swing_1h_3": {
+   "regel": "swing_1h_3",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 16286,
+   "trades_je_woche": 110.36,
+   "gewinnfaktor": 0.86,
+   "summe_R": -1176.93,
+   "R_je_trade": -0.072,
+   "trefferquote": 0.42,
+   "gewinnfaktor_robust": 0.78,
+   "haelfte_1": {
+    "trades": 8149,
+    "gewinnfaktor": 0.84
+   },
+   "haelfte_2": {
+    "trades": 8137,
+    "gewinnfaktor": 0.87
+   },
+   "jahr_2026": {
+    "trades": 4754,
+    "gewinnfaktor": 0.89
+   },
+   "long": {
+    "trades": 7773,
+    "gewinnfaktor": 0.9,
+    "summe_R": -388.96
+   },
+   "short": {
+    "trades": 8513,
+    "gewinnfaktor": 0.81,
+    "summe_R": -787.98
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.85,
+    "summe_R": -1215.9
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 1645,
+     "gewinnfaktor": 0.88,
+     "summe_R": -101.07
+    },
+    "NSXUSD": {
+     "trades": 1622,
+     "gewinnfaktor": 0.91,
+     "summe_R": -79.2
+    },
+    "GRXEUR": {
+     "trades": 1683,
+     "gewinnfaktor": 0.91,
+     "summe_R": -75.53
+    },
+    "UKXGBP": {
+     "trades": 1748,
+     "gewinnfaktor": 0.94,
+     "summe_R": -56.07
+    },
+    "JPXJPY": {
+     "trades": 1636,
+     "gewinnfaktor": 0.78,
+     "summe_R": -181.68
+    },
+    "XAUUSD": {
+     "trades": 1875,
+     "gewinnfaktor": 0.74,
+     "summe_R": -246.29
+    },
+    "EURUSD": {
+     "trades": 2058,
+     "gewinnfaktor": 0.91,
+     "summe_R": -90.66
+    },
+    "GBPUSD": {
+     "trades": 2019,
+     "gewinnfaktor": 0.82,
+     "summe_R": -185.01
+    },
+    "USDJPY": {
+     "trades": 2000,
+     "gewinnfaktor": 0.84,
+     "summe_R": -161.41
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 46871,
+    "gewinnfaktor": 0.72,
+    "summe_R": -7170.98
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 93.0,
+    "p": 0.07164179104477612,
+    "mittel_R": -1399.32,
+    "streuung_R": 147.1,
+    "z": 1.51,
+    "summe_fuer_z3": -958.04
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -5.735,
+    "mittlerer_gewinn_R": 1.025,
+    "tiefstes_tal_R": -1189.2,
+    "haltedauer_tage_mittel": 0.11,
+    "haltedauer_tage_max": 3.2
+   }
+  },
+  "swing_4h_2": {
+   "regel": "swing_4h_2",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 4576,
+   "trades_je_woche": 31.01,
+   "gewinnfaktor": 0.85,
+   "summe_R": -298.88,
+   "R_je_trade": -0.065,
+   "trefferquote": 0.44,
+   "gewinnfaktor_robust": 0.81,
+   "haelfte_1": {
+    "trades": 2301,
+    "gewinnfaktor": 0.9
+   },
+   "haelfte_2": {
+    "trades": 2275,
+    "gewinnfaktor": 0.81
+   },
+   "jahr_2026": {
+    "trades": 1300,
+    "gewinnfaktor": 0.8
+   },
+   "long": {
+    "trades": 2124,
+    "gewinnfaktor": 0.91,
+    "summe_R": -92.71
+   },
+   "short": {
+    "trades": 2452,
+    "gewinnfaktor": 0.81,
+    "summe_R": -206.16
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.84,
+    "summe_R": -322.74
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 547,
+     "gewinnfaktor": 1.0,
+     "summe_R": 1.11
+    },
+    "NSXUSD": {
+     "trades": 501,
+     "gewinnfaktor": 0.95,
+     "summe_R": -10.29
+    },
+    "GRXEUR": {
+     "trades": 533,
+     "gewinnfaktor": 0.74,
+     "summe_R": -68.9
+    },
+    "UKXGBP": {
+     "trades": 543,
+     "gewinnfaktor": 0.95,
+     "summe_R": -11.54
+    },
+    "JPXJPY": {
+     "trades": 520,
+     "gewinnfaktor": 0.99,
+     "summe_R": -1.8
+    },
+    "XAUUSD": {
+     "trades": 504,
+     "gewinnfaktor": 0.73,
+     "summe_R": -61.85
+    },
+    "EURUSD": {
+     "trades": 480,
+     "gewinnfaktor": 0.78,
+     "summe_R": -47.93
+    },
+    "GBPUSD": {
+     "trades": 494,
+     "gewinnfaktor": 0.78,
+     "summe_R": -52.9
+    },
+    "USDJPY": {
+     "trades": 454,
+     "gewinnfaktor": 0.78,
+     "summe_R": -44.79
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 13097,
+    "gewinnfaktor": 0.84,
+    "summe_R": -997.31
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 12.9,
+    "p": 0.8716417910447761,
+    "mittel_R": -217.49,
+    "streuung_R": 74.48,
+    "z": -1.09,
+    "summe_fuer_z3": 5.94
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -3.061,
+    "mittlerer_gewinn_R": 0.878,
+    "tiefstes_tal_R": -328.34,
+    "haltedauer_tage_mittel": 0.35,
+    "haltedauer_tage_max": 3.3
+   }
+  },
+  "swing_4h_3": {
+   "regel": "swing_4h_3",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 4477,
+   "trades_je_woche": 30.34,
+   "gewinnfaktor": 0.86,
+   "summe_R": -319.9,
+   "R_je_trade": -0.071,
+   "trefferquote": 0.42,
+   "gewinnfaktor_robust": 0.82,
+   "haelfte_1": {
+    "trades": 2255,
+    "gewinnfaktor": 0.89
+   },
+   "haelfte_2": {
+    "trades": 2222,
+    "gewinnfaktor": 0.82
+   },
+   "jahr_2026": {
+    "trades": 1269,
+    "gewinnfaktor": 0.8
+   },
+   "long": {
+    "trades": 2072,
+    "gewinnfaktor": 0.9,
+    "summe_R": -105.56
+   },
+   "short": {
+    "trades": 2405,
+    "gewinnfaktor": 0.82,
+    "summe_R": -214.34
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.85,
+    "summe_R": -345.44
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 538,
+     "gewinnfaktor": 0.95,
+     "summe_R": -14.32
+    },
+    "NSXUSD": {
+     "trades": 496,
+     "gewinnfaktor": 0.91,
+     "summe_R": -22.79
+    },
+    "GRXEUR": {
+     "trades": 527,
+     "gewinnfaktor": 0.79,
+     "summe_R": -57.27
+    },
+    "UKXGBP": {
+     "trades": 530,
+     "gewinnfaktor": 1.01,
+     "summe_R": 3.17
+    },
+    "JPXJPY": {
+     "trades": 495,
+     "gewinnfaktor": 0.91,
+     "summe_R": -21.57
+    },
+    "XAUUSD": {
+     "trades": 489,
+     "gewinnfaktor": 0.78,
+     "summe_R": -53.93
+    },
+    "EURUSD": {
+     "trades": 471,
+     "gewinnfaktor": 0.81,
+     "summe_R": -45.35
+    },
+    "GBPUSD": {
+     "trades": 484,
+     "gewinnfaktor": 0.76,
+     "summe_R": -63.72
+    },
+    "USDJPY": {
+     "trades": 447,
+     "gewinnfaktor": 0.8,
+     "summe_R": -44.11
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 12800,
+    "gewinnfaktor": 0.84,
+    "summe_R": -1057.13
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 10.6,
+    "p": 0.8940298507462686,
+    "mittel_R": -226.18,
+    "streuung_R": 77.35,
+    "z": -1.21,
+    "summe_fuer_z3": 5.87
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -3.061,
+    "mittlerer_gewinn_R": 1.023,
+    "tiefstes_tal_R": -357.97,
+    "haltedauer_tage_mittel": 0.46,
+    "haltedauer_tage_max": 3.3
+   }
+  },
+  "swing_1h_2_tr": {
+   "regel": "swing_1h_2_tr",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 7707,
+   "trades_je_woche": 52.23,
+   "gewinnfaktor": 0.82,
+   "summe_R": -658.64,
+   "R_je_trade": -0.085,
+   "trefferquote": 0.44,
+   "gewinnfaktor_robust": 0.74,
+   "haelfte_1": {
+    "trades": 3816,
+    "gewinnfaktor": 0.78
+   },
+   "haelfte_2": {
+    "trades": 3891,
+    "gewinnfaktor": 0.85
+   },
+   "jahr_2026": {
+    "trades": 2246,
+    "gewinnfaktor": 0.83
+   },
+   "long": {
+    "trades": 5400,
+    "gewinnfaktor": 0.85,
+    "summe_R": -387.84
+   },
+   "short": {
+    "trades": 2307,
+    "gewinnfaktor": 0.74,
+    "summe_R": -270.8
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.81,
+    "summe_R": -686.61
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 803,
+     "gewinnfaktor": 0.91,
+     "summe_R": -34.33
+    },
+    "NSXUSD": {
+     "trades": 791,
+     "gewinnfaktor": 0.9,
+     "summe_R": -37.96
+    },
+    "GRXEUR": {
+     "trades": 710,
+     "gewinnfaktor": 0.81,
+     "summe_R": -61.79
+    },
+    "UKXGBP": {
+     "trades": 821,
+     "gewinnfaktor": 0.78,
+     "summe_R": -89.18
+    },
+    "JPXJPY": {
+     "trades": 749,
+     "gewinnfaktor": 0.72,
+     "summe_R": -96.11
+    },
+    "XAUUSD": {
+     "trades": 883,
+     "gewinnfaktor": 0.79,
+     "summe_R": -85.14
+    },
+    "EURUSD": {
+     "trades": 1016,
+     "gewinnfaktor": 0.86,
+     "summe_R": -63.23
+    },
+    "GBPUSD": {
+     "trades": 996,
+     "gewinnfaktor": 0.76,
+     "summe_R": -112.89
+    },
+    "USDJPY": {
+     "trades": 938,
+     "gewinnfaktor": 0.82,
+     "summe_R": -78.01
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 21504,
+    "gewinnfaktor": 0.71,
+    "summe_R": -3042.09
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 24.2,
+    "p": 0.7582089552238805,
+    "mittel_R": -590.89,
+    "streuung_R": 100.06,
+    "z": -0.68,
+    "summe_fuer_z3": -290.7
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -3.34,
+    "mittlerer_gewinn_R": 0.853,
+    "tiefstes_tal_R": -661.82,
+    "haltedauer_tage_mittel": 0.07,
+    "haltedauer_tage_max": 3.2
+   }
+  },
+  "swing_1h_3_tr": {
+   "regel": "swing_1h_3_tr",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 7600,
+   "trades_je_woche": 51.5,
+   "gewinnfaktor": 0.84,
+   "summe_R": -635.81,
+   "R_je_trade": -0.084,
+   "trefferquote": 0.43,
+   "gewinnfaktor_robust": 0.76,
+   "haelfte_1": {
+    "trades": 3766,
+    "gewinnfaktor": 0.81
+   },
+   "haelfte_2": {
+    "trades": 3834,
+    "gewinnfaktor": 0.87
+   },
+   "jahr_2026": {
+    "trades": 2213,
+    "gewinnfaktor": 0.88
+   },
+   "long": {
+    "trades": 5321,
+    "gewinnfaktor": 0.86,
+    "summe_R": -401.38
+   },
+   "short": {
+    "trades": 2279,
+    "gewinnfaktor": 0.79,
+    "summe_R": -234.43
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.83,
+    "summe_R": -673.14
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 792,
+     "gewinnfaktor": 0.92,
+     "summe_R": -34.37
+    },
+    "NSXUSD": {
+     "trades": 780,
+     "gewinnfaktor": 0.87,
+     "summe_R": -54.22
+    },
+    "GRXEUR": {
+     "trades": 698,
+     "gewinnfaktor": 0.86,
+     "summe_R": -49.54
+    },
+    "UKXGBP": {
+     "trades": 812,
+     "gewinnfaktor": 0.76,
+     "summe_R": -107.48
+    },
+    "JPXJPY": {
+     "trades": 742,
+     "gewinnfaktor": 0.85,
+     "summe_R": -57.85
+    },
+    "XAUUSD": {
+     "trades": 873,
+     "gewinnfaktor": 0.81,
+     "summe_R": -80.93
+    },
+    "EURUSD": {
+     "trades": 1005,
+     "gewinnfaktor": 0.9,
+     "summe_R": -49.82
+    },
+    "GBPUSD": {
+     "trades": 977,
+     "gewinnfaktor": 0.78,
+     "summe_R": -112.19
+    },
+    "USDJPY": {
+     "trades": 921,
+     "gewinnfaktor": 0.81,
+     "summe_R": -89.4
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 21202,
+    "gewinnfaktor": 0.73,
+    "summe_R": -3172.72
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 43.2,
+    "p": 0.5686567164179105,
+    "mittel_R": -619.59,
+    "streuung_R": 109.45,
+    "z": -0.15,
+    "summe_fuer_z3": -291.23
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -3.34,
+    "mittlerer_gewinn_R": 1.006,
+    "tiefstes_tal_R": -639.25,
+    "haltedauer_tage_mittel": 0.1,
+    "haltedauer_tage_max": 3.2
+   }
+  },
+  "swing_4h_2_tr": {
+   "regel": "swing_4h_2_tr",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 2083,
+   "trades_je_woche": 14.12,
+   "gewinnfaktor": 0.83,
+   "summe_R": -161.94,
+   "R_je_trade": -0.078,
+   "trefferquote": 0.44,
+   "gewinnfaktor_robust": 0.79,
+   "haelfte_1": {
+    "trades": 1022,
+    "gewinnfaktor": 0.88
+   },
+   "haelfte_2": {
+    "trades": 1061,
+    "gewinnfaktor": 0.78
+   },
+   "jahr_2026": {
+    "trades": 610,
+    "gewinnfaktor": 0.71
+   },
+   "long": {
+    "trades": 1469,
+    "gewinnfaktor": 0.88,
+    "summe_R": -80.81
+   },
+   "short": {
+    "trades": 614,
+    "gewinnfaktor": 0.7,
+    "summe_R": -81.13
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.81,
+    "summe_R": -183.8
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 231,
+     "gewinnfaktor": 0.95,
+     "summe_R": -5.35
+    },
+    "NSXUSD": {
+     "trades": 224,
+     "gewinnfaktor": 0.99,
+     "summe_R": -1.37
+    },
+    "GRXEUR": {
+     "trades": 222,
+     "gewinnfaktor": 0.65,
+     "summe_R": -37.87
+    },
+    "UKXGBP": {
+     "trades": 241,
+     "gewinnfaktor": 0.8,
+     "summe_R": -22.5
+    },
+    "JPXJPY": {
+     "trades": 249,
+     "gewinnfaktor": 1.09,
+     "summe_R": 8.26
+    },
+    "XAUUSD": {
+     "trades": 222,
+     "gewinnfaktor": 0.77,
+     "summe_R": -23.6
+    },
+    "EURUSD": {
+     "trades": 233,
+     "gewinnfaktor": 0.78,
+     "summe_R": -24.15
+    },
+    "GBPUSD": {
+     "trades": 236,
+     "gewinnfaktor": 0.63,
+     "summe_R": -43.63
+    },
+    "USDJPY": {
+     "trades": 225,
+     "gewinnfaktor": 0.88,
+     "summe_R": -11.74
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 5685,
+    "gewinnfaktor": 0.83,
+    "summe_R": -457.28
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 5.4,
+    "p": 0.9462686567164179,
+    "mittel_R": -83.43,
+    "streuung_R": 49.4,
+    "z": -1.59,
+    "summe_fuer_z3": 64.76
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -2.701,
+    "mittlerer_gewinn_R": 0.872,
+    "tiefstes_tal_R": -168.86,
+    "haltedauer_tage_mittel": 0.34,
+    "haltedauer_tage_max": 3.3
+   }
+  },
+  "swing_4h_3_tr": {
+   "regel": "swing_4h_3_tr",
+   "maerkte": [
+    "SPXUSD",
+    "NSXUSD",
+    "GRXEUR",
+    "UKXGBP",
+    "JPXJPY",
+    "XAUUSD",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+   ],
+   "trades": 2068,
+   "trades_je_woche": 14.01,
+   "gewinnfaktor": 0.84,
+   "summe_R": -167.55,
+   "R_je_trade": -0.081,
+   "trefferquote": 0.42,
+   "gewinnfaktor_robust": 0.81,
+   "haelfte_1": {
+    "trades": 1017,
+    "gewinnfaktor": 0.85
+   },
+   "haelfte_2": {
+    "trades": 1051,
+    "gewinnfaktor": 0.83
+   },
+   "jahr_2026": {
+    "trades": 604,
+    "gewinnfaktor": 0.76
+   },
+   "long": {
+    "trades": 1460,
+    "gewinnfaktor": 0.89,
+    "summe_R": -81.46
+   },
+   "short": {
+    "trades": 608,
+    "gewinnfaktor": 0.72,
+    "summe_R": -86.09
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.82,
+    "summe_R": -190.27
+   },
+   "je_markt": {
+    "SPXUSD": {
+     "trades": 230,
+     "gewinnfaktor": 0.93,
+     "summe_R": -8.03
+    },
+    "NSXUSD": {
+     "trades": 224,
+     "gewinnfaktor": 0.94,
+     "summe_R": -6.47
+    },
+    "GRXEUR": {
+     "trades": 221,
+     "gewinnfaktor": 0.75,
+     "summe_R": -27.65
+    },
+    "UKXGBP": {
+     "trades": 241,
+     "gewinnfaktor": 0.84,
+     "summe_R": -19.54
+    },
+    "JPXJPY": {
+     "trades": 245,
+     "gewinnfaktor": 1.0,
+     "summe_R": -0.25
+    },
+    "XAUUSD": {
+     "trades": 219,
+     "gewinnfaktor": 0.86,
+     "summe_R": -15.99
+    },
+    "EURUSD": {
+     "trades": 232,
+     "gewinnfaktor": 0.81,
+     "summe_R": -22.8
+    },
+    "GBPUSD": {
+     "trades": 233,
+     "gewinnfaktor": 0.59,
+     "summe_R": -54.82
+    },
+    "USDJPY": {
+     "trades": 223,
+     "gewinnfaktor": 0.89,
+     "summe_R": -12.0
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 5624,
+    "gewinnfaktor": 0.82,
+    "summe_R": -510.44
+   },
+   "zufall": {
+    "laeufe": 669,
+    "geschlagen_pct": 5.7,
+    "p": 0.9432835820895522,
+    "mittel_R": -84.55,
+    "streuung_R": 53.37,
+    "z": -1.56,
+    "summe_fuer_z3": 75.56
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -2.701,
+    "mittlerer_gewinn_R": 1.012,
+    "tiefstes_tal_R": -171.83,
+    "haltedauer_tage_mittel": 0.44,
+    "haltedauer_tage_max": 3.3
+   }
+  }
+ }
+}

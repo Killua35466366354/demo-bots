@@ -1,0 +1,114 @@
+# Sicherheitsgurt vom 19.12.2026: Einsatz wächst mit dem Konto, wird im Rückgang kleiner. Festgelegt, BEVOR gerechnet
+# wurde (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md). Code: suche/sicherheitsgurt.py.
+#
+# Woher die Frage kommt: Kirons Nachricht vom 19.12.2026 11:17 UTC (Sprachtext), wörtlich: "den Einsatz immer mit dem
+# Wert des ganzen Depots erhöhen. Also wenn jetzt irgendwie man bei 1.000 € gestartet hat und man bei 1.100 ist, dass
+# dann auch der Einsatz jeweilig erhöht wird ... Natürlich ist es wichtig, dass dann auch immer überprüft wird, dass
+# selbst wenn mit höherem Einsatz eingegangen wird, dass dann halt auch wenig Minus oder halt schlechte Trades gemacht
+# werden. Und dafür muss halt der Live-Checker dabei sein".
+#
+# Was es schon gibt (ehrlich vorab):
+# - Der Einsatz wächst schon mit dem Konto: Demo-Bot v1-wachsend (suche/VORAB_v1_wachsend_bot.yaml, seit 26.11.2026,
+#   Account 3) setzt 2 % vom eigenen gedachten Kontostand. Dieser Test nimmt genau dieses Konto als Grundlage.
+# - Ein Prüfer, der schlechte Trades vorher erkennt, ist im Projekt 28-mal versiegelt getestet worden und nie besser als
+#   Zufall gewesen: Verlust-Sperre (3), Rückgänge von V1 (3), Gewinn-Sperre (7), feste Gewinnsicherung Gold (4),
+#   KI-Prüfer mit zwei Modellen (2), Risiko nach Schwankung N1 (2), Glücks-Trader (3), Fenster-Sperre (4). Lehren 39,
+#   42 und 65 im Archiv: Rückgänge kündigen sich nicht an, die Trades nach Verlusten sind so gut wie andere.
+# - Darum fragt dieser Test nicht, ob sich schlechte Trades vorher erkennen lassen. Er fragt, ob ein Gurt, der den
+#   Einsatz im Rückgang verkleinert, mehr übrig lässt als einfach ein kleinerer fester Einsatz, der genauso tief fällt.
+#   Ein Gurt, der nur den Rückgang kleiner macht und dafür genauso viel Gewinn kostet wie ein kleinerer Einsatz, ist
+#   keine Verbesserung, nur ein anderer Einsatz.
+# - Der Gurt "kein Trade, wenn schon 3 offen sind" (F2 in suche/VORAB_v1_rueckgang.yaml) ist schon durchgefallen und
+#   steht hier nicht.
+
+format: 1
+sicherheitsgurt:
+  trades:
+    datei: "schatten-labor/alle_margin.csv"     # im Projektordner
+    sha256: f77cabede4a49abd320cead38dc1daa72633fd012d34e187a9c5d2d75ffcc9f0
+    inhalt: Rückblick-Trades der Bots der Konto-Rechnung vom 20.11.2026, Einstieg 01.11.2024 bis 30.10.2026, R je Trade, Margin je R
+    bots: [gold-cb, gold-zonen, gold-ausbruch4h, r5-ruecksetzer-us500, r5-ruecksetzer-us100, r7-nasdaq-noise-long,
+           scalp-de40, scalp-us100, welt-ausbruch4h]
+    margin_fehlt: scalp-us100 hat keine Margin je R. Sie wird wie in suche/buendel_max.py mit dem Median von scalp-de40 gefüllt.
+
+  konto:
+    name: V1 mit wachsendem Einsatz, Fassung E2 wie suche/VORAB_v1_rueckgang.yaml
+    start: 1000.0
+    anteil: 0.02                 # 2 % vom Kontostand je Trade, wie der Demo-Bot v1-wachsend
+    abzug_R: 0.1                 # jeder Trade 0,1 R schlechter (Kosten, die in den Rückblick-Trades fehlen)
+    kontostand: nur aus geschlossenen Trades. Je Minute zuerst die Schlüsse, dann die Eröffnungen.
+    broker: Ein Trade fällt aus, wenn die offene Margin mit ihm über dem Kontostand läge. Bei Kontostand 0 ist Schluss.
+    hoch: Das Hoch ist der höchste Kontostand bisher (Start zählt mit). Rückgang = (Hoch minus Kontostand) / Hoch.
+
+  gurte:                         # genau diese zwei, Holm über beide
+    halb:
+      text: 2 % vom Kontostand, aber nur 1 %, solange der Kontostand mindestens 10 % unter seinem Hoch liegt.
+      ab_rueckgang: [0.0, 0.10]
+      anteil: [0.02, 0.01]
+    stufen:
+      text: 2 %, ab 10 % unter dem Hoch 1,5 %, ab 20 % 1 %, ab 30 % 0,5 %.
+      ab_rueckgang: [0.0, 0.10, 0.20, 0.30]
+      anteil: [0.02, 0.015, 0.01, 0.005]
+
+  vergleich:
+    regel: >-
+      Je Gurt und je Zeitraum der feste Einsatz, mit dem dasselbe Konto genauso tief fällt wie mit dem Gurt (tiefster
+      Rückgang gleich, gesucht zwischen 0,1 % und 2 % durch 40-maliges Halbieren). Vorteil = Ende mit Gurt geteilt durch
+      Ende mit diesem festen Einsatz minus 1. Liegt der Rückgang mit 2 % fest schon nicht tiefer, ist der feste Einsatz 2 %.
+    fest_unten: 0.001
+    fest_oben: 0.02
+    schritte: 40
+
+  fenster:
+    von: "2024-11-01"
+    bis: "2026-10-30"
+    mitte_bis: "2025-10-31"      # Hälfte 1: 01.11.2024 bis 31.10.2025
+    mitte_von: "2025-11-01"      # Hälfte 2: 01.11.2025 bis 30.10.2026
+    teile: Jeder Teil (ganz, Hälfte 1, Hälfte 2, 2026 allein) ist ein eigenes Konto, das mit 1.000 € beginnt.
+
+  zufall:
+    regel: >-
+      Die Ergebnisse in R werden 2.000-mal zufällig auf die Trades verteilt (Zeiten und Margin bleiben). Je Lauf wird der
+      Vorteil genauso gerechnet, mit eigenem festem Einsatz gleicher Tiefe. p = (1 + Läufe mit mindestens dem echten
+      Vorteil) / (Läufe + 1). Das misst, ob die echte Reihenfolge (Verluste in Haufen) dem Gurt mehr hilft als eine
+      zufällige Reihenfolge derselben Trades.
+    laeufe: 2000
+    saat: 20261219
+
+  huerden:
+    bestanden_heisst: >-
+      Vorteil über 0 im ganzen Fenster, in beiden Hälften und 2026 allein. Der Gurt macht den tiefsten Rückgang im ganzen
+      Fenster kleiner als 2 % fest (er greift überhaupt). Der echte Vorteil schlägt mindestens 95 % der Zufallsläufe, und
+      Holm über beide Gurte hält bei 0,05.
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 2
+    keine_nachbesserung: Keine anderen Stufen, keine anderen Prozente, keine anderen Bots und kein anderes Fenster nach dem Ergebnis.
+
+  auskunft_fest: [0.01, 0.02, 0.03, 0.04, 0.05]   # nur Auskunft: Ende und tiefster Rückgang mit festem Anteil im ganzen Fenster
+
+  probelauf:
+    regel: >-
+      Vor dem Siegel: 100 gemischte Reihenfolgen gelten nacheinander als die echte, je mit 200 Zufallsläufen. Ohne
+      Vorteil sollte etwa jede zwanzigste unter p 0,05 fallen. Fallen mehr als 10 % darunter, ist der Vergleich nicht
+      brauchbar und es wird nicht gerechnet.
+    laeufe: 100
+    zufall_laeufe: 200
+    saat: 20261220
+    hoechstens: 0.10
+
+  folge:
+    bestanden: >-
+      Eine Karte an Kiron für einen Zwilling "V1 mit Gurt" neben dem unveränderten v1-wachsend (suche/VORAB_zwilling.yaml),
+      mit eigener Regeldatei und PR. Kein echtes Geld. Den Schritt zu echtem Geld entscheidet nur Kiron nach
+      suche/VORAB_aufstieg_alle.yaml.
+    durchgefallen: >-
+      Eintrag im Archiv. Der Einsatz von v1-wachsend bleibt 2 % ohne Gurt. Andere Stufen nur auf neuen Monaten ab 11/2026
+      mit eigener Regeldatei.
+  melden: Je Gurt und Teil das Ende in Euro mit Gurt, mit 2 % fest und mit dem festen Einsatz gleicher Tiefe, die Tiefe in Prozent, der Zufallsvergleich, dazu die Auskunft fester Anteile von 1 % bis 5 %.
+
+  vor_dem_siegel:
+    probelauf: >-
+      19.12.2026, nur gemischte Reihenfolgen, keine Rechnung auf der echten Reihenfolge. Gurt halb 4 von 100 unter
+      p 0,05 (p im Mittel 0,56), Gurt Stufen 7 von 100 (p im Mittel 0,48). Beide unter der Grenze von 10 %, der Vergleich
+      ist brauchbar. Keine Zahl der Regel wurde danach geändert.

@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-19T22:16:54",
+ "stand": "2026-12-19T23:01:51",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Bitcoin: Kauf offen ab 46922.8, Stop 46022.68, Ziel 48573.79, Ausstieg spätestens 2026-12-20 02:00 UTC",
@@ -300,23 +300,48 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-19 23:00:00",
+  "naechste_stunde_endet_utc": "2026-12-20 00:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-19 22:00:00",
+     "grenze": "2026-12-19 23:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 47033.25
+    "kurs": 47094.35
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-19 22:00:00",
-     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+     "grenze": "2026-12-19 23:00:00",
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
+     "richtung": 0,
+     "schluss": 1560.31,
+     "mitte": 1557.404,
+     "oben": 1572.807135,
+     "unten": 1542.000865,
+     "rsi": 64.48728,
+     "atr": 15.954594,
+     "dist": null
     },
-    "kurs": 1555.92
+    "signal": {
+     "markt": "ETHUSD",
+     "grenze": "2026-12-19 23:00:00",
+     "richtung": 0,
+     "dist": null,
+     "ziel_abstand": null,
+     "ok": false,
+     "warten": false,
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
+     "tage": 40,
+     "schluss": 1560.31,
+     "mitte": 1557.404,
+     "oben": 1572.807135,
+     "unten": 1542.000865,
+     "rsi": 64.48728,
+     "atr": 15.954594
+    },
+    "kurs": 1560.34
    }
   }
  }

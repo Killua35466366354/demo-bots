@@ -1,0 +1,164 @@
+# Swing-Runde vom 19.12.2026: am letzten Tief kaufen, am letzten Hoch verkaufen, nach 2 oder 3 Kerzen wieder raus, auf
+# Stunden- und 4-Std.-Kerzen. Festgelegt, BEVOR diese Regeln mit Kursen ab 2024 gerechnet wurden (Prüfsumme im
+# Protokoll journal/strategie-suche-protokoll.md). Code: suche/swing_runde.py.
+#
+# Woher die Idee kommt: Kirons Nachricht vom 19.12.2026 11:17 UTC (Sprachtext), wörtlich: "vielleicht auch einfach mal
+# so eine Strategie wie beim letzten Tief im 4-Stunden-Chart oder 1-Stunden-Chart kaufen und dann beim letzten Hoch
+# einfach verkaufen und halt und darauf warten, dass es halt irgendwie um, ich weiß nicht, 2, 3 Candlen fällt oder so
+# und dann einfach wieder rausgehen ... weil immer wenn es ja ganz oben war, geht es auch meistens immer ein bisschen
+# wieder runter, und wenn es ganz unten war, dann geht es meistens immer ein bisschen wieder hoch."
+#
+# Gelesen wird das so (eigene Festlegung, Kiron hat keine Zahlen genannt):
+# - "letztes Tief" ist das letzte feste Swing-Tief der Zeitebene (Kerze mit tieferem Tief als die zwei Kerzen davor und
+#   nicht höher als die zwei danach). Am letzten Tief wird gekauft, am letzten Hoch verkauft (Short).
+# - "beim letzten Hoch verkaufen" heißt beim Kauf auch: das letzte feste Swing-Hoch ist das Ziel.
+# - "nach 2, 3 Candlen wieder raus" heißt: spätestens 2 oder 3 Kerzen der eigenen Zeitebene nach dem Einstieg zum Markt
+#   raus. Beides wird gerechnet, dazu jede Fassung einmal mit und einmal ohne Tagestrend.
+#
+# Ehrlich vorab (aus suche/VERWORFEN.md, suche/IDEEN.md und dem Projekt-Archiv):
+# - Turtle Soup (Fehlausbruch am 20-Kerzen-Tief, enger Stop) fiel durch, im Siegel Gewinnfaktor 0,28, gespiegelt 0,19.
+#   Der enge Stop machte den Spread riesig. Darum hier ein Stop von einem ganzen ATR der Zeitebene.
+# - Bollinger-Band mit RSI (Umkehr an Extremen) fiel durch, Gewinnfaktor 0,86 bei 4.085 Trades.
+# - Gold-Matrix (54.375 Gold-Varianten, 11.11.2026): Abpraller an Pivots und runden Marken waren schlechter als Zufall,
+#   der mittlere Gewinnfaktor lag bei Einstiegen auf 1 Std. und 4 Std. bei 1,00. Gold steht hier trotzdem mit drin, weil
+#   Kiron alle Märkte meint und kein Markt nach dem Ergebnis weggelassen wird.
+# - Der Swing-Stop für alle Bots (04.11.2026) fiel durch. Das war ein Stop, keine Einstiegsregel.
+# - Bestanden und live ist der Trend-Rücksetzer US500 (Kauf nach einem Rücksetzer im Aufwärtstrend, Tageskerzen). Die
+#   Fassungen "nur mit Tagestrend" sind mit ihm verwandt, aber auf Stunden- und 4-Std.-Kerzen nie gerechnet worden.
+# - Acht Varianten auf denselben Märkten sind nicht unabhängig. Holm zählt alle acht.
+#
+# Prüfung des Programms vor dem Siegel (nichts davon ist ein Ergebnis): steht unten unter "vor_dem_siegel".
+
+format: 1
+swing_runde:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    aeltere_jahre: Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.
+    eine_stufe: Es gibt keine Auswahl-Stufe. Alle acht Varianten stehen hier fest und werden einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py (Spread-Profil von Capital.com).
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab:
+      GRXEUR: "2023-12-04"       # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+    pause_min: 60                # kein Einstieg in der Stunde 17 bis 18 Uhr New York (Tageswechsel)
+
+  trend:
+    regel: >-
+      Wie suche/VORAB_rueckblick.yaml. Aufwärts, wenn der Tagesschluss über dem EMA 50 der Tagesschlüsse liegt und der
+      EMA über seinem Wert von vor 5 Tagen, abwärts spiegelbildlich, sonst kein Trend. Es zählt der Trend am Ende des
+      Vortags.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht über 17:00 New York
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      fx: {long: 0.02, short: 0.02}
+    kerze: Berührt eine Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: Je Markt höchstens ein Trade gleichzeitig. Ein Signal, während ein Trade läuft, verfällt.
+
+  regel_text: >-
+    Kerzen: Stunden-Kerzen ab 17:00 New York, 4-Std.-Kerzen ab 18, 22, 2, 6, 10 und 14 Uhr New York (die Stunde 17 bis
+    18 Uhr zählt zur Kerze ab 14 Uhr, wie ausbruch4h). Eine Kerze ist voll mit mindestens min_kerzen Fünf-Minuten-Kerzen.
+    Swing-Tief: Kerze j, deren Tief kleiner ist als die Tiefs der zwei Kerzen davor und nicht größer als die Tiefs der
+    zwei Kerzen danach, alle fünf Kerzen voll. Es steht fest mit dem Schluss der Kerze j+2 und gilt ab der nächsten
+    5-Minuten-Kerze, bis das nächste Swing-Tief feststeht. Swing-Hoch spiegelbildlich.
+    Kauf: Die erste 5-Minuten-Kerze, deren Tief das geltende Swing-Tief erreicht (kleiner oder gleich), löst aus. Gekauft
+    wird zur Eröffnung der nächsten 5-Minuten-Kerze zum Markt. Jedes Swing-Tief löst höchstens einmal aus. Verkauf
+    (Short) spiegelbildlich am geltenden Swing-Hoch.
+    Stop: stop_atr mal ATR 14 (Wilder) der Kerzen der eigenen Zeitebene, gemessen an der letzten fertigen Kerze vor dem
+    Einstieg, vom Bid beim Einstieg.
+    Ziel: beim Kauf das letzte feste Swing-Hoch, wenn es über dem Bid beim Einstieg liegt, sonst kein Ziel. Beim Verkauf
+    das letzte feste Swing-Tief, wenn es darunter liegt.
+    Ausstieg: Ziel, Stop oder spätestens halte_kerzen mal die Länge einer Kerze nach dem Einstieg zum Markt (Eröffnung
+    der ersten 5-Minuten-Kerze ab dieser Zeit).
+    Kein Einstieg: in der Stunde 17 bis 18 Uhr New York, 20:55 bis 23:05 UTC, 15 Minuten vor bis nach Fed, CPI und NFP
+    (gold/v2/termine.yaml), wenn der Einstieg in einen anderen Handelstag fiele als die auslösende Kerze, und in den
+    Fassungen mit Tagestrend nur in Richtung des Trends vom Vortag.
+
+  regeln:
+    swing_1h_2:     {art: swing, kerze_min: 60,  halte_kerzen: 2, nur_mit_tagestrend: false, flanke: 2, min_kerzen: 10, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_1h_3:     {art: swing, kerze_min: 60,  halte_kerzen: 3, nur_mit_tagestrend: false, flanke: 2, min_kerzen: 10, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_4h_2:     {art: swing, kerze_min: 240, halte_kerzen: 2, nur_mit_tagestrend: false, flanke: 2, min_kerzen: 24, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_4h_3:     {art: swing, kerze_min: 240, halte_kerzen: 3, nur_mit_tagestrend: false, flanke: 2, min_kerzen: 24, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_1h_2_tr:  {art: swing, kerze_min: 60,  halte_kerzen: 2, nur_mit_tagestrend: true,  flanke: 2, min_kerzen: 10, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_1h_3_tr:  {art: swing, kerze_min: 60,  halte_kerzen: 3, nur_mit_tagestrend: true,  flanke: 2, min_kerzen: 10, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_4h_2_tr:  {art: swing, kerze_min: 240, halte_kerzen: 2, nur_mit_tagestrend: true,  flanke: 2, min_kerzen: 24, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    swing_4h_3_tr:  {art: swing, kerze_min: 240, halte_kerzen: 3, nur_mit_tagestrend: true,  flanke: 2, min_kerzen: 24, atr_n: 14, stop_atr: 1.0, sperre_utc: [1255, 1385], termin_sperre_min: 15}
+
+  varianten:                     # genau diese acht, jede auf allen neun Märkten zusammen
+    swing_1h_2:    {regel: swing_1h_2,    maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_1h_3:    {regel: swing_1h_3,    maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_4h_2:    {regel: swing_4h_2,    maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_4h_3:    {regel: swing_4h_3,    maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_1h_2_tr: {regel: swing_1h_2_tr, maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_1h_3_tr: {regel: swing_1h_3_tr, maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_4h_2_tr: {regel: swing_4h_2_tr, maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    swing_4h_3_tr: {regel: swing_4h_3_tr, maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Variante wandert als Block um k gültige Handelstage nach vorn, je Markt.
+    schwankung: Stop-Abstand, Ziel-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 der Handelstage am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    verschiebungen: 1 bis N minus 61, N ist die kleinste Zahl gültiger Handelstage im Fenster über die Märkte der Variante.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Ob die Zeitpunkte an den Swing-Marken mehr bringen als dieselben Trades (Uhrzeit, Richtung, Haltedauer, Stop, Ziel)
+      an beliebigen anderen Handelstagen. Ein Vorteil allein aus der Richtung (Indizes und Gold stiegen 2024 bis 2026)
+      steckt auch in den Zwillingen und zählt darum nicht.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die große Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 8               # alle acht Varianten
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber Holm oder z verfehlt. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderes Fenster, keine andere Flanke, kein anderer Stop, keine andere Haltedauer, kein Markt weniger und keine
+      zweite Fassung nach dem Ergebnis. Eine neue Idee bekommt eine neue Datei mit eigenem Siegel.
+
+  folge:
+    bestanden: >-
+      Nur eine Karte an Kiron für einen Demo-Bot mit dieser einen Variante, Urteil nach suche/VORAB_wechsel.yaml und
+      Aufstieg nach suche/VORAB_aufstieg_alle.yaml. Live nur nach Kirons Wahl und über einen PR. Kein echtes Geld.
+    kandidat: höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Kein Bot.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+
+  melden:
+    je_variante: >-
+      Trades, Trades je Woche, Gewinnfaktor, Summe in R, Trefferquote, robust, Hälften, 2026, Kauf und Verkauf getrennt,
+      je Markt, ohne die 5 besten Trades, Zufallsvergleich (Rang, p, z), Auskunft vor dem Fenster, dazu der größte
+      Verlust, der mittlere Gewinn, das tiefste Tal und die mittlere und längste Haltedauer.
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro (1.000 € Konto, 10 € je R).
+
+  vor_dem_siegel:
+    entwicklung: >-
+      Kurse von März 2021 bis Dezember 2023 (Auskunft-Jahre, ohne DAX, dessen Kurse erst ab 04.12.2023 zählen). Das
+      Programm läuft auf allen acht Märkten, je Trade von Hand an einer 4-Std.-Kerze des US500 nachgeprüft (Swing-Hoch,
+      Einstieg, Stop ein ATR, Ziel am letzten Swing-Tief). Gewinnfaktor zwischen 0,76 (Stunde, 2 Kerzen) und 0,89
+      (4 Std., 2 Kerzen), 1.833 bis 15.318 Trades, keine Variante über 62 % der verschobenen Läufe. Keine Zahl der Regel
+      wurde danach geändert. Das ist kein Ergebnis.
+    probelaeufe: >-
+      12 Läufe auf erfundenen Märkten ohne Vorteil (jede 5-Minuten-Kerze bekommt ein zufälliges Vorzeichen), je acht
+      Varianten, zusammen 96. z im Mittel 0,14 mit Streuung 1,08, also kaum Verzerrung. 7 von 96 schlugen 95 % der
+      Verschiebungen (zu erwarten etwa 5). Kein Kandidat, keiner bestanden, Gewinnfaktor ohne Vorteil zwischen 0,53 und
+      0,96 (die Kosten drücken ihn unter 1). Der Test kann also bestehen nur mit echtem Vorteil.

@@ -5,19 +5,38 @@
  "trades": 30,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-19 01:00:00",
+   "trade": {
+    "id": "BTCUSD 2026-12-19T02:00",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": 1,
+    "grenze": "2026-12-19 02:00:00",
+    "dealId": "00000000-7c0f-537f-049c-701d0015549e",
+    "size": 0.0062,
+    "entry": 46922.8,
+    "stop": 46022.68,
+    "ziel": 48573.79,
+    "dist": 850.369762,
+    "bid_ein": 46873.05,
+    "opened_utc": "2026-12-19T02:02:04",
+    "spaet_min": 2.1,
+    "bis_utc": "2026-12-20 02:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.066645
+   },
+   "letzte_grenze": "2026-12-19 02:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-19 01:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 46189.3,
-    "mitte": 45100.8225,
-    "oben": 46357.393915,
-    "unten": 43844.251085,
-    "rsi": 64.215609,
-    "atr": 527.168034,
-    "dist": null
+    "grenze": "2026-12-19 02:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 46955.25,
+    "mitte": 45210.9575,
+    "oben": 46692.164566,
+    "unten": 43729.750434,
+    "rsi": 71.092851,
+    "atr": 566.913175,
+    "dist": 850.369762
    },
    "letzter_schluss": "2026-12-16T18:53:54"
   },
@@ -42,13 +61,13 @@
     "lot": 1.0,
     "eur_rate": 1.066645
    },
-   "letzte_grenze": "2026-12-19 01:00:00",
+   "letzte_grenze": "2026-12-19 02:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-19 01:00:00",
+    "grenze": "2026-12-19 02:00:00",
     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
    },
    "letzter_schluss": "2026-12-17T15:23:02"
   }
  },
- "stand": "2026-12-19T01:03:49"
+ "stand": "2026-12-19T02:02:04"
 }

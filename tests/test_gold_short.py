@@ -116,6 +116,35 @@ def test_frisch():
     assert not sb.frisch(schluss, pd.Timestamp("2026-03-04 23:40"))
 
 
+def _utc(ny: str) -> pd.Timestamp:
+    return pd.Timestamp(ny, tz=sb.NY).tz_convert("UTC").tz_localize(None)
+
+
+def test_frisch_wochenstart_an_umstellungssonntagen():
+    """Freitag 17:00 New York schließt die Woche, Sonntag 18:00 New York öffnet sie. An den US-Umstellungssonntagen
+    hat der Sonntag 23 oder 25 Stunden. Die Öffnung bleibt 18:00 Uhr Ortszeit (Befund vom 20.12.2026)."""
+    for freitag, sonntag in [("2026-12-11", "2026-12-13"),     # normaler Sonntag im Winter
+                             ("2026-06-12", "2026-06-14"),     # normaler Sonntag im Sommer
+                             ("2026-03-06", "2026-03-08"),     # Sommerzeit beginnt
+                             ("2026-10-30", "2026-11-01"),     # Sommerzeit endet
+                             ("2027-03-12", "2027-03-14"),
+                             ("2027-11-05", "2027-11-07")]:
+        ende = _utc(f"{freitag} 17:00")
+        for minute in (0, 5, 15, 20):
+            assert sb.frisch(ende, _utc(f"{sonntag} 18:{minute:02d}")), (sonntag, minute)
+        assert not sb.frisch(ende, _utc(f"{sonntag} 18:21")), sonntag
+        assert not sb.frisch(ende, _utc(f"{sonntag} 17:05")), sonntag
+        assert not sb.frisch(ende, _utc(f"{sonntag} 19:05")), sonntag
+
+
+def test_frisch_tagesschluss_um_die_umstellung():
+    """Werktags 17:00 bis 18:00 New York Pause. Am Montag nach den Umstellungssonntagen zählt wieder 18:00 Ortszeit."""
+    for montag in ("2026-03-09", "2026-11-02", "2027-03-15"):
+        ende = _utc(f"{montag} 17:00")
+        assert sb.frisch(ende, _utc(f"{montag} 18:03"))
+        assert not sb.frisch(ende, _utc(f"{montag} 18:40"))
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # Zusammenlegen und Größen
 

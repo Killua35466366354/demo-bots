@@ -1,54 +1,35 @@
 {
  "format": 1,
  "start": "2026-11-20T12:33:05",
- "summe_r": -2.073,
- "trades": 31,
+ "summe_r": -2.139,
+ "trades": 32,
  "maerkte": {
   "BTCUSD": {
-   "trade": {
-    "id": "BTCUSD 2026-12-19T02:00",
-    "markt": "BTCUSD",
-    "epic": "BTCUSD",
-    "richtung": 1,
-    "grenze": "2026-12-19 02:00:00",
-    "dealId": "00000000-7c0f-537f-049c-701d0015549e",
-    "size": 0.0062,
-    "entry": 46922.8,
-    "stop": 46022.68,
-    "ziel": 48573.79,
-    "dist": 850.369762,
-    "bid_ein": 46873.05,
-    "opened_utc": "2026-12-19T02:02:04",
-    "spaet_min": 2.1,
-    "bis_utc": "2026-12-20 02:00:00",
-    "satz_nacht": 0.2,
-    "lot": 1.0,
-    "eur_rate": 1.066645
-   },
-   "letzte_grenze": "2026-12-20 01:00:00",
+   "trade": null,
+   "letzte_grenze": "2026-12-20 02:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-20 01:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-20 02:00:00",
+    "ergebnis": "der letzte Trade endete erst nach dem Schluss dieser Kerze"
    },
-   "letzter_schluss": "2026-12-16T18:53:54"
+   "letzter_schluss": "2026-12-20T02:01:53"
   },
   "ETHUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-20 01:00:00",
+   "letzte_grenze": "2026-12-20 02:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-20 01:00:00",
+    "grenze": "2026-12-20 02:00:00",
     "ergebnis": "Schluss im Band oder RSI nicht extrem",
     "richtung": 0,
-    "schluss": 1561.72,
-    "mitte": 1557.9585,
-    "oben": 1573.455363,
-    "unten": 1542.461637,
-    "rsi": 64.844172,
-    "atr": 15.171512,
+    "schluss": 1561.22,
+    "mitte": 1558.2115,
+    "oben": 1573.747822,
+    "unten": 1542.675178,
+    "rsi": 64.385219,
+    "atr": 14.627833,
     "dist": null
    },
    "letzter_schluss": "2026-12-19T22:16:54"
   }
  },
- "stand": "2026-12-20T01:02:08"
+ "stand": "2026-12-20T02:01:53"
 }

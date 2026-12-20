@@ -282,7 +282,9 @@ def frisch(letzte_ende: pd.Timestamp, now: pd.Timestamp) -> bool:
     jetzt_ny = now.tz_localize("UTC").tz_convert(NY)
     if (ende_ny.hour, ende_ny.minute) != (17, 0):
         return False
-    auf = jetzt_ny.normalize() + pd.Timedelta(hours=18)
+    # 18:00 Uhr Ortszeit, nicht 18 Stunden nach Mitternacht: an den Umstellungssonntagen (08.03.2026, 01.11.2026,
+    # 14.03.2027) hat der Tag in New York 23 oder 25 Stunden, und der Wochenstart galt sonst als zu alt.
+    auf = (jetzt_ny.tz_localize(None).normalize() + pd.Timedelta(hours=18)).tz_localize(NY)
     return auf <= jetzt_ny <= auf + FRISCH and jetzt_ny.date() >= ende_ny.date()
 
 

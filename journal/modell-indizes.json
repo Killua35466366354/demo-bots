@@ -2,10 +2,10 @@
  "bot": "modell-indizes",
  "name": "Vorhersage-Modell Indizes (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 6",
- "stand": "2026-12-17T23:17:19",
+ "stand": "2026-12-20T23:02:02",
  "start": "2026-11-20T13:18:01",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-18): noch nicht veröffentlicht: VIXCLS vom 2026-12-17, kein Einstieg",
+ "status": "US500: Kauf offen ab 7308.8, Stop 7020.3, Ausstieg vor 2026-12-21 20:55 UTC. US100: Kauf offen ab 27824.6, Stop 26295.4, Ausstieg vor 2026-12-21 20:55 UTC. Nikkei 225: Kauf offen ab 61332.5, Stop 57974.8, Ausstieg vor 2026-12-21 20:55 UTC",
  "regel": "Vorhersage-Modell auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Fassung modell_indizes): Eine logistische Regression schätzt aus Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt. Ab 54 % Kauf, bis 46 % Verkauf, Einstieg ab 18:00 New York, Stop 2 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_modell_indizes_bot.yaml",
@@ -17,7 +17,47 @@
   "UKXGBP": "FTSE 100",
   "JPXJPY": "Nikkei 225"
  },
- "offen": [],
+ "offen": [
+  {
+   "id": "US500 2026-12-21",
+   "markt": "SPXUSD",
+   "epic": "US500",
+   "richtung": 1,
+   "entry": 7308.8,
+   "stop": 7020.3,
+   "size": 0.01,
+   "dist": 288.228571,
+   "wahrscheinlichkeit": 0.566854,
+   "opened_utc": "2026-12-20T23:02:02",
+   "bis_utc": "2026-12-21 20:55:00"
+  },
+  {
+   "id": "US100 2026-12-21",
+   "markt": "NSXUSD",
+   "epic": "US100",
+   "richtung": 1,
+   "entry": 27824.6,
+   "stop": 26295.4,
+   "size": 0.003,
+   "dist": 1522.457143,
+   "wahrscheinlichkeit": 0.555975,
+   "opened_utc": "2026-12-20T23:02:02",
+   "bis_utc": "2026-12-21 20:55:00"
+  },
+  {
+   "id": "J225 2026-12-21",
+   "markt": "JPXJPY",
+   "epic": "J225",
+   "richtung": 1,
+   "entry": 61332.5,
+   "stop": 57974.8,
+   "size": 0.25,
+   "dist": 3344.671429,
+   "wahrscheinlichkeit": 0.54752,
+   "opened_utc": "2026-12-20T23:02:02",
+   "bis_utc": "2026-12-21 20:55:00"
+  }
+ ],
  "ausgelassen": {
   "SPXUSD": {
    "fremd_alt": 13,
@@ -333,67 +373,117 @@
   }
  ],
  "blick": {
-  "naechster_einstieg_utc": "2026-12-20 23:00:00",
+  "naechster_einstieg_utc": "2026-12-21 23:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-17, kein Einstieg",
+     "tag": "2026-12-21",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.566854,
+     "dist": 288.228571,
+     "atr": 144.114286,
+     "nach_18_min": 2.0
+    },
+    "signal": {
+     "markt": "SPXUSD",
+     "tag": "2026-12-21",
+     "einstieg_utc": "2026-12-20 23:02:02.366682",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.566854,
+     "dist": 288.228571,
+     "bis_utc": "2026-12-21 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: 56.7% für steigt",
+     "tage": 298,
+     "fremd_datum": {
+      "VIXCLS": "2026-12-18",
+      "VXVCLS": "2026-12-18",
+      "DGS10": "2026-12-18",
+      "DGS2": "2026-12-18"
+     },
+     "atr": 144.114286,
      "fremd": {
       "VIXCLS": {
-       "datum": "2026-12-16",
-       "erwartet": "2026-12-17",
-       "frisch": false
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
+       "frisch": true
       },
       "VXVCLS": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS10": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS2": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       }
      }
     },
-    "kurs": 7171.2
+    "kurs": 7308.5
    },
    "NSXUSD": {
     "epic": "US100",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-17, kein Einstieg",
+     "tag": "2026-12-21",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.555975,
+     "dist": 1522.457143,
+     "atr": 761.228571,
+     "nach_18_min": 2.0
+    },
+    "signal": {
+     "markt": "NSXUSD",
+     "tag": "2026-12-21",
+     "einstieg_utc": "2026-12-20 23:02:02.366682",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.555975,
+     "dist": 1522.457143,
+     "bis_utc": "2026-12-21 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: 55.6% für steigt",
+     "tage": 298,
+     "fremd_datum": {
+      "VIXCLS": "2026-12-18",
+      "VXVCLS": "2026-12-18",
+      "DGS10": "2026-12-18",
+      "DGS2": "2026-12-18"
+     },
+     "atr": 761.228571,
      "fremd": {
       "VIXCLS": {
-       "datum": "2026-12-16",
-       "erwartet": "2026-12-17",
-       "frisch": false
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
+       "frisch": true
       },
       "VXVCLS": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS10": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS2": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       }
      }
     },
-    "kurs": 27186.1
+    "kurs": 27817.9
    },
    "GRXEUR": {
     "epic": "DE40",
@@ -423,7 +513,8 @@
       }
      }
     },
-    "kurs": 25168.9
+    "wartet": "5-Minuten-Kerzen nicht lesbar",
+    "kurs": 25472.5
    },
    "UKXGBP": {
     "epic": "UK100",
@@ -453,37 +544,63 @@
       }
      }
     },
-    "kurs": 10610.0
+    "wartet": "5-Minuten-Kerzen nicht lesbar",
+    "kurs": 10673.1
    },
    "JPXJPY": {
     "epic": "J225",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-17, kein Einstieg",
+     "tag": "2026-12-21",
+     "ergebnis": "Kauf eröffnet",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.54752,
+     "dist": 3344.671429,
+     "atr": 1672.335714,
+     "nach_18_min": 2.0
+    },
+    "signal": {
+     "markt": "JPXJPY",
+     "tag": "2026-12-21",
+     "einstieg_utc": "2026-12-20 23:02:02.366682",
+     "richtung": 1,
+     "wahrscheinlichkeit": 0.54752,
+     "dist": 3344.671429,
+     "bis_utc": "2026-12-21 20:55:00",
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: 54.8% für steigt",
+     "tage": 298,
+     "fremd_datum": {
+      "VIXCLS": "2026-12-18",
+      "VXVCLS": "2026-12-18",
+      "DGS10": "2026-12-18",
+      "DGS2": "2026-12-18"
+     },
+     "atr": 1672.335714,
      "fremd": {
       "VIXCLS": {
-       "datum": "2026-12-16",
-       "erwartet": "2026-12-17",
-       "frisch": false
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
+       "frisch": true
       },
       "VXVCLS": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS10": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       },
       "DGS2": {
-       "datum": "2026-12-17",
-       "erwartet": "2026-12-17",
+       "datum": "2026-12-18",
+       "erwartet": "2026-12-18",
        "frisch": true
       }
      }
     },
-    "kurs": 60687.0
+    "kurs": 61319.5
    }
   }
  }

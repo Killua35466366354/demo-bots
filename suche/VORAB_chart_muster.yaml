@@ -1,0 +1,262 @@
+# Chart-Muster-Runde vom 21.12.2026: logisches und visuelles Chart-Trading. Festgelegt, BEVOR diese Regeln mit Kursen
+# ab 2024 gerechnet wurden (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md). Code: suche/chart_muster.py.
+#
+# Woher die Idee kommt: Kirons Nachricht vom 21.12.2026 20:32 UTC, wörtlich: "... und dann probiere auch logisches
+# vissuells chart traden". Gelesen wird das so (eigene Festlegung, Kiron hat keine Regel genannt):
+# - "logisch": die klassischen Muster der Chart-Lehre als feste Regel, so wie ein Mensch sie im Chart sieht. Doppeltop
+#   und Doppelboden, Kopf-Schulter und umgekehrte Kopf-Schulter, Dreiecke, Fahnen und Umkehrkerzen an einer alten
+#   Marke. Gehandelt wird, wie es im Lehrbuch steht: Einstieg beim Bruch, Stop hinter dem Muster, Ziel die Höhe des
+#   Musters vom Bruch abgetragen.
+# - "visuell": ein Programm, das wirklich auf Bilder des Charts schaut und selbst lernt, welche Bilder vor einem
+#   Anstieg kommen. Vorbild ist Jiang, Kelly und Xiu, "(Re-)Imag(in)ing Price Trends", Journal of Finance 2023.
+#
+# Ehrlich vorab (Recherche vom 21.12.2026 und Projekt-Archiv suche/VERWORFEN.md, /mnt/project-files/strategie-katalog/
+# verworfen/):
+# - Klassische Muster wurden in diesem Labor noch nie geprüft. Verwandt und durchgefallen: Boxen und Signal-Box auf Gold
+#   (Strukturbruch "BoS/ChoCh", 4 Std. Gewinnfaktor 1,12), Gold-Zonen auf anderen Märkten (GBP/JPY 0,56), NR7-Ausbruch
+#   (0,97), Swing-Tief kaufen und Swing-Hoch verkaufen (0,82 bis 0,86, 19.12.2026), Bollinger mit RSI (0,86). Bestanden
+#   und live: 4-Std.-Ausbruch Gold und Williams %R (Kauf, wenn der Schluss unten in der Spanne liegt).
+# - Forschung zu Mustern: Lo, Mamaysky und Wang (Journal of Finance 2000) fanden in US-Aktien 1962 bis 1996 etwas
+#   Information in Kopf-Schulter und Doppelböden, aber keinen Handelsgewinn nach Kosten. Savin, Weller und Zvingelis
+#   (2007) fanden für Kopf-Schulter kaum Gewinn als eigene Strategie. Chang und Osler (1999) fanden bei Devisen Gewinne
+#   nur für einige Währungen. Nach Kosten und in neueren Jahren schrumpft fast alles.
+# - Forschung zu Bildern: Jiang, Kelly und Xiu fanden mit einem CNN auf Bildern von US-Aktien 2001 bis 2019 starke
+#   Vorhersagen (Wochen-Strategie, Sharpe brutto 7,2 gleich gewichtet, aber nur 1,7 nach Börsenwert und netto etwa 4,0),
+#   vor allem bei kleinen Aktien und im Vergleich vieler Aktien untereinander. Das gefundene Muster ähnelt einer kurzen
+#   Umkehr: Schließt eine Aktie unten in ihrer Spanne, steigt sie danach eher (wie Williams %R). Nachbauten zeigen: Der
+#   Vorteil lag vor allem vor 2005, auf 477 ETFs war er weg (Fläche unter der Kurve 0,508), auf 20 großen US-Aktien
+#   2021 bis 2025 Trefferquote 55,6 % bei 55,9 % Anstiegen, also Münzwurf. Vision-Sprachmodelle lesen Kerzen-Charts
+#   laut einem Vergleich vom April 2026 nur in klaren Trends brauchbar und haben Schieflagen.
+# - Hier gibt es keinen Vergleich vieler Aktien untereinander, sondern 20 Märkte (Indizes, Gold, Silber, Devisen), je
+#   für sich in der Zeit. Das ist schwerer als im Aufsatz. Ein Durchfallen ist das Wahrscheinlichste.
+# - 11 Varianten auf denselben Märkten sind nicht unabhängig. Holm zählt alle 11.
+#
+# Ein KI-Sprachmodell, das im Lauf auf Bilder schaut, wird hier nicht gerechnet: Es kennt die Kurse 2024 bis 2026 aus
+# seinem Training (kein ehrlicher Rückblick), und im Betrieb kostete jeder Blick Geld (Kosten-Deckel vom 11.12.2026).
+#
+# Prüfung des Programms vor dem Siegel (nichts davon ist ein Ergebnis): steht unten unter "vor_dem_siegel".
+
+format: 1
+chart_muster:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    aeltere_jahre: >-
+      Muster-Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen. Die
+      Bild-Modelle lernen mit 2015 bis 2022, ihre Trades beginnen 2023 (Schwellen-Jahr, nur Auskunft).
+    eine_stufe: Es gibt keine Auswahl-Stufe. Alle 11 Varianten stehen hier fest und werden einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py (Spread-Profil von Capital.com).
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab:
+      GRXEUR: "2023-12-04"       # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+    pause_min: 60                # kein Einstieg in der Stunde 17 bis 18 Uhr New York (Tageswechsel)
+
+  trend:
+    regel: Wird nicht benutzt (keine Variante filtert nach dem Tagestrend). Der Wert steht nur, weil der Markt ihn braucht.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht über 17:00 New York
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      fx: {long: 0.02, short: 0.02}
+    kerze: Berührt eine Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: Je Markt und Variante höchstens ein Trade gleichzeitig. Ein Signal, während ein Trade läuft, verfällt.
+
+  regel_text:
+    kerzen: >-
+      4-Std.-Kerzen ab 18, 22, 2, 6, 10 und 14 Uhr New York (die Stunde 17 bis 18 Uhr zählt zur Kerze ab 14 Uhr, wie
+      ausbruch4h), voll mit mindestens 24 Fünf-Minuten-Kerzen. Tageskerzen der Muster je Handelstag (17:00 bis 17:00
+      New York, mit der Stunde 17 bis 18 Uhr), voll mit mindestens 150. Nur volle Kerzen zählen, ATR 14 nach Wilder
+      auf dieser Reihe. Die Bilder benutzen die Tageskerze des Markts ohne die Stunde 17 bis 18 Uhr (siehe bild).
+    zickzack: >-
+      Das Gerüst des Charts. Im Aufwärts-Bein wird das höchste Hoch verfolgt. Fällt ein Tief danach um mindestens
+      zickzack_atr mal ATR unter dieses Hoch, steht das Hoch als Wendepunkt fest, mit dem Schluss dieser Kerze. Eine
+      Kerze mit neuem Hoch zählt nicht zugleich als Umkehr (die Reihenfolge in der Kerze ist unbekannt). Das neue
+      Bein beginnt am tiefsten Tief seit dem Hoch. Abwärts spiegelbildlich. Ein Muster benutzt nur Wendepunkte, die bis
+      zum Schluss der Signalkerze feststanden.
+    doppel: >-
+      Doppeltop: Wendepunkte Tief L0, Hoch H1, Tief T, Hoch H2. H2 höchstens tol_atr ATR von H1, Spitzen 3 bis
+      max_breite Kerzen auseinander, Anstieg L0 bis H1 mindestens vorlauf mal die Höhe (Mitte der Spitzen bis T).
+      Signal: erster Schluss unter T nach H2, spätestens so viele Kerzen nach dem Feststehen von H2, wie die Spitzen
+      auseinander liegen, und bevor der nächste Wendepunkt feststeht. Kein Signal, wenn der Kurs vorher den Stop
+      erreicht. Short, Stop über der höheren Spitze plus puffer_atr ATR, Ziel T minus Höhe. Doppelboden spiegelbildlich
+      (Long).
+    kopf_schulter: >-
+      Wendepunkte L0, linke Schulter LS, Nacken N1, Kopf K, Nacken N2, rechte Schulter RS. Kopf mindestens kopf_atr ATR
+      über beiden Schultern, Schultern höchstens schulter_tol_atr ATR auseinander, Nackenpunkte höchstens hals_tol_atr
+      ATR, LS bis RS höchstens max_breite Kerzen, Anstieg L0 bis LS mindestens vorlauf mal die Höhe (Kopf bis
+      Nackenlinie). Nackenlinie durch N1 und N2, auch schräg. Signal: erster Schluss unter der Nackenlinie nach RS,
+      Fristen und Stop-Regel (kein Signal, wenn der Kurs vorher den Stop erreicht) wie beim Doppeltop, Frist ist die
+      Breite LS bis RS. Short, Stop über RS plus Puffer, Ziel Nackenlinie minus Höhe. Umgekehrt spiegelbildlich.
+    dreieck: >-
+      Die letzten vier Wendepunkte, zwei Hochs H1, H2 und zwei Tiefs T1, T2. Obere Linie durch die Hochs steigt nicht
+      (H2 höchstens flach_atr ATR über H1), untere durch die Tiefs fällt nicht (T2 höchstens flach_atr ATR unter T1),
+      Spanne am Ende (H2 minus T2) höchstens enger mal die am Anfang (H1 minus T1). So zählen steigende, fallende und
+      symmetrische Dreiecke, nicht aber Rechtecke ohne Verengung. Signal: erster Schluss über der oberen Linie (Long)
+      oder unter der unteren (Short), solange sich die Linien nicht getroffen haben, Fristen wie beim Doppeltop (Breite
+      der vier Wendepunkte). Eine Stop-Regel vor dem Bruch gibt es hier nicht, die Richtung steht erst mit dem Bruch
+      fest. Stop beim Long unter T2, beim Short über H2, je plus Puffer. Ziel: Anfangsspanne vom Bruch an der Linie
+      abgetragen.
+    fahne: >-
+      Wendepunkte A, B, C. Mast A bis B mindestens mast_atr ATR und mindestens tempo_atr ATR je Kerze steil, Rücklauf B
+      bis C höchstens ruecklauf mal der Mast, B bis C höchstens fahne_max mal so viele Kerzen wie der Mast. Signal:
+      erster Schluss über B (Mast nach oben, Long) oder unter B (Mast nach unten, Short) nach C, Fristen und Stop-Regel
+      wie beim Doppeltop (Frist ist die Breite A bis C). Stop hinter C plus Puffer, Ziel B plus Mastlänge in Richtung
+      des Masts.
+    kerze: >-
+      Long: Hammer (unterer Docht mindestens docht mal die Spanne, Schluss im oberen Drittel) oder steigendes Engulfing
+      (grüne Kerze, Eröffnung höchstens am Schluss der roten Kerze davor, Schluss mindestens an deren Eröffnung), Spanne
+      mindestens kerze_atr ATR, und die Kerze berührt eine alte Marke: einer der letzten marken Tief-Wendepunkte, fest
+      vor dieser Kerze und mit dem Extrem mindestens alter_min Kerzen zurück. Berühren heißt: Das Tief der Kerze liegt
+      höchstens beruehr_atr ATR über der Marke und höchstens durch_atr ATR darunter, und der Schluss liegt über der
+      Marke. Short spiegelbildlich (Sternschnuppe oder fallendes Engulfing an einem alten Hoch). Zeigt eine Kerze beides,
+      zählt sie nicht. Stop hinter der Kerze plus Puffer, Ziel ziel_R mal das Risiko.
+    einstieg: >-
+      Zum Markt zur Eröffnung der ersten Fünf-Minuten-Kerze nach dem Schluss der Signalkerze, die nicht in der Stunde
+      17 bis 18 Uhr New York liegt, nicht von 20:55 bis 23:05 UTC und nicht 15 Minuten vor bis nach Fed, CPI und NFP
+      (gold/v2/termine.yaml), höchstens frist_min nach der ersten Fünf-Minuten-Kerze nach der Signalkerze (nach einem
+      Freitag also ab Sonntagabend, sonst fiele jedes Freitags-Signal weg). Stop- und Ziel-Abstand zählen vom
+      Bid beim Einstieg. Kein Trade, wenn der Stop näher als stop_min_atr ATR liegt oder das Ziel schon erreicht ist.
+    ausstieg: Ziel, Stop oder zum Markt mit dem Schluss der Kerze halte_kerzen Kerzen nach der Signalkerze.
+    bild: >-
+      Je gültigem Handelstag g (Tageskerze ohne die Stunde 17 bis 18 Uhr New York, Eröffnung ab 18:00 New York) ein
+      Schwarz-Weiß-Bild der Tage g-19 bis g, 64 Punkte hoch und 60 breit. Je Tag drei Spalten: links ein Punkt für die
+      Eröffnung, in der Mitte der Balken vom Tief zum Hoch, rechts ein Punkt für den Schluss. Dazu die 20-Tage-Linie der
+      Schlüsse (Mitte jedes Tages, dazwischen gerade verbunden). Höchster und tiefster Wert des Bildes (mit der Linie)
+      füllen die ganze Höhe. Ziel beim Lernen: Schluss am Tag g+5 über dem Schluss am Tag g.
+    lernen: >-
+      Gelernt wird nur mit Bildern ab 01.03.2015, deren Ziel-Tag spätestens am 31.12.2022 liegt, alle Märkte zusammen
+      (der DAX hat vor dem 04.12.2023 keine Kurse). Prüfanteil sind alle Bilder in pruefanteil der Kalendermonate
+      03/2015 bis 12/2022, zufällig gezogen mit fester Saat (ganze Monate, damit fast gleiche Nachbar-Bilder nicht
+      beidseits liegen), der Rest ist der Lernanteil. Bild-Punkte: logistische Regression auf den Bildern, je 2 x 2 Punkte
+      gemittelt (30 x 32 Werte, auf Lernanteil skaliert), Strafe aus strafen mit dem kleinsten Logloss im Prüfanteil.
+      Ähnliche Bilder: die nachbarn ähnlichsten Bilder aus Lern- und Prüfanteil (Kosinus der zentrierten
+      2-x-2-Vektoren), Vorhersage ist ihr Anteil "gestiegen". CNN: drei Blöcke (5 x 3 Faltung, Batch-Norm, LeakyReLU,
+      2 x 1 Pooling, erster Block mit Schritt 3 und Dehnung 2 in der Höhe, Filter wie unten), Dropout 0,5, eine Ausgabe,
+      Adam mit lernrate, Stapel stapel, höchstens runden_max Runden, Stopp nach geduld Runden ohne besseren Logloss im
+      Prüfanteil (der beste Stand gilt), netze Netze mit Saat saat, saat+1, ... gemittelt.
+    schwellen_und_handel: >-
+      Die Schwellen sind das quantil_unten- und das quantil_oben-Quantil der Vorhersagen aller Märkte im Jahr 2023
+      (schwellen_ab bis schwellen_bis). Ab 2023: Vorhersage mindestens obere Schwelle heißt Long, höchstens untere heißt
+      Short (beim Ähnlichkeits-Modell gibt es Stufen von 0,01, bei Gleichstand an der Schwelle können es mehr als 20 %
+      der Tage sein). Einstieg wie oben ab 18:00 New York des Handelstags g+1 (am selben Handelstag, sonst kein Trade), Stop
+      stop_atr mal ATR 14 der Tage bis Tag g, kein Ziel, Ausstieg zum Markt um 15:55 New York am Kalendertag des
+      Handelstags g+5. Das Modell lernt danach nie neu.
+
+  gemeinsam:
+    muster: {zickzack_atr: 2.0, atr_n: 14, puffer_atr: 0.25, stop_min_atr: 0.5, halte_kerzen: 20, ziel_R: 2.0,
+             sperre_utc: [1255, 1385], termin_sperre_min: 15, frist_min: 240}
+    bild: {bild_tage: 20, bild_hoehe: 64, linie_tage: 20, horizont_tage: 5, pool: 2, lernen_ab: "2015-03-01",
+           lernen_bis: "2022-12-31", pruefanteil: 0.3, saat: 20261221, schwellen_ab: "2023-01-01",
+           schwellen_bis: "2023-12-31", quantil_unten: 0.2, quantil_oben: 0.8, stop_atr: 2.0, aus_min: 955,
+           sperre_utc: [1255, 1385], termin_sperre_min: 15, frist_min: 240,
+           bild_maerkte: [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, XAGUSD, EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD,
+                          AUDUSD, NZDUSD, EURJPY, GBPJPY, EURGBP, EURCHF, AUDNZD, GBPNZD]}
+
+  weggelassen: >-
+    Kopf-Schulter und Fahne auf Tageskerzen. Gezählt vor dem Siegel nur auf Kursen 2015 bis 2023 (ohne Ergebnis anzusehen):
+    je Markt und Jahr etwa 0,5 Kopf-Schulter- und 0,2 Fahnen-Signale auf US500, EUR/USD und Gold, auf 20 Märkten im
+    Hauptfenster also etwa 30 und 10 Trades. Unter 100 Trades kann keine Variante bestehen, darum stehen sie nicht in
+    der Runde und zählen nicht für Holm.
+
+  regeln:
+    doppel_4h:          {art: muster, muster: doppel, kerze_min: 240, min_kerzen: 24, tol_atr: 1.0, max_breite: 60, vorlauf: 0.5}
+    doppel_tag:         {art: muster, muster: doppel, kerze_min: 1440, min_kerzen: 150, tol_atr: 1.0, max_breite: 60, vorlauf: 0.5}
+    kopf_schulter_4h:   {art: muster, muster: kopf_schulter, kerze_min: 240, min_kerzen: 24, kopf_atr: 0.5, schulter_tol_atr: 1.5, hals_tol_atr: 1.5, max_breite: 100, vorlauf: 0.5}
+    dreieck_4h:         {art: muster, muster: dreieck, kerze_min: 240, min_kerzen: 24, flach_atr: 0.25, enger: 0.8}
+    dreieck_tag:        {art: muster, muster: dreieck, kerze_min: 1440, min_kerzen: 150, flach_atr: 0.25, enger: 0.8}
+    fahne_4h:           {art: muster, muster: fahne, kerze_min: 240, min_kerzen: 24, mast_atr: 4.0, tempo_atr: 0.5, ruecklauf: 0.5, fahne_max: 2.0}
+    kerze_4h:           {art: muster, muster: kerze, kerze_min: 240, min_kerzen: 24, kerze_atr: 1.0, docht: 0.6, beruehr_atr: 0.25, durch_atr: 0.5, alter_min: 5, marken: 10, halte_kerzen: 10}
+    kerze_tag:          {art: muster, muster: kerze, kerze_min: 1440, min_kerzen: 150, kerze_atr: 1.0, docht: 0.6, beruehr_atr: 0.25, durch_atr: 0.5, alter_min: 5, marken: 10, halte_kerzen: 10}
+    bild_punkte:        {art: bild, modell: logistisch, strafen: [10, 100, 1000, 10000]}
+    bild_aehnlich:      {art: bild, modell: aehnlich, nachbarn: 100}
+    bild_cnn:           {art: bild, modell: cnn, filter: [32, 64, 128], lernrate: 0.0001, stapel: 128, runden_max: 10, geduld: 2, netze: 1, threads: 4}
+
+  varianten:                     # genau diese 11, jede auf allen 20 Märkten zusammen
+    doppel_4h:         {regel: doppel_4h,         maerkte: &alle [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, XAGUSD, EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, NZDUSD, EURJPY, GBPJPY, EURGBP, EURCHF, AUDNZD, GBPNZD]}
+    doppel_tag:        {regel: doppel_tag,        maerkte: *alle}
+    kopf_schulter_4h:  {regel: kopf_schulter_4h,  maerkte: *alle}
+    dreieck_4h:        {regel: dreieck_4h,        maerkte: *alle}
+    dreieck_tag:       {regel: dreieck_tag,       maerkte: *alle}
+    fahne_4h:          {regel: fahne_4h,          maerkte: *alle}
+    kerze_4h:          {regel: kerze_4h,          maerkte: *alle}
+    kerze_tag:         {regel: kerze_tag,         maerkte: *alle}
+    bild_punkte:       {regel: bild_punkte,       maerkte: *alle}
+    bild_aehnlich:     {regel: bild_aehnlich,     maerkte: *alle}
+    bild_cnn:          {regel: bild_cnn,          maerkte: *alle}
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Variante wandert als Block um k gültige Handelstage nach vorn, je Markt.
+    schwankung: Stop-Abstand, Ziel-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 der Handelstage am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    verschiebungen: 1 bis N minus 61, N ist die kleinste Zahl gültiger Handelstage im Fenster über die Märkte der Variante.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Ob die Zeitpunkte der Muster und Bilder mehr bringen als dieselben Trades (Uhrzeit, Richtung, Haltedauer, Stop,
+      Ziel) an beliebigen anderen Handelstagen. Ein Vorteil allein aus der Richtung (Indizes und Gold stiegen 2024 bis
+      2026) steckt auch in den Zwillingen und zählt darum nicht.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die große Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 11              # alle 11 Varianten
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber Holm oder z verfehlt. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderes Fenster, keine andere Zickzack-Größe, kein anderer Stop, kein anderes Ziel, keine andere Haltedauer,
+      kein anderes Bild, kein neu gelerntes Modell, kein Markt weniger und keine zweite Fassung nach dem Ergebnis. Eine
+      neue Idee bekommt eine neue Datei mit eigenem Siegel.
+
+  folge:
+    bestanden: >-
+      Nur eine Karte an Kiron für einen Demo-Bot mit dieser einen Variante, Urteil nach suche/VORAB_wechsel.yaml und
+      Aufstieg nach suche/VORAB_aufstieg_alle.yaml. Live nur nach Kirons Wahl und über einen PR. Kein echtes Geld.
+    kandidat: höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Kein Bot.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+
+  melden:
+    je_variante: >-
+      Trades, Trades je Woche, Gewinnfaktor, Summe in R, Trefferquote, robust, Hälften, 2026, Kauf und Verkauf getrennt,
+      je Markt, ohne die 5 besten Trades, Zufallsvergleich (Rang, p, z), Auskunft vor dem Fenster, dazu der größte
+      Verlust, der mittlere Gewinn, das tiefste Tal und die mittlere und längste Haltedauer. Bei den Bild-Modellen dazu
+      die Trefferquote im Lern- und im Prüfanteil und die Schwellen.
+    bilder: >-
+      Bilder für Kiron (erkannte Muster aus den Jahren vor 2024, Bild-Beispiele) macht ein Hilfsprogramm außerhalb
+      dieser Regel. Keine Zahl der Rechnung hängt daran.
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro (1.000 € Konto, 10 € je R).
+
+  vor_dem_siegel:
+    entwicklung: >-
+      Kurse bis Dezember 2023, Fenster ab März 2021 (Auskunft-Jahre, ohne DAX, dessen Kurse erst ab 04.12.2023 zählen).
+      Das Programm läuft auf allen Märkten. Ein Doppel-Hoch des US500 vom 04.05.2021 wurde von Hand an den Kerzen
+      nachgeprüft (beide Hochs, Bruch, Stop, Ziel, Ausstieg). Gewinnfaktor der acht Muster zwischen 0,58
+      (Kopf-Schulter, 4 Std.) und 1,04 (Dreieck, Tag), 174 bis 2.570 Trades. Die Bild-Modelle handeln in diesem Fenster
+      nur im Schwellen-Jahr 2023, Gewinnfaktor 0,86 (Netz), 0,96 (Punkte) und 1,07 (ähnliche Bilder). Auf den
+      zurückgelegten Prüf-Monaten trafen sie 51 % der Richtungen. Keine Zahl der Regel wurde danach geändert. Das ist
+      kein Ergebnis.
+    probelaeufe: >-
+      8 Läufe auf erfundenen Märkten ohne Vorteil (jede 5-Minuten-Kerze bekommt ein zufälliges Vorzeichen, die
+      Bild-Modelle lernen dort neu), je elf Varianten, zusammen 88. z im Mittel -0,14 mit Streuung 1,07, also kaum
+      Verzerrung. 5 von 88 schlugen 95 % der Verschiebungen (zu erwarten etwa 4). Kein Kandidat, keiner bestanden,
+      Gewinnfaktor ohne Vorteil zwischen 0,62 und 1,15 (die Kosten drücken ihn unter 1). Die Bild-Modelle sehen also
+      nichts aus der Zukunft, und der Test kann nur mit echtem Vorteil bestehen.

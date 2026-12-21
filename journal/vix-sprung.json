@@ -2,10 +2,10 @@
  "bot": "vix-sprung",
  "name": "Tag nach einem VIX-Sprung (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 5",
- "stand": "2026-12-18T03:32:07",
+ "stand": "2026-12-21T03:32:09",
  "start": "2026-11-20T13:48:56",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-18): kein Trade: VIX -14.3%, nötig mindestens +10%",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-21): kein Trade: VIX -14.7%, nötig mindestens +10%",
  "regel": "Tag nach einem VIX-Sprung (Fassungen vix_sprung_us und vix_sprung_welt): Schließt der VIX mindestens 10 % über dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 22:30 New York, Notstop 3 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen 340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen. Mit Einstieg ab 22:30 New York (Prüfung vom 05.12.2026): vix_sprung_us Gewinnfaktor 1,76, weiter Kandidat, vix_sprung_welt 1,45, zusammen Gewinnfaktor 1,57 und +15,0 R statt 1,60 und +16,6 R.",
  "vorab": "suche/VORAB_vix_sprung_spaet.yaml",
@@ -371,92 +371,92 @@
   }
  ],
  "blick": {
-  "naechster_einstieg_utc": "2026-12-21 03:30:00",
+  "naechster_einstieg_utc": "2026-12-22 03:30:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "fassung": "vix_sprung_us",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "kein Trade: VIX -14.3%, nötig mindestens +10%",
+     "tag": "2026-12-21",
+     "ergebnis": "kein Trade: VIX -14.7%, nötig mindestens +10%",
      "vix_stand": {
-      "datum": "2026-12-17",
-      "erwartet": "2026-12-17",
+      "datum": "2026-12-18",
+      "erwartet": "2026-12-18",
       "frisch": true
      },
-     "vix": 20.38,
-     "vix_vorher": 23.77,
-     "vix_aenderung": -0.142617
+     "vix": 17.39,
+     "vix_vorher": 20.38,
+     "vix_aenderung": -0.146712
     },
-    "kurs": 7166.3
+    "kurs": 7309.1
    },
    "NSXUSD": {
     "epic": "US100",
     "fassung": "vix_sprung_us",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "kein Trade: VIX -14.3%, nötig mindestens +10%",
+     "tag": "2026-12-21",
+     "ergebnis": "kein Trade: VIX -14.7%, nötig mindestens +10%",
      "vix_stand": {
-      "datum": "2026-12-17",
-      "erwartet": "2026-12-17",
+      "datum": "2026-12-18",
+      "erwartet": "2026-12-18",
       "frisch": true
      },
-     "vix": 20.38,
-     "vix_vorher": 23.77,
-     "vix_aenderung": -0.142617
+     "vix": 17.39,
+     "vix_vorher": 20.38,
+     "vix_aenderung": -0.146712
     },
-    "kurs": 27156.6
+    "kurs": 27939.1
    },
    "GRXEUR": {
     "epic": "DE40",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "kein Trade: VIX -14.3%, nötig mindestens +10%",
+     "tag": "2026-12-21",
+     "ergebnis": "kein Trade: VIX -14.7%, nötig mindestens +10%",
      "vix_stand": {
-      "datum": "2026-12-17",
-      "erwartet": "2026-12-17",
+      "datum": "2026-12-18",
+      "erwartet": "2026-12-18",
       "frisch": true
      },
-     "vix": 20.38,
-     "vix_vorher": 23.77,
-     "vix_aenderung": -0.142617
+     "vix": 17.39,
+     "vix_vorher": 20.38,
+     "vix_aenderung": -0.146712
     },
-    "kurs": 25175.6
+    "kurs": 25468.3
    },
    "UKXGBP": {
     "epic": "UK100",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "kein Trade: VIX -14.3%, nötig mindestens +10%",
+     "tag": "2026-12-21",
+     "ergebnis": "kein Trade: VIX -14.7%, nötig mindestens +10%",
      "vix_stand": {
-      "datum": "2026-12-17",
-      "erwartet": "2026-12-17",
+      "datum": "2026-12-18",
+      "erwartet": "2026-12-18",
       "frisch": true
      },
-     "vix": 20.38,
-     "vix_vorher": 23.77,
-     "vix_aenderung": -0.142617
+     "vix": 17.39,
+     "vix_vorher": 20.38,
+     "vix_aenderung": -0.146712
     },
-    "kurs": 10617.2
+    "kurs": 10676.1
    },
    "JPXJPY": {
     "epic": "J225",
     "fassung": "vix_sprung_welt",
     "letzte_pruefung": {
-     "tag": "2026-12-18",
-     "ergebnis": "kein Trade: VIX -14.3%, nötig mindestens +10%",
+     "tag": "2026-12-21",
+     "ergebnis": "kein Trade: VIX -14.7%, nötig mindestens +10%",
      "vix_stand": {
-      "datum": "2026-12-17",
-      "erwartet": "2026-12-17",
+      "datum": "2026-12-18",
+      "erwartet": "2026-12-18",
       "frisch": true
      },
-     "vix": 20.38,
-     "vix_vorher": 23.77,
-     "vix_aenderung": -0.142617
+     "vix": 17.39,
+     "vix_vorher": 20.38,
+     "vix_aenderung": -0.146712
     },
-    "kurs": 60540.0
+    "kurs": 61362.5
    }
   }
  }

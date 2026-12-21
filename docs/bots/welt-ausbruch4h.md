@@ -11,3 +11,5 @@
   dass Bot und Test dieselben Einstiege, Stops, Ziele und Ausstiege sehen.
 - Höchstens ein Trade je Markt. Jede 4-Std.-Kerze bekommt je Markt höchstens eine Order, eine gescheiterte Order wird
   nie wiederholt. Liegt eine fremde Position auf seinem Markt, öffnet er dort nichts.
+- Warnung zur Startzeit der Kerzen (22.12.2026, `suche/ergebnis_angehensweisen.md`): Der gute Test (Gewinnfaktor 1,30) hängt
+  am Start um 18 Uhr New York. Mit Start um 19, 20 und 21 Uhr sind es 1,03, 0,96 und 1,06. Das spricht für Glück.

@@ -185,3 +185,11 @@ def test_urteil_zaehlt_holm_ueber_alle_neun():
     assert erg["raster_welt"]["urteil"] == "durchgefallen"
     with pytest.raises(SystemExit):
         aw.urteile({"raster_gold": erg["raster_gold"]}, CFG)
+
+
+def test_ergebnis_passt_zur_regeldatei_und_zum_urteil():
+    import json
+    d = json.loads(aw.pathlib.Path(str(aw.ERGEBNIS) + ".json").read_text(encoding="utf-8"))
+    assert d["kopf"]["vorab_sha256"] == sha256_text(aw.VORAB.read_text(encoding="utf-8"))
+    assert sorted(d["varianten"]) == sorted(CFG["alle_neun"])
+    assert [n for n, e in d["varianten"].items() if e["urteil"] == "bestanden"] == ["raster_gold"]

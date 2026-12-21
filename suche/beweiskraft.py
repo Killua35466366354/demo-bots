@@ -1,0 +1,161 @@
+"""Wie viel beweist ein Test? Gemeinsame Rechenhilfen für neue Regeldateien und Karten (VK-05, VK-07, VK-15).
+
+Nur Auskunft. Diese Datei ändert keine Hürde, keinen Bot und kein altes Urteil. Die rund zehn Holm-Funktionen in
+suche/ gehören zu versiegelten Rechnungen und bleiben, neue Rechnungen nehmen holm() von hier.
+
+- holm: strengere Grenze, wenn mehrere Fassungen geprüft werden. Kennt eine feste Anzahl und p-Werte aus früheren Runden.
+- romano_wolf: dasselbe, nutzt aber, dass ähnliche Fassungen gemeinsam Glück haben. Braucht je Zufallslauf eine Zeile
+  mit den Werten aller Fassungen aus derselben Ziehung.
+- deflated_sharpe: wie sicher das beste Ergebnis noch ist, wenn man die Zahl aller Versuche abzieht
+  (Bailey und López de Prado, 2014).
+- noetige_trades, trennschaerfe: wie viele Trades ein Test braucht, um einen kleinen Vorteil zu sehen.
+- chance: wie oft ein Bot mit einem angenommenen Vorteil die Hürde für echtes Geld schafft. Mit vorteil=0 dieselbe Zahl
+  wie die Glücks-Rechnung (suche/vergleich.py glueck, VORAB_gluecksrechnung.yaml).
+- marke: ordnet einen alten Test ein, "klar schlecht" oder "zu wenig Daten".
+"""
+from __future__ import annotations
+
+import math
+from statistics import NormalDist
+
+import numpy as np
+
+NORMAL = NormalDist()
+KLEINER_VORTEIL = 0.15        # R je Trade, die Größe aus der Prüfung vom 10.12.2026
+STREUUNG = 1.5                # R je Trade, übliche Streuung einer Regel mit Stop bei 1 R
+VORTEIL_JE_STREUUNG = 0.1     # derselbe kleine Vorteil als Anteil der Streuung, für Bots mit weitem oder engem Stop
+
+
+# ---------------------------------------------------------------- mehrere Fassungen
+
+def holm(ps: dict[str, float], alpha: float = 0.05, anzahl: int | None = None,
+         alte: dict[str, float] | None = None) -> dict[str, dict]:
+    """Holm der Reihe nach. ps sind die neuen p-Werte. alte sind p-Werte früherer Fassungen, sie zählen mit und
+    bekommen selbst kein Urteil. anzahl ist die feste Gesamtzahl aller Fassungen (mit den alten), auch wenn eine nicht
+    gerechnet wurde. Ergebnis je neuer Fassung: grenze, p_holm (auf die Anzahl hochgerechnet) und bestanden."""
+    alte = alte or {}
+    if set(ps) & set(alte):
+        raise ValueError("Eine Fassung steht in den neuen und den alten p-Werten.")
+    alle = {**{("neu", k): p for k, p in ps.items()}, **{("alt", k): p for k, p in alte.items()}}
+    if any(p is None or not 0 <= p <= 1 for p in alle.values()):
+        raise ValueError("Ein p-Wert liegt nicht zwischen 0 und 1.")
+    m = len(alle) if anzahl is None else int(anzahl)
+    if m < len(alle):
+        raise ValueError("anzahl ist kleiner als die Zahl der p-Werte.")
+    aus, weiter, hoechst = {}, True, 0.0
+    for i, (k, p) in enumerate(sorted(alle.items(), key=lambda kv: (kv[1], kv[0]))):
+        grenze = alpha / (m - i)
+        weiter = weiter and p <= grenze
+        hoechst = max(hoechst, min(1.0, p * (m - i)))
+        if k[0] == "neu":
+            aus[k[1]] = {"p": p, "grenze": grenze, "p_holm": hoechst, "bestanden": bool(weiter)}
+    return aus
+
+
+def romano_wolf(echt: dict[str, float], zufall: np.ndarray, namen: list[str]) -> dict[str, float]:
+    """Angepasste p-Werte nach Romano und Wolf (einseitig, größer ist besser). zufall hat eine Zeile je Zufallslauf und
+    eine Spalte je Fassung in der Reihenfolge namen. Jede Zeile muss aus einer gemeinsamen Ziehung stammen, sonst ist das
+    Ergebnis falsch. Jede Fassung wird an Mittel und Streuung ihrer eigenen Zufallswerte gemessen."""
+    z = np.asarray(zufall, dtype=float)
+    if z.ndim != 2 or z.shape[1] != len(namen) or set(namen) != set(echt) or len(z) < 2:
+        raise ValueError("zufall braucht eine Zeile je Lauf und eine Spalte je Fassung.")
+    mitte, breite = z.mean(axis=0), z.std(axis=0, ddof=1)
+    if (breite <= 0).any() or not np.isfinite(z).all():
+        raise ValueError("Eine Fassung hat keine brauchbaren Zufallswerte.")
+    t = (np.array([echt[n] for n in namen]) - mitte) / breite
+    tz = (z - mitte) / breite
+    reihe = np.argsort(-t, kind="stable")
+    aus, hoechst = {}, 0.0
+    for i, k in enumerate(reihe):
+        groesste = tz[:, reihe[i:]].max(axis=1)
+        hoechst = max(hoechst, float((1 + (groesste >= t[k]).sum()) / (len(z) + 1)))
+        aus[namen[k]] = hoechst
+    return aus
+
+
+def deflated_sharpe(r, versuche: int, streuung_der_versuche: float) -> dict:
+    """Wahrscheinlichkeit, dass der wahre Vorteil je Trade über dem liegt, was das beste von so vielen Versuchen ohne
+    Vorteil zeigt. streuung_der_versuche ist die Standardabweichung der Sharpe-Zahlen je Trade über alle Versuche."""
+    x = np.asarray(r, dtype=float)
+    if len(x) < 3 or versuche < 1 or streuung_der_versuche < 0 or x.std(ddof=1) == 0:
+        raise ValueError("Zu wenige Werte oder falsche Angaben zu den Versuchen.")
+    sr = float(x.mean() / x.std(ddof=1))
+    d = x - x.mean()
+    s = math.sqrt(float((d ** 2).mean()))
+    return _dsr(sr, len(x), float((d ** 3).mean()) / s ** 3, float((d ** 4).mean()) / s ** 4, versuche,
+                streuung_der_versuche)
+
+
+def _dsr(sr: float, n: int, schiefe: float, woelbung: float, versuche: int, streuung: float) -> dict:
+    gamma = 0.5772156649015329
+    bestes = 0.0 if versuche == 1 else streuung * (
+        (1 - gamma) * NORMAL.inv_cdf(1 - 1 / versuche) + gamma * NORMAL.inv_cdf(1 - 1 / (versuche * math.e)))
+    nenner = math.sqrt(1 - schiefe * sr + (woelbung - 1) / 4 * sr ** 2)
+    return {"sharpe_je_trade": sr, "bestes_ohne_vorteil": bestes,
+            "sicherheit": NORMAL.cdf((sr - bestes) * math.sqrt(n - 1) / nenner)}
+
+
+# ---------------------------------------------------------------- wie viele Trades
+
+def noetige_trades(vorteil: float = KLEINER_VORTEIL, streuung: float = STREUUNG, alpha: float = 0.05,
+                   sicht: float = 0.8, fassungen: int = 1) -> int:
+    """Trades, bis ein echter Vorteil in sicht (80 von 100) der Fälle auffällt. Mit mehreren Fassungen gilt die
+    strengste Holm-Grenze alpha / fassungen."""
+    if vorteil <= 0 or streuung <= 0:
+        raise ValueError("vorteil und streuung müssen über 0 liegen.")
+    return math.ceil(((NORMAL.inv_cdf(1 - alpha / fassungen) + NORMAL.inv_cdf(sicht)) * streuung / vorteil) ** 2)
+
+
+def trennschaerfe(trades: int, vorteil: float = KLEINER_VORTEIL, streuung: float = STREUUNG, alpha: float = 0.05,
+                  fassungen: int = 1) -> float:
+    """Anteil der Fälle, in denen ein Test mit so vielen Trades einen echten Vorteil dieser Größe erkennt."""
+    return NORMAL.cdf(vorteil * math.sqrt(trades) / streuung - NORMAL.inv_cdf(1 - alpha / fassungen))
+
+
+def marke(trades: int | None, gewinnfaktor: float | None) -> str:
+    """Einordnung eines alten Tests (Labor 21.12.2026, 1.7). Mittleres R grob als halber Abstand des Gewinnfaktors von 1.
+    Klar schlecht heißt: selbst die obere 95-%-Grenze liegt unter dem kleinen Vorteil von 0,15 R. Zu wenig Daten heißt
+    nicht vielversprechend, nur nicht entschieden."""
+    if not trades or gewinnfaktor is None:
+        return "nicht einzuordnen"
+    if 0.5 * (gewinnfaktor - 1) + NORMAL.inv_cdf(0.95) * STREUUNG / math.sqrt(trades) < KLEINER_VORTEIL:
+        return "klar schlecht"
+    return "zu wenig Daten" if trades < noetige_trades() else "genug Daten, andere Hürde"
+
+
+# ---------------------------------------------------------------- Hürde für echtes Geld
+
+def chance(werte: list[float], huerde: float, regel: dict, pool: list[float] | None = None,
+           vorteil: float | None = None, trades: int | None = None) -> float | None:
+    """Anteil der Läufe, in denen ein Bot mit diesem Vorteil je Trade (in R) die Hürde schafft. Rechnet wie
+    suche/vergleich.py glueck() nach VORAB_gluecksrechnung.yaml (regel): die Werte auf das Mittel vorteil verschoben, mit
+    Zurücklegen gezogen, Gewinnfaktor ab huerde, Summe über 0, neuere Hälfte ab 1,0. Ohne vorteil gilt ein Zehntel der
+    Streuung des Bots. Fest 0,15 R wären bei einem Bot mit weitem Stop (Streuung 0,4 R) kein kleiner Vorteil, sondern ein
+    riesiger. trades setzt eine andere Zahl Trades je Lauf, sonst so viele wie gezählt, mindestens 100. None, wenn es
+    keine Werte gibt."""
+    w = np.asarray(werte if len(werte) >= int(regel["wenige_werte"]) else (pool or []), dtype=float)
+    if w.size == 0:
+        return None
+    w = w - w.mean() + (VORTEIL_JE_STREUUNG * float(w.std()) if vorteil is None else vorteil)
+    n = int(trades) if trades else max(len(werte), 100)
+    laeufe = int(regel["laeufe"])
+    rng = np.random.default_rng(int(regel["saat"]))
+
+    def pf_ab(x: np.ndarray, mindestens: float) -> np.ndarray:
+        g = np.where(x > 0, x, 0.0).sum(axis=1)
+        v = -np.where(x < 0, x, 0.0).sum(axis=1)
+        return (v == 0) | (np.round(g / np.where(v == 0, 1.0, v), 2) >= mindestens)
+
+    ok, block = 0, max(1, 2_000_000 // n)
+    for ab in range(0, laeufe, block):
+        x = rng.choice(w, size=(min(block, laeufe - ab), n), replace=True)
+        ok += int((pf_ab(x, huerde) & (np.round(x.sum(axis=1), 2) > 0) & pf_ab(x[:, n // 2:], 1.0)).sum())
+    return round(ok / laeufe, 3)
+
+
+def beleg(chance_ohne: float, chance_mit: float, anteil_echt: float = 0.1) -> dict:
+    """Was ein Bestehen beweist. mal: wie viel häufiger besteht ein Bot mit Vorteil. echt: Anteil der bestandenen Bots mit
+    echtem Vorteil, wenn vorher anteil_echt aller Bots einen hatten (Annahme, kein Messwert)."""
+    gut, schlecht = anteil_echt * chance_mit, (1 - anteil_echt) * chance_ohne
+    return {"mal": None if chance_ohne == 0 else round(chance_mit / chance_ohne, 1),
+            "echt": None if gut + schlecht == 0 else round(gut / (gut + schlecht), 2)}

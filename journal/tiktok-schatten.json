@@ -15006,8 +15006,15 @@
    "tp2": 3637.04,
    "tp3": 3620.6,
    "r_usd": 16.44,
-   "teile": [],
-   "ergebnis_r": -0.075,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3653.48,
+     "zeit": "2026-12-21 02:30:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.092,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -15022,8 +15029,15 @@
    "tp2": 3627.33,
    "tp3": 3604.89,
    "r_usd": 22.44,
-   "teile": [],
-   "ergebnis_r": 0.046,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3649.76,
+     "zeit": "2026-12-21 02:30:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 0.957,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -15039,7 +15053,7 @@
    "tp3": null,
    "r_usd": 43.78,
    "teile": [],
-   "ergebnis_r": -0.095,
+   "ergebnis_r": -0.546,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -15054,8 +15068,15 @@
    "tp2": null,
    "tp3": null,
    "r_usd": 16.44,
-   "teile": [],
-   "ergebnis_r": -0.075,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3653.48,
+     "zeit": "2026-12-21 02:30:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.092,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -15063,13 +15084,13 @@
  },
  "vorhersage": {
   "richtung": -1,
-  "linie": 3686.36,
+  "linie": 3664.01,
   "gerade_gedreht": false,
-  "kerze": "2026-12-21 02:00:00",
-  "kurs": 3670.41,
+  "kerze": "2026-12-21 03:00:00",
+  "kurs": 3650.7,
   "genauer_175": {
    "richtung": -1,
-   "linie": 3684.43,
+   "linie": 3662.01,
    "gerade_gedreht": false
   },
   "grosse_box": 0,
@@ -15129,8 +15150,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-21T02:11:31+00:00",
- "letzte_kerze": "2026-12-21 01:45:00",
+ "stand": "2026-12-21T03:11:41+00:00",
+ "letzte_kerze": "2026-12-21 02:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

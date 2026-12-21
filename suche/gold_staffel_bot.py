@@ -456,12 +456,37 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict]) -> bool:
     return True
 
 
+def zonen_mitlaufen(client, datei: pathlib.Path, dry_run: bool, lauf=None) -> int:
+    """Der Gold-Zonen-Bot läuft mit der Anmeldung der Gold-Staffel (21.12.2026). Grund: Im 5-Minuten-Lauf direkt nach
+    dem 15-Minuten-Lauf nimmt Capital.com einige Minuten lang keine neue Anmeldung an ("Rate-Limit erreicht für
+    /session"). Gold-Zonen war dort die vierte Anmeldung und scheiterte seit dem 14.12.2026 in jedem dritten Lauf, auch
+    nach den Wiederholungen vom 17.12.2026. Gerade dieser Lauf ist der erste nach dem Schluss einer 4-Std.-Kerze.
+
+    In `datei` steht danach "0" (gelaufen) oder "1" (gescheitert). Die "1" steht schon vor dem Start, damit ein
+    Abbruch mitten im Lauf nie zu einem zweiten Lauf im selben Takt führt. Fehlt die Datei, ist Gold-Zonen gar nicht
+    gelaufen, und sein eigener Schritt meldet sich selbst an. Ein Fehler des Zonen-Bots hält die Gold-Staffel nie auf.
+    Jeder Bot wechselt selbst auf sein Konto und prüft vor jeder Order, dass es aktiv ist."""
+    import traceback
+    if lauf is None:
+        from gold.zonen_bot import lauf
+    datei.write_text("1", encoding="utf-8")
+    try:
+        rc = int(lauf(client, dry_run) or 0)
+    except Exception:                                   # noqa: BLE001 - die Gold-Staffel ist schon fertig
+        traceback.print_exc()
+        rc = 1
+    datei.write_text(str(rc), encoding="utf-8")
+    return rc
+
+
 def main(argv: list[str]) -> int:
     from gold.bot.capital import CapitalClient
     from gold.bot.runner import CRED_KEYS, clean_credentials
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="nur rechnen, keine Order")
+    ap.add_argument("--zonen-danach", metavar="DATEI",
+                    help="danach den Gold-Zonen-Bot mit derselben Anmeldung laufen lassen, sein Ergebnis in DATEI")
     args = ap.parse_args(argv)
     creds = clean_credentials({k: os.environ.get(k, "") for k in CRED_KEYS})
     if not all(creds):
@@ -470,9 +495,15 @@ def main(argv: list[str]) -> int:
     p = JOURNAL / BOT_ID / "state.json"
     st = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     client = CapitalClient(*creds, environment="demo")
-    client.login()
+    if args.zonen_danach:
+        from gold.zonen_bot import anmelden
+        anmelden(client)
+    else:
+        client.login()
     try:
         lf = run(client, st, datetime.now(timezone.utc), send=not args.dry_run, gold=gold_position())
+        if args.zonen_danach:
+            zonen_mitlaufen(client, pathlib.Path(args.zonen_danach), args.dry_run)
     finally:
         with contextlib.suppress(Exception):
             client.logout()

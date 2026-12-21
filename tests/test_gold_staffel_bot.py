@@ -422,3 +422,101 @@ def test_ohne_zugangsdaten_nichts(monkeypatch, capsys):
         monkeypatch.delenv(k, raising=False)
     assert gs.main([]) == 0
     assert "übersprungen" in capsys.readouterr().out
+
+
+# --- Eine Anmeldung für Gold-Staffel und Gold-Zonen (21.12.2026) -----------------------------------------------------
+
+def test_zonen_mitlaufen_nimmt_denselben_client_und_schreibt_das_ergebnis(tmp_path):
+    datei, gesehen = tmp_path / "zonen-ergebnis", []
+
+    def lauf(client, dry_run):
+        assert datei.read_text(encoding="utf-8") == "1"       # steht schon vor dem Start
+        gesehen.append((client, dry_run))
+        return 0
+
+    kunde = object()
+    assert gs.zonen_mitlaufen(kunde, datei, True, lauf=lauf) == 0
+    assert gesehen == [(kunde, True)] and datei.read_text(encoding="utf-8") == "0"
+
+
+def test_zonen_mitlaufen_haelt_bei_einem_fehler_an_und_meldet_ihn(tmp_path):
+    datei = tmp_path / "zonen-ergebnis"
+
+    def kaputt(client, dry_run):
+        raise RuntimeError("aktives Konto ist nicht Account 2, nichts gesendet")
+
+    assert gs.zonen_mitlaufen(object(), datei, False, lauf=kaputt) == 1
+    assert datei.read_text(encoding="utf-8") == "1"
+
+
+def test_main_mit_zonen_danach_meldet_sich_einmal_an_und_zonen_laeuft_danach(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from gold import zonen_bot
+    from gold.bot import capital
+    ablauf = []
+
+    class Kunde:
+        def __init__(self, *a, **k):
+            pass
+
+        def login(self):
+            ablauf.append("login")
+
+        def logout(self):
+            ablauf.append("logout")
+
+    def staffel(client, st, now, send, gold):
+        ablauf.append(("staffel", send))
+        return SimpleNamespace(log=[], fertige=[], st={"offen": None})
+
+    for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_API_PASSWORD"):
+        monkeypatch.setenv(k, "erfunden")
+    monkeypatch.setattr(capital, "CapitalClient", Kunde)
+    monkeypatch.setattr(gs, "JOURNAL", tmp_path)
+    monkeypatch.setattr(gs, "gold_position", lambda: None)
+    monkeypatch.setattr(gs, "run", staffel)
+    monkeypatch.setattr(zonen_bot, "lauf", lambda client, dry_run: ablauf.append(("zonen", dry_run)) or 0)
+    datei = tmp_path / "zonen-ergebnis"
+    assert gs.main(["--dry-run", "--zonen-danach", str(datei)]) == 0
+    assert ablauf == ["login", ("staffel", False), ("zonen", True), "logout"]
+    assert datei.read_text(encoding="utf-8") == "0"
+
+
+def test_main_ohne_zonen_danach_bleibt_wie_bisher(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from gold import zonen_bot
+    from gold.bot import capital
+    ablauf = []
+
+    class Kunde:
+        def __init__(self, *a, **k):
+            pass
+
+        def login(self):
+            ablauf.append("login")
+
+        def logout(self):
+            ablauf.append("logout")
+
+    for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_API_PASSWORD"):
+        monkeypatch.setenv(k, "erfunden")
+    monkeypatch.setattr(capital, "CapitalClient", Kunde)
+    monkeypatch.setattr(gs, "JOURNAL", tmp_path)
+    monkeypatch.setattr(gs, "gold_position", lambda: None)
+    monkeypatch.setattr(gs, "run", lambda *a, **k: SimpleNamespace(log=[], fertige=[], st={"offen": None}))
+    monkeypatch.setattr(zonen_bot, "lauf", lambda client, dry_run: ablauf.append("zonen") or 0)
+    assert gs.main(["--dry-run"]) == 0
+    assert ablauf == ["login", "logout"]
+
+
+def test_fuenf_minuten_lauf_teilt_die_anmeldung_und_behaelt_beide_schritte():
+    import yaml
+    wf = yaml.safe_load((gs.ROOT / ".github" / "workflows" / "pine5m.yml").read_text(encoding="utf-8"))
+    steps = {s.get("id"): s for s in wf["jobs"]["run"]["steps"] if s.get("id")}
+    staffel, zonen = steps["staffel"]["run"], steps["zonen"]["run"]
+    assert 'rm -f "$RUNNER_TEMP/zonen-ergebnis"' in staffel
+    assert "--zonen-danach $RUNNER_TEMP/zonen-ergebnis" in staffel and "python -m suche.gold_staffel_bot" in staffel
+    assert staffel.index("tests/test_zonen_bot.py") < staffel.index("--zonen-danach")   # nur mit grünen Zonen-Tests
+    # Der Zonen-Schritt meldet sich nur selbst an, wenn der Zonen-Bot im Staffel-Schritt nicht gelaufen ist
+    assert zonen.index('[ -f "$RUNNER_TEMP/zonen-ergebnis" ]') < zonen.index("python -m gold.zonen_bot")
+    assert steps["staffel"]["continue-on-error"] is True and steps["zonen"]["continue-on-error"] is True

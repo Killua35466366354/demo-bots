@@ -10,3 +10,8 @@
 - Ab dem 13.12.2026 zählt `suche/unruhe_gold_vorwaerts.py` auf seinen Trades und denen der Groß-Box nur mit, ob die
   Unruhe-Sperre (q über 1,25) sie verboten hätte (`suche/VORAB_unruhe_gold_vorwaerts.yaml`, Kirons "ja" vom
   12.12.2026). Der Bot ändert sich dadurch nicht. Erster Blick frühestens am 05.07.2027.
+- Seit dem 21.12.2026 meldet sich der Bot im 5-Minuten-Lauf mit der Gold-Staffel zusammen an (`suche/gold_staffel_bot.py
+  --zonen-danach`). Direkt nach dem 15-Minuten-Lauf nahm Capital.com einige Minuten keine neue Anmeldung an, und
+  Gold-Zonen war dort die vierte. Er scheiterte seit dem 14.12.2026 in jedem dritten Lauf, gerade im ersten Lauf nach
+  dem Schluss einer 4-Std.-Kerze. Läuft der Zonen-Bot im Staffel-Schritt nicht mit, meldet sich sein eigener Schritt
+  wie bisher selbst an.

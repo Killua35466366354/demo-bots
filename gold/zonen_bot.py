@@ -918,18 +918,25 @@ def main(argv: list[str]) -> int:
     if not all(creds):
         print("Keine Capital.com-Zugangsdaten, Gold-Zonen-Bot übersprungen")
         return 0
-    path = JDIR / "state.json"
-    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     client = CapitalClient(*creds, environment="demo")
     anmelden(client)
     try:
-        st, log, fertige, blick = run(client, state, datetime.now(timezone.utc), send_orders=not args.dry_run)
+        return lauf(client, args.dry_run)
     finally:
         with contextlib.suppress(Exception):
             client.logout()
+
+
+def lauf(client, dry_run: bool = False) -> int:
+    """Ein Lauf mit schon angemeldetem `client`: Zustand lesen, rechnen, Journal schreiben. Der Bot wechselt in `run`
+    selbst auf Account 2 und prüft vor jeder Order, dass Account 2 aktiv ist. Darum kann die Gold-Staffel ihre
+    Anmeldung mit ihm teilen (suche/gold_staffel_bot.py, --zonen-danach, seit 21.12.2026)."""
+    path = JDIR / "state.json"
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    st, log, fertige, blick = run(client, state, datetime.now(timezone.utc), send_orders=not dry_run)
     print(json.dumps({"ereignisse": log, "fertig": fertige, "status": status(st), "blick": blick},
                      ensure_ascii=False, default=str))
-    if not args.dry_run:
+    if not dry_run:
         schreiben(st, log, fertige, blick)
     return 0
 

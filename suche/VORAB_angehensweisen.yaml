@@ -1,0 +1,296 @@
+# Runde "Angehensweisen": neun logisch verschiedene Wege, die laufenden Bots besser zu machen oder zu ergänzen.
+# Festgelegt, BEVOR eine Zahl dieser neun Wege mit echten Ergebnissen gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md, Schlüssel VORAB_angehensweisen). Rechnung: suche/angehensweisen.py. Nur Auswertung.
+# Kein Bot, kein Konto, keine Order, kein Geld. Diese Datei wird nie geändert, eine neue Regel bekommt eine neue Datei.
+#
+# Anlass: Kirons Nachricht vom 21.12.2026 23:06 UTC: "arbeite eventuell an allen Vorschlägen nacheinander und überlege,
+# welche Vorschläge am besten für die vor allem Strategien wären und versuche die Strategien halt auch auf vielleicht
+# ganz vielen anderen logischen Angehensweisen zu verbessern." Mit dem Bot-Rat abgesprochen (21.12.2026 23:09 UTC): die
+# Währungs-Familien 2 und 3 und die Anleihe-Auktionen (Familie 5) rechnet das Verbesserungs-Komitee.
+#
+# Vorher nachgesehen (suche/VERWORFEN.md mit 271 Einträgen und 69 Lehren, suche/IDEEN.md):
+# - Einsatz: "Schwankung treffen" je Trade nach der Unruhe des Marktes (N1, portfolio-manager) ist durchgefallen,
+#   wachsender Einsatz, Gurte und Pausen auch. Nie geprüft: Einsatz je Bot nach der Streuung seiner EIGENEN
+#   Trade-Ergebnisse, und ein Budget je Wette. Grund für die Idee: Alle Bots riskieren heute 10 € je R, aber die
+#   Streuung eines Trades liegt zwischen 0,26 R und 3,2 R. Das echte Risiko ist also bis zu zwölfmal so groß.
+# - Zweitmeinung: feste Sperren (Verlust, Uhrzeit, Unruhe, Fenster) sind durchgefallen, Lehren 24, 42, 57 und 65 sprechen
+#   dagegen. Nie geprüft: ein gelerntes Modell über alle Bots zusammen (Meta-Labeling, Lopez de Prado 2018, Joubert 2022).
+# - Raster: Die Regel "4-Std.-Ausbruch" ist fest, nur der Beginn der Kerzen (18 Uhr New York) ist willkürlich. Hoffstein,
+#   Sibears und Faber (2019) nennen das Timing-Glück. Kein Parameter wird gesucht, gemittelt wird über alle vier.
+# - Währungen: Zins-Carry (10.12.2026) und Trendfolge über die Zeit (Runde 5, r5-tsmom) sind durchgefallen. Nie geprüft:
+#   Währungen untereinander nach Schwung (Menkhoff, Sarno, Schmeling, Schrimpf, Journal of Financial Economics 2012) und
+#   nach den Positionen der Spekulanten (Fan, Fernandez-Perez, Fuertes, Miffre, Journal of Futures Markets 2020).
+# - Auktionen: nie geprüft. Belege sind nur Einzelfälle aus der Presse (12.10.2023, 21.05.2025), keine Studie.
+#
+# Ehrlich vorab, was vor dem Siegel schon bekannt war:
+# - Je Bot die Zahl der Trades, Summe R, Streuung je Trade und Gewinnfaktor 11/2024 bis 10/2026 (Tabelle in
+#   suche/VORAB_verlust_sperre.yaml und den Ergebnissen der Bots). Daraus lässt sich ahnen, dass Bots mit großer Streuung
+#   (Vortag EUR/USD, Gold-Zonen, Scalper DAX und US100, Gold-Bot C/B) in diesem Fenster auch am meisten R brachten. Das
+#   spricht eher GEGEN einsatz_schwankung. Keine Wochenreihe, keine Sharpe-Zahl und kein Gewicht wurde angesehen.
+# - Die Bots wurden an 11/2024 bis 10/2026 ausgesucht. Ihre Rückblick-Summen sind darum zu schön. Der Vergleich neu gegen
+#   heute benutzt auf beiden Seiten dieselben Trades, verschiebt sich dadurch aber auch (Lehre 59).
+# - Das heutige Raster der drei 4-Std.-Bots: raster 0 hatte in seinen eigenen Runden Gewinnfaktor 2,34 (Gold), 1,30
+#   (DAX, FTSE, Nikkei, 11/2024 bis 10/2026) und 1,08 (Krypto). Die drei verschobenen Raster wurden nie gerechnet.
+# - Währungen: Das Ergebnis des Zins-Carry (durchgefallen) ist bekannt, damit grob die Richtung der Währungen.
+# - Auktionen: Vor dem Siegel wurde nur gezählt, wie viele Auktionen es je Laufzeit gibt. Kein Kurs danach angesehen.
+# - Neun Wege sind neun Versuche. Holm zählt alle neun. Bei so vielen Versuchen ist ein Zufallstreffer unter 5 %
+#   Einzel-p fast sicher irgendwo dabei, darum zählt nur Holm. Ein Durchfallen aller neun ist gut möglich.
+
+format: 1
+angehensweisen:
+  saat: 20261222
+  fenster:                        # suche/VORAB_bewertung_2024_26.yaml
+    von: "2024-01-01"
+    bis: "2026-10-30"
+    mitte: "2025-06-01"
+    aeltere_jahre: Nur Auskunft und Lernstoff. Sie lassen nichts bestehen oder durchfallen.
+
+  alle_neun: [einsatz_schwankung, einsatz_budget, zweitmeinung, raster_welt, raster_krypto, raster_gold, waehrung_schwung,
+              waehrung_profis, auktion_us]
+
+  dateien:                        # im Projektordner, frei und ohne Konto geladen am 21.12.2026
+    auktionen:                    # TreasuryDirect TA_WS "auctioned", 475 Auktionen (Notes ab 07/2021, Bonds ab 12/2014)
+      pfad: verbesserung/angehensweisen/daten/auktionen.csv
+      sha256: a3cc6b6e21aecbdc9c966e0fddd7165fb6c6b96a3a47ae1c82799d37dfd237de
+    cot:                          # CFTC Commitments of Traders, Legacy Futures Only (6dca-aqww), 7 Währungen ab 2013
+      pfad: verbesserung/angehensweisen/daten/cot_waehrungen.csv
+      sha256: 8460841ca552898e44afc381aaf4eacc3064b73d7338b202128a987a78a317b1
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Teil A und B: Rückblick-Trades der laufenden Bots
+  trades:
+    ab_11_2024: Trades aus suche/VORAB_verlust_sperre.yaml mit ihren Prüfsummen (suche.verlust_sperre.laden).
+    bis_10_2024: >-
+      Zehn-Jahres-Trades (suche.verlust_sperre.zehn_jahre_laden). Fehlt dort der Ausstieg, gilt das Ergebnis erst zwei
+      Tage nach dem Einstiegstag als bekannt.
+    hinweis: noise-usdjpy und scalp-j225 haben keine Trades vor 11/2024, scalp-de40 keine von 03/2020 bis 10/2024.
+  ohne_bots: [pine-k5]            # Hand-Bot, zählt nie in einer Gruppe mit
+  familien:                       # eine Wette je Familie
+    gold: [gold-ausbruch4h, gold-cb, gold-grossbox, gold-staffel, gold-zonen]
+    index: [modell-indizes, r5-ruecksetzer-us100, r5-ruecksetzer-us500, r7-nasdaq-noise-long, scalp-de40, scalp-j225,
+            scalp-us100, vix-sprung, welt-ausbruch4h, williams-us]
+    devisen: [r6-london-gbpusd, r6-noise-usdjpy, r6-vortag-eurusd, r6-vortag-gbpusd]
+    krypto: [krypto-ausbruch4h, krypto-bollinger]
+
+  einsatz:
+    einsatz_schwankung: >-
+      Jeden Monatsanfang bekommt jeder Bot einen Faktor für seinen Einsatz: mittlere Streuung aller Bots geteilt durch
+      seine eigene. Streuung = Standardabweichung seiner Ergebnisse in R aus den Trades der letzten rueckblick_monate, die
+      vor Monatsbeginn zu Ende waren. Mittlere = Median über die Bots. Unter min_trades solcher Trades gilt Faktor 1. Der
+      Faktor liegt immer in grenzen. Ein Trade bekommt den Faktor des Monats, in dem er beginnt.
+    einsatz_budget: >-
+      Wie einsatz_schwankung, dazu je Familie ein zweiter Faktor: Median der Familien geteilt durch die eigene Streuung der
+      Wochensummen (schon mit dem ersten Faktor gerechnet, gleicher Rückblick, Wochen ohne Trade zählen 0), auch in
+      grenzen. Fünf Gold-Bots zusammen zählen so als eine Wette.
+    rueckblick_monate: 36
+    min_trades: 20
+    grenzen: [0.3333, 3.0]
+    vergleich: >-
+      Heute = jeder Trade mit gleichem Einsatz je R. Kennzahl ist die Sharpe-Zahl der Wochensummen (Woche des Ausstiegs,
+      Mittel durch Streuung mal Wurzel 52). Sie ändert sich nicht, wenn alle Einsätze zugleich größer oder kleiner werden,
+      also zählt nur die Verteilung.
+    p: >-
+      Block-Bootstrap nach Ledoit und Wolf (2008), vereinfacht: beide Wochenreihen mit denselben zufälligen Blöcken von
+      block_wochen neu ziehen, laeufe Mal. p = Anteil der Ziehungen, deren Unterschied um mindestens den echten Unterschied
+      über dem echten liegt.
+    block_wochen: 6
+    laeufe: 10000
+    zufallsvergleich: >-
+      Dieselben Faktoren zuordnungen Mal zufällig auf die Bots verteilt. Die echte Zuordnung muss 95 % davon schlagen.
+    zuordnungen: 5000
+    tal_euro: 200                 # 20 % von 1.000 €
+    huerden: >-
+      Sharpe höher, in beiden Hälften höher, 2026 höher, Zufall 95 %, mehr Euro bei gleich tiefem Tal, Holm.
+
+  zweitmeinung:
+    regel: >-
+      Ein gelerntes Modell (viele kleine Entscheidungsbäume nacheinander) sieht beim Einstieg 15 Merkmale und schätzt, ob
+      dieser Trade besser oder schlechter wird als der übliche Trade dieses Bots. Ziel = (Ergebnis minus Mittel des Bots)
+      geteilt durch Streuung des Bots, in ziel_grenzen. So urteilt es nur über den Zeitpunkt, nicht über den Bot.
+    merkmale: >-
+      ATR 14 geteilt durch sein 100-Tage-Mittel, Abstand zur EMA 50, Lage in der Spanne von 20 Tagen, Bewegung am Vortag,
+      in 5 Tagen und seit dem Vortagesschluss (alles in ATR), VIX vom Vortag und seine Änderung über 5 Tage, Stunde und
+      Wochentag, Zahl der offenen Trades aller Bots und der eigenen Familie, letztes Ergebnis und Mittel der letzten fünf
+      Ergebnisse des Bots, Familie. Nur Kerzen, die vor dem Einstieg fertig waren.
+    markt: {gold-ausbruch4h: XAUUSD, gold-cb: XAUUSD, gold-grossbox: XAUUSD, gold-staffel: XAUUSD, gold-zonen: XAUUSD,
+            modell-indizes: SPXUSD, r5-ruecksetzer-us100: SPXUSD, r5-ruecksetzer-us500: SPXUSD, r7-nasdaq-noise-long: SPXUSD,
+            scalp-de40: SPXUSD, scalp-j225: SPXUSD, scalp-us100: SPXUSD, vix-sprung: SPXUSD, welt-ausbruch4h: SPXUSD,
+            williams-us: SPXUSD, r6-london-gbpusd: GBPUSD, r6-noise-usdjpy: USDJPY, r6-vortag-eurusd: EURUSD,
+            r6-vortag-gbpusd: GBPUSD, krypto-ausbruch4h: BTCUSD, krypto-bollinger: BTCUSD}
+    lernen: >-
+      Für jedes Testjahr lernt das Modell neu, nur aus Trades, die vor dem 1. Januar zu Ende waren. Bots mit weniger als
+      min_trades solcher Trades lernen nicht mit. Die Schwelle ist das Quantil anteil_auslassen der Vorhersagen für das
+      Vorjahr, gemacht von einem Modell, das nur die Jahre davor kannte. Trades mit einer Vorhersage bis zur Schwelle
+      fallen weg.
+    testjahre: [2024, 2025, 2026]
+    min_trades: 20
+    ziel_grenzen: [-2.0, 3.0]
+    anteil_auslassen: 0.3
+    saat: 20261222
+    modell: {max_iter: 200, learning_rate: 0.05, max_depth: 3, min_samples_leaf: 100, l2_regularization: 1.0}
+    p: >-
+      Streich-Vergleich wie suche/VORAB_verlust_sperre.yaml. Je Bot werden gleich viele Trades zufällig ausgelassen, laeufe
+      Mal. p_streich = Anteil der Läufe, deren ausgelassene Summe höchstens so hoch ist wie die echte. Weil Trades
+      verschiedener Bots oft in derselben Woche gemeinsam verlieren, dazu p_wochen: je Woche die Summe aus Ergebnis minus
+      Mittel des Bots der ausgelassenen Trades, Blöcke von block_wochen neu gezogen, zentriert. Es gilt das größere p.
+    block_wochen: 6
+    laeufe: 5000
+    huerden: >-
+      Mindestens 30 ausgelassene Trades, ihre Summe unter 0, in beiden Hälften und 2026 unter 0, Gewinnfaktor danach
+      höher, Holm.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Teil C und E: Kursrechnung wie suche/rueckblick.py
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py. Krypto Binance wie suche/youtube_runde.py.
+    krypto_alle_tage: [BTCUSD, ETHUSD]
+    min_kerzen_je_tag: 60
+    ab: {GRXEUR: "2023-12-04"}    # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+  trend: {vorlauf_tage: 100}      # EMA 50 der Tagesschlüsse wie suche/VORAB_rueckblick.yaml
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5
+    robust_faktor: 1.5
+    nacht_pro_jahr:
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      krypto: {long: 0.20, short: 0.20}
+    kerze: Berührt eine Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: Je Regel, Markt und Raster höchstens ein Trade gleichzeitig.
+
+  regeln:
+    raster_text: >-
+      Die Regel der laufenden Bots, jede Zahl gleich (suche/VORAB_rueckblick.yaml ausbruch4h, für DAX, FTSE und Nikkei mit
+      Ziel 1 R aus suche/VORAB_notizen_runde.yaml). Neu ist nur, dass sie viermal nebeneinander läuft, mit 4-Std.-Kerzen
+      ab 18, 19, 20 und 21 Uhr New York, jede mit einem Viertel des Einsatzes. "@60" heißt 60 Minuten später.
+    ausbruch4h_ohne_ziel: &a4 {art: ausbruch4h, ziel_r: 0.0, kanal: 20, stop_kerzen: 10, stop_puffer_atr: 0.1,
+      stop_min_atr: 0.5, stop_max_atr: 4.0, atr_n: 14, halte_kerzen: 4, halte_tage_max: 14, min_kerzen: 24, frist_min: 60,
+      sperre_utc: [1255, 1385], termin_sperre_min: 15}
+    ausbruch4h_ziel_1r: {<<: *a4, ziel_r: 1.0}
+    auktion:
+      art: auktion
+      idee: >-
+        Um 13:00 New York versteigern die USA Anleihen. Ist die Nachfrage schwach, steigen die Zinsen und Aktien fallen oft
+        mit. Geprüft wird, ob sich das nach der Meldung bis zum Handelsschluss fortsetzt.
+      guete: >-
+        Nominale Anleihen der laufzeiten (ohne inflationsgeschützte und variable). Schwach, wenn das Verhältnis Gebote zu
+        Angebot unter dem Mittel der letzten mittel_auktionen Auktionen derselben Laufzeit liegt UND der Anteil, den die
+        Pflicht-Händler nehmen mussten, darüber. Stark umgekehrt. Sonst kein Trade. Zwei Auktionen zur selben Zeit heben
+        sich auf, wenn sie sich widersprechen.
+      laufzeiten: [2-Year, 3-Year, 5-Year, 7-Year, 10-Year, 20-Year, 30-Year]
+      mittel_auktionen: 6
+      handel: >-
+        Nach einer schwachen Auktion US500 und US100 short, nach einer starken long. Einstieg zum Markt mit der ersten
+        Kerze ab warte_min nach Auktionsende (höchstens frist_min später), Stop stop_atr mal ATR 14 der Tage bis zum
+        Vortag, kein Ziel, Ausstieg um aus_min (15:55) New York am selben Tag.
+      warte_min: 10
+      frist_min: 30
+      stop_atr: 1.0
+      aus_min: 955
+    schwung:
+      idee: Währungen, die zuletzt gestiegen sind, steigen gegen die gefallenen weiter.
+      signal: >-
+        Am Monatsanfang der mittlere Rang der acht Währungen (Wert in Dollar) nach ihrer Veränderung über die letzten 1, 3,
+        6 und 12 Monate. Über alle vier gemittelt, damit keine Zahl ausgesucht wird.
+      monate: [1, 3, 6, 12]
+    profis:
+      idee: Folge den Spekulanten an der Terminbörse. Der Aufsatz fand 2020 bei Währungen eine Sharpe-Zahl um 0,5 vor Kosten.
+      signal: >-
+        Am Monatsanfang das Mittel über 52 Wochenberichte von (Long minus Short) geteilt durch (Long plus Short) der
+        Nicht-Kommerziellen, wie Gleichung 1 im Aufsatz. Sieben Währungen gegen den Dollar, der Dollar selbst ist nicht dabei.
+      wochen: 52
+      bekannt_nach_tagen: 6       # Stichtag Dienstag, veröffentlicht Freitag, mit Puffer für Feiertage
+      verspaetet:                 # Stillstand der US-Behörden 2025, CFTC-Meldung 9147-25: Stichtag -> veröffentlicht
+        "2025-09-30": "2025-11-19"
+        "2025-10-07": "2025-11-21"
+        "2025-10-14": "2025-11-25"
+        "2025-10-21": "2025-12-02"
+        "2025-10-28": "2025-12-05"
+        "2025-11-04": "2025-12-09"
+        "2025-11-10": "2025-12-10"
+        "2025-11-18": "2025-12-12"
+        "2025-11-25": "2025-12-15"
+        "2025-12-02": "2025-12-17"
+        "2025-12-09": "2025-12-19"
+        "2025-12-16": "2025-12-23"
+        "2025-12-23": "2025-12-29"
+
+  varianten:                      # Kursrechnung. Die Währungen und Teil A und B stehen oben.
+    raster_welt: {regel: ausbruch4h_ziel_1r, maerkte: [GRXEUR@0, GRXEUR@60, GRXEUR@120, GRXEUR@180, UKXGBP@0, UKXGBP@60,
+                  UKXGBP@120, UKXGBP@180, JPXJPY@0, JPXJPY@60, JPXJPY@120, JPXJPY@180]}
+    raster_krypto: {regel: ausbruch4h_ohne_ziel, maerkte: [BTCUSD@0, BTCUSD@60, BTCUSD@120, BTCUSD@180, ETHUSD@0, ETHUSD@60,
+                    ETHUSD@120, ETHUSD@180]}
+    raster_gold: {regel: ausbruch4h_ohne_ziel, maerkte: [XAUUSD@0, XAUUSD@60, XAUUSD@120, XAUUSD@180]}
+    auktion_us: {regel: auktion, maerkte: [SPXUSD, NSXUSD]}
+
+  zwilling:                       # wie suche/VORAB_rueckblick.yaml
+    regel: >-
+      Die ganze Variante wandert als Block um k gültige Handelstage nach vorn, je Markt. Alle vier Raster eines Marktes
+      wandern gemeinsam, damit ihre Ähnlichkeit im Vergleich bleibt.
+    sperre_davor_tage: 60
+    spaet_min: 60
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Teil D: Währungen im Vergleich, Kurse, Zinsen und Kosten wie bot-rat/2026-12-10-carry/VORAB_carry.yaml
+  waehrungen:
+    liste: [USD, EUR, GBP, JPY, CHF, AUD, NZD, CAD]
+    paare: {EUR: [EURUSD, false], GBP: [GBPUSD, false], AUD: [AUDUSD, false], NZD: [NZDUSD, false], JPY: [USDJPY, true],
+            CHF: [USDCHF, true], CAD: [USDCAD, true]}
+    zinsen_ordner: bot-rat/2026-12-10-carry/zinsen
+    zinsen: {USD: IRSTCI01USM156N, GBP: IRSTCI01GBM156N, JPY: IRSTCI01JPM156N, CHF: IRSTCI01CHM156N, AUD: IRSTCI01AUM156N,
+             CAD: IRSTCI01CAM156N, EUR: ECBDFR, NZD: IR3TIB01NZM156N}
+    kreuze: 3                     # beste gegen schlechteste, zweite gegen zweitletzte, dritte gegen drittletzte
+    halten: Ein Monat. Ein Trade ist ein Kreuz für einen Monat, jedes Kreuz hat denselben Nennwert.
+    spread_anteil: {USD: 0.0, EUR: 0.00006, GBP: 0.00010, AUD: 0.00010, NZD: 0.00020, JPY: 0.00010, CHF: 0.00015, CAD: 0.00015}
+    aufschlag_prozent_jahr: 2.0   # Übernachtgebühr über der Zinsdifferenz
+    laeufe: 5000
+    p: >-
+      Gleiche Rechnung mit einer zufälligen Reihenfolge der Währungen je Monat, laeufe Mal. p = (1 + Läufe mit mindestens
+      der echten Summe) / (Läufe + 1).
+
+  huerden:                        # suche/VORAB_bewertung_2024_26.yaml plus Zufall, z und Holm
+    min_trades: 100               # bei den Rastern je Raster im Mittel, nicht alle vier zusammengezählt
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    robust_faktor: 1.5
+    haelften: beide Hälften je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95.0
+    min_z: 3.0
+    raster_min_gewinnfaktor: 1.15 # mindestens drei der vier Raster allein
+    raster_min_anzahl: 3
+    raster_besser: Die vier Raster zusammen brauchen eine höhere Sharpe-Zahl der Wochen als das heutige Raster allein.
+    holm_alpha: 0.05              # über alle neun Wege
+    kandidat: Fehlt nur Holm oder z ab 3, heißt der Weg Kandidat. Alles andere ist durchgefallen.
+
+  bei_bestanden: >-
+    Übergabe an den Bot-Rat und eine Karte an Kiron. Änderung an einem laufenden Bot nur als Zwilling oder neuer Bot nach
+    suche/VORAB_zwilling.yaml und suche/VORAB_eine_woche.yaml, nur per PR.
+  bei_durchgefallen: Eintrag im Archiv mit Lehre. Keine Nachbesserung mit anderen Zahlen auf denselben Kursen.
+  auskunft: >-
+    Ohne Urteil dazu: Faktoren je Bot im letzten Monat, jedes Raster allein, Trades vor 2024, die häufigsten Kreuze.
+
+  probelauf:                      # vor dem Siegel, nur erfundene Welten. Zahlen unter vor_dem_siegel
+    laeufe: 1000
+    einsatz_welten: 200
+    zweitmeinung_welten: 40
+    waehrung_welten: 200
+    kurs_saaten: [1, 2, 3, 4, 5, 6]
+    vor_dem_siegel:
+      einsatz: >-
+        200 erfundene Welten je Fassung. Sind neu und heute gleich gut, lag p in 4,5 % (einsatz_schwankung) und 5,5 %
+        (einsatz_budget) der Welten bis 0,05, wie es sein soll. Ist heute besser, in 0 %. Ist jeder Bot je Schwankung gleich
+        gut, findet der Test die Verbesserung in 76 % und 70 % der Welten einzeln, nach Holm in 40 % und 28 %. Ein echter
+        kleiner Vorteil kann also durchfallen.
+      zweitmeinung: >-
+        140 Welten mit gemischten Ergebnissen, p_streich bis 0,05 in 6 %. 80 Welten, in denen Trades einer Woche gemeinsam
+        verlieren, das größere p bis 0,05 in 0 %. Eingebauter Nachteil bei Unruhe (0,4 Streuungen) in 40 von 40 Welten gefunden.
+      raster_und_auktion: >-
+        6 erfundene Märkte ohne Vorteil, 24 Rechnungen, keine bestand oder wurde Kandidat. z lag zwischen -3,2 und 1,9.
+        Raster 0 findet dieselben Trades wie die alten Runden (DAX, FTSE, Nikkei 393 von 393, Krypto 319 von 319, Gold
+        528 von 533 Trades des Bots).
+      waehrungen: >-
+        200 Welten ohne Vorteil, p bis 0,05 in 4,5 %. Mit eingebautem Schwung in 100 % gefunden. Der Zins-Carry vom
+        10.12.2026 kommt mit dieser Rechnung auf zwei Nachkommastellen gleich heraus (102 Trades, 21,28 %).
+      auktionen: Gezählt 2024 bis 10/2026 90 starke, 76 schwache und 61 Zeitpunkte ohne Urteil. Kein Kurs angesehen.

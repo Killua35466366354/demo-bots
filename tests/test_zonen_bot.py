@@ -921,3 +921,12 @@ def test_main_meldet_sich_ueber_anmelden_an():
     from gold import zonen_bot as zb
     quelle = inspect.getsource(zb.main)
     assert "anmelden(client)" in quelle and "client.login()" not in quelle
+
+
+def test_lauf_braucht_keine_eigene_anmeldung():
+    """Seit dem 21.12.2026 kann der Zonen-Bot die Anmeldung der Gold-Staffel mitnutzen (suche/gold_staffel_bot.py)."""
+    import inspect
+    from gold import zonen_bot as zb
+    quelle = inspect.getsource(zb.lauf)
+    assert "login" not in quelle and "anmelden(" not in quelle and "logout" not in quelle
+    assert "lauf(client, args.dry_run)" in inspect.getsource(zb.main)

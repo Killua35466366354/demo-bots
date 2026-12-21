@@ -96,6 +96,12 @@ jobs:
             python -m suche.scalper_bot
           fi
 
+      # Gold-Staffel und Gold-Zonen teilen sich seit dem 21.12.2026 eine Anmeldung. Direkt nach dem 15-Minuten-Lauf nimmt
+      # Capital.com einige Minuten keine neue Anmeldung an, Gold-Zonen war hier die vierte und scheiterte seit dem
+      # 14.12.2026 in jedem dritten Lauf. Sind die Zonen-Tests grün, läuft der Zonen-Bot im Staffel-Schritt mit und
+      # schreibt sein Ergebnis nach $RUNNER_TEMP/zonen-ergebnis ("0" oder "1"). Fehlt die Datei (Staffel-Tests rot,
+      # Staffel-Anmeldung gescheitert), meldet sich der Zonen-Schritt wie bisher selbst an. Beide Schritte behalten ihre
+      # id, die Wache zählt sie weiter getrennt.
       - name: Gold-Staffel (Account 1)
         id: staffel
         if: ${{ !cancelled() }}
@@ -106,12 +112,14 @@ jobs:
           CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          rm -f "$RUNNER_TEMP/zonen-ergebnis"
           python -m pytest -q tests/test_gold_staffel_bot.py
-          if [ "$DRY_RUN" = "true" ]; then
-            python -m suche.gold_staffel_bot --dry-run
-          else
-            python -m suche.gold_staffel_bot
+          ARGS=""
+          if [ "$DRY_RUN" = "true" ]; then ARGS="--dry-run"; fi
+          if python -m pytest -q tests/test_zonen_bot.py; then
+            ARGS="$ARGS --zonen-danach $RUNNER_TEMP/zonen-ergebnis"
           fi
+          python -m suche.gold_staffel_bot $ARGS
 
       - name: Gold-Zonen Bruch (Account 2)
         id: zonen
@@ -123,6 +131,11 @@ jobs:
           CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          if [ -f "$RUNNER_TEMP/zonen-ergebnis" ]; then
+            RC="$(cat "$RUNNER_TEMP/zonen-ergebnis")"
+            echo "Gold-Zonen lief mit der Anmeldung der Gold-Staffel, Ergebnis $RC"
+            if [ "$RC" = "0" ]; then exit 0; else exit 1; fi
+          fi
           python -m pytest -q tests/test_zonen_bot.py
           if [ "$DRY_RUN" = "true" ]; then
             python -m gold.zonen_bot --dry-run

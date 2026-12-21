@@ -427,3 +427,13 @@ ganzen Fenster besser als ein fester kleinerer Einsatz mit gleich tiefem Tal (+3
 Hälfte und 2026 schlechter (−16 % und −25 %, 2026 −10 % und −18 %), und nicht besser als zufällige Reihenfolgen (p 0,16
 und 0,41). Die Höhe des Einsatzes entscheidet über das Tal: 2 % fest ließen 11.112 € bei −50 % Tal, 1 % 3.967 € bei
 −28 %. Gurte nach dem Abstand vom Hoch nicht noch einmal auf diesen Trades rechnen.
+
+**Chart-Muster und Chart-Bilder (21.12.2026, Kirons Nachricht "probiere auch logisches vissuells chart traden"):** Acht
+Fassungen klassischer Muster als feste Regel (Doppeltop, Kopf-Schulter, Dreieck, Fahne, Umkehrkerze an alter Marke, 4 Std.
+und Tag) und drei Modelle, die Bilder der letzten 20 Tageskerzen ansehen (gewichtete Bildpunkte, ähnlichste alte Bilder,
+kleines neuronales Netz), auf 20 Märkten. Versiegelt in `suche/VORAB_chart_muster.yaml` (22:13 UTC), Ergebnis
+`suche/ergebnis_chart_muster.md`. 01/2024 bis 10/2026 0 von 11 bestanden, zehn durchgefallen (Gewinnfaktor 0,70 bis 0,92),
+das Dreieck auf Tageskerzen Kandidat (1,27 bei 191 Trades, z 2,27). Dasselbe Dreieck verlor 2015 bis 2023 (0,79) und
+verdiente nur mit Käufen, darum kein Beleg. Das Netz traf auf Lern-Bildern 65 %, auf zurückgelegten Monaten 51 %. Nicht
+noch einmal mit anderem Stop, anderem Ziel, nur Käufen oder ausgesuchten Märkten rechnen. Nicht geprüft: Einstieg mit
+Stop-Order an der Linie und Umsatz beim Ausbruch (steht nicht in den Kursdaten).

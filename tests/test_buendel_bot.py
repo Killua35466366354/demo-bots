@@ -374,6 +374,66 @@ def test_schluss_ohne_beleg_bucht_keine_kopie(tmp_path):
     assert fertig[0]["grund"] == "Quelle zu" and st3["kopien"] == {} and st3["trades"] == 1
 
 
+@pytest.mark.parametrize("aktivitaet, exit_, geschaetzt", [("USER", 20050.0, False), ("SL", 19950.0, False), (None, 20051.2, True)])
+def test_ein_eigener_schluss_ohne_beleg_ist_kein_ausstieg_von_hand(tmp_path, aktivitaet, exit_, geschaetzt):
+    """Der Bot schließt, der Beleg fehlt, die Position ist aber weg. Die Kontoaktivität nennt den Schluss USER, wie von
+    Hand. Gebucht wird trotzdem der Grund des Bots, sonst zählte der Aufstieg den Trade nicht mit. War der Stop schneller,
+    bleibt es ein Stop. Ohne Eintrag gilt nach einer Stunde der Kurs des Laufs, nicht der Stop."""
+    b = Broker()
+    b.quelle("S1")
+    st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    (tmp_path / "scalp-de40/state.json").write_text(json.dumps({"offen": None}), encoding="utf-8")
+    b.kurs["DE40"] = 20051.2
+    echt = b.close_position
+    b.close_position = lambda deal_id: {**echt(deal_id), "level": 0.24}              # zu, aber der Kurs ist Unsinn
+    st2, log, fertig = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=15))
+    assert not fertig and st2["kopien"]["S1"]["schliessen_versucht"] == "Quelle zu"
+    assert [e for e in log if e["event"] == "Schluss nicht belegt"][0]["noch_offen"] is False
+    if aktivitaet:
+        b.acts["K1"] = [{"dateUTC": (JETZT + timedelta(minutes=16)).strftime("%Y-%m-%dT%H:%M:%S"), "source": aktivitaet,
+                         "type": "POSITION", "status": "ACCEPTED", "details": {"level": exit_, "actions": []}}]
+    st3, _, fertig = lauf(b, tmp_path, st2, now=JETZT + timedelta(minutes=30))
+    if geschaetzt:
+        assert not fertig
+        st3, _, fertig = lauf(b, tmp_path, st3, now=JETZT + timedelta(minutes=95))
+    (t,) = fertig
+    assert t["grund"] == ("Stop" if aktivitaet == "SL" else "Quelle zu") and t["geschaetzt"] is geschaetzt
+    assert t["exit"] == exit_ and st3["kopien"] == {} and st3["trades"] == 1
+
+
+def test_laeuft_die_quelle_weiter_zaehlt_ein_alter_versuch_nicht_mehr(tmp_path):
+    """Am 27.11.2026 buchte der Index-Bot seinen Trade und nahm ihn wieder auf, weil die Position noch lag. Schließt danach
+    jemand die Kopie von Hand, ist das kein Schluss des Bots."""
+    b = Broker()
+    b.quelle("S1")
+    st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    datei = tmp_path / "scalp-de40/state.json"
+    offen = datei.read_text(encoding="utf-8")
+    datei.write_text(json.dumps({"offen": None}), encoding="utf-8")
+    b.close_position = lambda deal_id: {"dealStatus": "ACCEPTED", "level": 0.24}                  # liegt weiter offen
+    st, _, _ = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=15))
+    assert st["kopien"]["S1"]["schliessen_versucht"] == "Quelle zu"
+    datei.write_text(offen, encoding="utf-8")
+    st, _, _ = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=30))
+    assert "schliessen_versucht" not in st["kopien"]["S1"] and "schliessen_kurs" not in st["kopien"]["S1"]
+    del b.pos[BUENDEL]["K1"]
+    b.acts["K1"] = [{"dateUTC": (JETZT + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"), "source": "USER",
+                     "type": "POSITION", "status": "ACCEPTED", "details": {"level": 20030.0, "actions": []}}]
+    _, _, (t,) = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=45))
+    assert t["grund"] == "USER" and t["exit"] == 20030.0
+
+
+def test_ein_abgelehnter_schluss_wird_nicht_gemerkt(tmp_path):
+    b = Broker()
+    b.quelle("S1")
+    st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    (tmp_path / "scalp-de40/state.json").write_text(json.dumps({"offen": None}), encoding="utf-8")
+    b.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "MARKET_CLOSED"}
+    st, log, fertig = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=15))
+    assert not fertig and [e for e in log if e["event"] == "schließen abgelehnt"]
+    assert "schliessen_versucht" not in st["kopien"]["S1"]
+
+
 def test_quelle_beim_broker_zu_schliesst_die_kopie(tmp_path):
     b = Broker()
     b.quelle("S1")

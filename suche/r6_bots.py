@@ -456,6 +456,8 @@ def _schliessen(lauf: Lauf, bot: Bot, st: dict, op: dict, grund: str, q) -> None
         belegt_pruefung.merken(op, grund, kurs)
         lauf.ereignis(bot, "Schluss nicht belegt", warum=grund, **offen)
         return
+    if offen:
+        lauf.ereignis(bot, belegt_pruefung.ANDERER_KURS, warum=grund, **offen)
     tr = buche(bot, op, level, lauf.now, grund, q.eur_rate)
     lauf.neu.append(tr)
     st["open"] = None

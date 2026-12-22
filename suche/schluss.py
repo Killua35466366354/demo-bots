@@ -9,9 +9,22 @@ Krypto und die drei Kopierer in suche/buendel_bot.py.
 Darum gilt ein Schluss erst als belegt, wenn die Position nicht mehr in der Liste des Kontos steht und der bestätigte Kurs
 höchstens einen Stop-Abstand vom Kurs des Laufs entfernt liegt. Sonst bucht der Bot nichts. Liegt die Position noch da,
 schließt er sie im nächsten Lauf wieder nach seinen Regeln. Ist sie weg, liest er den Schlusskurs wie nach einem Stop aus
-der Kontoaktivität. Dieser Teil sendet nichts an den Broker, er liest nur die Positionen."""
+der Kontoaktivität. Dieser Teil sendet nichts an den Broker, er liest nur die Positionen.
+
+Seit dem 22.12.2026 muss der bestätigte Kurs näher am Kurs des Laufs liegen, höchstens ein Viertel Stop-Abstand
+(KURS_ANTEIL). Ein ganzer Stop-Abstand ließ zwei falsche Bestätigungen durch: Am 19.12.2026 um 22:16 UTC bestätigte
+Capital.com den Zeitausstieg von Bollinger Krypto bei Ether mit 1.525,74, auf den Cent dem Einstiegskurs, der Markt
+stand bei rund 1.557 (gebucht -0,03 R, richtig etwa +0,97 R). Am 08.12.2026 um 07:02 UTC bekam das Bündel ohne Gold für
+seine Nikkei-Kopie 58.993,6, die Quelle 25 Sekunden davor 59.890,3 und V1 mit wachsendem Einsatz 2 Sekunden danach
+59.902,8. Beim Gold-Bot fiel derselbe Fehler schon am 18.11.2026 auf (gold/bot/runner.py, bot_close_level). Liegt der
+bestätigte Kurs weiter weg und ist die Position nachweislich weg, zählt der Kurs des Laufs. Die Kontoaktivität ist in
+dem Moment meist noch leer (gold-cb am 25.11. und 09.12.2026). Den sicheren Kurs liest suche/schluss_pruefen.py ein paar
+Minuten später dort nach und berichtigt die Zeile."""
 
 from __future__ import annotations
+
+ANDERER_KURS = "Schluss mit dem Kurs des Laufs gebucht"      # Ereignis im Log, dazu beide Kurse
+KURS_ANTEIL = 0.25      # so viel vom Stop-Abstand darf der bestätigte Kurs höchstens vom Kurs des Laufs abweichen
 
 
 def _num(x) -> float | None:
@@ -35,13 +48,24 @@ def belegt(client, conf: dict | None, deal_id: str, kurs: float | None,
            abstand: float | None) -> tuple[float | None, dict]:
     """(Schlusskurs, {}) für einen belegten Schluss, sonst (None, Angaben fürs Log). `kurs` ist der Kurs des Laufs, zu
     dem die Position zum Markt schließt (Kauf am Bid, Verkauf am Ask), `abstand` der Stop-Abstand des Trades. Ohne Kurs
-    in der Bestätigung gilt `kurs`. Ohne `kurs` zählt nur, ob die Position weg ist."""
+    in der Bestätigung gilt `kurs`. Ohne `kurs` zählt nur, ob die Position weg ist.
+
+    Weicht der bestätigte Kurs mehr als KURS_ANTEIL vom Stop-Abstand ab, aber höchstens einen ganzen, und ist die
+    Position weg, gibt es (kurs, Angaben): Gebucht wird der Kurs des Laufs. Ist die Liste der Positionen dann nicht
+    lesbar, ist der Schluss nicht belegt."""
     level, kurs, abstand = _num((conf or {}).get("level")), _num(kurs), _num(abstand)
     offen = noch_offen(client, deal_id)
-    weit = level is not None and kurs is not None and abstand is not None and abs(level - kurs) > abs(abstand)
+    abweichung = abs(level - kurs) if None not in (level, kurs, abstand) else 0.0
+    weit = abstand is not None and abweichung > abs(abstand)
+    fraglich = abstand is not None and abweichung > KURS_ANTEIL * abs(abstand)
     schluss = kurs if level is None else level
-    if offen or weit or schluss is None:
-        return None, {"kurs_bestaetigt": level, "kurs_lauf": kurs, "noch_offen": offen}
+    angaben = {"kurs_bestaetigt": level, "kurs_lauf": kurs, "noch_offen": offen}
+    if offen or weit or schluss is None or (fraglich and offen is None):
+        return None, angaben
+    if fraglich:
+        print(f"Schluss {deal_id}: Der bestätigte Kurs {level} passt nicht zum Kurs des Laufs {kurs}, gebucht wird der "
+              f"Kurs des Laufs")
+        return kurs, angaben
     return schluss, {}
 
 

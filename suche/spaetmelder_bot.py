@@ -834,6 +834,8 @@ class Lauf:
             b["schliessen_versucht"] = grund
             self.ev("Schluss nicht belegt", id=p["id"], teil=bein, grund=grund, **offen)
             return False
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, id=p["id"], teil=bein, grund=grund, **offen)
         b.update(exit=float(level), grund=grund, closed_utc=self.stamp)
         self.eigene_zu.add(str(b["dealId"]))
         self.ev(f"{SEITE[bein]} geschlossen", id=p["id"], teil=bein, grund=grund, exit=float(level))

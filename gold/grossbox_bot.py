@@ -224,6 +224,8 @@ class Lauf:
             belegt_pruefung.merken(teil, warum, kurs)
             self.ev("Schluss nicht belegt", dealId=teil["dealId"], warum=warum, **offen)
             return
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, dealId=teil["dealId"], warum=warum, **offen)
         teil.update(offen=False, exit=round(float(level), 2), grund=warum, closed_utc=self.stamp)
         self.ev("geschlossen", dealId=teil["dealId"], kurs=level, warum=warum)
 

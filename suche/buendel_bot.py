@@ -478,9 +478,11 @@ class Lauf:
             self.nur_mein_konto()
             conf = self.client.close_position(k["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder, der Stop liegt beim Broker
+            belegt_pruefung.merken(k, warum, None)
             self.ev("schließen fehlgeschlagen", dealId=k["dealId"], warum=warum, fehler=str(err)[:200])
             return
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+            # nichts merken: Die Kopie liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=k["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return
         try:
@@ -492,8 +494,11 @@ class Lauf:
         abstand = abs(float(k["entry"]) - float(k["stop_start"])) if k.get("stop_start") is not None else None
         level, offen = belegt_pruefung.belegt(self.client, conf, k["dealId"], kurs, abstand)
         if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(k, warum, kurs)
             self.ev("Schluss nicht belegt", dealId=k["dealId"], warum=warum, **offen)
             return
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, dealId=k["dealId"], warum=warum, **offen)
         self.buche(k, level, warum, self.now)
 
     def angleichen(self, k: dict, stop: float | None, ziel: float | None) -> None:
@@ -542,16 +547,23 @@ class Lauf:
                 self.schliesse(k, "Quelle beim Broker zu")
                 continue
             p = (quell_pos.get(qd) or {}).get("position") or {}
+            if p and qd in offen_quelle:                    # die Quelle läuft weiter, ein alter Versuch zählt nicht mehr
+                k.pop("schliessen_versucht", None)
+                k.pop("schliessen_kurs", None)
             stop, ziel = _num(p.get("stopLevel")), _num(p.get("profitLevel"))
             if p and (stop != _num(k.get("stop_quelle")) or ziel != _num(k.get("ziel_quelle"))):
                 self.angleichen(k, stop, ziel)
 
     def weg(self, k: dict) -> None:
-        """Die Kopie ist beim Broker zu (Stop oder Ziel). Schlusskurs aus der Kontoaktivität, nach 1 Std. geschätzt."""
+        """Die Kopie ist beim Broker zu (Stop oder Ziel). Schlusskurs aus der Kontoaktivität, nach 1 Std. geschätzt. Hat
+        der Bot sie vorher selbst geschlossen, ohne dass der Schluss belegt war, zählt sein Grund: Die Kontoaktivität nennt
+        ihn USER wie einen Ausstieg von Hand, und den zählt der Aufstieg nicht mit (suche/VORAB_aufstieg_regel.yaml)."""
         from suche.demo_bots import broker_exit
         level, quelle = broker_exit(self.client, {"dealId": k["dealId"], "opened_utc": k["opened_utc"]},
                                     self.now.to_pydatetime())
         if level is not None:
+            if k.get("schliessen_versucht"):
+                level, quelle, _ = belegt_pruefung.nach_versuch(k, float(level), quelle)
             self.buche(k, float(level), {"SL": "Stop", "TP": "Ziel"}.get(quelle, quelle or "beim Broker zu"), self.now)
             return
         seit = _zeit(k.get("weg_seit"))
@@ -559,6 +571,9 @@ class Lauf:
             k["weg_seit"] = self.stamp
             return
         if self.now - seit >= SCHLUSS_WARTEN:
+            if k.get("schliessen_versucht") and k.get("schliessen_kurs") is not None:
+                self.buche(k, float(k["schliessen_kurs"]), k["schliessen_versucht"], self.now, geschaetzt=True)
+                return
             self.buche(k, float(k.get("stop") or k["stop_start"]), GESCHAETZT, self.now, geschaetzt=True)
 
     def nachpruefen(self, gebucht: list[dict], eigene: dict, deals: list[dict]) -> None:

@@ -436,6 +436,8 @@ class Lauf:
             tr["schliessen_versucht"] = warum
             self.ev("Schluss nicht belegt", dealId=tr["dealId"], warum=warum, **offen)
             return False
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, dealId=tr["dealId"], warum=warum, **offen)
         self.abschluss(tr, level, warum, self.now)
         return True
 

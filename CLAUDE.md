@@ -145,6 +145,13 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
   mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
   Rücksetzer, London, Vortag, beide Noise-Bots, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
+- **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
+  19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
+  Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) liest danach den echten Kurs in der
+  Kontoaktivität und berichtigt die Zeile in `trades.jsonl`, der alte Kurs bleibt als `exit_confirm` stehen. Er kennt
+  noch nicht die Groß-Box, den Zwilling `gold-ausbruch4h-vier`, die Rücksetzer (R5 und US500), London, Vortag, Noise und
+  Short nach Spätmeldung, für sie gilt nur die Viertel-Grenze. Er fasst nur Dateien des 15-Minuten-Laufs an. Für einen Bot aus `pine5m.yml` gehört die Prüfung in den 5-Minuten-Lauf, sonst
+  scheitert das Sichern des Journals. `gold-cb` prüft seine Schlüsse selbst nach (`check_bot_closes`).
 - Ein Test, der das echte `journal/konten.json` liest, verlangt nie, dass ein Bot unter der Prüfung noch sein Konto
   hält. Die Prüfung kann ihn jederzeit ablösen, dann steht sein Konto frei. Ein solcher Test läuft vor dem Bot im
   selben Schritt, und wird er rot, handelt der Bot nicht. So stand Williams am 01.12.2026 einen Tag still, weil sein

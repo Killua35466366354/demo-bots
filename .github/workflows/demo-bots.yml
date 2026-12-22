@@ -596,6 +596,26 @@ jobs:
             python -m suche.buendel_bot $REGELN
           fi
 
+      # Schlusskurse nachprüfen (22.12.2026, suche/schluss_pruefen.py): Capital.com nennt in der Bestätigung nach dem
+      # Schließen manchmal einen falschen Kurs. Dieser Schritt liest den Kurs jedes Trades, den ein Bot selbst geschlossen
+      # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
+      # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
+      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den achtzehn Testgruppen.
+      - name: Schlusskurse nachprüfen (nur lesen)
+        id: schlusskurse
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_schluss_pruefen.py
+          fi
+          python -m suche.schluss_pruefen
+
       # Demo-Vergleich aller Bots und Aufstiegs-Check (Kirons Wunsch vom 05.11.2026: Profite abgleichen und bewerten;
       # suche/vergleich.py, suche/VORAB_aufstieg.yaml). Liest nur das Journal, spricht mit keinem Broker, ein paar
       # Sekunden. Schreibt journal/vergleich.json und journal/vergleich.md; ohne neuen Trade ändern sie sich höchstens

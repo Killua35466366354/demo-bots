@@ -492,3 +492,9 @@ Mitte und Fehlausbruch, je mit festem Ziel, früh gesichertem Gewinn und Abwarte
 belegten Unterschied. Beim Abwarten kamen 66 von 100 Trades auf den Einstieg zurück, 34 verloren das Dreifache. Nicht mit anderen Linien,
 Stops, Zielen oder Märkten neu rechnen. Dabei fiel ein Fehler in der Chart-Muster-Runde auf (eine breite Kerze zählte als Tief und Hoch
 zugleich). Nachgeprüft in `suche/ergebnis_chart_muster_nachpruefung.md`, das Urteil bleibt.
+
+**Zeitebenen umgedreht und frühere Gewinnziele (22.12.2026, Kirons Fragen "kann man die trades nicht reversen" und "bessere take profits,
+früher"):** Dieselben Einstiege in die andere Richtung mit getauschtem Stop und Ziel, dazu Ziele bei einem Viertel, der Hälfte und drei
+Vierteln des Wegs. Ergebnis `suche/ergebnis_zeitebenen_umgedreht.md`, 0 von 24 bestanden. Umgedreht Gewinnfaktor 0,82 bis 1,06, den kleinen
+Rest vor Kosten nehmen Spread und Gebühren. Frühere Ziele 0,69 bis 0,92 bei bis zu 78 % Treffern. Nicht mit anderen Zielen, Stops, Märkten oder
+nur einer Richtung neu rechnen.

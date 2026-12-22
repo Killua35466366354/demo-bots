@@ -118,6 +118,13 @@ def test_a_shared_account_needs_kirons_yes_and_names_every_bot_there(tmp_path):
     assert any("gehört schon" in x for x in f(geteilt_mit=["welt", "williams"]))           # ohne Kirons Ja
     assert any("gehört schon williams" in x for x in f(geteilt_mit=["welt"], geteilt_ja="2026-12-22T02:43"))
     assert f(geteilt_mit=["welt", "williams"], geteilt_ja="2026-12-22T02:43") == []
+    # ein Bot, der später auf das Konto kam, braucht sein eigenes Ja von Kiron, und das liegt nach dem zum Teilen
+    ja = {"geteilt_mit": ["welt"], "geteilt_ja": "2026-12-22T02:43"}
+    assert f(**ja, spaeter_dazu={"williams": "2026-12-22T18:11"}) == []
+    assert any("gehört schon williams" in x for x in f(**ja, spaeter_dazu={"williams": "2026-12-21T18:11"}))
+    assert any("gehört schon williams" in x for x in f(**ja, spaeter_dazu={"williams": None}))
+    ohne = f(geteilt_mit=["welt"], spaeter_dazu={"williams": "2026-12-22T18:11"})          # ohne Ja zum Teilen zählt es nicht
+    assert any("gehört schon welt, williams" in x for x in ohne)
 
 
 def test_occupancy_names_accounts_and_never_numbers(monkeypatch):

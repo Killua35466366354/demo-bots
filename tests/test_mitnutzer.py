@@ -108,13 +108,13 @@ def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
-    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, welt4h_bot, williams_bot
+    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, welt4h_bot, williams_bot
     alle = {b["bot"]: b for b in mn.bots()}
     erwartet = ({b.bot_id for b in scalper_bot.BOTS} | {b.bot_id for b in pine5m_bot.BOTS}
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
                    ausbruch4h_bot.BOT_ID, ausbruch4h_vier.BOT_ID, welt4h_bot.BOT_ID, krypto_bollinger_bot.BOT_ID, modell_indizes_bot.BOT_ID,
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
-                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, spaetmelder_bot.BOT_ID})
+                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
     assert alle["gold-staffel"]["konto"] == gold_staffel_bot.KONTO == scalper_bot.KONTO
     assert alle["gold-grossbox"]["konto"] == grossbox_bot.KONTO
@@ -131,6 +131,10 @@ def test_liste_kommt_aus_dem_code_der_bots():
     assert vier["konto"] == ausbruch4h_vier.KONTO == welt4h_bot.KONTO and vier["konto_name"] == "Account 7"
     assert vier["konto"] not in gold + [gold_staffel_bot.KONTO, hand_bot.KONTO] and not vier["konto"].endswith(
         konten.HAUPT_ENDUNG)
+    # Der Tokio-Ausbruch handelt dort nur USD/JPY (Kirons Wahl vom 22.12.2026 18:11 UTC), das keiner der drei anderen hat
+    tk = alle["tokio-usdjpy"]
+    assert tk["konto"] == tokio_bot.KONTO == welt4h_bot.KONTO and tk["konto_name"] == "Account 7" and tk["neu"]
+    assert not {tokio_bot.EPIC} & {*welt4h_bot.MAERKTE.values(), *williams_bot.MAERKTE.values(), "GOLD"}
     k = alle["krypto-bollinger"]
     assert k["konto"] == krypto_bollinger_bot.KONTO and k["konto_name"] == "Account 3"
     assert krypto_bollinger_bot.KONTO not in gold + [gold_staffel_bot.KONTO, welt4h_bot.KONTO]
@@ -221,8 +225,8 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
         elif str(aid) == welt4h_bot.konto_id(kont):
             # Account 7 ist frei, seit die Prüfung Noise USD/JPY am 30.11.2026 nach 15 Trades abgelöst hat. Dort handeln
             # der 4-Std.-Ausbruch DAX, FTSE, Nikkei, Williams %R und seit Dezember 2026 der Zwilling des Gold
-            # 4-Std.-Ausbruchs, und die Prüfung vergibt das Konto darum nie.
-            assert sorted(mit[str(aid)]) == ["gold-ausbruch4h-vier", welt4h_bot.BOT_ID, "williams-us"]
+            # 4-Std.-Ausbruchs und der Tokio-Ausbruch USD/JPY, und die Prüfung vergibt das Konto darum nie.
+            assert sorted(mit[str(aid)]) == ["gold-ausbruch4h-vier", "tokio-usdjpy", welt4h_bot.BOT_ID, "williams-us"]
         elif str(aid) == str(ausbruch4h_bot.KONTO):
             # Account 4 ist frei, seit Vortag EUR/USD beendet ist (Kirons Wort vom 12.12.2026). Dort handelt Gold
             # 4-Std.-Ausbruch, und die Prüfung vergibt das Konto darum nie.

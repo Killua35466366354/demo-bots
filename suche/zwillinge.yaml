@@ -11,6 +11,7 @@
 #     konto: "<Name des Demokontos>"           # nie die Nummer; oder: schatten (Live-Kurse, keine Order)
 #     geteilt_mit: [<bot-id>, ...]             # nur mit Kirons Ja zu genau diesem Konto: Bots, die dort schon handeln
 #     geteilt_ja: "JJJJ-MM-TTTHH:MM"           # wann Kiron es gesagt hat (Wortlaut in der eigenen VORAB-Datei)
+#     spaeter_dazu: {<bot-id>: "JJJJ-MM-TTTHH:MM"}  # Bots, die danach auf dieses Konto kamen, je mit Kirons eigenem Ja
 #     trades: journal/<datei>.jsonl            # Zeilen mit "bot": <zwilling-id>
 #     pr: <nummer des PRs>
 #     ende_utc: "JJJJ-MM-TTTHH:MM:SS"          # nur wenn beendet oder als Ersatz übernommen
@@ -38,5 +39,7 @@ zwillinge:
     konto: "Account 7"
     geteilt_mit: [welt-ausbruch4h, williams-us]
     geteilt_ja: "2026-12-22T02:43"
+    spaeter_dazu:                            # Kirons Wahl "Auf Demo testen" für den Bot USD/JPY auf Account 7
+      tokio-usdjpy: "2026-12-22T18:11"
     trades: journal/gold-ausbruch4h-vier/trades.jsonl
     pr: 120

@@ -76,7 +76,7 @@ STUMM = (
     (re.compile(r"^keine Order: (?!.*(?:Wochenende|nicht handelbar)).*(?:kein Plan|Plan älter|fremde Gold|nicht festgelegt"
                 r"|vergeben)"), timedelta(hours=3)),
     # Eine Quelle darf einen Tag fehlen: Bei einem Einstieg am Tag steht der Status danach rund 24 Stunden.
-    (re.compile(r"noch nicht veröffentlicht|nicht lesbar"), timedelta(hours=26)),
+    (re.compile(r"noch nicht veröffentlicht|nicht lesbar|verpasst, kein Lauf"), timedelta(hours=26)),
     # So endet jede Kerze am Wochenende und an Feiertagen, aber auch, wenn Kerzen fehlen oder ein Siegel nicht passt.
     (re.compile(r"verfallen: In der Frist kam kein Lauf"), timedelta(hours=72)),
 )

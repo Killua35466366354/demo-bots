@@ -428,6 +428,11 @@ def _zwillinge(laeufe: dict) -> tuple[dict, dict | None]:
         return {}, None
 
 
+def _zwilling_konto(e: dict) -> str:
+    """Wo ein laufender Zwilling handelt: im Schatten oder auf dem Demokonto, das sein Eintrag beim Namen nennt."""
+    return "Schatten (keine Order)" if str(e.get("konto")) == "schatten" else str(e.get("konto"))
+
+
 def _zwilling_stand(bid: str, e: dict, rg: dict | None, trades: list[dict], laeufe: dict, kont: dict, now) -> dict:
     """Stand eines Zwillings gegen sein Original im selben Zeitraum (suche/VORAB_zwilling.yaml)."""
     if rg is None:
@@ -460,7 +465,9 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
     andere muss zusätzlich ohne seine Hand-Ausstiege bestehen. Ein Fehler hier hält den Vergleich nie auf."""
     try:
         from suche import mitnutzer
-        liste = mitnutzer.aktive()
+        from suche import zwilling as zw
+        zwillinge = set(zw.eintraege())                 # sie stehen mit ihrem eigenen Stand in der Rangliste
+        liste = [b for b in mitnutzer.aktive() if b["bot"] not in zwillinge]
     except Exception as e:                              # noqa: BLE001
         return [], f"suche/mitnutzer.py nicht lesbar ({type(e).__name__})", {}
     out, alle_trades = [], {}
@@ -580,9 +587,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "id": bid, "name": p.get("name") or name, "markt": p.get("markt") or markt or ("Gold" if bid == GOLD else None),
             "gruppe": "zwilling" if bid in zwl else _gruppe(bid, aus, abgeloest, mess), "aktiv": aktiv,
             "standby": standby.grund(bid) if aktiv else None,     # suche/VORAB_standby.yaml
-            "konto": "Hauptkonto" if bid == GOLD else "Schatten (keine Order)" if bid in zwl and str(
-                zwl[bid].get("konto")) == "schatten" and aktiv else konto_name.get("…" + str(zu.get(bid, ""))[-4:])
-            if aktiv else None,
+            "konto": "Hauptkonto" if bid == GOLD else _zwilling_konto(zwl[bid]) if bid in zwl and aktiv
+            else konto_name.get("…" + str(zu.get(bid, ""))[-4:]) if aktiv else None,
             "seit": None if start is None else start.isoformat(), "ist": z, "soll": soll,
             "abweichung_r": None if not soll or soll["summe_r"] is None else round(z["summe_r"] - soll["summe_r"], 2),
             "bewertung": None if not p else {"rang": p.get("rang"), "pf": p.get("pf"), "eur_1000": p.get("eur_1000"),

@@ -81,7 +81,10 @@ def test_wunsch_bots_stehen_in_eigener_gruppe_und_nie_in_rangliste_oder_kombi():
     from suche import mitnutzer as mn
     v = vg.vergleich(datetime(2026, 11, 11, 8, 0, tzinfo=timezone.utc))
     w = {b["id"]: b for b in v["wunsch"]}
-    assert set(w) == {b["bot"] for b in mn.aktive()} and v["wunsch_fehler"] is None
+    from suche import zwilling as zw
+    zwillinge = set(zw.eintraege())             # sie stehen mit ihrem eigenen Stand in der Rangliste, nie doppelt
+    assert set(w) == {b["bot"] for b in mn.aktive()} - zwillinge and v["wunsch_fehler"] is None
+    assert zwillinge <= {b["id"] for b in v["rangliste"] if b["gruppe"] == "zwilling"}
     assert {"pine-k5", "scalp-us100", "scalp-de40", "scalp-j225", "gold-staffel", "gold-grossbox"} <= set(w)
     assert "pine-tp3" not in w                  # seit 22.11.2026 abgeschaltet (Kirons Wort), zählt nur noch in der Gruppe
     assert not set(w) & {b["id"] for b in v["rangliste"]}

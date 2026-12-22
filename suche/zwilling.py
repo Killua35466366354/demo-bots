@@ -55,11 +55,14 @@ def _ts(x) -> pd.Timestamp | None:
 
 
 def fehler(zid: str, e: dict, rg: dict, *, bots: set, mess: set, zuordnung: dict, alle: dict,
-           woche_bis_original: str | None, lines: list[str] | None = None, root: Path = ROOT) -> list[str]:
+           woche_bis_original: str | None, lines: list[str] | None = None, root: Path = ROOT,
+           belegung: dict[str, list[str]] | None = None) -> list[str]:
     """Was an einem Eintrag der Liste gegen VORAB_zwilling.yaml verstößt (leer = in Ordnung).
 
     bots: IDs aller Bots mit Lauf (ohne Zwillinge), mess: Mess-Bots, zuordnung: journal/konten.json zuordnung,
-    alle: die ganze Liste (für einen Zwilling je Original und einen neuen je Woche)."""
+    alle: die ganze Liste (für einen Zwilling je Original und einen neuen je Woche), belegung: Kontoname -> alle Bots
+    auf diesem Konto (belegung() unten). Steht im Eintrag ein Kontoname, darf dort kein anderer Bot handeln, außer er
+    steht unter geteilt_mit und Kirons Ja zu genau diesem Konto unter geteilt_ja."""
     from suche.runde1 import journal_lines, last_value
     from suche.runde3 import sha256_text
     out = [f"Feld {f} fehlt" for f in FELDER if e.get(f) in (None, "")]
@@ -94,8 +97,11 @@ def fehler(zid: str, e: dict, rg: dict, *, bots: set, mess: set, zuordnung: dict
         out.append(f"Start {start} vor Tag 7 des Originals ({wb})")
     if str(e["konto"]) != "schatten":
         andere = [b for b, k in zuordnung.items() if str(k) == str(e["konto"]) and b != zid]
-        if andere:
-            out.append(f"Konto {e['konto']} gehört schon {', '.join(andere)}")
+        andere += [b for b in (belegung or {}).get(str(e["konto"]), []) if b != zid]
+        erlaubt = set(e.get("geteilt_mit") or []) if e.get("geteilt_ja") else set()
+        fremd = [b for b in andere if b not in erlaubt]
+        if fremd:
+            out.append(f"Konto {e['konto']} gehört schon {', '.join(fremd)}")
     je_org = (rg.get("start") or {}).get("je_original_hoechstens", 1)
     laufend = [z for z, x in alle.items() if x.get("original") == org and not x.get("ende_utc")]
     if not e.get("ende_utc") and len(laufend) > je_org:
@@ -108,12 +114,31 @@ def fehler(zid: str, e: dict, rg: dict, *, bots: set, mess: set, zuordnung: dict
     return out
 
 
+def belegung(konten_daten: dict) -> dict[str, list[str]]:
+    """Kontoname -> alle Bots, die dort handeln: die der Prüfung (journal/konten.json) und die mit festem Konto im Code
+    (suche/mitnutzer.py). Nur Namen, nie Nummern."""
+    from suche import mitnutzer
+    name = {str(k.get("id") or "")[-4:]: str(k.get("name")) for k in konten_daten.get("konten") or []}
+    out: dict[str, list[str]] = {}
+    for b, k in (konten_daten.get("zuordnung") or {}).items():
+        out.setdefault(name.get(str(k)[-4:], "unbekannt"), []).append(b)
+    for b in mitnutzer.aktive():
+        out.setdefault(b["konto_name"], []).append(b["bot"])
+    return out
+
+
 def _pf(trades: list[dict]) -> float | None:
     return dp.kennzahl(trades)["pf"]
 
 
 def _pf_ok(pf: float | None, mindestens: float) -> bool:
     return pf is None or pf >= mindestens          # ohne Verlust-Trade gilt der Gewinnfaktor als hoch
+
+
+def _stuecke(trades: list[dict]) -> list[dict]:
+    """Die einzelnen Stücke der Trades. Ein Zwilling, der mehrere Stücke zu einem Trade zusammenfasst, schreibt sie je
+    Zeile unter "stuecke" (gold-ausbruch4h-vier). Ohne dieses Feld ist jeder Trade sein eigenes Stück."""
+    return [s for t in trades for s in (t.get("stuecke") or [t])]
 
 
 def _sortiert(trades: list[dict]) -> list[dict]:
@@ -151,6 +176,12 @@ def stand(zw: list[dict], org: list[dict], rg: dict, start: str, now, e: dict | 
                 fehlt.append("das Original hatte im selben Zeitraum keinen Verlust-Trade")
             elif kz["pf"] < ko["pf"]:
                 fehlt.append(f"Gewinnfaktor {kz['pf']:.2f} unter dem des Originals ({ko['pf']:.2f})")
+        if any(t.get("stuecke") for t in z):         # Gewinn und Verlust in einem Trade verrechnen sich, darum auch einzeln
+            ps, ph = _pf(_stuecke(z)), _pf(_stuecke(z[len(z) // 2:]))
+            if not _pf_ok(ps, max(er["pf_mindestens"], (ko["pf"] or 0) if ko["trades"] else 0)):
+                fehlt.append(f"je Stück Gewinnfaktor {ps:.2f} unter der Hürde")
+            if not _pf_ok(ph, er["zweite_haelfte_pf_mindestens"]):
+                fehlt.append(f"je Stück neuere Hälfte unter Gewinnfaktor {er['zweite_haelfte_pf_mindestens']}")
         if fehlt:
             return {"status": "nicht_besser", "text": "Zwilling endet: " + "; ".join(fehlt),
                     "zwilling": kz, "original": ko}

@@ -4,7 +4,7 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 22.12.2026). Es handeln 23 Bots, darunter drei, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
+Gruppen (Stand 22.12.2026). Es handeln 24 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`) und drei, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
 `v1-wachsend`). Ein weiterer steht im Standby. Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
@@ -28,6 +28,8 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
   Ab dem 13.12.2026 wird auf den Trades von Groß-Box und `gold-zonen` nur gezählt, ob die Unruhe-Sperre sie verboten
   hätte (`suche/VORAB_unruhe_gold_vorwaerts.yaml`, Kirons "ja" vom 12.12.2026). Kein Bot ändert sich, erster Blick
   frühestens am 05.07.2027.
+  Neben `gold-ausbruch4h` handelt ab dem 24.12.2026 sein Zwilling `gold-ausbruch4h-vier` mit vier Startzeiten auf
+  Account 7 (Kirons Wahl vom 22.12.2026, `suche/VORAB_gold_ausbruch4h_vier.yaml`).
 - **Scalper** (Test durchgefallen, läuft auf Kirons Wunsch): Nasdaq, DAX, Nikkei.
 - **Seit 19.11.2026:** `welt-ausbruch4h`, der 4-Std.-Ausbruch auf DAX, FTSE und Nikkei (Kandidat, Kirons Wahl).
 - **Seit 20.11.2026:** `krypto-bollinger`, Bollinger und RSI auf Bitcoin und Ether umgedreht (Test durchgefallen,

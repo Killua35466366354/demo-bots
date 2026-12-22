@@ -62,7 +62,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, Gold-Staffel, Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -79,7 +79,7 @@ Welcher Bot auf welchem Konto handelt, steht an zwei Stellen. Beide sind die Que
 
 - `journal/konten.json` unter `zuordnung`: Bots unter der Prüfung nach 15/40 Trades.
 - `python -m suche.mitnutzer`: Bots mit festem Konto im Code (Scalper, Gold-Staffel, Groß-Box, Gold-Zonen, Gold
-  4-Std.-Ausbruch, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
+  4-Std.-Ausbruch und sein Zwilling, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
   Williams %R, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem
   Einsatz, Pine-Bots, Gold-Hand).
 
@@ -93,7 +93,7 @@ dem Namen sucht, nimmt `suche.mitnutzer.konto_nach_name`. Sie findet die volle N
 handelten bis zum 20.11.2026 nie (Lauf meldet "kein Konto"). `tests/test_mitnutzer.py` prüft das jetzt.
 
 Die Gruppen der Bots (Kern, Labor, Gold, Scalper und alle neueren) stehen in [docs/bots/README.md](docs/bots/README.md).
-Die Gold-Bots sind sechs Bots auf einem Markt, sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese
+Die Gold-Bots sind sechs Bots und ein Zwilling auf einem Markt, sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese
 auswerten.
 
 ## Standby
@@ -120,6 +120,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Gold-Bot C/B (`gold-cb`) | [docs/bots/gold-cb.md](docs/bots/gold-cb.md) |
 | Gold-Zonen-Bot (`gold-zonen`) | [docs/bots/gold-zonen.md](docs/bots/gold-zonen.md) |
 | Gold 4-Std.-Ausbruch (`gold-ausbruch4h`) | [docs/bots/gold-ausbruch4h.md](docs/bots/gold-ausbruch4h.md) |
+| Sein Zwilling mit vier Startzeiten (`gold-ausbruch4h-vier`) | [docs/bots/gold-ausbruch4h-vier.md](docs/bots/gold-ausbruch4h-vier.md) |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei (`welt-ausbruch4h`) | [docs/bots/welt-ausbruch4h.md](docs/bots/welt-ausbruch4h.md) |
 | Bollinger Krypto umgedreht (`krypto-bollinger`) | [docs/bots/krypto-bollinger.md](docs/bots/krypto-bollinger.md) |
 | Vorhersage-Modell Indizes (`modell-indizes`) | [docs/bots/modell-indizes.md](docs/bots/modell-indizes.md) |

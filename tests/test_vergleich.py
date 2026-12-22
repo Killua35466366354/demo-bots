@@ -77,6 +77,15 @@ def test_report_ranks_live_bots_and_kombi_only_holds_kept_strategies():
     assert "| # | Strategie |" in vg.text(v) and v["tag"] == "2026-11-07"
 
 
+def _echtgeld_staende(v: dict) -> list[dict]:
+    """Alle Stände, bei denen "reif" den Schritt zu echtem Geld meint. Ein Zwilling ist "reif", wenn er sein Original auf
+    Demo ersetzen darf (suche/VORAB_zwilling.yaml). Er steigt nie auf und hat darum nie eine Zeile zum Glück."""
+    zwl = [b["aufstieg"] for b in v["rangliste"] if b["gruppe"] == "zwilling" and b.get("aufstieg")]
+    assert not any("glueck" in a for a in zwl)
+    return ([b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b.get("gruppe") != "zwilling"]
+            + [v["kombi"]["aufstieg"], v["gruppe"]["aufstieg"]])
+
+
 def test_wunsch_bots_stehen_in_eigener_gruppe_und_nie_in_rangliste_oder_kombi():
     from suche import mitnutzer as mn
     v = vg.vergleich(datetime(2026, 11, 11, 8, 0, tzinfo=timezone.utc))
@@ -433,15 +442,6 @@ def test_glueck_nimmt_bei_wenigen_werten_alle_bots():
     p = vg.glueck([2.0, -1.0] * 10, 1.3, GLUECK, pool=[1.0, -1.0] * 60)
     assert p["werte"] == "alle Bots" and p["trades_je_lauf"] == 100
     assert vg.glueck([2.0] * 5, 1.3, GLUECK, pool=[]) is None
-
-
-def _echtgeld_staende(v: dict) -> list[dict]:
-    """Alle Stände, bei denen "reif" den Schritt zu echtem Geld meint. Ein Zwilling ist "reif", wenn er sein Original auf
-    Demo ersetzen darf (suche/VORAB_zwilling.yaml). Er steigt nie auf und hat darum nie eine Zeile zum Glück."""
-    zwl = [b["aufstieg"] for b in v["rangliste"] if b["gruppe"] == "zwilling" and b.get("aufstieg")]
-    assert not any("glueck" in a for a in zwl)
-    return ([b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b["gruppe"] != "zwilling"]
-            + [v["kombi"]["aufstieg"], v["gruppe"]["aufstieg"]])
 
 
 def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):

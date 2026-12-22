@@ -187,6 +187,45 @@ class FakeClient:
         return self.acts.get(deal_id, [])
 
 
+def test_position_id_nimmt_die_position_und_nicht_die_order():
+    assert db.position_id({"dealId": "ORDER", "affectedDeals": [{"dealId": "POSITION"}]}) == "POSITION"
+    assert db.position_id({"dealId": "NUR-EINE"}) == "NUR-EINE"
+    assert db.position_id({"affectedDeals": []}) is None and db.position_id(None) is None
+
+
+class LeereListe(FakeClient):
+    """Direkt nach der Order ist die Positionsliste noch leer. Die Bestätigung nennt oben die Order, unten die
+    Position, wie Capital.com."""
+    leer = False
+
+    def positions(self):
+        if self.leer:
+            self.leer = False
+            return []
+        return super().positions()
+
+    def _request(self, method, path, **kw):
+        antwort = super()._request(method, path, **kw)
+        self.leer = True
+        return antwort
+
+    def confirm(self, ref):
+        return {**super().confirm(ref), "dealId": "ORDER", "affectedDeals": [{"dealId": f"D{len(self.orders)}"}]}
+
+
+def test_leere_liste_nach_der_order_merkt_sich_die_position(monkeypatch, tmp_path):
+    """Vorher merkte sich der Bot die Nummer der Order und hielt die Position im nächsten Lauf für geschlossen."""
+    monkeypatch.setattr(db, "JDIR", tmp_path)
+    monkeypatch.setattr(db, "prepare", stub_prepare({"2026-11-03 10:30": "long"}))
+    monkeypatch.setattr(db, "fetch", lambda client, epic, tf: (client._prices(client.bars), client._prices(client.bars)))
+    c = LeereListe(bars_until("2026-11-03 10:30", n=600))
+    st, trades, _ = db.run(c, CFG, R3, {}, datetime(2026, 11, 3, 10, 46, tzinfo=timezone.utc))
+    assert len(c.orders) == 1 and not trades and st["bots"]["t-EURUSD"]["open"]["dealId"] == "D1"
+    c.bars = bars_until("2026-11-03 10:45", n=601)
+    st, trades, _ = db.run(c, CFG, R3, st, datetime(2026, 11, 3, 11, 1, tzinfo=timezone.utc))
+    assert not trades and st["bots"]["t-EURUSD"]["open"]["dealId"] == "D1" and len(c.orders) == 1
+
+
 def test_full_cycle_open_broker_stop_and_test_end(monkeypatch, tmp_path):
     monkeypatch.setattr(db, "JDIR", tmp_path)
     bars = bars_until("2026-11-03 10:30", n=600)

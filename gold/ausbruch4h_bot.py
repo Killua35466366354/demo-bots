@@ -3,6 +3,7 @@ Nie echtes Geld.
 
     python -m gold.ausbruch4h_bot              # ein Lauf: offenen Trade führen, nach einem 4-Std.-Schluss neues Signal?
     python -m gold.ausbruch4h_bot --dry-run    # nur rechnen und zeigen, keine Order
+    python -m gold.ausbruch4h_bot --zwilling-danach DATEI    # danach gold/ausbruch4h_vier.py mit derselben Anmeldung
 
 Kirons Wahl vom 11.11.2026 19:59 UTC auf der Karte "4-Std.-Ausbruch auf Gold trotz knapp verfehltem Test mitlaufen
 lassen?": "Besten als Demo-Bot starten". Die Regel ist die Variante ausbruch.4h.trend_hoch.swing_4h.zeit_4h der
@@ -686,12 +687,36 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], blick: dict, jdir:
     return True
 
 
+def zwilling_mitlaufen(client, datei: Path, dry_run: bool, lauf=None) -> int:
+    """Der Zwilling mit vier Startzeiten (gold/ausbruch4h_vier.py, Kirons Wahl vom 22.12.2026) läuft mit der Anmeldung
+    dieses Bots, damit keine weitere Anmeldung bei Capital.com dazukommt (wie Gold-Zonen bei der Gold-Staffel).
+
+    In `datei` steht danach "0" (gelaufen) oder "1" (gescheitert). Die "1" steht schon vor dem Start, damit ein Abbruch
+    mitten im Lauf nie zu einem zweiten Lauf im selben Takt führt. Fehlt die Datei, ist der Zwilling gar nicht gelaufen,
+    und sein eigener Schritt meldet sich selbst an. Das Journal dieses Bots ist vorher geschrieben, und ein Fehler des
+    Zwillings ändert seinen Lauf und sein Ergebnis nicht. Jeder der beiden wechselt selbst auf sein Konto und prüft vor
+    jeder Order, dass es aktiv ist."""
+    import traceback
+    try:
+        datei.write_text("1", encoding="utf-8")
+        if lauf is None:
+            from gold.ausbruch4h_vier import lauf
+        rc = int(lauf(client, dry_run) or 0)
+        datei.write_text(str(rc), encoding="utf-8")
+    except Exception:                                   # noqa: BLE001 - dieser Bot ist schon fertig
+        traceback.print_exc()
+        rc = 1
+    return rc
+
+
 def main(argv: list[str]) -> int:
     from gold.bot.capital import CapitalClient
     from gold.bot.runner import CRED_KEYS, clean_credentials
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="nur rechnen, keine Order")
+    ap.add_argument("--zwilling-danach", metavar="DATEI",
+                    help="danach den Zwilling mit vier Startzeiten mit derselben Anmeldung laufen lassen, sein Ergebnis in DATEI")
     args = ap.parse_args(argv)
     creds = clean_credentials({k: os.environ.get(k, "") for k in CRED_KEYS})
     if not all(creds):
@@ -703,13 +728,15 @@ def main(argv: list[str]) -> int:
     client.login()
     try:
         st, log, fertige, blick = run(client, state, datetime.now(timezone.utc), send_orders=not args.dry_run)
+        print(json.dumps({"ereignisse": log, "fertig": fertige, "status": status(st), "blick": blick},
+                         ensure_ascii=False, default=str))
+        if not args.dry_run:                            # erst das eigene Journal, dann der Zwilling
+            schreiben(st, log, fertige, blick)
+        if args.zwilling_danach:
+            zwilling_mitlaufen(client, Path(args.zwilling_danach), args.dry_run)
     finally:
         with contextlib.suppress(Exception):
             client.logout()
-    print(json.dumps({"ereignisse": log, "fertig": fertige, "status": status(st), "blick": blick},
-                     ensure_ascii=False, default=str))
-    if not args.dry_run:
-        schreiben(st, log, fertige, blick)
     return 0
 
 

@@ -47,15 +47,20 @@ def test_rule_is_journaled_and_the_frozen_checks_stay():
 def test_every_listed_twin_follows_the_rule():
     kont = _kont()
     from suche import mitnutzer
-    # Bots mit Lauf: die der Prüfung, der Gold-Bot und die Bots mit festem Konto im Code (suche/mitnutzer.py)
-    bots = set(dp.laeufe()) | {dp.HAUPT_BOT} | {b["bot"] for b in mitnutzer.aktive()}
     liste = zw.eintraege()
+    # Bots mit Lauf: die der Prüfung, der Gold-Bot und die Bots mit festem Konto im Code (suche/mitnutzer.py). Ein
+    # Zwilling mit eigenem Demokonto steht dort auch, dann unter demselben Kontonamen wie in der Liste.
+    fest = {b["bot"]: b["konto_name"] for b in mitnutzer.aktive()}
+    bots = set(dp.laeufe()) | {dp.HAUPT_BOT} | (set(fest) - set(liste))
+    laufend = {zid: e for zid, e in liste.items() if not e.get("ende_utc") and e["konto"] != "schatten"}
+    assert {z: fest.get(z) for z in laufend} == {z: e["konto"] for z, e in laufend.items()}
     wo = dp.woche_regel()
+    belegung = zw.belegung(kont)
     for zid, e in liste.items():
         org = e.get("original")
         bis = dp.woche_bis(kont, org, wo, dp.start_utc(org)) if org else None
         f = zw.fehler(zid, e, RG, bots=bots, mess=_mess(kont), zuordnung=kont.get("zuordnung") or {}, alle=liste,
-                      woche_bis_original=bis)
+                      woche_bis_original=bis, belegung=belegung)
         assert not f, f"{zid}: " + "; ".join(f)
 
 
@@ -101,6 +106,28 @@ def test_no_twin_for_gold_or_mess_bots_and_no_foreign_account(tmp_path):
     assert _fehler(tmp_path, {**e, "konto": "123"}, lines, zuordnung={"orig-z1": "123"}) == []
 
 
+def test_a_shared_account_needs_kirons_yes_and_names_every_bot_there(tmp_path):
+    e, lines = _fall(tmp_path, konto="Account 7")
+    voll = {"Account 7": ["welt", "williams", "orig-z1"]}
+
+    def f(**mehr):
+        return zw.fehler("orig-z1", {**e, **mehr}, RG, bots={"orig"}, mess=set(), zuordnung={}, alle={"orig-z1": e},
+                         woche_bis_original=None, lines=lines, root=tmp_path, belegung=voll)
+
+    assert any("gehört schon welt, williams" in x for x in f())
+    assert any("gehört schon" in x for x in f(geteilt_mit=["welt", "williams"]))           # ohne Kirons Ja
+    assert any("gehört schon williams" in x for x in f(geteilt_mit=["welt"], geteilt_ja="2026-12-22T02:43"))
+    assert f(geteilt_mit=["welt", "williams"], geteilt_ja="2026-12-22T02:43") == []
+
+
+def test_occupancy_names_accounts_and_never_numbers(monkeypatch):
+    from suche import mitnutzer
+    monkeypatch.setattr(mitnutzer, "aktive", lambda: [{"bot": "fest", "konto": "99990007", "konto_name": "Account 7"}])
+    kont = {"konten": [{"id": "…0007", "name": "Account 7"}, {"id": "…0001", "name": "US500"}],
+            "zuordnung": {"a": "99990001", "b": "99990007", "c": "99990005"}}
+    assert zw.belegung(kont) == {"US500": ["a"], "Account 7": ["b", "fest"], "unbekannt": ["c"]}
+
+
 def test_one_running_twin_per_original_and_one_new_per_week(tmp_path):
     e, lines = _fall(tmp_path)
     zwei = {"orig-z1": e, "orig-z2": {**e, "start_utc": "2026-12-20T00:00:00"}}
@@ -137,6 +164,27 @@ def test_after_40_trades_the_twin_must_beat_the_original_in_the_same_time():
     assert zw.stand(_t([1.0, -1.0] * 20), [], RG, T0, now)["status"] == "nicht_besser"   # Gewinnfaktor 1,0
 
 
+def test_a_twin_that_bundles_pieces_must_also_pass_per_piece():
+    """Eine Runde aus vier Stücken verrechnet Gewinn und Verlust. Darum gilt die Hürde auch je Stück."""
+    now = pd.Timestamp("2027-06-01")
+    org = _t([1.0, -1.0] * 20, bot="orig")
+
+    def runden(stuecke):
+        z = _t([sum(stuecke) / 4] * 40)
+        for i, t in enumerate(z):
+            t["r"] = t["r"] if i % 4 else -0.1               # jede vierte Runde verliert ein wenig
+            t["stuecke"] = [{"r": r, "closed_utc": t["closed_utc"]} for r in stuecke]
+        return z
+
+    gut = runden([1.0, 1.0, -1.0, 0.5])                       # je Stück 2,5
+    assert zw.stand(gut, org, RG, T0, now)["status"] == "reif"
+    knapp = runden([1.0, 1.0, -1.0, -0.8])                    # je Runde gut, je Stück nur 1,11
+    st = zw.stand(knapp, org, RG, T0, now)
+    assert st["status"] == "nicht_besser" and "je Stück Gewinnfaktor 1.11" in st["text"]
+    ohne = [{k: v for k, v in t.items() if k != "stuecke"} for t in knapp]
+    assert "je Stück" not in zw.stand(ohne, org, RG, T0, now)["text"]
+
+
 def test_deadline_reports_but_does_not_end_and_ended_twins_stay_ended():
     st = zw.stand(_t([1, -1]), [], RG, T0, pd.Timestamp("2027-06-02"))
     assert st["status"] == "frist" and zw.offen(st)
@@ -155,4 +203,7 @@ def test_vergleich_shows_a_twin_next_to_its_original(tmp_path, monkeypatch):
     z = next(b for b in v["rangliste"] if b["id"] == "test-zwilling")
     assert z["gruppe"] == "zwilling" and z["ist"]["trades"] == 2 and z["aufstieg"]["status"] == "sammelt"
     assert z["konto"].startswith("Schatten") and z["aufstieg"]["original"] == org
+    e["konto"] = "Account 7"                                   # ein Zwilling mit echtem Demokonto steht dort beim Namen
+    z = [b for b in vg.vergleich(datetime(2026, 11, 7, 8, 0, tzinfo=timezone.utc))["rangliste"] if b["id"] == "test-zwilling"]
+    assert len(z) == 1 and z[0]["konto"] == "Account 7"
     assert "test-zwilling" not in v["kombi"]["mitglieder"]

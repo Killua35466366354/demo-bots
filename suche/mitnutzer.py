@@ -9,7 +9,8 @@ UTC, Konto nach dem Namen aus journal/konten.json), Bollinger Krypto umgedreht a
 ebenso nach dem Namen), der Tag nach einem VIX-Sprung auf Account 5 (Kirons Wunsch vom 20.11.2026 12:26 UTC "baue
 danach aber weiter aus", ebenso nach dem Namen), Williams %R auf US500 und US100 auf Account 7 (derselbe Wunsch, ebenso
 nach dem Namen), der 4-Std.-Ausbruch auf Bitcoin und Ether auf Account 5 (derselbe Wunsch, ebenso nach dem Namen),
-das Bündel aus 9 Bots auf "Vortag USDJPY" (Kirons Wahl vom 20.11.2026 16:20 UTC, ebenso nach dem Namen).
+das Bündel aus 9 Bots auf "Vortag USDJPY" (Kirons Wahl vom 20.11.2026 16:20 UTC, ebenso nach dem Namen), der Zwilling
+des Gold 4-Std.-Ausbruchs mit vier Startzeiten auf Account 7 (Kirons Wahl vom 22.12.2026 02:43 UTC, ebenso nach dem Namen).
 Ihr Konto steht als feste Konstante in ihrem Code,
 nicht in der Zuordnung, denn dort stehen nur Bots unter der Prüfung nach 15/40 Trades (suche/VORAB_wechsel.yaml).
 Account 1 steht deshalb in journal/konten.json weiter unter "frei". Das soll auch so bleiben: "frei" schützt das Konto
@@ -65,7 +66,7 @@ def bots() -> list[dict]:
 
     Ein Fehler beim Lesen eines Bots wird nicht geschluckt: Wer die Liste braucht, muss wissen, dass sie unvollständig
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
-    from gold import ausbruch4h_bot, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
+    from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import buendel_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot
     from suche import spaetmelder_bot, vix_sprung_bot, welt4h_bot, williams_bot
 
@@ -79,6 +80,9 @@ def bots() -> list[dict]:
                 "neu": True, "quelle": "gold/zonen_bot.py"})
     out.append({"bot": ausbruch4h_bot.BOT_ID, "konto": ausbruch4h_bot.KONTO,
                 "konto_name": ausbruch4h_bot.KONTO_NAME, "neu": True, "quelle": "gold/ausbruch4h_bot.py"})
+    # Sein Zwilling mit vier Startzeiten auf "Account 7" neben den Index-Bots Welt-Ausbruch und Williams (kein Gold dort)
+    out.append({"bot": ausbruch4h_vier.BOT_ID, "konto": ausbruch4h_vier.KONTO,
+                "konto_name": ausbruch4h_vier.KONTO_NAME, "neu": True, "quelle": "gold/ausbruch4h_vier.py"})
     out.append({"bot": welt4h_bot.BOT_ID, "konto": welt4h_bot.KONTO, "konto_name": welt4h_bot.KONTO_NAME,
                 "neu": True, "quelle": "suche/welt4h_bot.py"})
     out.append({"bot": krypto_bollinger_bot.BOT_ID, "konto": krypto_bollinger_bot.KONTO,

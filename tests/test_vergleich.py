@@ -78,11 +78,23 @@ def test_report_ranks_live_bots_and_kombi_only_holds_kept_strategies():
     assert "| # | Strategie |" in vg.text(v) and v["tag"] == "2026-11-07"
 
 
+def _echtgeld_staende(v: dict) -> list[dict]:
+    """Alle Stände, bei denen "reif" den Schritt zu echtem Geld meint. Ein Zwilling ist "reif", wenn er sein Original auf
+    Demo ersetzen darf (suche/VORAB_zwilling.yaml). Er steigt nie auf und hat darum nie eine Zeile zum Glück."""
+    zwl = [b["aufstieg"] for b in v["rangliste"] if b["gruppe"] == "zwilling" and b.get("aufstieg")]
+    assert not any("glueck" in a for a in zwl)
+    return ([b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b.get("gruppe") != "zwilling"]
+            + [v["kombi"]["aufstieg"], v["gruppe"]["aufstieg"]])
+
+
 def test_wunsch_bots_stehen_in_eigener_gruppe_und_nie_in_rangliste_oder_kombi():
     from suche import mitnutzer as mn
     v = vg.vergleich(datetime(2026, 11, 11, 8, 0, tzinfo=timezone.utc))
     w = {b["id"]: b for b in v["wunsch"]}
-    assert set(w) == {b["bot"] for b in mn.aktive()} and v["wunsch_fehler"] is None
+    from suche import zwilling as zw
+    zwillinge = set(zw.eintraege())             # sie stehen mit ihrem eigenen Stand in der Rangliste, nie doppelt
+    assert set(w) == {b["bot"] for b in mn.aktive()} - zwillinge and v["wunsch_fehler"] is None
+    assert zwillinge <= {b["id"] for b in v["rangliste"] if b["gruppe"] == "zwilling"}
     assert {"pine-k5", "scalp-us100", "scalp-de40", "scalp-j225", "gold-staffel", "gold-grossbox"} <= set(w)
     assert "pine-tp3" not in w                  # seit 22.11.2026 abgeschaltet (Kirons Wort), zählt nur noch in der Gruppe
     assert not set(w) & {b["id"] for b in v["rangliste"]}
@@ -447,8 +459,7 @@ def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
     monkeypatch.setattr(vg, "regel_beweis", lambda: None)          # ohne ihr Siegel gilt weiter die Glücks-Zeile
     v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
     assert v["regel_glueck"] == "festgelegt" and v["regel_beweis"] == "Prüfsumme fehlt"
-    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
-                                                                                          v["gruppe"]["aufstieg"]]:
+    for a in _echtgeld_staende(v):
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
     gl = v["gruppe"]["aufstieg"].get("glueck")
@@ -505,8 +516,7 @@ def test_beweiszeile_ersetzt_die_gluecks_zeile_und_nimmt_die_huerde_die_gilt(mon
     monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
     assert v["regel_beweis"] == "festgelegt"
-    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
-                                                                                          v["gruppe"]["aufstieg"]]:
+    for a in _echtgeld_staende(v):
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
     g, gl = v["gruppe"], v["gruppe"]["aufstieg"]["glueck"]
     assert [d["id"] for d in g["streng"]["draussen"]] == ["pine-tp3"]

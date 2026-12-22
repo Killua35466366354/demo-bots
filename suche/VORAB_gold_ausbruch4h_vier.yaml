@@ -1,0 +1,145 @@
+# Zwilling "Gold 4-Std.-Ausbruch, vier Startzeiten": dieselbe Regel wie der Bot gold-ausbruch4h, viermal nebeneinander mit
+# verschobenen 4-Std.-Kerzen, live auf einem Capital.com-DEMOKONTO. Nie echtes Geld. Festgelegt, BEVOR der Zwilling einen
+# Trade hatte (Prüfsumme im Protokoll). Code: gold/ausbruch4h_vier.py. Zählung und Urteil: suche/VORAB_zwilling.yaml.
+#
+# Kirons Wahl vom 22.12.2026 02:38 UTC auf der Karte "Den Gold-Bot (4-Stunden-Ausbruch) unverändert lassen?":
+# "Zweiten Bot daneben testen". Das Original gold-ausbruch4h bleibt unverändert.
+# Kirons Wahl vom 22.12.2026 02:43 UTC auf der Karte "Darf der zweite Gold-Bot auf einem geteilten Demokonto handeln?":
+# "Ja, Account 7 teilen".
+#
+# Ehrlich vorab:
+# - Die Regel ist raster_gold aus suche/VORAB_angehensweisen.yaml, unverändert. Sie hat ihren Test bestanden
+#   (suche/ergebnis_angehensweisen.md): 01/2024 bis 10/2026 631 Stücke, Gewinnfaktor 2,15, Hälften 1,81 und 2,60, 2026
+#   allein 2,49. Vor 2024 verlor sie (Gewinnfaktor 0,86).
+# - Sie brachte im Rückblick NICHT mehr Geld als das Original. Bei 10 Euro Risiko 211 Euro statt 232 Euro in 34 Monaten,
+#   der größte Rückgang war 12 statt 16 Euro. Der erhoffte Vorteil ist Ruhe, nicht mehr Gewinn: Das Ergebnis hängt nicht
+#   mehr an einer einzigen Uhrzeit.
+# - Um das Original zu ersetzen, braucht der Zwilling im selben Zeitraum mehr R als das Original. Nach dem Rückblick ist
+#   das eher unwahrscheinlich. Verfehlt er es, endet er, und das ist dann das ehrliche Ergebnis.
+# - Er ist der siebte laufende Bot auf Gold und handelt fast dieselben Bewegungen wie sein Original. In einer schlechten
+#   Gold-Woche verlieren beide zusammen, also bis zu 10 Euro statt 5 Euro je Ausbruch, alles Spielgeld.
+# - Wie die Trades je Runde (unten) im Rückblick abgeschnitten hätten, wurde absichtlich nicht gerechnet. Gezählt wurden
+#   nur Zahl, Größe und Dauer der Runden, ohne Ergebnis.
+
+format: 1
+gold_ausbruch4h_vier:
+  bot: gold-ausbruch4h-vier
+  original: gold-ausbruch4h
+  markt: Gold (Capital.com GOLD), Lauf alle 15 Minuten im Workflow demo-bots.yml, direkt nach dem Original
+
+  regel: >-
+    Die Regel des Originals (suche/VORAB_gold_ausbruch4h_bot.yaml, Abschnitt regel), viermal nebeneinander. Die
+    4-Std.-Kerzen beginnen um 18, 19, 20 und 21 Uhr New York und dann alle vier Stunden. Jede Startzeit handelt für sich
+    höchstens ein Stück gleichzeitig. Der Tagestrend (Handelstag bis 17:00 New York, EMA 50), die Sperren und alle Zahlen
+    sind für alle vier dieselben wie beim Original. Dazu gilt wie im Test: Die Signalkerze braucht mindestens zwei
+    Stunden mit Kursen.
+  startzeiten_versatz_min: [0, 60, 120, 180]        # Minuten nach 18 Uhr New York
+  signalkerze_min_stunden: 2
+
+  konto:
+    name: Account 7
+    geteilt_mit: [welt-ausbruch4h, williams-us]
+    ausnahme: >-
+      suche/VORAB_zwilling.yaml sagt im Abschnitt konto, ein Zwilling nimmt nie ein Konto, das ein anderer Bot hat. Für
+      diesen einen Zwilling und dieses eine Konto ersetzt Kirons Ja vom 22.12.2026 02:43 UTC diesen Satz. Alles andere in
+      VORAB_zwilling gilt unverändert, auch dass er nie ein neues Konto bekommt. Für jeden anderen Zwilling gilt der Satz
+      weiter.
+    warum_es_geht: >-
+      Auf Account 7 handelt kein anderer Bot Gold (Welt-Ausbruch handelt DAX, FTSE und Nikkei, Williams US500 und US100).
+      Jeder Bot kennt seine Positionen an der Deal-ID und fasst fremde nie an.
+    kein_hedging: >-
+      Das Konto hält keine Gegenpositionen. Ist ein Stück der Gegenrichtung offen, öffnet der Zwilling kein neues. Im
+      Rückblick kam das bei 631 Stücken nie vor. Die Einstellung des Kontos wird nicht geändert.
+
+  groesse:
+    risiko_eur: 1.25                     # je Stück ein Viertel des Originals
+    risiko_runde_eur: 5.0                # so viel riskiert eine Runde höchstens, und nie mehr liegt gleichzeitig offen
+    max_unzen: 0.25
+    margin_anteil: 0.2
+    runden: >-
+      Auf die Schrittweite des Brokers abgerundet, mindestens die kleinste Größe (bei Gold 0,01 Unzen). Bei weitem Stop
+      ist die kleinste Größe schon mehr als ein Viertel. Erlaubt ist je Stück höchstens das doppelte Risiko, sonst gibt
+      es kein Stück. Darum können Stücke 0,63 bis 2,50 Euro riskieren, und gezählt wird in R, nicht in Euro.
+    grenze_je_runde: >-
+      Würde ein neues Stück das Risiko seiner Runde oder aller offenen Stücke zusammen über risiko_runde_eur heben, gibt
+      es dieses Stück nicht. Gemessen wird vom Einstieg bis zum Stop. Eine Kurslücke kann mehr kosten, wie beim Original.
+    im_rueckblick: >-
+      Nur mit den Stops und Zeiten des Rückblicks gezählt, ohne Ergebnis, je nach Eurokurs (1,17 oder 1,08 Dollar). 47
+      bis 76 von 631 Stücken wären aufgerundet worden, fast alle 2026 (46 bis 63 von 160), weil die Stops mit dem Goldpreis
+      weiter wurden. 3 Stücke wären wegen eines zu weiten Stops ausgefallen und 7 bis 16 wegen der Grenze je Runde. Der
+      Zwilling handelt also etwas weniger Stücke als der Test.
+
+  zaehlung:
+    trade: >-
+      Eine Runde zählt als ein Trade. Sie beginnt mit dem ersten Stück und nimmt jedes weitere auf, solange eines offen
+      ist, aber jede Startzeit höchstens einmal. Sonst beginnt eine neue Runde. Eine Runde riskiert nie mehr als ein Trade
+      des Originals, und vier Stücke auf dieselbe Bewegung zählen nicht als vier Beweise.
+    r: >-
+      Summe der R ihrer Stücke geteilt durch vier, also in Einheiten des vollen Einsatzes. Auch eine Runde mit einem
+      Stück wird durch vier geteilt, denn mehr Geld war nicht im Spiel.
+    ergebnis_je_stueck: Wie beim Original (Füllkurs bis Ausstieg durch Stop-Abstand, minus Übernachtgebühr).
+    erwartet: >-
+      Im Rückblick 200 Runden aus 631 Stücken, 1,37 je Woche (das Original 1,05 Trades je Woche). 114 Runden hatten vier
+      Stücke, 24 nur eines. Mit den Grenzen aus groesse wären es 198 Runden. Eine Runde dauerte im Median 19 Stunden, höchstens 91.
+    ab: start_utc im Eintrag in suche/zwillinge.yaml, nach dem Siegel dieser Datei
+
+  urteil:
+    regel: suche/VORAB_zwilling.yaml, gerechnet von suche/zwilling.py, hier nur strenger
+    frueh_ende: Ab 15 Runden Gewinnfaktor unter 0,6, dann öffnet er nichts Neues mehr.
+    ersatz_nach_runden: 40
+    ersatz: >-
+      Nach den ersten 40 Runden muss alles zugleich gelten. Je Runde Gewinnfaktor mindestens 1,2 und mindestens der des
+      Originals im selben Zeitraum, neuere Hälfte mindestens 1,0, Summe R höher als die des Originals. Strenger als
+      VORAB_zwilling kommt dazu: Auch je einzelnem Stück gerechnet Gewinnfaktor mindestens 1,2 und mindestens der des
+      Originals und neuere Hälfte mindestens 1,0, weil sich Gewinne und Verluste in einer Runde verrechnen und den
+      Gewinnfaktor je Runde schönen können.
+    dann: Karte an Kiron. Ersetzt wird nur über einen PR, den Kiron merged. Verfehlt er es, endet der Zwilling.
+    dauer: >-
+      40 Runden dauern bei 1,37 je Woche etwa 29 Wochen, also etwas länger als die Frist von 6 Monaten. Nach der Frist
+      gibt es den Bericht an Kiron, und der Zwilling zählt weiter.
+    pause_r: -25.0                       # Summe der Runden seit Start. Zurück nur mit Kirons Entscheidung.
+    eine_woche: 7 Tage ab Start keine Regeländerung und keine Abschaltung (suche/VORAB_eine_woche.yaml).
+    echtes_geld: Nie. Er zählt auch nicht in Kombi, Gruppe oder Bündeln mit.
+
+  ausfuehrung:
+    wie_original: >-
+      Kerzen, Frist, Order, Ausstieg nach 4 fertigen 4-Std.-Kerzen der eigenen Startzeit, Haltezeit von 14 Tagen und das
+      Lesen des Stops aus der Kontoaktivität wie in suche/VORAB_gold_ausbruch4h_bot.yaml, Abschnitt ausfuehrung.
+    schluss_zum_markt: >-
+      Gebucht wird nur ein belegter Schluss (suche/schluss.py). Sonst bucht der Bot nichts und schließt im nächsten Lauf
+      wieder oder liest den Kurs aus der Kontoaktivität.
+    anmeldung: >-
+      Der Zwilling läuft mit der Anmeldung des Originals, nachdem dessen Journal geschrieben ist. Ein Fehler des
+      Zwillings, auch ein roter Test, ändert Lauf und Ergebnis des Originals nicht. Ein Fehler bei einer Startzeit hält
+      die drei anderen nicht auf, und der Lauf meldet ihn als gescheiterten Schritt.
+
+  gegenprobe: >-
+    Vor dem Siegel mit den Kursen des Tests gerechnet (python -m suche.gold_ausbruch4h_vier_gegenprobe, Stundenkerzen aus
+    den 5-Minuten-Kerzen des Tests, 400 Tage Vorlauf, Kurs beim Einstieg wie im Test). Sie prüft nur die Umsetzung, sie
+    rechnet kein neues Ergebnis. Von 01/2024 bis 10/2026 erlaubt der Test auf den vier Startzeiten 825 Einstiege, der Bot
+    dieselben 825 mit derselben Richtung. Der Stop-Abstand weicht um 0,0000 USD ab. Alle 631 Trades des Tests findet der
+    Bot. 607 endeten nach Zeit, und bei allen ist der Ausstieg zur selben Zeit fällig. 20 endeten am Stop und 4 am letzten
+    Kurs des Tests (30.10.2026).
+
+  abweichungen_vom_test:
+    - >-
+      Später Einstieg und Ausstieg: Der Test handelt zur Eröffnung der ersten Kerze nach dem Signal, der Bot 1 bis 4
+      Minuten später, im Ausnahmefall bis zu 25 Minuten. Das Journal schreibt je Stück, wie spät er war.
+    - >-
+      Andere Kurse: Der Test rechnete mit Kerzen von HistData, der Bot mit Stundenkerzen von Capital.com. Ein knapper
+      Ausbruch kann fehlen oder dazukommen. Spread, Füllung am Stop und Übernachtgebühr weichen ab wie beim Original.
+    - >-
+      Kleine Stücke werden auf 0,01 Unzen gerundet, und einzelne fallen wegen der Grenzen aus (siehe groesse). Der Test
+      rechnete ohne Rundung und ohne diese Grenzen.
+    - Fällt ein Lauf in der ganzen Frist aus, verfällt das Signal. Im Test gibt es das nicht.
+    - Bei einem offenen Stück der Gegenrichtung lässt der Bot das neue aus. Im Test kam der Fall nicht vor.
+
+  sperren:
+    - >-
+      Ohne passende Prüfsumme dieser Datei im Protokoll öffnet der Bot nichts. Dasselbe gilt für
+      suche/VORAB_gold_matrix.yaml, suche/VORAB_gold_matrix_finalisten.yaml und suche/VORAB_zwilling.yaml.
+    - Liegt eine Gold-Position auf dem Konto, die nicht von ihm ist, öffnet er nichts Neues.
+    - Vergibt journal/konten.json das Konto an einen anderen Gold-Bot, öffnet er nichts Neues.
+    - Nie auf dem Hauptkonto des Gold-Bots.
+    - Er steht nie in der Zuordnung von journal/konten.json, nur in suche/mitnutzer.py und suche/zwillinge.yaml.
+    - Er schreibt nur journal/gold-ausbruch4h-vier/ und journal/gold-ausbruch4h-vier.json.

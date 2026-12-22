@@ -11,4 +11,7 @@
 - Höchstens ein Trade. Jede 4-Std.-Kerze bekommt höchstens eine Order, eine gescheiterte Order wird nie wiederholt.
 - Startzeit der Kerzen (22.12.2026, `suche/ergebnis_angehensweisen.md`): Die Regel hätte 2024 bis 2026 auch mit Kerzen ab
   19, 20 und 21 Uhr New York verdient (Gewinnfaktor 1,91 bis 2,30). Vor 2024 verlor sie mit allen vier zusammen (0,86).
-  Vier Startzeiten nebeneinander bringen im Rückblick nicht mehr als die heutige.
+  Vier Startzeiten nebeneinander bringen im Rückblick nicht mehr als die heutige. Kiron lässt sie seit Dezember 2026 als
+  Zwilling daneben laufen ([gold-ausbruch4h-vier](gold-ausbruch4h-vier.md)).
+- Der Zwilling läuft mit der Anmeldung dieses Bots (`--zwilling-danach`), nachdem das Journal geschrieben ist. Ohne den
+  Schalter läuft der Bot wie bisher.

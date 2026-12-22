@@ -1,0 +1,61 @@
+# Schatten-Labor: Eine Fassung wird erst Kandidat, wenn sie auch einen geeichten Glücksvergleich besteht.
+#
+# Diese Datei macht suche/VORAB_schatten.yaml nur strenger. Jede Hürde dort gilt weiter, auch der alte Vergleich mit
+# zufälligem Vorzeichen und seine Saaten. Eine Fassung kann durch diese Datei nur ihre Karte verlieren, keine besteht dadurch
+# neu. Frühzeichen und schwach ändern sich nicht. Kein Bot ändert sich.
+#
+# Warum: Der alte Vergleich tauscht bei jedem Trade zufällig das Vorzeichen. Er hält mehrere Märkte am selben Tag für
+# unabhängig, und Fassungen mit vielen kleinen Gewinnen und seltenen großen Verlusten sehen gut aus, solange die Verluste
+# fehlen. In erfundenen Welten ohne Vorteil erwartet man bei 100 Trades über alle 53 Fassungen etwa 1,16 Glückstreffer statt
+# höchstens 0,05 (Befund des Bot-Rats vom 22.12.2026, Vorschlag VK-28 des Verbesserungs-Komitees, nachgerechnet vom
+# Schatten-Labor, Projektordner verbesserung/vk28/ERGEBNIS.md). Mit dem geeichten Vergleich sind es 0,05, wenn die Zukunft der
+# Vergangenheit gleicht. Geeicht an der einen Hälfte der alten Trades und geprüft an der anderen sind es 0,64, davon 0,47 aus
+# vier Geduld-Fassungen. Für diese vier trägt also auch das geeichte Maß nicht. Sie bekommen über diesen Weg keine Karte.
+#
+# Festgelegt am 22.12.2026. Bis dahin war keine einzige Vorwärts-Kerze gezählt, es gab also kein Ergebnis, nach dem sich diese
+# Datei hätte richten können.
+
+format: 1
+schatten_eichung:
+  gilt_fuer: suche/VORAB_schatten.yaml und suche/VORAB_schatten_modell_breit.yaml, alle 53 Fassungen
+  alte_trades: >-
+    Alle Trades der Fassung aus ihrem eigenen Rückblick (suche/ergebnis_<runde>_trades.csv.gz, Spalte R mit einfachen
+    Kosten). Die Dateien beginnen im Januar 2024 und enden im Oktober 2026. Passt eine Prüfsumme nicht, wird nicht gezählt.
+  pruefsummen:
+    rueckblick: d1d3d689798ab3a1b5715f5aeb87ab943fcb74871b375a5eef9704c6a9b97f5e
+    youtube_runde: f9cd12f57c7a2e344c196adaae22b9a9b8d73c301a156a9a180e435ac9389a6a
+    youtube_runde2: b3f4929f072e494885d48eb019a0f65de36116a08f6213c1cc73071b644d3301
+    notizen_runde: e1a635697db6d6752e6a12409658173603a7e1177d7a56b2e692047e4ee83741
+    grosse_runde: cd1a0fb737b14b59da247e9c05b557e7903d090deb832c2db7ff1cd7443ede63
+    grosse_runde2: 9c058468b366c5fafbac557592ab023e6a1a8d264d073c9302c93111afa8ff2a
+    trade_notizen: ddb134cba554f4558c13b82ee028b34fd4ad01f6d9b375e82a7b5e25ffb6526c
+  welten_ohne_vorteil: >-
+    Die alten Trades werden um ihr Mittel verschoben, so dass der Vorteil 0 ist. Gezogen werden ganze Tage (UTC-Tag des
+    Einstiegs) mit Zurücklegen, bis so viele Trades zusammen sind, wie die Fassung vorwärts hat. Tage ohne Trade werden nie
+    gezogen.
+  p: >-
+    Anteil der Welten, deren Summe R mindestens so groß ist wie die Summe R der Vorwärts-Trades (eins mehr im Zähler und im
+    Nenner)
+  welten: 40000
+  saat: 20261222                 # plus Nummer der Fassung, gezählt wie in suche/schatten.py
+  ab_trades: 100                 # Vorwärts-Trades. Darunter p = 1, denn vorher kann keine Fassung Kandidat werden
+  ab_alten_trades: 30            # darunter p = 1, die Form ist dann nicht bekannt
+  holm_alpha: 0.05               # Holm über alle 53 Fassungen
+  kandidat: >-
+    Nur, wer alle Hürden aus suche/VORAB_schatten.yaml mit Holm nach dem alten p und dazu Holm nach diesem p besteht und nicht
+    unter seltene_grosse_verluste fällt
+  seltene_grosse_verluste:
+    schiefe_unter: -3.0          # Schiefe der alten Trades
+    fassungen: [geduld_us_fern, geduld_us_stufen, geduld_us_ziel, vix_sprung_geduld]
+    verlust_ab_r: 0.5            # so ein Verlust ist hier viele mittlere Gewinne groß (0,02 bis 0,08 R)
+    folge: >-
+      Keine Kandidat-Karte über diesen Weg. Die Fassungen werden weiter gezählt und bleiben in Holm. Der Bericht nennt je
+      Fassung, wie viele Verluste ab dieser Größe nach dem Rückblick zu erwarten waren und wie viele kamen.
+  neue_stufe:
+    glueck_moeglich: >-
+      Alle alten Hürden bestanden, den geeichten Vergleich nicht oder nicht anwendbar. Steht im Bericht, ohne Karte.
+  preis: >-
+    Ein kleiner echter Vorteil (ein Zehntel der Streuung je Trade) kommt bei 100 Trades nur in 2 bis 3 von 100 Fällen durch,
+    bei 500 Trades in etwa 12 von 100. Das Labor findet also nur deutliche Vorteile.
+  rechnung: suche/beweiskraft.py (p_geeicht)
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Rechnung bekommt eine neue Datei.

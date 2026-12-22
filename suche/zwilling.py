@@ -62,7 +62,8 @@ def fehler(zid: str, e: dict, rg: dict, *, bots: set, mess: set, zuordnung: dict
     bots: IDs aller Bots mit Lauf (ohne Zwillinge), mess: Mess-Bots, zuordnung: journal/konten.json zuordnung,
     alle: die ganze Liste (für einen Zwilling je Original und einen neuen je Woche), belegung: Kontoname -> alle Bots
     auf diesem Konto (belegung() unten). Steht im Eintrag ein Kontoname, darf dort kein anderer Bot handeln, außer er
-    steht unter geteilt_mit und Kirons Ja zu genau diesem Konto unter geteilt_ja."""
+    steht unter geteilt_mit und Kirons Ja zu genau diesem Konto unter geteilt_ja. Kam ein Bot erst danach auf das Konto,
+    steht er unter spaeter_dazu mit der Zeit von Kirons Ja zu ihm, und die liegt nach geteilt_ja."""
     from suche.runde1 import journal_lines, last_value
     from suche.runde3 import sha256_text
     out = [f"Feld {f} fehlt" for f in FELDER if e.get(f) in (None, "")]
@@ -99,6 +100,11 @@ def fehler(zid: str, e: dict, rg: dict, *, bots: set, mess: set, zuordnung: dict
         andere = [b for b, k in zuordnung.items() if str(k) == str(e["konto"]) and b != zid]
         andere += [b for b in (belegung or {}).get(str(e["konto"]), []) if b != zid]
         erlaubt = set(e.get("geteilt_mit") or []) if e.get("geteilt_ja") else set()
+        ja = _ts(e.get("geteilt_ja"))
+        for b, wann in (e.get("spaeter_dazu") or {}).items():
+            t = _ts(wann)
+            if ja is not None and t is not None and t > ja:
+                erlaubt.add(b)
         fremd = [b for b in andere if b not in erlaubt]
         if fremd:
             out.append(f"Konto {e['konto']} gehört schon {', '.join(fremd)}")

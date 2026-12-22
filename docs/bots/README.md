@@ -4,7 +4,7 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 22.12.2026). Es handeln 24 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`) und drei, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
+Gruppen (Stand 22.12.2026). Es handeln 25 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`) und drei, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
 `v1-wachsend`). Ein weiterer steht im Standby. Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
@@ -47,6 +47,9 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 - **Seit Dezember 2026:** `spaetmelder-short`, Short nach Spätmeldung auf Account 1 (Test H2 im Repo portfolio-manager
   bestanden, aber knapp, unter 100 Fälle). Er verkauft eine Aktie nach einer NT 10-Q oder NT 10-K und kauft US500 im
   gleichen Dollarwert, 60 Handelstage lang (Kirons Wahl "Ja, Demo-Bot bauen"). Erster Bot mit Aktien.
+  Dazu `tokio-usdjpy`, der erste Ausbruch aus der Tokio-Spanne auf Dollar/Yen, Account 7. Die Regel ist aus einem
+  öffentlichen Konto abgelesen und danach verbessert, der Test ist bestanden, 2026 aber schwach (Kirons Wahl vom
+  22.12.2026 "Auf Demo testen"). Er zählt nicht in der festen Gruppe.
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge

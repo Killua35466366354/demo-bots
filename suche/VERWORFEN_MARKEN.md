@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 279 Einträgen in `suche/VERWORFEN.md` lassen sich 100 mit Trades und Gewinnfaktor einordnen. 67 davon sind klar
-schlecht, 28 hatten zu wenig Daten für ein sicheres Nein.
+Von 292 Einträgen in `suche/VERWORFEN.md` lassen sich 108 mit Trades und Gewinnfaktor einordnen. 73 davon sind klar
+schlecht, 30 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 28 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(33), Tests in Prozent (14) und Einträge ohne beide Zahlen (132) bekommen keine Marke. Diese Datei baut
+(36), Tests in Prozent (14) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -19,6 +19,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Eintrag | Trades | Gewinnfaktor |
 |---|---|---|
 | Bitcoin short nach einem Schocktag | 6 | 4,16 |
+| Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
@@ -32,6 +33,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | 4-Std.-Ausbruch mit Ziel 1 R | 393 | 1,30 |
 | Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |
 | Dark-Pool-Käufe (DIX) | 133 | 1,29 |
+| Coinbase-Aufschlag über 1,5 Streuungen kaufen | 217 | 1,28 |
 | Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
 | Schwung nach der Fed | 89 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
@@ -74,10 +76,12 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | NR7-Ausbruch | 1.018 | 0,97 |
 | Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
 | Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
+| KI liest Charts mit bloßem Auge, jede Antwort | 577 | 0,96 |
 | Spiegel: Tagestrend, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 6.209 | 0,95 |
 | Turnaround Tuesday mit Stufen-Stop 0,5 ATR | 188 | 0,94 |
 | Zins-Schwung USD/JPY | 246 | 0,94 |
 | Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
+| Bündel aus allem, was im Rückblick ab 1,15 lag | 2.285 | 0,94 |
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
 | Supertrend 4 Std. | 379 | 0,91 |
@@ -85,6 +89,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
+| KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
@@ -110,8 +115,10 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |
 | CME-Lücke bei Bitcoin | 160 | 0,77 |
+| Angst-Aufschlag: nur den VIX-CFD nach der Terminkurve handeln | 101 | 0,77 |
 | Runde Marken bei Devisen | 182 | 0,76 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, 4 Std. | 2.772 | 0,76 |
+| KI liest Charts mit bloßem Auge, nur sichere Antworten | 254 | 0,76 |
 | Verfallstag-Morgen in New York | 134 | 0,75 |
 | Fahne nach steilem Mast, 4 Std. | 162 | 0,74 |
 | Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |
@@ -126,5 +133,6 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell Devisen | 1.158 | 0,57 |
 | Schwung nach US-Zahlen, mit richtiger Uhr nachgerechnet | 585 | 0,57 |
 | Gold-Zonen (B_alle) auf GBP/JPY | 218 | 0,56 |
+| Angst-Aufschlag: VIX nach der Terminkurve handeln, mit Gegengewicht im US500 | 101 | 0,44 |
 | Gold/Silber-Paar alle 4 Stunden | 45 | 0,42 |
 | Turtle Soup umgedreht (gespiegelt) | 12.445 | 0,19 |

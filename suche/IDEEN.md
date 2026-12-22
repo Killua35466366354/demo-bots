@@ -454,3 +454,23 @@ Startzeiten bringen nicht mehr als eine. Derselbe Versuch auf DAX, FTSE und Nikk
 je Bot, Budget je Wette (Sharpe 3,29 statt 2,87, p 0,07), eine gelernte Zweitmeinung (lässt 143 R Gewinn aus), US-Indizes
 nach Anleihe-Auktionen (1,36, 2026 0,89), Währungen nach Schwung (0,65) und nach Spekulanten-Positionen (0,81). Nicht mit
 anderen Grenzen, anderem Rückblick, nur Käufen, einzelnen Märkten oder anderen Laufzeiten auf denselben Kursen nachbessern.
+
+**Runde Bündel-Schwarm (22.12.2026, Kirons Idee "Bündel aus Strategien mit 1,15 oder 1,2"):** Zwei Bündel aus 31 Ideen auf
+22 Märkten, Ergebnis `suche/ergebnis_buendel_schwarm.md`, keines bestanden. Alles, was im Rückblick ab 1,15 lag, kam 2024 bis
+2026 auf 0,94 je Trade. Nach geschrumpfter Stärke gewichtet waren es 1,15 je Trade und 2,31 je Monat, aber p 0,105 gegen
+Zufall. Bündeln hebt den Gewinnfaktor je Monat nur, wenn die Teile einen echten Vorteil haben. Vor Kosten lagen alle Trades
+bis 2023 zusammen bei null. In alten und neuen Jahren gut war nur Williams %R, knapp dahinter der Tag nach einem VIX-Sprung.
+Ein Einsatz, der mit dem Abstand zur Rückgangsgrenze sinkt, war auf echten Trade-Folgen in 8 von 8 Vergleichen schlechter
+als ein fester kleiner Einsatz.
+
+**Angst-Aufschlag beim VIX (22.12.2026, zweite Runde Bündel-Schwarm):** VIX-CFD verkaufen, wenn die Terminkontrakte teurer sind
+als der VIX, und kaufen, wenn sie billiger sind (Simon und Campasano 2014, Karte gr-indizes-24). Ergebnis
+`suche/ergebnis_angst_aufschlag.md`, 0 von 2 bestanden. Seit 2024 Gewinnfaktor 0,77, mit Gegengewicht im US500 0,44, ohne jede
+Kosten 1,02 und 0,74. Der Spread kostet rund 0,8 % je Trade, die Prämie bringt in fünf Tagen weniger. Nicht mit anderer Schwelle
+oder Haltezeit neu rechnen.
+
+**Coinbase-Aufschlag (22.12.2026, Bot-Rat, Familien 4 und 6 der neuen Bot-Familien):** Bitcoin und Ether für 24 Stunden kaufen, wenn
+US-Käufer auf Coinbase deutlich mehr zahlen als der Rest der Welt auf Binance. Ergebnis `suche/ergebnis_coinbase_aufschlag.md`,
+0 von 2 bestanden. Die starke Fassung hatte Gewinnfaktor 1,96, aber nur 93 Trades und p 0,029, rund 42 € in 34 Monaten mit 5 €
+je Trade. Ein Beweis bräuchte gut sechs Jahre. Die Finanzierungsrate bekam keine neue Fassung. Nicht mit anderer Schwelle oder
+Haltezeit neu rechnen.

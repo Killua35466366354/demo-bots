@@ -127,6 +127,14 @@ def test_die_eroeffnung_gilt_nie_als_schluss():
     assert schluss.schluss_zeile([az("", "USER", 4050.0), az("09:00:00", "USER", None)], AUF, 4000.0) is None
 
 
+def test_ein_nachgezogener_stop_gilt_nie_als_schluss():
+    """Der Bot schiebt den Stop, das steht als USER mit einem Kurs in der Aktivität. Schließt die Position danach und der
+    Broker zeigt den Schluss noch nicht, darf dieser Kurs nicht gebucht werden."""
+    from gold.bot.runner import close_activity
+    zeilen = [az("07:02:58.500", "USER", 4000.0, "POSITION_OPENED"), az("09:00:00", "USER", 4012.0, "STOP_LIMIT_AMENDED")]
+    assert schluss.schluss_zeile(zeilen, AUF, 4000.0) is None and close_activity(zeilen, AUF) is None
+
+
 def test_ein_eindeutiger_schluss_geht_vor():
     zeilen = [az("09:00:00", "SL", 3960.0), az("09:00:05", "USER", 3970.0), az("07:02:00", "USER", 4000.0)]
     assert schluss.schluss_zeile(zeilen, AUF, 4000.0)["source"] == "SL"

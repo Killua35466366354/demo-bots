@@ -30,6 +30,10 @@ Repo. Dieses Modul liest nur Dateien (journal/, suche/*.yaml), spricht mit keine
 8. Beweis-Zeile nach suche/VORAB_beweiszeile.yaml (VK-05, nur wenn versiegelt): ersetzt den Text aus Punkt 7. Sie zählt
    auch das ständige Nachsehen, nennt die Chance eines Bots mit kleinem Vorteil und rechnet mit der Hürde, die wirklich
    gilt (Gruppe 1,4, wenn ein Mitglied herausgefallen ist). Nur Anzeige.
+9. Feste Prüftage nach suche/VORAB_prueftage.yaml (Kirons Wahl vom 22.12.2026 "Feste Tage, Gruppe bis 10.03.", nur wenn
+   versiegelt): Die Hürden zählen nur noch nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61. Reif ist nur, wer
+   den letzten Prüftag bestanden hat und die Hürden auch heute hält. Ist die Gruppe am 10.03.2027 nicht reif, endet sie als
+   Weg zu echtem Geld.
 
     python -m suche.vergleich                # Text
     python -m suche.vergleich --schreiben    # dazu journal/vergleich.json und journal/vergleich.md
@@ -67,6 +71,8 @@ VORAB_GLUECK = ROOT / "suche" / "VORAB_gluecksrechnung.yaml"
 KEY_GLUECK = "VORAB_gluecksrechnung sha256 "
 VORAB_BEWEIS = ROOT / "suche" / "VORAB_beweiszeile.yaml"
 KEY_BEWEIS = "VORAB_beweiszeile sha256 "
+VORAB_PRUEFTAGE = ROOT / "suche" / "VORAB_prueftage.yaml"
+KEY_PRUEFTAGE = "VORAB_prueftage sha256 "
 AUSWAHL = ROOT / "suche" / "auswahl.yaml"
 WOCHEN_BEWERTUNG = (pd.Timestamp("2026-10-30") - pd.Timestamp("2025-01-01")).days / 7   # Fenster der Bewertung
 EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
@@ -119,6 +125,12 @@ def regel_glueck() -> dict | None:
 def regel_beweis() -> dict | None:
     """Die Beweis-Zeile für jede reif-Karte (VORAB_beweiszeile.yaml), nur wenn versiegelt. Sonst gilt die Glücks-Zeile."""
     return _versiegelt(VORAB_BEWEIS, KEY_BEWEIS, "beweiszeile")
+
+
+def regel_prueftage() -> dict | None:
+    """Feste Prüftage und das Ende der Gruppe (VORAB_prueftage.yaml, Kirons Wahl vom 22.12.2026), nur wenn versiegelt. Sonst
+    zählt wie vorher jeder Lauf."""
+    return _versiegelt(VORAB_PRUEFTAGE, KEY_PRUEFTAGE, "prueftage")
 
 
 def _log_von(datei: Path | None) -> Path | None:
@@ -226,16 +238,18 @@ def erster_blick(trades: list[dict], feld: str, start, zeit: dict | None, ab_tra
     return max(ab_trades, sum(1 for t in trades if t.get(feld) is not None and str(t.get("closed_utc") or "") < ende))
 
 
-def beweis(werte: list[float], huerde: float, rb: dict, erster: int, pool: list[float] | None = None) -> dict | None:
+def beweis(werte: list[float], huerde: float, rb: dict, erster: int, pool: list[float] | None = None,
+           blicke: list[int] | None = None) -> dict | None:
     """Was beweist das Bestehen der Hürde (VORAB_beweiszeile.yaml)? chance ist das Glück bei einem einzigen Blick (dieselbe
     Rechnung wie glueck()), chance_nachsehen das Glück bei einem Blick nach jedem Trade seit erster, chance_klein die
-    Chance eines Bots mit kleinem Vorteil bei denselben Blicken."""
+    Chance eines Bots mit kleinem Vorteil bei denselben Blicken. Mit blicke (den Trade-Zahlen der Prüftage bis heute,
+    VORAB_prueftage.yaml) zählen nur diese, und gerechnet wird bis zum letzten Prüftag."""
     eigene = len(werte) >= int(rb["wenige_werte"])
     w = werte if eigene else (pool or [])
     if not w:
         return None
-    n = max(len(werte), 100)
-    blicke = list(range(min(max(erster, 100), n), n + 1))
+    n = blicke[-1] if blicke else max(len(werte), 100)
+    blicke = blicke or list(range(min(max(erster, 100), n), n + 1))
     einmal = bk.chance(w, huerde, rb, vorteil=0.0, trades=n)
     ohne = bk.chance_beim_nachsehen(w, huerde, rb, blicke, 0.0)["einmal"]
     klein = bk.chance_beim_nachsehen(w, huerde, rb, blicke)["einmal"]
@@ -346,6 +360,148 @@ def pruefe(trades: list[dict], k: dict, rueckgang_max: float | None = None, feld
     return {"status": "reif", "text": "reif für Kirons Entscheidung (echtes Geld nur nach seinem Ja und einem PR)"}
 
 
+def _bis(trades: list[dict], bis: str | None) -> list[dict]:
+    """Die Trades mit Schluss bis zu diesem Zeitpunkt (UTC). Ein bloßes Datum heißt vor Beginn dieses Tages, None alle."""
+    return trades if bis is None else [t for t in trades if str(t.get("closed_utc") or "") <= bis]
+
+
+def prueftage(zaehle, momente: list[str], punkte: list[int], zeit: dict, start, tag: pd.Timestamp) -> list[dict]:
+    """Die Prüftage bis tag (VORAB_prueftage.yaml), je mit Tag, Zeitpunkt (für _bis) und Zahl der gezählten Trades.
+    zaehle(bis) nennt die gezählten Trades bis zu einem Zeitpunkt, momente sind die Schlusszeiten, an denen sie sich ändern
+    kann. Der erste ist Tag 61, wenn bis dahin schon der erste Punkt erreicht ist, sonst der Trade, der ihn erreicht."""
+    s = wb._ts(start) if start is not None and not isinstance(start, pd.Timestamp) else start
+    if s is None:
+        return []
+    ab = pd.Timestamp(s.date()) + pd.Timedelta(days=zeit["mindestens_tage"])
+    heute = tag.date().isoformat()
+    if ab.date().isoformat() > heute:
+        return []
+    ab_tag = ab.date().isoformat()
+    out, offen, n = [], sorted(punkte), zaehle(ab_tag)
+    if n >= offen[0]:
+        out.append({"tag": ab_tag, "bis": ab_tag, "trades": n})
+        offen = [p for p in offen if p > n]
+    for m in sorted({str(x) for x in momente if x}):
+        if not offen or m[:10] > heute:
+            break
+        if m <= ab_tag:
+            continue
+        n = zaehle(m)
+        if n >= offen[0]:
+            out.append({"tag": m[:10], "bis": m, "trades": n})
+            offen = [p for p in offen if p > n]
+    return out
+
+
+def aufstieg(alle, gezaehlt, zaehle, momente: list[str], rp: dict | None, zeit: dict | None, start, tag: pd.Timestamp,
+             praefix: str = "ohne Hand-Ausstiege: ", bis: str | None = None) -> dict:
+    """Der Aufstieg eines Bots, der Kombi oder der Gruppe. alle(bis, tag) prüft die Hürden mit allen Trades bis zu einem
+    Zeitpunkt, gezaehlt(bis, tag) dasselbe nur mit den Trades, die nach VORAB_aufstieg_regel.yaml zählen (None, wenn es
+    dieselben sind). Mit rp (VORAB_prueftage.yaml) zählen die Hürden nur an den Prüftagen: Reif ist, wer den letzten
+    bestanden hat und die Hürden auch heute hält. Ohne rp gilt die Prüfung von heute."""
+    def beide(b, t):
+        a = alle(b, t)
+        return a if gezaehlt is None else streng(a, gezaehlt(b, t), praefix)
+
+    heute = beide(bis, tag)
+    if rp is None or not zeit:
+        return heute
+    pt = prueftage(zaehle, momente, rp["punkte"], zeit, start, tag)
+    if not pt:
+        if heute["status"] == "sammelt":
+            return heute
+        g = heute if gezaehlt is None else gezaehlt(bis, tag)
+        return {"status": "sammelt", "text": praefix + g["text"] if g["status"] == "sammelt" else "noch kein Prüftag"}
+    stand = []
+    for p in pt:
+        a = beide(p["bis"], pd.Timestamp(p["tag"]))
+        stand.append({"tag": p["tag"], "trades": p["trades"], "bestanden": a["status"] == "reif", "text": a["text"]})
+    letzter = stand[-1]
+    naechster = next((x for x in sorted(rp["punkte"]) if x > letzter["trades"]), None)
+    wann = f"Prüftag am {_datum(letzter['tag'])} nach {letzter['trades']} Trades"
+    if not letzter["bestanden"]:
+        out = {"status": "nicht_reif", "text": f"{wann} nicht bestanden ({letzter['text']}), " + (
+            f"nächster nach {naechster} Trades" if naechster else "kein weiterer Prüftag")}
+    elif heute["status"] != "reif":
+        out = {"status": "nicht_reif", "text": f"{wann} bestanden, heute aber nicht ({heute['text']})"}
+    else:
+        out = dict(heute)
+    return {**out, "prueftage": {"stand": stand, "naechster_nach_trades": naechster}}
+
+
+def _datum(tag: str) -> str:
+    return f"{tag[8:10]}.{tag[5:7]}.{tag[:4]}"
+
+
+def aufstieg_bot(trades: list[dict], ohne: list[dict] | None, k: dict, rueckgang_max: float | None, feld: str,
+                 zeit: dict | None, start, tag: pd.Timestamp, rp: dict | None) -> dict:
+    """Ein Bot allein. ohne sind seine Trades ohne Hand-Ausstiege, None heißt, dass alle zählen (kein Hand-Ausstieg oder
+    ein Hand-Bot)."""
+    def pr(ts):
+        return lambda bis, t: pruefe(_bis(ts, bis), k, rueckgang_max, feld, zeit, start, t)
+
+    zaehlt = [t for t in (trades if ohne is None else ohne) if t.get(feld) is not None]
+    return aufstieg(pr(trades), None if ohne is None else pr(ohne), lambda bis: len(_bis(zaehlt, bis)),
+                    [t.get("closed_utc") for t in zaehlt], rp, zeit, start, tag)
+
+
+def _kombi_drin(trades: dict[str, list[dict]], jm: dict) -> tuple[list[str], list[dict]]:
+    """(Mitglieder der Kombi, herausgefallene mit Grund) nach jedes_mitglied."""
+    drin, aus = [], []
+    for bid, ts in trades.items():
+        z = kennzahlen(ts)
+        if z["trades"] >= jm["ab_trades"] and not _pf_ok(z["pf_r"], jm["pf_mindestens"]):
+            aus.append({"id": bid, "warum": f"Gewinnfaktor {z['pf_r']:.2f} nach {z['trades']} Trades"})
+        else:
+            drin.append(bid)
+    return drin, aus
+
+
+def aufstieg_kombi(trades: dict[str, list[dict]], ohne: dict[str, list[dict]] | None, k: dict, jm: dict, zeit: dict | None,
+                   start, tag: pd.Timestamp, rp: dict | None) -> dict:
+    """Die Kombi der Kern-Bots. ohne sind die Trades je Bot ohne Hand-Bots und Hand-Ausstiege, None heißt dieselben."""
+    def zusammen(ts, bis):
+        ts = {bid: _bis(x, bis) for bid, x in ts.items()}
+        return _sortiert([t for bid in _kombi_drin(ts, jm)[0] for t in ts[bid]])
+
+    def pr(ts):
+        return lambda bis, t: pruefe(zusammen(ts, bis), k, zeit=zeit, start=start, tag=t)
+
+    zaehlt = trades if ohne is None else ohne
+    return aufstieg(pr(trades), None if ohne is None else pr(ohne),
+                    lambda bis: kennzahlen(zusammen(zaehlt, bis))["trades"],
+                    [t.get("closed_utc") for ts in zaehlt.values() for t in ts], rp, zeit, start, tag,
+                    "ohne Hand-Bots und Hand-Ausstiege: ")
+
+
+def aufstieg_gruppe(trades: dict[str, list[dict]], g: dict, ohne: dict[str, list[dict]] | None, g_ohne: dict | None,
+                    zeit: dict, start, tag: pd.Timestamp, rp: dict | None) -> dict:
+    """Die feste Gruppe. ohne und g_ohne sind die Trades und die Gruppe ohne Hand-Bots und Hand-Ausstiege, None heißt
+    dieselben. Mit rp endet sie nach gruppe_ende.letzter_tag, wenn sie an diesem Tag nicht reif ist."""
+    def stand(ts, gr, bis, t):
+        return pruefe_gruppe({bid: _bis(x, bis) for bid, x in ts.items()}, gr, zeit, start, t)
+
+    zaehlt, gz = (trades, g) if ohne is None else (ohne, g_ohne)
+    momente = [t.get("closed_utc") for bid in gz["mitglieder"] for t in zaehlt.get(bid) or [] if t.get("r") is not None]
+
+    def am(t, bis=None):
+        return aufstieg(lambda b, x: stand(trades, g, b, x)["aufstieg"],
+                        None if ohne is None else lambda b, x: stand(ohne, g_ohne, b, x)["aufstieg"],
+                        lambda b: stand(zaehlt, gz, b, t)["ist"]["trades"], momente, rp, zeit, start, t,
+                        "ohne Hand-Bots und Hand-Ausstiege: ", bis)
+
+    ende = pd.Timestamp(rp["gruppe_ende"]["letzter_tag"]) if rp else None
+    if ende is not None and tag > ende:
+        a = am(ende, (ende + pd.Timedelta(days=1)).date().isoformat())
+        if a["status"] != "reif":
+            pt = a.get("prueftage") or {"stand": []}
+            grund = a["text"].removesuffix(f", nächster nach {pt.get('naechster_nach_trades')} Trades")
+            return {"status": "beendet", "text": f"Am {_datum(ende.date().isoformat())} nicht reif, damit kein Weg mehr zu "
+                                                 f"echtem Geld ({grund}). Die Bots laufen als Demo weiter",
+                    "prueftage": {**pt, "naechster_nach_trades": None}}
+    return am(tag)
+
+
 def pruefe_gruppe(mitglied_trades: dict[str, list[dict]], g: dict, zeit: dict | None = None, start=None,
                   tag: pd.Timestamp | None = None) -> dict:
     """Die feste Gruppe aus VORAB_aufstieg_alle.yaml: alle Mitglieder zusammen, nur Trades mit R. Ein Mitglied ab
@@ -452,8 +608,8 @@ def _einheit(trades: list[dict]) -> str:
     return "r"
 
 
-def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None
-            ) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
+def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None,
+            rp: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
     """Bots mit festem Konto (suche/mitnutzer.py), die neue Trades öffnen: eine Zeile je Bot aus seinem eigenen Journal
     (journal/<bot>.json und journal/<bot>/trades.jsonl), mit dem Aufstieg nach VORAB_aufstieg_alle.yaml (einzeln). Dazu
     die Trades je Bot für die Gruppe. Mit rh (VORAB_aufstieg_regel.yaml) steigt ein Hand-Bot mit allen Trades auf, jeder
@@ -479,10 +635,8 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         if rg_alle is None:
             auf = {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg_alle.yaml fehlt"}
         else:
-            auf = pruefe(trades, rg_alle["einzeln"], None, feld, rg_alle["zeit"], _start(trades, seit), tag)
-            if hand and not hand_bot:
-                auf = streng(auf, pruefe(ohne, rg_alle["einzeln"], None, feld, rg_alle["zeit"], _start(trades, seit),
-                                         tag))
+            auf = aufstieg_bot(trades, ohne if hand and not hand_bot else None, rg_alle["einzeln"], None, feld,
+                               rg_alle["zeit"], _start(trades, seit), tag, rp)
         out.append({"id": bid, "name": str(karte.get("name") or bid).split(" (")[0], "konto": b["konto_name"],
                     "standby": standby.grund(bid),
                     "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
@@ -523,7 +677,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     abgeloest = set(kont.get("abgeloest") or {}) | set(cfg.get("abgeloest") or {}) | set(dp._r6_beendet())
     mess = set(kont.get("messung") or {})
 
-    rh = regel_hand()
+    rh, rp = regel_hand(), regel_prueftage()
     hand_bots = set((rh or {}).get("hand_bots") or [])
     laeufe = {GOLD: J / "gold-trades.jsonl", **dp.laeufe()}
     zwl, zw_rg = _zwillinge(laeufe)
@@ -573,9 +727,9 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         elif ek is None:
             auf = {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg.yaml fehlt"}
         else:
-            auf = pruefe(trades, ek, rueck_max, zeit=zeit, start=start, tag=tag)
-            if hand and bid not in hand_bots:           # VORAB_aufstieg_regel.yaml: zusätzlich ohne Hand-Ausstiege
-                auf = streng(auf, pruefe(ohne, ek, rueck_max, zeit=zeit, start=start, tag=tag))
+            # VORAB_aufstieg_regel.yaml: zusätzlich ohne Hand-Ausstiege
+            auf = aufstieg_bot(trades, ohne if hand and bid not in hand_bots else None, ek, rueck_max, "r", zeit, start,
+                               tag, rp)
         zeilen.append({
             "id": bid, "name": p.get("name") or name, "markt": p.get("markt") or markt or ("Gold" if bid == GOLD else None),
             "gruppe": "zwilling" if bid in zwl else _gruppe(bid, aus, abgeloest, mess), "aktiv": aktiv,
@@ -610,15 +764,9 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
 
     # ---- Kombi: alle "behalten" zusammen, so wie sie später auf einem Konto lägen ----
     mitglieder = [bid for bid in (aus.get("behalten") or {}) if bid in alle_trades]
-    k_aus, drin = [], []
     kr = rg_alle["kombi"] if rg_alle is not None else (rg or {}).get("kombi")
     jm = (kr or {}).get("jedes_mitglied") or {"ab_trades": 10, "pf_mindestens": 1.0}
-    for bid in mitglieder:
-        z = kennzahlen(alle_trades[bid])
-        if z["trades"] >= jm["ab_trades"] and not _pf_ok(z["pf_r"], jm["pf_mindestens"]):
-            k_aus.append({"id": bid, "warum": f"Gewinnfaktor {z['pf_r']:.2f} nach {z['trades']} Trades"})
-        else:
-            drin.append(bid)
+    drin, k_aus = _kombi_drin({bid: alle_trades[bid] for bid in mitglieder}, jm)
     kt = _sortiert([t for bid in drin for t in alle_trades[bid]])
     soll_k = [b["soll"] for b in zeilen if b["id"] in drin and b["soll"]]
     k_start = min((starts[b] for b in mitglieder), default=None)
@@ -626,24 +774,24 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
              "monate": _monate(kt),
              "soll": {"trades": round(sum(s["trades"] for s in soll_k), 1),
                       "summe_r": round(sum(s["summe_r"] or 0 for s in soll_k), 2)},
-             "aufstieg": {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg.yaml fehlt"} if kr is None
-             else pruefe(kt, kr, zeit=zeit, start=k_start, tag=tag)}
-    kt_streng = kt
+             "aufstieg": {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg.yaml fehlt"}}
+    kt_streng, k_ohne = kt, None
     if kr is not None and rh is not None:              # VORAB_aufstieg_regel.yaml: ohne Hand-Bots und Hand-Ausstiege
         ohne = {bid: ohne_hand(alle_trades[bid], rh, logs.get(bid))[0] for bid in mitglieder if bid not in hand_bots}
-        drin2 = [bid for bid in ohne if not (kennzahlen(ohne[bid])["trades"] >= jm["ab_trades"] and not _pf_ok(
-            kennzahlen(ohne[bid])["pf_r"], jm["pf_mindestens"]))]
+        drin2 = _kombi_drin(ohne, jm)[0]
         kt_streng = _sortiert([t for bid in drin2 for t in ohne[bid]])
         if drin2 != drin or len(kt_streng) != len(kt):
             kombi["streng"] = {"mitglieder": drin2, "ist": kennzahlen(kt_streng),
                                "neuere_haelfte": neuere_haelfte(kt_streng),
                                "aufstieg": pruefe(kt_streng, kr, zeit=zeit, start=k_start, tag=tag)}
-            kombi["aufstieg"] = streng(kombi["aufstieg"], kombi["streng"]["aufstieg"],
-                                       "ohne Hand-Bots und Hand-Ausstiege: ")
+            k_ohne = ohne
+    if kr is not None:
+        kombi["aufstieg"] = aufstieg_kombi({bid: alle_trades[bid] for bid in mitglieder}, k_ohne, kr, jm, zeit, k_start, tag,
+                                           rp)
     if sammeln is not None:
         sammeln["kern"] = {bid: alle_trades[bid] for bid in drin}
     letzte = max((str(t.get("closed_utc")) for ts in alle_trades.values() for t in ts if t.get("closed_utc")), default=None)
-    wunsch, wunsch_fehler, wunsch_trades = _wunsch(rg_alle, tag, rh)
+    wunsch, wunsch_fehler, wunsch_trades = _wunsch(rg_alle, tag, rh, rp)
     starts.update({b["id"]: wb._ts(b["start"]) for b in wunsch if b.get("start")})
     # ---- Gruppe aller Bots (VORAB_aufstieg_alle.yaml): Mitglieder fest seit dem Siegel, auch abgeschaltete zählen ----
     gruppe = None
@@ -658,6 +806,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                 gt[bid] = _sortiert(wb._lines(J / bid / "trades.jsonl"))
                 starts.setdefault(bid, wb._ts(_start(gt[bid])))
         st = [starts[b] for b in gt if starts.get(b) is not None]
+        g2 = gt2 = None
         gruppe = pruefe_gruppe(gt, rg_alle["gruppe"], zeit, min(st, default=None), tag)
         gruppe_ts, gruppe_raus = [t for bid in gruppe["mitglieder"] for t in gt[bid]], gruppe["draussen"]
         if rh is not None:                             # VORAB_aufstieg_regel.yaml: ohne Hand-Bots und Hand-Ausstiege
@@ -669,8 +818,10 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             s2 = pruefe_gruppe(gt2, g2, zeit, min(st, default=None), tag)
             gruppe["streng"] = {k: s2[k] for k in ("fest", "mitglieder", "draussen", "ist", "neuere_haelfte", "bestes",
                                                    "ohne_bestes", "aufstieg")}
-            gruppe["aufstieg"] = streng(gruppe["aufstieg"], s2["aufstieg"], "ohne Hand-Bots und Hand-Ausstiege: ")
             gruppe_ts, gruppe_raus = [t for bid in s2["mitglieder"] for t in gt2[bid]], s2["draussen"]
+        gruppe["aufstieg"] = aufstieg_gruppe(gt, rg_alle["gruppe"], gt2, g2, zeit, min(st, default=None), tag, rp)
+        if rp is not None:
+            gruppe["ende"] = rp["gruppe_ende"]["letzter_tag"]
         if sammeln is not None:
             sammeln["gruppe"] = gt
     # ---- Beweis-Zeile (VORAB_beweiszeile.yaml), sonst Glücks-Rechnung (VORAB_gluecksrechnung.yaml): erst ab 100 Trades
@@ -703,7 +854,9 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         for a in auf:
             if a.get("status") in ("reif", "nicht_reif") and id(a) in werte and werte[id(a)][1] is not None:
                 w, huerde, in_r, erster = werte[id(a)]
-                gl = glueck(w, float(huerde), rgl, pool) if rb is None else beweis(w, float(huerde), rb, erster, pool)
+                blicke = [p["trades"] for p in (a.get("prueftage") or {}).get("stand") or []] or None
+                gl = glueck(w, float(huerde), rgl, pool) if rb is None else beweis(w, float(huerde), rb, erster, pool,
+                                                                                   blicke)
                 if gl is not None:
                     gl["unterwegs"] = unterwegs
                     gl["erwartet"] = round(unterwegs * gl["chance" if rb is None else "chance_nachsehen"], 1)
@@ -716,6 +869,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "regel_aufstieg_hand": "festgelegt" if rh else "Prüfsumme fehlt",
             "regel_glueck": "festgelegt" if rgl else "Prüfsumme fehlt",
             "regel_beweis": "festgelegt" if rb else "Prüfsumme fehlt",
+            "regel_prueftage": "festgelegt" if rp else "Prüfsumme fehlt",
             "rangliste": zeilen, "kombi": kombi, "gruppe": gruppe, "wunsch": wunsch, "wunsch_fehler": wunsch_fehler,
             "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung "
                        "2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast "
@@ -727,7 +881,9 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                                if rg_vortag is not None else "") + (
                                " Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein "
                                "auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml)."
-                               if rh is not None else "") if rg_alle is not None else
+                               if rh is not None else "") + (
+                               " Geprüft wird nur nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61 "
+                               "(suche/VORAB_prueftage.yaml)." if rp is not None else "") if rg_alle is not None else
                            "Aufstieg nach suche/VORAB_aufstieg.yaml (40 Trades, Kombi 60).")}
 
 
@@ -790,6 +946,9 @@ def text(v: dict) -> str:
             z.append(f"Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, {g['streng']['fest']} "
                      f"feste Mitglieder): {i2['trades']} Trades, {de(i2['summe_r'])} R, Gewinnfaktor "
                      f"{de(i2['pf_r'], 2, False)}.")
+        if g.get("ende") and g["aufstieg"]["status"] != "beendet":
+            z.append(f"Ist die Gruppe am {_datum(g['ende'])} nicht reif, endet sie als Weg zu echtem Geld "
+                     "(suche/VORAB_prueftage.yaml).")
         if g["draussen"]:
             z.append("Aus der Gruppe gefallen: " + ", ".join(f"{d['id']} ({d['warum']})" for d in g["draussen"]) + ".")
     w = v.get("wunsch") or []

@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -228,6 +229,168 @@ def test_hoechstens_vierzig_abfragen_die_neuesten_zuerst(tmp_path):
     assert sorted(auf["modell-indizes"]) == list(range(10, 50))
 
 
+# ---------- Bots mit anderen Feldnamen: Rücksetzer, London, Vortag, Noise und Short nach Spätmeldung ----------
+
+AUF, ZU = "2026-12-17T20:01:45.310", pd.Timestamp("2026-12-18T20:01:31.236844")
+
+
+def aus_london(kurs, grund="zeit", **op):
+    """Gebucht vom gemeinsamen Code der Rücksetzer, von Nasdaq Noise und London (suche/london_bot.py)."""
+    from suche import london_bot, us500_bot
+    return london_bot.buche({"side": -1, "entry": 7350.9, "stop_dist": 435.3, "size": 0.01, "lot": 1, "dealId": "D-ALT",
+                             "currency": "USD", "eur_rate": 1.10, "opened_utc": AUF, "konto_kurz": "…0001", **op},
+                            kurs, ZU, grund, None, us500_bot.US500)
+
+
+def aus_r6(kurs, grund="zeit", **op):
+    """Gebucht von den Devisen-Bots (suche/r6_bots.py), mit fünf Nachkommastellen und `stop_level`."""
+    from suche import r6_bots
+    bot = next(b for b in r6_bots.BOTS if b.epic == "GBPUSD")
+    return r6_bots.buche(bot, {"side": 1, "entry": 1.30098, "stop_level": 1.29898, "size": 6800.0, "lot": 1, "dealId": "D-ALT",
+                               "currency": "USD", "eur_rate": 1.10, "opened_utc": AUF, "konto_kurz": "…0002", **op},
+                         kurs, ZU, grund, None)
+
+
+def aus_demo(kurs, grund="signal", **op):
+    """Gebucht von den Bots der Runde 3 (suche/demo_bots.py), dort steckt die Nachtgebühr in R."""
+    from suche import demo_bots
+    bot = {"id": "dax", "name": "DAX", "epic": "DE40", "zeitrahmen": "15min", "logik": "gold"}
+    return demo_bots.trade_record(bot, {"side": 1, "entry": 25860.5, "stop_dist": 41.3, "size": 0.001, "lot": 1,
+                                        "dealId": "D-ALT", "t_sig": None, "currency": "USD", "eur_rate": 1.10,
+                                        "opened_utc": AUF, "konto": "990001", **op}, kurs, ZU, grund, 6.0, False, None)
+
+
+@pytest.mark.parametrize("ordner,buche,falsch,richtig", [
+    ("us500-bot", aus_london, 7350.9, 7292.5), ("r6-bots", aus_r6, 1.30098, 1.30213), ("r6-bots", aus_r6, 1.30213, 1.30212),
+    ("demo-bots", aus_demo, 25880.0, 25901.5)])
+def test_nach_der_berichtigung_steht_der_trade_wie_gleich_richtig_gebucht(tmp_path, ordner, buche, falsch, richtig):
+    vorher, soll = buche(falsch), buche(richtig)
+    lege(tmp_path, ordner, vorher)
+    c = Client({"D-ALT": [zeile(richtig, "2026-12-18T20:01:33"), zeile(vorher["entry"], "2026-12-17T20:01:45.200")]})
+    erg = sp.pruefe(c, {vorher["konto"]: "990001"}, tmp_path, JETZT)
+    t, = lies(tmp_path, ordner)
+    assert erg[0]["ergebnis"] == "berichtigt" and erg[0]["bot"] == vorher["bot"] and c.konten == ["990001"]
+    assert t["exit"] == richtig and t["exit_confirm"] == falsch and t["exit_quelle"] == "USER" and t["exit_geprueft"] is True
+    assert t["r"] == pytest.approx(soll["r"], abs=1.5e-3) and t["pnl"] == pytest.approx(soll["pnl"], abs=2e-4)
+    assert t["pnl_eur"] == pytest.approx(soll["pnl_eur"], abs=0.02)
+    if "pct" in soll:
+        assert t["pct"] == pytest.approx(soll["pct"], abs=2e-4)
+    gleich = set(vorher) - {"exit", "r", "pct", "pnl", "pnl_eur"}                 # Grund und Zeit bleiben, wie sie waren
+    assert {k: t[k] for k in gleich} == json.loads(json.dumps({k: vorher[k] for k in gleich}))
+    log, = lies(tmp_path, ordner, "log.jsonl")
+    assert log["bot"] == vorher["bot"] and log["epic"] == vorher["epic"] and "990001" not in json.dumps([log, erg])
+    assert sp.auftraege(tmp_path, TS) == {}
+
+
+def test_zwei_bots_in_einer_datei_jeder_auf_seinem_konto(tmp_path):
+    a, b = {**aus_r6(1.30098), "bot": "a"}, {**aus_r6(1.30098), "bot": "b", "dealId": "D-B", "konto": "…0003"}
+    fremd = {**aus_r6(1.30098), "bot": "c", "dealId": "D-C", "konto": "…0009"}
+    lege(tmp_path, "r6-bots", a, b, fremd)
+    c = Client({"D-ALT": [zeile(1.30100, "2026-12-18T20:01:33")], "D-B": [zeile(1.30200, "2026-12-18T20:01:33")]})
+    erg = sp.pruefe(c, {"…0002": "990002", "…0003": "990003"}, tmp_path, JETZT)
+    assert c.konten == ["990002", "990003"] and [f[0] for f in c.fragen] == ["D-ALT", "D-B"]
+    x, y, z = lies(tmp_path, "r6-bots")
+    assert (x["exit"], y["exit"]) == (1.301, 1.302) and z == json.loads(json.dumps(fremd))
+    assert "kein Konto" in [e["ergebnis"] for e in erg]
+
+
+def test_ein_geschaetzter_schluss_wird_spaeter_noch_gefunden(tmp_path):
+    """Der Schluss war nicht belegt, der nächste Lauf buchte ihn geschätzt. Geschlossen hat ihn ein Lauf viel früher."""
+    vorher = {**aus_r6(1.30098, opened_utc="2026-12-18T09:01:20"), "geschaetzt": True}
+    auf = zeile(1.30098, "2026-12-18T09:02:59")                       # über eine Minute nach `opened_utc` (Zeit des Laufs)
+    lege(tmp_path, "r6-bots", vorher)
+    frueh = ZU.tz_localize("UTC").to_pydatetime() + timedelta(hours=1)
+    erg = sp.pruefe(Client({"D-ALT": [auf]}), {"…0002": "1"}, tmp_path, frueh)      # die Eröffnung ist nie der Schluss
+    assert erg[0]["ergebnis"] == "Schluss noch nicht in der Kontoaktivität"
+    c = Client({"D-ALT": [auf, zeile(1.30150, "2026-12-18T18:31:33")]})
+    sp.pruefe(c, {"…0002": "1"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "r6-bots")
+    assert t["exit"] == 1.3015 and t["geschaetzt"] is False and t["exit_geprueft"] is True
+    lang = {**vorher, "opened_utc": AUF}
+    lege(tmp_path, "r6-bots", lang)
+    c = Client({})
+    sp.pruefe(c, {"…0002": "1"}, tmp_path, JETZT + timedelta(days=2))
+    (_, von, bis), = c.fragen
+    assert timedelta(hours=23) < bis - von < timedelta(days=1)                       # mehr erlaubt Capital.com nicht
+    t, = lies(tmp_path, "r6-bots")
+    assert t["geschaetzt"] is True and t["exit_geprueft"] is False                   # nicht gefunden bleibt geschätzt
+
+
+def test_welche_schluesse_der_alten_bots_nachgeprueft_werden():
+    from suche import demo_bots, london_bot, r6_bots
+    vom_broker = {"SL", "TP", "USER", "CLOSE_OUT"}
+    for modul in (demo_bots, london_bot, r6_bots):
+        for grund, text in modul.GRUND.items():
+            (_, s), = sp.stuecke("r6-bots", {**aus_r6(1.302), "reason": text})
+            assert sp.offen(s, TS) is (grund not in vom_broker), (modul.__name__, grund)
+    for grund in ("DEALER", "SYSTEM", ""):                                            # unbekannte Quelle beim Broker
+        (_, s), = sp.stuecke("r6-bots", {**aus_r6(1.302), "reason": grund})
+        assert not sp.offen(s, TS), grund
+    (_, s), = sp.stuecke("r6-bots", {**aus_r6(1.302), "dealId": None})
+    assert not sp.offen(s, TS)
+
+
+def test_jeder_ordner_dieser_bots_steht_in_der_liste():
+    from suche import demo_bots, london_bot, r6_bots, r7_nasdaq_bot, us500_bot
+    ordner = {b.jdir for m in (london_bot, r7_nasdaq_bot, us500_bot) for b in vars(m).values() if isinstance(b, london_bot.BotDef)}
+    ordner |= {demo_bots.JDIR, r6_bots.JDIR}
+    assert {o.name for o in ordner} == set(sp.ALTE)
+
+
+def paar(aktie=80.0, us500=6500.0, **mehr):
+    """Ein Paar, gebucht vom Short nach Spätmeldung selbst (suche/spaetmelder_bot.py, buchen)."""
+    from suche import spaetmelder_bot as sb
+    zu = "2026-12-18T20:46:31"
+    p = {"id": "XYZ 2026-10-01", "ticker": "XYZ", "epic": "XYZ", "einstieg_tag": "2026-10-01", "opened_utc": "2026-10-01T19:46:10",
+         "aktie": {"dealId": "D-AK", "size": 2.0, "lot": 1, "entry": 100.0, "exit": aktie, "grund": "zeit", "closed_utc": zu},
+         "us500": {"dealId": "D-US", "size": 0.03, "lot": 1, "entry": 6700.0, "exit": us500, "grund": "zeit", "closed_utc": zu}}
+    for feld, wert in mehr.items():
+        bein, _, name = feld.partition("_")
+        p[bein][name] = wert
+    lauf = SimpleNamespace(st={"paare": [p], "summe_r": 0, "trades": 0}, eur=1.10, fertige=[], ev=lambda *a, **k: None)
+    sb.Lauf.buchen(lauf, p)
+    return lauf.fertige[0]
+
+
+def test_beide_teile_eines_paars_werden_berichtigt(tmp_path):
+    """Die Aktie fiel seit dem Einstieg um 40 %, das ist kein Grund zum Zweifeln: Ein Paar läuft 60 Handelstage."""
+    falsch, soll = paar(aktie=62.0, us500=6700.0), paar(aktie=60.0, us500=6512.5)
+    lege(tmp_path, "spaetmelder-short", falsch)
+    c = Client({"D-AK": [zeile(60.0, "2026-12-18T20:46:40")], "D-US": [zeile(6512.5, "2026-12-18T20:46:44")]})
+    erg = sp.pruefe(c, {"spaetmelder-short": "990004"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "spaetmelder-short")
+    assert [(e["teil"], e["ergebnis"]) for e in erg] == [("aktie", "berichtigt"), ("us500", "berichtigt")]
+    assert (t["aktie_exit"], t["us500_exit"]) == (60.0, 6512.5)
+    assert (t["aktie_exit_confirm"], t["us500_exit_confirm"]) == (62.0, 6700.0)
+    for feld in ("r", "r_roh", "pnl_aktie_usd", "pnl_us500_usd", "pnl_usd", "pnl_eur"):
+        assert t[feld] == pytest.approx(soll[feld], abs=0.02 if feld.startswith("pnl") else 2e-3), feld
+    assert t["aktie_exit_geprueft"] is True and t["us500_exit_geprueft"] is True and t["leihe_r"] == falsch["leihe_r"]
+    assert [x["dealId"] for x in lies(tmp_path, "spaetmelder-short", "log.jsonl")] == ["D-AK", "D-US"]
+    assert sp.auftraege(tmp_path, TS) == {}
+
+
+def test_ein_geschaetzter_teil_eines_paars(tmp_path):
+    vom_broker = paar(aktie_grund="beim Broker (SL)", us500_grund="beim Broker (unbekannt)", us500_exit_geschaetzt=True)
+    assert vom_broker["exit_geschaetzt"] is True
+    lege(tmp_path, "spaetmelder-short", vom_broker)
+    c = Client({"D-US": [zeile(6500.0, "2026-12-18T15:01:44")]})
+    erg = sp.pruefe(c, {"spaetmelder-short": "1"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "spaetmelder-short")
+    assert [f[0] for f in c.fragen] == ["D-US"] and erg[0]["ergebnis"] == "stimmt" and t["r"] == vom_broker["r"]
+    assert t["us500_exit_geprueft"] is True and t["us500_exit_geschaetzt"] is False and t["exit_geschaetzt"] is False
+    assert "aktie_exit_geprueft" not in t
+
+
+def test_das_konto_einer_zeile_kommt_aus_der_kontoliste(monkeypatch):
+    from gold.bot import konten
+    from suche import mitnutzer
+    monkeypatch.setattr(mitnutzer, "bots", lambda: [{"bot": "vix-sprung", "konto": "550001"}])
+    monkeypatch.setattr(konten, "load", lambda: {"zuordnung": {"x": "660002"}, "frei": ["770003", "880004"], "haupt": "990004",
+                                                 "uebergaben": [{"konto_id": "110005"}, {"zeit": "ohne Konto"}]})
+    assert sp.alle_konten() == {"vix-sprung": "550001", "…0001": "550001", "…0002": "660002", "…0003": "770003",
+                                "…0005": "110005"}                     # …0004 gibt es zweimal, also gilt es für keins
+
+
 def test_keine_datei_aus_dem_fuenf_minuten_lauf():
     """Schreiben zwei Läufe dieselbe trades.jsonl, scheitert das Sichern des ganzen Journals."""
     lauf5 = (ROOT / ".github/workflows/pine5m.yml").read_text(encoding="utf-8")
@@ -235,7 +398,7 @@ def test_keine_datei_aus_dem_fuenf_minuten_lauf():
     from suche import gold_staffel_bot, scalper_bot
     assert all(m in lauf5 for m in ("gold.pine5m_bot", "suche.scalper_bot", "suche.gold_staffel_bot", "gold.zonen_bot"))
     dort = {b.bot_id for b in scalper_bot.BOTS} | {gold_staffel_bot.BOT_ID, zonen_bot.BOT_ID}
-    assert not dort & set(sp.BOTS) and not any(b.startswith("pine") for b in sp.BOTS)
+    assert not dort & set(sp.BOTS + sp.ALTE) and not any(b.startswith("pine") for b in sp.BOTS + sp.ALTE)
     assert "schluss_pruefen" not in lauf5
 
 

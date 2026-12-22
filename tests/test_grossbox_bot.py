@@ -2,6 +2,7 @@
 auf Account 6 (nie das Hauptkonto, nie die Dateien des Gold-Bots), Einstand nach dem ersten Ziel, Ausstieg bei neuer
 Box, Sperren und Pause."""
 import json
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -372,8 +373,11 @@ def test_schluss_ohne_beleg_bucht_nichts_und_der_naechste_lauf_schliesst_wieder(
     st, log, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
     assert versuche == ["aP0", "aP1"] and not fertig and not st.get("trades") and st["summe_r"] == 0.0
     assert all(t["offen"] and t.get("exit") is None for t in st["offen"][0]["teile"])
-    assert {t["schliessen_versucht"] for t in st["offen"][0]["teile"]} == {"neue_box"}
-    ereignis = "schließen abgelehnt" if antwort["dealStatus"] == "REJECTED" else "Schluss nicht belegt"
+    abgelehnt = antwort["dealStatus"] == "REJECTED"
+    # Nach einer Ablehnung liegt der Teil sicher noch offen. Dann merkt sich der Bot nichts, sonst zählte ein Schluss von
+    # Hand danach als seiner.
+    assert {t.get("schliessen_versucht") for t in st["offen"][0]["teile"]} == {None if abgelehnt else "neue_box"}
+    ereignis = "schließen abgelehnt" if abgelehnt else "Schluss nicht belegt"
     assert len([e for e in log if e["event"] == ereignis]) == 2
     k.close_position = echt
     welt["box"] = 1
@@ -400,6 +404,30 @@ def test_position_weg_aber_kurs_unglaubwuerdig(welt, zeile_da):
     st, log, fertig, _ = gb.run(k, st, NOW)
     assert not st["offen"] and {x["grund"] for x in fertig[0]["teile"]} == {"neue_box"}
     assert fertig[0]["exit"] == (4009.0 if zeile_da else 4010.0)
+
+
+def test_jeder_teil_sagt_wer_ihn_wann_geschlossen_hat(welt):
+    """Danach sucht suche/schluss_pruefen.py den Schlusskurs in der Kontoaktivität."""
+    welt["box"] = 0
+    tr = _offener()
+    k = Konto(bid=4010.0, offer=4010.3)
+    _pos_aus(k, tr)
+    del k.pos["aP0"]                                             # Teil 1 am Ziel, Teil 2 schließt der Bot
+    k.acts = {"aP0": _zu(4020.0, "TP", "2026-03-04T15:10:00")}
+    st, _, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
+    jetzt = str(NOW)[:19].replace(" ", "T")
+    assert [(x["grund"], x["selbst"], x["closed_utc"]) for x in fertig[0]["teile"]] == [
+        ("ziel", False, jetzt), ("neue_box", True, jetzt)]
+    # Schluss ohne Beleg, die Position war aber weg: Der nächste Lauf bucht, geschlossen hat der Lauf davor
+    tr = _offener()
+    k = Konto(bid=4010.0, offer=4010.3)
+    _pos_aus(k, tr)
+    echt = k.close_position
+    k.close_position = lambda deal_id: {**echt(deal_id), "level": 0.24}
+    st, *_ = gb.run(k, {"offen": [tr]}, NOW)
+    st, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert fertig[0]["closed_utc"] > jetzt
+    assert {(x["grund"], x["selbst"], x["closed_utc"]) for x in fertig[0]["teile"]} == {("neue_box", True, jetzt)}
 
 
 def test_stop_nach_einem_versuch_heisst_weiter_stop(welt):

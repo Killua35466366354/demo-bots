@@ -11,9 +11,10 @@ kommt der sichere Kurs erst ein paar Minuten später.
 
 Was es ändert: nur die Zeilen in journal/<bot>/trades.jsonl. Der alte Kurs bleibt als `exit_confirm` in der Zeile stehen,
 `exit_geprueft` sagt, dass nachgesehen wurde (false: der Broker zeigt den Schluss auch nach 24 Stunden nicht, bis dahin
-sieht jeder Lauf wieder nach). Jede Berichtigung steht im Log des Bots. Die Zustände der Bots (Summe R für die Pause,
-Kontostand der Bündel) rechnet es nicht um. Es sendet keine Order und liest beim Broker nur. Gibt es nichts nachzuprüfen,
-meldet es sich gar nicht erst an.
+sieht jeder Lauf wieder nach). Ein Trade der Groß-Box besteht aus mehreren Teilen mit eigenem Schluss, dort stehen diese
+Felder an jedem Teil, den der Bot selbst geschlossen hat. Jede Berichtigung steht im Log des Bots. Die Zustände der Bots
+(Summe R für die Pause, Kontostand der Bündel) rechnet es nicht um. Es sendet keine Order und liest beim Broker nur. Gibt
+es nichts nachzuprüfen, meldet es sich gar nicht erst an.
 
     python -m suche.schluss_pruefen                # nachprüfen und schreiben
     python -m suche.schluss_pruefen --nur-zeigen   # nur zeigen, was offen ist, ohne Anmeldung
@@ -36,12 +37,13 @@ JOURNAL = ROOT / "journal"
 EINZELN = ("krypto-bollinger", "krypto-ausbruch4h", "welt-ausbruch4h", "modell-indizes", "vix-sprung", "williams-us",
            "gold-ausbruch4h")                              # Stop-Abstand steht in `dist`
 KOPIEN = ("buendel9", "gold-buendel", "v1-wachsend")       # Stop-Abstand ist Einstieg minus `stop_start`
+TEILE = ("gold-grossbox",)                                 # ein Trade aus mehreren `teile`, jeder mit eigenem Schluss
 # Nur Bots aus demselben Workflow (demo-bots.yml). Die Dateien der Pine-Bots, Scalper, Gold-Staffel und Gold-Zonen schreibt
 # der 5-Minuten-Lauf. Änderte dieser Schritt dort eine Zeile, während der andere Lauf eine anhängt, ließe sich das Journal
 # des ganzen Laufs nicht mehr sichern. Aus demo-bots.yml fehlen noch der Zwilling gold-ausbruch4h-vier (Runden aus mehreren
-# Stücken), die Groß-Box (Teile) und die Bots mit anderen Feldnamen: Rücksetzer (R5 und US500), London, Vortag, Noise und
-# Short nach Spätmeldung. Für sie gilt bis dahin nur die Grenze von einem Viertel Stop-Abstand in suche/schluss.py.
-BOTS = EINZELN + KOPIEN
+# Stücken) und die Bots mit anderen Feldnamen: Rücksetzer (R5 und US500), London, Vortag, Noise und Short nach
+# Spätmeldung. Für sie gilt bis dahin nur die Grenze von einem Viertel Stop-Abstand in suche/schluss.py.
+BOTS = EINZELN + KOPIEN + TEILE
 VOM_BROKER = ("stop", "ziel", "einstand")                  # diese Kurse kommen schon aus der Kontoaktivität
 WARTEN = pd.Timedelta(minutes=10)      # so lange nach dem Schluss sieht es frühestens nach
 AUFGEBEN = pd.Timedelta(hours=24)      # so lange sucht es jeden Lauf wieder, wenn der Broker den Schluss noch nicht zeigt
@@ -72,6 +74,25 @@ def offen(t: dict, jetzt: pd.Timestamp) -> bool:
             or not t.get("dealId") or zu is None or None in (_zahl(t.get("entry")), _zahl(t.get("exit")))):
         return False
     return WARTEN <= jetzt - zu <= FRIST
+
+
+def stuecke(bot: str, t: dict) -> list[tuple[int | None, dict]]:
+    """Was beim Broker einzeln schloss, als (Nummer des Teils, Trade): der Trade selbst mit der Nummer None oder jeder Teil
+    eines Trades aus `TEILE`. Ein Teil ohne eigene Schlusszeit (gebucht bis zum 22.12.2026) bekommt die des Trades: Bis
+    dahin schloss der Bot nur den letzten Rest eines Trades selbst. `selbst` heißt, der Bot hat geschlossen, auch wenn der
+    Grund wie ein Stop am Einstieg heißt ("einstand")."""
+    if bot not in TEILE:
+        return [(None, t)]
+    kopf = {k: t[k] for k in ("id", "epic", "opened_utc", "closed_utc") if k in t}
+    return [(nr, {**kopf, **{k: v for k, v in teil.items() if v is not None},
+                  "grund": "selbst" if teil.get("selbst") else teil.get("grund")})
+            for nr, teil in enumerate(t.get("teile") or [])]
+
+
+def _setze(t: dict, nr: int | None, felder: dict) -> dict:
+    if nr is None:
+        return {**t, **felder}
+    return {**t, "teile": [{**teil, **felder} if i == nr else teil for i, teil in enumerate(t["teile"])]}
 
 
 def schlusskurs(client, t: dict, jetzt: pd.Timestamp) -> tuple[float | None, str]:
@@ -112,6 +133,23 @@ def berichtigt(bot: str, t: dict, kurs: float, lot: float, eur_kurs: float | Non
     return neu
 
 
+def berichtigt_teil(t: dict, nr: int, kurs: float, lot: float, eur_kurs: float | None, stempel: str) -> dict:
+    """Der Trade aus mehreren Teilen mit dem richtigen Schlusskurs für Teil `nr`. Der Schlusskurs des Trades ist wie beim
+    Buchen das Mittel der Teile nach Größe (gold/grossbox_bot.py, buchen). R und Geld ändern sich nur um den Unterschied
+    der beiden Kurse. Der Trade behält seinen ersten Schlusskurs in `exit_confirm`, auch wenn zwei Teile falsch waren."""
+    teil = t["teile"][nr]
+    neu = _setze(t, nr, {"exit": round(float(kurs), 4), "exit_confirm": teil["exit"], "berichtigt": stempel})
+    groesse = sum(float(x["size"]) for x in neu["teile"])
+    geld = int(t["richtung"]) * (float(kurs) - float(teil["exit"])) * float(teil["size"])
+    neu.update(exit=round(sum(float(x["size"]) * float(x["exit"]) for x in neu["teile"]) / groesse, 2),
+               exit_confirm=t.get("exit_confirm", t["exit"]), berichtigt=stempel)
+    for feld, plus, stellen in (("r", geld / (groesse * float(t["dist"])), 3), ("pnl_usd", geld * lot, 2),
+                                ("pnl_eur", geld * lot / eur_kurs if eur_kurs else None, 2)):
+        if t.get(feld) is not None and plus is not None:
+            neu[feld] = round(float(t[feld]) + plus, stellen)
+    return neu
+
+
 def _zeilen(pfad: Path) -> list[str]:
     return pfad.read_text(encoding="utf-8").splitlines() if pfad.exists() else []
 
@@ -121,7 +159,8 @@ def auftraege(journal: Path, jetzt: pd.Timestamp, hoechstens: int = HOECHSTENS) 
     alle = []
     for bot in BOTS:
         for i, zeile in enumerate(_zeilen(journal / bot / "trades.jsonl")):
-            if zeile.strip() and offen(t := json.loads(zeile), jetzt):
+            t = json.loads(zeile) if zeile.strip() else {}
+            if any(offen(s, jetzt) for _, s in stuecke(bot, t)):
                 alle.append((_zeit(t["closed_utc"]), bot, i))
     out: dict[str, list[int]] = {}
     for _, bot, i in sorted(alle, reverse=True)[:hoechstens]:
@@ -130,8 +169,8 @@ def auftraege(journal: Path, jetzt: pd.Timestamp, hoechstens: int = HOECHSTENS) 
 
 
 def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoechstens: int = HOECHSTENS) -> list[dict]:
-    """Prüft alle offenen Zeilen nach und schreibt sie. Rückgabe: eine Angabe je geprüftem Trade. Ist ein Konto oder die
-    Kontoaktivität nicht lesbar, bleibt die Zeile, wie sie ist, und der nächste Lauf versucht es wieder."""
+    """Prüft alle offenen Zeilen nach und schreibt sie. Rückgabe: eine Angabe je geprüftem Trade oder Teil. Ist ein
+    Konto oder die Kontoaktivität nicht lesbar, bleibt die Zeile, wie sie ist, und der nächste Lauf versucht es wieder."""
     from suche.demo_bots import eur_rate, quote_from_market
     ts = _zeit(jetzt)
     stempel = ts.isoformat(timespec="seconds")
@@ -148,29 +187,32 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
             continue
         pfad = journal / bot / "trades.jsonl"
         zeilen, log = _zeilen(pfad), []
-        for i in nummern:
+        for i, nr in [(i, nr) for i in nummern for nr, s in stuecke(bot, json.loads(zeilen[i])) if offen(s, ts)]:
             t = json.loads(zeilen[i])
-            wer = {"bot": bot, "trade": t.get("id"), "zu": t["closed_utc"]}
+            s = dict(stuecke(bot, t))[nr]
+            wer = {"bot": bot, "trade": t.get("id"), **({} if nr is None else {"teil": nr + 1}), "zu": s["closed_utc"]}
             try:
-                kurs, quelle = schlusskurs(client, t, ts)
-                if kurs is None and ts - _zeit(t["closed_utc"]) < AUFGEBEN:
+                kurs, quelle = schlusskurs(client, s, ts)
+                if kurs is None and ts - _zeit(s["closed_utc"]) < AUFGEBEN:
                     ergebnis.append({**wer, "ergebnis": "Schluss noch nicht in der Kontoaktivität"})
                     continue
                 if kurs is None:
-                    neu = {**t, "exit_geprueft": False}
+                    neu = _setze(t, nr, {"exit_geprueft": False})
                     ergebnis.append({**wer, "ergebnis": "Schluss beim Broker nicht gefunden"})
-                elif abs(kurs - float(t["exit"])) < 5e-5:
-                    neu = {**t, "exit_geprueft": True}
+                elif abs(kurs - float(s["exit"])) < 5e-5:
+                    neu = _setze(t, nr, {"exit_geprueft": True})
                     ergebnis.append({**wer, "ergebnis": "stimmt"})
                 else:
                     q = quote_from_market(client.market(t.get("epic") or "GOLD"), None)
-                    neu = {**berichtigt(bot, t, kurs, q.lot, eur_rate(client, q.currency, rates), stempel),
-                           "exit_quelle": quelle, "exit_geprueft": True}
-                    angaben = {"kurs_alt": t["exit"], "kurs_neu": neu["exit"], "r_alt": t.get("r"), "r_neu": neu["r"]}
+                    wie = (q.lot, eur_rate(client, q.currency, rates), stempel)
+                    neu = berichtigt(bot, t, kurs, *wie) if nr is None else berichtigt_teil(t, nr, kurs, *wie)
+                    neu = _setze(neu, nr, {"exit_quelle": quelle, "exit_geprueft": True})
+                    angaben = {"kurs_alt": s["exit"], "kurs_neu": dict(stuecke(bot, neu))[nr]["exit"],
+                               "r_alt": t.get("r"), "r_neu": neu["r"]}
                     ergebnis.append({**wer, "ergebnis": "berichtigt", **angaben})
                     log.append({"time": stempel, "event": "Schlusskurs berichtigt", "markt": t.get("markt"),
-                                "epic": t.get("epic"), "trade": t.get("id"), "dealId": t["dealId"],
-                                "geschlossen": t["closed_utc"], **angaben})
+                                "epic": t.get("epic"), "trade": t.get("id"), "dealId": s["dealId"],
+                                "geschlossen": s["closed_utc"], **angaben})
             except Exception as err:        # noqa: BLE001 - der nächste Lauf versucht es wieder
                 ergebnis.append({**wer, "ergebnis": f"nicht lesbar: {str(err)[:120]}"})
                 continue

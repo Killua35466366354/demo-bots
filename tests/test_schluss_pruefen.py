@@ -98,6 +98,74 @@ def test_was_sonst_in_r_steckt_bleibt_darin():
     assert neu["pnl_waehrung"] == round(2.56 + 31.737166 * 0.168, 2)
 
 
+def grossbox(*teile, **mehr):
+    """Ein Trade der Groß-Box, gebucht wie in gold/grossbox_bot.py. Teile: (Nummer, Größe, Einstieg, Schluss, Grund)."""
+    ts = [{"dealId": f"D-G{nr}", "size": size, "entry": entry, "exit": ende, "grund": grund, "ziel_nr": nr}
+          for nr, size, entry, ende, grund in teile]
+    d, dist, size = 1, 20.0, sum(x["size"] for x in ts)
+    geld = sum(x["size"] * d * (x["exit"] - x["entry"]) for x in ts)
+    return {"id": "2026-12-15T14:00", "opened_utc": "2026-12-15T14:01:46", "dist": dist, "richtung": d, "size": size,
+            "entry": round(sum(x["size"] * x["entry"] for x in ts) / size, 2),
+            "exit": round(sum(x["size"] * x["exit"] for x in ts) / size, 2), "closed_utc": "2026-12-16T21:01:51",
+            "r": round(geld / (size * dist), 3), "pnl_usd": round(geld, 2), "pnl_eur": round(geld / 1.10, 2),
+            "teile": ts, "erstes_ziel": True, **mehr}
+
+
+def test_der_teil_einer_gross_box_wird_berichtigt(tmp_path):
+    """Nur der Teil, den der Bot selbst schloss. Danach steht der Trade so da, als wäre er gleich richtig gebucht."""
+    falsch = grossbox((1, 0.1, 4000.0, 4020.0, "ziel"), (2, 0.2, 4000.2, 4000.2, "neue_box"))
+    richtig = grossbox((1, 0.1, 4000.0, 4020.0, "ziel"), (2, 0.2, 4000.2, 4012.5, "neue_box"))
+    lege(tmp_path, "gold-grossbox", falsch)
+    c = Client({"D-G2": [zeile(4012.5, "2026-12-16T21:01:58"), zeile(4000.2, "2026-12-15T14:01:50")]})
+    erg = sp.pruefe(c, {"gold-grossbox": "333"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "gold-grossbox")
+    assert [f[0] for f in c.fragen] == ["D-G2"] and erg[0]["teil"] == 2 and erg[0]["ergebnis"] == "berichtigt"
+    assert t["r"] == pytest.approx(richtig["r"], abs=1e-3) and t["exit"] == pytest.approx(richtig["exit"], abs=0.01)
+    assert t["pnl_usd"] == pytest.approx(richtig["pnl_usd"], abs=0.01)
+    assert t["pnl_eur"] == pytest.approx(richtig["pnl_eur"], abs=0.02)
+    assert t["exit_confirm"] == falsch["exit"] and t["berichtigt"]
+    assert t["teile"][0] == falsch["teile"][0]
+    assert t["teile"][1] == {**falsch["teile"][1], "exit": 4012.5, "exit_confirm": 4000.2, "berichtigt": t["berichtigt"],
+                             "exit_quelle": "USER", "exit_geprueft": True}
+    gleich = set(falsch) - {"exit", "r", "pnl_usd", "pnl_eur", "teile"}
+    assert {k: t[k] for k in gleich} == {k: falsch[k] for k in gleich}
+    log = lies(tmp_path, "gold-grossbox", "log.jsonl")
+    assert len(log) == 1 and log[0]["dealId"] == "D-G2" and log[0]["kurs_alt"] == 4000.2 and log[0]["kurs_neu"] == 4012.5
+    assert log[0]["r_alt"] == falsch["r"] and log[0]["r_neu"] == t["r"]
+    assert sp.auftraege(tmp_path, TS) == {}
+
+
+def test_zwei_falsche_teile_und_einer_steht_erst_spaeter_in_der_aktivitaet(tmp_path):
+    falsch = grossbox((1, 0.1, 4000.0, 4000.0, "neue_box"), (2, 0.2, 4000.2, 4000.2, "neue_box"))
+    richtig = grossbox((1, 0.1, 4000.0, 4011.0, "neue_box"), (2, 0.2, 4000.2, 4012.0, "neue_box"))
+    lege(tmp_path, "gold-grossbox", falsch)
+    c = Client({"D-G2": [zeile(4012.0, "2026-12-16T21:01:58")]})
+    frueh = datetime(2026, 12, 16, 21, 30, tzinfo=timezone.utc)
+    erg = sp.pruefe(c, {"gold-grossbox": "333"}, tmp_path, frueh)
+    assert [e["ergebnis"] for e in erg] == ["Schluss noch nicht in der Kontoaktivität", "berichtigt"]
+    c.zeilen["D-G1"] = [zeile(4011.0, "2026-12-16T21:01:55")]
+    sp.pruefe(c, {"gold-grossbox": "333"}, tmp_path, frueh + timedelta(minutes=15))
+    t, = lies(tmp_path, "gold-grossbox")
+    assert [f[0] for f in c.fragen] == ["D-G1", "D-G2", "D-G1"]                   # Teil 2 fragt nicht noch einmal
+    assert t["r"] == pytest.approx(richtig["r"], abs=2e-3) and t["exit"] == pytest.approx(richtig["exit"], abs=0.01)
+    assert t["pnl_usd"] == pytest.approx(richtig["pnl_usd"], abs=0.02)
+    assert t["exit_confirm"] == falsch["exit"] and all(x["exit_geprueft"] for x in t["teile"])
+
+
+def test_welche_teile_der_gross_box_nachgeprueft_werden():
+    def dran(*teile, **mehr):
+        return [nr for nr, s in sp.stuecke("gold-grossbox", grossbox(*teile, **mehr)) if sp.offen(s, TS)]
+    for grund in ("stop", "ziel", "einstand", "beim Broker (USER)"):
+        assert dran((1, 0.1, 4000.0, 4001.0, grund)) == [], grund
+    assert dran((1, 0.1, 4000.0, 4020.0, "ziel"), (2, 0.2, 4000.0, 4001.0, "neue_box")) == [1]
+    # am Einstieg schließt meist der Stop beim Broker, liegt der Kurs zu nah, der Bot selbst zum Markt
+    t = grossbox((1, 0.1, 4000.0, 4001.0, "einstand"))
+    t["teile"][0].update(selbst=True, closed_utc="2026-12-16T20:16:51")
+    (_, s), = sp.stuecke("gold-grossbox", t)
+    assert sp.offen(s, TS) and s["closed_utc"] == "2026-12-16T20:16:51"            # die Zeit des Teils, nicht des Trades
+    assert sp.stuecke("gold-grossbox", {}) == [] and sp.stuecke("vix-sprung", ETHER) == [(None, ETHER)]
+
+
 def test_gleicher_kurs_wird_nur_abgehakt(tmp_path):
     lege(tmp_path, "vix-sprung", {**ETHER, "exit": 1557.31, "r": 0.969})
     sp.pruefe(Client({"D-ETH": [zeile(1557.31, "2026-12-19T22:17:05")]}), {"vix-sprung": "1"}, tmp_path, JETZT)

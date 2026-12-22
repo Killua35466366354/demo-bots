@@ -197,6 +197,7 @@ class Lauf:
         teil["stop"] = body["stopLevel"]
         teil.pop("schliessen_versucht", None)               # der Teil läuft weiter, ein alter Versuch zählt nicht mehr
         teil.pop("schliessen_kurs", None)
+        teil.pop("versucht_utc", None)
         self.ev("geändert", dealId=teil["dealId"], **body, warum=warum)
         return True
 
@@ -213,20 +214,22 @@ class Lauf:
             conf = self.client.close_position(teil["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder, Stop liegt beim Broker
             belegt_pruefung.merken(teil, warum, kurs)
+            teil["versucht_utc"] = self.stamp
             self.ev("schließen fehlgeschlagen", dealId=teil["dealId"], warum=warum, fehler=str(err)[:200])
             return
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            belegt_pruefung.merken(teil, warum, kurs)
+            # nichts merken: Der Teil liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=teil["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return
         level, offen = belegt_pruefung.belegt(self.client, conf, teil["dealId"], kurs, float(tr["dist"]))
         if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
             belegt_pruefung.merken(teil, warum, kurs)
+            teil["versucht_utc"] = self.stamp
             self.ev("Schluss nicht belegt", dealId=teil["dealId"], warum=warum, **offen)
             return
         if offen:
             self.ev(belegt_pruefung.ANDERER_KURS, dealId=teil["dealId"], warum=warum, **offen)
-        teil.update(offen=False, exit=round(float(level), 2), grund=warum, closed_utc=self.stamp)
+        teil.update(offen=False, exit=round(float(level), 2), grund=warum, closed_utc=self.stamp, selbst=True)
         self.ev("geschlossen", dealId=teil["dealId"], kurs=level, warum=warum)
 
     # ---- Abgleich mit dem Konto ----
@@ -252,8 +255,9 @@ class Lauf:
                 if level is None:
                     level, quelle = teil.get("stop") or teil["entry"], "geschätzt (Stop)"
                 orig, tol = teil.get("ziel_orig"), 0.1 * tr["dist"]
-                if quelle == teil.get("schliessen_versucht"):
-                    grund = quelle
+                zu, selbst = self.stamp, quelle == teil.get("schliessen_versucht")
+                if selbst:                                 # geschlossen hat ihn schon der Lauf, der es versuchte
+                    grund, zu = quelle, teil.get("versucht_utc") or self.stamp
                 elif orig is not None and (quelle == "TP" or d * (level - orig) >= -tol):
                     grund = "ziel"
                     tr["tp1"] = True
@@ -261,7 +265,7 @@ class Lauf:
                     grund = "einstand" if tr.get("einstand") else "stop"
                 else:
                     grund = f"beim Broker ({quelle or 'unbekannt'})"
-                teil.update(offen=False, exit=round(float(level), 2), grund=grund, closed_utc=self.stamp)
+                teil.update(offen=False, exit=round(float(level), 2), grund=grund, closed_utc=zu, selbst=selbst)
                 self.ev("Teil zu beim Broker", trade=tr["id"], dealId=teil["dealId"], kurs=level, grund=grund)
 
     def buchen(self) -> None:
@@ -281,8 +285,9 @@ class Lauf:
                    "exit": round(sum(t["size"] * t["exit"] for t in tr["teile"]) / size, 2),
                    "closed_utc": self.stamp, "r": round(r, 3), "pnl_usd": round(pnl_usd, 2),
                    "pnl_eur": round(pnl_usd / rate, 2) if rate else None,
-                   "teile": [{k: t.get(k) for k in ("dealId", "size", "entry", "exit", "grund", "ziel_nr")}
-                             for t in tr["teile"]], "erstes_ziel": tr.get("tp1")}
+                   # `selbst` und `closed_utc` je Teil braucht suche/schluss_pruefen.py, um den Schlusskurs nachzuprüfen
+                   "teile": [{**{k: t.get(k) for k in ("dealId", "size", "entry", "exit", "grund", "ziel_nr", "closed_utc")},
+                              "selbst": bool(t.get("selbst"))} for t in tr["teile"]], "erstes_ziel": tr.get("tp1")}
             self.fertige.append(rec)
             self.st["summe_r"] = round(float(self.st["summe_r"]) + rec["r"], 3)
             self.st["trades"] = int(self.st["trades"]) + 1

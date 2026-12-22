@@ -148,10 +148,11 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
   19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
   Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) liest danach den echten Kurs in der
-  Kontoaktivität und berichtigt die Zeile in `trades.jsonl`, der alte Kurs bleibt als `exit_confirm` stehen. Er kennt
-  noch nicht die Groß-Box, den Zwilling `gold-ausbruch4h-vier`, die Rücksetzer (R5 und US500), London, Vortag, Noise und
-  Short nach Spätmeldung, für sie gilt nur die Viertel-Grenze. Er fasst nur Dateien des 15-Minuten-Laufs an. Für einen Bot aus `pine5m.yml` gehört die Prüfung in den 5-Minuten-Lauf, sonst
-  scheitert das Sichern des Journals. `gold-cb` prüft seine Schlüsse selbst nach (`check_bot_closes`).
+  Kontoaktivität und berichtigt die Zeile in `trades.jsonl`, der alte Kurs bleibt als `exit_confirm` stehen. Bei der
+  Groß-Box geht das je Teil. Er kennt noch nicht den Zwilling `gold-ausbruch4h-vier`, die Rücksetzer (R5 und US500),
+  London, Vortag, Noise und Short nach Spätmeldung, für sie gilt nur die Viertel-Grenze. Er fasst nur Dateien des
+  15-Minuten-Laufs an. Für einen Bot aus `pine5m.yml` gehört die Prüfung in den 5-Minuten-Lauf, sonst scheitert das
+  Sichern des Journals. `gold-cb` prüft seine Schlüsse selbst nach (`check_bot_closes`).
 - Ein Test, der das echte `journal/konten.json` liest, verlangt nie, dass ein Bot unter der Prüfung noch sein Konto
   hält. Die Prüfung kann ihn jederzeit ablösen, dann steht sein Konto frei. Ein solcher Test läuft vor dem Bot im
   selben Schritt, und wird er rot, handelt der Bot nicht. So stand Williams am 01.12.2026 einen Tag still, weil sein

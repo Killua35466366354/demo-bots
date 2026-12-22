@@ -1,0 +1,188 @@
+# Chart-Blick vom 22.12.2026: Ein KI-Sprachmodell liest Charts mit bloßem Auge. Festgelegt, BEVOR ein Chart ab 2024 gelesen
+# oder gerechnet wurde (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md). Code: suche/chart_blick.py.
+#
+# Woher die Idee kommt: Kirons Nachricht vom 21.12.2026 20:32 UTC, wörtlich: "... und dann probiere auch logisches
+# vissuells chart traden". Die erste Runde (suche/VORAB_chart_muster.yaml, 21.12.2026) prüfte feste Muster und kleine
+# Bild-Modelle, 0 von 11 bestanden. Offen blieb der Blick selbst: Jemand sieht den ganzen Chart an und urteilt frei, wie
+# ein Mensch. Das ist eine neue Idee mit eigener Datei, keine Nachbesserung der ersten Runde.
+#
+# Warum das jetzt doch zurückgerechnet wird: Die erste Datei schloss ein Sprachmodell aus, weil es die Kurse bis 2026 aus
+# seinem Training kennen kann. Hier sieht es keinen Namen, kein Datum, keine Zahl und keine Skala. Jeder Chart kommt
+# außerdem ein zweites Mal auf den Kopf gestellt vor, und ein eigener Test misst, ob es Markt und Zeit doch erkennt
+# (siehe erkennungsprobe). Erkennt es sie, ist die Runde ungültig.
+#
+# Ehrlich vorab:
+# - Ein Vergleich vom April 2026 (arXiv 2604.12659) fand, dass Sprachmodelle mit Bildern Kerzen-Charts nur in klaren Trends
+#   brauchbar lesen und Schieflagen haben, zum Beispiel öfter "steigt" sagen.
+# - Die erste Runde fand in den Bildern der letzten 20 Tageskerzen nichts, was nach Kosten trägt. Ein Durchfallen ist das
+#   Wahrscheinlichste.
+# - Der Test ist mit 600 Charts klein. Ein Gewinnfaktor von 1,2 allein reicht darum kaum für z ab 3. Ein kleiner echter
+#   Vorteil könnte unentdeckt bleiben.
+#
+# Prüfung des Programms vor dem Siegel (nichts davon ist ein Ergebnis): steht unten unter "vor_dem_siegel".
+
+format: 1
+chart_blick:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    erster_chart: >-
+      Der erste Chart-Tag liegt Mitte März 2024, weil der DAX erst ab 04.12.2023 brauchbare Kurse hat und jeder Chart 50
+      Tageskerzen und die 20-Tage-Linie braucht.
+    eine_stufe: Es gibt keine Auswahl-Stufe. Alle drei Varianten stehen hier fest und werden einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py (Spread-Profil von Capital.com).
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab:
+      GRXEUR: "2023-12-04"       # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+    pause_min: 60                # kein Einstieg in der Stunde 17 bis 18 Uhr New York (Tageswechsel)
+
+  trend:
+    regel: Wird nicht benutzt. Der Wert steht nur, weil der Markt ihn braucht.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht über 17:00 New York
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      fx: {long: 0.02, short: 0.02}
+    kerze: Berührt eine Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: Je Markt und Variante höchstens ein Trade gleichzeitig. Ein Signal, während ein Trade läuft, verfällt.
+
+  regel_text:
+    chart: >-
+      Die letzten 50 Tageskerzen bis zum Chart-Tag (Tageskerze ohne die Stunde 17 bis 18 Uhr New York) mit der
+      20-Tage-Linie, grün für steigende und rot für fallende Kerzen, logarithmisch. Jeder Chart füllt seine Kachel von
+      unten bis oben. Kein Name, kein Datum, keine Zahl, keine Skala. Zwölf Kacheln je Bild.
+    spiegel: >-
+      Jeder Chart kommt ein zweites Mal vor, auf den Kopf gestellt (1 durch Kurs, aus grün wird rot). "Fällt" auf dem Kopf
+      heißt "steigt" im echten Chart. So zählt ein Leser, der einfach immer "steigt" sagt, nicht als guter Leser.
+    auswahl: >-
+      chart_tage Handelstage, gleichmäßig verteilt, in allen Märkten gültig. Gerade Tage zeigen die zehn Märkte der ersten
+      Gruppe, ungerade die der zweiten, zusammen 600 Charts. Der echte Chart geht an Leser s mod 10, der gespiegelte an
+      Leser (s + 5) mod 10, die Reihenfolge ist je Leser gemischt. Die Chart-Tage eines Lesers liegen mindestens 55
+      Handelstage auseinander. So zeigt nie ein Chart eines Lesers die fünf Tage nach einem anderen seiner Charts, auch
+      nicht auf einem anderen Markt.
+    leser: >-
+      Zehn Leser, jeder ein frischer Lauf desselben KI-Sprachmodells ohne Vorwissen über diese Runde, mit je zehn Bildern
+      und 120 Charts. Sie bekommen nur die Bilder und den Text unter anweisung und dürfen nichts rechnen, nichts suchen
+      und keine andere Datei öffnen. Jeder liest einmal. Bricht ein Lauf ab, bevor seine Datei vollständig ist, liest ein
+      neuer Leser den ganzen Satz, die angefangene Datei wird weggeworfen, ohne sie auszuwerten.
+    anweisung: |
+      Du bist ein erfahrener Chart-Händler. Du bekommst Bilder mit je zwölf Tages-Charts (Feld 1 bis 12, von links oben
+      nach rechts unten). Jeder Chart zeigt 50 Tageskerzen und die 20-Tage-Linie, ohne Namen, Datum und Preise.
+      Entscheide für jeden Chart, wo der Kurs nach den nächsten fünf Handelstagen steht, verglichen mit dem letzten
+      Schluss ganz rechts. Nutze alles, was ein Chart-Händler nutzt, also Trend, Wendepunkte, Unterstützung und
+      Widerstand, Muster wie Doppeltop, Kopf-Schulter, Dreieck oder Fahne, die letzten Kerzen und den Abstand zur Linie.
+      Sieh jeden Chart für sich an. Es gibt keine Quote, wie oft was richtig ist.
+      richtung ist 1 (steht höher), -1 (steht tiefer) oder 0 (du siehst keinen Vorteil).
+      sicherheit ist 1 (Bauchgefühl), 2 (mehrere Zeichen passen) oder 3 (klares Bild).
+      muster ist ein kurzes Stichwort ohne Komma, was dich überzeugt hat.
+    antworten: >-
+      Alle Antworten stehen in suche/chart_blick_antworten.csv und werden committet, bevor gerechnet wird. Danach wird keine
+      Antwort geändert.
+    erkennungsprobe: >-
+      Nach dem Lesen und vor der Rechnung bekommt ein weiterer frischer Lauf 48 echte Charts der Runde und soll zu jedem
+      Markt (aus der Liste der 20) und Monat (Januar 2024 bis Oktober 2026) raten. Seine Antworten stehen in
+      suche/chart_blick_erkennung.csv und werden vor der Rechnung committet. Trifft er bei mindestens 3 Charts beides zugleich (Monat auf einen Monat genau),
+      kennt das Modell die Charts, und die Runde ist ungültig, egal wie sie ausgeht. Durch Raten ist weniger als ein
+      Treffer zu erwarten.
+    handel: >-
+      Wie die Bild-Modelle der ersten Runde. Einstieg zum Markt am Handelstag nach dem Chart-Tag ab 18:00 New York, nicht von
+      20:55 bis 23:05 UTC und nicht 15 Minuten um Fed, CPI und NFP. Stop stop_atr mal ATR 14 der Tage bis zum Chart-Tag,
+      kein Ziel, Ausstieg zum Markt um 15:55 New York am fünften Handelstag nach dem Chart-Tag.
+
+  bilder:
+    tage: 50
+    linie_tage: 20
+    chart_tage: 60
+    abstand_min: 11              # fünf Chart-Tage weiter sind also mindestens 55 Handelstage (50 Kerzen und 5 Tage danach)
+    leser: 10
+    felder: 12
+    saat: 20261222
+    gruppen:
+      - [SPXUSD, GRXEUR, JPXJPY, XAUUSD, EURUSD, USDJPY, USDCAD, NZDUSD, EURGBP, AUDNZD]
+      - [NSXUSD, UKXGBP, XAGUSD, GBPUSD, USDCHF, AUDUSD, EURJPY, GBPJPY, EURCHF, GBPNZD]
+    erkennung: {charts: 48, ungueltig_ab: 3}
+    runde: {von: "2024-03-14", bis: "2026-10-21"}
+    probe: {von: "2021-03-15", bis: "2023-12-15", fenster_von: "2021-03-01", fenster_bis: "2023-12-29", mitte: "2022-08-01"}
+
+  gemeinsam:
+    handel: {horizont_tage: 5, stop_atr: 2.0, aus_min: 955, sperre_utc: [1255, 1385], termin_sperre_min: 15, frist_min: 240}
+
+  regeln:
+    blick_alle:   {art: blick, lesart: echt, sicher_ab: 1}     # jede Antwort steigt oder fällt zum echten Chart
+    blick_sicher: {art: blick, lesart: echt, sicher_ab: 2}     # nur Antworten mit dieser Sicherheit oder mehr
+    blick_einig:  {art: blick, lesart: einig}                  # nur wenn echter und gespiegelter Chart dasselbe sagen
+
+  varianten:                     # genau diese 3, jede auf allen 20 Märkten zusammen
+    blick_alle:   {regel: blick_alle,   maerkte: &alle [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, XAGUSD, EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, NZDUSD, EURJPY, GBPJPY, EURGBP, EURCHF, AUDNZD, GBPNZD]}
+    blick_sicher: {regel: blick_sicher, maerkte: *alle}
+    blick_einig:  {regel: blick_einig,  maerkte: *alle}
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Variante wandert als Block um k gültige Handelstage nach vorn, je Markt.
+    schwankung: Stop-Abstand, Ziel-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 der Handelstage am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    verschiebungen: 1 bis N minus 61, N ist die kleinste Zahl gültiger Handelstage im Fenster über die Märkte der Variante.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Ob die Blicke mehr bringen als dieselben Trades (Markt, Richtung, Stop, Haltedauer) an beliebigen anderen
+      Handelstagen. Ein Vorteil allein aus der Richtung (Indizes und Gold stiegen 2024 bis 2026) steckt auch in den
+      Zwillingen und zählt darum nicht.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die erste Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 3               # alle 3 Varianten
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber Holm oder z verfehlt. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein zweites Lesen, keine andere Anweisung, kein anderer Zeitraum, kein anderer Stop, keine andere Haltedauer, kein Markt
+      weniger und keine andere Lesart nach dem Ergebnis.
+
+  folge:
+    bestanden: >-
+      Ein bestandener Rückblick reicht hier nicht für einen Bot, weil das Modell in den Jahren 2024 bis 2026 trainiert wurde.
+      Es gibt eine Karte an Kiron für ein Vorwärtszählen ohne Geld mit eigener versiegelter Datei. Erst danach käme ein
+      Demo-Bot in Frage. Kein echtes Geld.
+    kandidat: höchstens dasselbe Vorwärtszählen ohne Geld, wenn Kiron es will.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+
+  melden:
+    je_variante: >-
+      Trades, Gewinnfaktor, Summe in R, robust, Hälften, 2026, Kauf und Verkauf getrennt, Zufallsvergleich (Rang, p, z).
+    auskunft: >-
+      Trefferquote der Richtung nach fünf Handelstagen für echte und gespiegelte Charts, Anteil "steigt", wie oft sich die
+      Leser desselben Charts einig waren, und die Erkennungsprobe. Lässt nichts bestehen oder durchfallen, außer der
+      Erkennungsprobe.
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro (1.000 € Konto, 10 € je R).
+
+  vor_dem_siegel:
+    zufall: >-
+      32 Läufe auf Kursen März 2021 bis Dezember 2023 (ohne DAX) mit gewürfelten Antworten, je drei Varianten, zusammen 96. z
+      im Mittel 0,04 mit Streuung 1,06, also keine Verzerrung. 7 von 96 schlugen 95 % der Verschiebungen (zu erwarten etwa
+      5). Keiner bestanden, einmal Kandidat. Gewinnfaktor ohne Vorteil zwischen 0,56 und 1,30, die kleine Zahl der Trades
+      streut also stark, und erst z ab 3 zählt.
+    leseprobe: >-
+      Ein Leser las 114 Charts aus den Jahren 2021 bis 2023 mit genau dieser Anweisung. Alle Antworten waren gültig, 56-mal
+      steigt, 52-mal fällt, 6-mal kein Vorteil, 38-mal Sicherheit 2, nie 3. Darum gilt für blick_sicher Sicherheit ab 2, das
+      lässt etwa 200 Trades erwarten. Ob die Antworten stimmten, wurde nicht nachgesehen.

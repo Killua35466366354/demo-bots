@@ -16,6 +16,7 @@ suche/ gehören zu versiegelten Rechnungen und bleiben, neue Rechnungen nehmen h
   gemeinsam, einzeln gezogen sieht Glück darum seltener aus, als es ist (VK-28).
 - p_geeicht: wie oft eine Fassung ohne Vorteil so viel verdient wie gezählt, gemessen an ihren eigenen alten Trades.
 - marke: ordnet einen alten Test ein, "klar schlecht" oder "zu wenig Daten".
+- kosten_zahl: wie stark die Kosten eine Fassung schon vor dem Test belasten (VK-37). Braucht kein Ergebnis.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ from statistics import NormalDist
 import numpy as np
 
 NORMAL = NormalDist()
+KOSTEN_GRENZE = 1.0           # kosten_zahl, ab der sich ein Test nicht lohnt
 KLEINER_VORTEIL = 0.15        # R je Trade, die Größe aus der Prüfung vom 10.12.2026
 STREUUNG = 1.5                # R je Trade, übliche Streuung einer Regel mit Stop bei 1 R
 VORTEIL_JE_STREUUNG = 0.1     # derselbe kleine Vorteil als Anteil der Streuung, für Bots mit weitem oder engem Stop
@@ -114,6 +116,22 @@ def trennschaerfe(trades: int, vorteil: float = KLEINER_VORTEIL, streuung: float
                   fassungen: int = 1) -> float:
     """Anteil der Fälle, in denen ein Test mit so vielen Trades einen echten Vorteil dieser Größe erkennt."""
     return NORMAL.cdf(vorteil * math.sqrt(trades) / streuung - NORMAL.inv_cdf(1 - alpha / fassungen))
+
+
+def kosten_zahl(kosten_r: float, trades_je_jahr: float, ziel_r: float | None = None, streuung: float | None = None) -> float:
+    """Kosten eines Jahres, gemessen an der üblichen Schwankung eines Jahres: Kosten je Trade in R durch die Streuung je
+    Trade, mal Wurzel aus der Zahl der Trades im Jahr. So groß müsste die Sharpe-Zahl vor Kosten sein, nur um bei null zu
+    landen. Über KOSTEN_GRENZE hatten von 13.781 Fassungen der Gold-Matrix nur 39 einen Gewinnfaktor ab 1,2, unter 0,25
+    waren es 30 von 100 (VK-37, 22.12.2026).
+
+    kosten_r ist Spread und Gebühr geteilt durch den Stop-Abstand. Die Streuung ist bei festem Ziel ohne Vorteil die Wurzel
+    aus ziel_r, sonst gilt der übergebene Wert oder STREUUNG. Vor einer Suche rechnen, die Fassungen über der Grenze
+    in der Regeldatei nennen und weglassen. Dann zählen sie auch bei Holm nicht mit. Nie nach dem Ergebnis anwenden."""
+    if streuung is None:
+        streuung = STREUUNG if ziel_r is None else math.sqrt(ziel_r) if ziel_r > 0 else 0.0
+    if kosten_r < 0 or trades_je_jahr < 0 or streuung <= 0:
+        raise ValueError("Kosten und Trades dürfen nicht unter 0 liegen, Ziel und Streuung müssen darüber liegen.")
+    return kosten_r / streuung * math.sqrt(trades_je_jahr)
 
 
 def marke(trades: int | None, gewinnfaktor: float | None) -> str:

@@ -4,7 +4,8 @@
   Wahl vom 22.12.2026 ("Zweiten Bot daneben testen"). Das Original [gold-ausbruch4h](gold-ausbruch4h.md) bleibt
   unverändert.
 - Dieselbe Regel viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein
-  Stück mit 1,25 € Risiko, zusammen höchstens 5 €.
+  Stück mit 1,25 € Risiko. Bei weitem Stop ist die kleinste Größe des Brokers mehr als das, darum gibt es eine feste
+  Grenze: Eine Runde und alle offenen Stücke riskieren zusammen nie mehr als 5 €. Sonst fällt das Stück aus.
 - Der Test ist bestanden (`suche/ergebnis_angehensweisen.md`, `raster_gold`), brachte im Rückblick aber nicht mehr Geld als
   das Original (211 € statt 232 € bei 10 € Risiko), nur ein flacheres Tal (12 statt 16 €). Vor 2024 verlor die Regel.
 - **Konto:** Account 7, geteilt mit `welt-ausbruch4h` und `williams-us` (beide ohne Gold). `suche/VORAB_zwilling.yaml`

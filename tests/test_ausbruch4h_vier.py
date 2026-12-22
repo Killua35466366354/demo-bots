@@ -214,6 +214,7 @@ def test_vier_stuecke_ergeben_eine_runde(w, monkeypatch):  # noqa: F811
         assert not z["stuecke"]
         st, z, _ = _lauf(k, st, t + MIN)
         assert len(z["stuecke"]) == 1 and z["stuecke"][0]["grund"] == "zeit" and z["stuecke"][0]["kerzen"] == 4
+        assert z["stuecke"][0]["risiko_eur"] == pytest.approx(0.02 * 60 / 1.08, abs=1e-3)
         stuecke += z["stuecke"]
         runden += z["trades"]
     assert len(runden) == 1 and [s["versatz"] for s in stuecke] == list(av.VERSATZ) and not k.pos
@@ -234,6 +235,25 @@ def test_gleiche_startzeit_noch_einmal_beginnt_eine_neue_runde(w, monkeypatch): 
     st, z, _ = _lauf(k, st, c + MIN)
     assert z["stuecke"][0]["grund"] == "stop" and z["stuecke"][0]["r"] <= -1.0 and not z["trades"]
     assert len(st["runden"]) == 2 and st["runden"][1]["stuecke"][0]["versatz"] == 0
+
+
+def test_eine_runde_riskiert_nie_mehr_als_fuenf_euro(w, monkeypatch):  # noqa: F811
+    """Bei 200 $ Stop ist die kleinste Größe 0,01 Unzen schon 1,85 € Risiko. Zwei Stücke gehen, das dritte fiele über 5 €."""
+    ein = [TAG + pd.Timedelta(hours=h) for h in (11, 12, 13)]
+    monkeypatch.setattr(av, "signal", lambda std, t_g, now, bid, versatz: _sig(dist=200.0) if t_g in ein else _nichts())
+    k, st = Konto7(w.std), {}
+    for t in ein:
+        st, z, _ = _lauf(k, st, t + MIN)
+    assert len(k.posts()) == 2 and [s["risiko_eur"] for s in st["runden"][0]["stuecke"]] == [1.8519, 1.8519]
+    assert any("zusammen 5.56 € Risiko, erlaubt sind 5.00 €" in g for g in z["log"][-1]["gruende"])
+    # vier Stücke zum vollen Viertel passen immer
+    voll = [{"id": "a", "stuecke": [{"id": str(v), "versatz": v, "risiko_eur": 1.25, "r": None} for v in (0, 60, 120)]}]
+    assert av.risiko_mit(voll, 180, 1.25) == av.RISIKO_RUNDE == 5.0 == ab.RISIKO_EUR
+    voll[0]["stuecke"][0]["r"] = -1.0                                   # ein Stück der Runde ist schon zu und zählt weiter
+    assert av.risiko_mit(voll, 180, 1.25) == 5.0
+    assert av.risiko_mit(voll, 60, 1.25) == 1.25 + 2 * 1.25              # neue Runde: nur was noch offen ist
+    voll[0]["stuecke"][1].pop("risiko_eur")
+    assert av.risiko_mit(voll, 180, 1.25) == 5.0                         # ohne bekanntes Risiko zählt das volle Viertel
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -303,6 +323,7 @@ def test_nur_auf_account_7(w, monkeypatch):  # noqa: F811
     _signale(monkeypatch, {TAG + 12 * STD: 1})
     st, z, blick = _lauf(k, {}, TAG + 12 * STD + MIN)
     assert z["log"][0]["event"] == "kein Konto" and not [c for c in k.calls if c[0] in ("POST", "konto")]
+    assert "Account 7 nicht gefunden" in blick["fehler"][0], "ohne Konto gibt es auch keinen Ausstieg, die Wache soll es sehen"
     monkeypatch.setattr(av, "KONTO", "")
     assert _lauf(Konto7(w.std), {}, TAG + 12 * STD + MIN)[1]["log"][0]["event"] == "kein Konto"
     monkeypatch.setattr(av, "KONTO", "9" + ab.HAUPT_ENDUNG)
@@ -507,6 +528,7 @@ def test_regeln_sind_versiegelt_und_passen_zum_code(monkeypatch):
     assert r["bot"] == av.BOT_ID and r["original"] == av.ORIGINAL == ab.BOT_ID and r["konto"]["name"] == av.KONTO_NAME
     assert tuple(r["startzeiten_versatz_min"]) == av.VERSATZ and r["signalkerze_min_stunden"] == av.MIN_STUNDEN
     g = r["groesse"]
+    assert g["risiko_runde_eur"] == av.RISIKO_RUNDE
     assert (g["risiko_eur"], g["max_unzen"], g["margin_anteil"]) == (av.RISIKO_EUR, av.MAX_OZ, av.MARGE_ANTEIL)
     assert r["urteil"]["pause_r"] == av.PAUSE_R and r["urteil"]["ersatz_nach_runden"] == zw.regel()["ersatz"]["ab_trades"]
 

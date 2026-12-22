@@ -14,8 +14,8 @@ suche/VORAB_angehensweisen.yaml. Sie hat ihren Test bestanden, brachte im Rückb
 Prüfsumme im Protokoll vor dem Start. Ohne passende Prüfsumme öffnet der Bot nichts.
 
 Zählung: Eine Runde ist ein Trade. Sie beginnt mit dem ersten Stück und nimmt jedes weitere auf, solange eines offen ist,
-aber jede Startzeit höchstens einmal. Sonst beginnt eine neue Runde. So riskiert eine Runde nie mehr als ein Trade des
-Originals. Ihr Ergebnis in R ist die Summe ihrer Stücke geteilt durch vier. journal/gold-ausbruch4h-vier/trades.jsonl hat
+aber jede Startzeit höchstens einmal. Sonst beginnt eine neue Runde. Bei weitem Stop ist die kleinste Größe des Brokers
+mehr als ein Viertel. Würde die Runde damit über 5 € riskieren, gibt es kein weiteres Stück. Ihr Ergebnis in R ist die Summe ihrer Stücke geteilt durch vier. journal/gold-ausbruch4h-vier/trades.jsonl hat
 eine Zeile je Runde, stuecke.jsonl eine je Stück. Das Urteil fällt nach suche/VORAB_zwilling.yaml (suche/zwilling.py),
 je Runde und je Stück.
 
@@ -58,7 +58,8 @@ EPIC = ab.EPIC
 KONTO_NAME = "Account 7"              # geteilt mit welt-ausbruch4h und williams-us, die beide kein Gold handeln
 VERSATZ = (0, 60, 120, 180)           # Minuten nach 18 Uhr New York, zu denen die 4-Std.-Kerzen beginnen
 STUECKE = len(VERSATZ)
-RISIKO_EUR = ab.RISIKO_EUR / STUECKE  # je Stück ein Viertel des Einsatzes des Originals
+RISIKO_RUNDE = ab.RISIKO_EUR          # so viel riskiert eine Runde höchstens, und nie mehr liegt gleichzeitig offen
+RISIKO_EUR = RISIKO_RUNDE / STUECKE   # je Stück ein Viertel des Einsatzes des Originals
 MAX_OZ = ab.MAX_OZ / STUECKE
 MAX_RISIKO_FAKTOR = ab.MAX_RISIKO_FAKTOR
 MARGE_ANTEIL = ab.MARGE_ANTEIL
@@ -209,15 +210,34 @@ def groesse(dist: float, q) -> tuple[float | None, str]:
 # --------------------------------------------------------------------------------------------------------------------
 # Runden und Urteil
 
-def runde_zuordnen(runden: list[dict], versatz: int, stueck: str) -> None:
-    """Legt ein neues Stück in die laufende Runde. Ist dort nichts mehr offen oder war diese Startzeit schon dabei,
-    beginnt eine neue."""
+def laufende_runde(runden: list[dict], versatz: int) -> dict | None:
+    """Die Runde, in die ein neues Stück dieser Startzeit käme. None, wenn eine neue beginnt, weil in der letzten nichts
+    mehr offen ist oder diese Startzeit schon dabei war."""
     letzte = runden[-1] if runden else None
     if letzte is None or not any(s["r"] is None for s in letzte["stuecke"]) or any(
             s["versatz"] == versatz for s in letzte["stuecke"]):
-        letzte = {"id": stueck, "stuecke": []}
-        runden.append(letzte)
-    letzte["stuecke"].append({"id": stueck, "versatz": versatz, "r": None})
+        return None
+    return letzte
+
+
+def runde_zuordnen(runden: list[dict], versatz: int, stueck: str, risiko_eur: float | None = None) -> None:
+    """Legt ein neues Stück in die laufende Runde oder beginnt eine neue."""
+    runde = laufende_runde(runden, versatz)
+    if runde is None:
+        runde = {"id": stueck, "stuecke": []}
+        runden.append(runde)
+    runde["stuecke"].append({"id": stueck, "versatz": versatz, "risiko_eur": risiko_eur, "r": None})
+
+
+def risiko_mit(runden: list[dict], versatz: int, neu_eur: float) -> float:
+    """Was mit einem neuen Stück auf dem Spiel stünde: das Größere aus dem Risiko seiner ganzen Runde und dem Risiko aller
+    offenen Stücke. Ein Stück ohne bekanntes Risiko zählt mit dem vollen Viertel."""
+    def summe(stuecke) -> float:
+        return sum(RISIKO_EUR if s.get("risiko_eur") is None else float(s["risiko_eur"]) for s in stuecke)
+
+    runde = laufende_runde(runden, versatz)
+    offen = summe(s for r in runden for s in r["stuecke"] if s["r"] is None)
+    return neu_eur + max(offen, summe(runde["stuecke"]) if runde else 0.0)
 
 
 def runde_fertig(r: dict) -> dict:
@@ -303,7 +323,7 @@ class Stueck(ab.Lauf):
 
     def uebernehmen(self, p: dict, plan: dict, opened_utc: str) -> None:
         super().uebernehmen(p, plan, opened_utc)
-        runde_zuordnen(self.vier.st["runden"], self.versatz, self.st["trade"]["id"])
+        runde_zuordnen(self.vier.st["runden"], self.versatz, self.st["trade"]["id"], plan.get("risiko_eur"))
 
     def fuehren(self) -> None:
         """Ausstieg zum Markt nach vier fertigen 4-Std.-Kerzen dieser Startzeit, spätestens nach der Haltezeit."""
@@ -382,9 +402,14 @@ class Stueck(ab.Lauf):
         if fremde:
             gruende.append("fremde Gold-Position auf dem Konto")
         size, warum = groesse(dist, q)
+        risiko = None
         if size is None:
             gruende.append(warum)
         else:
+            risiko = round(size * (q.lot or 1.0) * dist / q.eur_rate, 4)
+            zusammen = risiko_mit(self.vier.st["runden"], self.versatz, risiko)
+            if zusammen > RISIKO_RUNDE + 1e-6:
+                gruende.append(f"zusammen {zusammen:.2f} € Risiko, erlaubt sind {RISIKO_RUNDE:.2f} € je Runde")
             marge = size * (q.lot or 1) * q.bid * q.margin_pct / 100 / (q.eur_rate or 1)
             if available_eur is not None and marge > MARGE_ANTEIL * available_eur:
                 gruende.append(f"Margin {marge:.0f} € wäre mehr als {MARGE_ANTEIL:.0%} des freien Gelds ({available_eur:.0f} €)")
@@ -400,7 +425,7 @@ class Stueck(ab.Lauf):
             return
         fertig(f"{SEITE[d]} gesendet", **kurz_info)        # vor der Order: nie eine zweite Order für dieselbe Kerze
         vorher = {str(p["position"].get("dealId")) for p in gold} | self.vier.eigene_deals()
-        plan = {"grenze": str(t_g), "richtung": d, "size": size, "dist": dist, "spaet_min": spaet}
+        plan = {"grenze": str(t_g), "richtung": d, "size": size, "dist": dist, "spaet_min": spaet, "risiko_eur": risiko}
         conf = None
         try:
             self.nur_mein_konto()
@@ -489,6 +514,7 @@ class Vier:
         for r in self.st["runden"]:
             for s in r["stuecke"]:
                 if s["id"] == rec["id"] and s["versatz"] == versatz and s["r"] is None:
+                    rec["risiko_eur"] = s.get("risiko_eur")
                     s.update({k: rec[k] for k in ("r", "pnl_eur", "richtung", "opened_utc", "closed_utc", "grund")})
 
     def runden_buchen(self) -> None:
@@ -551,7 +577,8 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, e: dict | 
     konto = next((a for a in client.accounts() if KONTO and str(a.get("accountId")) == KONTO), None)
     if konto is None or KONTO.endswith(ab.HAUPT_ENDUNG):
         v.ev("kein Konto", konto=KONTO_NAME)
-        return v.st, zeilen, {"status": f"{KONTO_NAME} nicht gefunden, nichts gehandelt"}
+        text = f"{KONTO_NAME} nicht gefunden, nichts gehandelt"      # auch kein Ausstieg, darum meldet der Lauf rot
+        return v.st, zeilen, {"status": text, "fehler": [text]}
     v.andere_gold = sorted(bid for bid, aid in (konten.load().get("zuordnung") or {}).items()
                            if str(aid) == KONTO and "gold" in str(bid).lower() and bid != BOT_ID)
     vorher = client.account_id

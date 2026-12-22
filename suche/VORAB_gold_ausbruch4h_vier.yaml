@@ -52,27 +52,35 @@ gold_ausbruch4h_vier:
       Rückblick kam das bei 631 Stücken nie vor. Die Einstellung des Kontos wird nicht geändert.
 
   groesse:
-    risiko_eur: 1.25                     # je Stück ein Viertel des Originals, zusammen höchstens 5 Euro je Runde
+    risiko_eur: 1.25                     # je Stück ein Viertel des Originals
+    risiko_runde_eur: 5.0                # so viel riskiert eine Runde höchstens, und nie mehr liegt gleichzeitig offen
     max_unzen: 0.25
     margin_anteil: 0.2
     runden: >-
       Auf die Schrittweite des Brokers abgerundet, mindestens die kleinste Größe (bei Gold 0,01 Unzen). Bei weitem Stop
-      ist die kleinste Größe schon mehr als ein Viertel. Erlaubt ist höchstens das doppelte Risiko, sonst gibt es kein
-      Stück. Darum können Stücke 0,63 bis 2,50 Euro riskieren, und gezählt wird in R, nicht in Euro. Mit den Stops des
-      Rückblicks wären etwa 72 von 631 Stücken aufgerundet und 3 ausgelassen worden.
+      ist die kleinste Größe schon mehr als ein Viertel. Erlaubt ist je Stück höchstens das doppelte Risiko, sonst gibt
+      es kein Stück. Darum können Stücke 0,63 bis 2,50 Euro riskieren, und gezählt wird in R, nicht in Euro.
+    grenze_je_runde: >-
+      Würde ein neues Stück das Risiko seiner Runde oder aller offenen Stücke zusammen über risiko_runde_eur heben, gibt
+      es dieses Stück nicht. Gemessen wird vom Einstieg bis zum Stop. Eine Kurslücke kann mehr kosten, wie beim Original.
+    im_rueckblick: >-
+      Nur mit den Stops und Zeiten des Rückblicks gezählt, ohne Ergebnis, je nach Eurokurs (1,17 oder 1,08 Dollar). 47
+      bis 76 von 631 Stücken wären aufgerundet worden, fast alle 2026 (46 bis 63 von 160), weil die Stops mit dem Goldpreis
+      weiter wurden. 3 Stücke wären wegen eines zu weiten Stops ausgefallen und 7 bis 16 wegen der Grenze je Runde. Der
+      Zwilling handelt also etwas weniger Stücke als der Test.
 
   zaehlung:
     trade: >-
       Eine Runde zählt als ein Trade. Sie beginnt mit dem ersten Stück und nimmt jedes weitere auf, solange eines offen
-      ist, aber jede Startzeit höchstens einmal. Sonst beginnt eine neue Runde. So riskiert eine Runde nie mehr als ein
-      Trade des Originals, und vier Stücke auf dieselbe Bewegung zählen nicht als vier Beweise.
+      ist, aber jede Startzeit höchstens einmal. Sonst beginnt eine neue Runde. Eine Runde riskiert nie mehr als ein Trade
+      des Originals, und vier Stücke auf dieselbe Bewegung zählen nicht als vier Beweise.
     r: >-
       Summe der R ihrer Stücke geteilt durch vier, also in Einheiten des vollen Einsatzes. Auch eine Runde mit einem
       Stück wird durch vier geteilt, denn mehr Geld war nicht im Spiel.
     ergebnis_je_stueck: Wie beim Original (Füllkurs bis Ausstieg durch Stop-Abstand, minus Übernachtgebühr).
     erwartet: >-
       Im Rückblick 200 Runden aus 631 Stücken, 1,37 je Woche (das Original 1,05 Trades je Woche). 114 Runden hatten vier
-      Stücke, 24 nur eines. Eine Runde dauerte im Median 19 Stunden, höchstens 91.
+      Stücke, 24 nur eines. Mit den Grenzen aus groesse wären es 198 Runden. Eine Runde dauerte im Median 19 Stunden, höchstens 91.
     ab: start_utc im Eintrag in suche/zwillinge.yaml, nach dem Siegel dieser Datei
 
   urteil:
@@ -121,7 +129,8 @@ gold_ausbruch4h_vier:
       Andere Kurse: Der Test rechnete mit Kerzen von HistData, der Bot mit Stundenkerzen von Capital.com. Ein knapper
       Ausbruch kann fehlen oder dazukommen. Spread, Füllung am Stop und Übernachtgebühr weichen ab wie beim Original.
     - >-
-      Kleine Stücke werden auf 0,01 Unzen gerundet (siehe groesse). Der Test rechnete ohne Rundung.
+      Kleine Stücke werden auf 0,01 Unzen gerundet, und einzelne fallen wegen der Grenzen aus (siehe groesse). Der Test
+      rechnete ohne Rundung und ohne diese Grenzen.
     - Fällt ein Lauf in der ganzen Frist aus, verfällt das Signal. Im Test gibt es das nicht.
     - Bei einem offenen Stück der Gegenrichtung lässt der Bot das neue aus. Im Test kam der Fall nicht vor.
 

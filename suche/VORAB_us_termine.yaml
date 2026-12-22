@@ -1,0 +1,77 @@
+# Runde "US-Termine" (Bot-Rat, 22.12.2026). Festgelegt, bevor ein einziges Ergebnis dieser Methoden gerechnet wurde.
+# Kiron, 22.12.2026 16:58 UTC: "dass halt der Welttracker das Internet sozusagen durchforstert ... um halt dann auch an Trading
+# und eventuell den Strategien das zu anpassen und dort dann eventuell den Markt predictbar zu verhindern oder zu nutzen. Und
+# versuche ansonsten nochmal die Strategien alle einzeln so langsam zu verbessern". 17:02 UTC: "die News, weiter zu verstehen ...
+# in welchem Maße und wie lange oder wie kurz das manchmal brauchen kann".
+
+format: 1
+us_termine:
+  frage: >-
+    Verdienen die laufenden Regel-Bots mehr, wenn sie rund um die drei stärksten US-Termine weniger handeln?
+  warum_neu: >-
+    Die Messung welt/ergebnis_nachrichten_wirkung.md (portfolio-manager, 22.12.2026) sagt, wie stark und wie lange ein Termin
+    wirkt, aber nicht wohin. Im Archiv steht zu den Terminen nur Pine-K5 (pine-k5-flach-vor-us-daten, 0 von 3), dazu eigene
+    Termin-Strategien (r10-zahlen, r10-fed, gr-test-zahlentag-us, termin-ruhig-feiertag-ezb). Für die übrigen laufenden Bots ist
+    die Frage nicht gerechnet.
+  erwartung: >-
+    Eher nein. Pine-K5 verlor mit jeder Fassung, und Filter kosten Gold-Bots oft die besten Trades (Lehre 57). Gerechnet wird
+    trotzdem, weil es Kirons Frage ist und die Antwort für alle Bots fehlt.
+  programme:
+    ordner: Projektordner bot-rat/2026-12-22-us-termine
+    us_termine.py: 376ab3315d4255b898f30a3d18c5e8eefcb113bcb579540f3c228ed96f55805a
+    welten.jsonl: 044caeef4531ce6bffe05e93d7cc9dcd650de96f20068e96f47772a63fd25fbb
+    kaufmethoden.py: d36d8d74b72a17421e48ace136af58233d8e072afef28806417710cc9181762e
+    trades_original.csv.gz: 52a06712386160b23710e53ae81979c81110f0ba995f87c5b06796dd35e0efbd
+    termine.yaml: c045f4e23b56ccd05f8a5ee1f711739fa106db085ca6ce405354b8aba7d003b7
+  bots: >-
+    Dieselben zwölf Regel-Bots und dieselben 5.979 Trades wie in VORAB_kaufmethoden.yaml. Alle zwölf zusammen sind eine
+    Gruppe, weil die Vermutung für alle gleich ist und ein einzelner Bot viel zu wenige Termine erlebt.
+  termine: >-
+    Fed-Entscheid (14:00 New York), US-Inflation und US-Arbeitsmarkt (08:30 New York) aus gold/v2/termine.yaml, echte
+    Veröffentlichungstage. Von Januar 2024 bis Oktober 2026 sind das 23, 33 und 33.
+  methoden:
+    vorher_schliessen: >-
+      Offene Trades 5 Minuten vor dem ersten Termin zum Marktkurs schließen, kein neuer Einstieg für dieses Signal. Betrifft
+      468 Trades. Hat die Groß-Box schon ein Teil-Ziel erreicht, bleibt der Rest unverändert.
+    vortag_nicht_kaufen: In den 24 Stunden vor einem Termin kein neuer Kauf oder Verkauf. Betrifft 653 Trades.
+    danach_nicht_kaufen: >-
+      Vom Termin an kein neuer Einstieg, solange der Markt laut Messung unruhig ist, nach der Fed 6 Stunden, nach dem
+      Arbeitsmarkt 5 Stunden, nach der Inflation 90 Minuten. Betrifft 187 Trades.
+  halber_einsatz: >-
+    Halber Einsatz statt gar kein Trade ist rechnerisch genau der halbe Unterschied und hat denselben p-Wert. Er ist darum
+    kein eigener Test und steht nur als Satz im Ergebnis.
+  gleich_bleibt: >-
+    Signal, Einstieg, Stop, Ziel und Stückzahl. Gezählt wird in R des Originals. Ein ausgelassener Trade zählt 0 R. Wird
+    ein Signal ausgelassen oder früher geschlossen, nimmt der Bot dafür kein anderes. Die Übernachtgebühr zählt anteilig bis
+    zum Schließen. Der Spread beim Schließen ist der normale dieser Viertelstunde, vor einer Nachricht ist er in echt eher
+    größer, das macht die erste Methode etwas zu schön.
+  spread_grossbox: >-
+    Die Groß-Box bekommt hier von Anfang an ihren eigenen Spread als Anteil am Kurs (Fehler der Runde Kaufmethoden).
+  fenster: {von: 2024-01-01, mitte: 2025-06-01, bis: 2026-10-30}
+  urteil:
+    einheit: je Methode, drei Tests
+    p_wert: >-
+      Es zählt der größte von drei Werten. Erstens Unterschied je Woche, Vorzeichen 10.000-mal zufällig gedreht, einseitig.
+      Zweitens derselbe Wert, geeicht an 2.000 erfundenen Märkten ohne Vorteil. Drittens 2.000 falsche Kalender, in denen
+      jeder Termin um eine bis drei Wochen verschoben ist (gleicher Wochentag, gleiche Uhrzeit, nie näher als zwei Tage an
+      einem echten Termin). Nur wenn die echten Tage besser sind als die falschen, liegt es am Termin.
+    holm: {alpha: 0.05, anzahl: 3}
+    bestanden_heisst:
+      - p nach Holm unter der Grenze
+      - Unterschied über 0 in beiden Hälften und in 2026
+      - Gewinnfaktor nicht schlechter als beim Original
+      - Unterschied auch mit 1,5-fachem Spread über 0
+      - mindestens 100 betroffene Trades
+      - mehr als die Hälfte der Bots mit mindestens 5 betroffenen Trades besser als ihr Original
+  was_die_pruefung_sehen_kann: >-
+    In den erfundenen Märkten streut der Unterschied um 9,9, 18,8 und 10,1 R. Sicher findet die Prüfung darum nur
+    Verbesserungen ab etwa 30, 56 und 30 R in 34 Monaten, bei 5 € je Trade etwa 4 bis 8 € im Monat. Kleinere bleiben unbewiesen.
+  kosten_sieb: Kirons eigene Frage, sie wird ohne Sieb gerechnet. Keine Methode macht mehr Trades als heute.
+  auskunft: >-
+    Zahlen je Bot und je Termin-Art, das tiefste Tal vorher und nachher und wie viel die betroffenen Trades im Original
+    verdienten. Nichts davon ändert das Urteil.
+  wenn_bestanden: >-
+    Kein laufender Bot ändert sich. Der Bot mit dem größten Unterschied, der in beiden Hälften besser war, wird Kandidat für
+    einen Zwilling nach VORAB_zwilling.yaml, nur nach Kirons Wahl auf einer Karte und über einen PR.
+  wenn_nicht_bestanden: >-
+    Archiv und Lehre. Kein anderes Fenster, keine einzelne Termin-Art und keine Auswahl einzelner Bots nach dem Ergebnis.

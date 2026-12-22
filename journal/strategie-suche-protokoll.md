@@ -361,6 +361,8 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-22 11:07 UTC: VORAB_schatten_eichung sha256 db33b8e1aa4e3354babd5aab0fc4f1e95617955fcc8890963c9e8cd75e04dd04
 - 2026-12-22 11:17 UTC: VORAB_schatten_quelle sha256 11c892864c4f5430dfa77e24f90aead1f4269da0111b313162bc60b89ccdcfa9
 - 2026-12-22 13:33 UTC: VORAB_kombinierer_margin_stop sha256 69a3c89d2b0217cfeb8aac20c9957220526d7d8b8d41543dc5db4258a74a5e58
+- 2026-12-22 17:20 UTC: VORAB_kaufmethoden sha256 417f0f477593c96391ba95f46aa50c2f6c38018c6a34552faa00494c8fbd1e1b
+- 2026-12-22 17:34 UTC: VORAB_us_termine sha256 b73377db44657a0789b67e4e576dfb36c2a520c7639cfc0f1fda2692dc423c50
 - 2026-12-22 17:22 UTC: VORAB_zeitebenen sha256 5740b83151da33e10f69fa42831668556d7bd890c96d6ed63e1b45bb6f1c2b64
 - 2026-12-22 17:28 UTC: VORAB_chart_muster_nachpruefung sha256 74cc6b2085e24871d635f76444b6e9ecc01d8deb9c4fa7b10fa699bcb90ee571
 - 2026-12-22 17:32 UTC: Runde "Zeitebenen" (4 Std., 30, 15 und 5 Minuten zusammen, alte Hochs, neun Märkte) einmal gerechnet (suche/ergebnis_zeitebenen.md, ergebnis_zeitebenen.json sha256 dc8e85c6e16fefad7a7cd32689b916bdbfb6ace4a4a35fc9b0b3fb154f0d160b): 0 von 12 bestanden, alle durchgefallen. 01/2024 bis 10/2026 Gewinnfaktor Ausbruch 0,90 bis 0,91, Rücklauf 0,77 bis 0,84, Mitte 0,77 bis 0,86, Fehlausbruch 0,73 bis 0,84. Kein Unterschied mit gegen ohne 30 und 15 Minuten belegt (z höchstens 1,04). Kein Bot.

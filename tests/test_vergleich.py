@@ -250,6 +250,29 @@ def test_vergleich_nutzt_100_trades_und_61_tage_fuer_alle():
     assert vg.vergleich(datetime(2026, 11, 18, 8, 0, tzinfo=timezone.utc)) == v       # hängt nur vom Tag ab
 
 
+def test_neuere_haelfte_steht_schon_vor_100_trades_da_und_ist_der_schnitt_der_huerde():
+    trades = _t([1.0, 1.0, 1.0, -1.0, 0.5])
+    h = vg.neuere_haelfte(trades)
+    assert h["trades"] == 3 and h["summe_r"] == 0.5 and h["pf_r"] == 1.5      # ab der Hälfte, der mittlere zählt zur neueren
+    assert vg.neuere_haelfte([]) == vg.kennzahlen([])
+    assert vg.neuere_haelfte([{"pct": 1.0}, {"pct": -2.0}], "pct")["pf_r"] == 0.0
+    # Auch auf den echten Journalen: Anzeige und Hürde nehmen denselben Schnitt, je Bot auf den gezählten Trades
+    echt = {}
+    v = vg.vergleich(sammeln=echt)
+    for bid, ts in echt["gruppe"].items():
+        mit_r = [t for t in ts if t.get("r") is not None]
+        assert vg.neuere_haelfte(ts) == vg.kennzahlen(mit_r[len(mit_r) // 2:]), bid
+    for b in v["wunsch"] + v["rangliste"]:
+        h = b.get("neuere_haelfte")
+        if b.get("gruppe") in ("messung", "zwilling") or b.get("aktiv") is False:
+            assert h is None, f"{b['id']}: pruefe läuft hier nicht"
+        else:
+            assert 0 <= h["trades"] <= (b["ist"]["trades"] + 1) // 2, b["id"]
+    s = v["gruppe"]["streng"]
+    for x in (v["kombi"], v["gruppe"], s):
+        assert x["neuere_haelfte"]["trades"] == x["ist"]["trades"] - x["ist"]["trades"] // 2
+
+
 def test_ohne_siegel_der_neuen_datei_gilt_die_alte_regel(monkeypatch):
     monkeypatch.setattr(vg, "regel_alle", lambda: None)
     v = vg.vergleich(datetime(2026, 11, 18, 21, 0, tzinfo=timezone.utc))

@@ -39,7 +39,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     und in `journal/konten.json`. Sie wird von dort gelesen und nie abgetippt oder ausgegeben.
 11. **Kein Test wird abgeschaltet, übersprungen oder gelockert**, damit etwas grün wird. Eine versiegelte VORAB-Datei
     wird nie geändert. Eine neue Regel bekommt eine neue Datei.
-12. **Keine Modellnamen** in Commits, PR-Titeln, PR-Texten oder Code.
+12. **Keine Modellnamen** in Commits, PR-Titeln, PR-Texten oder Code. Die Mitautor-Zeile eines Commits heißt
+    `Co-Authored-By: Claude <noreply@anthropic.com>`, auch wenn die Arbeitsumgebung sie mit Modellnamen vorgibt.
+    `tests/test_commit_nachrichten.py` prüft das für neue Commits.
 13. **Fremde Bereiche:** Jeder Thread im Projekt besitzt seinen Code und seine Zweige. Erst absprechen, dann ändern.
 
 ## Siegel und Protokoll

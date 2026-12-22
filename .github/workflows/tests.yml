@@ -28,3 +28,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      # Die Tests vor den Bot-Schritten noch einmal, als hätte die Prüfung nach 15/40 Trades alle ihre Bots abgelöst. Wird
+      # dann einer rot, stünde sein Bot nach der nächsten Ablösung still, wie Williams am 01.12.2026.
+      - name: Tests der Bot-Schritte nach einer Ablösung
+        run: python -m suche.probe_abgeloest

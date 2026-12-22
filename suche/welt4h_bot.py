@@ -456,12 +456,10 @@ class Lauf:
                  "level": _num((a.get("details") or {}).get("level")),
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts or [] if a.get("type", "POSITION") == "POSITION" and a.get("status", "ACCEPTED") == "ACCEPTED"]
-        zu = sorted((r for r in rows if r["level"] is not None
-                     and (r["source"] in ("SL", "TP", "CLOSE_OUT") or "POSITION_CLOSED" in r["actions"])),
-                    key=lambda r: r["dateUTC"])
-        if not zu:
+        zu = belegt_pruefung.schluss_zeile(rows, tr["opened_utc"], tr["entry"])
+        if zu is None:
             return None, "", self.now
-        return zu[-1]["level"], str(zu[-1]["source"] or ""), _zeit(zu[-1]["dateUTC"], self.now)
+        return zu["level"], str(zu["source"] or ""), _zeit(zu["dateUTC"], self.now)
 
     # ---- Abgleich mit dem Konto ----
 

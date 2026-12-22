@@ -464,10 +464,8 @@ class Lauf:
                  "level": _num((a.get("details") or {}).get("level")),
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts or [] if a.get("type", "POSITION") == "POSITION" and a.get("status", "ACCEPTED") == "ACCEPTED"]
-        zu = sorted((r for r in rows if r["level"] is not None
-                     and (r["source"] in ("SL", "TP", "CLOSE_OUT") or "POSITION_CLOSED" in r["actions"])),
-                    key=lambda r: r["dateUTC"])
-        return (zu[-1]["level"], str(zu[-1]["source"] or "")) if zu else (None, "")
+        zu = belegt_pruefung.schluss_zeile(rows, tr["opened_utc"], tr["entry"])
+        return (zu["level"], str(zu["source"] or "")) if zu else (None, "")
 
     @staticmethod
     def passt(o: dict, p: dict) -> bool:

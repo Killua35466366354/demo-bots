@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import inspect
 
 import pytest
@@ -102,3 +103,39 @@ def test_die_aelteren_bots_buchen_den_schluss_nur_mit_beleg():
         quelle = inspect.getsource(funktion)
         assert quelle.count("close_position(") == 1 and "belegt_pruefung.belegt(" in quelle
         assert '"Schluss nicht belegt"' in quelle
+
+
+AUF = "2026-12-21T07:01:56"
+
+
+def az(zeit, source, level, *actions):
+    return {"dateUTC": f"2026-12-21T{zeit}", "source": source, "level": level, "actions": list(actions)}
+
+
+@pytest.mark.parametrize("actions", [(), ("POSITION_CLOSED",)])
+def test_ein_schluss_von_hand_wird_gefunden_auch_ohne_actions(actions):
+    """Die Eröffnung durch den Bot steht dort auch als USER, eine Minute nach der Startzeit des Laufs."""
+    zeilen = [az("12:30:10.100", "USER", 4050.0, *actions), az("07:02:58.500", "USER", 4000.0)]
+    assert schluss.schluss_zeile(zeilen, AUF, 4000.0)["level"] == 4050.0
+
+
+def test_die_eroeffnung_gilt_nie_als_schluss():
+    assert schluss.schluss_zeile([az("07:02:58.500", "USER", 4000.0)], AUF, 4000.0) is None
+    assert schluss.schluss_zeile([az("07:02:58.500", "USER", 4000.3)], AUF, 4000.0) is None   # Füllkurs etwas anders
+    assert schluss.schluss_zeile([az("07:09:00.000", "USER", 4000.0)], AUF + "+00:00", 4000.0) is None
+    assert schluss.schluss_zeile([], AUF, 4000.0) is None
+    assert schluss.schluss_zeile([az("", "USER", 4050.0), az("09:00:00", "USER", None)], AUF, 4000.0) is None
+
+
+def test_ein_eindeutiger_schluss_geht_vor():
+    zeilen = [az("09:00:00", "SL", 3960.0), az("09:00:05", "USER", 3970.0), az("07:02:00", "USER", 4000.0)]
+    assert schluss.schluss_zeile(zeilen, AUF, 4000.0)["source"] == "SL"
+    assert schluss.schluss_zeile([az("09:00:00", "DEALER", 10.0)], AUF, 9.0) is None
+    assert schluss.schluss_zeile([az("09:00:00", "DEALER", 10.0)], AUF, 9.0, ("SL", "DEALER"))["level"] == 10.0
+
+
+@pytest.mark.parametrize("name", ["gold.ausbruch4h_bot", "gold.zonen_bot", "suche.krypto_bollinger_bot", "suche.krypto4h_bot",
+                                  "suche.modell_indizes_bot", "suche.vix_sprung_bot", "suche.williams_bot",
+                                  "suche.welt4h_bot", "suche.spaetmelder_bot"])
+def test_neun_bots_suchen_den_schluss_mit_derselben_funktion(name):
+    assert "belegt_pruefung.schluss_zeile(rows" in inspect.getsource(importlib.import_module(name))

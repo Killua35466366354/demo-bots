@@ -75,6 +75,12 @@ def quote_for(client: CapitalClient, epic: str, currency: str) -> Quote:
                  min_size=min_size, size_step=float((rules.get("minSizeIncrement") or {}).get("value") or min_size))
 
 
+def positionsnummer(res: dict) -> str | None:
+    """Die Nummer der Position aus der Bestätigung einer Order. Capital.com nennt oben (`dealId`) die Nummer der Order
+    und unter `affectedDeals` die der Position. Bei allen 13 Trades bis zum 21.12.2026 waren die beiden verschieden."""
+    return (res.get("affectedDeals") or [{}])[0].get("dealId")
+
+
 def execute(client: CapitalClient, decision, deal_id: str | None, limits: GoldLimits, quote: Quote) -> list[dict]:
     results = []
     if decision.action in ("close", "reverse"):
@@ -87,7 +93,8 @@ def execute(client: CapitalClient, decision, deal_id: str | None, limits: GoldLi
         size = decision.size or limits.size        # kleiner als limits.size, wenn der Stop sonst zu teuer wäre
         res = client.open_position(limits.epic, "BUY" if decision.side > 0 else "SELL", size, stop)
         results.append({"step": "open", "dealStatus": res.get("dealStatus"), "level": res.get("level"),
-                        "dealId": res.get("dealId"), "stopLevel": round(stop, 2), "size": size})
+                        "dealId": res.get("dealId"), "position_dealId": positionsnummer(res),
+                        "stopLevel": round(stop, 2), "size": size})
     return results
 
 
@@ -304,19 +311,26 @@ def closed_outside(client: CapitalClient, trade: dict, now: datetime) -> dict:
 
 def open_trade_after(after: list[dict] | None, previous: dict | None, results: list[dict], side: int,
                      limits: GoldLimits, last: str) -> dict | None:
-    """Was in gold-state.json als offene Position steht: frisch vom Broker, sonst aus der Order-Antwort."""
-    if after is not None:
-        if not after:
-            return None
+    """Was in gold-state.json als offene Position steht: frisch vom Broker, sonst aus der Order-Antwort.
+
+    Direkt nach der Order kann die Liste des Brokers noch leer oder nicht lesbar sein. Dann zählt die Nummer der
+    Position aus der Bestätigung, nie die der Order: Unter ihr fände der nächste Lauf die Position nicht und buchte
+    einen Verlust, den es nicht gab. Nennt die Bestätigung keine Position, steht hier nichts, und der nächste Lauf
+    nimmt sie aus der Liste."""
+    if after:
         pos = chart_position(after[0])
         same = previous and previous.get("dealId") == pos["dealId"]
         return {**pos, "bar": previous.get("bar") if same else last}
     opened = next((r for r in results if r.get("step") == "open" and r.get("dealStatus") == "ACCEPTED"), None)
     if opened:
+        if not opened.get("position_dealId"):
+            return None
         return {"side": "long" if side > 0 else "short", "direction": "BUY" if side > 0 else "SELL",
                 "entry": opened.get("level"), "size": opened.get("size") or limits.size,
                 "stop": opened.get("stopLevel"),
-                "dealId": opened.get("dealId"), "opened_utc": None, "upl": None, "bar": last}
+                "dealId": opened["position_dealId"], "opened_utc": None, "upl": None, "bar": last}
+    if after is not None:
+        return None
     closed = any(r.get("step") == "close" and r.get("dealStatus") == "ACCEPTED" for r in results)
     return None if closed else previous
 
@@ -435,6 +449,9 @@ def run(client: CapitalClient, limits: GoldLimits, journal_dir: Path, now: datet
     if sent:                           # nach einer Order die Position frisch beim Broker lesen
         try:
             after = [p for p in client.positions() if p.get("market", {}).get("epic") == limits.epic]
+            if any(r["step"] == "close" and r.get("dealStatus") == "ACCEPTED" for r in record["results"]):
+                # Die Liste kann die eben geschlossene Position noch zeigen, sonst stünde der Trade zweimal im Journal
+                after = [p for p in after if p["position"].get("dealId") != deal_id]
         except Exception as err:       # noqa: BLE001 - die Order ist raus, der Lauf darf jetzt nicht abbrechen
             print(f"Positionen nach der Order nicht lesbar: {err}")
             after = None

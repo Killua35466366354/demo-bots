@@ -1,0 +1,130 @@
+# Vorwärtstest "Tokio-Ausbruch USD/JPY", live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/tokio_bot.py.
+#
+# Kirons Auftrag vom 22.12.2026 17:58 UTC: "Die mit 1,17 und 1,19 sehen auch gut. Da kannst du versuchen, weiter zu
+# researchen und gucken, wie du die eventuell auch verbessern könntest." Die 1,17 war diese Regel ohne die Verbesserung.
+# Kirons Wahl vom 22.12.2026 18:11 UTC auf der Karte "Soll Dollar/Yen als neuer Demo-Bot starten?": "Auf Demo testen"
+# (Spielgeld auf Account 7, feste Prüfung nach 40 Trades, erst sein Merge startet den Bot).
+#
+# Ehrlich vorab:
+# - Die Regel ist aus den Trades eines öffentlichen Kontos abgelesen (10/2024 bis 12/2025). Dieser Teil des Tests ist
+#   nicht frisch, dort liegt der Gewinnfaktor bei 1,50. In der sauberen Zeit (2015 bis 09/2024 und 2026) sind es 1,11.
+# - Test bestanden (Projektordner oeffentliche-trades, VORAB_verbesserungen.yaml, sha256
+#   26b2df17ccefa781ce4360241c5050e914581c7bf20871f3dff24ec9fbedbe73, Fassung t1): 01/2024 bis 10/2026 703 Trades,
+#   Gewinnfaktor 1,25, +79,7 R, mit 1,5-fachen Kosten 1,18, mit doppelten 1,12, Hälften 1,29 und 1,21, 2026 allein nur
+#   1,03, p nach Holm 0,025. Das Ergebnis der Grundregel (1,17) war vorher bekannt, ein Bestehen ist darum schwächer.
+# - Vor 2024 schwach: 2015 bis 2023 2.243 Trades, Gewinnfaktor 1,11, drei von neun Jahren im Minus (2015, 2017, 2019).
+# - Auf zehn anderen Währungspaaren verliert dieselbe Regel seit 2024 überall. Es kann also Glück gewesen sein.
+# - Frische Kurse vom 02.11. bis 21.12.2026 (36 Trades, nach dem Test gerechnet, nur Auskunft): Gewinnfaktor 0,90, -1,8 R.
+# - Der Gewinn hängt an wenigen großen Tagen. Ohne die fünf besten Trades 1,11, ohne die zehn besten 1,02. 45 % Treffer.
+#   Der größte Rückgang waren 35 R (176 Euro bei 5 Euro Risiko), die längste Flaute 276 Tage, 59 % der Monate im Plus.
+# - Im Rückblick waren es 2,35 R im Monat, also knapp 12 Euro bei 5 Euro Risiko. Erwartet wird die Hälfte (VK-36), etwa
+#   6 Euro im Monat.
+
+format: 1
+tokio_usdjpy:
+  bot: tokio-usdjpy
+  markt: Dollar/Yen (Capital.com USDJPY)
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml (Minute 1, 16, 31, 46). Bei Capital.com meldet er sich nur an, wenn etwas zu tun ist
+
+  konto:
+    name: Account 7
+    geteilt_mit: [welt-ausbruch4h, williams-us, gold-ausbruch4h-vier]
+    warum_es_geht: >-
+      Keiner der drei handelt USD/JPY (DAX, FTSE und Nikkei, US500 und US100, Gold). Jeder Bot kennt seine Positionen an
+      der Deal-ID und fasst fremde nie an. Bis zum 30.11.2026 handelte hier Noise USD/JPY, der Platz für Dollar/Yen ist
+      seitdem leer. Die Kontonummer liest der Bot nach dem Namen aus journal/konten.json.
+
+  regel:
+    zeitzone: Europe/Athens              # Broker-Zeit des Tests, immer eine Stunde vor Berlin
+    spanne_von: 2                        # Stunden Broker-Zeit, in Berlin 1 bis 5 Uhr
+    spanne_bis: 6
+    max_spanne_pct: 0.85                 # breitere Spanne: kein Trade an diesem Tag
+    orders_bis: 19
+    schluss: 20                          # in Berlin 19 Uhr
+    risiko_eur: 5.0
+    text: >-
+      Montag bis Freitag. Spanne ist das höchste Hoch und das tiefste Tief von 2 bis 6 Uhr Broker-Zeit. Danach liegen zwei
+      Stop-Orders, Kauf am Hoch und Verkauf am Tief, gültig bis 19 Uhr. Der Stop liegt am anderen Ende der Spanne, es gibt
+      kein Ziel. Es zählt nur der erste Ausbruch des Tages, danach wird die zweite Order gelöscht. Um 20 Uhr ist jeder
+      Trade zu, es bleibt nie einer über Nacht offen.
+
+  ausfuehrung:
+    frist_min: 45
+    margin_anteil: 0.4
+    kerzen: >-
+      Fertige 15-Minuten-Kerzen (Bid) von Capital.com. Der Test nahm 5-Minuten-Kerzen, Hoch und Tief sind dieselben. Fehlen
+      von den 16 Kerzen der Spanne mehr als vier oder fehlt die letzte, legt der Bot nichts (im Test 70 % der Kerzen).
+    orders: >-
+      Der erste Lauf nach 6 Uhr (Minute 1) rechnet die Spanne und legt beide Orders. Der Kauf liegt um den Spread des
+      Augenblicks über dem Hoch, weil Capital.com ihn am Ask auslöst und die Kerzen Bid sind. Ebenso der Stop eines
+      Verkaufs. Geht das nicht (Markt zu, Kerzen fehlen, Order abgelehnt), versucht es jeder Lauf bis 6:45 Uhr, danach
+      gibt es an diesem Tag keinen Trade.
+    nachholen: >-
+      Steht der Kurs beim Legen schon außerhalb der Spanne, geht der Bot sofort zum Markt in diese Richtung, mit demselben
+      Stop. Höchstens eine solche Order am Tag, eine abgelehnte wird nicht wiederholt.
+    zweite_order: >-
+      Die zweite Order wird erst im nächsten Lauf nach dem Ausbruch gelöscht, bis zu 15 Minuten später. Löst sie vorher aus,
+      ist das ein zweiter Trade. Er wird nach denselben Regeln geführt und gezählt. Dasselbe gilt, wenn Capital.com das
+      Löschen verweigert.
+    schluss: >-
+      Der erste Lauf ab 20 Uhr Broker-Zeit schließt zum Markt. Gebucht wird nur ein belegter Schluss (suche/schluss.py),
+      sonst schließt der nächste Lauf wieder oder liest den Kurs aus der Kontoaktivität.
+    ergebnis: >-
+      R ist der Weg vom Füllkurs zum Ausstieg geteilt durch den geplanten Stop-Abstand. Eine Übernachtgebühr gibt es nicht.
+      Ein Ausstieg am Stop kommt aus der Kontoaktivität des Brokers. Steht er dort eine Stunde lang nicht, zählt der
+      Stopkurs, und der Trade ist als geschätzt markiert.
+
+  gegenprobe: >-
+    Vor dem Siegel mit den Kursen des Tests gerechnet (python -m suche.tokio_gegenprobe), der ganze Bot im 15-Minuten-Takt
+    gegen einen nachgestellten Broker. Sie prüft nur die Umsetzung. 01/2024 bis 10/2026 macht der Bot alle 703 Trades des
+    Tests am selben Tag in derselben Richtung. Vier Trades kommen dazu, weil beide Orders in einem Takt auslösten, alle vier
+    im Minus. Zusammen 707 Trades, Gewinnfaktor 1,23, +72,8 R.
+
+  abweichungen_vom_test:
+    - >-
+      Die Orders liegen erst ein bis zwei Minuten nach 6 Uhr, im Ausnahmefall bis 6:46 Uhr. Mit 30 Minuten Verspätung
+      waren es im Rückblick 1,21 statt 1,25.
+    - Die zweite Order lebt bis zu 15 Minuten länger als im Test (siehe zweite_order).
+    - >-
+      Andere Kurse: Der Test rechnete mit HistData, der Bot mit Capital.com. Von 12/2025 bis 10/2026 brachten beide an 227 von
+      229 Tagen einen Trade am selben Tag, immer in derselben Richtung (Gewinnfaktor 1,11 und 1,08).
+    - Der Spread steht beim Legen fest. Wird er später breiter, löst der Kauf und der Stop eines Verkaufs etwas früher aus.
+    - Der Schluss kommt ein bis zwei Minuten nach 20 Uhr. Fällt der Lauf aus, bleibt der Trade bis zum nächsten Lauf offen.
+    - Keine Sperre um Termine wie Zinsentscheide, wie im Test. Eine Kurslücke kann mehr als 5 Euro kosten.
+
+  groesse:
+    max_risiko_faktor: 2.0
+    text: >-
+      5 Euro vom geplanten Einstieg bis zum Stop, auf die Schrittweite des Brokers abgerundet, mindestens die kleinste Größe.
+      Wäre das Risiko mehr als doppelt so groß oder bräuchte die Order mehr als margin_anteil des freien Gelds als Margin,
+      gibt es keinen Trade.
+
+  sperren:
+    - Ohne passende Prüfsumme dieser Datei im Protokoll öffnet der Bot nichts. Einen offenen Trade führt er zu Ende.
+    - Liegt um 6 Uhr eine fremde Position auf USD/JPY im Konto, gibt es an diesem Tag keinen Trade.
+    - Steht Account 7 nicht genau einmal in journal/konten.json oder ist es das Hauptkonto des Gold-Bots, handelt er nicht.
+    - Ab -25 R seit Start nichts Neues mehr. Zurück nur mit Kirons Entscheidung.
+    - Er steht nie in der Zuordnung von journal/konten.json, nur in suche/mitnutzer.py.
+    - Er schreibt nur journal/tokio-usdjpy/ und journal/tokio-usdjpy.json.
+
+  urteil:
+    pause_r: -25.0
+    zwischencheck: >-
+      Nach 15 Trades und bei jedem weiteren Trade bis zum Urteil: Gewinnfaktor unter 0,6. Dann Vorschlag an Kiron, den Bot
+      zu stoppen.
+    nach_trades: 40
+    bestanden: >-
+      Gewinnfaktor in R mindestens 1,2 und Summe R über 0 über die ersten 40 Trades. Dann entscheidet Kiron über den
+      nächsten Schritt.
+    durchgefallen: Sonst Vorschlag an Kiron, den Bot zu stoppen. Neue Regeln nur mit neuer Vorab-Datei.
+    dauer: >-
+      Der Test hatte 21 Trades im Monat. 40 Trades dauern rund zwei Monate (etwa Ende Februar 2027), 100 Trades rund fünf.
+    wie_sicher: >-
+      Mit der halbierten Erwartung schafft der Bot die 1,2 nach 40 Trades nur in etwa 41 von 100 Fällen. Ein Nein nach 40
+      Trades heißt also nicht sicher, dass die Regel nichts taugt, und ein Ja nicht sicher, dass sie taugt.
+    eine_woche: 7 Tage ab Start keine Regeländerung und keine Abschaltung (suche/VORAB_eine_woche.yaml).
+    aufstieg: >-
+      Für echtes Geld gilt suche/VORAB_aufstieg_alle.yaml mit Gewinnfaktor 1,3 wie für jeden Bot außerhalb des Kerns, 100
+      Demo-Trades, mindestens 61 Tage und die festen Prüftage aus suche/VORAB_prueftage.yaml. In der festen Gruppe zählt er
+      nicht mit. Den Schritt entscheidet nur Kiron.

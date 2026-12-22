@@ -12,3 +12,6 @@
 - Höchstens ein Trade je Markt. Jede Stundenkerze bekommt je Markt höchstens eine Order, eine gescheiterte Order wird
   nie wiederholt. Liegt eine fremde Position auf seinem Markt, öffnet er dort nichts. Krypto hat bei Capital.com für
   Privatkunden nur Hebel 2, darum darf eine Order bis 40 % des freien Gelds als Margin binden (andere Bots 20 %).
+- Möglicher Nachfolger (22.12.2026): dieselbe Idee auf 4-Stunden-Kerzen ohne Ziel (`krypto_band4h` in `suche/VORAB_neubau.yaml`).
+  2024 bis 2026 Gewinnfaktor 1,40, alle drei Jahre im Plus, aber nach Holm knapp nicht besser als Zufall (6,5 statt höchstens
+  5 %), also nicht bestanden (`suche/ergebnis_neubau.md`). Kein Bot. Beim Urteil nach 40 Trades liest Kiron auch das.

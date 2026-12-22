@@ -1,0 +1,156 @@
+# Tracker-Runde vom 22.12.2026: früher raus, wenn ein Trade schon weiter oben war, für die Einstiege der Zeitebenen-Runde.
+# Festgelegt, BEVOR eine dieser Fassungen mit echten Kursen gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/schwarm_tracker.py. Alles, was hier nicht steht, gilt unverändert aus der
+# versiegelten Vorlage suche/VORAB_zeitebenen.yaml (Fenster, Märkte, Daten, Kosten, Einstiege, Zufallsvergleich).
+#
+# Kirons Wunsch vom 22.12.2026 18:38 UTC, wörtlich: "Wie wäre es, wenn du guckst, dass du eventuell früher rausgehst oder statt
+# Longs Short nimmst und vielleicht überprüfst, wie man das umstellen könnte und eventuell einen Tracker machen könntest, sodass
+# du früher aus den Trades rausgehst, wenn sie eventuell nicht ganz den Take-Profit hätten oder wenn sie einmal schon weiter
+# oben waren, dass wenn sie dann wieder runtergehen, noch ins Take-Profit gehen, bevor sie ins Stop-Loss kommen...."
+#
+# Gelesen wird das so:
+# - Tracker: Das Programm merkt sich den besten Gewinn. War der Trade weit genug im Plus und fällt zurück, wird er mit
+#   mindestens der Hälfte des besten Gewinns geschlossen.
+# - Drei Fassungen: früh scharf (nach einem Viertel des Wegs zum Ziel), halb (nach der Hälfte) und offen (wie halb, aber ohne
+#   Ziel, damit gute Trades weiterlaufen dürfen).
+# - Statt Long Short: Jede Fassung gibt es auch umgedreht. Aus dem Kauf wird ein Verkauf und umgekehrt, der alte Stop ist das
+#   Ziel und das alte Ziel der Stop, wie in suche/VORAB_zeitebenen_umgedreht.yaml.
+#
+# Ehrlich vorab:
+# - Die Einstiege sind bekannt. Ohne Tracker lagen sie 2024 bis 2026 bei Gewinnfaktor 0,83 bis 0,90, umgedreht bei 0,92 bis 1,01.
+#   Darum zählt jede Fassung höchstens als Kandidat, auch wenn sie alle Hürden schafft.
+# - Bekannt ist auch, dass in beiden Runden die Verkäufe schlechter waren als die Käufe (ohne Tracker 0,54 bis 0,78 gegen 0,94
+#   bis 1,10). Eine Fassung nur mit Käufen wäre nach dem Ergebnis ausgesucht und steht darum nicht hier.
+# - Der Tracker rettet Verlierer, die schon im Plus waren, und beendet Gewinner, die zwischendurch zurücklaufen. Auf einem Markt
+#   ohne Vorteil gleicht sich das vor Kosten aus. Bei Gold C/B, Pine-K5 und sechs anderen Bots war eine solche Sicherung nicht
+#   besser (suche/VERWORFEN.md). Durchfallen ist das Wahrscheinlichste.
+#
+# Die Regel, Fassungen mit einer Kosten-Zahl über 1 wegzulassen (VK-37), gilt nicht für Ideen, die Kiron selbst bringt.
+
+format: 1
+tracker:
+  vorlage:
+    datei: suche/VORAB_zeitebenen.yaml
+    sha256: 5740b83151da33e10f69fa42831668556d7bd890c96d6ed63e1b45bb6f1c2b64
+    regel: Das Programm rechnet nur, wenn die Prüfsummen der Vorlage und dieser Datei stimmen.
+
+  tracker:
+    regel: >-
+      Das Programm merkt sich je Trade den besten Gewinn (nach Spread) aus allen fertigen Fünf-Minuten-Kerzen. Hat dieser
+      Gewinn den Anteil scharf_ab vom Weg erreicht, liegt der Stop ab der nächsten Kerze bei der Hälfte des besten Gewinns.
+      Er steigt mit jedem neuen besten Gewinn und fällt nie. Der Trade gibt also höchstens die Hälfte zurück und endet im
+      Plus (vor Rutschen, Lücken und Übernachtgebühr). Ziel, Stop davor und höchste Haltedauer bleiben.
+    weg: Abstand vom Einstieg zum Ziel. Regeln ohne Ziel nehmen weg_ohne_ziel_R mal den Stop-Abstand.
+    weg_ohne_ziel_R: 2.0
+    zurueck: 0.5
+    scharf_ab:
+      frueh: 0.25                # schon nach einem Viertel des Wegs
+      halb: 0.5                  # erst nach der Hälfte des Wegs
+    kerze: >-
+      Berührt eine Fünf-Minuten-Kerze Stop und Ziel, zählt der Stop. Ein neuer bester Gewinn zählt erst ab der nächsten
+      Kerze. Springt die Eröffnung über den Stop, zählt die Eröffnung. Rutschen wie in der Vorlage.
+
+  regeln:                        # 24 Fassungen und 8 Kontrollen ohne Tracker, alle auf den neun Märkten der Vorlage
+    ausbruch_frueh:           {vorlage: ausbruch_fest, tracker: frueh}
+    ausbruch_halb:            {vorlage: ausbruch_fest, tracker: halb}
+    ausbruch_offen:           {vorlage: ausbruch_fest, tracker: halb, ohne_ziel: true}
+    ruecklauf_frueh:          {vorlage: ruecklauf_fest, tracker: frueh}
+    ruecklauf_halb:           {vorlage: ruecklauf_fest, tracker: halb}
+    ruecklauf_offen:          {vorlage: ruecklauf_fest, tracker: halb, ohne_ziel: true}
+    mitte_frueh:              {vorlage: mitte_fest, tracker: frueh}
+    mitte_halb:               {vorlage: mitte_fest, tracker: halb}
+    mitte_offen:              {vorlage: mitte_fest, tracker: halb, ohne_ziel: true}
+    fehlausbruch_frueh:       {vorlage: fehlausbruch_fest, tracker: frueh}
+    fehlausbruch_halb:        {vorlage: fehlausbruch_fest, tracker: halb}
+    fehlausbruch_offen:       {vorlage: fehlausbruch_fest, tracker: halb, ohne_ziel: true}
+    um_ausbruch_frueh:        {vorlage: ausbruch_fest, spiegel: true, tracker: frueh}
+    um_ausbruch_halb:         {vorlage: ausbruch_fest, spiegel: true, tracker: halb}
+    um_ausbruch_offen:        {vorlage: ausbruch_fest, spiegel: true, tracker: halb, ohne_ziel: true}
+    um_ruecklauf_frueh:       {vorlage: ruecklauf_fest, spiegel: true, tracker: frueh}
+    um_ruecklauf_halb:        {vorlage: ruecklauf_fest, spiegel: true, tracker: halb}
+    um_ruecklauf_offen:       {vorlage: ruecklauf_fest, spiegel: true, tracker: halb, ohne_ziel: true}
+    um_mitte_frueh:           {vorlage: mitte_fest, spiegel: true, tracker: frueh}
+    um_mitte_halb:            {vorlage: mitte_fest, spiegel: true, tracker: halb}
+    um_mitte_offen:           {vorlage: mitte_fest, spiegel: true, tracker: halb, ohne_ziel: true}
+    um_fehlausbruch_frueh:    {vorlage: fehlausbruch_fest, spiegel: true, tracker: frueh}
+    um_fehlausbruch_halb:     {vorlage: fehlausbruch_fest, spiegel: true, tracker: halb}
+    um_fehlausbruch_offen:    {vorlage: fehlausbruch_fest, spiegel: true, tracker: halb, ohne_ziel: true}
+    ausbruch_ohne:            {vorlage: ausbruch_fest, kontrolle: true}
+    ruecklauf_ohne:           {vorlage: ruecklauf_fest, kontrolle: true}
+    mitte_ohne:               {vorlage: mitte_fest, kontrolle: true}
+    fehlausbruch_ohne:        {vorlage: fehlausbruch_fest, kontrolle: true}
+    um_ausbruch_ohne:         {vorlage: ausbruch_fest, spiegel: true, kontrolle: true}
+    um_ruecklauf_ohne:        {vorlage: ruecklauf_fest, spiegel: true, kontrolle: true}
+    um_mitte_ohne:            {vorlage: mitte_fest, spiegel: true, kontrolle: true}
+    um_fehlausbruch_ohne:     {vorlage: fehlausbruch_fest, spiegel: true, kontrolle: true}
+
+  vergleiche:                    # mit gegen ohne Tracker. Auskunft, sie lassen nichts bestehen
+    paare:
+      ausbruch_frueh:         [ausbruch_frueh, ausbruch_ohne]
+      ausbruch_halb:          [ausbruch_halb, ausbruch_ohne]
+      ausbruch_offen:         [ausbruch_offen, ausbruch_ohne]
+      ruecklauf_frueh:        [ruecklauf_frueh, ruecklauf_ohne]
+      ruecklauf_halb:         [ruecklauf_halb, ruecklauf_ohne]
+      ruecklauf_offen:        [ruecklauf_offen, ruecklauf_ohne]
+      mitte_frueh:            [mitte_frueh, mitte_ohne]
+      mitte_halb:             [mitte_halb, mitte_ohne]
+      mitte_offen:            [mitte_offen, mitte_ohne]
+      fehlausbruch_frueh:     [fehlausbruch_frueh, fehlausbruch_ohne]
+      fehlausbruch_halb:      [fehlausbruch_halb, fehlausbruch_ohne]
+      fehlausbruch_offen:     [fehlausbruch_offen, fehlausbruch_ohne]
+      um_ausbruch_frueh:      [um_ausbruch_frueh, um_ausbruch_ohne]
+      um_ausbruch_halb:       [um_ausbruch_halb, um_ausbruch_ohne]
+      um_ausbruch_offen:      [um_ausbruch_offen, um_ausbruch_ohne]
+      um_ruecklauf_frueh:     [um_ruecklauf_frueh, um_ruecklauf_ohne]
+      um_ruecklauf_halb:      [um_ruecklauf_halb, um_ruecklauf_ohne]
+      um_ruecklauf_offen:     [um_ruecklauf_offen, um_ruecklauf_ohne]
+      um_mitte_frueh:         [um_mitte_frueh, um_mitte_ohne]
+      um_mitte_halb:          [um_mitte_halb, um_mitte_ohne]
+      um_mitte_offen:         [um_mitte_offen, um_mitte_ohne]
+      um_fehlausbruch_frueh:  [um_fehlausbruch_frueh, um_fehlausbruch_ohne]
+      um_fehlausbruch_halb:   [um_fehlausbruch_halb, um_fehlausbruch_ohne]
+      um_fehlausbruch_offen:  [um_fehlausbruch_offen, um_fehlausbruch_ohne]
+    min_z: 3.08                  # 24 Vergleiche, zweiseitig 5 % geteilt durch 24
+    tausch: >-
+      Dazu wird je Paar gezählt, wie viele Verlierer der Tracker besser macht und wie viele Gewinner schlechter, nur bei Trades,
+      die beide Fassungen haben.
+
+  huerden:                       # wie die Vorlage, Holm über alle Fassungen dieser Datei
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 24              # alle 24 Fassungen, ohne die 8 Kontrollen
+    min_z: 3.0
+    hoechstens_kandidat: true
+    urteile:
+      kandidat: alle Hürden und mindestens 95 % der verschobenen Läufe geschlagen. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderer Tracker, kein anderer Stop, keine Auswahl einzelner Märkte oder nur einer Richtung nach dem Ergebnis.
+    folge: >-
+      Ein Kandidat bekommt höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Ein
+      Demo-Bot nur nach Kirons Wahl auf einer Karte und über einen PR. Kein echtes Geld.
+
+  auskunft:                      # nach der Rechnung, keine Hürde
+    ohne_kosten: Alle Fassungen ohne Spread, Rutschen und Übernachtgebühr.
+    verspaetung: Alle Fassungen eine Fünf-Minuten-Kerze später gekauft (Lehre 88).
+
+  melden:
+    ehrlich: Alle 24 Fassungen werden gemeldet, mit einem Beispiel in Euro (10 € Risiko je Trade).
+
+  vor_dem_siegel:
+    nur_erfunden: >-
+      Mit echten Kursen wurde vor dem Siegel keine Fassung mit Tracker gerechnet. Bekannt waren nur die Ergebnisse der beiden
+      früheren Runden, also die acht Kontrollen.
+    probelaeufe: >-
+      5 Läufe auf erfundenen Märkten ohne Vorteil, je 24 Fassungen, zusammen 120. z im Mittel 0,12 mit Streuung 0,91, also keine
+      Verzerrung. 5 von 120 schlugen 95 % der Verschiebungen (zu erwarten 6). Kein Kandidat, Gewinnfaktor ohne Vorteil zwischen
+      0,60 und 1,07. Bei den Vergleichen mit gegen ohne Tracker lag kein z über 1,90.
+    kosten_zahl: >-
+      Aus den Probeläufen grob geschätzt (suche/beweiskraft.py kosten_zahl, Sieb VK-37, Grenze 1) liegen nur die sechs Fassungen
+      am Fehlausbruch unter 1, alle anderen zwischen 1,1 und 3,2. Der frühe Tracker macht die Streuung klein, die Kosten
+      bleiben. Alle werden gerechnet, weil die Idee von Kiron kommt.

@@ -73,7 +73,7 @@ def test_ohne_kurs_des_laufs_zaehlt_nur_die_liste():
 
 
 @pytest.mark.parametrize("name", ["suche.modell_indizes_bot", "suche.vix_sprung_bot", "suche.williams_bot",
-                                  "suche.krypto4h_bot", "suche.welt4h_bot", "suche.krypto_bollinger_bot",
+                                  "suche.krypto4h_bot", "suche.welt4h_bot", "suche.krypto_bollinger_bot", "suche.tokio_bot",
                                   "suche.buendel_bot", "suche.spaetmelder_bot", "gold.ausbruch4h_bot"])
 def test_jeder_bot_bucht_den_schluss_nur_mit_beleg(name):
     modul = __import__(name, fromlist=["x"])
@@ -85,10 +85,10 @@ def test_nach_einer_ablehnung_merkt_sich_kein_bot_seinen_grund():
     """Capital.com lehnt den Schluss ab: Die Position liegt sicher noch offen. Merkte sich der Bot trotzdem seinen Grund,
     zählte ein Schluss von Hand danach als seiner, und der Aufstieg ließe den Hand-Ausstieg mitzählen."""
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot
-    from suche import (buendel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, spaetmelder_bot, vix_sprung_bot,
-                       welt4h_bot, williams_bot)
+    from suche import (buendel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, spaetmelder_bot, tokio_bot,
+                       vix_sprung_bot, welt4h_bot, williams_bot)
     klassen = [m.Lauf for m in (ausbruch4h_bot, buendel_bot, grossbox_bot, krypto4h_bot, krypto_bollinger_bot,
-                                modell_indizes_bot, spaetmelder_bot, vix_sprung_bot, welt4h_bot, williams_bot)]
+                                modell_indizes_bot, spaetmelder_bot, tokio_bot, vix_sprung_bot, welt4h_bot, williams_bot)]
     for klasse in [*klassen, ausbruch4h_vier.Stueck]:
         _, danach = inspect.getsource(klasse.schliesse).split('== "REJECTED":')
         ablehnung = danach.split("return")[0]

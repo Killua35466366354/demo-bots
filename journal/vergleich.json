@@ -10,6 +10,7 @@
  "regel_beweis": "festgelegt",
  "regel_beweis_tage": "festgelegt",
  "regel_prueftage": "festgelegt",
+ "regel_nachtgebuehr": "festgelegt",
  "rangliste": [
   {
    "id": "gold-cb",
@@ -24,17 +25,17 @@
     "trades": 12,
     "gewonnen": 3,
     "treffer_pct": 25.0,
-    "summe_r": 6.83,
-    "pf_r": 1.76,
+    "summe_r": 6.44,
+    "pf_r": 1.7,
     "eur": 127.47,
-    "rueckgang_r": 4.02
+    "rueckgang_r": 4.05
    },
    "soll": {
     "wochen": 6.9,
     "trades": 10.1,
     "summe_r": 2.17
    },
-   "abweichung_r": 4.66,
+   "abweichung_r": 4.27,
    "bewertung": {
     "rang": 12,
     "pf": 1.171,
@@ -44,24 +45,25 @@
    "monate": {
     "2026-11": {
      "trades": 6,
-     "summe_r": 8.28,
+     "summe_r": 8.05,
      "eur": 134.58
     },
     "2026-12": {
      "trades": 6,
-     "summe_r": -1.45,
+     "summe_r": -1.62,
      "eur": -7.11
     }
    },
+   "nachtgebuehr_r": 0.39,
    "hand": null,
    "neuere_haelfte": {
     "trades": 6,
     "gewonnen": 1,
     "treffer_pct": 16.7,
-    "summe_r": -1.45,
-    "pf_r": 0.71,
+    "summe_r": -1.62,
+    "pf_r": 0.68,
     "eur": -7.11,
-    "rueckgang_r": 4.02
+    "rueckgang_r": 4.05
    },
    "aufstieg": {
     "status": "sammelt",
@@ -81,10 +83,10 @@
     "trades": 3,
     "gewonnen": 1,
     "treffer_pct": 33.3,
-    "summe_r": 1.56,
-    "pf_r": 1.78,
+    "summe_r": 1.29,
+    "pf_r": 1.6,
     "eur": 36.9,
-    "rueckgang_r": 2.01
+    "rueckgang_r": 2.15
    },
    "soll": null,
    "abweichung_r": null,
@@ -92,12 +94,12 @@
    "monate": {
     "2026-11": {
      "trades": 1,
-     "summe_r": -1.01,
+     "summe_r": -1.15,
      "eur": -19.16
     },
     "2026-12": {
      "trades": 2,
-     "summe_r": 2.57,
+     "summe_r": 2.43,
      "eur": 56.06
     }
    },
@@ -144,6 +146,7 @@
      "eur": 0.58
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": {
     "trades": 1,
@@ -197,6 +200,7 @@
      "eur": 0.54
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": {
     "trades": 1,
@@ -244,6 +248,7 @@
     "bestanden": true
    },
    "monate": {},
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": {
     "trades": 0,
@@ -291,6 +296,7 @@
     "bestanden": true
    },
    "monate": {},
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": {
     "trades": 0,
@@ -329,6 +335,7 @@
    "abweichung_r": null,
    "bewertung": null,
    "monate": {},
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": {
@@ -349,19 +356,19 @@
    "seit": "2026-11-05T11:16:36",
    "ist": {
     "trades": 2,
-    "gewonnen": 1,
-    "treffer_pct": 50.0,
-    "summe_r": -1.0,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -1.02,
     "pf_r": 0.0,
     "eur": -2.11,
-    "rueckgang_r": 1.0
+    "rueckgang_r": 1.02
    },
    "soll": {
     "wochen": 6.6,
     "trades": 1.6,
     "summe_r": 0.13
    },
-   "abweichung_r": -1.13,
+   "abweichung_r": -1.15,
    "bewertung": {
     "rang": 6,
     "pf": 1.479,
@@ -371,24 +378,25 @@
    "monate": {
     "2026-11": {
      "trades": 1,
-     "summe_r": -1.0,
+     "summe_r": -1.01,
      "eur": -2.12
     },
     "2026-12": {
      "trades": 1,
-     "summe_r": 0.0,
+     "summe_r": -0.01,
      "eur": 0.01
     }
    },
+   "nachtgebuehr_r": 0.02,
    "hand": null,
    "neuere_haelfte": {
     "trades": 1,
-    "gewonnen": 1,
-    "treffer_pct": 100.0,
-    "summe_r": 0.0,
-    "pf_r": null,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -0.01,
+    "pf_r": 0.0,
     "eur": 0.01,
-    "rueckgang_r": 0.0
+    "rueckgang_r": 0.01
    },
    "aufstieg": {
     "status": "sammelt",
@@ -429,6 +437,7 @@
      "eur": -1.86
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
@@ -467,6 +476,7 @@
      "eur": -5.99
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
@@ -510,6 +520,7 @@
      "eur": -3.28
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
@@ -553,6 +564,7 @@
      "eur": -4.78
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
@@ -591,6 +603,7 @@
      "eur": -18.09
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
@@ -629,6 +642,7 @@
      "eur": 0.0
     }
    },
+   "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": {
@@ -653,7 +667,7 @@
    "trades": 13,
    "gewonnen": 2,
    "treffer_pct": 15.4,
-   "summe_r": -10.81,
+   "summe_r": -10.82,
    "pf_r": 0.03,
    "eur": -42.87,
    "rueckgang_r": 11.2
@@ -717,48 +731,48 @@
    }
   ],
   "ist": {
-   "trades": 235,
+   "trades": 236,
    "gewonnen": 108,
-   "treffer_pct": 46.0,
-   "summe_r": 32.24,
-   "pf_r": 1.25,
-   "eur": 245.07,
-   "rueckgang_r": 34.39
+   "treffer_pct": 45.8,
+   "summe_r": 30.94,
+   "pf_r": 1.24,
+   "eur": 246.33,
+   "rueckgang_r": 34.74
   },
   "neuere_haelfte": {
    "trades": 118,
-   "gewonnen": 63,
-   "treffer_pct": 53.4,
-   "summe_r": 21.57,
-   "pf_r": 1.35,
-   "eur": 107.32,
+   "gewonnen": 62,
+   "treffer_pct": 52.5,
+   "summe_r": 16.54,
+   "pf_r": 1.27,
+   "eur": 86.85,
    "rueckgang_r": 13.66
   },
   "monate": {
    "2026-11": {
     "trades": 110,
-    "summe_r": 16.76,
+    "summe_r": 16.05,
     "eur": 163.33
    },
    "2026-12": {
-    "trades": 125,
-    "summe_r": 15.54,
-    "eur": 81.74
+    "trades": 126,
+    "summe_r": 14.88,
+    "eur": 83.0
    }
   },
   "bestes": "gold",
   "ohne_bestes": {
    "trades": 39,
-   "gewonnen": 11,
-   "treffer_pct": 28.2,
-   "summe_r": -15.27,
+   "gewonnen": 10,
+   "treffer_pct": 25.6,
+   "summe_r": -15.3,
    "pf_r": 0.22,
    "eur": -63.35,
-   "rueckgang_r": 16.19
+   "rueckgang_r": 16.21
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "235 von 100 Demo-Trades, 49 von 61 Tagen"
+   "text": "236 von 100 Demo-Trades, 49 von 61 Tagen"
   },
   "streng": {
    "fest": 18,
@@ -788,36 +802,36 @@
     }
    ],
    "ist": {
-    "trades": 126,
+    "trades": 127,
     "gewonnen": 51,
-    "treffer_pct": 40.5,
-    "summe_r": 0.63,
-    "pf_r": 1.01,
-    "eur": 87.92,
-    "rueckgang_r": 17.75
+    "treffer_pct": 40.2,
+    "summe_r": -0.02,
+    "pf_r": 1.0,
+    "eur": 89.18,
+    "rueckgang_r": 17.76
    },
    "neuere_haelfte": {
-    "trades": 63,
+    "trades": 64,
     "gewonnen": 28,
-    "treffer_pct": 44.4,
-    "summe_r": -4.27,
-    "pf_r": 0.86,
-    "eur": -17.29,
+    "treffer_pct": 43.8,
+    "summe_r": -4.57,
+    "pf_r": 0.85,
+    "eur": -16.03,
     "rueckgang_r": 10.12
    },
    "bestes": "gold",
    "ohne_bestes": {
     "trades": 39,
-    "gewonnen": 11,
-    "treffer_pct": 28.2,
-    "summe_r": -15.27,
+    "gewonnen": 10,
+    "treffer_pct": 25.6,
+    "summe_r": -15.3,
     "pf_r": 0.22,
     "eur": -63.35,
-    "rueckgang_r": 16.19
+    "rueckgang_r": 16.21
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "126 von 100 Demo-Trades, 49 von 61 Tagen"
+    "text": "127 von 100 Demo-Trades, 49 von 61 Tagen"
    }
   },
   "ende": "2027-03-10"
@@ -840,6 +854,7 @@
     "rueckgang_r": 1.01
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 2,06, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,11, schlägt 99 % der Zufallsläufe",
@@ -876,6 +891,7 @@
     "rueckgang_r": 3.03
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 1,63, 123 Trades in 2 Jahren (1,2 je Woche), Kontrolle 2022-24 1,13, schlägt 90,5 % der Zufallsläufe",
@@ -912,6 +928,7 @@
     "rueckgang_r": 0.59
    },
    "einheit": "%",
+   "nachtgebuehr_r": null,
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_scalping_opens.yaml",
    "test": "PF 1,53, 174 Trades in 2 Jahren (1,7 je Woche), Kontrolle 2022-24 nur 0,69, schlägt 100 % der Zufallsläufe",
@@ -942,12 +959,13 @@
     "trades": 11,
     "gewonnen": 3,
     "treffer_pct": 27.3,
-    "summe_r": -2.83,
-    "pf_r": 0.53,
+    "summe_r": -2.84,
+    "pf_r": 0.52,
     "eur": -28.86,
     "rueckgang_r": 3.43
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.01,
    "urteil": "Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades",
    "vorab": "suche/VORAB_gold_staffel.yaml",
    "test": "Rechnung 2023-25 nur als Auskunft: +32,1 R statt +109,7 R beim Gold-Bot (GF 1,25 statt 1,69), 2026 -7,8 R statt +8,0 R, 2015-22 -99,6 R statt -199,5 R. Mit Abfänger 2023-25 +6,8 R (GF 1,07), 2026 -7,4 R. Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
@@ -978,12 +996,13 @@
     "trades": 49,
     "gewonnen": 30,
     "treffer_pct": 61.2,
-    "summe_r": 12.0,
-    "pf_r": 1.71,
+    "summe_r": 11.48,
+    "pf_r": 1.67,
     "eur": 53.25,
-    "rueckgang_r": 6.24
+    "rueckgang_r": 6.49
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.51,
    "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt",
    "vorab": "suche/VORAB_gold_grossbox.yaml",
    "test": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
@@ -993,10 +1012,10 @@
     "trades": 25,
     "gewonnen": 18,
     "treffer_pct": 72.0,
-    "summe_r": 4.53,
-    "pf_r": 1.77,
+    "summe_r": 4.18,
+    "pf_r": 1.71,
     "eur": 22.25,
-    "rueckgang_r": 3.91
+    "rueckgang_r": 3.94
    },
    "aufstieg": {
     "status": "sammelt",
@@ -1020,6 +1039,7 @@
     "rueckgang_r": 6.03
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (9 von 40 Trades)",
    "vorab": "suche/VORAB_gold_zonen_bot.yaml",
    "test": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
@@ -1047,32 +1067,33 @@
    "seit": "2026-11-12",
    "start": "2026-11-12",
    "ist": {
-    "trades": 6,
-    "gewonnen": 3,
-    "treffer_pct": 50.0,
-    "summe_r": 1.48,
-    "pf_r": 2.83,
-    "eur": 6.67,
+    "trades": 7,
+    "gewonnen": 4,
+    "treffer_pct": 57.1,
+    "summe_r": 1.77,
+    "pf_r": 3.18,
+    "eur": 7.93,
     "rueckgang_r": 0.72
    },
    "einheit": "R",
-   "urteil": "läuft (6 von 40 Trades)",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (7 von 40 Trades)",
    "vorab": "suche/VORAB_gold_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_gold_matrix.md): 2024 bis 2026 153 Trades (1,04 je Woche), GF 2,35, +22,9 R, Trefferquote 62 %, beide Hälften über 2, alle 306 Zufallsläufe geschlagen, aber nur 2,93 statt 3 Standardabweichungen über dem Zufall. 2016 bis 2023 GF 0,83. Im Schnitt +0,15 R je Trade.",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
-    "trades": 3,
-    "gewonnen": 1,
-    "treffer_pct": 33.3,
-    "summe_r": -0.06,
-    "pf_r": 0.92,
-    "eur": -0.3,
+    "trades": 4,
+    "gewonnen": 2,
+    "treffer_pct": 50.0,
+    "summe_r": 0.23,
+    "pf_r": 1.32,
+    "eur": 0.96,
     "rueckgang_r": 0.72
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "6 von 100 Demo-Trades, 40 von 61 Tagen"
+    "text": "7 von 100 Demo-Trades, 40 von 61 Tagen"
    }
   },
   {
@@ -1092,6 +1113,7 @@
     "rueckgang_r": 1.08
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (6 von 40 Trades)",
    "vorab": "suche/VORAB_welt_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_notizen_runde.md): 2024 bis 2026 393 Trades (etwa 2,7 je Woche), Gewinnfaktor 1,30, 2026 1,66, aber nur 2,26 statt 3 Standardabweichungen über dem Zufall. Dieselbe Regel ohne Ziel war am 18.11. mit 1,24 schon knapp (suche/ergebnis_rueckblick.md).",
@@ -1128,6 +1150,7 @@
     "rueckgang_r": 8.49
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (32 von 40 Trades)",
    "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
@@ -1164,6 +1187,7 @@
     "rueckgang_r": 1.46
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (29 von 40 Trades)",
    "vorab": "suche/VORAB_modell_indizes_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
@@ -1200,6 +1224,7 @@
     "rueckgang_r": 0.28
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (10 von 40 Trades)",
    "vorab": "suche/VORAB_vix_sprung_spaet.yaml",
    "test": "Test NICHT bestanden. US500 und US100 (vix_sprung_us, suche/ergebnis_grosse_runde.md): Kandidat, 136 Trades, Gewinnfaktor 1,93, 2026 2,45, z 2,17 statt 3, ohne Holm, vor 2024 1,13. DAX, FTSE und Nikkei (vix_sprung_welt, suche/ergebnis_grosse_runde2.md): durchgefallen, 204 Trades, Gewinnfaktor 1,41, erste Hälfte 0,96. Zusammen 340 Trades an 68 Tagen (2024 bis Oktober 2026), Gewinnfaktor 1,60. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 4,90 € im Monat. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen. Mit Einstieg ab 22:30 New York (Prüfung vom 05.12.2026): vix_sprung_us Gewinnfaktor 1,76, weiter Kandidat, vix_sprung_welt 1,45, zusammen Gewinnfaktor 1,57 und +15,0 R statt 1,60 und +16,6 R.",
@@ -1236,6 +1261,7 @@
     "rueckgang_r": 0.0
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (4 von 40 Trades)",
    "vorab": "suche/VORAB_williams_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 77 Trades (etwa 2 im Monat), Gewinnfaktor 2,66, mit 1,5-fachen Kosten 2,65, Hälften 2,39 und 3,28, 2026 1,75, 81 % Treffer, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3. US500 4,21 (41 Trades), US100 1,82 (36). Vor 2024 327 Trades, Gewinnfaktor 1,51. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 3,90 € im Monat. Bei 47 von 77 Trades kaufte auch der US500-Rücksetzer. Kirons Wunsch vom 20.11.2026: weitere Fassungen mit etwas mehr Gewinn live testen.",
@@ -1272,6 +1298,7 @@
     "rueckgang_r": 2.83
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (7 von 40 Trades)",
    "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
@@ -1302,12 +1329,13 @@
     "trades": 18,
     "gewonnen": 6,
     "treffer_pct": 33.3,
-    "summe_r": -2.72,
-    "pf_r": 0.7,
+    "summe_r": -2.85,
+    "pf_r": 0.69,
     "eur": 0,
-    "rueckgang_r": 3.57
+    "rueckgang_r": 3.58
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.12,
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_buendel9_ohne_gold.yaml",
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist. Nachtrag vom 22.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 18 € im Monat (2,6 % Rendite pro Monat).",
@@ -1317,10 +1345,10 @@
     "trades": 9,
     "gewonnen": 3,
     "treffer_pct": 33.3,
-    "summe_r": -3.44,
+    "summe_r": -3.52,
     "pf_r": 0.14,
     "eur": 0,
-    "rueckgang_r": 3.44
+    "rueckgang_r": 3.52
    },
    "aufstieg": {
     "status": "sammelt",
@@ -1335,15 +1363,16 @@
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
-    "trades": 13,
-    "gewonnen": 3,
-    "treffer_pct": 23.1,
-    "summe_r": -1.86,
-    "pf_r": 0.78,
+    "trades": 14,
+    "gewonnen": 4,
+    "treffer_pct": 28.6,
+    "summe_r": -1.79,
+    "pf_r": 0.79,
     "eur": 0,
     "rueckgang_r": 3.02
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.2,
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_gold_buendel_bot.yaml",
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +25,4 € im Monat (3,6 % Rendite pro Monat), 5 von 10 Monaten im Minus. November 2024 bis Oktober 2026 4,8 % im Monat, schlimmster Rückgang 14,9 %. 198 Käufe brachten +109 R, 159 Verkäufe +9 R.",
@@ -1351,16 +1380,16 @@
    "hand": null,
    "neuere_haelfte": {
     "trades": 7,
-    "gewonnen": 1,
-    "treffer_pct": 14.3,
-    "summe_r": -2.2,
-    "pf_r": 0.57,
+    "gewonnen": 2,
+    "treffer_pct": 28.6,
+    "summe_r": -0.98,
+    "pf_r": 0.77,
     "eur": 0,
     "rueckgang_r": 3.02
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "13 von 100 Demo-Trades, 26 von 61 Tagen"
+    "text": "14 von 100 Demo-Trades, 26 von 61 Tagen"
    }
   },
   {
@@ -1371,15 +1400,16 @@
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
-    "trades": 23,
-    "gewonnen": 8,
-    "treffer_pct": 34.8,
-    "summe_r": -1.18,
+    "trades": 24,
+    "gewonnen": 9,
+    "treffer_pct": 37.5,
+    "summe_r": -1.19,
     "pf_r": 0.9,
     "eur": 0,
     "rueckgang_r": 4.02
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.28,
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_v1_wachsend_bot.yaml",
    "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %.",
@@ -1387,16 +1417,16 @@
    "hand": null,
    "neuere_haelfte": {
     "trades": 12,
-    "gewonnen": 3,
-    "treffer_pct": 25.0,
-    "summe_r": -1.25,
-    "pf_r": 0.83,
+    "gewonnen": 4,
+    "treffer_pct": 33.3,
+    "summe_r": -0.14,
+    "pf_r": 0.98,
     "eur": 0,
     "rueckgang_r": 4.02
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "23 von 100 Demo-Trades, 26 von 61 Tagen"
+    "text": "24 von 100 Demo-Trades, 26 von 61 Tagen"
    }
   },
   {
@@ -1416,6 +1446,7 @@
     "rueckgang_r": 0.0
    },
    "einheit": "R",
+   "nachtgebuehr_r": null,
    "urteil": "läuft (0 von 40 Trades)",
    "vorab": "suche/VORAB_spaetmelder_short_bot.yaml",
    "test": "Test im Repo portfolio-manager bestanden, aber knapp (welt/VORAB_forensik_spaetmeldung.yaml, H2): 66 Fälle 2024 bis November 2026, Short gegen SPY nach Kosten im Mittel +8,35 %, Median +8,36 %, 67 % im Plus, Gewinnfaktor 2,31, Holm-p 0,0444. Bei Capital.com 59 der 66 Fälle, dort im Mittel +6,85 %, Gewinnfaktor 1,98. 2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Nach suche/VORAB_bewertung_2024_26.yaml nicht bestanden, weil unter 100 Trades. Etwa 3 Fälle im Monat.",
@@ -1436,6 +1467,43 @@
    }
   },
   {
+   "id": "tokio-usdjpy",
+   "name": "Tokio-Ausbruch USD/JPY",
+   "konto": "Account 7",
+   "standby": null,
+   "seit": "2026-12-22",
+   "start": "2026-12-22",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_tokio_usdjpy_bot.yaml",
+   "test": "Test bestanden: Januar 2024 bis Oktober 2026 703 Trades, Gewinnfaktor 1,25, mit 1,5-fachen Kosten 1,18, Hälften 1,29 und 1,21, 2026 allein 1,03. 2015 bis 2023 2.243 Trades, 1,11. Auf zehn anderen Währungspaaren verliert dieselbe Regel.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
    "id": "pine-k5",
    "name": "Pine-Gold Hand auf Account 5",
    "konto": "Account 5",
@@ -1446,12 +1514,13 @@
     "trades": 109,
     "gewonnen": 57,
     "treffer_pct": 52.3,
-    "summe_r": 31.62,
-    "pf_r": 1.45,
+    "summe_r": 30.97,
+    "pf_r": 1.44,
     "eur": 157.15,
-    "rueckgang_r": 21.02
+    "rueckgang_r": 21.3
    },
    "einheit": "R",
+   "nachtgebuehr_r": 0.65,
    "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades",
    "vorab": "suche/VORAB_pine5m_abfang4h.yaml",
    "test": "nicht bestanden (Gewinnfaktor 1,09 mit Hedging, Termin-Pause und Hintergrund, Kontrolle 2022-24 0,76)",
@@ -1460,16 +1529,16 @@
     "trades": 15,
     "summe": 27.41,
     "regel_trades": 94,
-    "regel_summe": 4.21
+    "regel_summe": 3.55
    },
    "neuere_haelfte": {
     "trades": 55,
     "gewonnen": 30,
     "treffer_pct": 54.5,
-    "summe_r": 13.65,
-    "pf_r": 1.44,
+    "summe_r": 13.36,
+    "pf_r": 1.43,
     "eur": 68.8,
-    "rueckgang_r": 14.23
+    "rueckgang_r": 14.25
    },
    "aufstieg": {
     "status": "sammelt",
@@ -1478,5 +1547,5 @@
   }
  ],
  "wunsch_fehler": null,
- "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml). Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml). Geprüft wird nur nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61 (suche/VORAB_prueftage.yaml)."
+ "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml). Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml). Geprüft wird nur nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61 (suche/VORAB_prueftage.yaml). Bei Bots, die ihr R ohne die Gebühr über Nacht buchen, ist sie hier abgezogen (suche/VORAB_aufstieg_nachtgebuehr.yaml)."
 }

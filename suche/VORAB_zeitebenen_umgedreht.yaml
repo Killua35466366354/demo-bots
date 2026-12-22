@@ -1,0 +1,148 @@
+# Zeitebenen-Runde umgedreht und mit früheren Gewinnzielen, 22.12.2026.
+# Festgelegt, BEVOR eine dieser Fassungen mit echten Kursen gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/zeitebenen_umgedreht.py. Alles, was hier nicht steht, gilt unverändert
+# aus der versiegelten Vorlage suche/VORAB_zeitebenen.yaml (Fenster, Märkte, Daten, Kosten, Einstiege, Zufallsvergleich).
+#
+# Kirons Fragen vom 22.12.2026 zum Ergebnis der Vorlage (0 von 12 bestanden, Gewinnfaktor 0,73 bis 0,91), wörtlich:
+# 17:49:25 UTC "kann man die trades nicht reversen also stoploss, und take profit drehen,..."
+# 17:49:45 UTC "oder bessere take profits, früher,..."
+#
+# Gelesen wird das so:
+# - Umdrehen: Zum selben Zeitpunkt wird in die andere Richtung gehandelt. Der alte Stop ist das Ziel, das alte Ziel der
+#   Stop. Umgedreht werden alle zwölf Fassungen und ganze Regeln, nicht einzelne Trades, denn ob ein Trade verliert, weiß
+#   man erst hinterher. Aus "abwarten" (am Stop warten) wird "laufen lassen" (am Ziel nicht verkaufen, Stop auf Einstand),
+#   aus "sichern" (halbe Gewinne früh nehmen) wird "halbieren" (halbe Verluste früh nehmen).
+# - Früheres Ziel: Dieselben Einstiege und Stops wie "fest", das Ziel liegt schon bei einem Viertel, der Hälfte oder drei
+#   Vierteln des alten Wegs. Bei Ausbruch, Rücklauf und Fehlausbruch (altes Ziel 2 R) sind das 0,5, 1 und 1,5 R.
+#
+# Ehrlich vorab:
+# - Diese Fassungen stehen erst nach dem Ergebnis der Vorlage auf denselben Kursen fest. Darum zählt jede höchstens als
+#   Kandidat, auch wenn sie alle Hürden schafft.
+# - Umdrehen dreht nur den Verlust vor den Kosten um, Spread und Gebühren zahlt auch die Gegenrichtung. Im Projekt ist es
+#   schon dreimal durchgefallen (suche/VERWORFEN.md, Lehren "Umdrehen" und "Ziel und Stop tauschen"). Aus der Vorlage ist
+#   bekannt, dass ein Trade dort 0,03 bis 0,04 R kostet und im Mittel 0,05 bis 0,22 R verliert. Ein Teil des Verlusts
+#   entsteht also vor den Kosten, das Vorzeichen des Spiegels ist damit offen.
+# - Die Vorlage schlug 13 bis 63 von 100 verschobenen Läufen. Ihr Spiegel schlägt darum wohl etwa 37 bis 87 von 100 und
+#   nicht die nötigen 95. Durchfallen ist das Wahrscheinlichste.
+# - Ein früheres Ziel hebt die Trefferquote, macht aber jeden Gewinn kleiner. Auf einem Markt ohne Vorteil ändert das die
+#   Summe vor Kosten nicht. Bei den laufenden Bots war fast jede frühere Sicherung schlechter (suche/VERWORFEN.md).
+#
+# Die Regel, Fassungen mit einer Kosten-Zahl über 1 wegzulassen (VK-37), gilt nicht für Ideen, die Kiron selbst bringt. Die
+# Zahl steht unten unter vor_dem_siegel.
+
+format: 1
+zeitebenen_umgedreht:
+  vorlage:
+    datei: suche/VORAB_zeitebenen.yaml
+    sha256: 5740b83151da33e10f69fa42831668556d7bd890c96d6ed63e1b45bb6f1c2b64
+    regel: Das Programm rechnet nur, wenn die Prüfsummen der Vorlage und dieser Datei stimmen.
+
+  regel_text:
+    umdrehen: >-
+      Gleiche Signale, gleiche Kerze, andere Richtung. Stop-Abstand ist der alte Ziel-Abstand, Ziel-Abstand der alte
+      Stop-Abstand, gemessen vom Bid (Kauf) oder Ask (Verkauf) beim Einstieg wie in der Vorlage. Höchste Haltedauer wie die
+      Vorlage der Fassung.
+    umgedreht_fest: Ziel, Stop oder Schluss nach 5 Handelstagen.
+    umgedreht_abwarten: >-
+      Laufen lassen. Berührt der Kurs das Ziel, wird nicht verkauft. Ab der nächsten Kerze liegt der Stop auf dem
+      Einstiegskurs und das neue Ziel beim dreifachen Ziel-Abstand. Schluss nach 20 Handelstagen.
+    umgedreht_sichern: >-
+      Halbieren. Auf halbem Weg zum Stop wird die Hälfte mit Verlust geschlossen. Ab der nächsten Kerze ist das Ziel des
+      Rests der Einstiegskurs, der Stop bleibt. Schluss nach 5 Handelstagen.
+    frueher: Wie "fest" der Vorlage, der Ziel-Abstand wird mit ziel_anteil malgenommen. Signale und Stops bleiben gleich.
+    kerze: Berührt eine Fünf-Minuten-Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt sie.
+    ergebnis: >-
+      R ist das Ergebnis geteilt durch den Stop-Abstand der Fassung. Beim Spiegel ist das der alte Ziel-Abstand, bei den
+      früheren Zielen der alte Stop-Abstand.
+
+  regeln:                        # 24 Fassungen und 4 Kontrollen (die alten Fassungen noch einmal), alle auf den neun Märkten der Vorlage
+    um_ausbruch_fest:          {vorlage: ausbruch_fest, spiegel: true}
+    um_ausbruch_sichern:       {vorlage: ausbruch_sichern, spiegel: true}
+    um_ausbruch_abwarten:      {vorlage: ausbruch_abwarten, spiegel: true}
+    um_ruecklauf_fest:         {vorlage: ruecklauf_fest, spiegel: true}
+    um_ruecklauf_sichern:      {vorlage: ruecklauf_sichern, spiegel: true}
+    um_ruecklauf_abwarten:     {vorlage: ruecklauf_abwarten, spiegel: true}
+    um_mitte_fest:             {vorlage: mitte_fest, spiegel: true}
+    um_mitte_sichern:          {vorlage: mitte_sichern, spiegel: true}
+    um_mitte_abwarten:         {vorlage: mitte_abwarten, spiegel: true}
+    um_fehlausbruch_fest:      {vorlage: fehlausbruch_fest, spiegel: true}
+    um_fehlausbruch_sichern:   {vorlage: fehlausbruch_sichern, spiegel: true}
+    um_fehlausbruch_abwarten:  {vorlage: fehlausbruch_abwarten, spiegel: true}
+    frueh_ausbruch_25:         {vorlage: ausbruch_fest, ziel_anteil: 0.25}
+    frueh_ausbruch_50:         {vorlage: ausbruch_fest, ziel_anteil: 0.5}
+    frueh_ausbruch_75:         {vorlage: ausbruch_fest, ziel_anteil: 0.75}
+    frueh_ruecklauf_25:        {vorlage: ruecklauf_fest, ziel_anteil: 0.25}
+    frueh_ruecklauf_50:        {vorlage: ruecklauf_fest, ziel_anteil: 0.5}
+    frueh_ruecklauf_75:        {vorlage: ruecklauf_fest, ziel_anteil: 0.75}
+    frueh_mitte_25:            {vorlage: mitte_fest, ziel_anteil: 0.25}
+    frueh_mitte_50:            {vorlage: mitte_fest, ziel_anteil: 0.5}
+    frueh_mitte_75:            {vorlage: mitte_fest, ziel_anteil: 0.75}
+    frueh_fehlausbruch_25:     {vorlage: fehlausbruch_fest, ziel_anteil: 0.25}
+    frueh_fehlausbruch_50:     {vorlage: fehlausbruch_fest, ziel_anteil: 0.5}
+    frueh_fehlausbruch_75:     {vorlage: fehlausbruch_fest, ziel_anteil: 0.75}
+    alt_ausbruch:              {vorlage: ausbruch_fest, kontrolle: true}
+    alt_ruecklauf:             {vorlage: ruecklauf_fest, kontrolle: true}
+    alt_mitte:                 {vorlage: mitte_fest, kontrolle: true}
+    alt_fehlausbruch:          {vorlage: fehlausbruch_fest, kontrolle: true}
+
+  vergleiche:                    # frühere Ziele gegen das alte Ziel. Auskunft, sie lassen nichts bestehen
+    paare:
+      frueh_ausbruch_25: [frueh_ausbruch_25, alt_ausbruch]
+      frueh_ausbruch_50: [frueh_ausbruch_50, alt_ausbruch]
+      frueh_ausbruch_75: [frueh_ausbruch_75, alt_ausbruch]
+      frueh_ruecklauf_25: [frueh_ruecklauf_25, alt_ruecklauf]
+      frueh_ruecklauf_50: [frueh_ruecklauf_50, alt_ruecklauf]
+      frueh_ruecklauf_75: [frueh_ruecklauf_75, alt_ruecklauf]
+      frueh_mitte_25: [frueh_mitte_25, alt_mitte]
+      frueh_mitte_50: [frueh_mitte_50, alt_mitte]
+      frueh_mitte_75: [frueh_mitte_75, alt_mitte]
+      frueh_fehlausbruch_25: [frueh_fehlausbruch_25, alt_fehlausbruch]
+      frueh_fehlausbruch_50: [frueh_fehlausbruch_50, alt_fehlausbruch]
+      frueh_fehlausbruch_75: [frueh_fehlausbruch_75, alt_fehlausbruch]
+    min_z: 2.87                  # 12 Vergleiche, zweiseitig 5 % geteilt durch 12
+
+  huerden:                       # wie die Vorlage, Holm über 24, höchstens Kandidat
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 24              # alle 24 Fassungen, ohne die 4 Kontrollen
+    min_z: 3.0
+    hoechstens_kandidat: true
+    urteile:
+      kandidat: alle Hürden und mindestens 95 % der verschobenen Läufe geschlagen. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderes Ziel, kein anderer Stop, keine Auswahl einzelner Märkte oder nur einer Richtung nach dem Ergebnis.
+    folge: >-
+      Ein Kandidat bekommt höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Ein
+      Demo-Bot nur nach Kirons Wahl auf einer Karte und über einen PR. Kein echtes Geld.
+
+  auskunft:                      # nach der Rechnung, keine Hürde
+    ohne_kosten: Alle Fassungen ohne Spread, Rutschen und Übernachtgebühr. Zeigt, wie viel vor den Kosten da ist.
+    verspaetung: >-
+      Alle Fassungen eine Fünf-Minuten-Kerze später gekauft (Lehre 88). Zwei Minuten lassen sich mit
+      Fünf-Minuten-Kerzen nicht rechnen, das käme erst vor einem Demo-Bot.
+    startzeiten_min: [60, 120, 180]
+    startzeiten: Alle Fassungen mit 4-Std.-Kerzen, die 1, 2 oder 3 Stunden später beginnen (Lehre 70).
+
+  melden:
+    ehrlich: Alle 24 Fassungen werden gemeldet, mit einem Beispiel in Euro (10 € Risiko je Trade).
+
+  vor_dem_siegel:
+    nur_erfunden: >-
+      Mit echten Kursen wurde vor dem Siegel keine dieser 24 Fassungen gerechnet. Bekannt war nur das Ergebnis der Vorlage.
+    probelaeufe: >-
+      5 Läufe auf erfundenen Märkten ohne Vorteil, je 24 Fassungen, zusammen 120. z im Mittel -0,05 mit Streuung 1,04, also
+      keine Verzerrung. 5 von 120 schlugen 95 % der Verschiebungen (zu erwarten 6). Kein Kandidat, Gewinnfaktor ohne
+      Vorteil zwischen 0,65 und 1,04. Bei den Vergleichen lag kein z über 1,63.
+    spiegel: >-
+      Ohne Kosten ist jeder Spiegel auf einem feinen erfundenen Kurs das genaue Gegenteil seiner Vorlage
+      (tests/test_zeitebenen_umgedreht.py).
+    kosten_zahl: >-
+      Aus den Zahlen der Vorlage und der Streuung auf den erfundenen Märkten umgerechnet (suche/beweiskraft.py kosten_zahl,
+      Sieb VK-37, Grenze 1). Über 1 liegen nur die frühesten Ziele bei Ausbruch (etwa 1,3) und Mitte (etwa 1,1), alle
+      anderen zwischen etwa 0,4 und 0,96. Beide werden trotzdem gerechnet, weil die Idee von Kiron kommt.

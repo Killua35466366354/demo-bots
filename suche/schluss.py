@@ -79,8 +79,8 @@ def schluss_zeile(zeilen: list[dict], opened_utc, entry, eindeutig: tuple = ("SL
     Zuerst zählt ein eindeutiger Schluss (Quelle in `eindeutig` oder POSITION_CLOSED). Sonst ein USER: So bucht der Broker
     einen Schluss von Hand oder über die Schnittstelle, aber auch die Eröffnung durch den Bot. Darum zählt er erst
     ANLAUF nach `opened_utc`, nie zum Einstiegskurs und nur, wenn der Broker keine actions nennt: Schiebt der Bot seinen
-    Stop, steht das dort auch als USER mit einem Kurs (STOP_LIMIT_AMENDED). Ohne diese zweite Suche fände ein Bot einen Schluss von Hand nicht,
-    wenn der Broker keine actions mitschickt, und buchte nach einer Stunde geschätzt den Stop."""
+    Stop, steht das dort auch als USER mit einem Kurs (STOP_LIMIT_AMENDED). Ohne diese zweite Suche fände ein Bot einen
+    Schluss von Hand nicht, wenn der Broker keine actions mitschickt, und buchte nach einer Stunde geschätzt den Stop."""
     zeilen = sorted((z for z in zeilen if z.get("level") is not None), key=lambda z: str(z.get("dateUTC") or ""))
     klar = [z for z in zeilen if z.get("source") in eindeutig or "POSITION_CLOSED" in (z.get("actions") or [])]
     if klar:

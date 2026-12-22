@@ -252,7 +252,8 @@ class Lauf:
                     continue
                 level, quelle, _ = belegt_pruefung.nach_versuch(teil, *broker_exit(
                     self.client, {"dealId": teil["dealId"], "opened_utc": tr["opened_utc"]}, self.now.to_pydatetime()))
-                if level is None:
+                geschaetzt = level is None                 # den richtigen Kurs holt suche/schluss_pruefen.py nach
+                if geschaetzt:
                     level, quelle = teil.get("stop") or teil["entry"], "geschätzt (Stop)"
                 orig, tol = teil.get("ziel_orig"), 0.1 * tr["dist"]
                 zu, selbst = self.stamp, quelle == teil.get("schliessen_versucht")
@@ -265,7 +266,8 @@ class Lauf:
                     grund = "einstand" if tr.get("einstand") else "stop"
                 else:
                     grund = f"beim Broker ({quelle or 'unbekannt'})"
-                teil.update(offen=False, exit=round(float(level), 2), grund=grund, closed_utc=zu, selbst=selbst)
+                teil.update(offen=False, exit=round(float(level), 2), grund=grund, closed_utc=zu, selbst=selbst,
+                            geschaetzt=geschaetzt)
                 self.ev("Teil zu beim Broker", trade=tr["id"], dealId=teil["dealId"], kurs=level, grund=grund)
 
     def buchen(self) -> None:
@@ -287,7 +289,7 @@ class Lauf:
                    "pnl_eur": round(pnl_usd / rate, 2) if rate else None,
                    # `selbst` und `closed_utc` je Teil braucht suche/schluss_pruefen.py, um den Schlusskurs nachzuprüfen
                    "teile": [{**{k: t.get(k) for k in ("dealId", "size", "entry", "exit", "grund", "ziel_nr", "closed_utc")},
-                              "selbst": bool(t.get("selbst"))} for t in tr["teile"]], "erstes_ziel": tr.get("tp1")}
+                              **{k: bool(t.get(k)) for k in ("selbst", "geschaetzt")}} for t in tr["teile"]], "erstes_ziel": tr.get("tp1")}
             self.fertige.append(rec)
             self.st["summe_r"] = round(float(self.st["summe_r"]) + rec["r"], 3)
             self.st["trades"] = int(self.st["trades"]) + 1

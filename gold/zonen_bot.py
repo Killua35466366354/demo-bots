@@ -450,9 +450,9 @@ class Lauf:
 
     def schluss_beim_broker(self, tr: dict) -> tuple[float | None, str]:
         """Schlusskurs und Quelle (SL, TP, ...) aus der Kontoaktivität zu dieser Position. Der Broker gibt je Abruf
-        höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist. Es zählt nur ein
-        eindeutiger Schluss (Stop, Ziel, Zwangsschluss oder POSITION_CLOSED), nie eine Änderung von Stop oder Ziel.
-        (None, ""), wenn dort kein Schluss steht oder die Aktivität nicht lesbar ist."""
+        höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist. Welche Zeile
+        zählt, sagt suche/schluss.py (schluss_zeile), nie eine Änderung von Stop oder Ziel. (None, ""), wenn dort kein
+        Schluss steht oder die Aktivität nicht lesbar ist."""
         von = max(pd.Timestamp(tr["opened_utc"]) - pd.Timedelta(minutes=10),
                   self.now - pd.Timedelta(hours=23, minutes=59))
         try:

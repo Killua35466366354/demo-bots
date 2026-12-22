@@ -430,6 +430,17 @@ def test_jeder_teil_sagt_wer_ihn_wann_geschlossen_hat(welt):
     assert {(x["grund"], x["selbst"], x["closed_utc"]) for x in fertig[0]["teile"]} == {("neue_box", True, jetzt)}
 
 
+def test_ein_teil_ohne_lesbaren_schluss_ist_als_geschaetzt_markiert(welt):
+    """Er wird sofort als Stop gebucht. Die Marke sagt suche/schluss_pruefen.py, dass der richtige Kurs noch fehlt."""
+    welt["box"] = 0
+    tr = _offener()
+    k = Konto(bid=4010.0, offer=4010.3)
+    k.acts = {"aP0": _zu(4020.0, "TP", "2026-03-04T15:10:00")}
+    _, _, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
+    assert [(x["grund"], x["selbst"], x["geschaetzt"]) for x in fertig[0]["teile"]] == [
+        ("ziel", False, False), ("stop", False, True)]
+
+
 def test_stop_nach_einem_versuch_heisst_weiter_stop(welt):
     welt["box"] = 0
     tr = _offener()

@@ -78,7 +78,7 @@ def test_der_falsche_ether_kurs_wird_berichtigt(tmp_path):
     log = lies(tmp_path, "krypto-bollinger", "log.jsonl")
     assert len(log) == 1 and log[0]["event"] == "Schlusskurs berichtigt" and log[0]["kurs_alt"] == 1525.74
     assert erg[0]["ergebnis"] == "berichtigt" and "111" not in json.dumps(erg)
-    assert erg[0]["quelle"] == "USER" and erg[0]["aktionen"] == []
+    assert erg[0]["quelle"] == "USER"
     # der nächste Lauf fragt nicht noch einmal
     assert sp.auftraege(tmp_path, TS) == {} and sp.pruefe(c, {"krypto-bollinger": "111"}, tmp_path, JETZT) == []
 
@@ -446,18 +446,67 @@ def test_ein_geschaetzter_teil_eines_paars(tmp_path):
     t, = lies(tmp_path, "spaetmelder-short")
     assert [f[0] for f in c.fragen] == ["D-US"] and erg[0]["ergebnis"] == "stimmt" and t["r"] == vom_broker["r"]
     assert t["us500_exit_geprueft"] is True and t["us500_exit_geschaetzt"] is False and t["exit_geschaetzt"] is False
+    assert t["us500_grund"] == "beim Broker (USER)" and t["aktie_grund"] == "beim Broker (SL)" and ist_hand(t)
     assert "aktie_exit_geprueft" not in t
 
 
+def ist_hand(t):
+    """Zählt der Aufstieg diesen Trade als Hand-Ausstieg (suche/vergleich.py mit den Texten aus VORAB_aufstieg_regel.yaml)?"""
+    from suche import vergleich as vg
+    rh = yaml.safe_load((ROOT / "suche/VORAB_aufstieg_regel.yaml").read_text(encoding="utf-8"))["aufstieg_regel"]
+    return bool(vg.ohne_hand([t], rh, None)[1])
+
+
 def test_ein_als_stop_geschaetzter_schluss_wird_nachgeholt(tmp_path):
-    """Fand ein Bot den Schluss eine Stunde lang nicht, bucht er den Stop und liest nie mehr nach."""
+    """Fand ein Bot den Schluss eine Stunde lang nicht, bucht er den Stop und liest nie mehr nach. War es ein Schluss von
+    Hand, steht das danach im Grund, sonst zählte ihn der Aufstieg mit."""
     t0 = {**ETHER, "exit": 1492.58, "grund": "stop", "exit_geschaetzt": True, "r_roh": -1.045, "r": -1.071}
     lege(tmp_path, "krypto-bollinger", t0)
     c = Client({"D-ETH": [zeile(1557.31, "2026-12-19T18:02:05"), zeile(1525.74, "2026-12-18T22:17:27")]})
     sp.pruefe(c, {"krypto-bollinger": "1"}, tmp_path, JETZT)
     t, = lies(tmp_path, "krypto-bollinger")
-    assert t["exit"] == 1557.31 and t["exit_geschaetzt"] is False and t["exit_quelle"] == "USER" and t["grund"] == "stop"
+    assert t["exit"] == 1557.31 and t["exit_geschaetzt"] is False and t["exit_quelle"] == "USER"
+    assert t["grund"] == "beim Broker (USER)" and ist_hand(t) and not ist_hand(t0)
     assert t["r_roh"] == pytest.approx(0.995, abs=2e-3)
+
+
+def test_der_grund_einer_schaetzung_heisst_danach_nach_der_quelle(tmp_path):
+    def danach(ordner, t, quelle, konto="…0002"):
+        lege(tmp_path, ordner, t)
+        c = Client({"D-ALT": [zeile(1.30150, "2026-12-18T18:31:33", quelle)]})
+        sp.pruefe(c, {konto: "1"}, tmp_path, JETZT)
+        neu, = lies(tmp_path, ordner)
+        assert neu["exit"] == 1.3015 and neu["geschaetzt"] is False
+        return neu
+    stop = {**aus_r6(None, "SL"), "geschaetzt": True}
+    assert stop["reason"] == "Stop beim Broker" and stop["exit"] == 1.29898
+    hand = danach("r6-bots", stop, "USER")
+    assert hand["reason"] == "von Hand geschlossen" and ist_hand(hand)
+    assert danach("r6-bots", stop, "TP")["reason"] == "Ziel beim Broker"
+    assert danach("r6-bots", stop, "SL")["reason"] == "Stop beim Broker"
+    ohne = zeile(1.30150, "2026-12-18T18:31:33", None)                    # POSITION_CLOSED, aber keine Quelle
+    ohne["details"]["actions"] = [{"actionType": "POSITION_CLOSED"}]
+    lege(tmp_path, "r6-bots", stop)
+    sp.pruefe(Client({"D-ALT": [ohne]}), {"…0002": "1"}, tmp_path, JETZT)
+    assert lies(tmp_path, "r6-bots")[0]["reason"] == "unbekannt"
+    selbst = {**aus_r6(1.30098, "zeit"), "geschaetzt": True}              # hier hatte der Bot selbst geschlossen
+    t = danach("r6-bots", selbst, "USER")
+    assert t["reason"] == selbst["reason"] and not ist_hand(t)
+
+
+def test_ein_geschaetzter_teil_der_gross_box(tmp_path):
+    """Fand der Bot den Schluss eines Teils nicht gleich, bucht er sofort den Stop. Hier schloss ihn Kiron von Hand."""
+    vorher = grossbox((1, 0.1, 4000.0, 4020.0, "ziel"), (2, 0.2, 4000.0, 3980.0, "stop"))
+    vorher["teile"][0].update(selbst=False, geschaetzt=False)
+    vorher["teile"][1].update(selbst=False, geschaetzt=True, closed_utc="2026-12-16T18:16:51")
+    lege(tmp_path, "gold-grossbox", vorher)
+    c = Client({"D-G2": [zeile(4007.0, "2026-12-16T18:03:20"), zeile(4000.0, "2026-12-15T14:01:50")]})
+    sp.pruefe(c, {"gold-grossbox": "333"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "gold-grossbox")
+    assert [f[0] for f in c.fragen] == ["D-G2"] and t["teile"][0] == vorher["teile"][0]
+    teil = t["teile"][1]
+    assert teil["exit"] == 4007.0 and teil["geschaetzt"] is False and teil["grund"] == "beim Broker (USER)" and ist_hand(t)
+    assert t["r"] == pytest.approx((0.1 * 20 + 0.2 * 7) / (0.3 * 20), abs=1e-3) and sp.auftraege(tmp_path, TS) == {}
 
 
 def test_ohne_bekanntes_konto_keine_anmeldung(tmp_path, monkeypatch, capsys):

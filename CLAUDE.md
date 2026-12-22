@@ -34,6 +34,10 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Jede reif-Karte nennt die
    Beweis-Zeile aus `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und an allen Prüftagen, Chance mit kleinem
    Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`).
+   Vor jeder reif-Karte kommen seit dem 22.12.2026 noch zwei Prüfungen aus dem privaten Repo: das Spiegel-Tor (die
+   Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
+   `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen
+   gelten, bei zwei Zahlen für dasselbe die strengere.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,

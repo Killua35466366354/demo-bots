@@ -21,7 +21,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    18.11.2026 "2 Monate und 100 Trades", ersetzt dafür `suche/VORAB_aufstieg.yaml` mit 40 Trades und Kombi 60): jeder
    Bot allein, die Kombi der Kern-Bots und eine feste Gruppe aller Bots brauchen 100 Demo-Trades, mindestens 61 Tage,
    in den letzten 61 Tagen eine Summe über 0 und eine neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots
-   und ihre Kombi, 1,3 für alle anderen und die Gruppe. Seit Kirons Wahl vom 21.11.2026 brauchen auch die drei
+   und ihre Kombi, 1,3 für alle anderen und die Gruppe (1,4, seit mit `pine-tp3` ein Mitglied herausfiel,
+   `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch die drei
    Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`). Mess-Bots und Zwillinge nie. Den Schritt zu echtem
    Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
@@ -183,6 +184,10 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.
+- Eine Regel, die auf eine schnelle Gegenbewegung wettet oder Kerzen bis 15 Minuten nutzt, wird vor dem Start auf Demo auch
+  mit zwei und fünf Minuten Verspätung gerechnet (Lehre 88). Die Bots kaufen rund zwei Minuten nach der Signalkerze, und
+  Bollinger Krypto verliert dadurch die Hälfte seines Rückblicks (`suche/ergebnis_kaufmethoden.md`). Das ist Auskunft und
+  keine Hürde und steht vorab in der VORAB-Datei.
 - `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
   neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

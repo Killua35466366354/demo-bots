@@ -474,3 +474,8 @@ US-Käufer auf Coinbase deutlich mehr zahlen als der Rest der Welt auf Binance. 
 0 von 2 bestanden. Die starke Fassung hatte Gewinnfaktor 1,96, aber nur 93 Trades und p 0,029, rund 42 € in 34 Monaten mit 5 €
 je Trade. Ein Beweis bräuchte gut sechs Jahre. Die Finanzierungsrate bekam keine neue Fassung. Nicht mit anderer Schwelle oder
 Haltezeit neu rechnen.
+
+**Kirons Blick aufs Konto bei Pine-K5 (22.12.2026, Bot-Rat):** Zu zufälligen Zeiten auf den Gewinn aller Pine-K5-Trades schauen und
+die Gewinner schließen, wenn viel im Plus ist oder es schnell gestiegen ist. Ergebnis `suche/ergebnis_kiron_blick.md`, 0 von 3
+bestanden. Der Bot allein machte 366 €, die Nachbauten 261 €, 18 € und −2 € bei 5 € je Trade in 34 Monaten. Nicht mit anderer
+Grenze, anderem Takt oder anderer Verlustgrenze neu rechnen.

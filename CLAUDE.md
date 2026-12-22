@@ -168,9 +168,11 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   0 bestanden, 3 Kandidaten).
 - Neue Regeldateien rechnen Holm, die nötige Zahl Trades und andere Auskünfte mit `suche/beweiskraft.py`, statt die
   Funktionen neu zu schreiben. Die alten Kopien in `suche/` bleiben, sie gehören zu versiegelten Rechnungen.
-- Vor jeder neuen Suche rechnet die Regeldatei je Fassung `kosten_zahl` aus `suche/beweiskraft.py`. Sie braucht nur Kosten,
-  Stop und erwartete Trades im Jahr. Fassungen über 1 werden vorab genannt und nicht gerechnet, sie zählen dann auch bei Holm
-  nicht mit (VK-37). Nie nach dem Ergebnis anwenden. Für laufende Bots ist die Zahl nur Auskunft.
+- Jede neue Regeldatei legt `kosten_zahl` aus `suche/beweiskraft.py` als Sieb fest (VK-37). Die Zahl braucht nur Kosten, Stop,
+  Streuung und Trades im Jahr, kein Ergebnis. Fassungen über 1 nennt das Programm und lässt sie weg, bevor es Gewinne
+  rechnet, sie zählen dann auch bei Holm nicht mit. Müssen die Trades erst in echten Kursen gezählt werden, dann nach dem
+  Versiegeln. Nie nach dem Ergebnis anwenden. Eine Idee, die Kiron selbst bringt, wird trotzdem gerechnet. Für laufende
+  Bots ist die Zahl nur Auskunft.
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.

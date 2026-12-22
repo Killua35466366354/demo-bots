@@ -125,8 +125,9 @@ def kosten_zahl(kosten_r: float, trades_je_jahr: float, ziel_r: float | None = N
     waren es 30 von 100 (VK-37, 22.12.2026).
 
     kosten_r ist Spread und Gebühr geteilt durch den Stop-Abstand. Die Streuung ist bei festem Ziel ohne Vorteil die Wurzel
-    aus ziel_r, sonst gilt der übergebene Wert oder STREUUNG. Vor einer Suche rechnen, die Fassungen über der Grenze
-    in der Regeldatei nennen und weglassen. Dann zählen sie auch bei Holm nicht mit. Nie nach dem Ergebnis anwenden."""
+    aus ziel_r, sonst gilt der übergebene Wert oder STREUUNG. Mit engem Ausstieg oder weitem Stop ist die Streuung viel
+    kleiner (Gold 4 Std. 0,47), dann gehört der eigene Wert hinein, sonst kommt die Zahl zu klein heraus. Als Sieb in der
+    Regeldatei festlegen und anwenden, bevor Gewinne gerechnet sind. Weggelassene Fassungen zählen auch bei Holm nicht mit."""
     if streuung is None:
         streuung = STREUUNG if ziel_r is None else math.sqrt(ziel_r) if ziel_r > 0 else 0.0
     if kosten_r < 0 or trades_je_jahr < 0 or streuung <= 0:

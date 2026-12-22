@@ -12,6 +12,9 @@ suche/ gehören zu versiegelten Rechnungen und bleiben, neue Rechnungen nehmen h
 - chance: wie oft ein Bot mit einem angenommenen Vorteil die Hürde für echtes Geld schafft. Mit vorteil=0 dieselbe Zahl
   wie die Glücks-Rechnung (suche/vergleich.py glueck, VORAB_gluecksrechnung.yaml).
 - chance_beim_nachsehen: dasselbe, wenn die Hürde mehrmals geprüft wird. Jeder Blick ist eine neue Chance für das Glück.
+  Beide ziehen mit tage ganze Handelstage statt einzelner Trades. Trades vom selben Tag gewinnen und verlieren oft
+  gemeinsam, einzeln gezogen sieht Glück darum seltener aus, als es ist (VK-28).
+- p_geeicht: wie oft eine Fassung ohne Vorteil so viel verdient wie gezählt, gemessen an ihren eigenen alten Trades.
 - marke: ordnet einen alten Test ein, "klar schlecht" oder "zu wenig Daten".
 """
 from __future__ import annotations
@@ -124,17 +127,57 @@ def marke(trades: int | None, gewinnfaktor: float | None) -> str:
     return "zu wenig Daten" if trades < noetige_trades() else "genug Daten, andere Hürde"
 
 
+# ---------------------------------------------------------------- ganze Handelstage ziehen
+
+def ziehe_tage(werte: np.ndarray, tage: list, laeufe: int, n: int, rng: np.random.Generator) -> np.ndarray:
+    """laeufe Zeilen mit je n Werten. Gezogen werden ganze Tage mit Zurücklegen, jeder Tag mit allen seinen Werten in ihrer
+    Reihenfolge. Die gezogenen Tage bilden eine lange Kette, sie wird in Stücke zu n Werten geschnitten. tage nennt je Wert
+    seinen Tag."""
+    w = np.asarray(werte, dtype=float)
+    if len(tage) != len(w) or not len(w):
+        raise ValueError("tage braucht je Wert genau einen Tag.")
+    _, nummer = np.unique(np.asarray([str(t) for t in tage]), return_inverse=True)
+    w, laenge = w[np.argsort(nummer, kind="stable")], np.bincount(nummer)
+    anfang = np.concatenate([[0], np.cumsum(laenge)[:-1]])
+    teile, fehlt = [], laeufe * n
+    while fehlt > 0:
+        zug = rng.integers(len(laenge), size=int(fehlt / laenge.mean() * 1.02) + 10)
+        lg = laenge[zug]
+        platz = np.repeat(anfang[zug] - np.concatenate([[0], np.cumsum(lg)[:-1]]), lg) + np.arange(int(lg.sum()))
+        teile.append(w[platz])
+        fehlt -= len(platz)
+    return np.concatenate(teile)[:laeufe * n].reshape(laeufe, n)
+
+
+def p_geeicht(summe: float, trades: int, alte: list[float], alte_tage: list, welten: int, saat: int) -> float:
+    """Einseitig: Anteil der erfundenen Welten ohne Vorteil, deren Summe über so viele Trades mindestens summe erreicht. Die
+    Welten bestehen aus den alten Trades der Fassung, um ihr Mittel verschoben und in ganzen Tagen gezogen. Damit stimmen
+    Form und Gleichlauf, was ein zufälliges Vorzeichen je Trade nicht leistet."""
+    r = np.asarray(alte, dtype=float)
+    if trades < 1 or not len(r):
+        return 1.0
+    r, rng = r - r.mean(), np.random.default_rng(saat)
+    groesser, block = 0, max(1, 2_000_000 // trades)
+    for ab in range(0, welten, block):
+        x = ziehe_tage(r, alte_tage, min(block, welten - ab), trades, rng)
+        groesser += int((x.sum(axis=1) >= summe - 1e-9).sum())
+    return (1 + groesser) / (welten + 1)
+
+
 # ---------------------------------------------------------------- Hürde für echtes Geld
 
 def chance(werte: list[float], huerde: float, regel: dict, pool: list[float] | None = None,
-           vorteil: float | None = None, trades: int | None = None) -> float | None:
+           vorteil: float | None = None, trades: int | None = None, tage: list | None = None) -> float | None:
     """Anteil der Läufe, in denen ein Bot mit diesem Vorteil je Trade (in R) die Hürde schafft. Rechnet wie
     suche/vergleich.py glueck() nach VORAB_gluecksrechnung.yaml (regel): die Werte auf das Mittel vorteil verschoben, mit
     Zurücklegen gezogen, Gewinnfaktor ab huerde, Summe über 0, neuere Hälfte ab 1,0. Ohne vorteil gilt ein Zehntel der
     Streuung des Bots. Fest 0,15 R wären bei einem Bot mit weitem Stop (Streuung 0,4 R) kein kleiner Vorteil, sondern ein
-    riesiger. trades setzt eine andere Zahl Trades je Lauf, sonst so viele wie gezählt, mindestens 100. None, wenn es
-    keine Werte gibt."""
-    w = np.asarray(werte if len(werte) >= int(regel["wenige_werte"]) else (pool or []), dtype=float)
+    riesiger. trades setzt eine andere Zahl Trades je Lauf, sonst so viele wie gezählt, mindestens 100. Mit tage (je
+    Wert sein Tag) werden ganze Tage gezogen, bei zu wenigen eigenen Werten bleibt es beim Pool und einzelnen Trades. None,
+    wenn es keine Werte gibt."""
+    eigene = len(werte) >= int(regel["wenige_werte"])
+    w = np.asarray(werte if eigene else (pool or []), dtype=float)
+    tage = tage if eigene else None
     if w.size == 0:
         return None
     w = w - w.mean() + (VORTEIL_JE_STREUUNG * float(w.std()) if vorteil is None else vorteil)
@@ -149,17 +192,19 @@ def chance(werte: list[float], huerde: float, regel: dict, pool: list[float] | N
 
     ok, block = 0, max(1, 2_000_000 // n)
     for ab in range(0, laeufe, block):
-        x = rng.choice(w, size=(min(block, laeufe - ab), n), replace=True)
+        m = min(block, laeufe - ab)
+        x = rng.choice(w, size=(m, n), replace=True) if tage is None else ziehe_tage(w, tage, m, n, rng)
         ok += int((pf_ab(x, huerde) & (np.round(x.sum(axis=1), 2) > 0) & pf_ab(x[:, n // 2:], 1.0)).sum())
     return round(ok / laeufe, 3)
 
 
 def chance_beim_nachsehen(werte: list[float], huerde: float, regel: dict, blicke: list[int],
-                          vorteil: float | None = None) -> dict:
+                          vorteil: float | None = None, tage: list | None = None) -> dict:
     """Wie chance(), aber mit mehreren Blicken auf dieselbe Reihe Trades. blicke sind die Trade-Zahlen, bei denen
     geprüft wird, zum Beispiel range(100, 201) für jeden Trade oder [100, 200, 400] für feste Punkte. einmal ist der
     Anteil, der irgendwann besteht, jedes_mal der Anteil, der an jedem Punkt besteht. Wer oft nachsieht, findet öfter
-    Glück: chance() allein ist darum zu freundlich, wenn eine Hürde nach jedem Trade neu geprüft wird."""
+    Glück: chance() allein ist darum zu freundlich, wenn eine Hürde nach jedem Trade neu geprüft wird. tage wie bei
+    chance()."""
     blicke = sorted({int(b) for b in blicke})
     if not blicke or blicke[0] < 2:
         raise ValueError("blicke braucht Trade-Zahlen ab 2.")
@@ -173,7 +218,9 @@ def chance_beim_nachsehen(werte: list[float], huerde: float, regel: dict, blicke
         return (v < 1e-9) | (np.round(g / np.where(v < 1e-9, 1.0, v), 2) >= mindestens)
 
     for ab in range(0, laeufe, block):
-        x = rng.choice(w, size=(min(block, laeufe - ab), blicke[-1]), replace=True)
+        m = min(block, laeufe - ab)
+        x = (rng.choice(w, size=(m, blicke[-1]), replace=True) if tage is None
+             else ziehe_tage(w, tage, m, blicke[-1], rng))
         g, v = np.cumsum(np.where(x > 0, x, 0.0), axis=1), np.cumsum(np.where(x < 0, -x, 0.0), axis=1)
         ok = np.stack([pf_ab(g[:, n - 1], v[:, n - 1], huerde) & (np.round(g[:, n - 1] - v[:, n - 1], 2) > 0)
                        & pf_ab(g[:, n - 1] - g[:, n // 2 - 1], v[:, n - 1] - v[:, n // 2 - 1], 1.0) for n in blicke])

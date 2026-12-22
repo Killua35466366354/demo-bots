@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
+import pytest
 import yaml
 
 from suche import vergleich as vg
@@ -799,3 +800,37 @@ def test_nachtrag_steht_hinter_dem_rueckblick_und_nur_beim_betroffenen_bot():
     assert text.startswith("Backtest. Nachtrag vom 22.12.2026") and "2,6 % Rendite pro Monat" in text
     from suche import mitnutzer                          # ein Tippfehler in der Kennung ließe den Nachtrag still weg
     assert set(vg.NACHTRAG) <= {b["bot"] for b in mitnutzer.bots()}
+
+
+# ---- Die Beweis-Zeile zieht ganze Tage (suche/VORAB_beweiszeile_tage.yaml, Vorschlag VK-28) ----
+
+def test_beweiszeile_tage_ist_versiegelt():
+    datei = yaml.safe_load(open("suche/VORAB_beweiszeile_tage.yaml", encoding="utf-8"))["beweiszeile_tage"]
+    assert vg.regel_beweis_tage() == datei, "Prüfsumme von VORAB_beweiszeile_tage.yaml fehlt im Protokoll oder ist veraltet"
+
+
+def test_beweis_mit_tagen_ist_strenger_und_ohne_tage_wie_bisher():
+    w = np.repeat(np.random.default_rng(3).choice([1.5, -1.0], 50, p=[0.42, 0.58]), 4).tolist()
+    tage = [f"2027-01-{i // 4:03d}" for i in range(200)]
+    alt, neu = vg.beweis(w, 1.3, BEWEIS, 100, blicke=[100, 200]), vg.beweis(w, 1.3, BEWEIS, 100, blicke=[100, 200], tage=tage)
+    assert alt["gezogen"] == "einzelne Trades" and neu["gezogen"] == "ganze Tage (50)"
+    assert neu["chance_nachsehen"] > alt["chance_nachsehen"] + 0.03 and neu["chance"] > alt["chance"]
+    assert {k: v for k, v in alt.items() if k != "gezogen"}.keys() == {k: v for k, v in neu.items() if k != "gezogen"}.keys()
+
+
+@pytest.mark.parametrize("siegel", [True, False])
+def test_ohne_siegel_gilt_die_alte_beweiszeile(monkeypatch, siegel):
+    """Fehlt das Siegel der neuen Datei, rechnet der Vergleich die alte Zeile, sonst zieht er ganze Tage."""
+    gesehen = []
+    echt = vg.beweis
+    monkeypatch.setattr(vg, "beweis", lambda *a, **k: gesehen.append(a[6] if len(a) > 6 else k.get("tage")) or echt(*a, **k))
+    monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
+    monkeypatch.setattr(vg, "regel_beweis_tage", lambda: {"tag": "x"} if siegel else None)
+    monkeypatch.setattr(vg, "regel_alle", lambda: GRUPPE_FEST)
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: TAGE)
+    v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
+    assert v["regel_beweis_tage"] == ("festgelegt" if siegel else "Prüfsumme fehlt")
+    assert gesehen and all((t is not None) == siegel for t in gesehen)
+    gl = v["gruppe"]["aufstieg"]["glueck"]
+    assert gl["gezogen"].startswith("ganze Tage (") if siegel else gl["gezogen"] == "einzelne Trades"

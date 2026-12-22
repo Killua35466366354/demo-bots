@@ -1,0 +1,38 @@
+# Die Beweis-Zeile auf jeder reif-Karte zieht ganze Handelstage statt einzelner Trades.
+#
+# Nur Anzeige, entscheidet nichts und ändert keine Hürde. Sie ändert an suche/VORAB_beweiszeile.yaml eine einzige Sache,
+# nämlich wie die erfundenen Trades gezogen werden. Alles andere dort gilt weiter. Fehlt das Siegel dieser Datei, rechnet
+# suche/vergleich.py wie bisher.
+#
+# Warum: Trades vom selben Tag gewinnen und verlieren oft gemeinsam, weil mehrere Bots denselben Markt handeln oder ein Bot
+# mehrmals am Tag. Einzeln gezogen verschwindet dieser Gleichlauf, und Glück sieht seltener aus, als es ist. Mit den
+# Demo-Trades bis zum 22.12.2026 schafft ein Bot ohne Vorteil die Hürden an einem der drei Prüftage so oft (Vorschlag VK-28
+# des Verbesserungs-Komitees, Projektordner verbesserung/vk28/ERGEBNIS.md, Auskunft):
+#   feste Gruppe 17,6 statt 13,5 von 100, Kern-Kombi 41,1 statt 30,5, Pine-K5 28,5 statt 19,2.
+#
+# Festgelegt am 22.12.2026, bevor ein Bot, die Kombi oder die Gruppe 100 Trades und 61 Tage hat, also vor der ersten Karte.
+# Die Zahlen oben waren dabei bekannt. Mit den Trades bis zum 22.12.2026 wird die Zeile bei jeder Reihe strenger. Das muss
+# nicht so bleiben: Gleichen sich die Trades eines Tages aus, zeigt sie weniger Glück als vorher.
+#
+# Der Hinweis in suche/VORAB_beweiszeile.yaml, ein einziger Blick gebe dieselbe Zahl wie suche/VORAB_gluecksrechnung.yaml,
+# gilt mit ganzen Tagen nicht mehr.
+
+format: 1
+beweiszeile_tage:
+  gilt_fuer: chance_einmal, chance_nachsehen und chance_klein aus suche/VORAB_beweiszeile.yaml
+  tag: >-
+    Der UTC-Tag, an dem der Trade geschlossen wurde, wie bei den Prüftagen (suche/VORAB_prueftage.yaml). Bei Kombi und
+    Gruppe zählen die Trades aller Mitglieder eines Tages zusammen. Tage ohne Trade werden nie gezogen.
+  ziehen: >-
+    Mit Zurücklegen werden ganze Tage gezogen, jeder mit allen seinen Trades in der Reihenfolge ihrer Schlusszeit. Die
+    gezogenen Tage bilden eine lange Kette, sie wird in Läufe zu je so vielen Trades geschnitten, wie die Rechnung braucht.
+    Fehlt bei einem Trade die Schlusszeit, zieht die Zeile einzelne Trades wie bisher.
+  wenige_werte: >-
+    Hat ein Bot weniger eigene Werte als wenige_werte in suche/VORAB_beweiszeile.yaml, bleibt es bei den Werten aller Bots,
+    einzeln gezogen.
+  laeufe_und_saat: wie in suche/VORAB_beweiszeile.yaml
+  karte: Der Satz auf der Karte bleibt gleich, nur seine Zahlen kommen aus dieser Rechnung.
+  grenze: >-
+    Verluste, die mehrere Tage hintereinander kommen, erfasst auch diese Rechnung nicht. Bei wenigen Tagen ist sie grob.
+  rechnung: suche/beweiskraft.py (ziehe_tage, chance, chance_beim_nachsehen)
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Rechnung bekommt eine neue Datei.

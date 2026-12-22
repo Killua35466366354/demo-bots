@@ -133,3 +133,49 @@ def test_ein_blick_ist_genau_chance_und_viele_blicke_finden_mehr_glueck():
     assert oft["jedes_mal"] <= fest["jedes_mal"] < fest["einmal"] < oft["einmal"]
     with pytest.raises(ValueError):
         bk.chance_beim_nachsehen(w, 1.3, GLUECK, [])
+
+
+# ---------------------------------------------------------------- ganze Handelstage (VK-28)
+
+def test_ziehe_tage_zieht_nur_ganze_tage_in_ihrer_reihenfolge():
+    w, tage = [1.0, 10.0, 2.0, 3.0, 20.0], ["a", "b", "a", "a", "b"]          # Tag a: 1, 2, 3 und Tag b: 10, 20
+    x = bk.ziehe_tage(np.array(w), tage, 400, 7, np.random.default_rng(1))
+    assert x.shape == (400, 7)
+    kette = x.ravel().tolist()
+    danach = {1.0: {2.0}, 2.0: {3.0}, 10.0: {20.0}, 3.0: {1.0, 10.0}, 20.0: {1.0, 10.0}}
+    assert all(b in danach[a] for a, b in zip(kette, kette[1:]))
+    assert 0.45 < kette.count(1.0) / (kette.count(1.0) + kette.count(10.0)) < 0.55    # jeder Tag gleich oft, nicht jeder Trade
+    with pytest.raises(ValueError):
+        bk.ziehe_tage(np.array(w), tage[:3], 10, 5, np.random.default_rng(1))
+
+
+def test_ganze_tage_machen_glueck_haeufiger_wenn_trades_eines_tages_zusammenhaengen():
+    rng = np.random.default_rng(3)
+    zusammen = np.repeat(rng.choice([1.5, -1.0], 60, p=[0.4, 0.6]), 4).tolist()       # vier gleiche Trades je Tag
+    tage = np.repeat(np.arange(60), 4).tolist()
+    einzeln, block = bk.chance(zusammen, 1.3, GLUECK, vorteil=0.0), bk.chance(zusammen, 1.3, GLUECK, vorteil=0.0, tage=tage)
+    assert block > einzeln + 0.05
+    # Ein Trade je Tag: ganze Tage und einzelne Trades sind dasselbe, bis auf die Ziehung
+    allein = bk.chance(zusammen, 1.3, GLUECK, vorteil=0.0, tage=list(range(240)))
+    assert allein == pytest.approx(einzeln, abs=0.015)
+    ein = bk.chance_beim_nachsehen(zusammen, 1.3, GLUECK, [240], 0.0, tage)
+    assert ein["einmal"] == pytest.approx(block, abs=0.002)
+    # Zu wenige eigene Werte: Pool, einzeln gezogen, die Tage zählen nicht
+    wenig = [2.0, -1.0] * 10
+    assert bk.chance(wenig, 1.3, GLUECK, zusammen, 0.0, tage=[1] * 20) == bk.chance(wenig, 1.3, GLUECK, zusammen, 0.0)
+
+
+def test_p_geeicht_haelt_die_grenze_wo_das_vorzeichen_zu_freundlich_ist():
+    """Welten ohne Vorteil mit vielen kleinen Gewinnen und seltenen großen Verlusten: Der Vergleich mit zufälligem Vorzeichen
+    meldet weit öfter p bis 1 %, als er darf, der geeichte hält sich daran."""
+    from suche import schatten
+    rng = np.random.default_rng(5)
+    alte = np.where(rng.random(1500) < 0.03, -9.0, 0.28)
+    alte, tage = alte - alte.mean(), np.arange(1500).tolist()
+    vorzeichen = geeicht = 0
+    for i in range(150):
+        r = rng.choice(alte, 100)
+        vorzeichen += schatten.p_vorzeichen(r, 1000, i) <= 0.01
+        geeicht += bk.p_geeicht(float(r.sum()), 100, alte, tage, 1000, i) <= 0.01
+    assert vorzeichen > 10 and geeicht <= 5                                   # erwartet 1,5 von 150
+    assert bk.p_geeicht(1.0, 0, alte, tage, 100, 1) == 1.0 and bk.p_geeicht(1.0, 100, [], [], 100, 1) == 1.0

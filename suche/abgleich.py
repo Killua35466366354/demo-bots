@@ -48,8 +48,10 @@ PROBE = pd.Timedelta(days=7)           # so lange nach der ersten Lesung schreib
 VON_HAND = ("unbekannt", "anders")     # kann Kiron selbst gewesen sein
 VON_HAND_BIS = pd.Timedelta(hours=24)  # so lange meldet sich so ein Befund, danach steht er nur noch im Stand
 BESTAETIGT = 2                         # so viele Lesungen nacheinander
+BLIND = pd.Timedelta(hours=3)          # so lange darf ein Konto unlesbar sein, solange fällt dort und bei "fehlt" nichts auf
 PAUSE = 1.2                            # Sekunden nach einem Kontowechsel
 FRISCH = pd.Timedelta(minutes=15)      # so alt darf die Lesung eines Bots sein, sonst fragt es selbst
+JUNG = pd.Timedelta(minutes=20)        # so lange nach der Eröffnung gilt eine Position nie als fehlend (vergleiche)
 VOR, NACH = pd.Timedelta(minutes=5), pd.Timedelta(minutes=20)      # Fenster um die Eröffnung für `ohne Antwort`
 UNKLAR = re.compile(r"fehlgeschlagen|ohne Deal-ID|ohne Antwort|ohne Bestätigung", re.IGNORECASE)
 TEXT = {"fehlt beim Broker": "steht bei {bot} als offen im Buch, liegt aber auf keinem Konto",
@@ -73,7 +75,8 @@ def lies(journal: Path) -> dict:
 # ---------- Buch ----------
 
 def offene(st) -> list[dict]:
-    """Alle Positionen, die ein Bot in seinem Zustand als offen führt, mit dealId, size und richtung (1, -1 oder None).
+    """Alle Positionen, die ein Bot in seinem Zustand als offen führt, mit dealId, size, richtung (1, -1 oder None)
+    und der Zeit der Eröffnung.
     Die Bots schreiben sie an verschiedene Stellen: `trade` (4-Std.-Ausbrüche, Zonen, je Markt oder Startzeit),
     `open_trade` (Gold-Bot), `open` (Rücksetzer, London, Noise), `offen` (Pine, Hand, Scalper, Staffel, Groß-Box mit Teilen), `kopien` (Bündel)
     und `paare` (Short nach Spätmeldung). Schatten ohne Nummer beim Broker zählen nicht."""
@@ -83,13 +86,15 @@ def offene(st) -> list[dict]:
     offen = st.get("offen")
     for tr in offen if isinstance(offen, list) else [offen]:
         if isinstance(tr, dict) and "teile" in tr:
-            roh += [{**t, "richtung": tr.get("richtung")} for t in tr["teile"] if t.get("offen")]
+            roh += [{**t, "richtung": tr.get("richtung"), "opened_utc": tr.get("opened_utc")}
+                    for t in tr["teile"] if t.get("offen")]
         else:
             roh.append(tr)
     for p in st.get("paare") or []:
-        roh += [{**p[bein], "richtung": r} for bein, r in (("aktie", -1), ("us500", 1))
+        roh += [{**p[bein], "richtung": r, "opened_utc": p.get("opened_utc")} for bein, r in (("aktie", -1), ("us500", 1))
                 if p.get(bein) and p[bein].get("exit") is None]
-    out = [{"dealId": str(p["dealId"]), "size": _zahl(p.get("size")), "richtung": _richtung(p), "epic": p.get("epic")}
+    out = [{"dealId": str(p["dealId"]), "size": _zahl(p.get("size")), "richtung": _richtung(p), "epic": p.get("epic"),
+            "auf": p.get("opened_utc")}
            for p in roh if isinstance(p, dict) and p.get("dealId")]
     for feld in ("maerkte", "stuecke", "bots"):
         werte = st.get(feld)
@@ -150,15 +155,17 @@ def ohne_antwort(journal: Path, bots: list[str], da: dict) -> str | None:
 # ---------- Vergleich ----------
 
 def vergleiche(journal: Path, fuehrt: dict[str, dict], liegt: dict[str, dict], bots: dict[str, list[str]],
-               vollstaendig: bool) -> list[dict]:
+               vollstaendig: bool, stand: pd.Timestamp) -> list[dict]:
     """Die Unterschiede einer Lesung. `liegt`: Nummer -> Position beim Broker mit dem Namen des Kontos. `bots`: Name des
     Kontos -> Bots dort. Ließ sich ein Konto nicht lesen (`vollstaendig` False), kann eine Position dort liegen, dann
-    gilt keine als fehlend."""
+    gilt keine als fehlend. Auch eine gerade eröffnete nicht: Die Lesung eines Bots kann älter sein als seine Order. Schlösse
+    sie dann kurz vor der nächsten Lesung, stünde sie zweimal nacheinander falsch da."""
     out = []
     for deal, p in fuehrt.items():
         da = liegt.get(deal)
         if da is None:
-            if vollstaendig:
+            auf = _zeit(p["auf"])
+            if vollstaendig and (auf is None or stand - auf >= JUNG):
                 out.append({"art": "fehlt beim Broker", "dealId": deal, "bot": p["bot"], "konto": None, "markt": p["epic"]})
         elif ((p["richtung"] and p["richtung"] != da["richtung"])
               or (p["size"] is not None and da["size"] is not None and abs(p["size"] - da["size"]) > 1e-6)):
@@ -287,11 +294,15 @@ def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.s
             geld[name] = {"bar": bar, "gebucht": round(summe.get(konto, 0.0), 2), "bots": bots[name],
                           "offen": len(positionen)}
     vollstaendig = not unlesbar
-    befunde = befunde_neu(alt.get("befunde") or [], vergleiche(journal, fuehrt, liegt, bots, vollstaendig), stand,
-                          unlesbar, vollstaendig)
+    befunde = befunde_neu(alt.get("befunde") or [], vergleiche(journal, fuehrt, liegt, bots, vollstaendig, stand),
+                          stand, unlesbar, vollstaendig)
     start = alt.get("start") or stand.isoformat()
-    texte = alarmtexte(befunde, stand)
-    neu = {"format": 1, "start": start, "stand": stand.isoformat(), "konten": len(bots), "nicht_lesbar": sorted(unlesbar),
+    vorher = alt.get("nicht_lesbar") or {}
+    blind = {name: vorher.get(name) or stand.isoformat() for name in sorted(unlesbar)}
+    texte = alarmtexte(befunde, stand) + [
+        f"{name} ist seit {_zeit(seit):%d.%m. %H:%M} UTC nicht lesbar, so lange fällt eine fehlende Position nicht auf"
+        for name, seit in blind.items() if stand - _zeit(seit) >= BLIND]
+    neu = {"format": 1, "start": start, "stand": stand.isoformat(), "konten": len(bots), "nicht_lesbar": blind,
            "beim_broker": len(liegt), "im_buch": len(fuehrt), "befunde": befunde,
            "alarm": texte if stand - _zeit(start) >= PROBE else [], "geld": alt.get("geld") or {},
            "geld_tag": alt.get("geld_tag")}

@@ -177,9 +177,18 @@ def test_ein_konto_nicht_lesbar(tmp_path, capsys):
     lesen(Client(liegt), tmp_path)
     assert arten(lesen(Client(liegt, kaputt={ZWEI}), tmp_path, 1)) == [("fehlt beim Broker", "A", 1), ("unbekannt", "K", 1)]
     stand = lesen(Client(liegt), tmp_path, 2)
-    assert arten(stand) == [("fehlt beim Broker", "A", 2), ("unbekannt", "K", 2)] and stand["nicht_lesbar"] == []
+    assert arten(stand) == [("fehlt beim Broker", "A", 2), ("unbekannt", "K", 2)] and stand["nicht_lesbar"] == {}
     aus = capsys.readouterr().out
     assert "Vortag USDJPY nicht lesbar (RuntimeError)" in aus
+
+
+def test_ein_konto_das_nicht_lesbar_bleibt_wird_gemeldet(tmp_path):
+    """Sonst merkt es niemand: Der Stand ist frisch, und "fehlt beim Broker" ruht für alle Konten."""
+    lesen(Client(), tmp_path, -200)                                  # die Probewoche ist vorbei
+    texte = [lesen(Client(kaputt={ZWEI}), tmp_path, h)["alarm"] for h in range(4)]
+    assert texte[:3] == [[], [], []] and len(texte[3]) == 1
+    assert texte[3][0].startswith("Vortag USDJPY ist seit 04.01. 10:01 UTC nicht lesbar")
+    assert lesen(Client(), tmp_path, 4)["alarm"] == [] == lesen(Client(kaputt={ZWEI}), tmp_path, 5)["alarm"]
 
 
 def test_ein_kaputter_zustand_gibt_keine_lesung(tmp_path):
@@ -307,50 +316,63 @@ def test_geld_einmal_am_tag(tmp_path):
 
 # ---------- Zufallstest ----------
 
+def test_eine_gerade_eroeffnete_position_fehlt_nicht(tmp_path):
+    """Die Lesung des Bots ist älter als seine Order, und kurz vor der nächsten Lesung schließt der Broker die Position."""
+    auf = T0 - timedelta(minutes=5)
+    lege(tmp_path, "vix-sprung/state.json", {"offen": [{"dealId": "A", "opened_utc": auf.isoformat()}]})
+    assert lesen(Client(), tmp_path)["befunde"] == []
+    assert [b.get("bestaetigt") for b in lesen(Client(), tmp_path, 1)["befunde"]] == [None]
+    assert lesen(Client(), tmp_path, 2)["befunde"][0]["bestaetigt"]            # fehlt sie weiter, fällt sie doch auf
+
+
 def test_zufall_kein_fehlalarm_und_jeder_fehler_faellt_auf(tmp_path):
-    """100 erfundene Verläufe. Bei einem Bot aus dem 5-Minuten-Lauf hinkt das Buch dem Konto um die letzten Trades
-    hinterher, bei einem aus dem 15-Minuten-Lauf ist die Lesung älter als das Buch, weil er danach noch handelte.
-    Ohne Fehler wird nie etwas bestätigt. Ein eingebauter Fehler ist zwei Lesungen später bestätigt, und nur er."""
+    """100 erfundene Verläufe auf einer Zeitachse in Minuten. Die Lesung und das Buch sind bei jedem Vergleich unabhängig
+    voneinander bis zu 14 Minuten alt. Ohne Fehler wird nie etwas bestätigt. Ein eingebauter Fehler ist zwei Lesungen
+    später bestätigt, und nur er."""
     for nr in range(100):
         z = random.Random(nr)
         journal = tmp_path / str(nr)
-        offen, zu, nummer, log = {}, [], 0, []
         fehler = z.choice([None, "fehlt", "zu", "vergessen", "groesse"])
-        wann, kaputt, gesichert, fuenf = z.randint(1, 4), None, set(), z.random() < 0.5
+        trades = {}
+        for n in range(z.randint(2, 14)):
+            auf = z.randint(-60, 419)
+            trades[f"D{n}"] = {"auf": auf, "zu": auf + z.choice([z.randint(1, 30), z.randint(30, 500)]),
+                               "size": z.choice([0.1, 0.5]), "richtung": z.choice([1, -1])}
+        # kaputt geht eine Position, die in der Lesung davor schon überall richtig stand und danach offen bleibt
+        wann = z.randint(1, 5)
+        geht = [d for d, t in trades.items() if t["auf"] <= wann * 60 - 80 and t["zu"] > wann * 60 - 60]
+        kaputt = z.choice(geht) if fehler and geht else None
+        if kaputt:
+            trades[kaputt]["zu"] = 10_000
+
+        def zeit(minute):
+            return (T0 + timedelta(minutes=minute)).isoformat()
+
+        def offen(minute):
+            return {d: t for d, t in trades.items() if t["auf"] <= minute < t["zu"]}
+
         for h in range(8):
-            alt = dict(offen)
-            for d in [d for d in offen if z.random() < 0.4 and d != kaputt]:
-                zu.append({"dealId": d, "pnl_eur": 1.0})
-                del offen[d]
-            for _ in range(z.randint(0, 3)):
-                nummer += 1
-                offen[f"D{nummer}"] = {"dealId": f"D{nummer}", "size": z.choice([0.1, 0.5]), "richtung": z.choice([1, -1])}
-                log.append({"time": "2027-01-04T09:00:00", "event": "eröffnet", "dealId": f"D{nummer}"})
-            if kaputt is None and fehler and h >= wann and gesichert & set(offen):
-                kaputt = z.choice(sorted(gesichert & set(offen)))          # stand in der letzten Lesung noch richtig da
-                seit = h
-            liegt, buch = dict(offen), {**alt, **offen} if fuenf and z.random() < 0.3 else dict(offen)
-            if fuenf and z.random() < 0.3:
-                buch = {d: p for d, p in buch.items() if d in alt or d == kaputt}         # neue Trades noch nicht gesichert
-            if not fuenf and z.random() < 0.4:
-                liegt = dict(alt)                                       # gelesen, bevor die Bots in diesem Lauf handelten
-            zeilen, gesichert = [t for t in zu if t["dealId"] not in buch], set(buch) & set(liegt)
-            if kaputt:
-                buch[kaputt] = offen[kaputt]
+            liegt, m = offen(h * 60 - z.randint(0, 14)), h * 60 - z.randint(0, 14)
+            fuehrt = {d: {"dealId": d, "size": t["size"], "richtung": t["richtung"], "opened_utc": zeit(t["auf"])}
+                      for d, t in offen(m).items()}
+            zeilen = [{"dealId": d, "pnl_eur": 1.0} for d, t in trades.items() if t["zu"] <= m]
+            if kaputt and h >= wann:
                 if fehler == "fehlt":
                     liegt.pop(kaputt)
                 elif fehler == "groesse":
-                    liegt[kaputt] = {**offen[kaputt], "size": 0.3}
+                    liegt[kaputt] = {**trades[kaputt], "size": 0.3}
                 else:
-                    buch.pop(kaputt)
+                    fuehrt.pop(kaputt)
                     zeilen += [{"dealId": kaputt, "pnl_eur": 0.0}] if fehler == "zu" else []
-            lege(journal, "vix-sprung/state.json", {"offen": list(buch.values())})
+            lege(journal, "vix-sprung/state.json", {"offen": list(fuehrt.values())})
             lege(journal, "vix-sprung/trades.jsonl", zeilen)
-            lege(journal, "vix-sprung/log.jsonl", log)
-            c = Client({EINS: [pos(d, size=p["size"], seite="BUY" if p["richtung"] > 0 else "SELL") for d, p in liegt.items()]})
+            lege(journal, "vix-sprung/log.jsonl", [{"time": zeit(t["auf"]), "event": "eröffnet", "dealId": d}
+                                                   for d, t in trades.items() if t["auf"] <= m])
+            c = Client({EINS: [pos(d, size=p["size"], seite="BUY" if p["richtung"] > 0 else "SELL", auf=zeit(p["auf"]))
+                               for d, p in liegt.items()]})
             sicher = [(b["art"], b["dealId"]) for b in lesen(c, journal, h)["befunde"] if b.get("bestaetigt")]
             art = {"fehlt": "fehlt beim Broker", "zu": "als zu gebucht", "vergessen": "vergessen", "groesse": "anders"}.get(fehler)
-            assert sicher == ([(art, kaputt)] if kaputt and h > seit else []), (nr, h, fehler)
+            assert sicher == ([(art, kaputt)] if kaputt and h > wann else []), (nr, h, fehler)
 
 
 # ---------- Einbau ----------

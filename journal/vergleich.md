@@ -54,6 +54,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 13 | -1,86 R | 0,78 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 13 von 100 Demo-Trades, 26 von 61 Tagen |
 | V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 23 | -1,18 R | 0,90 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 23 von 100 Demo-Trades, 26 von 61 Tagen |
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 16 von 61 Tagen |
+| Tokio-Ausbruch USD/JPY | Account 7 | 2026-12-22 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_tokio_usdjpy_bot.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 109 | +31,62 R | 1,45 | +157,15 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 109 von 100 Demo-Trades, 42 von 61 Tagen. Hand-Bot, Regel-Ausstiege 94 Trades +4,21 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

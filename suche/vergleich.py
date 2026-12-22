@@ -304,6 +304,29 @@ def neuere_haelfte(trades: list[dict], feld: str = "r") -> dict:
     return kennzahlen(ts[len(ts) // 2:], feld)
 
 
+def zwei_monate(trades: list[dict], tag: pd.Timestamp, feld: str = "r") -> dict:
+    """Die letzten 30 Tage bis tag und die 30 Tage davor einzeln. Nur Anzeige und keine Hürde: Kiron nennt einen Bot
+    profitabel, wenn er in zwei Monaten hintereinander gut war (22.12.2026), darum steht beides auf jeder reif-Karte."""
+    def monat(bis: pd.Timestamp) -> dict:
+        von = bis - pd.Timedelta(days=29)
+        a, b = von.date().isoformat(), bis.date().isoformat()
+        return {"von": a, "bis": b, **kennzahlen([t for t in trades if a <= str(t.get("closed_utc") or "")[:10] <= b], feld)}
+    davor, letzter = monat(tag - pd.Timedelta(days=30)), monat(tag)
+    return {"davor": davor, "letzter": letzter, "beide_im_plus": davor["summe_r"] > 0 and letzter["summe_r"] > 0}
+
+
+def _zwei_monate_text(z: dict, einheit: str = "R") -> str:
+    de = wb._de
+
+    def monat(m: dict) -> str:
+        zeitraum = f"Vom {_datum(m['von'])} bis {_datum(m['bis'])}"
+        if not m["trades"]:
+            return f"{zeitraum} gab es keinen Trade"
+        pf = "ohne Verlust-Trade" if m["pf_r"] is None else f"Gewinnfaktor {de(m['pf_r'], 2, False)}"
+        return f"{zeitraum} {m['trades']} Trades, {de(m['summe_r'])} {einheit} ({de(m['eur'])} €), {pf}"
+    return f"Die beiden Monate einzeln, nur als Auskunft. {monat(z['davor'])}. {monat(z['letzter'])}"
+
+
 def _pf_ok(pf: float | None, mindestens: float) -> bool:
     return pf is None or pf >= mindestens          # ohne Verlust-Trade gilt der Gewinnfaktor als hoch
 
@@ -645,7 +668,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "test": karte.get("test") or karte.get("backtest"),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
                     "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),
-                    "gezaehlt": [float(t[feld]) for t in (trades if hand_bot else ohne)],
+                    "gezaehlt": trades if hand_bot else ohne,
                     "erster_blick": None if rg_alle is None else erster_blick(
                         trades if hand_bot else ohne, feld, _start(trades, seit), rg_alle["zeit"],
                         rg_alle["einzeln"]["ab_trades"]),
@@ -745,7 +768,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "hand": _hand_info(hand, trades) if hand else None,
             "neuere_haelfte": None if bid in zwl or not aktiv or bid in mess or ek is None
             else neuere_haelfte(trades if bid in hand_bots else ohne),
-            "gezaehlt": [float(t["r"]) for t in (trades if bid in hand_bots else ohne) if t.get("r") is not None],
+            "gezaehlt": trades if bid in hand_bots else ohne,
             "huerde": None if not ek else ek["pf_mindestens"],
             "erster_blick": None if not ek else erster_blick(trades if bid in hand_bots else ohne, "r", start, zeit,
                                                              ek["ab_trades"]),
@@ -828,10 +851,17 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     # und 61 Tagen, nur Anzeige ----
     einzeln_pf = ((rg_alle or {}).get("einzeln") or {}).get("pf_mindestens")
     werte = {}                                          # id(aufstieg) -> (gezählte Werte, Hürde, in R?, erster Blick)
+
+    def zaehlt(a: dict, ts: list[dict], huerde: float | None, feld: str, erster: int) -> None:
+        werte[id(a)] = ([float(t[feld]) for t in ts if t.get(feld) is not None], huerde, feld == "r", erster)
+        if a.get("status") == "reif":                   # beide Monate einzeln, nur auf der reif-Karte
+            a["zwei_monate"] = zwei_monate(ts, tag, feld)
+            a["zwei_monate"]["text"] = _zwei_monate_text(a["zwei_monate"], "R" if feld == "r" else "%")
+
     for b in zeilen + wunsch:
         gez, huerde, erster = b.pop("gezaehlt", None), b.pop("huerde", None) or einzeln_pf, b.pop("erster_blick", None)
         if gez is not None and b.get("aufstieg"):
-            werte[id(b["aufstieg"])] = (gez, huerde, b.get("einheit", "R") == "R", erster or 100)
+            zaehlt(b["aufstieg"], gez, huerde, "r" if b.get("einheit", "R") == "R" else "pct", erster or 100)
     rgl, rb = regel_glueck(), regel_beweis()
     if (rgl is not None or rb is not None) and rg_alle is not None:
         status = ("sammelt", "nicht_reif", "reif")
@@ -840,15 +870,13 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         pool = [x for a in bots if a.get("status") in status and id(a) in werte and werte[id(a)][2]
                 for x in werte[id(a)][0]]
         if kr is not None:
-            werte[id(kombi["aufstieg"])] = ([float(t["r"]) for t in kt_streng if t.get("r") is not None],
-                                            kr["pf_mindestens"], True,
-                                            erster_blick(kt_streng, "r", k_start, zeit, kr["ab_trades"]))
+            zaehlt(kombi["aufstieg"], kt_streng, kr["pf_mindestens"], "r",
+                   erster_blick(kt_streng, "r", k_start, zeit, kr["ab_trades"]))
         if gruppe is not None:
             g = rg_alle["gruppe"]
-            werte[id(gruppe["aufstieg"])] = (
-                [float(t["r"]) for t in gruppe_ts if t.get("r") is not None],
-                g["pf_nach_ausfall"] if rb is not None and gruppe_raus else g["pf_mindestens"], True,
-                erster_blick(gruppe_ts, "r", min(st, default=None), zeit, g["ab_trades"]))
+            zaehlt(gruppe["aufstieg"], gruppe_ts,
+                   g["pf_nach_ausfall"] if rb is not None and gruppe_raus else g["pf_mindestens"], "r",
+                   erster_blick(gruppe_ts, "r", min(st, default=None), zeit, g["ab_trades"]))
         auf = bots + [kombi["aufstieg"]] + ([gruppe["aufstieg"]] if gruppe else [])
         unterwegs = sum(1 for a in auf if a.get("status") in status)
         for a in auf:
@@ -900,6 +928,8 @@ def _auf_text(b: dict) -> str:
                      f"Hand-Ausstiege {h['trades']} Trades {de(h['summe'])} {e}")
     elif h:
         teile.append(f"{h['trades']} Hand-Ausstiege mit {de(h['summe'])} {e} zählen für den Aufstieg nicht")
+    if a.get("zwei_monate"):
+        teile.append(a["zwei_monate"]["text"])
     if a.get("glueck"):
         teile.append(a["glueck"]["text"])
     return ". ".join(x.rstrip(".") for x in teile)

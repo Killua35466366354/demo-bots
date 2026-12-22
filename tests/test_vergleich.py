@@ -742,3 +742,42 @@ def test_vergleich_zeigt_die_prueftage_und_das_ende_der_gruppe(monkeypatch):
     monkeypatch.setattr(vg, "regel_prueftage", lambda: None)
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))
     assert v["regel_prueftage"] == "Prüfsumme fehlt" and "ende" not in v["gruppe"] and "prueftage" not in v["gruppe"]["aufstieg"]
+
+
+# ---- Beide Monate einzeln auf der reif-Karte (Kirons Sicht vom 22.12.2026, nur Anzeige) ----
+
+def test_zwei_monate_trennt_die_letzten_30_tage_von_den_30_davor():
+    tag = pd.Timestamp("2027-01-03")
+    ts = [{"r": r, "pnl_eur": 5 * r, "closed_utc": f"{z}T12:00:00"} for z, r in (
+        ("2026-11-04", 9.0),                                          # vor beiden Monaten
+        ("2026-11-05", 2.0), ("2026-12-04", -1.0),                    # erster und letzter Tag des Monats davor
+        ("2026-12-05", 1.0), ("2027-01-03", 0.5))]                    # erster und letzter Tag des letzten Monats
+    z = vg.zwei_monate(ts, tag)
+    assert (z["davor"]["von"], z["davor"]["bis"]) == ("2026-11-05", "2026-12-04")
+    assert (z["letzter"]["von"], z["letzter"]["bis"]) == ("2026-12-05", "2027-01-03")
+    assert (z["davor"]["trades"], z["davor"]["summe_r"], z["davor"]["pf_r"]) == (2, 1.0, 2.0)
+    assert (z["letzter"]["trades"], z["letzter"]["summe_r"], z["letzter"]["pf_r"]) == (2, 1.5, None)
+    assert z["beide_im_plus"] and not vg.zwei_monate(ts[:3], tag)["beide_im_plus"]
+    assert vg._zwei_monate_text(z) == (
+        "Die beiden Monate einzeln, nur als Auskunft. Vom 05.11.2026 bis 04.12.2026 2 Trades, +1,00 R (+5,00 €), "
+        "Gewinnfaktor 2,00. Vom 05.12.2026 bis 03.01.2027 2 Trades, +1,50 R (+7,50 €), ohne Verlust-Trade")
+    assert vg._zwei_monate_text(vg.zwei_monate(ts[:3], tag)).endswith("Vom 05.12.2026 bis 03.01.2027 gab es keinen Trade")
+
+
+def test_beide_monate_stehen_nur_auf_der_reif_karte_und_aendern_kein_urteil(monkeypatch):
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: TAGE)
+    jetzt = datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc)
+
+    def alle(v):
+        return [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b.get("gruppe") != "zwilling"]
+    v = vg.vergleich(jetzt)
+    for a in alle(v) + [v["kombi"]["aufstieg"], v["gruppe"]["aufstieg"]]:
+        assert ("zwei_monate" in a) == (a["status"] == "reif"), a
+    monkeypatch.setattr(vg, "aufstieg_bot", lambda *a, **k: {"status": "reif", "text": "alle Hürden bestanden"})
+    v = vg.vergleich(jetzt)
+    reif = [a for a in alle(v) if a["status"] == "reif"]
+    assert reif and all("zwei_monate" in a for a in reif)
+    assert "alle Hürden bestanden. Die beiden Monate einzeln, nur als Auskunft. Vom " in vg.text(v)
+    json.dumps(v)

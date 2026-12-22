@@ -360,3 +360,4 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-22 11:07 UTC: VORAB_beweiszeile_tage sha256 43c5aedbe13775487a3d71690e792549c52c6feef994d985cc2f84400a8d338f
 - 2026-12-22 11:07 UTC: VORAB_schatten_eichung sha256 db33b8e1aa4e3354babd5aab0fc4f1e95617955fcc8890963c9e8cd75e04dd04
 - 2026-12-22 11:17 UTC: VORAB_schatten_quelle sha256 11c892864c4f5430dfa77e24f90aead1f4269da0111b313162bc60b89ccdcfa9
+- 2026-12-22 13:33 UTC: VORAB_kombinierer_margin_stop sha256 69a3c89d2b0217cfeb8aac20c9957220526d7d8b8d41543dc5db4258a74a5e58

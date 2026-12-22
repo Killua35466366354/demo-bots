@@ -124,3 +124,31 @@ def test_margin_auffuellen_nach_bot_dann_markt():
     assert tr[2]["margin_je_r"] == 12.0 and tr[2]["margin_geschaetzt"]
     assert tr[3]["margin_je_r"] == 12.0                                  # Median des Marktes
     assert tr[4]["margin_je_r"] is None                                  # nichts bekannt: Margin unbekannt
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Erster Stop statt nachgezogener Stop (suche/VORAB_kombinierer_margin_stop.yaml)
+
+def test_margin_nimmt_den_ersten_stop():
+    staffel = {"entry": 3898.92, "stop": 3894.94, "dist": 16.2, "exit": 3894.94, "r": -0.246}    # stop ist nachgezogen
+    assert k.stop_abstand(staffel) == 16.2
+    assert k.stop_abstand(staffel, erster_stop=False) == pytest.approx(3.98)
+    assert k.stop_abstand({"entry": 100.0, "stop_start": 98.0, "stop": 99.5, "dist": 1.0}) == 2.0
+    assert k.stop_abstand({"entry": 100.0, "stop_plan": 103.0, "stop_level": 99.0}) == 3.0
+    assert k.stop_abstand({"entry": 100.0, "stop_dist": 4.0, "stop": 99.0}) == 4.0
+    assert k.stop_abstand({"entry": 100.0, "stop": 99.0}) == 1.0                                 # nur ein Feld bekannt
+    assert k.stop_abstand({"entry": 100.0, "stop_start": 60.0, "dist": 0, "stop": True, "exit": 104.0, "r": 2.0}) == 2.0
+    assert k.stop_abstand({"entry": None, "dist": 1.0}) is None and k.stop_abstand({"entry": 100.0}) is None
+
+
+def test_neue_reihenfolge_gilt_nur_mit_siegel(monkeypatch):
+    m = k.regel_margin(pruefen=True)
+    assert m["erster_stop"], "Prüfsumme von VORAB_kombinierer_margin_stop.yaml fehlt im Protokoll"
+    roh = [{"entry": 3898.92, "stop": 3894.94, "dist": 16.2, "exit": 3894.94, "r": -0.246,
+            "opened_utc": "2026-11-13T10:00:00", "closed_utc": "2026-11-13T11:00:00"}]
+    neu = k.als_konto_trades("gold-staffel", roh, m)[0]["margin_je_r"]
+    assert neu == pytest.approx(3898.92 / 16.2 / 20)
+    monkeypatch.setattr(k, "journal_lines", lambda: [f"- x: {k.KEY_M}{k.sha256_text(k.VORAB_M.read_text(encoding='utf-8'))}"])
+    alt = k.regel_margin(pruefen=True)
+    assert alt is not None and not alt["erster_stop"]
+    assert k.als_konto_trades("gold-staffel", roh, alt)[0]["margin_je_r"] == pytest.approx(3898.92 / 3.98 / 20)

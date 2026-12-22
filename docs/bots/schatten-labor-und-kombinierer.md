@@ -19,6 +19,8 @@
   Kombinierer. Ein Trade zählt nur, wenn die Margin aller offenen Trades mit ihm höchstens 30 % (zum Vergleich 50 %)
   des Kontostands ist. Margin = 10 € mal Einstieg durch Stop-Abstand durch Hebel (30 Devisen, 20 Gold und Indizes).
   Ein Vortag-Trade mit 2 bis 3 Pips Stop bindet so über 1.000 €. Die alten Regeln bleiben unverändert daneben.
+  Seit dem 22.12.2026 zählt dafür der erste Stop eines Trades (`suche/VORAB_kombinierer_margin_stop.yaml`). Vorher nahm
+  die Rechnung bei Pine-K5, TP3 und Gold-Staffel den nachgezogenen Stop, bei 83 von 232 Trades war der Abstand falsch.
 - **Gold-Duo doppelt** (seit 25.11.2026, Kirons Wahl "g11", `suche/gold_duo.py`, `suche/VORAB_gold_duo_doppelt.yaml`):
   eine Zählung ohne Order als eigener Abschnitt in `journal/kombinierer.md`. Gold-Bot C/B und Pine-K5 zusammen auf
   einem gedachten Konto mit 1.000 €, jeder Trade mit der doppelten Größe des Demo-Trades. Es zählen nur Trades, die ab

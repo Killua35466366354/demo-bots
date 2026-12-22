@@ -11,12 +11,14 @@ Satz für Kiron kommt aus einer festen Vorlage.
 Aufruf:
     python -m suche.kombinierer                       zeigt den Stand der Demo-Bots
     python -m suche.kombinierer --schreiben           schreibt journal/kombinierer.json und journal/kombinierer.md
+    python -m suche.kombinierer --festlegen           Prüfsumme von VORAB_kombinierer_margin_stop.yaml ins Protokoll
     python -m suche.kombinierer auskunft <trades.csv>  dieselben Regeln auf eine Trade-Liste (Spalten id, markt, ein,
                                                       aus, r, wahlweise margin_je_r), etwa Backtest-Trades, nur Auskunft
 
 Margin-Ampel (seit 20.11.2026, suche/VORAB_kombinierer_margin.yaml): zwei weitere Regeln, bei denen ein Trade nur
 genommen wird, wenn die Margin aller offenen Trades mit ihm zusammen höchstens 30 % (50 % zum Vergleich) des
-Kontostands ist. Margin = 10 € * Einstieg / Stop-Abstand / Hebel des Marktes.
+Kontostands ist. Margin = 10 € * Einstieg / Stop-Abstand / Hebel des Marktes. Seit dem 22.12.2026 zählt der erste Stop
+des Trades, nicht der nachgezogene (suche/VORAB_kombinierer_margin_stop.yaml).
 
 Gold-Duo doppelt (seit 25.11.2026, suche/gold_duo.py, suche/VORAB_gold_duo_doppelt.yaml): eine eigene Zählung ohne
 Order, Gold-Bot C/B und Pine-K5 mit doppeltem Einsatz auf einem gedachten Konto mit 1.000 €. Sie steht als eigener
@@ -41,6 +43,8 @@ VORAB = ROOT / "suche" / "VORAB_schatten.yaml"
 KEY = "VORAB_schatten sha256 "
 VORAB_M = ROOT / "suche" / "VORAB_kombinierer_margin.yaml"
 KEY_M = "VORAB_kombinierer_margin sha256 "
+VORAB_S = ROOT / "suche" / "VORAB_kombinierer_margin_stop.yaml"
+KEY_S = "VORAB_kombinierer_margin_stop sha256 "
 NAMEN = {"ohne_grenzen": "ohne Grenzen", "konto": "Regeln eines echten Kontos",
          "konto_weiter": "weitere Kontoregeln (nur Vergleich)",
          "konto_margin": "Kontoregeln mit Margin-Ampel 30 %", "konto_margin_50": "mit Margin-Ampel 50 % (nur Vergleich)"}
@@ -64,11 +68,14 @@ def regel(pruefen: bool = True) -> dict | None:
 
 
 def regel_margin(pruefen: bool = True) -> dict | None:
-    """suche/VORAB_kombinierer_margin.yaml, nur wenn das Siegel stimmt."""
+    """suche/VORAB_kombinierer_margin.yaml, nur wenn das Siegel stimmt. erster_stop ist wahr, wenn auch das Siegel von
+    suche/VORAB_kombinierer_margin_stop.yaml stimmt, sonst gilt die alte Reihenfolge für den Stop-Abstand."""
     text = VORAB_M.read_text(encoding="utf-8")
     if pruefen and last_value(journal_lines(), KEY_M) != sha256_text(text):
         return None
-    return yaml.safe_load(text)
+    erster = not pruefen or (VORAB_S.exists() and
+                             last_value(journal_lines(), KEY_S) == sha256_text(VORAB_S.read_text(encoding="utf-8")))
+    return {**yaml.safe_load(text), "erster_stop": erster}
 
 
 def mit_margin(k: dict, m: dict | None) -> dict:
@@ -90,20 +97,36 @@ def margin_je_r(markt: str, einstieg, abstand, m: dict) -> float | None:
     return e / a / m["margin"]["hebel"].get(markt, m["margin"]["hebel_sonst"])
 
 
-def stop_abstand(t: dict) -> float | None:
-    """Stop-Abstand eines Demo-Trades aus dem Journal, Reihenfolge wie in stop_abstand_live."""
-    e = t.get("entry")
-    if not isinstance(e, (int, float)) or e <= 0:
+def _zahl(x) -> float | None:
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+
+
+def stop_abstand(t: dict, erster_stop: bool = True) -> float | None:
+    """Stop-Abstand eines Demo-Trades aus dem Journal, Reihenfolge wie in VORAB_kombinierer_margin_stop.yaml: erst die
+    Felder mit dem ersten Stop, dann stop_level und stop, zuletzt aus Ausstieg und R. Bei Pine-K5, TP3 und Gold-Staffel
+    ist stop am Ende der nachgezogene Stop. Mit erster_stop=False gilt die alte Reihenfolge (VORAB_kombinierer_margin.yaml)."""
+    e = _zahl(t.get("entry"))
+    if e is None or e <= 0:
         return None
-    for k in ("stop_level", "stop"):
-        s = t.get(k)
-        if isinstance(s, (int, float)) and not isinstance(s, bool) and s > 0 and s != e and abs(e - s) / e < 0.2:
-            return abs(e - s)
-    d = t.get("dist")
-    if isinstance(d, (int, float)) and not isinstance(d, bool) and d > 0:
-        return float(d)
-    r, x = t.get("r"), t.get("exit")
-    if isinstance(r, (int, float)) and isinstance(x, (int, float)) and abs(r) >= 0.3 and x != e:
+
+    def kurs(*felder: str) -> float | None:
+        for f in felder:
+            s = _zahl(t.get(f))
+            if s is not None and s > 0 and s != e and abs(e - s) / e < 0.2:
+                return abs(e - s)
+        return None
+
+    def abstand(*felder: str) -> float | None:
+        return next((d for d in (_zahl(t.get(f)) for f in felder) if d is not None and d > 0), None)
+
+    if erster_stop:
+        wert = kurs("stop_start", "stop_plan") or abstand("dist", "stop_dist") or kurs("stop_level", "stop")
+    else:
+        wert = kurs("stop_level", "stop") or abstand("dist")
+    if wert:
+        return wert
+    r, x = _zahl(t.get("r")), _zahl(t.get("exit"))
+    if r is not None and x is not None and abs(r) >= 0.3 and x != e:
         return abs(x - e) / abs(r)
     return None
 
@@ -229,7 +252,7 @@ def als_konto_trades(bid: str, trades: list[dict], m: dict | None = None) -> lis
         x = {"id": bid, "markt": str(t.get("epic") or MARKT.get(bid) or bid), "ein": min(ein, aus), "aus": aus,
              "r": float(t["r"])}
         if m is not None:
-            x["margin_je_r"] = margin_je_r(x["markt"], t.get("entry"), stop_abstand(t), m)
+            x["margin_je_r"] = margin_je_r(x["markt"], t.get("entry"), stop_abstand(t, m.get("erster_stop", False)), m)
         out.append(x)
     return out
 
@@ -298,7 +321,9 @@ def bericht(stand: dict) -> str:
     z = [f"# Kombinierer, Stand {stand['tag']}", "", stand["satz"], "",
          "Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in "
          "suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das "
-         "Sicherheitsgeld, das der Broker für offene Trades festhält. Nur Demokonten, nur Auskunft, kein Bot liest "
+         "Sicherheitsgeld, das der Broker für offene Trades festhält. "
+         + ("Seit dem 22.12.2026 zählt dafür der erste Stop eines Trades, nicht der nachgezogene "
+            "(suche/VORAB_kombinierer_margin_stop.yaml). " if stand.get("erster_stop") else "") + "Nur Demokonten, nur Auskunft, kein Bot liest "
          "diese Datei.", ""]
     titel = {"demo_gruppe": "Gruppe aller Bots (wie im Demo-Vergleich)", "demo_kern": "Kern-Kombi"}
     for g, erg in stand["gruppen"].items():
@@ -331,6 +356,7 @@ def stand(now: datetime | None = None) -> dict | None:
            "eur_je_r": k["topf_eur"] * k["risiko_je_trade_pct"] / 100, "regeln": k["regeln"],
            "gruppen": {g: alle_regeln(ts, k) for g, ts in gruppen.items()}}
     if m is not None:
+        out["erster_stop"] = m["erster_stop"]
         out["margin_geschaetzt"] = {g: [sum(1 for x in ts if x.get("margin_geschaetzt") or x.get("margin_je_r") is None),
                                         len(ts)] for g, ts in gruppen.items()}
     out["satz"] = satz(out)
@@ -351,6 +377,10 @@ def lies_csv(pfad: pathlib.Path) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--festlegen"]:
+        from suche.runde1 import journal_add
+        journal_add(KEY_S + sha256_text(VORAB_S.read_text(encoding="utf-8")))
+        return 0
     if len(argv) == 2 and argv[0] == "auskunft":
         k = regel()
         if k is None:

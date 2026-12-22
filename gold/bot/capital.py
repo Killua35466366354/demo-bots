@@ -17,11 +17,14 @@ Doku: https://open-api.capital.com/
 
 from __future__ import annotations
 
+import contextlib
 import json
+import os
 import random
 import re
 import time
 from datetime import datetime
+from pathlib import Path
 
 import requests
 
@@ -143,7 +146,22 @@ class CapitalClient:
         return self._get("/accounts").get("accounts", [])
 
     def positions(self) -> list[dict]:
-        return self._get("/positions").get("positions", [])
+        alle = self._get("/positions").get("positions", [])
+        self._ablegen(alle)
+        return alle
+
+    def _ablegen(self, positionen: list[dict]) -> None:
+        """Legt die gelesenen Positionen für den stündlichen Abgleich ab (suche/abgleich.py), eine Datei je Konto, die
+        letzte Lesung zählt. Capital.com sperrt nach zu vielen Anmeldungen und Kontowechseln für Minuten ("Rate-Limit
+        erreicht für /session", 22.12.2026), darum fragt der Abgleich nicht noch einmal nach, was ein Bot im selben Lauf
+        schon gelesen hat. Nur mit POSITIONEN_ORDNER (setzt demo-bots.yml, ein Ordner außerhalb des Repos). Ein Fehler
+        hier stört den Bot nie."""
+        with contextlib.suppress(Exception):
+            ordner = os.environ.get("POSITIONEN_ORDNER")
+            if ordner and self.account_id and self.environment == "demo":
+                Path(ordner).mkdir(parents=True, exist_ok=True)
+                (Path(ordner) / f"{self.account_id}.json").write_text(
+                    json.dumps({"zeit": time.time(), "positionen": positionen}), encoding="utf-8")
 
     def market(self, epic: str) -> dict:
         return self._get(f"/markets/{epic}")

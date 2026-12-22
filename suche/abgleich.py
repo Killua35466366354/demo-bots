@@ -20,8 +20,10 @@ nie ausgeführt wurde (27.11.2026).
    mitgeschrieben (geld.jsonl). Eine Grenze für einen Alarm kommt mit einem eigenen PR, wenn man die Reste kennt.
 
 Es meldet nur. Kein Bot liest das Ergebnis, übernimmt, schließt oder sperrt deswegen etwas. Es sendet keine Order. Es
-läuft im Schritt "Schlusskurse nachprüfen" (suche/schluss_pruefen.py) mit dessen Anmeldung, weil zu viele Anmeldungen
-andere Bots stören. Den Alarm (Prüfung "abgleich" bei healthchecks.io) schickt die Wache (suche/wache.py), in den ersten
+läuft im Schritt "Schlusskurse nachprüfen" (suche/schluss_pruefen.py) mit dessen Anmeldung. Capital.com sperrt nach zu
+vielen Anmeldungen und Kontowechseln für Minuten, das trifft dann andere Bots. Darum nimmt es die Positionen, die ein Bot
+im selben Lauf schon gelesen hat (gold/bot/capital.py, POSITIONEN_ORDNER), und fragt nur die übrigen Konten selbst. So eine
+Lesung ist ein paar Minuten älter als das Buch, auch dafür sind die zwei Lesungen da. Den Alarm (Prüfung "abgleich" bei healthchecks.io) schickt die Wache (suche/wache.py), in den ersten
 PROBE Tagen nach der ersten Lesung noch nicht. Konten heißen hier nur nach ihrem Namen, denn das Repo ist öffentlich.
 
     journal/abgleich/state.json    letzte Lesung, offene Befunde, Texte für den Alarm
@@ -31,6 +33,7 @@ PROBE Tagen nach der ersten Lesung noch nicht. Konten heißen hier nur nach ihre
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -45,7 +48,8 @@ PROBE = pd.Timedelta(days=7)           # so lange nach der ersten Lesung schreib
 VON_HAND = ("unbekannt", "anders")     # kann Kiron selbst gewesen sein
 VON_HAND_BIS = pd.Timedelta(hours=24)  # so lange meldet sich so ein Befund, danach steht er nur noch im Stand
 BESTAETIGT = 2                         # so viele Lesungen nacheinander
-PAUSE = 1.2                            # Sekunden zwischen zwei Kontowechseln
+PAUSE = 1.2                            # Sekunden nach einem Kontowechsel
+FRISCH = pd.Timedelta(minutes=15)      # so alt darf die Lesung eines Bots sein, sonst fragt es selbst
 VOR, NACH = pd.Timedelta(minutes=5), pd.Timedelta(minutes=20)      # Fenster um die Eröffnung für `ohne Antwort`
 UNKLAR = re.compile(r"fehlgeschlagen|ohne Deal-ID|ohne Antwort|ohne Bestätigung", re.IGNORECASE)
 TEXT = {"fehlt beim Broker": "steht bei {bot} als offen im Buch, liegt aber auf keinem Konto",
@@ -117,7 +121,8 @@ def wer_kennt(journal: Path, deal: str) -> tuple[str, str] | None:
     """(Art, Bot) zu einer Position, die kein Bot als offen führt: steht sie in einer Trade-Datei oder nur in einem Log?
     Die Nummern der Vorlagen in den Büchern der Bündel (quelle_deal, gold_deal) zählen nicht."""
     muster = re.compile(r'dealId": "' + re.escape(deal) + '"')
-    for art, namen in (("als zu gebucht", ("trades", "stuecke", "abgebrochen")), ("vergessen", ("log",))):
+    # das Log des Gold-Bots heißt gold-decisions.jsonl
+    for art, namen in (("als zu gebucht", ("trades", "stuecke", "abgebrochen")), ("vergessen", ("log", "decisions"))):
         for name in namen:
             for pfad in [*sorted(journal.glob(f"*/{name}.jsonl")), journal / f"gold-{name}.jsonl"]:
                 if pfad.exists() and muster.search(pfad.read_text(encoding="utf-8")):
@@ -233,6 +238,17 @@ def konten_der_bots() -> dict[str, str]:
             GOLD_CB: str(k.get("haupt") or "")}
 
 
+def vom_bot_gelesen(konto: str, stand: pd.Timestamp) -> list[dict] | None:
+    """Die Positionen, die ein Bot in diesem Lauf auf dem Konto gelesen hat, None ohne frische Lesung."""
+    pfad = Path(os.environ.get("POSITIONEN_ORDNER") or "-") / f"{konto}.json"
+    try:
+        d = json.loads(pfad.read_text(encoding="utf-8"))
+        frisch = abs(stand - pd.Timestamp(d["zeit"], unit="s", tz="UTC")) <= FRISCH
+        return d["positionen"] if frisch and isinstance(d["positionen"], list) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.sleep) -> dict:
     """Liest alle Konten mit Bots, vergleicht und schreibt journal/abgleich/. `konten` kommt aus konten_der_bots().
     Rückgabe: der neue Stand."""
@@ -243,7 +259,7 @@ def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.s
     for bot, konto in konten.items():
         if konto and not bot.startswith("…"):
             je_konto.setdefault(konto, []).append(bot)
-    liegt, unlesbar, geld, bots = {}, set(), {}, {}
+    liegt, unlesbar, geld, bots, selbst = {}, set(), {}, {}, 0
     summe = gebucht(journal, konten)
     for a in sorted(client.accounts(), key=lambda a: str(a.get("accountId"))):
         konto = str(a.get("accountId"))
@@ -252,9 +268,12 @@ def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.s
         name = re.sub(r"\d{6,}", "***", str(a.get("accountName") or "ohne Namen"))
         bots[name] = sorted(je_konto[konto])
         try:
-            client.switch_account(konto)
-            schlafen(PAUSE)
-            positionen = client.positions()
+            positionen = vom_bot_gelesen(konto, stand)
+            if positionen is None:
+                selbst += 1
+                client.switch_account(konto)
+                schlafen(PAUSE)
+                positionen = client.positions()
         except Exception as err:                # noqa: BLE001 - ein Konto hält die anderen nie auf
             print(f"Abgleich: {name} nicht lesbar ({type(err).__name__})")
             unlesbar.add(name)
@@ -286,7 +305,7 @@ def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.s
     if zeilen:
         with open(ordner / "geld.jsonl", "a", encoding="utf-8") as fh:
             fh.writelines(json.dumps(z, ensure_ascii=False) + "\n" for z in zeilen)
-    print(f"Abgleich: {len(bots)} Konten, {len(liegt)} Positionen beim Broker, {len(fuehrt)} im Buch, "
+    print(f"Abgleich: {len(bots)} Konten ({selbst} selbst gefragt), {len(liegt)} Positionen beim Broker, {len(fuehrt)} im Buch, "
           f"{len(befunde)} Unterschiede")
     for b in befunde:
         print("  " + json.dumps(b, ensure_ascii=False))

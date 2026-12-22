@@ -190,6 +190,59 @@ def test_ein_kaputter_zustand_gibt_keine_lesung(tmp_path):
     assert not (tmp_path / "abgleich").exists()
 
 
+def test_eine_vergessene_position_des_gold_bots(tmp_path):
+    lege(tmp_path, "gold-decisions.jsonl", [{"time": "2027-01-04T09:00:05", "results": [{"dealId": "O", "position_dealId": "G"}]}])
+    stand = lesen(Client({HAUPT: [pos("G")]}), tmp_path)
+    assert [(b["art"], b["bot"]) for b in stand["befunde"]] == [("vergessen", "gold-cb")]
+
+
+# ---------- Was die Bots schon gelesen haben ----------
+
+def ablegen(ordner, konto, minuten, positionen):
+    ordner.mkdir(exist_ok=True)
+    (ordner / f"{konto}.json").write_text(json.dumps({"zeit": T0.timestamp() - 60 * minuten, "positionen": positionen}))
+
+
+def test_fragt_nur_konten_die_kein_bot_gelesen_hat(tmp_path, monkeypatch, capsys):
+    ordner, journal = tmp_path / "gelesen", tmp_path / "journal"
+    monkeypatch.setenv("POSITIONEN_ORDNER", str(ordner))
+    lege(journal, "vix-sprung/state.json", {"trade": {"dealId": "A", "size": 0.5, "richtung": 1}})
+    ablegen(ordner, EINS, 4, [pos("A")])
+    ablegen(ordner, ZWEI, 16, [pos("ALT")])                    # zu alt, etwa von einem hängenden Lauf
+    (ordner / f"{HAUPT}.json").write_text("{kaputt")
+    c = Client({ZWEI: [pos("K")]})
+    stand = lesen(c, journal)
+    assert c.wechsel == [ZWEI, HAUPT] and arten(stand) == [("unbekannt", "K", 1)]
+    assert "3 Konten (2 selbst gefragt)" in capsys.readouterr().out
+
+
+def test_der_client_legt_ab_was_er_liest_und_stoert_nie(tmp_path, monkeypatch):
+    from gold.bot.capital import CapitalClient
+
+    def client(konto=EINS):
+        c = CapitalClient("k", "i", "p")
+        c.account_id, c._get = konto, lambda pfad, **p: {"positions": [pos("A")]}
+        return c
+    ordner = tmp_path / "neu" / "gelesen"
+    assert client().positions() == [pos("A")] and not ordner.exists()          # ohne Angabe passiert nichts
+    monkeypatch.setenv("POSITIONEN_ORDNER", str(ordner))
+    assert client(None).positions() == [pos("A")] and not ordner.exists()      # Konto unbekannt
+    client().positions()
+    assert ab.vom_bot_gelesen(EINS, ab.pd.Timestamp.now(tz="UTC")) == [pos("A")]
+    assert ab.vom_bot_gelesen(ZWEI, ab.pd.Timestamp.now(tz="UTC")) is None
+    (tmp_path / "datei").write_text("x")
+    monkeypatch.setenv("POSITIONEN_ORDNER", str(tmp_path / "datei"))           # nicht beschreibbar
+    assert client().positions() == [pos("A")]
+
+
+def test_der_ordner_liegt_ausserhalb_des_repos():
+    import yaml
+    jobs = yaml.safe_load((ROOT / ".github/workflows/demo-bots.yml").read_text(encoding="utf-8"))["jobs"]
+    assert next(iter(jobs.values()))["env"]["POSITIONEN_ORDNER"].startswith("/tmp/")
+    import os
+    assert "POSITIONEN_ORDNER" not in os.environ                               # tests/conftest.py
+
+
 # ---------- Alarm ----------
 
 def test_eine_woche_nur_mitschreiben_dann_alarm_und_von_hand_nur_einen_tag(tmp_path):
@@ -255,14 +308,15 @@ def test_geld_einmal_am_tag(tmp_path):
 # ---------- Zufallstest ----------
 
 def test_zufall_kein_fehlalarm_und_jeder_fehler_faellt_auf(tmp_path):
-    """100 erfundene Verläufe. Der Zustand hinkt dem Konto bei jeder Lesung um die Trades der letzten Minuten hinterher.
+    """100 erfundene Verläufe. Bei einem Bot aus dem 5-Minuten-Lauf hinkt das Buch dem Konto um die letzten Trades
+    hinterher, bei einem aus dem 15-Minuten-Lauf ist die Lesung älter als das Buch, weil er danach noch handelte.
     Ohne Fehler wird nie etwas bestätigt. Ein eingebauter Fehler ist zwei Lesungen später bestätigt, und nur er."""
     for nr in range(100):
         z = random.Random(nr)
         journal = tmp_path / str(nr)
         offen, zu, nummer, log = {}, [], 0, []
         fehler = z.choice([None, "fehlt", "zu", "vergessen", "groesse"])
-        wann, kaputt, gesichert = z.randint(1, 4), None, set()
+        wann, kaputt, gesichert, fuenf = z.randint(1, 4), None, set(), z.random() < 0.5
         for h in range(8):
             alt = dict(offen)
             for d in [d for d in offen if z.random() < 0.4 and d != kaputt]:
@@ -275,10 +329,12 @@ def test_zufall_kein_fehlalarm_und_jeder_fehler_faellt_auf(tmp_path):
             if kaputt is None and fehler and h >= wann and gesichert & set(offen):
                 kaputt = z.choice(sorted(gesichert & set(offen)))          # stand in der letzten Lesung noch richtig da
                 seit = h
-            liegt, buch = dict(offen), {**alt, **offen} if z.random() < 0.3 else dict(offen)
-            if z.random() < 0.3:
+            liegt, buch = dict(offen), {**alt, **offen} if fuenf and z.random() < 0.3 else dict(offen)
+            if fuenf and z.random() < 0.3:
                 buch = {d: p for d, p in buch.items() if d in alt or d == kaputt}         # neue Trades noch nicht gesichert
-            zeilen, gesichert = [t for t in zu if t["dealId"] not in buch], set(buch)
+            if not fuenf and z.random() < 0.4:
+                liegt = dict(alt)                                       # gelesen, bevor die Bots in diesem Lauf handelten
+            zeilen, gesichert = [t for t in zu if t["dealId"] not in buch], set(buch) & set(liegt)
             if kaputt:
                 buch[kaputt] = offen[kaputt]
                 if fehler == "fehlt":

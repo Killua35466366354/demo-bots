@@ -49,6 +49,10 @@ jobs:
     # ein Sicherheitsrisiko.
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      # Hier legt der Client ab, welche Positionen er auf welchem Konto gelesen hat (gold/bot/capital.py). Der Abgleich
+      # nimmt sie, statt noch einmal zu fragen (suche/abgleich.py). Außerhalb des Repos, mit dem Rechner ist es weg.
+      POSITIONEN_ORDNER: /tmp/positionen
     steps:
       # Mit dem Namen des Zweigs statt des festen Stands beim Anstoßen: Wartete der Lauf hinter dem Gold-Bot, holt er
       # so trotzdem den neuesten Stand der Demo-Bots.

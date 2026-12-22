@@ -1,0 +1,135 @@
+"""Rechenhilfen in suche/beweiskraft.py. Alle Zahlen sind erfunden, kein Kurs und kein Konto."""
+import math
+
+import numpy as np
+import pytest
+import yaml
+
+from suche import beweiskraft as bk
+
+GLUECK = yaml.safe_load(open("suche/VORAB_gluecksrechnung.yaml", encoding="utf-8"))["gluecksrechnung"]
+
+
+def _zufalls_p(saat, n):
+    return {f"v{i}": float(p) for i, p in enumerate(np.random.default_rng(saat).beta(0.4, 3, n))}
+
+
+def test_holm_wie_die_alten_funktionen():
+    from suche import cyber_8k, fenster_sperre, schatten, sicherheitsgurt, verlust_sperre, wechsler
+    for saat in range(200):
+        ps = _zufalls_p(saat, 1 + saat % 9)
+        neu = bk.holm(ps)
+        ok = {k for k, v in neu.items() if v["bestanden"]}
+        assert ok == {k for k, v in verlust_sperre.holm(ps).items() if v} == {k for k, v in wechsler.holm(ps).items() if v}
+        assert ok == schatten.holm(ps, 0.05)
+        assert ok == sicherheitsgurt.holm(ps, 0.05, len(ps))
+        assert {k: v["p_holm"] for k, v in neu.items()} == pytest.approx(cyber_8k.holm(ps))
+        fest = bk.holm(ps, anzahl=len(ps) + 4)
+        assert {k for k, v in fest.items() if v["bestanden"]} == sicherheitsgurt.holm(ps, 0.05, len(ps) + 4)
+        alt = bk.holm(ps, alte=fenster_sperre.VERLUST_P)
+        assert {k: v["bestanden"] for k, v in alt.items()} == fenster_sperre.holm7(ps)
+
+
+def test_holm_grenzen_und_falsche_eingaben():
+    a = bk.holm({"a": 0.01, "b": 0.03, "c": 0.02})
+    assert [round(a[k]["grenze"], 4) for k in "acb"] == [0.0167, 0.025, 0.05]
+    assert all(v["bestanden"] for v in a.values())
+    b = bk.holm({"a": 0.02, "b": 0.001}, alte={"x": 0.03})
+    assert b["b"]["bestanden"] and b["a"]["bestanden"] and set(b) == {"a", "b"}
+    assert not bk.holm({"a": 0.03, "b": 0.04})["b"]["bestanden"]      # die kleinste scheitert, dann scheitern alle
+    for falsch in ({"ps": {"a": 0.1}, "alte": {"a": 0.2}}, {"ps": {"a": 0.1, "b": 0.2}, "anzahl": 1}, {"ps": {"a": 1.2}},
+                   {"ps": {"a": float("nan")}}):
+        with pytest.raises(ValueError):
+            bk.holm(**falsch)
+
+
+def test_romano_wolf_haelt_die_fehlerrate_und_ist_bei_aehnlichen_fassungen_schaerfer():
+    rng = np.random.default_rng(1)
+    namen, falsch, rw_ok, holm_ok, welten = list("abcdefgh"), 0, 0, 0, 300
+
+    def ziehen(n):                                     # acht fast gleiche Fassungen
+        return 0.95 * rng.normal(size=(n, 1)) + math.sqrt(1 - 0.95 ** 2) * rng.normal(size=(n, 8))
+    zufall = ziehen(2000)
+    for _ in range(welten):
+        null = dict(zip(namen, ziehen(1)[0]))
+        falsch += min(bk.romano_wolf(null, zufall, namen).values()) <= 0.05
+        mit = {k: v + 2.3 for k, v in null.items()}
+        rw_ok += bk.romano_wolf(mit, zufall, namen)["a"] <= 0.05
+        einzeln = {k: float((1 + (zufall[:, i] >= mit[k]).sum()) / 2001) for i, k in enumerate(namen)}
+        holm_ok += bk.holm(einzeln)["a"]["bestanden"]
+    assert falsch / welten <= 0.09
+    assert rw_ok > holm_ok
+
+
+def test_romano_wolf_mit_einer_fassung_ist_der_einfache_p_wert():
+    z = np.random.default_rng(2).normal(size=(999, 1))
+    assert bk.romano_wolf({"a": 1.5}, z, ["a"])["a"] == pytest.approx((1 + (z[:, 0] >= 1.5).sum()) / 1000)
+    p = bk.romano_wolf({"a": 3.0, "b": 0.0}, np.random.default_rng(3).normal(size=(999, 2)), ["a", "b"])
+    assert p["a"] < 0.05 < p["b"]
+    with pytest.raises(ValueError):
+        bk.romano_wolf({"a": 1.0, "b": 1.0}, z, ["a", "b"])
+
+
+def test_deflated_sharpe_trifft_das_beispiel_aus_dem_aufsatz():
+    # Bailey und López de Prado 2014: Sharpe 2,5 im Jahr, 1.250 Tage, Schiefe -3, Wölbung 10, 100 Versuche, Varianz 0,5
+    d = bk._dsr(2.5 / math.sqrt(250), 1250, -3, 10, 100, math.sqrt(0.5 / 250))
+    assert d["bestes_ohne_vorteil"] == pytest.approx(0.1132, abs=1e-4)
+    assert d["sicherheit"] == pytest.approx(0.9004, abs=2e-4)
+    r = np.random.default_rng(4).normal(0.2, 1.5, 500)
+    wenige, viele = bk.deflated_sharpe(r, 1, 0.05), bk.deflated_sharpe(r, 1000, 0.05)
+    assert wenige["bestes_ohne_vorteil"] == 0 and wenige["sicherheit"] > viele["sicherheit"]
+
+
+def test_noetige_trades_und_trennschaerfe_passen_zusammen():
+    n = bk.noetige_trades()
+    assert n == 619 and bk.trennschaerfe(n) == pytest.approx(0.8, abs=0.001)
+    assert bk.noetige_trades(fassungen=9) > n and bk.trennschaerfe(100) < 0.3
+    rng = np.random.default_rng(5)                      # Gegenprobe mit gezogenen Trades
+    x = rng.normal(0.15, 1.5, size=(4000, 300))
+    t = x.mean(axis=1) / (1.5 / math.sqrt(300))
+    assert (t > 1.645).mean() == pytest.approx(bk.trennschaerfe(300), abs=0.03)
+
+
+def test_chance_ohne_vorteil_ist_genau_die_gluecks_rechnung():
+    from suche import vergleich as vg
+    w = [2.0, -1.0, -1.0, 1.5, -0.4] * 24
+    for huerde in (1.2, 1.3):
+        assert bk.chance(w, huerde, GLUECK, vorteil=0.0) == vg.glueck(w, huerde, GLUECK)["chance"]
+    pool = [1.0, -1.0] * 60
+    assert bk.chance([2.0, -1.0] * 10, 1.3, GLUECK, pool, 0.0) == vg.glueck([2.0, -1.0] * 10, 1.3, GLUECK, pool)["chance"]
+    assert bk.chance([2.0] * 5, 1.3, GLUECK) is None
+
+
+def test_chance_steigt_mit_vorteil_und_mit_mehr_trades():
+    w = [2.0, -1.0, -1.0, 1.5, -0.4] * 24
+    ohne, klein, gross = (bk.chance(w, 1.2, GLUECK, vorteil=v) for v in (0.0, 0.15, 0.4))
+    assert ohne < klein < gross
+    assert bk.chance(w, 1.2, GLUECK, vorteil=0.0, trades=400) < ohne
+    b = bk.beleg(ohne, klein)
+    assert b["mal"] > 1 and 0.1 < b["echt"] < 1
+    assert bk.beleg(0.0, 0.5) == {"mal": None, "echt": 1.0}
+
+
+def test_chance_haengt_nicht_an_der_groesse_eines_r():
+    w = [2.0, -1.0, -1.0, 1.5, -0.4] * 24
+    a, b = bk.chance(w, 1.2, GLUECK), bk.chance([x * 0.2 for x in w], 1.2, GLUECK)      # weiter Stop, kleine R-Werte
+    assert abs(a - b) < 0.02                                                            # nur die Rundung der Summe
+    assert bk.chance([x * 0.2 for x in w], 1.2, GLUECK, vorteil=0.15) > 0.95             # fest 0,15 R wäre dort riesig
+
+
+def test_marke_ordnet_alte_tests_ein():
+    assert bk.marke(100, 0.80) == "klar schlecht" and bk.marke(100, 0.85) == "zu wenig Daten"
+    assert bk.marke(1000, 1.12) == "klar schlecht" and bk.marke(945, 1.21) == "genug Daten, andere Hürde"
+    assert bk.marke(None, 1.3) == bk.marke(50, None) == "nicht einzuordnen"
+
+
+def test_ein_blick_ist_genau_chance_und_viele_blicke_finden_mehr_glueck():
+    w = [2.0, -1.0, -1.0, 1.5, -1.0, 0.3] * 30
+    for vorteil in (0.0, None):
+        ein = bk.chance_beim_nachsehen(w, 1.3, GLUECK, [180], vorteil)
+        assert ein == {"einmal": bk.chance(w, 1.3, GLUECK, vorteil=vorteil), "jedes_mal": ein["einmal"]}
+    fest = bk.chance_beim_nachsehen(w, 1.3, GLUECK, [100, 200, 400], 0.0)
+    oft = bk.chance_beim_nachsehen(w, 1.3, GLUECK, range(100, 401), 0.0)
+    assert oft["jedes_mal"] <= fest["jedes_mal"] < fest["einmal"] < oft["einmal"]
+    with pytest.raises(ValueError):
+        bk.chance_beim_nachsehen(w, 1.3, GLUECK, [])

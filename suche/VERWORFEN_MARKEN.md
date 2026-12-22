@@ -1,0 +1,130 @@
+# Marken zum Verworfen-Archiv
+
+Von 279 Einträgen in `suche/VERWORFEN.md` lassen sich 100 mit Trades und Gewinnfaktor einordnen. 67 davon sind klar
+schlecht, 28 hatten zu wenig Daten für ein sicheres Nein.
+
+- **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
+- **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
+  heißt nicht vielversprechend. Viele davon kaufen US-Aktienindizes in Jahren, in denen die Börse stieg. Neu geprüft wird
+  nur auf neuen Kursen (vorwärts), nie noch einmal auf denselben.
+- **Genug Daten, andere Hürde:** Der Test war groß genug, die Regel fiel an etwas anderem, etwa an 2026 oder am Zufall.
+
+Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
+vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
+(33), Tests in Prozent (14) und Einträge ohne beide Zahlen (132) bekommen keine Marke. Diese Datei baut
+`strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
+
+## Zu wenig Daten
+
+| Eintrag | Trades | Gewinnfaktor |
+|---|---|---|
+| Bitcoin short nach einem Schocktag | 6 | 4,16 |
+| Geduld mit sinkendem Ziel | 463 | 1,53 |
+| VIX-Sprung, zwei Tage halten | 124 | 1,42 |
+| VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
+| Geduld praktisch ohne Stop | 337 | 1,40 |
+| VIX-Sprung ab 7,5 % | 190 | 1,36 |
+| US-Indizes nach starken und schwachen Anleihe-Auktionen | 323 | 1,36 |
+| Geduld mit Notstop | 419 | 1,34 |
+| 4-Std.-Ausbruch auf Silber | 139 | 1,33 |
+| VIX-Sprung mit Geduld-Ausstieg | 124 | 1,33 |
+| Ruhiger Termin-Bot: Tag vor einem Börsenfeiertag und Tag vor dem EZB-Entscheid | 140 | 1,33 |
+| 4-Std.-Ausbruch mit Ziel 1 R | 393 | 1,30 |
+| Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |
+| Dark-Pool-Käufe (DIX) | 133 | 1,29 |
+| Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
+| Schwung nach der Fed | 89 | 1,25 |
+| 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
+| Schwung nach der Fed, mit richtiger Uhr nachgerechnet | 105 | 1,20 |
+| VIX-Sprung auf Yen-Paaren | 204 | 1,16 |
+| Fed-Zyklus, Wochen 2, 4, 6 | 552 | 1,14 |
+| Dienstag-Regel DAX, FTSE, Nikkei | 188 | 1,13 |
+| Umschichtung zum Monatsende | 274 | 1,11 |
+| Zahlentage | 130 | 1,01 |
+| Dienstag-Regel US-Indizes | 87 | 0,99 |
+| Supertrend des S&P 500, USD/JPY in Gegenrichtung | 67 | 0,97 |
+| Krypto short nach eigenem Schocktag | 29 | 0,84 |
+| Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
+| Gold/Silber-Paar täglich (Verhältnis kehrt zum Schnitt zurück) | 18 | 0,53 |
+
+## Genug Daten, andere Hürde
+
+| Eintrag | Trades | Gewinnfaktor |
+|---|---|---|
+| Vorhersage-Modell mit lernender Markt-Auswahl | 924 | 1,33 |
+| 4-Std.-Ausbruch Bitcoin, Ether mit vier Startzeiten | 1.262 | 1,29 |
+| Geduld auf fünf Indizes | 997 | 1,28 |
+| Große Box (Test) | 945 | 1,21 |
+| VIX-Sprung, 3 Stufen, Ziel 0,2 ATR | 833 | 1,18 |
+
+## Klar schlecht
+
+| Eintrag | Trades | Gewinnfaktor |
+|---|---|---|
+| 4-Std.-Ausbruch DAX, FTSE, Nikkei mit vier Startzeiten | 1.589 | 1,08 |
+| Bollinger + RSI Krypto umgedreht, Stop 1,5 ATR, Ziel 2 R | 1.150 | 1,07 |
+| Vorhersage-Modell, Bollinger-Band, Ziel 0,5 ATR | 1.805 | 1,06 |
+| Vorhersage-Modell, 3 Stufen, Ziel 0,5 ATR | 2.438 | 1,05 |
+| ICT Silver Bullet | 1.298 | 1,01 |
+| Vorhersage-Modell, Bollinger-Band, Ziel 0,2 ATR | 2.659 | 1,01 |
+| Geduld, eine Kerze später | 464 | 1,00 |
+| Turnaround Tuesday beide Seiten, Ziel 0,5 ATR | 247 | 0,98 |
+| Geduld, zwei Kerzen später | 428 | 0,98 |
+| Vorhersage-Modell, 3 Stufen, Ziel 0,2 ATR | 3.462 | 0,98 |
+| NR7-Ausbruch | 1.018 | 0,97 |
+| Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
+| Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
+| Spiegel: Tagestrend, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 6.209 | 0,95 |
+| Turnaround Tuesday mit Stufen-Stop 0,5 ATR | 188 | 0,94 |
+| Zins-Schwung USD/JPY | 246 | 0,94 |
+| Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
+| Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
+| Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
+| Supertrend 4 Std. | 379 | 0,91 |
+| Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
+| Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
+| 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
+| Montagsbereich mit Ziel 1 R | 286 | 0,90 |
+| Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
+| Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
+| Bollinger-Band mit RSI | 4.085 | 0,86 |
+| Bollinger + RSI umgedreht (gespiegelt) | 4.001 | 0,86 |
+| Spiegel: ohne Vorhersage, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 5.329 | 0,86 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 3 Kerzen | 16.286 | 0,86 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 3 Kerzen | 4.477 | 0,86 |
+| Bild-Modell, kleines neuronales Netz (nach Jiang, Kelly und Xiu 2023) | 2.325 | 0,86 |
+| Tagestrend, 3 Stufen, Ziel 0,2 ATR | 5.996 | 0,85 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen | 4.576 | 0,85 |
+| Verfalls-Abrechnung in Tokio und Frankfurt | 136 | 0,84 |
+| Spiegel: Vorhersage-Modell, 3 Stufen, Stop 0,5 ATR, Ziel am alten Stop | 2.492 | 0,84 |
+| Spiegel: Vorhersage-Modell, Bollinger, Stop 0,5 ATR, Ziel am alten Stop | 1.817 | 0,84 |
+| Spiegel: Vorhersage-Modell, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 3.575 | 0,84 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 3 Kerzen nur mit dem Tagestrend | 7.600 | 0,84 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 3 Kerzen nur mit dem Tagestrend | 2.068 | 0,84 |
+| Vormittag sagt Nachmittag in Tokio | 461 | 0,83 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen nur mit dem Tagestrend | 2.083 | 0,83 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 2 Kerzen | 16.815 | 0,82 |
+| Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 2 Kerzen nur mit dem Tagestrend | 7.707 | 0,82 |
+| Bild-Modell, gewichtete Bildpunkte | 2.185 | 0,82 |
+| Spiegel: Vorhersage-Modell, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 2.741 | 0,81 |
+| 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
+| Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |
+| CME-Lücke bei Bitcoin | 160 | 0,77 |
+| Runde Marken bei Devisen | 182 | 0,76 |
+| Hammer, Sternschnuppe und Engulfing an alter Marke, 4 Std. | 2.772 | 0,76 |
+| Verfallstag-Morgen in New York | 134 | 0,75 |
+| Fahne nach steilem Mast, 4 Std. | 162 | 0,74 |
+| Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |
+| Doppeltop und Doppelboden, Tag | 206 | 0,70 |
+| Bollinger-Band mit RSI auf Krypto | 1.727 | 0,69 |
+| Montagsbereich bei Krypto | 286 | 0,69 |
+| Bitcoin nach dem Fonds-Fenster | 199 | 0,68 |
+| Finanzierungssatz als Gegenzeichen | 619 | 0,67 |
+| Spiegel: VIX-Sprung, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 860 | 0,66 |
+| Realzins und Gold | 184 | 0,64 |
+| CME-Lücke mit halber Lücke als Ziel | 160 | 0,61 |
+| Vorhersage-Modell Devisen | 1.158 | 0,57 |
+| Schwung nach US-Zahlen, mit richtiger Uhr nachgerechnet | 585 | 0,57 |
+| Gold-Zonen (B_alle) auf GBP/JPY | 218 | 0,56 |
+| Gold/Silber-Paar alle 4 Stunden | 45 | 0,42 |
+| Turtle Soup umgedreht (gespiegelt) | 12.445 | 0,19 |

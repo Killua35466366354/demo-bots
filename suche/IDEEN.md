@@ -437,3 +437,13 @@ das Dreieck auf Tageskerzen Kandidat (1,27 bei 191 Trades, z 2,27). Dasselbe Dre
 verdiente nur mit Käufen, darum kein Beleg. Das Netz traf auf Lern-Bildern 65 %, auf zurückgelegten Monaten 51 %. Nicht
 noch einmal mit anderem Stop, anderem Ziel, nur Käufen oder ausgesuchten Märkten rechnen. Nicht geprüft: Einstieg mit
 Stop-Order an der Linie und Umsatz beim Ausbruch (steht nicht in den Kursdaten).
+
+**Runde Angehensweisen (22.12.2026, Kirons Nachricht "auf vielleicht ganz vielen anderen logischen Angehensweisen"):** Neun
+Wege in `suche/VORAB_angehensweisen.yaml`, Ergebnis `suche/ergebnis_angehensweisen.md`, einer bestanden. Der 4-Std.-Ausbruch
+auf Gold hätte 2024 bis 2026 mit Kerzen ab 18, 19, 20 und 21 Uhr New York verdient (Gewinnfaktor 1,91 bis 2,37, zusammen
+2,15, z 4,05), vor 2024 verlor er (0,86). Über das bekannte Raster hinaus ist das wenig neues Wissen (p 0,13), und vier
+Startzeiten bringen nicht mehr als eine. Derselbe Versuch auf DAX, FTSE und Nikkei: nur 18 Uhr ist gut (1,30 gegen 1,03,
+0,96, 1,06), vor allem wegen des DAX. Auf Bitcoin und Ether 1,29, aber 2026 0,79. Durchgefallen auch: Einsatz nach Schwankung
+je Bot, Budget je Wette (Sharpe 3,29 statt 2,87, p 0,07), eine gelernte Zweitmeinung (lässt 143 R Gewinn aus), US-Indizes
+nach Anleihe-Auktionen (1,36, 2026 0,89), Währungen nach Schwung (0,65) und nach Spekulanten-Positionen (0,81). Nicht mit
+anderen Grenzen, anderem Rückblick, nur Käufen, einzelnen Märkten oder anderen Laufzeiten auf denselben Kursen nachbessern.

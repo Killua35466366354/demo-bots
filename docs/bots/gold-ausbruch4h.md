@@ -9,3 +9,6 @@
   `python -m suche.gold_ausbruch4h_gegenprobe <Datenordner>` prüfen, dass Bot und Test dieselben Einstiege, Stops und
   Ausstiege sehen.
 - Höchstens ein Trade. Jede 4-Std.-Kerze bekommt höchstens eine Order, eine gescheiterte Order wird nie wiederholt.
+- Startzeit der Kerzen (22.12.2026, `suche/ergebnis_angehensweisen.md`): Die Regel hätte 2024 bis 2026 auch mit Kerzen ab
+  19, 20 und 21 Uhr New York verdient (Gewinnfaktor 1,91 bis 2,30). Vor 2024 verlor sie mit allen vier zusammen (0,86).
+  Vier Startzeiten nebeneinander bringen im Rückblick nicht mehr als die heutige.

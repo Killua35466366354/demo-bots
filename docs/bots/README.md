@@ -4,13 +4,16 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 11.11.2026, 20 Bots):
+Gruppen (Stand 22.12.2026). Es handeln 23 Bots, darunter drei, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
+`v1-wachsend`). Ein weiterer steht im Standby. Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
+Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
 - **Kern und Kombi** (Test bestanden): US500- und US100-Rücksetzer, Nasdaq Noise-Band, Vortag EUR/USD, GBP/USD, GBP/JPY. Vortag
   GBP/JPY ist seit dem 22.11.2026 beendet (Kirons Wort, größtes Minus, `BEENDET` in `suche/r6_bots.py`), Vortag EUR/USD
   und GBP/USD seit dem 12.12.2026 (Kirons Wahl "Beenden" nach der 1-Minuten-Prüfung mit 0 von 8). Ihre Trades zählen in
   Kombi und Gruppe weiter.
-- **Labor** (knapp durchgefallen, läuft auf Kirons Wunsch): Dow-Rücksetzer, London GBP/USD, Noise USD/JPY.
+- **Labor** (knapp durchgefallen, läuft auf Kirons Wunsch): Dow-Rücksetzer, London GBP/USD. Noise USD/JPY ist seit dem
+  30.11.2026 abgelöst (Gewinnfaktor 0,42 nach 15 Demo-Trades).
 - **Mess-Bot:** Vortag EUR/USD mit 1-ATR-Stop. Misst nur, wird nie verbessert. Seit dem 12.12.2026 beendet, zusammen mit
   Vortag EUR/USD und GBP/USD.
 - **Gold:** `gold-cb`, Gold-Staffel, Groß-Box, `pine-k5`, `gold-zonen`, `gold-ausbruch4h`. Sechs Bots auf einem Markt,

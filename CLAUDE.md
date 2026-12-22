@@ -149,4 +149,11 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   `suche/ergebnis_nachpruefung_runde5.md`), Zonen und News auf Gold einmal (`suche/ergebnis_gold_zonen.md`), die
   Gold-Matrix über alle Zeitebenen von 1 Min. bis 4 Std. einmal (`suche/ergebnis_gold_matrix.md`, 54.375 Varianten,
   0 bestanden, 3 Kandidaten).
+- Neue Regeldateien rechnen Holm, die nötige Zahl Trades und andere Auskünfte mit `suche/beweiskraft.py`, statt die
+  Funktionen neu zu schreiben. Die alten Kopien in `suche/` bleiben, sie gehören zu versiegelten Rechnungen.
+- Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
+  (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
+  VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.
+- `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
+  neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

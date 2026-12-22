@@ -228,6 +228,15 @@ def kennzahlen(trades: list[dict], feld: str = "r") -> dict:
             "eur": round(sum(eur), 2), "rueckgang_r": round(rueck, 2)}
 
 
+def neuere_haelfte(trades: list[dict], feld: str = "r") -> dict:
+    """Kennzahlen der neueren Hälfte. pruefe nimmt sie für die Aufstiegs-Hürde, und als Feld neuere_haelfte steht sie auch
+    vor 100 Trades und 61 Tagen in vergleich.json. Das Feld ist nur Anzeige und kein "Hürde bestanden": Es zählt ohne
+    Hand-Ausstiege (nur ein Hand-Bot mit allen), die Hürde prüft dann beides, mit und ohne. Wo pruefe nicht läuft
+    (Zwilling, Mess-Bot, beendeter Bot), steht None. trades nach Schlusszeit sortiert."""
+    ts = [t for t in trades if t.get(feld) is not None]
+    return kennzahlen(ts[len(ts) // 2:], feld)
+
+
 def _pf_ok(pf: float | None, mindestens: float) -> bool:
     return pf is None or pf >= mindestens          # ohne Verlust-Trade gilt der Gewinnfaktor als hoch
 
@@ -274,7 +283,7 @@ def pruefe(trades: list[dict], k: dict, rueckgang_max: float | None = None, feld
         if letzte <= zeit["summe_letzte_tage_ueber"]:
             fehlt.append(f"letzte {zeit['letzte_tage']} Tage {letzte:+.2f} {einheit} nicht über "
                          f"{zeit['summe_letzte_tage_ueber']}")
-    zweite = kennzahlen([t for t in trades if t.get(feld) is not None][n // 2:], feld)
+    zweite = neuere_haelfte(trades, feld)
     if not _pf_ok(zweite["pf_r"], k["zweite_haelfte_pf_mindestens"]):
         fehlt.append(f"neuere Hälfte Gewinnfaktor {zweite['pf_r']:.2f} unter {k['zweite_haelfte_pf_mindestens']}")
     if rueckgang_max is not None and z["rueckgang_r"] > rueckgang_max:
@@ -316,7 +325,7 @@ def pruefe_gruppe(mitglied_trades: dict[str, list[dict]], g: dict, zeit: dict | 
         a = {"status": "nicht_reif", "text": f"ohne ihr bestes Mitglied ({bestes}) Gewinnfaktor {pf}, nötig über "
                                               f"{g['ohne_bestes_pf_ueber']}"}
     return {"fest": len(g["mitglieder"]), "mitglieder": drin, "draussen": draussen, "ist": kennzahlen(alle),
-            "monate": _monate(alle),
+            "neuere_haelfte": neuere_haelfte(alle), "monate": _monate(alle),
             "bestes": bestes, "ohne_bestes": ohne, "aufstieg": a}
 
 
@@ -428,6 +437,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "urteil": z.get("urteil"), "vorab": karte.get("vorab"),
                     "test": karte.get("test") or karte.get("backtest"),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
+                    "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),
                     "gezaehlt": [float(t[feld]) for t in (trades if hand_bot else ohne)],
                     "aufstieg": auf})
     return out, None, alle_trades
@@ -523,6 +533,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                                              "bestanden": p.get("bestanden")},
             "monate": _monate(trades),
             "hand": _hand_info(hand, trades) if hand else None,
+            "neuere_haelfte": None if bid in zwl or not aktiv or bid in mess or ek is None
+            else neuere_haelfte(trades if bid in hand_bots else ohne),
             "gezaehlt": [float(t["r"]) for t in (trades if bid in hand_bots else ohne) if t.get("r") is not None],
             "huerde": None if not ek else ek["pf_mindestens"],
             "aufstieg": auf})
@@ -552,7 +564,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     kt = _sortiert([t for bid in drin for t in alle_trades[bid]])
     soll_k = [b["soll"] for b in zeilen if b["id"] in drin and b["soll"]]
     k_start = min((starts[b] for b in mitglieder), default=None)
-    kombi = {"mitglieder": drin, "draussen": k_aus, "ist": kennzahlen(kt), "monate": _monate(kt),
+    kombi = {"mitglieder": drin, "draussen": k_aus, "ist": kennzahlen(kt), "neuere_haelfte": neuere_haelfte(kt),
+             "monate": _monate(kt),
              "soll": {"trades": round(sum(s["trades"] for s in soll_k), 1),
                       "summe_r": round(sum(s["summe_r"] or 0 for s in soll_k), 2)},
              "aufstieg": {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg.yaml fehlt"} if kr is None
@@ -565,6 +578,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         kt_streng = _sortiert([t for bid in drin2 for t in ohne[bid]])
         if drin2 != drin or len(kt_streng) != len(kt):
             kombi["streng"] = {"mitglieder": drin2, "ist": kennzahlen(kt_streng),
+                               "neuere_haelfte": neuere_haelfte(kt_streng),
                                "aufstieg": pruefe(kt_streng, kr, zeit=zeit, start=k_start, tag=tag)}
             kombi["aufstieg"] = streng(kombi["aufstieg"], kombi["streng"]["aufstieg"],
                                        "ohne Hand-Bots und Hand-Ausstiege: ")
@@ -595,8 +609,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             gt2 = {bid: ohne_hand(ts, rh, logs.get(bid, J / bid / "log.jsonl"))[0] for bid, ts in gt.items()
                    if bid not in hand_bots}
             s2 = pruefe_gruppe(gt2, g2, zeit, min(st, default=None), tag)
-            gruppe["streng"] = {k: s2[k] for k in ("fest", "mitglieder", "draussen", "ist", "bestes", "ohne_bestes",
-                                                   "aufstieg")}
+            gruppe["streng"] = {k: s2[k] for k in ("fest", "mitglieder", "draussen", "ist", "neuere_haelfte", "bestes",
+                                                   "ohne_bestes", "aufstieg")}
             gruppe["aufstieg"] = streng(gruppe["aufstieg"], s2["aufstieg"], "ohne Hand-Bots und Hand-Ausstiege: ")
             gruppe_gezaehlt = [float(t["r"]) for bid in s2["mitglieder"] for t in gt2[bid] if t.get("r") is not None]
         if sammeln is not None:

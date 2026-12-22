@@ -485,3 +485,10 @@ statt einmal im Jahr, und der Einsatz aller 18 Bots lernt nach jedem Trade dazu.
 `suche/ergebnis_alle_bots_lernen.md`, 0 von 2 und 0 von 2 bestanden. Index-Bot 221 € statt 229 €, nur aus den letzten vier Monaten 51 €.
 Alle Bots 2.429 € und 2.573 € statt 2.685 €, jeweils bei 5 € je Trade in 34 Monaten. Nicht mit anderer Zahl von Tagen, anderer Steigung
 oder anderen Grenzen neu rechnen.
+
+**Mehrere Zeitebenen an alten Hochs (22.12.2026, Kirons Wunsch "4 Stunden, 30, 15 und 5 Minuten"):** Ausbruch, Rücklauf, Kauf in der
+Mitte und Fehlausbruch, je mit festem Ziel, früh gesichertem Gewinn und Abwarten am Stop, auf neun Märkten. Ergebnis
+`suche/ergebnis_zeitebenen.md`, 0 von 12 bestanden, Gewinnfaktor 0,73 bis 0,91. Der Blick auf 30 und 15 Minuten brachte keinen
+belegten Unterschied. Beim Abwarten kamen 66 von 100 Trades auf den Einstieg zurück, 34 verloren das Dreifache. Nicht mit anderen Linien,
+Stops, Zielen oder Märkten neu rechnen. Dabei fiel ein Fehler in der Chart-Muster-Runde auf (eine breite Kerze zählte als Tief und Hoch
+zugleich). Nachgeprüft in `suche/ergebnis_chart_muster_nachpruefung.md`, das Urteil bleibt.

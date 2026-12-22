@@ -162,6 +162,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   selben Schritt, und wird er rot, handelt der Bot nicht. So stand Williams am 01.12.2026 einen Tag still, weil sein
   Test noch die Zuordnung von Noise USD/JPY verlangte. Vor einem Push darum auch die Tests der Bot-Schritte mit
   einem `journal/konten.json` laufen lassen, in dem die Bots der Prüfung abgelöst sind.
+- Pakete haben in `requirements.txt` eine feste Version und Prüfsummen, jede Action in den Workflows hängt an einem festen
+  Commit (`tests/test_pakete.py`). Nie von Hand ändern. Der Befehl für neue Fassungen steht in `requirements.in`. Nur per
+  PR, und erst wenn `tests.yml` damit grün war, denn passt eine Prüfsumme nicht, stehen alle Bots still.
 - PR als Entwurf, bis der letzte Push drin ist. Möglichst ein gebündelter PR.
 - Kiron merged erst, wenn der grüne Haken da ist. Zeigt GitHub "Resolve conflicts", wartet er und schreibt dem Thread.
 - Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid, UTC).

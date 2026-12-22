@@ -25,9 +25,10 @@ from datetime import datetime
 
 import requests
 
+# Nur die Adresse der Demokonten. Die des echten Kontos steht seit 22.12.2026 nicht mehr in diesem öffentlichen Repo:
+# Kein Bot und kein Workflow kann sie mehr aus Versehen erreichen (Kritik zum Echtgeld-Konto, Punkte 1 und 6).
 BASE_URLS = {
     "demo": "https://demo-api-capital.backend-capital.com/api/v1",
-    "live": "https://api-capital.backend-capital.com/api/v1",
 }
 
 
@@ -70,14 +71,13 @@ class CapitalClient:
         identifier: str,
         password: str,
         environment: str = "demo",
-        allow_live: bool = False,
         session: requests.Session | None = None,
         timeout: float = 20,
     ):
+        if environment == "live":
+            raise PermissionError("Live-Handel gibt es in diesem Repo nicht, nur Demokonten.")
         if environment not in BASE_URLS:
             raise ValueError(f"Unbekannte Umgebung {environment}")
-        if environment == "live" and not allow_live:
-            raise PermissionError("Live-Handel ist gesperrt. Erst nach bestandener Demo und mit Kirons Bestätigung.")
         self.environment = environment
         self.base_url = BASE_URLS[environment]
         self.session = session or requests.Session()

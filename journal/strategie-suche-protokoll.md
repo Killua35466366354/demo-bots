@@ -362,3 +362,4 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-22 11:17 UTC: VORAB_schatten_quelle sha256 11c892864c4f5430dfa77e24f90aead1f4269da0111b313162bc60b89ccdcfa9
 - 2026-12-22 13:33 UTC: VORAB_kombinierer_margin_stop sha256 69a3c89d2b0217cfeb8aac20c9957220526d7d8b8d41543dc5db4258a74a5e58
 - 2026-12-22 17:20 UTC: VORAB_kaufmethoden sha256 417f0f477593c96391ba95f46aa50c2f6c38018c6a34552faa00494c8fbd1e1b
+- 2026-12-22 17:34 UTC: VORAB_us_termine sha256 b73377db44657a0789b67e4e576dfb36c2a520c7639cfc0f1fda2692dc423c50

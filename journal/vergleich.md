@@ -10,13 +10,14 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 4 | Trend-Rücksetzer US500 | behalten | 1 | +0,13 | – | +0,54 | 1,8 Trades, +0,40 R | 1 von 100 Demo-Trades, 48 von 61 Tagen |
 | 5 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 1,4 Trades, +0,16 R | 0 von 100 Demo-Trades, 48 von 61 Tagen |
 | 6 | London GBP/USD | labor | 0 | +0,00 | – | +0,00 | 3,7 Trades, +0,41 R | 0 von 100 Demo-Trades, 47 von 61 Tagen |
-| 7 | Trend-Rücksetzer Dow | labor | 2 | -1,00 | 0,00 | -2,11 | 1,6 Trades, +0,13 R | 2 von 100 Demo-Trades, 47 von 61 Tagen |
-| 8 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
-| 9 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
-| 10 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
-| 11 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
-| 12 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
-| 13 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
+| 7 | Gold 4-Std.-Ausbruch, vier Startzeiten | zwilling | 0 | +0,00 | – | +0,00 | – | Zwilling: 0 von 40 Trades |
+| 8 | Trend-Rücksetzer Dow | labor | 2 | -1,00 | 0,00 | -2,11 | 1,6 Trades, +0,13 R | 2 von 100 Demo-Trades, 47 von 61 Tagen |
+| 9 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
+| 10 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
+| 11 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
+| 12 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
+| 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
+| 14 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
 
 **Kombi (6 Kern-Strategien auf einem Konto):** 13 Trades, -10,81 R, Gewinnfaktor 0,03, Soll bisher 4,8 Trades und +0,72 R. Aufstieg: 13 von 100 Demo-Trades, 48 von 61 Tagen.
 

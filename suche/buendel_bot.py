@@ -482,7 +482,7 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", dealId=k["dealId"], warum=warum, fehler=str(err)[:200])
             return
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            belegt_pruefung.merken(k, warum, None)
+            # nichts merken: Die Kopie liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=k["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return
         try:
@@ -547,6 +547,9 @@ class Lauf:
                 self.schliesse(k, "Quelle beim Broker zu")
                 continue
             p = (quell_pos.get(qd) or {}).get("position") or {}
+            if p and qd in offen_quelle:                    # die Quelle läuft weiter, ein alter Versuch zählt nicht mehr
+                k.pop("schliessen_versucht", None)
+                k.pop("schliessen_kurs", None)
             stop, ziel = _num(p.get("stopLevel")), _num(p.get("profitLevel"))
             if p and (stop != _num(k.get("stop_quelle")) or ziel != _num(k.get("ziel_quelle"))):
                 self.angleichen(k, stop, ziel)

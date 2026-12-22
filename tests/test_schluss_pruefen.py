@@ -4,7 +4,7 @@ Alle Kontonummern sind erfunden."""
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -114,8 +114,20 @@ def test_gleicher_kurs_wird_nur_abgehakt(tmp_path):
     [zeile(1557.0, "2026-12-19T22:17:05", status="REJECTED")]])
 def test_ohne_eindeutigen_schluss_bleibt_der_kurs(tmp_path, zeilen):
     lege(tmp_path, "krypto-bollinger", ETHER)
-    sp.pruefe(Client({"D-ETH": zeilen}), {"krypto-bollinger": "1"}, tmp_path, JETZT)
+    sp.pruefe(Client({"D-ETH": zeilen}), {"krypto-bollinger": "1"}, tmp_path, JETZT)              # nach knapp 2 Stunden
+    assert lies(tmp_path, "krypto-bollinger") == [ETHER]                                          # bleibt offen
+    sp.pruefe(Client({"D-ETH": zeilen}), {"krypto-bollinger": "1"}, tmp_path, JETZT + timedelta(hours=23))
     assert lies(tmp_path, "krypto-bollinger") == [{**ETHER, "exit_geprueft": False}]
+
+
+def test_ein_schluss_der_spaet_in_der_aktivitaet_steht_wird_noch_berichtigt(tmp_path):
+    lege(tmp_path, "krypto-bollinger", ETHER)
+    erg = sp.pruefe(Client({}), {"krypto-bollinger": "1"}, tmp_path, JETZT)
+    assert erg[0]["ergebnis"] == "Schluss noch nicht in der Kontoaktivität"
+    c = Client({"D-ETH": [zeile(1557.31, "2026-12-19T22:17:05")]})
+    sp.pruefe(c, {"krypto-bollinger": "1"}, tmp_path, JETZT + timedelta(hours=3))
+    t, = lies(tmp_path, "krypto-bollinger")
+    assert t["exit"] == 1557.31 and t["exit_geprueft"] is True
 
 
 def test_ein_lesefehler_aendert_nichts_und_der_naechste_lauf_versucht_es_wieder(tmp_path):

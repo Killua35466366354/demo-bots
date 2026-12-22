@@ -311,6 +311,17 @@ def test_ein_eigener_schluss_ohne_beleg_ist_kein_ausstieg_von_hand(monkeypatch):
         assert (t["quelle"], t["exit"]) == soll and t.get("exit_geschaetzt") is geschaetzt
 
 
+def test_ein_abgelehnter_schluss_wird_nicht_gemerkt(monkeypatch):
+    br = Broker(_markt_us100())
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    st = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].st
+    monkeypatch.setattr(br, "close_position", lambda deal_id: {"dealStatus": "REJECTED", "reason": "MARKET_CLOSED"})
+    br.now = pd.Timestamp("2026-11-10 21:03")
+    l = sb.run(br, {"scalp-us100": st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert [e["event"] for e in l.log] == ["schließen abgelehnt"] and not l.fertige
+    assert l.st["offen"]["dealId"] == "D1" and "schliessen_versucht" not in l.st["offen"]
+
+
 def test_lauf_filter_verhindert_den_trade():
     df = _markt_us100(richtung=-1)                         # rote Kerze: Short
     df.loc[df.index < pd.Timestamp("2026-11-10"), ["open", "high", "low", "close"]] -= 2000   # alle Opens weit unter dem Kurs

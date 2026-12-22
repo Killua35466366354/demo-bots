@@ -10,9 +10,10 @@ suche/schluss.py fängt grobe Fälle beim Schließen ab. Direkt danach ist die K
 kommt der sichere Kurs erst ein paar Minuten später.
 
 Was es ändert: nur die Zeilen in journal/<bot>/trades.jsonl. Der alte Kurs bleibt als `exit_confirm` in der Zeile stehen,
-`exit_geprueft` sagt, dass nachgesehen wurde (false: der Broker zeigt den Schluss nicht). Jede Berichtigung steht im Log
-des Bots. Die Zustände der Bots (Summe R für die Pause, Kontostand der Bündel) rechnet es nicht um. Es sendet keine Order
-und liest beim Broker nur. Gibt es nichts nachzuprüfen, meldet es sich gar nicht erst an.
+`exit_geprueft` sagt, dass nachgesehen wurde (false: der Broker zeigt den Schluss auch nach 24 Stunden nicht, bis dahin
+sieht jeder Lauf wieder nach). Jede Berichtigung steht im Log des Bots. Die Zustände der Bots (Summe R für die Pause,
+Kontostand der Bündel) rechnet es nicht um. Es sendet keine Order und liest beim Broker nur. Gibt es nichts nachzuprüfen,
+meldet es sich gar nicht erst an.
 
     python -m suche.schluss_pruefen                # nachprüfen und schreiben
     python -m suche.schluss_pruefen --nur-zeigen   # nur zeigen, was offen ist, ohne Anmeldung
@@ -37,10 +38,13 @@ EINZELN = ("krypto-bollinger", "krypto-ausbruch4h", "welt-ausbruch4h", "modell-i
 KOPIEN = ("buendel9", "gold-buendel", "v1-wachsend")       # Stop-Abstand ist Einstieg minus `stop_start`
 # Nur Bots aus demselben Workflow (demo-bots.yml). Die Dateien der Pine-Bots, Scalper, Gold-Staffel und Gold-Zonen schreibt
 # der 5-Minuten-Lauf. Änderte dieser Schritt dort eine Zeile, während der andere Lauf eine anhängt, ließe sich das Journal
-# des ganzen Laufs nicht mehr sichern. Der Zwilling gold-ausbruch4h-vier bucht Runden aus mehreren Stücken und fehlt noch.
+# des ganzen Laufs nicht mehr sichern. Aus demo-bots.yml fehlen noch der Zwilling gold-ausbruch4h-vier (Runden aus mehreren
+# Stücken), die Groß-Box (Teile) und die Bots mit anderen Feldnamen: Rücksetzer (R5 und US500), London, Vortag, Noise und
+# Short nach Spätmeldung. Für sie gilt bis dahin nur die Grenze von einem Viertel Stop-Abstand in suche/schluss.py.
 BOTS = EINZELN + KOPIEN
 VOM_BROKER = ("stop", "ziel", "einstand")                  # diese Kurse kommen schon aus der Kontoaktivität
 WARTEN = pd.Timedelta(minutes=10)      # so lange nach dem Schluss sieht es frühestens nach
+AUFGEBEN = pd.Timedelta(hours=24)      # so lange sucht es jeden Lauf wieder, wenn der Broker den Schluss noch nicht zeigt
 FRIST = pd.Timedelta(days=30)          # ältere Trades bleiben, wie sie sind (wie beim Gold-Bot)
 VOR, NACH = pd.Timedelta(minutes=2), pd.Timedelta(minutes=15)      # Fenster um den Lauf, der geschlossen hat
 HOECHSTENS = 40                        # Abfragen je Lauf, der Rest kommt im nächsten
@@ -149,6 +153,9 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
             wer = {"bot": bot, "trade": t.get("id"), "zu": t["closed_utc"]}
             try:
                 kurs, quelle = schlusskurs(client, t, ts)
+                if kurs is None and ts - _zeit(t["closed_utc"]) < AUFGEBEN:
+                    ergebnis.append({**wer, "ergebnis": "Schluss noch nicht in der Kontoaktivität"})
+                    continue
                 if kurs is None:
                     neu = {**t, "exit_geprueft": False}
                     ergebnis.append({**wer, "ergebnis": "Schluss beim Broker nicht gefunden"})

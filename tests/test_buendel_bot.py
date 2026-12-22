@@ -401,6 +401,39 @@ def test_ein_eigener_schluss_ohne_beleg_ist_kein_ausstieg_von_hand(tmp_path, akt
     assert t["exit"] == exit_ and st3["kopien"] == {} and st3["trades"] == 1
 
 
+def test_laeuft_die_quelle_weiter_zaehlt_ein_alter_versuch_nicht_mehr(tmp_path):
+    """Am 27.11.2026 buchte der Index-Bot seinen Trade und nahm ihn wieder auf, weil die Position noch lag. Schließt danach
+    jemand die Kopie von Hand, ist das kein Schluss des Bots."""
+    b = Broker()
+    b.quelle("S1")
+    st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    datei = tmp_path / "scalp-de40/state.json"
+    offen = datei.read_text(encoding="utf-8")
+    datei.write_text(json.dumps({"offen": None}), encoding="utf-8")
+    b.close_position = lambda deal_id: {"dealStatus": "ACCEPTED", "level": 0.24}                  # liegt weiter offen
+    st, _, _ = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=15))
+    assert st["kopien"]["S1"]["schliessen_versucht"] == "Quelle zu"
+    datei.write_text(offen, encoding="utf-8")
+    st, _, _ = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=30))
+    assert "schliessen_versucht" not in st["kopien"]["S1"] and "schliessen_kurs" not in st["kopien"]["S1"]
+    del b.pos[BUENDEL]["K1"]
+    b.acts["K1"] = [{"dateUTC": (JETZT + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"), "source": "USER",
+                     "type": "POSITION", "status": "ACCEPTED", "details": {"level": 20030.0, "actions": []}}]
+    _, _, (t,) = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=45))
+    assert t["grund"] == "USER" and t["exit"] == 20030.0
+
+
+def test_ein_abgelehnter_schluss_wird_nicht_gemerkt(tmp_path):
+    b = Broker()
+    b.quelle("S1")
+    st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    (tmp_path / "scalp-de40/state.json").write_text(json.dumps({"offen": None}), encoding="utf-8")
+    b.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "MARKET_CLOSED"}
+    st, log, fertig = lauf(b, tmp_path, st, now=JETZT + timedelta(minutes=15))
+    assert not fertig and [e for e in log if e["event"] == "schließen abgelehnt"]
+    assert "schliessen_versucht" not in st["kopien"]["S1"]
+
+
 def test_quelle_beim_broker_zu_schliesst_die_kopie(tmp_path):
     b = Broker()
     b.quelle("S1")

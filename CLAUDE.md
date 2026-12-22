@@ -1,7 +1,7 @@
 # CLAUDE.md für das Repo demo-bots
 
 Dieses Repo ist Kirons öffentliches Testlabor. Alle Bots handeln nur auf Demokonten von Capital.com, also mit Spielgeld.
-Das private Repo `portfolio-manager` enthält das echte Depot, das Cockpit und die ältere Forschung. Wer hier arbeitet,
+Das private Repo `portfolio-manager` enthält das echte Depot und die ältere Forschung. Wer hier arbeitet,
 liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.11.2026.
 
 ## Feste Regeln
@@ -36,6 +36,10 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`). Seit dem 22.12.2026 zieht `suche/vergleich.py`
    bei Bots, die ihr R ohne die Gebühr über Nacht buchen, diese Gebühr ab (`suche/VORAB_aufstieg_nachtgebuehr.yaml`). Ein neuer
    Bot bucht sie selbst (Feld `gebuehr_r`) oder kommt dort in eine neue Regeldatei.
+   Vor jeder reif-Karte kommen seit dem 22.12.2026 noch zwei Prüfungen aus dem privaten Repo: das Spiegel-Tor (die
+   Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
+   `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen
+   gelten, bei zwei Zahlen für dasselbe die strengere.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
@@ -69,7 +73,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, Gold-Staffel, Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -78,7 +82,14 @@ nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Lä
 in 24 Stunden (seit 17.12.2026, ein Schritt scheiterte jeden dritten Lauf und blieb unbemerkt).
 
 Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` (Lebenszeichen), `siegel`,
-`bot-schritte`. Zeitplan und Wartezeit richtet `ops/lebenszeichen.py` im privaten Repo ein.
+`bot-schritte`, `abgleich`, `bot-stumm` (ein Bot läuft grün, kann aber nicht handeln, Wortlaute und Fristen in `STUMM` in
+`suche/wache.py`, ein neuer Bot schreibt seinen Grund mit einem dieser Wortlaute in `status`). Zeitplan und Wartezeit
+richtet `ops/lebenszeichen.py` im privaten Repo ein.
+
+**Abgleich** (`suche/abgleich.py`): vergleicht jede Stunde alle Demokonten mit dem Buch der Bots und meldet, was zwei
+Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. In der ersten Woche schreibt
+er nur mit. Ein neuer Bot schreibt seine offenen Positionen in `journal/<bot>/state.json` so, dass `offene()` sie findet
+(`trade`, `open`, `offen`, `kopien` oder `paare`), sonst gelten sie dort als vergessen.
 
 ## Bots und Konten
 
@@ -164,7 +175,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   einem `journal/konten.json` laufen lassen, in dem die Bots der Prüfung abgelöst sind.
 - PR als Entwurf, bis der letzte Push drin ist. Möglichst ein gebündelter PR.
 - Kiron merged erst, wenn der grüne Haken da ist. Zeigt GitHub "Resolve conflicts", wartet er und schreibt dem Thread.
-- Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid, UTC).
+- Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid). Die Spalte
+  `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
+  Vor dem Rechnen `strategie-suche/daten/LIESMICH_zeit.md` lesen und umrechnen.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort
   nachsehen, dann eine Idee neu testen. Die Trendfolge über viele Märkte ist zweimal durchgefallen (Runde 5 und
   `suche/ergebnis_nachpruefung_runde5.md`), Zonen und News auf Gold einmal (`suche/ergebnis_gold_zonen.md`), die

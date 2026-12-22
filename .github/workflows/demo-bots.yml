@@ -50,6 +50,10 @@ jobs:
     # ein Sicherheitsrisiko.
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      # Hier legt der Client ab, welche Positionen er auf welchem Konto gelesen hat (gold/bot/capital.py). Der Abgleich
+      # nimmt sie, statt noch einmal zu fragen (suche/abgleich.py). Außerhalb des Repos, mit dem Rechner ist es weg.
+      POSITIONEN_ORDNER: /tmp/positionen
     steps:
       # Mit dem Namen des Zweigs statt des festen Stands beim Anstoßen: Wartete der Lauf hinter dem Gold-Bot, holt er
       # so trotzdem den neuesten Stand der Demo-Bots.
@@ -631,7 +635,9 @@ jobs:
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
       # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
       # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den neunzehn Testgruppen.
-      - name: Schlusskurse nachprüfen (nur lesen)
+      # Einmal in der Stunde vergleicht er mit derselben Anmeldung, was auf den Demokonten liegt, mit dem Buch der Bots
+      # (suche/abgleich.py, journal/abgleich/). Auch das liest nur. Den Alarm schickt die Wache am Ende des Laufs.
+      - name: Schlusskurse nachprüfen und Konten abgleichen (nur lesen)
         id: schlusskurse
         if: ${{ !cancelled() && inputs.dry_run != true }}
         continue-on-error: true
@@ -642,7 +648,7 @@ jobs:
           TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
         run: |
           if [ "$TESTS_OK" != "true" ]; then
-            python -m pytest -q tests/test_schluss_pruefen.py
+            python -m pytest -q tests/test_schluss_pruefen.py tests/test_abgleich.py
           fi
           python -m suche.schluss_pruefen
 
@@ -722,7 +728,8 @@ jobs:
       # Wache (Projekt-Prüfung 11.11.2026, suche/wache.py): prüft alle Siegel der Regeldateien und zählt, welcher
       # Bot-Schritt in Folge gescheitert ist. Die Bot-Schritte laufen mit continue-on-error, ein Fehler dort ließ den
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
-      # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Liest nur, ändert
+      # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Ebenso, wenn ein Bot
+      # grün läuft und laut seinem Status nicht handeln kann (Check "bot-stumm", seit 22.12.2026). Liest nur, ändert
       # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den neunzehn
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)

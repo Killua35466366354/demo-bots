@@ -507,6 +507,8 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
             belegt_pruefung.merken(op, grund, kurs)
             log.append({**ev, "event": "Schluss nicht belegt", "warum": grund, **offen})
             return 0.0
+        if offen:
+            log.append({**ev, "event": belegt_pruefung.ANDERER_KURS, "warum": grund, **offen})
         tr = trade_record(bot, op, level, nowts, grund, swap, False, q)
         new_trades.append(tr)
         sb["open"] = None

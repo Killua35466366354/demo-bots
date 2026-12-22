@@ -197,6 +197,8 @@ class Lauf:
             belegt_pruefung.merken(tr, quelle, kurs)
             self.ev("Schluss nicht belegt", dealId=tr["dealId"], quelle=quelle, **offen)
             return False
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, dealId=tr["dealId"], quelle=quelle, **offen)
         self.buche(tr, level, quelle, q)
         return True
 

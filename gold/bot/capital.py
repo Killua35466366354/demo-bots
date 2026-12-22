@@ -17,7 +17,9 @@ Doku: https://open-api.capital.com/
 
 from __future__ import annotations
 
+import json
 import random
+import re
 import time
 from datetime import datetime
 
@@ -38,12 +40,27 @@ BESTAETIGUNG_WARTEN = (0.5, 1.0, 2.0, 3.0)
 ANMELDUNG_WARTEN = (1.5, 3.0, 6.0)
 
 
+# Was bei einer Ablehnung ohne Grund ins Log kommt (mit_grund)
+ABLEHNUNG_FELDER = ("status", "dealStatus", "rejectReason", "errorCode", "epic", "size", "level")
+
+
 class CapitalError(RuntimeError):
     pass
 
 
 class CapitalRateLimit(CapitalError):
     """429 von Capital.com. Der Text bleibt "Rate-Limit erreicht für <Pfad>", Aufrufer prüfen ihn."""
+
+
+def mit_grund(conf: dict) -> dict:
+    """Die Bestätigung einer Order. Eine Ablehnung ohne "reason" bekommt dort als Text, was der Broker sonst sagt. Alle Bots
+    schreiben "reason" ins Log: Am 21.12.2026 lehnte Capital.com zwei DAX-Orders ab (modell-indizes, scalp-de40), und im
+    Log stand nur null. Repo und Logs sind öffentlich, darum nur feste Felder und keine langen Nummern."""
+    if not isinstance(conf, dict) or str(conf.get("dealStatus") or "").upper() != "REJECTED" or conf.get("reason"):
+        return conf
+    sagt = {k: conf[k] for k in ABLEHNUNG_FELDER if conf.get(k) is not None}
+    text = re.sub(r"\d{6,}", "***", json.dumps(sagt, ensure_ascii=False, default=str))
+    return {**conf, "reason": f"ohne Grund: {text}"[:300]}
 
 
 class CapitalClient:
@@ -145,10 +162,11 @@ class CapitalClient:
         und antwortet 404 "error.not-found.dealReference", obwohl die Order ausgeführt ist. Vom 13. bis 18.11.2026
         geschah das fünfmal (Groß-Box, Pine K5, Pine TP3): Der Bot buchte "Order fehlgeschlagen", die Position lag
         ohne ihn beim Broker. Darum liest es bei genau diesem Fehler bis zu viermal nach (zusammen höchstens 6,5 s).
-        Die Order selbst wird nie wiederholt."""
+        Die Order selbst wird nie wiederholt.
+        Lehnt der Broker ab und nennt keinen Grund im Feld "reason", steht dort die übrige Antwort (mit_grund)."""
         for warten in (*BESTAETIGUNG_WARTEN, None):
             try:
-                return self._get(f"/confirms/{deal_reference}")
+                return mit_grund(self._get(f"/confirms/{deal_reference}"))
             except CapitalError as err:
                 if warten is None or "error.not-found.dealReference" not in str(err):
                     raise

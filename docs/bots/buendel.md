@@ -47,3 +47,8 @@
   auch die noch offenen. Seitdem sucht er eine fehlende Kopie erst nach Markt, Richtung, Größe und Eröffnungszeit
   (`passende_position`). Eine als geschätzt gebuchte Kopie, die noch offen liegt, führt er wieder. Ihre falsche Buchung
   steht danach in `journal/buendel9/storniert.jsonl`. Im ersten Lauf danach (26.11.2026 10:03 UTC) waren es 4 Kopien.
+- Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) berichtigt einen falsch bestätigten Schlusskurs in
+  `trades.jsonl`. Die Summen im Zustand (`summe_eur`, `summe_r`) rechnet er nicht um. Daran hängen die Bremse und der
+  Einsatz von `v1-wachsend`, der Unterschied ist je Trade kleiner als ein Stop. Schließt ein Kopierer selbst und fehlt der
+  Beleg, bucht er im nächsten Lauf weiter seinen eigenen Grund ("Quelle zu") und nicht USER, sonst zählte der Aufstieg
+  den Trade als Ausstieg von Hand.

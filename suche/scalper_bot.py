@@ -277,6 +277,10 @@ class Lauf:
             return
         level, quelle = broker_exit(self.client, {"dealId": tr["dealId"], "opened_utc": tr["opened_utc"]},
                                     self.now.to_pydatetime())
+        if tr.get("schliessen_versucht"):   # der Bot hatte schon geschlossen, nur ohne Beleg: kein Ausstieg von Hand
+            level, quelle, geschaetzt = belegt_pruefung.nach_versuch(tr, level, quelle)
+            if geschaetzt:
+                tr["exit_geschaetzt"] = True
         self.buche(tr, level, quelle or "Broker", q)
 
     def zeit_aus(self, q) -> None:
@@ -286,19 +290,24 @@ class Lauf:
         if not self.send:
             self.ev("würde schließen (Zeit)", dealId=tr["dealId"])
             return
+        kurs = q.bid if tr["richtung"] > 0 else q.offer
         try:
             conf = self.client.close_position(tr["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder
+            belegt_pruefung.merken(tr, "Zeit", kurs)
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], fehler=str(err)[:200])
             return
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+            belegt_pruefung.merken(tr, "Zeit", kurs)
             self.ev("schließen abgelehnt", dealId=tr["dealId"], grund=(conf or {}).get("reason"))
             return
-        level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"],
-                                              q.bid if tr["richtung"] > 0 else q.offer, tr.get("dist"))
+        level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, tr.get("dist"))
         if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(tr, "Zeit", kurs)
             self.ev("Schluss nicht belegt", dealId=tr["dealId"], **offen)
             return
+        if offen:
+            self.ev(belegt_pruefung.ANDERER_KURS, dealId=tr["dealId"], **offen)
         self.buche(tr, level, "Zeit", q)
 
     def opens(self, tag: pd.Timestamp) -> dict:

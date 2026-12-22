@@ -398,6 +398,8 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
                 level, offen = (belegt_pruefung.belegt(client, res, op["dealId"], kurs, op.get("stop_dist"))
                                 if res.get("dealStatus") == "ACCEPTED" else (None, None))
                 if level is not None:
+                    if offen:
+                        log.append({"time": stamp, "event": belegt_pruefung.ANDERER_KURS, "warum": grund, **offen})
                     tr = buche(op, level, nowts, grund, q.eur_rate, bot)
                     neu.append(tr)
                     deals.pop(str(op.get("dealId")), None)

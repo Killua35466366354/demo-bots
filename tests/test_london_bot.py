@@ -11,7 +11,7 @@ def tag_bars(datum: str, bis_london: str, ausbruch: dict | None = None, tz: str 
     start = pd.Timestamp(f"{datum} 00:00", tz=tz)
     ende = pd.Timestamp(f"{datum} {bis_london}", tz=tz)
     idx = pd.date_range(start, ende, freq="15min", inclusive="left")
-    df = pd.DataFrame({"open": 1.1, "high": 1.1005, "low": 1.0995, "close": 1.1}, index=idx)
+    df = pd.DataFrame({"open": 1.1, "high": 1.1002, "low": 1.0995, "close": 1.1}, index=idx)
     df.iloc[3, df.columns.get_loc("high")] = 1.1010           # Bereichshoch
     df.iloc[5, df.columns.get_loc("low")] = 1.0990            # Bereichstief
     for hhmm, (h, l) in (ausbruch or {}).items():
@@ -182,7 +182,7 @@ def test_run_takes_new_account_opens_and_returns_to_main():
     c.bars = tag_bars("2026-11-04", "17:00", {"10:00": (1.1020, 1.1000)})
     st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "13:00").to_pydatetime())
     assert len(c.orders) == 1 and not neu
-    c.schluss = 1.1005
+    c.schluss = 1.1002
     st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "16:45").to_pydatetime())
     assert c.closed == [(NEU, "D1")] and st["open"] is None
     assert neu[0]["reason"] == "17 Uhr London" and neu[0]["pct"] > 0 and c.account_id == HAUPT

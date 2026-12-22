@@ -26,7 +26,27 @@ def test_belegt_nur_wenn_die_position_weg_ist_und_der_kurs_passt():
     assert level is None and info["noch_offen"] is True
     level, info = schluss.belegt(Konto(), {"level": 0.24}, "D1", 7296.0, 367.3)                       # 27.11.2026
     assert level is None and info == {"kurs_bestaetigt": 0.24, "kurs_lauf": 7296.0, "noch_offen": False}
-    assert schluss.belegt(Konto(["D2"]), {"level": 7000.0}, "D1", 7296.0, 367.3) == (7000.0, {})     # 296 < 367
+    assert schluss.belegt(Konto(["D2"]), {"level": 7210.0}, "D1", 7296.0, 367.3) == (7210.0, {})     # 86 < 92
+
+
+@pytest.mark.parametrize("bestaetigt, kurs, abstand", [
+    (1525.74, 1557.0, 31.737166),          # 19.12.2026 Ether: bestätigt wurde der Einstiegskurs
+    (58993.6, 59891.0, 2842.8),            # 08.12.2026 Nikkei: die Quelle bekam 59.890,3, der Zwilling 59.902,8
+    (7000.0, 7296.0, 367.3)])              # vor dem 22.12.2026 noch gebucht, weil näher als ein Stop-Abstand
+def test_ein_falsch_bestaetigter_kurs_wird_nicht_gebucht(bestaetigt, kurs, abstand):
+    angaben = {"kurs_bestaetigt": bestaetigt, "kurs_lauf": kurs, "noch_offen": False}
+    assert schluss.belegt(Konto(["D2"]), {"level": bestaetigt}, "D1", kurs, abstand) == (kurs, angaben)
+    assert schluss.belegt(Konto(["D1"]), {"level": bestaetigt}, "D1", kurs, abstand)[0] is None        # liegt noch da
+    assert schluss.belegt(Konto(fehler=True), {"level": bestaetigt}, "D1", kurs, abstand)[0] is None   # Liste fehlt
+    assert schluss.belegt(Konto(), {"level": 2 * kurs - bestaetigt}, "D1", kurs, abstand)[0] == kurs   # andere Seite
+
+
+def test_die_grenze_ist_ein_viertel_stop_abstand():
+    assert schluss.belegt(Konto(), {"level": 102.5}, "D1", 100.0, 10.0) == (102.5, {})
+    assert schluss.belegt(Konto(), {"level": 102.6}, "D1", 100.0, 10.0)[0] == 100.0
+    assert schluss.belegt(Konto(), {"level": 110.0}, "D1", 100.0, 10.0)[0] == 100.0
+    assert schluss.belegt(Konto(), {"level": 110.1}, "D1", 100.0, 10.0)[0] is None                     # wie bisher
+    assert schluss.belegt(Konto(), {"level": 102.6}, "D1", 100.0, -10.0)[0] == 100.0
 
 
 def test_ohne_liste_der_positionen_zaehlt_der_kurs():

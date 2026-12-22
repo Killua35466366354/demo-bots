@@ -13,7 +13,12 @@ import pytest
 from gold import ausbruch4h_bot as ab
 from suche import gold_ausbruch4h_gegenprobe as gp
 from suche import gold_matrix as gm
+from suche import mitnutzer
 from suche.demo_bots import Quote
+
+# Alle Bots laden, bevor _welt_regeln unten die Konten-Datei ersetzt. Einige lesen ihre Kontonummer beim Laden und behielten
+# sonst für alle weiteren Tests im selben Lauf ein leeres Konto.
+mitnutzer.bots()
 
 ROOT = Path(__file__).resolve().parents[1]
 HAUPT = "111111113150"

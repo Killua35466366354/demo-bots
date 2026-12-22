@@ -10,8 +10,8 @@ suche/VORAB_grosse_runde.yaml, unverändert. Sie hat den Test NICHT bestanden, s
 Hälften über 1, besser als 97,5 % der Zufallsläufe, aber nur 1,89 Standardabweichungen über dem Zufall (nötig 3) und
 ohne Holm. Vor 2024 verlor dieselbe Rechnung (Gewinnfaktor 0,94). Das Schatten-Labor zählt dieselbe Fassung ohne
 Order unverändert weiter (suche/VORAB_schatten.yaml). Regeln des Bots und Urteil stehen in
-suche/VORAB_modell_indizes_bot.yaml, Prüfsumme im Protokoll vor dem ersten Trade. Ohne passende Prüfsumme öffnet der
-Bot nichts.
+suche/VORAB_modell_indizes_2027.yaml (setzt suche/VORAB_modell_indizes_bot.yaml vom 20.11.2026 fort, dieselbe Regel mit
+Zahlen für 2027). Ohne passende Prüfsumme im Protokoll öffnet der Bot nichts.
 
 Regel (gemeinsames Modell für US500, US100, DAX, FTSE 100 und Nikkei 225):
 - Ein Vorhersage-Modell (logistische Regression mit Strafe gegen Überanpassung) schätzt zu jedem Handelstag die
@@ -26,8 +26,9 @@ Regel (gemeinsames Modell für US500, US100, DAX, FTSE 100 und Nikkei 225):
 Live-Ausführung:
 - Das Modell lernt im Test zu jedem Kalenderjahr neu, nur mit den Jahren davor. Live fehlen dem Bot die Kurse von
   HistData, darum nimmt er für jedes Jahr genau die Zahlen, die der Test in diesem Jahr benutzt
-  (suche/modell_indizes_gewichte.json, gebaut von suche/modell_indizes_gegenprobe.py, Prüfsumme in der Regeldatei).
-  Für 2027 gibt es noch keine Gewichte, dann öffnet der Bot nichts, bis eine neue Datei per PR kommt.
+  (suche/modell_indizes_gewichte_2027.json, gebaut von suche/modell_indizes_2027.py, Prüfsumme in der Regeldatei). Für
+  2027 lernte es aus 2015 bis 30.10.2026 (Kirons Wahl vom 22.12.2026 "Ja, mit Kursen bis Oktober"). Für 2028 gibt es noch
+  keine Gewichte, dann öffnet der Bot nichts, bis eine neue Datei per PR kommt.
 - Merkmale, Stop und Ausstiegszeit rechnet die Funktion des Tests (suche/grosse_runde.merkmale und _tagestrades) auf
   Stundenkerzen von Capital.com (420 Tage), jede als zwölf gleiche 5-Minuten-Zeilen, dahinter eine Zeile zur Minute
   des Einstiegs mit dem aktuellen Bid.
@@ -75,7 +76,7 @@ NAME = "Vorhersage-Modell Indizes (US500, US100, DAX, FTSE, Nikkei)"
 KONTO_NAME = "Account 6"              # geteilt mit gold-grossbox (Gold) und r6-london-gbpusd (GBP/USD)
 HAUPT_ENDUNG = sb.HAUPT_ENDUNG        # Hauptkonto des Gold-Bots, hier nie handeln
 FASSUNG = "modell_indizes"
-JAHRE = [2024, 2025, 2026]            # Jahre mit Gewichten (2024 und 2025 nur für die Gegenprobe)
+JAHRE = [2024, 2025, 2026, 2027]      # Jahre mit Gewichten (2024 und 2025 nur für die Gegenprobe)
 RISIKO_EUR = 5.0
 MAX_RISIKO_FAKTOR = 2.0               # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln
 MARGE_ANTEIL = 0.2                    # eine Order darf höchstens diesen Teil des freien Gelds als Margin brauchen
@@ -93,9 +94,9 @@ STUNDE = pd.Timedelta(hours=1)
 FUENF = np.timedelta64(5, "m")
 FMT = "%Y-%m-%dT%H:%M:%S"
 SPALTEN = ["open", "high", "low", "close"]
-VORAB = ROOT / "suche" / "VORAB_modell_indizes_bot.yaml"
-KEY = "VORAB_modell_indizes_bot sha256 "
-GEWICHTE = ROOT / "suche" / "modell_indizes_gewichte.json"
+VORAB = ROOT / "suche" / "VORAB_modell_indizes_2027.yaml"
+KEY = "VORAB_modell_indizes_2027 sha256 "
+GEWICHTE = ROOT / "suche" / "modell_indizes_gewichte_2027.json"
 JDIR = ROOT / "journal" / "modell-indizes"
 COCKPIT = ROOT / "journal" / "modell-indizes.json"
 FREMDE_DATEIEN = sb.GOLD_BOT_DATEIEN + ("konten.json", "r6-bots.json", "gold-grossbox.json", "welt-ausbruch4h.json",
@@ -111,10 +112,13 @@ TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interes
             "par-yield-curve-rates-{jahr}.csv")
 QUELLEN = {"VIXCLS": ("Cboe", "VIX"), "VXVCLS": ("Cboe", "VIX3M"), "DGS10": ("US-Finanzministerium", "10 Yr"),
            "DGS2": ("US-Finanzministerium", "2 Yr")}
-# Tage ohne Wert in der Reihe, obwohl Werktag (Börse New York und Anleihemarkt geschlossen). Nur bis Ende 2026, denn für
-# 2027 braucht der Bot ohnehin neue Gewichte und eine neue Regeldatei.
-FEIERTAGE = {"VIXCLS": ["2026-11-26", "2026-12-25"], "VXVCLS": ["2026-11-26", "2026-12-25"],
-             "DGS10": ["2026-11-26", "2026-12-25"], "DGS2": ["2026-11-26", "2026-12-25"]}
+# Tage ohne Wert in der Reihe, obwohl Werktag: Börse New York geschlossen, bei den Renditen auch Columbus und Veterans
+# Day (NYSE und SIFMA, geprüft am 22.12.2026). Nur bis Ende 2027, denn für 2028 braucht der Bot ohnehin neue Gewichte und
+# eine neue Regeldatei. Ein Tag zu viel schadet nicht: Kommt doch ein Wert, ist er neuer als erwartet und zählt als frisch.
+_BOERSE_ZU = ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
+              "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
+_ANLEIHEN_ZU = [*_BOERSE_ZU, "2027-10-11", "2027-11-11"]
+FEIERTAGE = {"VIXCLS": _BOERSE_ZU, "VXVCLS": _BOERSE_ZU, "DGS10": _ANLEIHEN_ZU, "DGS2": _ANLEIHEN_ZU}
 REGEL = ("Vorhersage-Modell auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Fassung modell_indizes): Eine logistische "
          "Regression schätzt aus Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt. Ab 54 % "
          "Kauf, bis 46 % Verkauf, Einstieg ab 18:00 New York, Stop 2 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. "
@@ -303,6 +307,8 @@ def fremd_holen(jetzt: pd.Timestamp, get=None) -> dict[str, pd.Series]:
     teile = []
     for jahr in (jetzt.year - 1, jetzt.year):
         r = get(TREASURY.format(jahr=jahr), timeout=30)
+        if r.status_code == 404 and jahr == jetzt.year:
+            continue                      # die Datei des neuen Jahres gibt es erst ab der ersten Veröffentlichung im Januar
         r.raise_for_status()
         teile.append(pd.read_csv(io.StringIO(r.text)))
     df = pd.concat(teile, ignore_index=True)
@@ -1023,7 +1029,7 @@ def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
              for m in (st.get("maerkte") or {}).values() if m.get("trade")]
     return {"bot": BOT_ID, "name": NAME, "konto": KONTO_NAME, "stand": st.get("stand"), "start": st.get("start"),
             "pausiert": st.get("pausiert"), "status": status(st), "regel": REGEL, "backtest": TEST,
-            "vorab": "suche/VORAB_modell_indizes_bot.yaml", "vorab_ok": vorab_ok(),
+            "vorab": f"suche/{VORAB.name}", "vorab_ok": vorab_ok(),
             "maerkte": {sym: NAMEN.get(sym, sym) for sym in MAERKTE}, "offen": offen,
             "ausgelassen": {sym: m.get("ausgelassen") or {} for sym, m in (st.get("maerkte") or {}).items()},
             "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick}

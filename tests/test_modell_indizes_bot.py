@@ -83,7 +83,7 @@ class Netz:
             tage = [t for t in a.index.union(b.index) if t.year == jahr][::-1]       # neueste zuerst wie die echte Datei
             zeilen = ['Date,"1 Mo","2 Yr","10 Yr","30 Yr"'] + [
                 f"{t:%m/%d/%Y},4.00,{b.get(t, np.nan):.2f},{a.get(t, np.nan):.2f},4.50" for t in tage]
-        return SimpleNamespace(text="\n".join(zeilen) + "\n", raise_for_status=lambda: None)
+        return SimpleNamespace(text="\n".join(zeilen) + "\n", status_code=200, raise_for_status=lambda: None)
 
 
 @pytest.fixture(autouse=True)
@@ -187,17 +187,34 @@ def test_fassung_kommt_aus_der_versiegelten_runde(w):
 
 
 def test_gewichte_datei():
-    """Die echte Datei: drei Jahre, jedes nur aus den Jahren davor gelernt, geprüft gegen den Test."""
+    """Die echte Datei: vier Jahre, jedes nur aus den Jahren davor gelernt. 2024 bis 2026 geprüft gegen den Test, für 2027
+    gab es beim Bauen noch keine Kurse zum Vergleichen."""
     g = json.loads(mb.GEWICHTE.read_text(encoding="utf-8"))
     cfg = mb.lade_cfg(pruefen=True)
     assert g["fassung"] == mb.FASSUNG and g["maerkte"] == mb.gruppe(cfg) and g["merkmale"] == mb.merkmal_namen(cfg)
-    assert sorted(g["jahre"]) == [str(j) for j in mb.JAHRE] == ["2024", "2025", "2026"]
+    assert sorted(g["jahre"]) == [str(j) for j in mb.JAHRE] == ["2024", "2025", "2026", "2027"]
     for j, par in g["jahre"].items():
         n = len(g["merkmale"])
         assert len(par["mittel"]) == len(par["streu"]) == n and len(par["gewichte"]) == n + 1
         assert max(par["lernjahre"]) == int(j) - 1 and par["lernzeilen"] >= 1500
-        assert par["pruefung"]["zeilen"] > 1000 and par["pruefung"]["groesste_abweichung"] < 1e-9
+        if j == "2027":
+            assert "pruefung" not in par and par["lernjahre"] == list(range(2015, 2027))
+        else:
+            assert par["pruefung"]["zeilen"] > 1000 and par["pruefung"]["groesste_abweichung"] < 1e-9
         assert all(np.isfinite(par["mittel"])) and all(x > 0 for x in par["streu"])
+        assert all(np.isfinite(par["gewichte"]))
+
+
+def test_zahlen_bis_2026_bleiben_gleich():
+    """Die neue Datei ändert nichts an 2024 bis 2026. Die alte Datei liegt unverändert daneben, mit ihrer Prüfsumme."""
+    from suche import modell_indizes_2027 as m27
+    neu, alt = json.loads(mb.GEWICHTE.read_text(encoding="utf-8")), m27.alte_zahlen()
+    assert mb.GEWICHTE == m27.NEU != m27.ALT and mb.VORAB == m27.VORAB and mb.KEY == m27.KEY
+    m27.gleich_wie_alt(neu, alt)
+    assert sorted(alt["jahre"]) == ["2024", "2025", "2026"]
+    neu["jahre"]["2025"]["gewichte"][3] += 1e-12
+    with pytest.raises(SystemExit, match="2025 weicht"):
+        m27.gleich_wie_alt(neu, alt)
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -221,9 +238,39 @@ def test_zeiten_des_tests(w, tag, ab_utc, aus_utc):
     ("DGS10", "2026-11-23", "2026-11-20"),                       # Montag: Wert vom Freitag
     ("VXVCLS", "2026-11-27", "2026-11-25"),                      # Thanksgiving ohne Wert
     ("DGS2", "2026-12-28", "2026-12-24"),                        # Weihnachten ohne Wert
+    ("VIXCLS", "2027-01-04", "2026-12-31"),                      # erster Handelstag 2027, Neujahr ohne Wert
+    ("DGS10", "2027-01-04", "2026-12-31"),
+    ("VXVCLS", "2027-03-29", "2027-03-25"),                      # Montag nach Karfreitag
+    ("DGS10", "2027-10-12", "2027-10-08"),                       # Columbus Day: Anleihen zu
+    ("VIXCLS", "2027-10-12", "2027-10-11"),                      # Columbus Day: Börse offen
+    ("DGS2", "2027-12-27", "2027-12-23"),                        # Weihnachten 2027 am Freitag davor
 ])
 def test_erwarteter_wert(name, tag, erwartet):
     assert mb.erwartet(name, pd.Timestamp(tag)) == pd.Timestamp(erwartet)
+
+
+def test_neujahr_ohne_neue_jahresdatei(w):
+    """Bis zur ersten Veröffentlichung im Januar gibt das Ministerium für das neue Jahr 404. Der Bot liest dann das
+    Vorjahr. Ein 404 für das Vorjahr oder ein anderer Fehler bleibt ein Fehler."""
+    letzte = max(t for t in w.reihen["DGS10"].index if t.year == 2025)
+    jetzt = pd.Timestamp("2026-01-04 23:01")
+
+    def netz(jahr_weg, code):
+        echt = Netz(w.reihen)
+
+        def get(url, timeout=None):
+            if f"par-yield-curve-rates-{jahr_weg}" in url:
+                def fehler():
+                    raise RuntimeError(f"{code}")
+                return SimpleNamespace(text="<html>Page not found</html>", status_code=code, raise_for_status=fehler)
+            return echt(url, timeout)
+        return get
+
+    reihen = mb.fremd_holen(jetzt, netz(2026, 404))
+    assert reihen["DGS10"].index[-1] == reihen["DGS2"].index[-1] == letzte
+    for jahr_weg, code in ((2025, 404), (2026, 403), (2026, 500)):
+        with pytest.raises(RuntimeError):
+            mb.fremd_holen(jetzt, netz(jahr_weg, code))
 
 
 def test_vix_und_renditen_wie_die_fred_dateien(w, tmp_path):
@@ -766,11 +813,11 @@ def test_mitnutzer_kennt_den_bot():
 
 def test_regeln_sind_versiegelt(monkeypatch):
     monkeypatch.undo()
-    assert mb.vorab_ok(), "suche/VORAB_modell_indizes_bot.yaml braucht seine Prüfsumme im Protokoll"
+    assert mb.vorab_ok(), "suche/VORAB_modell_indizes_2027.yaml braucht ihre Prüfsumme im Protokoll"
     vorab = mb.VORAB.read_text(encoding="utf-8")
     assert mb.KONTO not in vorab and "Account 6" in vorab
     for wort in (mb.FASSUNG, "-25 R", "Test NICHT", "Kandidat", "1,21", "0,94", "nach_trades: 40", "12:25 UTC",
-                 "VORAB_schatten", "jahr_2027"):
+                 "VORAB_schatten", "jahr_2027", "Ja, mit Kursen bis Oktober"):
         assert wort in vorab, wort
     import yaml
     r = yaml.safe_load(vorab)["modell_indizes_bot"]

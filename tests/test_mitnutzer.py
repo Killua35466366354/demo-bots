@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from gold.bot import konten
 from suche import demo_pruefung as dp
 from suche import mitnutzer as mn
@@ -86,6 +88,23 @@ def test_liste_nicht_lesbar_sperrt_jedes_freie_konto(monkeypatch):
     assert set(mit) == {"1005", "1006"} and "nicht lesbar" in mit["1005"][0]
 
 
+def _unter_pruefung(kont, *bots):
+    """Konten dieser Bots der Prüfung. Die Prüfung kann jeden davon jederzeit ablösen. Dann hat er kein Konto mehr, und das
+    muss im Stand stehen (abgeloest) oder in BEENDET. Ein Bot, der ohne Eintrag fehlt, macht den Test rot."""
+    from suche.r6_bots import BEENDET
+    zuordnung, weg = kont["zuordnung"], kont.get("abgeloest") or {}
+    ohne = [b for b in bots if b not in zuordnung and b not in weg and b not in BEENDET]
+    assert not ohne, f"ohne Konto und nicht abgelöst: {ohne}"
+    return [str(zuordnung[b]) for b in bots if b in zuordnung]
+
+
+def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
+    kont = {"zuordnung": {"a": 1001, "b": "1002"}, "abgeloest": {"c": {"an": None}}}
+    assert _unter_pruefung(kont, "a", "b", "c") == ["1001", "1002"]
+    with pytest.raises(AssertionError, match="nicht abgelöst"):
+        _unter_pruefung(kont, "a", "d")
+
+
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
@@ -131,31 +150,29 @@ def test_liste_kommt_aus_dem_code_der_bots():
     # Account 7 teilt er mit dem 4-Std.-Ausbruch DAX, FTSE, Nikkei und Noise USD/JPY, aber nie mit einem anderen Bot
     # auf US500 oder US100 (Vorhersage-Modell Account 6, VIX-Sprung Account 5, Rücksetzer auf eigenen Konten)
     assert williams_bot.KONTO == welt4h_bot.KONTO
-    zuordnung = json.loads((ROOT / "journal" / "konten.json").read_text(encoding="utf-8"))["zuordnung"]
-    assert williams_bot.KONTO not in [modell_indizes_bot.KONTO, vix_sprung_bot.KONTO, scalper_bot.KONTO,
-                                      zuordnung["us500-ruecksetzer"], zuordnung["r5-ruecksetzer-us100"],
-                                      zuordnung["r7-nasdaq-noise-long"]]
+    echt = json.loads((ROOT / "journal" / "konten.json").read_text(encoding="utf-8"))
+    zuordnung = echt["zuordnung"]
+    us = _unter_pruefung(echt, "us500-ruecksetzer", "r5-ruecksetzer-us100", "r7-nasdaq-noise-long")
+    assert williams_bot.KONTO not in [modell_indizes_bot.KONTO, vix_sprung_bot.KONTO, scalper_bot.KONTO, *us]
     k4 = alle["krypto-ausbruch4h"]
     assert k4["konto"] == krypto4h_bot.KONTO and k4["konto_name"] == "Account 5"
     # Account 5 teilt er mit pine-k5, dem Dow-Rücksetzer und dem VIX-Sprung: kein Kern-Bot und nie der Bollinger-Bot
     # auf Bitcoin und Ether (Account 3)
-    assert krypto4h_bot.KONTO == vix_sprung_bot.KONTO == zuordnung["r5-ruecksetzer-us30"] != krypto_bollinger_bot.KONTO
-    from suche.r6_bots import BEENDET
+    assert krypto4h_bot.KONTO == vix_sprung_bot.KONTO != krypto_bollinger_bot.KONTO
+    # Hält der Dow-Rücksetzer sein Konto noch, dann genau dieses. Nach einer Ablösung steht es frei
+    assert set(_unter_pruefung(echt, "r5-ruecksetzer-us30")) <= {krypto4h_bot.KONTO}
     kern = ("us500-ruecksetzer", "r5-ruecksetzer-us100", "r7-nasdaq-noise-long", "r6-vortag-eurusd", "r6-vortag-gbpusd",
             "r6-vortag-gbpjpy")
     # Ohne Konto darf nur ein beendeter Kern-Bot sein (Vortag GBP/JPY seit 22.11.2026, Vortag EUR/USD und GBP/USD seit
-    # dem 12.12.2026), jeder laufende braucht eines
-    assert all(b in zuordnung or b in BEENDET for b in kern)
-    assert krypto4h_bot.KONTO not in [zuordnung[b] for b in kern if b in zuordnung]
+    # dem 12.12.2026) oder einer, den die Prüfung abgelöst hat. Jeder laufende braucht eines
+    assert krypto4h_bot.KONTO not in _unter_pruefung(echt, *kern)
     bu = alle["buendel9"]
     # Das Bündel kopiert die Trades von 9 Bots auf "Vortag USDJPY". Das Konto teilt es mit dem ruhenden pine-hand und
     # bis zum 12.12.2026 mit Vortag GBP/USD (GBPUSD, dort kopiert es nie, seit Kirons Wort vom 12.12.2026 beendet). Hält
     # Vortag GBP/USD sein Konto noch, bis eine offene Position zu ist, dann genau dieses. Nie teilt es ein Mitglied.
     assert bu["konto"] == buendel_bot.KONTO and bu["konto_name"] == "Vortag USDJPY"
     assert str(zuordnung.get("r6-vortag-gbpusd", buendel_bot.KONTO)) == buendel_bot.KONTO
-    assert buendel_bot.KONTO not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
-                                     str(zuordnung["us500-ruecksetzer"]), str(zuordnung["r5-ruecksetzer-us100"]),
-                                     str(zuordnung["r7-nasdaq-noise-long"])]
+    assert buendel_bot.KONTO not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO, *us]
     # Das Gold-Bündel (seit 26.11.2026) teilt dasselbe Konto mit buendel9, nie mit einem Gold-Bot, den es kopiert
     gb = alle["gold-buendel"]
     assert gb["konto"] == bu["konto"] and gb["konto_name"] == "Vortag USDJPY" and gb["neu"] is True
@@ -166,8 +183,7 @@ def test_liste_kommt_aus_dem_code_der_bots():
     assert v1["konto"] == buendel_bot.V1_KONTO == krypto_bollinger_bot.KONTO and v1["konto_name"] == "Account 3"
     assert v1["neu"] is True and v1["konto"] != bu["konto"]
     assert v1["konto"] not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
-                               str(konten.load()["haupt"]), str(zuordnung["us500-ruecksetzer"]),
-                               str(zuordnung["r5-ruecksetzer-us100"]), str(zuordnung["r7-nasdaq-noise-long"])]
+                               str(konten.load()["haupt"]), *us]
     assert {b["bot"] for b in mn.bots() if b["konto"] == v1["konto"]} == {"krypto-bollinger", "v1-wachsend"}
     assert alle["gold-hand"]["neu"] is bool(hand_bot.NEUE_EINSTIEGE)
     assert {b["bot"] for b in mn.aktive()} == {k for k, b in alle.items() if b["neu"]}
@@ -193,8 +209,9 @@ def test_jeder_bot_aus_dem_5_minuten_lauf_steht_in_der_liste():
 def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel():
     kont = konten.load(ROOT / "journal")
     mit = dp.mitnutzer_konten(kont)
-    from gold import ausbruch4h_bot, zonen_bot
-    from suche import buendel_bot, krypto_bollinger_bot, welt4h_bot
+    from gold import ausbruch4h_bot, grossbox_bot, zonen_bot
+    from suche import buendel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, welt4h_bot
+    tp3 = {b["bot"]: b["konto"] for b in mn.bots()}["pine-tp3"]
     for aid in kont.get("frei") or []:
         if str(aid) == str(krypto_bollinger_bot.KONTO):
             # Account 3 ist frei, seit Vortag GBP/JPY beendet ist (Kirons Wort vom 22.11.2026). Dort handeln der
@@ -218,6 +235,17 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             # "Vortag USDJPY" ist frei, seit Vortag GBP/USD beendet ist (Kirons Wort vom 12.12.2026). Dort handeln die
             # beiden Bündel, pine-hand ruht dort.
             assert mit[str(aid)] == [buendel_bot.BOT_ID, buendel_bot.GOLD_ID, "pine-hand (ruht)"]
+        elif str(aid) == str(krypto4h_bot.KONTO):
+            # Account 5 wird frei, wenn die Prüfung den Dow-Rücksetzer ablöst. Dort handeln Pine-Gold K5, der VIX-Sprung und
+            # der 4-Std.-Ausbruch Krypto, gold-hand ruht dort.
+            assert mit[str(aid)] == ["gold-hand (ruht)", krypto4h_bot.BOT_ID, "pine-k5", "vix-sprung"]
+        elif str(aid) == str(modell_indizes_bot.KONTO):
+            # Account 6 wird frei, wenn die Prüfung den London-Bot ablöst. Dort handeln die Groß-Box und das
+            # Vorhersage-Modell Indizes.
+            assert mit[str(aid)] == [grossbox_bot.BOT_ID, modell_indizes_bot.BOT_ID]
+        elif str(aid) == tp3:
+            # "US500" wird frei, wenn die Prüfung den Rücksetzer US500 ablöst. Dort ruht pine-tp3.
+            assert mit[str(aid)] == ["pine-tp3 (ruht)"]
         elif str(aid) in mit:
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)

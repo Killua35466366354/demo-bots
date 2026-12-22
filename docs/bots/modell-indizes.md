@@ -1,6 +1,7 @@
 # Vorhersage-Modell Indizes
 
-- `suche/modell_indizes_bot.py`, Regeln `suche/VORAB_modell_indizes_bot.yaml` (versiegelt am 20.11.2026). Die Fassung
+- `suche/modell_indizes_bot.py`, Regeln `suche/VORAB_modell_indizes_2027.yaml` (versiegelt am 22.12.2026). Sie setzt
+  `suche/VORAB_modell_indizes_bot.yaml` vom 20.11.2026 fort, die Regel ist dieselbe, neu sind nur die Zahlen für 2027. Die Fassung
   `modell_indizes` der großen Runde (`suche/VORAB_grosse_runde.yaml`) auf US500, US100, DAX, FTSE 100 und Nikkei 225
   (Epics US500, US100, DE40, UK100, J225) auf Account 6, den er mit der Groß-Box und dem London-Bot teilt. Die
   Kontonummer liest er nach dem Namen aus `journal/konten.json`. Der Test ist nicht bestanden, Kandidat
@@ -8,11 +9,14 @@
   Vorwärtstest auf Kirons Wahl vom 20.11.2026 12:25 UTC, Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt
   nur +0,024 R. Das Schatten-Labor zählt dieselbe Fassung unverändert weiter.
 - Das Modell lernt im Test jedes Jahr neu. Live nimmt der Bot die Zahlen, die der Test im Jahr benutzt
-  (`suche/modell_indizes_gewichte.json`, Prüfsumme in der Regeldatei, gebaut mit
-  `python -m suche.modell_indizes_gegenprobe gewichte <Datenordner>`). Für 2027 gibt es noch keine. Dann öffnet er
-  nichts, bis neue Gewichte mit einer neuen Regeldatei per PR kommen (HistData bis Ende Dezember 2026).
+  (`suche/modell_indizes_gewichte_2027.json`, Prüfsumme in der Regeldatei, gebaut mit
+  `python -m suche.modell_indizes_2027 gewichte <Datenordner>`). Für 2027 lernte es aus 2015 bis 30.10.2026 (Kirons Wahl vom
+  22.12.2026 "Ja, mit Kursen bis Oktober"). Die Zahlen für 2024 bis 2026 sind Zeichen für Zeichen die alten. Für 2028 gibt es
+  noch keine. Dann öffnet er nichts, bis neue Gewichte mit einer neuen Regeldatei per PR kommen, gebaut Mitte Dezember 2027.
+- Öfter lernen bringt nichts. Jeden Tag neu gelernt kamen 2024 bis Oktober 2026 221 € statt 229 € heraus, nur aus den letzten vier
+  Monaten 51 € (`suche/ergebnis_modell_lernt.md`, 22.12.2026).
 - VIX und VIX3M holt er von Cboe, die Renditen 10 und 2 Jahre vom US-Finanzministerium. Das sind die Quellen der
-  FRED-Reihen des Tests, FRED selbst kommt einen Tag zu spät. Fehlt im letzten Lauf der Frist der Wert vom Vortag,
+  FRED-Reihen des Tests, FRED selbst kommt einen Tag zu spät. Feiertage stehen bis Ende 2027 im Code (`FEIERTAGE`). Fehlt im letzten Lauf der Frist der Wert vom Vortag,
   lässt er den Tag aus und zählt das im Zustand unter `ausgelassen`.
 - Merkmale, Stop und Ausstiegszeit rechnen die Funktionen des Tests (`suche/grosse_runde.merkmale`, `_tagestrades`)
   auf Stundenkerzen des Brokers. `tests/test_modell_indizes_bot.py` und

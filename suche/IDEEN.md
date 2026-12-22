@@ -309,7 +309,7 @@ Kirons Wahl vom 20.11.2026 12:25 UTC ("Modell Indizes, jetzt bauen"): Die Fassun
 (`suche/modell_indizes_bot.py`, `suche/VORAB_modell_indizes_bot.yaml`). Die Gewichte je Jahr kommen aus dem Test
 (`suche/modell_indizes_gewichte.json`), VIX und Renditen live von Cboe und vom US-Finanzministerium. Eigenes Urteil
 nach 40 Demo-Trades, bei 12,7 Trades je Woche etwa Mitte Dezember 2026. Das Schatten-Labor zählt sie unverändert
-weiter.
+weiter. Seit dem 22.12.2026 gilt `suche/VORAB_modell_indizes_2027.yaml` mit Zahlen für 2027, die Regel ist dieselbe.
 
 Kirons Wunsch vom 20.11.2026 12:26 UTC ("baue danach aber weiter aus"): Die Fassungen `vix_sprung_us` (Kandidat,
 Gewinnfaktor 1,93, z 2,17, vor 2024 1,13) und `vix_sprung_welt` (durchgefallen, 1,41, vor 2024 0,85) handeln als ein
@@ -479,3 +479,9 @@ Haltezeit neu rechnen.
 die Gewinner schließen, wenn viel im Plus ist oder es schnell gestiegen ist. Ergebnis `suche/ergebnis_kiron_blick.md`, 0 von 3
 bestanden. Der Bot allein machte 366 €, die Nachbauten 261 €, 18 € und −2 € bei 5 € je Trade in 34 Monaten. Nicht mit anderer
 Grenze, anderem Takt oder anderer Verlustgrenze neu rechnen.
+
+**Öfter dazulernen (22.12.2026, Bot-Rat, Kirons Wunsch "Tag für Tag durchspielen und daraus lernen"):** Der Index-Bot lernt jeden Tag
+statt einmal im Jahr, und der Einsatz aller 18 Bots lernt nach jedem Trade dazu. Ergebnisse `suche/ergebnis_modell_lernt.md` und
+`suche/ergebnis_alle_bots_lernen.md`, 0 von 2 und 0 von 2 bestanden. Index-Bot 221 € statt 229 €, nur aus den letzten vier Monaten 51 €.
+Alle Bots 2.429 € und 2.573 € statt 2.685 €, jeweils bei 5 € je Trade in 34 Monaten. Nicht mit anderer Zahl von Tagen, anderer Steigung
+oder anderen Grenzen neu rechnen.

@@ -406,7 +406,7 @@ jobs:
       # Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt, kauft ab 54 % und verkauft bis
       # 46 %. Stop 2 ATR beim Broker, kein Ziel, Ausstieg vor 15:55 New York, 5 € Risiko, höchstens ein Trade je Markt.
       # Nur Demo, Account 6 (geteilt mit der Gold Groß-Box und dem London-Bot), nie das Hauptkonto des Gold-Bots.
-      # Regeln in suche/VORAB_modell_indizes_bot.yaml, Code suche/modell_indizes_bot.py. Er holt Kerzen, VIX und
+      # Regeln in suche/VORAB_modell_indizes_2027.yaml, Code suche/modell_indizes_bot.py. Er holt Kerzen, VIX und
       # Renditen nur ab 18:00 New York in den ersten Minuten nach dem ersten Kurs und schreibt nur
       # journal/modell-indizes/ und journal/modell-indizes.json. Ein Fehler hier hält die anderen Bots und das Journal
       # nie auf.

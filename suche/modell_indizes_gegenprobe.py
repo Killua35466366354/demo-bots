@@ -3,6 +3,8 @@
     python -m suche.modell_indizes_gegenprobe gewichte <Arbeit>                  schreibt suche/modell_indizes_gewichte.json
     python -m suche.modell_indizes_gegenprobe pruefen <Arbeit> [<Ausgabe.json>]  Bot gegen Test, Tag für Tag
 
+Die Zahlen für 2027 baut suche/modell_indizes_2027.py mit den Funktionen von hier.
+
 <Arbeit> ist der Ordner mit den Kursdateien des Tests (SPXUSD.npz, NSXUSD.npz, GRXEUR.npz, UKXGBP.npz, JPXJPY.npz,
 gebaut von python -m suche.youtube_runde2 daten <Arbeit>). Die FRED-Reihen liest der Test aus dem Projektordner
 (suche/grosse_runde.FRED), ihre Prüfsummen stehen in suche/VORAB_grosse_runde.yaml.
@@ -30,6 +32,8 @@ import pandas as pd
 
 from suche import grosse_runde as gr
 from suche import modell_indizes_bot as mb
+
+ALT = pathlib.Path(__file__).resolve().parent / "modell_indizes_gewichte.json"     # versiegelt am 20.11.2026
 
 
 def teile(arbeit: pathlib.Path, cfg: dict, bis: str | None = None) -> list[tuple]:
@@ -192,8 +196,8 @@ def main(argv: list[str]) -> int:
         raise SystemExit(__doc__)
     modus, arbeit = argv[0], pathlib.Path(argv[1])
     if modus == "gewichte":
-        out = gewichte_bauen(arbeit, mb.JAHRE)
-        mb.GEWICHTE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        out = gewichte_bauen(arbeit, [2024, 2025, 2026])
+        ALT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for j, par in out["jahre"].items():
             print(j, par["lernzeilen"], par.get("pruefung"))
         return 0

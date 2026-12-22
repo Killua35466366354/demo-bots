@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-22T22:17:05",
+ "stand": "2026-12-22T23:02:09",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Bitcoin: Kauf offen ab 48600.3, Stop 47724.93, Ziel 50179.44, Ausstieg spätestens 2026-12-23 22:00 UTC. Ether: Kauf offen ab 1563.51, Stop 1533.46, Ziel 1618.62, Ausstieg spätestens 2026-12-23 22:00 UTC",
@@ -318,73 +318,23 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-22 23:00:00",
+  "naechste_stunde_endet_utc": "2026-12-23 00:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-22 22:00:00",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "schluss": 47953.65,
-     "mitte": 45476.325,
-     "oben": 46933.233275,
-     "unten": 44019.416725,
-     "rsi": 75.525027,
-     "atr": 545.445345,
-     "dist": 818.168018
+     "grenze": "2026-12-22 23:00:00",
+     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "signal": {
-     "markt": "BTCUSD",
-     "grenze": "2026-12-22 22:00:00",
-     "richtung": 1,
-     "dist": 818.168018,
-     "ziel_abstand": 1636.336035,
-     "ok": true,
-     "warten": false,
-     "ergebnis": "Kauf: Schluss über dem oberen Band, umgedreht",
-     "tage": 40,
-     "schluss": 47953.65,
-     "mitte": 45476.325,
-     "oben": 46933.233275,
-     "unten": 44019.416725,
-     "rsi": 75.525027,
-     "atr": 545.445345
-    },
-    "kurs": 48543.1
+    "kurs": 48524.85
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-22 22:00:00",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "schluss": 1547.77,
-     "mitte": 1478.0065,
-     "oben": 1525.71545,
-     "unten": 1430.29755,
-     "rsi": 70.674819,
-     "atr": 18.923689,
-     "dist": 28.385533
+     "grenze": "2026-12-22 23:00:00",
+     "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "signal": {
-     "markt": "ETHUSD",
-     "grenze": "2026-12-22 22:00:00",
-     "richtung": 1,
-     "dist": 28.385533,
-     "ziel_abstand": 56.771066,
-     "ok": true,
-     "warten": false,
-     "ergebnis": "Kauf: Schluss über dem oberen Band, umgedreht",
-     "tage": 40,
-     "schluss": 1547.77,
-     "mitte": 1478.0065,
-     "oben": 1525.71545,
-     "unten": 1430.29755,
-     "rsi": 70.674819,
-     "atr": 18.923689
-    },
-    "kurs": 1561.85
+    "kurs": 1559.74
    }
   }
  }

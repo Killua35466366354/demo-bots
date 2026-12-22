@@ -789,6 +789,59 @@ def test_alarm_wenn_die_sec_zu_lange_nicht_lesbar_ist_oder_tage_fehlen(monkeypat
     assert "alarm" not in vorher.st
 
 
+def test_alarm_wenn_ein_fall_wartet_und_tiingo_ausfaellt():
+    w = Welt()
+    w.netz.tiingo["ABC"] = 500
+    w.lauf(ny("2026-12-07", "10:00"))
+    w.lauf(ny("2026-12-07", "21:00"))                          # der Fall kommt, Tiingo antwortet mit 500
+    w.lauf(ny("2026-12-07", "23:45"))
+    assert "alarm" not in w.st and w.st["tiingo"]["fehler_seit"].startswith("2026-12-08T02:00")
+    lauf = w.lauf(ny("2026-12-08", "00:00"))                   # 3 Stunden ohne Kurse
+    assert w.st["alarm"] == "Tiingo seit 2026-12-08T02:00 UTC nicht lesbar (Tiingo 500), ein Fall wartet auf Kurse"
+    assert sb.status(w.st).startswith("Alarm: Tiingo seit") and [e["event"] for e in lauf.log].count("Alarm") == 1
+    assert "Alarm" not in [e["event"] for e in w.lauf(ny("2026-12-08", "00:15")).log]     # nur einmal ins Log
+    w.netz.tiingo["ABC"] = tiingo_reihe("2026-12-07")
+    lauf = w.lauf(ny("2026-12-08", "00:30"))                   # wieder lesbar, der Fall geht normal weiter
+    assert "alarm" not in w.st and {"Tiingo wieder lesbar", "Alarm vorbei"} <= {e["event"] for e in lauf.log}
+    assert w.st["kandidaten"][0]["status"] == "bereit" and "fehler_seit" not in w.st["tiingo"]
+
+
+def test_alarm_von_tiingo_endet_mit_dem_fall_und_zaehlt_nicht_fuer_den_naechsten():
+    w = Welt()
+    w.netz.tiingo["ABC"] = 500
+    w.lauf(ny("2026-12-07", "10:00"))
+    w.lauf(ny("2026-12-07", "21:00"))
+    w.lauf(ny("2026-12-08", "09:00"))
+    assert w.st["alarm"].startswith("Tiingo seit")
+    lauf = w.lauf(ny("2026-12-08", "10:16"))                   # Frist vorbei: kein Fall wartet mehr
+    assert [e["ergebnis"] for e in lauf.ereignisse] == ["ohne_kurse"] and "alarm" not in w.st
+    w.lauf(ny("2026-12-08", "10:30"))
+    assert "fehler" not in w.st["tiingo"] and "fehler_seit" not in w.st["tiingo"]
+    w.netz.tage[sb.url_tag("2026-12-08")] = verzeichnis([("NT 10-Q", "TEUER", 666, "2026-12-08")])
+    w.netz.tiingo["TEU"] = 500
+    w.lauf(ny("2026-12-08", "21:00"))                          # neuer Fall, neuer Ausfall: die Uhr beginnt neu
+    assert w.st["kandidaten"][0]["ticker"] == "TEU" and "alarm" not in w.st
+
+
+def test_alarm_ohne_tiingo_schluessel_nur_wenn_ein_fall_wartet():
+    w = Welt()
+    w.lauf(ny("2026-12-07", "10:00"), token="")
+    assert "alarm" not in w.st                                 # kein Fall, kein Alarm
+    w.lauf(ny("2026-12-07", "21:00"), token="")
+    assert w.st["alarm"].startswith("kein Tiingo-Schlüssel (Secret TIINGO_TOKEN)")
+    w.lauf(ny("2026-12-07", "21:15"))
+    assert "alarm" not in w.st
+
+
+def test_kein_alarm_wenn_tiingo_den_kurs_nur_noch_nicht_hat():
+    w = Welt()
+    w.netz.tiingo["ABC"] = tiingo_reihe("2026-12-04")          # so bei Aktien, die nicht mehr an der Börse sind
+    w.lauf(ny("2026-12-07", "10:00"))
+    for tag, uhr in (("2026-12-07", "21:00"), ("2026-12-08", "01:00"), ("2026-12-08", "10:00")):
+        w.lauf(ny(tag, uhr))
+        assert "alarm" not in w.st and "noch nicht bei Tiingo" in w.st["kandidaten"][0]["warte"]
+
+
 def test_main_endet_mit_fehler_bei_alarm(monkeypatch, capsys):
     class FakeLauf:
         log, fertige, ereignisse, blick = [], [], [], {}

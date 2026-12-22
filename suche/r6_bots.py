@@ -62,6 +62,7 @@ import numpy as np
 import pandas as pd
 
 from suche import r6_regeln as rg
+from suche import schluss as belegt_pruefung
 from suche import standby
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -445,19 +446,34 @@ def _schliessen(lauf: Lauf, bot: Bot, st: dict, op: dict, grund: str, q) -> None
         lauf.ereignis(bot, "würde schließen (Trockenlauf)", grund=grund)
         return
     res = lauf.client.close_position(op["dealId"])
-    if res.get("dealStatus") == "ACCEPTED":
-        tr = buche(bot, op, res.get("level"), lauf.now, grund, q.eur_rate)
-        lauf.neu.append(tr)
-        st["open"] = None
-        lauf.ereignis(bot, "geschlossen", **{k: tr[k] for k in ("exit", "pct", "reason")})
-    else:
+    if res.get("dealStatus") != "ACCEPTED":
         lauf.ereignis(bot, "schließen abgelehnt", res=str(res)[:200])
+        return
+    kurs = q.bid if int(op["side"]) > 0 else q.offer
+    abstand = abs(float(op["entry"]) - float(op["stop_level"])) if op.get("entry") and op.get("stop_level") else None
+    level, offen = belegt_pruefung.belegt(lauf.client, res, op["dealId"], kurs, abstand)
+    if level is None:                       # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+        belegt_pruefung.merken(op, grund, kurs)
+        lauf.ereignis(bot, "Schluss nicht belegt", warum=grund, **offen)
+        return
+    tr = buche(bot, op, level, lauf.now, grund, q.eur_rate)
+    lauf.neu.append(tr)
+    st["open"] = None
+    lauf.ereignis(bot, "geschlossen", **{k: tr[k] for k in ("exit", "pct", "reason")})
+
+
+def _nochmal(op: dict | None, d: dict) -> dict:
+    """Die Entscheidung des Laufs. War der letzte Schluss nicht belegt und liegt die Position noch da, heißt sie schließen."""
+    if not op or not op.get("schliessen_versucht"):
+        return d
+    return {**d, "action": "close", "reason": op["schliessen_versucht"], "why": ["letzter Schluss nicht belegt"]}
 
 
 def _vom_broker_zu(lauf: Lauf, bot: Bot, st: dict, op: dict, q) -> None:
     from suche.demo_bots import broker_exit
-    level, source = broker_exit(lauf.client, op, lauf.now)
-    tr = buche(bot, op, level, lauf.now, source or "SL", q.eur_rate)
+    level, grund, geschaetzt = belegt_pruefung.nach_versuch(op, *broker_exit(lauf.client, op, lauf.now))
+    tr = buche(bot, op, level, lauf.now, grund, q.eur_rate)
+    tr["geschaetzt"] = geschaetzt
     lauf.neu.append(tr)
     st["open"] = None
     lauf.ereignis(bot, "vom Broker geschlossen", **{k: tr[k] for k in ("exit", "pct", "reason")})
@@ -652,7 +668,7 @@ def lauf_vortag(lauf: Lauf, bot: Bot, st: dict, aid: str, q, neu: bool = True) -
         if op.get("dealId") not in {p["position"].get("dealId") for p in mine}:
             _vom_broker_zu(lauf, bot, st, op, q)
             return
-        d = rg.vt_entscheide(LEER, now, {"open": op})
+        d = _nochmal(op, rg.vt_entscheide(LEER, now, {"open": op}))
         st["letzte_entscheidung"] = {"zeit": lauf.stamp, "action": d["action"], "why": d["why"]}
         if d["action"] == "close":
             _schliessen(lauf, bot, st, op, "zeit", q)
@@ -884,7 +900,7 @@ def lauf_markt(lauf: Lauf, bot: Bot, st: dict, state: dict, aid: str, q, neu: bo
         lauf.ereignis(bot, "Position übernommen", dealId=op["dealId"])
     if not op and not neu:
         return
-    d = entscheidung_markt(lauf, bot, st, state, op)
+    d = _nochmal(op, entscheidung_markt(lauf, bot, st, state, op))
     st["letzte_entscheidung"] = {"zeit": lauf.stamp, "action": d["action"], "why": d.get("why")}
     if d.get("linien"):
         st["linien"] = {"zeit": lauf.stamp, **{k: round(float(v), 5) for k, v in d["linien"].items()}}

@@ -123,6 +123,7 @@ class FakeClient:
         self.bars = bars
         self.positions_ = []
         self.orders, self.closed = [], []
+        self.schluss, self.haelt_fest = None, False      # Kurs des Schlusses, sonst der Bid; bestätigt, liegt aber weiter
         self.acts = {}
 
     def login(self):
@@ -177,8 +178,10 @@ class FakeClient:
 
     def close_position(self, deal_id):
         self.closed.append(deal_id)
-        self.positions_ = [p for p in self.positions_ if p["position"]["dealId"] != deal_id]
-        return {"dealStatus": "ACCEPTED", "level": float(self.bars["close"].iloc[-1])}
+        if not self.haelt_fest:
+            self.positions_ = [p for p in self.positions_ if p["position"]["dealId"] != deal_id]
+        return {"dealStatus": "ACCEPTED",
+                "level": float(self.bars["close"].iloc[-1]) if self.schluss is None else self.schluss}
 
     def activity(self, deal_id, since, until):
         return self.acts.get(deal_id, [])
@@ -282,3 +285,54 @@ def test_chart_file_has_candles_ema_and_markers(monkeypatch, tmp_path):
     old = db.chart_file(CFG, st2, trades, charts2)
     b3 = db.chart_file(CFG, st2, trades, {}, old)["bots"][0]
     assert b3["kerzen"] == b2["kerzen"] and len(b3["marker"]) == 2
+
+
+def schluss_signal(monkeypatch, tmp_path):
+    """Ein Kauf liegt offen, und die Regel will ihn in dieser Kerze schließen."""
+    monkeypatch.setattr(db, "JDIR", tmp_path)
+    monkeypatch.setattr(db, "fetch", lambda client, epic, tf: (client._prices(client.bars), client._prices(client.bars)))
+    gefragt = []
+
+    def decide(*a):
+        gefragt.append(1)
+        return {"action": "close", "reason": "zeit", "why": ["test"], "bar": "x"}
+    monkeypatch.setattr(db, "decide", decide)
+    c = FakeClient(bars_until("2026-11-03 10:30", n=600))
+    kurs = float(c.bars["close"].iloc[-1])
+    c.positions_ = [{"market": {"epic": "EURUSD"}, "position": {"dealId": "D1", "direction": "BUY", "level": kurs}}]
+    op = {"dealId": "D1", "side": 1, "t_sig": "2026-11-03 09:30:00", "entry": kurs, "stop_dist": 0.001, "tp_dist": None,
+          "size": 100, "opened_utc": "2026-11-03T09:46:00"}
+    return c, {"start_utc": "2026-11-03T09:00:00", "ende_utc": "2026-11-09T10:46:00", "bots": {"t-EURUSD": {"open": op}}}, gefragt
+
+
+def test_schluss_ohne_beleg_wird_nicht_gebucht_und_der_naechste_lauf_schliesst_wieder(monkeypatch, tmp_path):
+    """Bestätigt mit Unsinnskurs, die Position liegt weiter offen (so am 27.11.2026 beim Vorhersage-Modell). Der nächste
+    Lauf schließt wieder und wartet nicht auf die nächste Kerze."""
+    c, st, gefragt = schluss_signal(monkeypatch, tmp_path)
+    c.schluss, c.haelt_fest = 0.24, True
+    st, neu, log = db.run(c, CFG, R3, st, datetime(2026, 11, 3, 10, 46, tzinfo=timezone.utc))
+    op = st["bots"]["t-EURUSD"]["open"]
+    assert neu == [] and op["dealId"] == "D1" and op["schliessen_versucht"] == "zeit"
+    assert st["trades_heute"]["r"] == 0
+    e = next(e for e in log if e["event"] == "Schluss nicht belegt")
+    assert e["noch_offen"] is True and e["kurs_bestaetigt"] == 0.24
+    c.schluss, c.haelt_fest = None, False
+    st, neu, log = db.run(c, CFG, R3, st, datetime(2026, 11, 3, 10, 50, tzinfo=timezone.utc))   # dieselbe Kerze
+    assert c.closed == ["D1", "D1"] and st["bots"]["t-EURUSD"]["open"] is None and len(gefragt) == 1
+    assert len(neu) == 1 and neu[0]["r"] == pytest.approx(0.0, abs=0.01) and neu[0]["reason"] == db.GRUND.get("zeit", "zeit")
+
+
+@pytest.mark.parametrize("zeile_da", [True, False])
+def test_position_weg_aber_kurs_unglaubwuerdig(monkeypatch, tmp_path, zeile_da):
+    """Der Schluss kommt aus der Kontoaktivität. Steht dort nichts, gilt der Kurs des Laufs und nicht der Stop."""
+    c, st, _ = schluss_signal(monkeypatch, tmp_path)
+    c.schluss = 0.24
+    kurs = float(c.bars["close"].iloc[-1])
+    st, neu, _ = db.run(c, CFG, R3, st, datetime(2026, 11, 3, 10, 46, tzinfo=timezone.utc))
+    assert neu == [] and c.positions_ == [] and st["bots"]["t-EURUSD"]["open"]["dealId"] == "D1"
+    if zeile_da:
+        c.acts["D1"] = [{"dateUTC": "2026-11-03T10:46:05", "source": "USER", "type": "POSITION", "status": "ACCEPTED",
+                         "details": {"level": kurs + 0.0002, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    st, neu, _ = db.run(c, CFG, R3, st, datetime(2026, 11, 3, 10, 50, tzinfo=timezone.utc))
+    assert len(neu) == 1 and neu[0]["exit"] == pytest.approx(kurs + (0.0002 if zeile_da else 0.0), abs=1e-6)
+    assert neu[0]["geschaetzt"] is (not zeile_da) and neu[0]["reason"] == db.GRUND.get("zeit", "zeit")

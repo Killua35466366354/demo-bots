@@ -42,6 +42,8 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
+from suche import schluss as belegt_pruefung
+
 TZ = "Europe/London"
 EPIC = "EURUSD"
 BEREICH_BIS = 8 * 60          # Minuten nach Mitternacht London
@@ -362,8 +364,9 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
         q = quote_from_market(market, None)
         q.eur_rate = eur_rate(client, q.currency, {})
         if op and op.get("dealId") not in {p["position"].get("dealId") for p in mine}:
-            level, source = broker_exit(client, op, now)
-            tr = buche(op, level, nowts, source or "SL", q.eur_rate, bot)
+            level, grund, geschaetzt = belegt_pruefung.nach_versuch(op, *broker_exit(client, op, now))
+            tr = buche(op, level, nowts, grund, q.eur_rate, bot)
+            tr["geschaetzt"] = geschaetzt
             neu.append(tr)
             log.append({"time": stamp, "event": "vom Broker geschlossen", **{k: tr[k] for k in ("exit", "pct", "reason")}})
             deals.pop(str(op.get("dealId")), None)
@@ -382,6 +385,8 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
         else:
             bars, _ = only_closed(*frame(client.prices(bot.epic, "MINUTE_15", 200)), nowts, "15min")
         d = bot.entscheide(bars, nowts, {"open": op, "tag_erledigt": st.get("tag_erledigt")})
+        if op and op.get("schliessen_versucht"):       # letzter Schluss nicht belegt, die Position liegt noch da
+            d = {**d, "action": "close", "reason": op["schliessen_versucht"], "why": ["letzter Schluss nicht belegt"]}
         st["letzte_entscheidung"] = {"zeit": stamp, "action": d["action"], "why": d["why"],
                                      "bar": str(bars.index[-1]) if len(bars) else None}
         if d.get("erledigt"):
@@ -389,14 +394,20 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
         if d["action"] == "close" and op:
             if send_orders:
                 res = client.close_position(op["dealId"])
-                if res.get("dealStatus") == "ACCEPTED":
-                    tr = buche(op, res.get("level"), nowts, d.get("reason", "zeit"), q.eur_rate, bot)
+                grund, kurs = d.get("reason", "zeit"), q.bid if int(op["side"]) > 0 else q.offer
+                level, offen = (belegt_pruefung.belegt(client, res, op["dealId"], kurs, op.get("stop_dist"))
+                                if res.get("dealStatus") == "ACCEPTED" else (None, None))
+                if level is not None:
+                    tr = buche(op, level, nowts, grund, q.eur_rate, bot)
                     neu.append(tr)
                     deals.pop(str(op.get("dealId")), None)
                     st["open"] = None
                     log.append({"time": stamp, "event": "geschlossen", **{k: tr[k] for k in ("exit", "pct", "reason")}})
-                else:
+                elif offen is None:
                     log.append({"time": stamp, "event": "schließen abgelehnt", "res": str(res)[:200]})
+                else:                                  # nichts buchen, nächster Lauf schließt wieder oder liest den Kurs
+                    belegt_pruefung.merken(op, grund, kurs)
+                    log.append({"time": stamp, "event": "Schluss nicht belegt", "warum": grund, **offen})
             else:
                 log.append({"time": stamp, "event": "würde schließen (Trockenlauf)", "why": d["why"]})
         elif d["action"] == "open" and not abgeloest and not umzug:

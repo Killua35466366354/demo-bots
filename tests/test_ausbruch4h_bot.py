@@ -526,6 +526,41 @@ def test_schliessen_scheitert_dann_versucht_es_der_naechste_lauf(w):
     assert fertig[0]["grund"] == "zeit" and st["trade"] is None
 
 
+def test_schluss_ohne_beleg_wird_nicht_gebucht_und_der_naechste_lauf_schliesst_wieder(w):
+    """Capital.com bestätigt mit Unsinnskurs, die Position liegt weiter offen (so am 27.11.2026 beim Vorhersage-Modell)."""
+    z = _zeit_trade(w)
+    tx = pd.Timestamp(z.zeit_aus)
+    st0, pos = _offener(w, z)
+    k = Konto(w.std, bid=kurs_um(w, tx))
+    k.pos["D0"] = pos
+    echt = k.close_position
+    k.close_position = lambda deal_id: {"dealStatus": "ACCEPTED", "level": 0.24}
+    st, log, fertig, _ = ab.run(k, st0, utc(tx + MIN))
+    assert not fertig and st["trade"]["dealId"] == "D0" and st["trade"]["schliessen_versucht"] == "zeit"
+    e = next(e for e in log if e["event"] == "Schluss nicht belegt")
+    assert e["kurs_bestaetigt"] == 0.24 and e["noch_offen"] is True and st["trades"] == st0["trades"]
+    k.close_position = echt
+    st, log, fertig, _ = ab.run(k, st, utc(tx + 16 * MIN))
+    assert len(fertig) == 1 and fertig[0]["grund"] == "zeit" and st["trade"] is None and abs(fertig[0]["r"]) < 10
+
+
+def test_position_weg_aber_kurs_unglaubwuerdig_liest_den_schluss_aus_der_kontoaktivitaet(w):
+    z = _zeit_trade(w)
+    tx = pd.Timestamp(z.zeit_aus)
+    st0, pos = _offener(w, z)
+    k = Konto(w.std, bid=kurs_um(w, tx))
+    k.pos["D0"] = pos
+    echt = k.close_position
+    k.close_position = lambda deal_id: {**echt(deal_id), "level": 0.24}
+    st, log, fertig, _ = ab.run(k, st0, utc(tx + MIN))
+    assert not fertig and "D0" not in k.pos and any(e["event"] == "Schluss nicht belegt" for e in log)
+    kurs, wann = round(k.bid + 0.5, 2), tx + 2 * MIN
+    k.acts["D0"] = [{"dateUTC": wann.strftime("%Y-%m-%dT%H:%M:%S.000"), "source": "USER", "type": "POSITION",
+                     "status": "ACCEPTED", "details": {"level": kurs, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    st, log, fertig, _ = ab.run(k, st, utc(tx + 16 * MIN))
+    assert len(fertig) == 1 and fertig[0]["exit"] == kurs and fertig[0]["grund"] == "zeit" and st["trade"] is None
+
+
 def test_haltezeit_des_tests_schliesst_spaetestens(w):
     z = _zeit_trade(w)
     te = pd.Timestamp(z.zeit)

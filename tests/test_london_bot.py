@@ -1,5 +1,6 @@
 """Tests für suche/london_bot.py: London-Breakout EUR/USD (Entscheidung ohne Netz)."""
 import pandas as pd
+import pytest
 
 from suche import london_bot as lb
 
@@ -100,6 +101,9 @@ class FakeClient:
         self.namen = konten_namen or {HAUPT: "Account", A1: "Account 1", NEU: "Account 8"}
         self.pos = {aid: [] for aid in self.namen}
         self.orders, self.closed, self.wechsel = [], [], []
+        self.schluss = None                    # Kurs des Schlusses, sonst der Bid des Marktes
+        self.haelt_fest = False                # True: Capital.com bestätigt, die Position liegt aber weiter offen
+        self.acts = []
 
     def login(self):
         self.account_id = HAUPT
@@ -149,11 +153,14 @@ class FakeClient:
 
     def close_position(self, deal_id):
         self.closed.append((self.account_id, deal_id))
-        self.pos[self.account_id] = [p for p in self.pos[self.account_id] if p["position"]["dealId"] != deal_id]
-        return {"dealStatus": "ACCEPTED", "level": 1.1012}
+        epic = next(p["market"]["epic"] for p in self.pos[self.account_id] if p["position"]["dealId"] == deal_id)
+        if not self.haelt_fest:
+            self.pos[self.account_id] = [p for p in self.pos[self.account_id] if p["position"]["dealId"] != deal_id]
+        bid = self.market(epic)["snapshot"]["bid"]
+        return {"dealStatus": "ACCEPTED", "level": bid if self.schluss is None else self.schluss}
 
     def activity(self, deal_id, since, until):
-        return []
+        return self.acts
 
 
 def kont():
@@ -175,6 +182,7 @@ def test_run_takes_new_account_opens_and_returns_to_main():
     c.bars = tag_bars("2026-11-04", "17:00", {"10:00": (1.1020, 1.1000)})
     st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "13:00").to_pydatetime())
     assert len(c.orders) == 1 and not neu
+    c.schluss = 1.1005
     st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "16:45").to_pydatetime())
     assert c.closed == [(NEU, "D1")] and st["open"] is None
     assert neu[0]["reason"] == "17 Uhr London" and neu[0]["pct"] > 0 and c.account_id == HAUPT
@@ -206,3 +214,46 @@ def test_own_position_without_state_is_adopted_and_closed_at_17():
     st, neu, log = lb.run(c, {}, k, lauf_nach("2026-11-04", "16:45").to_pydatetime())
     assert any(e["event"] == "Position übernommen" for e in log)
     assert c.closed == [(NEU, "X1")] and neu[0]["side"] == "short" and c.account_id == HAUPT
+
+
+def offener_trade():
+    """Ein Kauf vom Vormittag, Kerzen bis 17 Uhr London: Der nächste Lauf muss schließen."""
+    c = FakeClient(tag_bars("2026-11-04", "10:15", {"10:00": (1.1020, 1.1000)}))
+    k = kont()
+    st, _, _ = lb.run(c, {}, k, lauf_nach("2026-11-04", "10:00").to_pydatetime())
+    c.bars = tag_bars("2026-11-04", "17:00", {"10:00": (1.1020, 1.1000)})
+    return c, k, st
+
+
+def test_schluss_ohne_beleg_wird_nicht_gebucht_und_der_naechste_lauf_schliesst_wieder():
+    """Wie beim Vorhersage-Modell am 27.11.2026: bestätigt mit Unsinnskurs, die Position liegt weiter offen."""
+    c, k, st = offener_trade()
+    c.haelt_fest, c.schluss = True, 0.24
+    st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "16:45").to_pydatetime())
+    assert not neu and st["open"]["dealId"] == "D1" and st["open"]["schliessen_versucht"] == "zeit"
+    e = next(e for e in log if e["event"] == "Schluss nicht belegt")
+    assert e["noch_offen"] is True and e["kurs_bestaetigt"] == 0.24
+    c.haelt_fest, c.schluss = False, None
+    st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "17:00").to_pydatetime())
+    assert c.closed == [(NEU, "D1"), (NEU, "D1")] and st["open"] is None and len(neu) == 1
+    assert neu[0]["reason"] == "17 Uhr London" and neu[0]["exit"] == pytest.approx(c.market("EURUSD")["snapshot"]["bid"])
+
+
+def test_ausstiegssignal_bleibt_nach_einem_schluss_ohne_beleg_gueltig():
+    """Der nächste Lauf schließt auch dann, wenn die Regel in dieser Kerze kein Ausstiegssignal mehr gibt."""
+    c, k, st = offener_trade()
+    st["open"].update(schliessen_versucht="zeit", schliessen_kurs=1.1)
+    st, neu, _ = lb.run(c, st, k, lauf_nach("2026-11-04", "13:00").to_pydatetime())
+    assert c.closed == [(NEU, "D1")] and st["open"] is None and neu[0]["reason"] == "17 Uhr London"
+
+
+def test_position_weg_aber_kurs_unglaubwuerdig_liest_den_schluss_aus_der_kontoaktivitaet():
+    c, k, st = offener_trade()
+    c.schluss = 0.24
+    st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "16:45").to_pydatetime())
+    assert not neu and not c.pos[NEU] and st["open"]["schliessen_versucht"] == "zeit"
+    c.acts = [{"dateUTC": "2026-11-04T17:00:30", "source": "USER", "type": "POSITION", "status": "ACCEPTED",
+               "details": {"level": 1.1004, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "17:00").to_pydatetime())
+    assert len(neu) == 1 and neu[0]["exit"] == 1.1004 and not neu[0]["geschaetzt"] and st["open"] is None
+    assert neu[0]["reason"] == "17 Uhr London"                          # nicht "von Hand geschlossen"

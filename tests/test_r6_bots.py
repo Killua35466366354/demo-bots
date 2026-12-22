@@ -442,6 +442,7 @@ class FakeBroker:
         self.kurs = kurs or {"USDJPY": (150.0, 150.01), "GBPUSD": (1.2710, 1.27112), "EURJPY": (175.0, 175.02),
                              "EURUSD": (1.08, 1.08002)}
         self.requests, self.closed, self.activities = [], [], []
+        self.schluss, self.haelt_fest = None, False      # Kurs des Schlusses, sonst der Bid; bestätigt, liegt aber weiter
         self.n = 0
 
     def login(self):
@@ -500,8 +501,10 @@ class FakeBroker:
 
     def close_position(self, deal_id):
         self.closed.append((self.account_id, deal_id))
-        self.pos[self.account_id] = [p for p in self.pos[self.account_id] if p["position"]["dealId"] != deal_id]
-        return {"dealStatus": "ACCEPTED", "level": 150.2}
+        epic = next(p["market"]["epic"] for p in self.pos[self.account_id] if p["position"]["dealId"] == deal_id)
+        if not self.haelt_fest:
+            self.pos[self.account_id] = [p for p in self.pos[self.account_id] if p["position"]["dealId"] != deal_id]
+        return {"dealStatus": "ACCEPTED", "level": self.kurs[epic][0] if self.schluss is None else self.schluss}
 
     def activity(self, deal_id, since, until):
         return self.activities
@@ -551,6 +554,7 @@ def test_vortag_lauf_legt_orders_loescht_die_andere_und_schliesst(monkeypatch):
     assert st["bots"]["r6-vortag-usdjpy"]["open"]["rutschen_pips"] == 0.2
 
     # 16:46 New York: raus
+    fb.kurs["USDJPY"] = (150.2, 150.21)
     st, neu, log, _ = rb.run(fb, st, kont, utc("2026-11-04", "16:46", NY))
     assert (VT, "POS1") in fb.closed and len(neu) == 1
     t = neu[0]
@@ -1130,3 +1134,55 @@ def test_vortag_bot_im_standby_fuehrt_offene_position_nach_seinen_regeln_zu_ende
     assert not [r for r in fb.requests if r[1] == "POST"]
     assert st["bots"]["r6-vortag-gbpusd"]["status"].startswith("Standby seit")
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Ein Schluss zählt nur mit Beleg (suche/schluss.py)
+
+def noise_mit_position(monkeypatch):
+    """Noise USD/JPY mit einem Verkauf, dessen Regel in diesem Lauf ein Gegensignal gibt."""
+    ohne_zwilling(monkeypatch)
+    fb = FakeBroker()
+    fb.pos[NB] = [{"market": {"epic": "USDJPY"}, "position": {"dealId": "POS9", "direction": "SELL", "size": 1000,
+                                                             "level": 149.8, "createdDateUTC": "2026-11-04T08:31:00"}}]
+    op = {"dealId": "POS9", "side": -1, "tag": "2026-11-04", "signal_bar": "2026-11-04 08:15:00",
+          "einstieg_kerze": "2026-11-04 08:30:00", "entry": 149.8, "stop_level": 152.2, "ziel_level": None,
+          "notstop": True, "size": 1000, "lot": 1, "currency": "JPY", "eur_rate": 170.0,
+          "opened_utc": "2026-11-04T08:31:00", "konto_kurz": "…9003"}
+    monkeypatch.setattr(rb, "kerzen", lambda c, e, r, n, t: (rb.LEER, pd.Series(dtype=float)))
+    antwort = {"action": "close", "reason": "gegensignal", "tag": "2026-11-04", "why": ["test"]}
+    monkeypatch.setattr(rb, "entscheidung_markt", lambda lauf, bot, st, state, op: dict(
+        antwort if op else {"action": "none", "tag": "2026-11-04", "why": ["test"]}))
+    return fb, {"haupt": HAUPT, "zuordnung": {"r6-noise-usdjpy": NB}}, {"bots": {"r6-noise-usdjpy": {"open": op}}}, antwort
+
+
+def test_schluss_ohne_beleg_wird_nicht_gebucht_und_der_naechste_lauf_schliesst_wieder(monkeypatch):
+    """Bestätigt mit Unsinnskurs, die Position liegt weiter offen (so am 27.11.2026 beim Vorhersage-Modell). Der nächste
+    Lauf schließt wieder, auch wenn das Gegensignal dann weg ist."""
+    fb, kont, st, antwort = noise_mit_position(monkeypatch)
+    fb.schluss, fb.haelt_fest = 0.24, True
+    st, neu, log, _ = rb.run(fb, st, kont, utc("2026-11-04", "11:01", LON))
+    op = st["bots"]["r6-noise-usdjpy"]["open"]
+    assert neu == [] and op["dealId"] == "POS9" and op["schliessen_versucht"] == "gegensignal"
+    e = next(e for e in log if e.get("event") == "Schluss nicht belegt")
+    assert e["noch_offen"] is True and e["kurs_bestaetigt"] == 0.24
+    antwort.update(action="none")
+    fb.schluss, fb.haelt_fest = 150.01, False
+    st, neu, log, _ = rb.run(fb, st, kont, utc("2026-11-04", "11:16", LON))
+    assert fb.closed == [(NB, "POS9"), (NB, "POS9")] and st["bots"]["r6-noise-usdjpy"]["open"] is None
+    assert len(neu) == 1 and neu[0]["exit"] == 150.01 and neu[0]["reason"] == rb.GRUND.get("gegensignal", "gegensignal")
+
+
+@pytest.mark.parametrize("zeile_da", [True, False])
+def test_position_weg_aber_kurs_unglaubwuerdig(monkeypatch, zeile_da):
+    """Der Schluss kommt aus der Kontoaktivität. Steht dort nichts, gilt der Kurs des Laufs und nicht der Stop."""
+    fb, kont, st, _ = noise_mit_position(monkeypatch)
+    fb.schluss = 0.24
+    st, neu, _, _ = rb.run(fb, st, kont, utc("2026-11-04", "11:01", LON))
+    assert neu == [] and fb.pos[NB] == [] and st["bots"]["r6-noise-usdjpy"]["open"]["dealId"] == "POS9"
+    if zeile_da:
+        fb.activities = [{"dateUTC": "2026-11-04T11:01:05", "source": "USER", "type": "POSITION", "status": "ACCEPTED",
+                          "epic": "USDJPY", "dealId": "POS9",
+                          "details": {"level": 150.02, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    st, neu, _, _ = rb.run(fb, st, kont, utc("2026-11-04", "11:16", LON))
+    assert len(neu) == 1 and neu[0]["exit"] == (150.02 if zeile_da else 150.01)
+    assert neu[0]["geschaetzt"] is (not zeile_da) and neu[0]["reason"] == rb.GRUND.get("gegensignal", "gegensignal")

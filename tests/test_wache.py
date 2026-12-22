@@ -287,3 +287,67 @@ def test_jeder_dritte_lauf_scheitert_und_wird_trotzdem_gemeldet(tmp_path):
     out = wache.lauf("demo-bots", tmp_path, _steps(r6="success"), "KEY", stamp=_stempel(24 * 60 + 1), senden=senden)
     assert out["alarm"] == [] and post[-1][0].endswith("/bot-schritte?create=1")
     assert "tag" not in json.loads((tmp_path / wache.ZUSTAND["pine5m"]).read_text(encoding="utf-8"))
+
+
+# ---------- Bots, die grün laufen und nicht handeln können (VK-40) ----------
+
+ALT = {"kein_konto": {"blick": {"status": "Account 7 nicht gefunden, nichts gehandelt"}},
+       "vix": {"status": "kein Trade offen. Zuletzt (Handelstag 2026-12-01): VIX vom 2026-11-30 noch nicht veröffentlicht, kein Einstieg"},
+       "sec": {"status": "SEC nicht lesbar seit 2026-12-08T01:02 UTC"}}
+
+
+def _stumm(tmp_path, bot, inhalt, minuten):
+    """Ein Lauf der Wache ab Montag, 30.11.2026, 00:00 UTC. Rückgabe: ihre Meldung zum Check "bot-schritte"."""
+    from datetime import datetime, timedelta
+    (tmp_path / "journal").mkdir(exist_ok=True)
+    (tmp_path / "journal" / f"{bot}.json").write_text(json.dumps(inhalt), encoding="utf-8")
+    gesendet = []
+    wache.lauf("demo-bots", tmp_path, {}, "KEY", stamp=(datetime(2026, 11, 30) + timedelta(minutes=minuten)).strftime(wache.STAMP),
+               senden=lambda url, text: gesendet.append((url, text)))
+    return next(text for url, text in gesendet if "/bot-schritte" in url)
+
+
+def test_ein_bot_ohne_konto_faellt_nach_drei_stunden_auf(tmp_path):
+    ruhig = "kein Schritt scheitert wiederholt"
+    assert [_stumm(tmp_path, "welt-ausbruch4h", ALT["kein_konto"], m) for m in (0, 165)] == [ruhig, ruhig]
+    text = _stumm(tmp_path, "welt-ausbruch4h", ALT["kein_konto"], 180)
+    assert text == "welt-ausbruch4h läuft, kann aber seit 2026-11-30T00:00Z nicht handeln: Account 7 nicht gefunden, nichts gehandelt"
+    assert _stumm(tmp_path, "welt-ausbruch4h", {"status": "kein Trade offen. Letzte Kerze: kein Ausbruch"}, 195) == ruhig
+    assert "stumm" not in json.loads((tmp_path / "journal" / "wache.json").read_text(encoding="utf-8"))
+    assert _stumm(tmp_path, "welt-ausbruch4h", ALT["kein_konto"], 210) == ruhig                      # zählt neu
+
+
+def test_eine_quelle_darf_einen_tag_fehlen_und_das_wochenende_zaehlt_nicht(tmp_path):
+    tag = 24 * 60
+    freitag = 4 * tag + 23 * 60 + 17                              # Freitag 23:17 UTC
+    assert "vix-sprung" not in _stumm(tmp_path, "vix-sprung", ALT["vix"], freitag)
+    neu = {"status": ALT["vix"]["status"].replace("2026-11-30", "2026-12-04")}                      # anderes Datum, derselbe Grund
+    assert "vix-sprung" not in _stumm(tmp_path, "vix-sprung", neu, 7 * tag + 23 * 60 + 17)           # Montag: 24 Stunden
+    assert "vix-sprung läuft, kann aber seit 2026-12-04T23:17Z" in _stumm(tmp_path, "vix-sprung", neu, 8 * tag + 3 * 60)
+    assert "2026-11-30 noch nicht" in (tmp_path / "journal" / "wache.json").read_text(encoding="utf-8")
+
+
+def test_der_bekannte_grund_meldet_sich_nicht_ein_neuer_daneben_schon(tmp_path):
+    kopf = "kein Trade offen. Zuletzt (Handelstag 2026-12-15): noch nicht veröffentlicht: "
+    for text, stumm in (("VIXCLS vom 2026-12-14, kein Einstieg", False), ("VIXCLS vom 2026-12-14, VXVCLS vom 2026-12-14", False),
+                        ("VIXCLS vom 2026-12-14, DGS10 vom 2026-12-14, kein Einstieg", True)):
+        (tmp_path / "journal").mkdir(exist_ok=True)
+        (tmp_path / "journal" / "modell-indizes.json").write_text(json.dumps({"status": kopf + text}), encoding="utf-8")
+        assert (wache.stumme(tmp_path) != {}) is stumm, text
+    (tmp_path / "journal" / "modell-indizes.json").unlink()
+    (tmp_path / "journal" / "vix-sprung.json").write_text(json.dumps({"status": kopf + "VIXCLS vom 2026-12-14"}), encoding="utf-8")
+    assert list(wache.stumme(tmp_path)) == ["vix-sprung"]                                          # gilt nur für den einen Bot
+
+
+def test_die_bots_schreiben_ihre_gruende_noch_so():
+    """Ändert ein Bot seinen Wortlaut, sähe die Wache ihn nicht mehr."""
+    woerter = {"modell_indizes_bot": ("noch nicht veröffentlicht: ", "nicht lesbar, kein Einstieg"),
+               "vix_sprung_bot": ("noch nicht veröffentlicht", "nicht lesbar, kein Einstieg"), "spaetmelder_bot": ("SEC nicht lesbar seit",),
+               "welt4h_bot": ("nichts gehandelt",), "krypto_bollinger_bot": ("nichts gehandelt",), "williams_bot": ("nichts gehandelt",)}
+    for name, teile in woerter.items():
+        code = (ROOT / "suche" / f"{name}.py").read_text(encoding="utf-8")
+        assert all(t in code and any(m.search(t) for m in wache.STUMM) for t in teile), name
+
+
+def test_das_echte_journal_ist_lesbar():
+    assert isinstance(wache.stumme(ROOT), dict)

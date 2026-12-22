@@ -22,6 +22,12 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
    mit dem Buch der Bots. Die Wache meldet das Ergebnis als eigenen Check "abgleich", auch wenn seit ABGLEICH_ALT keine
    Lesung mehr gelang.
 
+4. Bots, die grün laufen und nicht handeln können (VK-40). Manche Bots fanden ihr Konto oder eine Datenquelle nicht und
+   schrieben das nur in ihren Status in journal/<bot>.json. Der Lauf blieb grün: Der 4-Std.-Ausbruch DAX/FTSE/Nikkei
+   handelte bis zum 20.11.2026 nie, der VIX-Sprung wartete vom 23.11. bis 05.12.2026 auf einen Wert, der immer zu spät
+   kam. Steht so ein Grund zu lange da (STUMM), meldet es der Check "bot-schritte". Was Kiron kennt und so lassen will,
+   steht in STUMM_BEKANNT.
+
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
 
@@ -36,6 +42,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -56,6 +63,16 @@ CHECK_SCHRITTE = "bot-schritte"
 CHECK_ABGLEICH = "abgleich"
 ABGLEICH = "journal/abgleich/state.json"   # schreibt suche/abgleich.py jede Stunde
 ABGLEICH_ALT = timedelta(hours=3)          # so lange darf die letzte Lesung her sein
+# Gründe im Status eines Bots, aus denen er nicht handeln kann, und wie lange sie dastehen dürfen (gezählt ohne Samstag und
+# Sonntag). "nichts gehandelt" schreibt ein Bot, der sein Konto nicht findet, das heilt nie von selbst. Eine Quelle darf
+# einen Tag fehlen, der Status eines Bots mit einem Einstieg am Tag steht dann rund 24 Stunden. "kein Ausbruch" oder
+# "wartet auf" gehören nicht dazu.
+STUMM = {re.compile(r"nichts gehandelt"): timedelta(hours=3),
+         re.compile(r"noch nicht veröffentlicht|nicht lesbar"): timedelta(hours=26)}
+# Was bekannt ist und so bleiben soll, je Bot mit dem ganzen Grund. Sonst kommt jede Woche derselbe Alarm.
+# modell-indizes: Cboe schreibt den VIX nach der Frist des Bots (suche/VORAB_modell_indizes_2027.yaml, 22.12.2026).
+STUMM_BEKANNT = {"modell-indizes": re.compile(r"noch nicht veröffentlicht: (VIX|VXV)\w* vom [\d-]+(, (VIX|VXV)\w* vom [\d-]+)*"
+                                              r"(, kein Einstieg)?$")}
 
 
 # ---------- Siegel ----------
@@ -207,6 +224,49 @@ def zustand_neu(lauf: str, alt: dict, steps, siegel: list[dict] | None, stamp: s
     return neu
 
 
+# ---------- Bots, die grün laufen und nicht handeln können ----------
+
+def stumme(root: Path) -> dict[str, str]:
+    """Bot -> Grund aus seinem Status (oben oder unter "blick"), wenn er damit nicht handeln kann."""
+    out = {}
+    for pfad in sorted((root / "journal").glob("*.json")):
+        d = lesen(pfad)
+        for text in (d.get("status"), (d.get("blick") or {}).get("status") if isinstance(d.get("blick"), dict) else None):
+            bekannt = STUMM_BEKANNT.get(pfad.stem)
+            if isinstance(text, str) and any(m.search(text) for m in STUMM) and not (bekannt and bekannt.search(text)):
+                out[pfad.stem] = re.sub(r"\d{6,}", "***", text)[:200]
+    return out
+
+
+def stumm_zaehlen(alt, jetzt_da: dict[str, str], stamp: str) -> dict[str, dict]:
+    """Seit wann ein Bot ohne Pause einen solchen Grund nennt. Es bleibt der erste Text stehen, damit ein neues Datum darin
+    die Datei nicht bei jedem Lauf ändert."""
+    alt = alt if isinstance(alt, dict) else {}
+    return {bot: alt[bot] if isinstance(alt.get(bot), dict) and _zeit(alt[bot].get("seit"))
+            else {"seit": stamp, "grund": grund} for bot, grund in jetzt_da.items()}
+
+
+def werktags(von: datetime, bis: datetime) -> timedelta:
+    """Zeit zwischen zwei Zeitpunkten ohne Samstag und Sonntag (UTC)."""
+    summe = timedelta()
+    while von < bis:
+        ende = min(bis, datetime(von.year, von.month, von.day, tzinfo=timezone.utc) + timedelta(days=1))
+        if von.weekday() < 5:
+            summe += ende - von
+        von = ende
+    return summe
+
+
+def stumm_alarm(stumm, stamp: str) -> list[str]:
+    jetzt, out = _zeit(stamp), []
+    for bot, v in sorted((stumm or {}).items()):
+        grund = str(v.get("grund"))
+        grenze = min((ab for m, ab in STUMM.items() if m.search(grund)), default=max(STUMM.values()))
+        if jetzt and werktags(_zeit(v["seit"]), jetzt) >= grenze:
+            out.append(f"{bot} läuft, kann aber seit {v['seit']} nicht handeln: {grund}")
+    return out
+
+
 # ---------- Abgleich Konto gegen Buch ----------
 
 def abgleich_texte(zustand: dict, stamp: str) -> list[str] | None:
@@ -254,6 +314,10 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     alt = lesen(pfad)
     siegel = siegel_pruefen(root) if name == "demo-bots" else None
     neu = zustand_neu(name, alt, steps, siegel, stamp)
+    if name == "demo-bots":
+        stumm = stumm_zaehlen(alt.get("stumm"), stumme(root), stamp)
+        if stumm:
+            neu["stumm"] = stumm
     geaendert = neu != alt
     if geaendert and not trocken:
         pfad.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -264,15 +328,16 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     # Der 15-Minuten-Lauf meldet auch für den 5-Minuten-Lauf, so gibt es je Check nur einen Absender.
     pine = alle_alarme(lesen(root / ZUSTAND["pine5m"]))
     out["alarm"] = out["alarm"] + [f"pine5m/{s}" for s in pine]
+    stumm = out["stumm"] = stumm_alarm(neu.get("stumm"), stamp)
     abgleich = out["abgleich"] = abgleich_texte(lesen(root / ABGLEICH), stamp)
     if trocken:
         return out
     ping(CHECK_SIEGEL, not siegel, key,
          "alle Siegel stimmen" if not siegel else "\n".join(s["text"] for s in siegel), senden)
-    ping(CHECK_SCHRITTE, not out["alarm"], key,
-         "kein Schritt scheitert wiederholt" if not out["alarm"]
-         else (f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
-               + ", ".join(out["alarm"])), senden)
+    schritte = [f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
+                + ", ".join(out["alarm"])] if out["alarm"] else []
+    ping(CHECK_SCHRITTE, not (schritte + stumm), key,
+         "\n".join(schritte + stumm) or "kein Schritt scheitert wiederholt", senden)
     if abgleich is not None:
         ping(CHECK_ABGLEICH, not abgleich, key, "Konten und Bücher stimmen überein" if not abgleich
              else "\n".join(abgleich), senden)

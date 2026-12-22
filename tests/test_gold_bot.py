@@ -1,8 +1,6 @@
 """The demo bot must trade exactly like the 250-EUR backtest (`run_live`) and never send orders on its own."""
 import math
-import re
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -414,8 +412,9 @@ def test_login_check_only_signs_in_and_out(monkeypatch, capsys):
     assert login_check.main(["demo"]) == 2 and len(calls) == 4
 
 
-def test_das_echte_konto_ist_in_diesem_repo_nicht_erreichbar():
-    """Kein Programm und kein Workflow kennt die Adresse des echten Kontos (Kritik zum Echtgeld-Konto, 22.12.2026)."""
+def test_der_client_kennt_nur_demo():
+    """Das echte Konto ist aus diesem Repo nicht erreichbar (Kritik zum Echtgeld-Konto, 22.12.2026). Ob die Adresse sonst
+    irgendwo steht, prüft tests/test_pakete.py nur bei PRs, damit ein fremder Kommentar nie den Gold-Bot anhält."""
     from gold.bot import capital
 
     assert list(capital.BASE_URLS) == ["demo"]
@@ -424,12 +423,6 @@ def test_das_echte_konto_ist_in_diesem_repo_nicht_erreichbar():
             CapitalClient("k", "i", "p", environment=umgebung)
     with pytest.raises(TypeError):
         CapitalClient("k", "i", "p", environment="live", allow_live=True)
-    root = Path(capital.__file__).resolve().parents[2]
-    dateien = [p for p in root.rglob("*") if p.suffix in (".py", ".yml", ".yaml") and "journal" not in p.parts
-               and not {".git", ".venv", "node_modules"} & set(p.parts)]
-    treffer = [p.relative_to(root).as_posix() for p in dateien
-               if re.search(r"(?<!demo-)api-capital\.backend", p.read_text(encoding="utf-8", errors="replace"))]
-    assert len(dateien) > 100 and treffer == []
 
 
 class FillingClient(FakeClient):

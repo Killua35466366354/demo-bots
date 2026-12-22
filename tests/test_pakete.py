@@ -77,3 +77,18 @@ def test_jede_action_haengt_an_einem_festen_commit(pfad):
     assert actions
     for a in actions:
         assert re.fullmatch(r"actions/[a-z-]+(/[a-z]+)?@[0-9a-f]{40}", a), f"{pfad.name}: {a}"
+
+
+def test_die_adresse_des_echten_kontos_steht_nirgends():
+    """Kein Programm und kein Workflow kennt die Adresse des echten Kontos von Capital.com. Der Client selbst wird in
+    tests/test_gold_bot.py geprüft. Diese Datei läuft nur bei PRs, kein Bot-Schritt hängt an ihr."""
+    dateien = [p for p in ROOT.rglob("*") if p.suffix in (".py", ".yml", ".yaml") and p.is_file()
+               and not {".git", ".venv", "node_modules", "journal"} & set(p.relative_to(ROOT).parts)]
+    treffer = [p.relative_to(ROOT).as_posix() for p in dateien
+               if re.search(r"(?<!demo-)api-capital\.backend", p.read_text(encoding="utf-8", errors="replace"))]
+    assert len(dateien) > 100 and treffer == []
+
+
+def test_kein_bot_schritt_haengt_an_dieser_datei():
+    for pfad in WORKFLOWS:
+        assert "test_pakete" not in pfad.read_text(encoding="utf-8"), pfad.name

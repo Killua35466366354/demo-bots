@@ -119,6 +119,9 @@ letzten Ergebnissen des Bots, weil die sonst die gemeinsame Woche verraten.
   hielt der Prüfung auf 1-Minuten-Kerzen nicht stand. Alle Euro-Zahlen zu Einsatz und Zweitmeinung sind darum zu hoch.
 - Der Test für den Einsatz findet einen echten kleinen Vorteil nach Holm nur in 28 bis 40 % der Fälle. Durchgefallen heißt
   dort: nicht bewiesen, nicht widerlegt.
+- In der Regeldatei steht an zwei Stellen, der Zins-Carry vom 10.12.2026 sei durchgefallen. Das stimmt nur für zwei seiner
+  drei Fassungen, die mit drei Kreuzen hat knapp bestanden (`suche/ergebnis_carry.md`). Die Rechnung hängt nicht daran.
+  Die versiegelte Datei bleibt, wie sie ist.
 - Die Wochen laufen im Programm von Donnerstag bis Mittwoch. Mit Wochen ab Montag fallen beide Einsatz-Wege genauso durch,
   Hälfte 1 sogar deutlicher (nach dem Ergebnis geprüft).
 

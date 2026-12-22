@@ -9,7 +9,7 @@ festgelegtes Urteil nach einer bestimmten Zahl von Trades.
 | Workflow | Was | Wann |
 |---|---|---|
 | `gold-bot.yml` | Gold-Bot (Strategien C und B aus `gold/strategies/`, Stop 1 x ATR), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) | jede Stunde zur Minute 11 |
-| `demo-bots.yml` | Kern-, Labor- und Mess-Bots (Vortag-Bots, US-Index-Rücksetzer, Nasdaq Noise-Band Long, London, Noise USD/JPY), Gold-Hand-Bot, Gold Groß-Box, Gold 4-Std.-Ausbruch, Prüfung nach 15/40 Trades, Rutsch-Regel und Frist, Vergleich aller Bots, Wache | jeden Tag rund um die Uhr, alle 15 Minuten |
+| `demo-bots.yml` | alle Bots, die mit einem Lauf je Viertelstunde auskommen (Liste in [docs/bots/README.md](docs/bots/README.md)), Prüfung nach 15/40 Trades, Rutsch-Regel und Frist, Abgleich Konto gegen Buch, Vergleich aller Bots, Wache | jeden Tag rund um die Uhr, alle 15 Minuten |
 | `pine5m.yml` | Pine-Gold-Bots, Scalper (Nasdaq, DAX, Nikkei), Gold-Staffel, Gold-Zonen Bruch | alle 5 Minuten |
 | `tests.yml` | alle Tests | bei jedem Pull Request |
 
@@ -22,12 +22,14 @@ Welcher Bot auf welchem Konto handelt, zeigen `journal/konten.json` (Bots unter 
 ## Alarme
 
 Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthchecks.io) (Checks `gold-bot`, `demo-bots`,
-`pine5m`). Bleibt eine Meldung aus, kommt eine E-Mail. Dazu prüft `suche/wache.py` bei jedem 15-Minuten-Lauf zwei Dinge.
+`pine5m`). Bleibt eine Meldung aus, kommt eine E-Mail. Dazu meldet `suche/wache.py` bei jedem 15-Minuten-Lauf drei Dinge.
 
 - Check `siegel`: Jede Regeldatei `suche/VORAB_*.yaml` steht mit ihrer Prüfsumme im Protokoll. Sonst öffnen die Bots
   nichts mehr, und das soll jemand merken.
-- Check `bot-schritte`: Kein Bot-Schritt ist 3 Läufe in Folge gescheitert. Die Schritte laufen mit `continue-on-error`,
-  ein Fehler macht den Lauf also nicht rot.
+- Check `bot-schritte`: Kein Bot-Schritt ist 3 Läufe in Folge oder 6-mal in 24 Stunden gescheitert. Die Schritte laufen
+  mit `continue-on-error`, ein Fehler macht den Lauf also nicht rot.
+- Check `abgleich`: Was auf den Demokonten liegt, stimmt mit den Aufzeichnungen der Bots überein (`suche/abgleich.py`,
+  jede Stunde). In der ersten Woche nach dem Start schreibt der Abgleich nur mit und löst noch keinen Alarm aus.
 
 ## Regeln
 

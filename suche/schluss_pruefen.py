@@ -18,7 +18,8 @@ gold-ausbruch4h-vier führt seine Stücke in stuecke.jsonl und zählt Runden in 
 seine Runde wird neu zusammengezählt. Zeigt der Broker zu einem geschätzten Schluss einen Ausstieg von Hand, steht das
 danach auch im Grund. Jede Berichtigung steht im Log des Bots. Die Zustände der Bots (Summe R für die Pause, Kontostand
 der Bündel) rechnet es nicht um. Es sendet keine Order und liest beim Broker nur. Gibt es nichts nachzuprüfen, meldet es
-sich gar nicht erst an.
+sich gar nicht erst an. Einmal in der Stunde vergleicht es mit derselben Anmeldung die Konten mit dem Buch der Bots
+(suche/abgleich.py).
 
     python -m suche.schluss_pruefen                # nachprüfen und schreiben
     python -m suche.schluss_pruefen --nur-zeigen   # nur zeigen, was offen ist, ohne Anmeldung
@@ -404,6 +405,7 @@ def alle_konten() -> dict[str, str]:
 def main(argv: list[str]) -> int:
     from gold.bot.capital import CapitalClient
     from gold.bot.runner import CRED_KEYS, clean_credentials
+    from suche import abgleich
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--nur-zeigen", action="store_true", help="nur zeigen, was offen ist, ohne Anmeldung")
@@ -411,21 +413,33 @@ def main(argv: list[str]) -> int:
     jetzt = datetime.now(timezone.utc)
     auf = auftraege(JOURNAL, _zeit(jetzt))
     print("Offene Schlusskurse:", {bot: len(n) for bot, n in auf.items()} or "keine")
-    if args.nur_zeigen or not auf:
+    vergleichen = abgleich.faellig(JOURNAL, jetzt)
+    if args.nur_zeigen or not (auf or vergleichen):
         return 0
     konten = alle_konten()
-    if not any(konto for konto, _ in nach_konto(auf, konten, JOURNAL)):
+    if auf and not any(konto for konto, _ in nach_konto(auf, konten, JOURNAL)):
         print("Zu keiner Zeile ist das Konto bekannt, nichts nachgeprüft")
-        return 0
+        auf = {}
+        if not vergleichen:
+            return 0
     creds = clean_credentials({k: os.environ.get(k, "") for k in CRED_KEYS})
     if not all(creds):
         print("Keine Capital.com-Zugangsdaten, nichts nachgeprüft")
         return 0
     client = CapitalClient(*creds, environment="demo")
     client.login()
+    vorher, ergebnis = client.account_id, []
     try:
-        ergebnis = pruefe(client, konten, JOURNAL, jetzt)
+        if auf:
+            ergebnis = pruefe(client, konten, JOURNAL, jetzt)
+        if vergleichen:                     # nach dem Nachprüfen, damit das Geld schon mit dem berichtigten Kurs rechnet
+            try:
+                abgleich.lesung(client, abgleich.konten_der_bots(), JOURNAL, jetzt)
+            except Exception as err:        # noqa: BLE001 - der nächste Lauf versucht es wieder, sonst meldet es die Wache
+                print(f"Abgleich nicht gelungen ({type(err).__name__})")
     finally:
+        with contextlib.suppress(Exception):
+            client.switch_account(vorher)   # wie die Bots: am Ende ist wieder das Konto aktiv, das es vorher war
         with contextlib.suppress(Exception):
             client.logout()
     for e in ergebnis:

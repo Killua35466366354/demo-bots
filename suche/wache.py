@@ -18,6 +18,10 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
    Gold-Zonen-Schritt scheiterte seit dem 14.12.2026 bis zu 90-mal am Tag an der Anmeldung, aber immer nur jeden dritten
    Lauf, und niemand bekam eine Meldung.
 
+3. Abgleich Konto gegen Buch (seit 22.12.2026). suche/abgleich.py vergleicht jede Stunde, was auf den Demokonten liegt,
+   mit dem Buch der Bots. Die Wache meldet das Ergebnis als eigenen Check "abgleich", auch wenn seit ABGLEICH_ALT keine
+   Lesung mehr gelang.
+
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
 
@@ -49,6 +53,9 @@ STAMP = "%Y-%m-%dT%H:%MZ"
 ZUSTAND = {"demo-bots": "journal/wache.json", "pine5m": "journal/pine-wache.json"}
 CHECK_SIEGEL = "siegel"
 CHECK_SCHRITTE = "bot-schritte"
+CHECK_ABGLEICH = "abgleich"
+ABGLEICH = "journal/abgleich/state.json"   # schreibt suche/abgleich.py jede Stunde
+ABGLEICH_ALT = timedelta(hours=3)          # so lange darf die letzte Lesung her sein
 
 
 # ---------- Siegel ----------
@@ -200,6 +207,23 @@ def zustand_neu(lauf: str, alt: dict, steps, siegel: list[dict] | None, stamp: s
     return neu
 
 
+# ---------- Abgleich Konto gegen Buch ----------
+
+def abgleich_texte(zustand: dict, stamp: str) -> list[str] | None:
+    """Was der stündliche Abgleich zu melden hat, leer heißt alles gut. None vor der ersten Lesung (dann keine Meldung)."""
+    if not zustand:
+        return None
+    out = [str(t) for t in zustand.get("alarm") or []]
+    jetzt = _zeit(stamp)
+    try:
+        alt = jetzt is not None and jetzt - datetime.fromisoformat(str(zustand.get("stand"))) > ABGLEICH_ALT
+    except (TypeError, ValueError):
+        alt = True
+    if alt:
+        out.append(f"Seit {zustand.get('stand')} ist kein Abgleich der Konten mehr gelungen")
+    return out
+
+
 # ---------- Melden ----------
 
 def ping(slug: str, ok: bool, key: str | None, text: str = "", senden=None) -> bool:
@@ -240,6 +264,7 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     # Der 15-Minuten-Lauf meldet auch für den 5-Minuten-Lauf, so gibt es je Check nur einen Absender.
     pine = alle_alarme(lesen(root / ZUSTAND["pine5m"]))
     out["alarm"] = out["alarm"] + [f"pine5m/{s}" for s in pine]
+    abgleich = out["abgleich"] = abgleich_texte(lesen(root / ABGLEICH), stamp)
     if trocken:
         return out
     ping(CHECK_SIEGEL, not siegel, key,
@@ -248,6 +273,9 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
          "kein Schritt scheitert wiederholt" if not out["alarm"]
          else (f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
                + ", ".join(out["alarm"])), senden)
+    if abgleich is not None:
+        ping(CHECK_ABGLEICH, not abgleich, key, "Konten und Bücher stimmen überein" if not abgleich
+             else "\n".join(abgleich), senden)
     return out
 
 

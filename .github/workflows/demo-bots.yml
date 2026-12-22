@@ -601,7 +601,9 @@ jobs:
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
       # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
       # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den achtzehn Testgruppen.
-      - name: Schlusskurse nachprüfen (nur lesen)
+      # Einmal in der Stunde vergleicht er mit derselben Anmeldung, was auf den Demokonten liegt, mit dem Buch der Bots
+      # (suche/abgleich.py, journal/abgleich/). Auch das liest nur. Den Alarm schickt die Wache am Ende des Laufs.
+      - name: Schlusskurse nachprüfen und Konten abgleichen (nur lesen)
         id: schlusskurse
         if: ${{ !cancelled() && inputs.dry_run != true }}
         continue-on-error: true
@@ -612,7 +614,7 @@ jobs:
           TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
         run: |
           if [ "$TESTS_OK" != "true" ]; then
-            python -m pytest -q tests/test_schluss_pruefen.py
+            python -m pytest -q tests/test_schluss_pruefen.py tests/test_abgleich.py
           fi
           python -m suche.schluss_pruefen
 

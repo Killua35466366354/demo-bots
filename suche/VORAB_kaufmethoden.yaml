@@ -1,0 +1,96 @@
+# Runde "Kaufmethoden" (Bot-Rat, 22.12.2026). Festgelegt, bevor ein einziges Ergebnis dieser Methoden gerechnet wurde.
+# Kiron, 22.12.2026 16:58 UTC: "versuche ansonsten nochmal die Strategien alle einzeln so langsam zu verbessern ... Es geht
+# ja nicht unbedingt darum, dass eine Strategie super, super toll und super viel Profit macht, sondern vielleicht eher darum,
+# dass viele Strategien zusammen im Monat viel Profit machen ... Am besten ist dann sozusagen manchmal auch, wenn du am besten
+# irgendwie kaufst, wenn es gerade in der Mitte mäßig ist. Aber das ist auch vielleicht nicht unbedingt die beste
+# Kaufmethode. Überleg dir da, was so die schlausten Kaufmethoden sind".
+
+format: 1
+kaufmethoden:
+  frage: >-
+    Verdienen die laufenden Regel-Bots mehr, wenn sie bei denselben Signalen, Stops und Ausstiegen anders kaufen?
+  warum_neu: >-
+    Das Archiv (strategie-katalog/verworfen) hat Ausstiege, Filter, Pausen und Einsatz oft geprüft. Zum Kaufzeitpunkt der
+    laufenden Bots gibt es nur "eine oder zwei Kerzen warten" (Lehre 20) und die Einstiegskerze der Vortag-Bots (Lehre 10).
+    Das Verbesserungs-Komitee hat am 22.12.2026 bestätigt, dass es keinen dieser Wege gerechnet hat.
+  programme:
+    ordner: Projektordner bot-rat/2026-12-22-kaufmethoden
+    kaufmethoden.py: d36d8d74b72a17421e48ace136af58233d8e072afef28806417710cc9181762e
+    tiefen.json: 02239007756ce67b8c63ce4bd99d08793d4444ae65d050eea1d5e0c8abf289c6
+    welten.jsonl: 8f3d81e771c39d5f0b776b6638689c78f80dc90adbab7b352e386844faf704dd
+    trades_original.csv.gz: 52a06712386160b23710e53ae81979c81110f0ba995f87c5b06796dd35e0efbd
+  originale: >-
+    trades_bauen.py holt die Trades jedes Bots aus seinem eigenen, unveränderten Rechen-Code und trifft die bekannten Zahlen
+    (zum Beispiel Index-Modell 1.874 Trades und +45,7 R seit 2024, Groß-Box 1.375 Trades und +65,0 R, Gold-C/B Gewinnfaktor 1,34).
+    Der Weg danach kommt aus 5-Minuten-Kerzen (Bid) in echter UTC mit dem Spread je Viertelstunde von Capital.com.
+  gruppen:
+    trend: [gold-ausbruch4h, gold-cb, gold-grossbox, krypto-ausbruch4h, welt-ausbruch4h, r7-nasdaq-noise-long]
+    ruecksetzer: [r5-ruecksetzer-us500, r5-ruecksetzer-us100, williams-us, krypto-bollinger, modell-indizes, vix-sprung]
+    warum_gruppen: >-
+      Ein einzelner Bot hat zu wenige Trades, um eine kleine Verbesserung zu beweisen. Zwölf Bots mal drei Methoden wären
+      36 Tests. Geprüft wird je Bot-Art, die Zahlen je Bot stehen als Auskunft dabei.
+    nur_auskunft: >-
+      scalp-us100 und scalp-de40, weil ihr Rückblick nach Lehre 59 nicht zählt.
+    nicht_gerechnet: >-
+      Gold-Zonen kaufen schon mit einer Limit-Order. Gold-Staffel hat dieselben Käufe wie Gold-C/B. Die Bündel kopieren
+      andere Bots. London GBP/USD, der Rücksetzer US30, der Nikkei-Scalper, Noise USD/JPY und Short nach Spätmeldung haben zu wenige Trades oder
+      keine passenden Kurse. Pine-K5 ist Kirons Hand-Bot. Vortag ist beendet.
+  gleich_bleibt: >-
+    Signal, Richtung, Stop als Preis, Ziel als Preis und Ausstiegszeit des Originals. Die Stückzahl bleibt auch gleich.
+    Gezählt wird in R des Originals (1 R = Abstand vom Kauf des Originals zum Stop), damit ein kleinerer Abstand zum Stop
+    die Zahl nicht schöner macht. Ein Signal ohne Kauf zählt 0 R und bleibt in der Rechnung. Die Übernachtgebühr bleibt die
+    des Originals, auch wenn später gekauft wird. Wird ein Signal ausgelassen, nimmt der Bot dafür kein anderes.
+  methoden:
+    etwas_guenstiger: >-
+      Statt sofort zum Markt eine Limit-Order etwas günstiger. Tiefe je Bot so, dass vor 2024 drei von vier Signalen gefüllt
+      worden wären, höchstens 0,25 R.
+    in_der_mitte: >-
+      Kirons Mitte. Limit-Order so tief, dass vor 2024 jedes zweite Signal gefüllt worden wäre, höchstens 0,5 R, also
+      genau in der Mitte zwischen Kauf und Stop.
+    erst_bestaetigen: >-
+      Kaufen erst, wenn der Kurs ein Stück in die richtige Richtung lief (Stop-Order). Tiefe je Bot so, dass vor 2024 drei
+      von vier Signalen ausgelöst hätten, höchstens 0,25 R.
+    tiefen: >-
+      Stehen in tiefen.json. Bestimmt nur aus dem Weg des Kurses nach Signalen vor 2024, nie aus Gewinn oder Verlust, und
+      nur eine Tiefe je Methode und Bot. Es gibt keine Auswahl unter mehreren Tiefen.
+  fuellung:
+    limit: >-
+      Gefüllt erst, wenn der Kaufkurs (Tief plus Spread) ein halbes Spread unter der Order liegt, beim Verkauf gespiegelt.
+      Springt der Kurs in einer Lücke darüber hinweg, füllt sie zur Eröffnung. Gültig bis zum ersten Ausstieg des
+      Originals, auch einem Teil-Ausstieg. Endet das Original im Stop unter dem Limit, war die Order gefüllt.
+    bestaetigung: >-
+      Füllt an der Marke plus halbes Spread, nach einer Lücke zur Eröffnung. Berührt die Kerze des Stops auch die Marke,
+      gilt der Kauf und der Verlust.
+  haelfte_haelfte: >-
+    Halb sofort und halb per Limit ist rechnerisch genau der halbe Unterschied der Limit-Methode und hat denselben p-Wert.
+    Es ist darum kein eigener Test und steht nur als Satz im Ergebnis.
+  teure_stunden: >-
+    Kein Test. Die reine Kostenmessung (kosten.py, ohne ein Trade-Ergebnis zu lesen) zeigt, dass das Meiden teurer Stunden
+    höchstens etwa 1,35 € im Monat beim Index-Modell spart (DAX, FTSE und Nikkei nachts) und bei allen anderen unter 0,35 €,
+    bei 5 € je Trade.
+  fenster: {von: 2024-01-01, mitte: 2025-06-01, bis: 2026-10-30}
+  urteil:
+    einheit: je Gruppe und Methode, sechs Tests
+    p_wert: >-
+      Unterschied Methode minus Original je Signal, summiert je Woche, Vorzeichen 10.000-mal zufällig gedreht, einseitig.
+      Dazu der Anteil von 1.200 erfundenen Märkten ohne Vorteil mit mindestens so kleinem p-Wert. Es zählt der größere der beiden.
+    holm: {alpha: 0.05, anzahl: 6}
+    bestanden_heisst:
+      - p nach Holm unter der Grenze
+      - Unterschied über 0 in beiden Hälften und in 2026
+      - Gewinnfaktor der Gruppe nicht schlechter als beim Original
+      - Unterschied auch mit 1,5-fachem Spread über 0
+      - mindestens 100 gefüllte Trades
+      - mehr als die Hälfte der Bots der Gruppe besser als ihr Original
+  was_die_pruefung_sehen_kann: >-
+    In den erfundenen Märkten streut der Unterschied je Gruppe um 20 bis 38 R. Sicher findet die Prüfung darum nur
+    Verbesserungen ab etwa 60 bis 110 R in 34 Monaten, bei 5 € je Trade etwa 9 bis 17 € im Monat. Kleinere bleiben
+    unbewiesen, das heißt nicht, dass es sie nicht gibt.
+  kosten_sieb: Kirons eigene Frage, sie wird ohne Sieb gerechnet.
+  auskunft: >-
+    Zahlen je Bot, die Jahre vor 2024, das tiefste Tal und das Ergebnis je gefülltem Trade. Nichts davon ändert das Urteil.
+  wenn_bestanden: >-
+    Kein laufender Bot ändert sich. Der Bot der Gruppe mit dem größten Unterschied, der in beiden Hälften besser war, wird
+    Kandidat für einen Zwilling nach VORAB_zwilling.yaml, nur nach Kirons Wahl auf einer Karte und über einen PR.
+  wenn_nicht_bestanden: >-
+    Archiv und Lehre. Keine andere Tiefe, keine andere Gruppe und keine Auswahl einzelner Bots nach dem Ergebnis.

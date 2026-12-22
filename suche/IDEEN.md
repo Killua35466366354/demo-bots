@@ -510,3 +510,9 @@ Gewinn. Nicht mit anderen Märkten, Stops, Zeiten oder nur einer Richtung neu re
 ins Stop-Loss kommen"):** Der Stop folgt dem besten Gewinn auf die Hälfte, scharf nach einem Viertel oder der Hälfte des Wegs, mit und ohne
 Ziel, auch mit Short statt Long. Ergebnis `suche/ergebnis_tracker.md`, 0 von 24 bestanden. Der frühe Tracker rettet bei Verlierern 1.085 R und
 nimmt Gewinnern 980 R, aus −232 R werden −126 R. Umgedreht macht er es schlechter. Nicht mit anderer Grenze oder anderem Anteil neu rechnen.
+
+**Neubau für Bots ohne Gewinn (22.12.2026, Kirons Wunsch, dass alles ohne Gewinn "nochmal in Verbesserung" kommt):** Rund 2.500 Fassungen je
+Markt auf Kursen bis 2023, für Krypto, Gold, Yen, Pfund, Dollar-Paare und Indizes, dazu dieselbe Suche auf 24 erfundenen Märkten. Nur drei
+Fassungen waren besser als Glück und wurden ab 2024 gerechnet. Ergebnis `suche/ergebnis_neubau.md`, 0 von 3 bestanden. Das Krypto-Band
+auf 4-Stunden-Kerzen kam auf Gewinnfaktor 1,40 und 12 € im Monat bei 10 € je Trade und scheiterte nur knapp an der Zufallsprobe. Nicht mit
+anderen Uhrzeiten, Kerzen, Coins oder Startzeiten neu rechnen, entscheiden können nur neue Kurse.

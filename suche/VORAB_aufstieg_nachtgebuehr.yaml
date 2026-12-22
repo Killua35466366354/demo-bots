@@ -1,0 +1,49 @@
+# Aufstieg zu echtem Geld: Die Gebühr über Nacht zählt bei jedem Bot mit.
+#
+# Ergänzt suche/VORAB_aufstieg_alle.yaml, VORAB_aufstieg_vortag.yaml, VORAB_aufstieg_regel.yaml und VORAB_prueftage.yaml, ersetzt keine von
+# ihnen und lockert nichts. Sie zieht nur etwas ab.
+#
+# Kiron, 22.12.2026 19:37 UTC: "Einfach auch nochmal sicher gehen, dass alles, was nicht profitabel ist, nicht mitgerechnet wird." Beim Nachrechnen
+# für ein echtes Konto (Thread "Ein Echtgeld-Konto mit allen Strategien vorbereiten") fiel auf, dass einige Bots ihr R ohne diese Gebühr
+# buchen. Die Regeldatei der Groß-Box sagt das offen ("Übernachtgebühren stehen nicht im R, nur im Kontostand"). Andere Bots ziehen sie seit ihrem
+# Start ab. In einer gemeinsamen Hürde darf das nicht verschieden sein.
+#
+# Diese Zahlen waren bekannt, als die Datei geschrieben wurde (Stand 22.12.2026, Summe R ohne und mit Gebühr). Groß-Box 12,00 und 11,48,
+# Gold-Bot C/B 6,83 und 6,44, Pine-K5 31,62 und 30,97, Gold-Staffel -2,83 und -2,84, Bündel ohne Gold -2,72 und -2,85, Gold-Bündel -1,59 und
+# -1,79, V1 -0,91 und -1,19, Rücksetzer US30 -1,00 und -1,02. Die Gruppe aller Bots geht von 32,53 auf 30,94, ihr Gewinnfaktor von 1,25 auf 1,24.
+# Kein Urteil ändert sich dadurch heute.
+
+format: 1
+aufstieg_nachtgebuehr:
+  bots:                            # sie buchen R ohne Gebühr, alle anderen ziehen sie selbst ab oder halten nie über Nacht
+    - gold-cb
+    - gold-grossbox
+    - gold-staffel
+    - pine-k5
+    - us500-ruecksetzer
+    - r5-ruecksetzer-us100
+    - r5-ruecksetzer-us30
+    - buendel9
+    - gold-buendel
+    - v1-wachsend
+  saetze_pct_jahr:                 # Kauf und Verkauf, immer Kosten. Wie nacht_pro_jahr in suche/VORAB_notizen_runde.yaml
+    metall: {long: 6.5, short: 2.0}
+    index: {long: 6.5, short: 2.0}
+    fx: {long: 2.0, short: 2.0}
+    krypto: {long: 20.0, short: 20.0}
+  metall: [GOLD, SILVER]
+  krypto: [BTCUSD, ETHUSD]
+  ohne_epic: metall                # Trades ohne Marktname kommen nur von Gold-Bots
+  regel: >-
+    Je Trade zählen die Kalendernächte über 17:00 Uhr New York zwischen Einstieg und Schluss, ein Wochenende also dreifach. Gebühr in R ist Satz
+    durch 365 mal Nächte mal Einstiegskurs durch Stop-Abstand beim Einstieg. Sie wird vom gebuchten R abgezogen. Steht im Trade schon eine
+    Gebühr (Feld gebuehr_r), wird nichts abgezogen. Ein Teil, der früher schließt, spart hier keine Gebühr, das rechnet eher zu streng.
+  kein_gewinn: >-
+    Zahlt der Broker auf eine Seite Geld aus, zählt es nicht. So wird durch diese Datei nie ein Bot besser.
+  gilt_fuer: >-
+    Rangliste, Aufstieg jedes Bots, Kombi und Gruppe in suche/vergleich.py, für alle Trades seit dem Start. Die Trade-Dateien, das Euro-Ergebnis, die
+    Prüfung nach 15 und 40 Trades und der Vergleich eines Zwillings mit seinem Original bleiben, wie ihre Regeldateien sie festlegen.
+  gilt: Solange die Prüfsumme dieser Datei im Protokoll steht. Fehlt sie, gelten die Dateien oben ohne Abzug.
+  nie_von_selbst: >-
+    Diese Datei ändert sich nie. Eine neue Regel bekommt eine neue Datei. Echtes Geld gibt es weiter nur nach Kirons Ja auf einer Karte und einem
+    PR im privaten Repo, den Kiron selbst merged.

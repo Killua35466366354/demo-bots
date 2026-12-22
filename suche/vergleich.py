@@ -78,6 +78,10 @@ WOCHEN_BEWERTUNG = (pd.Timestamp("2026-10-30") - pd.Timestamp("2025-01-01")).day
 EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
 GOLD = dp.HAUPT_BOT                 # Gold-Bot C/B auf dem Hauptkonto
 GOLD_LONG = "gold-cb-long"           # Mess-Zeile: nur die C-Trades des Gold-Bots (suche/VORAB_messbots.yaml)
+# Nachträge zum Rückblick einer Karte. Der Text selbst steht in der versiegelten Regeldatei und bleibt dort, wie er war.
+NACHTRAG = {"buendel9": "Nachtrag vom 22.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 "
+                        "Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 18 € im Monat (2,6 % Rendite "
+                        "pro Monat)."}
 MESS_TEXT = {"status": "messung", "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"}
 # Gold fürs Urteil: nur Trades mit der jetzigen Regel (Stop 1 x ATR seit 03.11.2026 09:05 UTC, gleicher Start wie
 # gold/bot/VORAB_sicherheit.yaml). Der Wochenbericht zeigt zusätzlich alle Demo-Trades seit 31.10. (Kritik D7).
@@ -636,6 +640,10 @@ def _einheit(trades: list[dict]) -> str:
     return "r"
 
 
+def _mit_nachtrag(bid: str, text: str | None) -> str | None:
+    return " ".join(x for x in (text, NACHTRAG.get(bid)) if x) or None
+
+
 def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None,
             rp: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
     """Bots mit festem Konto (suche/mitnutzer.py), die neue Trades öffnen: eine Zeile je Bot aus seinem eigenen Journal
@@ -672,7 +680,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
                     "einheit": "%" if feld == "pct" else "R",
                     "urteil": z.get("urteil"), "vorab": karte.get("vorab"),
-                    "test": karte.get("test") or karte.get("backtest"),
+                    "test": _mit_nachtrag(bid, karte.get("test") or karte.get("backtest")),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
                     "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),
                     "gezaehlt": trades if hand_bot else ohne,

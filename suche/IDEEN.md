@@ -461,3 +461,9 @@ als der VIX, und kaufen, wenn sie billiger sind (Simon und Campasano 2014, Karte
 `suche/ergebnis_angst_aufschlag.md`, 0 von 2 bestanden. Seit 2024 Gewinnfaktor 0,77, mit Gegengewicht im US500 0,44, ohne jede
 Kosten 1,02 und 0,74. Der Spread kostet rund 0,8 % je Trade, die Prämie bringt in fünf Tagen weniger. Nicht mit anderer Schwelle
 oder Haltezeit neu rechnen.
+
+**Coinbase-Aufschlag (22.12.2026, Bot-Rat, Familien 4 und 6 der neuen Bot-Familien):** Bitcoin und Ether für 24 Stunden kaufen, wenn
+US-Käufer auf Coinbase deutlich mehr zahlen als der Rest der Welt auf Binance. Ergebnis `suche/ergebnis_coinbase_aufschlag.md`,
+0 von 2 bestanden. Die starke Fassung hatte Gewinnfaktor 1,96, aber nur 93 Trades und p 0,029, rund 42 € in 34 Monaten mit 5 €
+je Trade. Ein Beweis bräuchte gut sechs Jahre. Die Finanzierungsrate bekam keine neue Fassung. Nicht mit anderer Schwelle oder
+Haltezeit neu rechnen.

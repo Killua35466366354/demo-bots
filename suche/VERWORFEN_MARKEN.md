@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 308 Einträgen in `suche/VERWORFEN.md` lassen sich 113 mit Trades und Gewinnfaktor einordnen. 77 davon sind klar
-schlecht, 31 hatten zu wenig Daten für ein sicheres Nein.
+Von 317 Einträgen in `suche/VERWORFEN.md` lassen sich 122 mit Trades und Gewinnfaktor einordnen. 82 davon sind klar
+schlecht, 34 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -20,6 +20,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 |---|---|---|
 | Bitcoin short nach einem Schocktag | 6 | 4,16 |
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
+| Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
@@ -27,6 +28,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung ab 7,5 % | 190 | 1,36 |
 | US-Indizes nach starken und schwachen Anleihe-Auktionen | 323 | 1,36 |
 | Geduld mit Notstop | 419 | 1,34 |
+| Dem Zwei-Stunden-Stoß bei Bitcoin und Ether 21 Stunden folgen | 570 | 1,34 |
 | 4-Std.-Ausbruch auf Silber | 139 | 1,33 |
 | VIX-Sprung mit Geduld-Ausstieg | 124 | 1,33 |
 | Ruhiger Termin-Bot: Tag vor einem Börsenfeiertag und Tag vor dem EZB-Entscheid | 140 | 1,33 |
@@ -38,6 +40,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Acht Chart-Muster mit berichtigten Wendepunkten | 195 | 1,26 |
 | Schwung nach der Fed | 89 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
+| Gold-Ausbruch aus der Spanne von 3 bis 6 Uhr Broker-Zeit | 554 | 1,21 |
 | Schwung nach der Fed, mit richtiger Uhr nachgerechnet | 105 | 1,20 |
 | VIX-Sprung auf Yen-Paaren | 204 | 1,16 |
 | Fed-Zyklus, Wochen 2, 4, 6 | 552 | 1,14 |
@@ -59,11 +62,13 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Geduld auf fünf Indizes | 997 | 1,28 |
 | Große Box (Test) | 945 | 1,21 |
 | VIX-Sprung, 3 Stufen, Ziel 0,2 ATR | 833 | 1,18 |
+| Ausbruch aus der Spanne von 2 bis 6 Uhr Broker-Zeit | 955 | 1,17 |
 
 ## Klar schlecht
 
 | Eintrag | Trades | Gewinnfaktor |
 |---|---|---|
+| Zwei-Stunden-Stoß bei Bitcoin und Ether, nur in Richtung des 20-Tage-Trends | 1.741 | 1,18 |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei mit vier Startzeiten | 1.589 | 1,08 |
 | Bollinger + RSI Krypto umgedreht, Stop 1,5 ATR, Ziel 2 R | 1.150 | 1,07 |
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,5 ATR | 1.805 | 1,06 |
@@ -76,6 +81,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell, 3 Stufen, Ziel 0,2 ATR | 3.462 | 0,98 |
 | NR7-Ausbruch | 1.018 | 0,97 |
 | Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
+| Mehrere Zeitebenen umgedreht (Stop und Ziel getauscht) | 2.784 | 0,97 |
 | Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
 | KI liest Charts mit bloßem Auge, jede Antwort | 577 | 0,96 |
 | Spiegel: Tagestrend, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 6.209 | 0,95 |
@@ -84,6 +90,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
 | Bündel aus allem, was im Rückblick ab 1,15 lag | 2.285 | 0,94 |
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
+| Ausbruch über das Hoch oder Tief der Vorwoche | 295 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
 | Supertrend 4 Std. | 379 | 0,91 |
 | Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
@@ -94,6 +101,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
+| Mehrere Zeitebenen mit früherem Gewinnziel | 2.884 | 0,88 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
 | Bollinger + RSI umgedreht (gespiegelt) | 4.001 | 0,86 |
 | Spiegel: ohne Vorhersage, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 5.329 | 0,86 |
@@ -113,6 +121,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Mehrere Zeitebenen, Fehlausbruch unter das alte Tief | 343 | 0,84 |
 | Vormittag sagt Nachmittag in Tokio | 461 | 0,83 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen nur mit dem Tagestrend | 2.083 | 0,83 |
+| Einem früheren Fondsmanager folgen, dessen Tagesberichte öffentlich sind (Vorzeichen seiner Prognose) | 169 | 0,83 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 2 Kerzen | 16.815 | 0,82 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 2 Kerzen nur mit dem Tagestrend | 7.707 | 0,82 |
 | Bild-Modell, gewichtete Bildpunkte | 2.185 | 0,82 |

@@ -35,6 +35,8 @@ Repo. Dieses Modul liest nur Dateien (journal/, suche/*.yaml), spricht mit keine
    versiegelt): Die Hürden zählen nur noch nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61. Reif ist nur, wer
    den letzten Prüftag bestanden hat und die Hürden auch heute hält. Ist die Gruppe am 10.03.2027 nicht reif, endet sie als
    Weg zu echtem Geld.
+10. Gebühr über Nacht nach suche/VORAB_aufstieg_nachtgebuehr.yaml (nur wenn versiegelt): Die Groß-Box, Pine-K5, die Bündel
+   und einige andere buchen ihr R ohne diese Gebühr. Hier wird sie abgezogen, bevor irgendetwas gezählt wird.
 
     python -m suche.vergleich                # Text
     python -m suche.vergleich --schreiben    # dazu journal/vergleich.json und journal/vergleich.md
@@ -76,6 +78,8 @@ VORAB_TAGE = ROOT / "suche" / "VORAB_beweiszeile_tage.yaml"
 KEY_TAGE = "VORAB_beweiszeile_tage sha256 "
 VORAB_PRUEFTAGE = ROOT / "suche" / "VORAB_prueftage.yaml"
 KEY_PRUEFTAGE = "VORAB_prueftage sha256 "
+VORAB_NACHT = ROOT / "suche" / "VORAB_aufstieg_nachtgebuehr.yaml"
+KEY_NACHT = "VORAB_aufstieg_nachtgebuehr sha256 "
 AUSWAHL = ROOT / "suche" / "auswahl.yaml"
 WOCHEN_BEWERTUNG = (pd.Timestamp("2026-10-30") - pd.Timestamp("2025-01-01")).days / 7   # Fenster der Bewertung
 EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
@@ -144,6 +148,59 @@ def regel_prueftage() -> dict | None:
     """Feste Prüftage und das Ende der Gruppe (VORAB_prueftage.yaml, Kirons Wahl vom 22.12.2026), nur wenn versiegelt. Sonst
     zählt wie vorher jeder Lauf."""
     return _versiegelt(VORAB_PRUEFTAGE, KEY_PRUEFTAGE, "prueftage")
+
+
+def regel_nacht() -> dict | None:
+    """Die Gebühr über Nacht für Bots, die R ohne sie buchen (VORAB_aufstieg_nachtgebuehr.yaml), nur wenn versiegelt."""
+    return _versiegelt(VORAB_NACHT, KEY_NACHT, "aufstieg_nachtgebuehr")
+
+
+def _naechte(auf: str, zu: str) -> int:
+    """Kalendernächte über 17:00 New York zwischen Einstieg und Schluss."""
+    def tag(x: str):
+        t = pd.Timestamp(x)
+        t = t.tz_localize("UTC") if t.tzinfo is None else t
+        return (t.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=7)).date()
+    return max((tag(zu) - tag(auf)).days, 0)
+
+
+def nachtgebuehr(t: dict, rn: dict) -> float | None:
+    """Gebühr eines Trades in R. None, wenn er über Nacht lief und sein Stop-Abstand oder seine Seite fehlt."""
+    if t.get("gebuehr_r") is not None:
+        return 0.0                                      # der Bot hat sie schon abgezogen
+    auf, zu, ein = t.get("opened_utc"), t.get("closed_utc"), t.get("entry")
+    if not auf or not zu:
+        return None
+    n = _naechte(str(auf), str(zu))
+    if n == 0:
+        return 0.0
+    dist = t.get("dist") or t.get("stop_dist")
+    anfang = t.get("stop_start") if t.get("stop_start") is not None else t.get("stop")
+    if not dist and ein is not None and anfang is not None:
+        dist = abs(float(ein) - float(anfang))
+    seite = {"long": 1, "short": -1}.get(str(t.get("side")), t.get("richtung"))
+    if not dist or ein is None or seite not in (1, -1):
+        return None
+    epic = t.get("epic")
+    art = (rn["ohne_epic"] if not epic else "metall" if epic in rn["metall"] else "krypto" if epic in rn["krypto"]
+           else "fx" if len(epic) == 6 and epic.isalpha() else "index")
+    satz = float(rn["saetze_pct_jahr"][art]["long" if seite == 1 else "short"])
+    return satz / 100 / 365 * n * float(ein) / float(dist)
+
+
+def mit_gebuehr(bid: str, trades: list[dict], rn: dict | None) -> list[dict]:
+    """Die Trades mit dem R nach Gebühr. Der gebuchte Wert steht daneben als r_gebucht. Die Trade-Datei bleibt."""
+    if rn is None or bid not in rn["bots"]:
+        return trades
+    out = []
+    for t in trades:
+        g = nachtgebuehr(t, rn) if t.get("r") is not None else 0.0
+        out.append(t if not g else {**t, "r": round(float(t["r"]) - g, 4), "r_gebucht": t["r"], "nachtgebuehr_r": round(g, 4)})
+    return out
+
+
+def _gebuehr_summe(trades: list[dict]) -> float | None:
+    return round(sum(float(t.get("nachtgebuehr_r") or 0) for t in trades), 2) or None
 
 
 def _log_von(datei: Path | None) -> Path | None:
@@ -662,7 +719,7 @@ def _mit_nachtrag(bid: str, text: str | None) -> str | None:
 
 
 def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None,
-            rp: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
+            rp: dict | None = None, rn: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
     """Bots mit festem Konto (suche/mitnutzer.py), die neue Trades öffnen: eine Zeile je Bot aus seinem eigenen Journal
     (journal/<bot>.json und journal/<bot>/trades.jsonl), mit dem Aufstieg nach VORAB_aufstieg_alle.yaml (einzeln). Dazu
     die Trades je Bot für die Gruppe. Mit rh (VORAB_aufstieg_regel.yaml) steigt ein Hand-Bot mit allen Trades auf, jeder
@@ -681,7 +738,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         karte = karte if isinstance(karte, dict) else {}
         alle = wb._lines(J / bid / "trades.jsonl")
         feld = _einheit(alle)
-        trades = _sortiert([t for t in alle if t.get(feld) is not None])
+        trades = mit_gebuehr(bid, _sortiert([t for t in alle if t.get(feld) is not None]), rn)
         alle_trades[bid] = trades
         z = karte.get("zusammenfassung") if isinstance(karte.get("zusammenfassung"), dict) else {}
         seit = str(karte.get("start") or "")[:10] or None
@@ -695,7 +752,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         out.append({"id": bid, "name": str(karte.get("name") or bid).split(" (")[0], "konto": b["konto_name"],
                     "standby": standby.grund(bid),
                     "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
-                    "einheit": "%" if feld == "pct" else "R",
+                    "einheit": "%" if feld == "pct" else "R", "nachtgebuehr_r": _gebuehr_summe(trades),
                     "urteil": z.get("urteil"), "vorab": karte.get("vorab"),
                     "test": _mit_nachtrag(bid, karte.get("test") or karte.get("backtest")),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
@@ -732,7 +789,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     abgeloest = set(kont.get("abgeloest") or {}) | set(cfg.get("abgeloest") or {}) | set(dp._r6_beendet())
     mess = set(kont.get("messung") or {})
 
-    rh, rp = regel_hand(), regel_prueftage()
+    rh, rp, rn = regel_hand(), regel_prueftage(), regel_nacht()
     hand_bots = set((rh or {}).get("hand_bots") or [])
     laeufe = {GOLD: J / "gold-trades.jsonl", **dp.laeufe()}
     zwl, zw_rg = _zwillinge(laeufe)
@@ -747,7 +804,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         else:
             seit = dp.seit_wann(kont, bid)
             trades = dp.demo_trades(datei, bid, seit)
-        trades = _sortiert(trades)
+        trades = mit_gebuehr(bid, _sortiert(trades), rn)
         logs[bid] = _log_von(datei)
         aktiv = bid == GOLD or bid in zu or (bid in zwl and not zwl[bid].get("ende_utc"))
         if not aktiv and not trades:
@@ -795,7 +852,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "abweichung_r": None if not soll or soll["summe_r"] is None else round(z["summe_r"] - soll["summe_r"], 2),
             "bewertung": None if not p else {"rang": p.get("rang"), "pf": p.get("pf"), "eur_1000": p.get("eur_1000"),
                                              "bestanden": p.get("bestanden")},
-            "monate": _monate(trades),
+            "monate": _monate(trades), "nachtgebuehr_r": _gebuehr_summe(trades),
             "hand": _hand_info(hand, trades) if hand else None,
             "neuere_haelfte": None if bid in zwl or not aktiv or bid in mess or ek is None
             else neuere_haelfte(trades if bid in hand_bots else ohne),
@@ -845,7 +902,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     if sammeln is not None:
         sammeln["kern"] = {bid: alle_trades[bid] for bid in drin}
     letzte = max((str(t.get("closed_utc")) for ts in alle_trades.values() for t in ts if t.get("closed_utc")), default=None)
-    wunsch, wunsch_fehler, wunsch_trades = _wunsch(rg_alle, tag, rh, rp)
+    wunsch, wunsch_fehler, wunsch_trades = _wunsch(rg_alle, tag, rh, rp, rn)
     starts.update({b["id"]: wb._ts(b["start"]) for b in wunsch if b.get("start")})
     # ---- Gruppe aller Bots (VORAB_aufstieg_alle.yaml): Mitglieder fest seit dem Siegel, auch abgeschaltete zählen ----
     gruppe = None
@@ -932,6 +989,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "regel_beweis": "festgelegt" if rb else "Prüfsumme fehlt",
             "regel_beweis_tage": "festgelegt" if rt else "Prüfsumme fehlt",
             "regel_prueftage": "festgelegt" if rp else "Prüfsumme fehlt",
+            "regel_nachtgebuehr": "festgelegt" if rn else "Prüfsumme fehlt",
             "rangliste": zeilen, "kombi": kombi, "gruppe": gruppe, "wunsch": wunsch, "wunsch_fehler": wunsch_fehler,
             "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung "
                        "2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast "
@@ -945,7 +1003,10 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                                "auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml)."
                                if rh is not None else "") + (
                                " Geprüft wird nur nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61 "
-                               "(suche/VORAB_prueftage.yaml)." if rp is not None else "") if rg_alle is not None else
+                               "(suche/VORAB_prueftage.yaml)." if rp is not None else "") + (
+                               " Bei Bots, die ihr R ohne die Gebühr über Nacht buchen, ist sie hier abgezogen "
+                               "(suche/VORAB_aufstieg_nachtgebuehr.yaml)." if rn is not None else "")
+                           if rg_alle is not None else
                            "Aufstieg nach suche/VORAB_aufstieg.yaml (40 Trades, Kombi 60).")}
 
 

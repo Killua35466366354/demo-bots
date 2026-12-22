@@ -498,3 +498,21 @@ früher"):** Dieselben Einstiege in die andere Richtung mit getauschtem Stop und
 Vierteln des Wegs. Ergebnis `suche/ergebnis_zeitebenen_umgedreht.md`, 0 von 24 bestanden. Umgedreht Gewinnfaktor 0,82 bis 1,06, den kleinen
 Rest vor Kosten nehmen Spread und Gebühren. Frühere Ziele 0,69 bis 0,92 bei bis zu 78 % Treffern. Nicht mit anderen Zielen, Stops, Märkten oder
 nur einer Richtung neu rechnen.
+
+**Sieben andere Wege aus einer Suche mit zehn Helfern (22.12.2026, Kirons Wunsch "swarme mal diese Idee mit irgendwie 10 Agenten"):** Oft
+getestete Marken, Fehlausbruch verwandter Märkte, Ausbruch nur in der Heimatzeit, Ausbruch aus der Ruhe, Landkarte der Lagen, Falle am
+Halbjahres-Extrem und lernende Punkte, gesucht nur auf Kursen bis 2023. Ergebnis `suche/ergebnis_schwarm_wege.md`, 0 von 21 bestanden.
+Der beste Weg (nur in der Heimatzeit) kam auf Gewinnfaktor 1,27 und 9 € im Monat bei 10 € je Trade, verlor aber 2021 bis 2023 und 2026, und
+fast alles kam aus Gold und Silber. Damit gilt Chart-Trading mit festen Regeln an alten Hochs und Tiefs hier als beantwortet, es bringt keinen
+Gewinn. Nicht mit anderen Märkten, Stops, Zeiten oder nur einer Richtung neu rechnen.
+
+**Tracker, der früher aussteigt (22.12.2026, Kirons Wunsch "wenn sie einmal schon weiter oben waren ... noch ins Take-Profit gehen, bevor sie
+ins Stop-Loss kommen"):** Der Stop folgt dem besten Gewinn auf die Hälfte, scharf nach einem Viertel oder der Hälfte des Wegs, mit und ohne
+Ziel, auch mit Short statt Long. Ergebnis `suche/ergebnis_tracker.md`, 0 von 24 bestanden. Der frühe Tracker rettet bei Verlierern 1.085 R und
+nimmt Gewinnern 980 R, aus −232 R werden −126 R. Umgedreht macht er es schlechter. Nicht mit anderer Grenze oder anderem Anteil neu rechnen.
+
+**Neubau für Bots ohne Gewinn (22.12.2026, Kirons Wunsch, dass alles ohne Gewinn "nochmal in Verbesserung" kommt):** Rund 2.500 Fassungen je
+Markt auf Kursen bis 2023, für Krypto, Gold, Yen, Pfund, Dollar-Paare und Indizes, dazu dieselbe Suche auf 24 erfundenen Märkten. Nur drei
+Fassungen waren besser als Glück und wurden ab 2024 gerechnet. Ergebnis `suche/ergebnis_neubau.md`, 0 von 3 bestanden. Das Krypto-Band
+auf 4-Stunden-Kerzen kam auf Gewinnfaktor 1,40 und 12 € im Monat bei 10 € je Trade und scheiterte nur knapp an der Zufallsprobe. Nicht mit
+anderen Uhrzeiten, Kerzen, Coins oder Startzeiten neu rechnen, entscheiden können nur neue Kurse.

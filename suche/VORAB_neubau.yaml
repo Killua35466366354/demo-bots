@@ -1,0 +1,137 @@
+# Runde "Neubau" (Bot-Rat, 22.12.2026). Festgelegt, bevor eine der drei Fassungen auf Kursen ab 2024 gerechnet wurde.
+# Kiron, 22.12.2026 19:37 UTC: "Und die nicht sind, oder halt die Profitabilität eventuell verhindern könnten, dass die halt dann
+# alle nochmal in Verbesserung kommen und nochmal richtig krassen Verbesserungsschmarrn bekommen."
+
+format: 1
+neubau:
+  frage: >-
+    Gibt es für die Bots, die nicht verdienen, eine neue Fassung, die auf Kursen verdient, die bei der Suche niemand gesehen hat?
+  suche_nur_bis_2023:
+    ordner: Projektordner bot-rat/2026-12-22-verbesserung
+    werkstatt.py: 1dfadc4faa2da49eae6dc908dda22477cc566970219ba1c1ac7ba8a2c14ee79a
+    welle2.py: cbb0f7c8115de0bf4b4eb68516c892470dbb9ab15dc42fbd4a1821755e6bc566
+    erste_suche: >-
+      Je Markt 556 bis 1.144 Fassungen aus fünf Familien (Ausbruch aus einem Kanal, Bollinger-Band, schneller Stoß, Spanne vor
+      oder nach der Eröffnung, Rücksetzer am Tagesschluss). Zehn Märkte und Gruppen.
+    zweite_suche: >-
+      Je Markt 1.536 Fassungen. Zu einer festen Uhrzeit mit oder gegen die letzte Bewegung eines anderen Marktes oder des Marktes
+      selbst. Zwölf Märkte und Gruppen.
+    auswahl: >-
+      Rendite je Schwankung in der schlechteren von zwei Zeithälften, geglättet über die Nachbar-Fassungen. Nicht der höchste
+      Gewinnfaktor.
+    gluecksprobe: >-
+      Beide Suchen liefen genauso auf 24 erfundenen Märkten (jede Kerze mit gewürfeltem Vorzeichen). In die Prüfung kommt nur die
+      beste Fassung einer Suche, die mindestens 23 der 24 erfundenen Märkte schlägt.
+    ergebnis: >-
+      Krypto erste Suche 0,81 gegen höchstens 0,42 auf erfundenen Märkten, Krypto zweite Suche 0,75 gegen höchstens 0,56, US100 erste
+      Suche 0,52 gegen 0,52 und 0,39 (23 von 24). Alle anderen kamen nicht über die Grenze, nämlich US500, FTSE, Nikkei, vier Indizes
+      zusammen, Gold, Gold mit Silber, GBP/JPY, GBP/USD, drei Yen-Paare und drei Dollar-Paare. Für sie wird nichts gerechnet.
+      Der DAX fehlt, seine Kurse sind vor Dezember 2023 fehlerhaft.
+  schon_bekannt: >-
+    Von den drei Fassungen ist kein Ergebnis ab 2024 bekannt. Verwandte Regeln sind bekannt. Auf Bitcoin und Ether hatten der
+    4-Std.-Ausbruch mit vier Startzeiten 2024 bis 2026 den Gewinnfaktor 1,29, mit Kanal-Ausstieg 1,31 und der 2-Stunden-Stoß 1,17 bis 1,34.
+    Dieselbe Band-Regel auf Stundenkerzen mit Ziel hatte 1,07. Ein Bestehen von krypto_band4h ist darum schwächer als sonst. Für
+    krypto_gegen_aktien gibt es keine verwandte Rechnung im Archiv. Der US100 ist 2024 bis 2026 stark gestiegen, eine Regel, die nur
+    kauft, sieht dort leicht gut aus. Darum zählt der Zufallsvergleich, der genauso oft und genauso lange kauft.
+
+  fassungen:
+    krypto_band4h:
+      nachfolger_fuer: krypto-bollinger
+      regel: band
+      text: >-
+        4-Std.-Kerzen (ab 18 Uhr New York). Schließt eine Kerze außerhalb des Bollinger-Bands (20 Kerzen, 2 Streuungen), ist der RSI (14) über 70
+        oder unter 30 und zeigt der Tagestrend in dieselbe Richtung, dann mit dem Ausbruch einsteigen. Stop 1,5 ATR (14), kein Ziel,
+        Schluss nach 72 Stunden. Vier Startzeiten der Kerzen mit je einem Viertel des Einsatzes.
+      maerkte: [BTCUSD, ETHUSD]
+      starts_min: [0, 60, 120, 180]
+      werte: {kerze_min: 240, band_n: 20, band_breite: 2.0, rsi: 70, stop_atr: 1.5, halten_std: 72}
+      alt_von: 2020-04-01
+      alt_mitte: 2022-02-15
+    krypto_gegen_aktien:
+      nachfolger_fuer: krypto-ausbruch4h
+      regel: vorbild
+      text: >-
+        Jeden Handelstag um 13:30 UTC. Ist der US100 in den letzten 24 Stunden um mehr als eine halbe übliche Streuung gefallen und
+        hat der Coin selbst einen Aufwärtstrend, kaufen. Ist der US100 gestiegen und hat der Coin einen Abwärtstrend, verkaufen. Stop
+        eine halbe Tagesspanne (ATR 14), kein Ziel, Schluss nach knapp 24 Stunden. Streuung aus den letzten 60 gleichen Tageszeiten.
+      maerkte: [BTCUSD, ETHUSD]
+      vorbild: NSXUSD
+      starts_min: [0]
+      werte: {uhr_utc_min: 810, vorbild_std: 24, vorbild_frisch_min: 90, streuung_tage: 60, streuung_min: 40, schwelle: 0.5,
+              stop_tagesspanne: 0.5, halten_min: 1435}
+      alt_von: 2020-04-01
+      alt_mitte: 2022-02-15
+    us100_kanal_long:
+      nachfolger_fuer: scalp-us100
+      regel: kanal_long
+      text: >-
+        Stundenkerzen. Schließt eine Kerze zum ersten Mal über dem Hoch der letzten 40, kaufen. Raus beim Schluss unter dem Tief der
+        letzten 20 Kerzen, spätestens nach 14 Tagen. Stop unter dem Tief der letzten 10 Kerzen minus 0,1 ATR, zwischen 0,5 und 4 ATR.
+        Nur Käufe. Zwei Startzeiten der Kerzen mit je der Hälfte des Einsatzes.
+      maerkte: [NSXUSD]
+      starts_min: [0, 30]
+      werte: {kerze_min: 60, kanal: 40, kanal_raus: 20, stop_kerzen: 10, stop_puffer_atr: 0.1, stop_min_atr: 0.5, stop_max_atr: 4.0,
+              halten_tage_max: 14}
+      alt_von: 2015-06-01
+      alt_mitte: 2020-01-01
+
+  kosten:
+    text: >-
+      Wie suche/rueckblick.py (heutiger Spread je Viertelstunde, halber Spread Schlupf je Stop, Gebühr über Nacht). Krypto wie youtube_runde
+      mit 20 % im Jahr Gebühr, dazu mindestens der feste Betrag, den Capital.com nimmt (VK-30).
+    fester_spread: {BTCUSD: 50.0, ETHUSD: 1.75}
+  fenster: {von: 2024-01-01, mitte: 2025-06-01, bis: 2026-10-30}
+  trades_zaehlen: >-
+    Bei mehreren Startzeiten sind es fast dieselben Trades. Gezählt wird darum der Schnitt je Startzeit, auch bei Summe und Zufall.
+  huerden:
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    min_mittel_starts: 1.15
+    max_kosten_zahl: 1.0
+    alpha: 0.05
+    holm_anzahl: 3
+    text: >-
+      Grundhürde aus VORAB_bewertung_2024_26. Mindestens 100 Trades, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0, beide Hälften und
+      2026 über 1,0, Zufall nach Holm über drei Fassungen unter 5 %. Dazu jede Startzeit über 1,0 und ihr Mittel ab 1,15. Die Kosten-Zahl (VK-37)
+      darf höchstens 1 sein.
+    zufall: >-
+      Alle Trades einer Fassung wandern gemeinsam um 1, 2, 3 und mehr Handelstage nach vorn, beide Coins und alle Startzeiten zusammen.
+      Uhrzeit, Richtung, Haltezeit und Stop bleiben. Der
+      p-Wert ist an 600 erfundenen Märkten geeicht (suche/neubau_welten.json, Saat 101 bis 700, Kerzen 2024 bis 2026 mit gewürfeltem
+      Vorzeichen, das Vorbild bleibt echt). Unter 5 % lag er dort in 4,8, 7,2 und 3,2 von 100 Fällen, wie es sein soll. Es zählt trotzdem der
+      größere Wert aus der Verschiebung und aus dem Anteil der erfundenen Märkte, deren Verschiebungs-Wert mindestens so klein ist.
+  welten_sha256: 8b403cf111239550fd8e0f6e95fa0db1fee05697679c2394dbd278e1cee5c4a8
+  auskunft:
+    krypto_band4h:
+      fuenf Minuten später: {kerzen_spaeter: 1}
+    krypto_gegen_aktien:
+      fuenf Minuten später: {kerzen_spaeter: 1}
+      Uhrzeit 4:00 UTC: {starts_min: [-570]}
+      Uhrzeit 8:00 UTC: {starts_min: [-330]}
+      Uhrzeit 12:00 UTC: {starts_min: [-90]}
+      Uhrzeit 14:00 UTC: {starts_min: [30]}
+      Vorbild US500: {vorbild: SPXUSD}
+    us100_kanal_long:
+      fuenf Minuten später: {kerzen_spaeter: 1}
+      derselbe Weg im US500: {maerkte: [SPXUSD]}
+  auskunft_text: Nichts davon ändert das Urteil, und nichts davon wird nach dem Ergebnis ausgesucht.
+  vor_dem_siegel:
+    zahlen_vor_2024: >-
+      Mit diesem Programm und dem heutigen festen Krypto-Spread, der für 2020 viel zu teuer ist. krypto_band4h 205 Trades, Gewinnfaktor 1,65,
+      alle vier Jahre im Plus. krypto_gegen_aktien 418 Trades, 1,25, 2020 und 2023 im Minus (mit dem Spread als Anteil am Kurs 1,44 und
+      nur 2023 knapp im Minus). us100_kanal_long 459 Trades, 1,32, sieben von neun Jahren im Plus.
+    zweites_programm: >-
+      gegenprobe.py im Projektordner, getrennt geschrieben, trifft 2020 bis 2023 dieselben Zahlen (205,2, 418 und 186,5 Trades, Gewinnfaktor
+      1,65, 1,25 und 1,54).
+    erfundene_maerkte: >-
+      In 600 erfundenen Märkten bestand krypto_band4h 6-mal, krypto_gegen_aktien 3-mal und us100_kanal_long 4-mal alle Hürden.
+    was_die_pruefung_sehen_kann: >-
+      Bleibt der ganze Vorteil aus den Jahren vor 2024, schlägt der Zufallsvergleich in etwa 51, 29 und 17 von 100 Fällen an, beim halben
+      Vorteil (VK-36) nur in 15, 9 und 6 von 100. Ein Durchfallen beweist darum nicht, dass nichts dran ist.
+  wenn_bestanden: >-
+    Ein zweites, getrennt geschriebenes Programm rechnet nach. Danach bekommt Kiron eine Karte für einen neuen Demo-Bot. Auf der Karte stehen die
+    halbierte Erwartung (VK-36), wann er 100 Trades hat, seine Kosten-Zahl und ob die heutigen Regeln ihm echtes Geld erlauben (VK-45). Der alte
+    Bot ändert sich nicht von selbst.
+  wenn_nicht_bestanden: >-
+    Archiv und Lehre. Keine andere Uhrzeit, keine andere Kerzenlänge, kein anderer Markt und keine andere Startzeit nach dem Ergebnis.

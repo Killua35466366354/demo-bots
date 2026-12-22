@@ -5,39 +5,77 @@
  "trades": 32,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-22 18:00:00",
+   "trade": {
+    "id": "BTCUSD 2026-12-22T22:00",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": 1,
+    "grenze": "2026-12-22 22:00:00",
+    "dealId": "00000000-7cc5-bcf5-049c-701d0015549e",
+    "size": 0.0065,
+    "entry": 48600.3,
+    "stop": 47724.93,
+    "ziel": 50179.44,
+    "dist": 818.168018,
+    "bid_ein": 48543.1,
+    "opened_utc": "2026-12-22T22:17:05",
+    "spaet_min": 17.1,
+    "bis_utc": "2026-12-23 22:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.069995
+   },
+   "letzte_grenze": "2026-12-22 22:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-22 18:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 44979.05,
-    "mitte": 45199.0075,
-    "oben": 45757.085839,
-    "unten": 44640.929161,
-    "rsi": 45.104804,
-    "atr": 397.410295,
-    "dist": null
+    "grenze": "2026-12-22 22:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 47953.65,
+    "mitte": 45476.325,
+    "oben": 46933.233275,
+    "unten": 44019.416725,
+    "rsi": 75.525027,
+    "atr": 545.445345,
+    "dist": 818.168018
    },
    "letzter_schluss": "2026-12-20T02:01:53"
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-22 18:00:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-22T22:00",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": 1,
+    "grenze": "2026-12-22 22:00:00",
+    "dealId": "00000000-7cc5-bd04-049c-701d0015549e",
+    "size": 0.188,
+    "entry": 1563.51,
+    "stop": 1533.46,
+    "ziel": 1618.62,
+    "dist": 28.385533,
+    "bid_ein": 1561.85,
+    "opened_utc": "2026-12-22T22:17:05",
+    "spaet_min": 17.1,
+    "bis_utc": "2026-12-23 22:00:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.069995
+   },
+   "letzte_grenze": "2026-12-22 22:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-22 18:00:00",
-    "ergebnis": "Schluss im Band oder RSI nicht extrem",
-    "richtung": 0,
-    "schluss": 1459.45,
-    "mitte": 1473.602,
-    "oben": 1502.804429,
-    "unten": 1444.399571,
-    "rsi": 41.657281,
-    "atr": 15.219056,
-    "dist": null
+    "grenze": "2026-12-22 22:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "richtung": 1,
+    "schluss": 1547.77,
+    "mitte": 1478.0065,
+    "oben": 1525.71545,
+    "unten": 1430.29755,
+    "rsi": 70.674819,
+    "atr": 18.923689,
+    "dist": 28.385533
    },
    "letzter_schluss": "2026-12-19T22:16:54"
   }
  },
- "stand": "2026-12-22T18:03:25"
+ "stand": "2026-12-22T22:17:05"
 }

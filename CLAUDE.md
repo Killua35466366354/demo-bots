@@ -33,7 +33,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    gilt bis zum nächsten Prüftag, ein Ja nur, solange die Hürden auch heute halten. Ist die Gruppe am 10.03.2027 nicht
    reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Jede reif-Karte nennt die
    Beweis-Zeile aus `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und an allen Prüftagen, Chance mit kleinem
-   Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`).
+   Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`). Seit dem 22.12.2026 zieht `suche/vergleich.py`
+   bei Bots, die ihr R ohne die Gebühr über Nacht buchen, diese Gebühr ab (`suche/VORAB_aufstieg_nachtgebuehr.yaml`). Ein neuer
+   Bot bucht sie selbst (Feld `gebuehr_r`) oder kommt dort in eine neue Regeldatei.
    Vor jeder reif-Karte kommen seit dem 22.12.2026 noch zwei Prüfungen aus dem privaten Repo: das Spiegel-Tor (die
    Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
    `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen

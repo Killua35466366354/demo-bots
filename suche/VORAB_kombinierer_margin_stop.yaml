@@ -1,0 +1,33 @@
+# Kombinierer: Für die Margin zählt der erste Stop eines Trades, nicht der nachgezogene.
+#
+# Diese Datei ersetzt nur einen Punkt aus suche/VORAB_kombinierer_margin.yaml, die Reihenfolge unter stop_abstand_live. Formel,
+# Hebel, beide Regeln (30 und 50 Prozent), Kontostand und alles andere dort bleiben. Fehlt das Siegel dieser Datei, gilt die
+# alte Reihenfolge.
+#
+# Warum: Die Formel braucht den Stop-Abstand, mit dem der Trade eröffnet wurde, denn daraus folgt die Größe der Position. Die
+# alte Reihenfolge nahm zuerst das Feld stop. Bei Pine-K5, TP3 und Gold-Staffel steht dort nach dem Nachziehen der letzte Stop.
+# Liegt er näher am Einstieg, wird die Margin zu groß, liegt er weiter weg, wird sie zu klein. Gefunden vom
+# Verbesserungs-Komitee am 22.12.2026.
+#
+# Geprüft ohne Blick auf den Gewinn: Abstand Einstieg zu Ausstieg geteilt durch R ergibt bei jedem Trade den ersten Stop-Abstand.
+# In 232 Demo-Trades mit R vom Betrag ab 0,3 weicht die alte Reihenfolge 83-mal um mehr als 10 Prozent davon ab (Pine-K5 71,
+# TP3 9, Gold-Staffel 3), die neue kein einziges Mal.
+#
+# Festgelegt am 22.12.2026. Ehrlich dazu: Die Wirkung auf die Demo-Trades war da schon bekannt. Mit Margin-Ampel 30 Prozent
+# steht die Gruppe an diesem Tag bei +138 statt +37 Euro. Die Wirkung auf die Rückrechnung (Projektordner schatten-labor)
+# war nicht bekannt.
+
+format: 1
+kombinierer_margin_stop:
+  ersetzt: margin.stop_abstand_live in suche/VORAB_kombinierer_margin.yaml
+  stop_abstand_live: >-
+    Aus dem Journal des Bots, in dieser Reihenfolge. Abstand vom Einstieg zu stop_start, dann zu stop_plan, wenn das ein Kurs
+    ist, der weniger als 20 % vom Einstieg entfernt liegt. Dann das Feld dist, dann stop_dist. Danach wie bisher der Abstand
+    vom Einstieg zu stop_level oder stop, sonst der Abstand vom Einstieg zum Ausstieg geteilt durch R, wenn R vom Betrag
+    mindestens 0,3 ist.
+  wie: echtgeld/spiegel.py im privaten Repo (stop_abstand), dort seit 20.12.2026 so
+  rueckrechnung: >-
+    Die Liste der alten Trades (Projektordner schatten-labor, alle_margin.csv) nimmt bei fehlendem Abstand den Median aus den
+    Demo-Trades. Sie wird einmal neu gerechnet und als neue Datei daneben gelegt, nur Auskunft.
+  keine_wirkung: Nur Demokonten und Auskunft. Kein Bot liest diese Datei, keine Order hängt daran.
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Rechnung bekommt eine neue Datei.

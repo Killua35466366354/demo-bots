@@ -2,10 +2,10 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-22T03:01:49",
+ "stand": "2026-12-22T05:31:57",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
- "status": "3 offen (Verkauf ab 3648.20, Verkauf ab 3636.46, Verkauf ab 3625.10), große Box: Verkauf",
+ "status": "3 offen (Verkauf ab 3648.20, Verkauf ab 3636.46, Verkauf ab 3602.82), große Box: Verkauf",
  "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
  "backtest": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
  "vorab": "suche/VORAB_gold_grossbox.yaml",
@@ -62,25 +62,25 @@
    ]
   },
   {
-   "id": "2026-12-21T14:00",
+   "id": "2026-12-22T04:15",
    "art": "b",
    "richtung": -1,
-   "einstieg_zeit": "2026-12-21 14:00:00",
-   "dist": 15.05,
-   "tp1": true,
-   "einstand": "2026-12-22T01:01:47",
+   "einstieg_zeit": "2026-12-22 04:15:00",
+   "dist": 16.45,
+   "tp1": false,
+   "einstand": null,
    "teile": [
     {
-     "size": 0.11,
-     "entry": 3625.1,
-     "stop": 3640.15,
-     "ziel": 3610.05,
-     "offen": false
+     "size": 0.1,
+     "entry": 3602.82,
+     "stop": 3619.27,
+     "ziel": 3586.37,
+     "offen": true
     },
     {
-     "size": 0.23,
-     "entry": 3625.21,
-     "stop": 3625.21,
+     "size": 0.21,
+     "entry": 3602.73,
+     "stop": 3619.18,
      "ziel": null,
      "offen": true
     }
@@ -88,50 +88,14 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 45,
-  "pf_r": 1.499,
-  "summe_r": 8.46,
-  "trefferquote": 0.578,
-  "summe_eur": 36.21,
+  "trades": 46,
+  "pf_r": 1.518,
+  "summe_r": 8.78,
+  "trefferquote": 0.587,
+  "summe_eur": 37.73,
   "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt"
  },
  "letzte_trades": [
-  {
-   "id": "2026-12-14T13:15",
-   "art": "b",
-   "signal": "2026-12-14 13:15:00",
-   "einstieg_zeit": "2026-12-14 13:15:00",
-   "opened_utc": "2026-12-14T13:16:43",
-   "dist": 18.54,
-   "richtung": -1,
-   "seite": "Verkauf",
-   "size": 0.28,
-   "entry": 3695.46,
-   "exit": 3689.51,
-   "closed_utc": "2026-12-15T03:01:43",
-   "r": 0.321,
-   "pnl_usd": 1.67,
-   "pnl_eur": 1.55,
-   "teile": [
-    {
-     "dealId": "00000000-7ab4-8f25-049c-70210015549e",
-     "size": 0.09,
-     "entry": 3695.41,
-     "exit": 3676.74,
-     "grund": "ziel",
-     "ziel_nr": 1
-    },
-    {
-     "dealId": "00000000-7ab4-8f43-049c-70210015549e",
-     "size": 0.19,
-     "entry": 3695.49,
-     "exit": 3695.56,
-     "grund": "einstand",
-     "ziel_nr": 2
-    }
-   ],
-   "erstes_ziel": true
-  },
   {
    "id": "2026-12-14T09:00",
    "art": "a",
@@ -455,12 +419,48 @@
     }
    ],
    "erstes_ziel": true
+  },
+  {
+   "id": "2026-12-21T14:00",
+   "art": "b",
+   "signal": "2026-12-21 14:00:00",
+   "einstieg_zeit": "2026-12-21 14:00:00",
+   "opened_utc": "2026-12-21T14:01:46",
+   "dist": 15.05,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "size": 0.34,
+   "entry": 3625.17,
+   "exit": 3620.38,
+   "closed_utc": "2026-12-22T03:31:50",
+   "r": 0.318,
+   "pnl_usd": 1.63,
+   "pnl_eur": 1.52,
+   "teile": [
+    {
+     "dealId": "00000000-7c36-ff28-049c-70210015549e",
+     "size": 0.11,
+     "entry": 3625.1,
+     "exit": 3610.04,
+     "grund": "ziel",
+     "ziel_nr": 1
+    },
+    {
+     "dealId": "00000000-7c36-ff52-049c-70210015549e",
+     "size": 0.23,
+     "entry": 3625.21,
+     "exit": 3625.33,
+     "grund": "einstand",
+     "ziel_nr": 2
+    }
+   ],
+   "erstes_ziel": true
   }
  ],
  "blick": {
   "kerzen": 2268,
-  "letzte_kerze": "2026-12-22 02:45:00",
-  "kurs": 3613.72,
+  "letzte_kerze": "2026-12-22 05:15:00",
+  "kurs": 3600.75,
   "grosse_box": "Verkauf",
   "modell_offen": [
    {
@@ -476,6 +476,13 @@
     "art": "c",
     "einstieg": 3638.37,
     "stop": 3651.55
+   },
+   {
+    "einstieg_zeit": "2026-12-22 04:15:00",
+    "richtung": -1,
+    "art": "b",
+    "einstieg": 3604.22,
+    "stop": 3619.16
    }
   ]
  }

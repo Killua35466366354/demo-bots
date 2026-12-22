@@ -1,0 +1,72 @@
+# Feste Prüftage für den Aufstieg zu echtem Geld und ein Ende für die Gruppe aller Bots (suche/vergleich.py).
+#
+# Strenger als suche/VORAB_aufstieg_alle.yaml, suche/VORAB_aufstieg_vortag.yaml und suche/VORAB_aufstieg_regel.yaml. Sie
+# ersetzt keine davon. Alle Hürden dort bleiben und gelten weiter. Neu ist nur, an welchen Tagen sie zählen.
+#
+# Kirons Wahl vom 22.12.2026, 02:38 UTC auf der Karte "Nur noch an festen Prüftagen entscheiden, ob Bots reif sind?":
+# "Feste Tage, Gruppe bis 10.03.". Folge auf der Karte: "Weniger Glückstreffer. Ist die Bot-Gruppe am 10.03. nicht reif,
+# endet ihr Weg zu echtem Geld." Dazu stand dort: "Geprüft wird nach 100, 200 und 400 Demo-Trades, frühestens nach 61
+# Tagen" und "Alle heutigen Hürden bleiben, und echtes Geld gibt es weiter nur nach deinem Ja". Vorschlag VK-21 des
+# Verbesserungs-Komitees und V6 der Algorithmus-Prüfung vom 10.12.2026.
+#
+# Warum: Bisher prüft suche/vergleich.py bei jedem Lauf, und jeder Blick ist eine neue Chance für das Glück. Ein Bot ohne
+# Vorteil schafft die Hürde so bis 400 Trades in etwa 36 von 100 Fällen, an drei festen Punkten in etwa 23. Ein Bot mit
+# kleinem Vorteil schafft sie in etwa 82 statt 90 Fällen (suche/ergebnis_beweiskraft.md).
+#
+# Festgelegt am 22.12.2026, bevor ein Bot, die Kombi oder die Gruppe 100 Trades und 61 Tage erreicht hat und bevor ein
+# Prüftag gerechnet wurde. Gesehen waren die Zahlen in journal/vergleich.json, zum Beispiel die Gruppe ohne Hand-Trades mit
+# 121 Trades und Gewinnfaktor 0,97 und Pine-K5 mit 109 Trades und 1,45. Die Punkte kommen nicht aus diesen Zahlen, sondern
+# aus der Glücksrechnung und Kirons Wahl.
+
+format: 1
+prueftage:
+  gilt_fuer: >-
+    Jeden Bot allein, die Kombi der Kern-Bots und die feste Gruppe aller Bots. Mess-Bots und Zwillinge steigen weiter nie
+    auf.
+  punkte: [100, 200, 400]          # gezählte Trades
+  gezaehlt: >-
+    Die Trades, die nach suche/VORAB_aufstieg_regel.yaml für den Aufstieg zählen. Also ohne Trades mit Hand-Ausstieg, bei
+    einem Hand-Bot alle. Bei der Gruppe und der Kombi ohne Hand-Bots und ohne die Mitglieder, die mit den Trades bis zu
+    diesem Moment herausgefallen sind. Die Mitglieder der Kombi sind die vom Tag der Rechnung.
+  erster_prueftag: >-
+    Tag 61 seit dem Start (Starttag plus 61 Tage, UTC), wenn bis dahin schon mindestens 100 Trades gezählt sind. Es zählen
+    alle Trades, die vor Beginn dieses Tages geschlossen waren, auch mehr als 100. Punkte, die an diesem Tag schon erreicht
+    sind, fallen weg. Sind es an Tag 61 weniger als 100, kommt der erste Prüftag mit dem Punkt 100.
+  weitere: >-
+    Der Moment ab Tag 61, in dem ein Trade schließt und die gezählten Trades einen Punkt zum ersten Mal erreichen. Es zählen
+    alle Trades mit Schluss bis zu diesem Moment. Springt die Zahl über einen Punkt (ein Mitglied kommt zurück, zwei Trades
+    schließen gleichzeitig), zählt sie, wie sie ist. Springt sie über mehrere Punkte, ist es ein einziger Prüftag. Sinkt die
+    Zahl später wieder, weil ein Mitglied herausfällt, kommt derselbe Punkt nicht noch einmal.
+  am_prueftag: >-
+    Alle Hürden der drei Dateien oben, gerechnet mit genau den Trades bis zu diesem Moment und mit diesem Tag als Tag der
+    Prüfung. Auch die Prüfung mit den Hand-Ausstiegen gehört dazu. Bestanden heißt, dass beide reif sind.
+  reif: >-
+    Der letzte Prüftag ist bestanden, und die Hürden halten auch heute mit allen Trades. Nur dann steht dort "reif für Kirons
+    Entscheidung" und es kommt eine Karte.
+  nicht_bestanden: >-
+    Gilt bis zum nächsten Prüftag, egal wie gut die Trades dazwischen laufen. Auch ein bestandener Prüftag gilt nur bis zum
+    nächsten.
+  nach_dem_letzten_punkt: >-
+    Danach gibt es keinen Prüftag mehr. Wer den letzten nicht bestanden hat, kann nach dieser Regel nicht mehr aufsteigen. Ein
+    neuer Versuch braucht eine neue Regeldatei und Kirons Wahl.
+  vor_dem_ersten: Es steht wie bisher die Zahl der Trades und der Tage dort, Status sammelt.
+  nachgetragen: >-
+    Das Programm merkt sich keine Prüftage, es rechnet sie bei jedem Lauf aus den Trade-Dateien neu. Wird ein Trade storniert,
+    berichtigt oder nachgetragen, verschieben sie sich mit. Der Rückgang misst sich an der Bewertung vom Tag der Rechnung.
+  gruppe_ende:
+    letzter_tag: "2027-03-10"
+    regel: >-
+      Gerechnet mit allen Trades, die bis zum Ende dieses Tages (UTC) geschlossen sind. Ist die Gruppe dann nicht reif, endet
+      sie ab dem 11.03.2027 als Weg zu echtem Geld, Status beendet. Ist sie reif, gilt für sie weiter alles wie oben. Hat
+      Kiron vorher auf einer reif-Karte Ja gesagt, ändert dieser Abschnitt daran nichts.
+    bleibt: >-
+      Alle Bots laufen als Demo weiter. Jeder Bot allein und die Kombi können weiter aufsteigen. Die Zahlen der Gruppe
+      bleiben als Anzeige.
+  beweiszeile: >-
+    Für suche/VORAB_beweiszeile.yaml sind die Blicke nur noch die Prüftage bis heute. chance_einmal und die Länge der Läufe
+    nehmen die Zahl der Trades am letzten Prüftag statt der von heute. Alles andere dort bleibt.
+  gilt: >-
+    Solange die Prüfsumme dieser Datei im Protokoll steht. Fehlt sie, gelten die drei Dateien oben ohne feste Prüftage.
+  nie_von_selbst: >-
+    Diese Datei ändert sich nie. Eine neue Regel bekommt eine neue Datei. Echtes Geld gibt es weiter nur nach Kirons Ja auf
+    einer Karte und einem PR im privaten Repo, den Kiron selbst merged.

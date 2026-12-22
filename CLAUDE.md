@@ -27,8 +27,12 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
    mit Quelle USER ist nur dann von Hand, wenn das Log des Bots keinen eigenen Schluss zeigt (der Abfänger schließt auch
-   über die Schnittstelle). Jede reif-Karte nennt die Beweis-Zeile aus
-   `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und beim ständigen Nachsehen, Chance mit kleinem Vorteil).
+   über die Schnittstelle). Seit Kirons Wahl vom 22.12.2026 (`suche/VORAB_prueftage.yaml`)
+   zählen die Hürden nur an festen Prüftagen, nach 100, 200 und 400 gezählten Trades und frühestens an Tag 61. Ein Nein
+   gilt bis zum nächsten Prüftag, ein Ja nur, solange die Hürden auch heute halten. Ist die Gruppe am 10.03.2027 nicht
+   reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Jede reif-Karte nennt die
+   Beweis-Zeile aus `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und an allen Prüftagen, Chance mit kleinem
+   Vorteil).
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,

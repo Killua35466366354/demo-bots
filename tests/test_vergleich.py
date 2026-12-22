@@ -846,3 +846,70 @@ def test_ohne_siegel_gilt_die_alte_beweiszeile(monkeypatch, siegel):
     assert gesehen and all((t is not None) == siegel for t in gesehen)
     gl = v["gruppe"]["aufstieg"]["glueck"]
     assert gl["gezogen"].startswith("ganze Tage (") if siegel else gl["gezogen"] == "einzelne Trades"
+
+
+# ---- Gebühr über Nacht (suche/VORAB_aufstieg_nachtgebuehr.yaml, 22.12.2026) ----
+NACHT = yaml.safe_load(open("suche/VORAB_aufstieg_nachtgebuehr.yaml", encoding="utf-8"))["aufstieg_nachtgebuehr"]
+
+
+def _n(auf, zu, **mehr):
+    return {"opened_utc": auf, "closed_utc": zu, "entry": 3650.0, "dist": 20.0, "richtung": 1, "r": 1.0, **mehr}
+
+
+def test_nachtgebuehr_ist_versiegelt_und_nur_kosten():
+    assert vg.regel_nacht() == NACHT, "Prüfsumme von VORAB_aufstieg_nachtgebuehr.yaml fehlt im Protokoll oder ist veraltet"
+    assert all(v > 0 for s in NACHT["saetze_pct_jahr"].values() for v in s.values())
+
+
+def test_nachtgebuehr_zaehlt_kalendernaechte_ueber_17_uhr_new_york():
+    eine = 6.5 / 100 / 365 * 3650 / 20
+    # 21:59 UTC ist im Dezember 16:59 in New York, 22:01 ist 17:01
+    assert vg.nachtgebuehr(_n("2026-12-15T10:00:00", "2026-12-15T21:59:00"), NACHT) == 0.0
+    assert vg.nachtgebuehr(_n("2026-12-15T10:00:00", "2026-12-15T22:01:00"), NACHT) == pytest.approx(eine)
+    assert vg.nachtgebuehr(_n("2026-10-20T10:00:00", "2026-10-20T21:01:00"), NACHT) == pytest.approx(eine)      # Sommerzeit
+    assert vg.nachtgebuehr(_n("2026-12-18T10:00:00", "2026-12-21T10:00:00+00:00"), NACHT) == pytest.approx(3 * eine)
+    kurz = vg.nachtgebuehr(_n("2026-12-15T10:00:00", "2026-12-16T10:00:00", richtung=-1), NACHT)
+    assert kurz == pytest.approx(eine * 2.0 / 6.5)                                  # auch ein Verkauf kostet
+
+
+def test_nachtgebuehr_kennt_die_felder_aller_bots():
+    zeit = {"opened_utc": "2026-12-15T10:00:00", "closed_utc": "2026-12-16T10:00:00", "r": 1.0}
+    soll = 6.5 / 100 / 365 * 100 / 5
+    assert vg.nachtgebuehr({**zeit, "entry": 100.0, "stop_dist": 5.0, "side": "long", "epic": "US500"}, NACHT) == pytest.approx(soll)
+    kopie = {**zeit, "entry": 100.0, "stop_start": 95.0, "stop": 99.0, "richtung": 1, "epic": "DE40"}
+    assert vg.nachtgebuehr(kopie, NACHT) == pytest.approx(soll)                     # der erste Stop, nicht der nachgezogene
+    assert vg.nachtgebuehr({**zeit, "entry": 100.0, "stop": 95.0, "side": "long"}, NACHT) == pytest.approx(soll)      # gold-cb
+    assert vg.nachtgebuehr({**kopie, "epic": "BTCUSD"}, NACHT) == pytest.approx(soll * 20 / 6.5)
+    assert vg.nachtgebuehr({**kopie, "epic": "GBPJPY"}, NACHT) == pytest.approx(soll * 2 / 6.5)
+    assert vg.nachtgebuehr({**kopie, "gebuehr_r": 0.02}, NACHT) == 0.0              # schon abgezogen, nie doppelt
+    assert vg.nachtgebuehr({**zeit, "entry": 100.0, "richtung": 1}, NACHT) is None
+
+
+def test_mit_gebuehr_laesst_datei_und_andere_bots_in_ruhe():
+    alt = [_n("2026-12-15T10:00:00", "2026-12-16T10:00:00"), _n("2026-12-15T10:00:00", "2026-12-15T11:00:00")]
+    neu = vg.mit_gebuehr("gold-grossbox", alt, NACHT)
+    assert neu[0]["r"] < 1.0 and neu[0]["r_gebucht"] == 1.0 and neu[1] is alt[1] and alt[0]["r"] == 1.0
+    assert vg.mit_gebuehr("gold-zonen", alt, NACHT) is alt and vg.mit_gebuehr("gold-grossbox", alt, None) is alt
+
+
+def test_kein_echter_trade_ohne_berechenbare_gebuehr():
+    """Jeder Trade der gelisteten Bots bis zum Tag der Regel hat alles, was die Rechnung braucht. Spätere Trades prüft
+    dieser Test nicht, er läuft im Betrieb vor der Rangliste und darf sie nicht anhalten."""
+    v: dict = {}
+    vg.vergleich(datetime(2026, 12, 22, 21, 0, tzinfo=timezone.utc), sammeln=v)
+    trades = [(b, t) for teil in v.values() for b, ts in teil.items() if b in NACHT["bots"] for t in ts
+              if str(t.get("closed_utc")) < "2026-12-22T21"]
+    assert trades
+    assert not [(b, t.get("dealId")) for b, t in trades if t.get("r") is not None and vg.nachtgebuehr(t, NACHT) is None]
+
+
+def test_abzug_macht_nie_einen_bot_besser(monkeypatch):
+    jetzt = datetime(2026, 12, 22, 21, 0, tzinfo=timezone.utc)
+    mit = vg.vergleich(jetzt)
+    monkeypatch.setattr(vg, "regel_nacht", lambda: None)
+    ohne = vg.vergleich(jetzt)
+    for teil in ("rangliste", "wunsch"):
+        alt = {b["id"]: b["ist"] for b in ohne[teil]}
+        for b in mit[teil]:
+            assert b["ist"]["trades"] == alt[b["id"]]["trades"] and b["ist"]["eur"] == alt[b["id"]]["eur"]
+            assert b["ist"]["summe_r"] <= alt[b["id"]]["summe_r"] + 0.005

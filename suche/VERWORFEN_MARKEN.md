@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 329 Einträgen in `suche/VERWORFEN.md` lassen sich 130 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
-schlecht, 35 hatten zu wenig Daten für ein sicheres Nein.
+Von 333 Einträgen in `suche/VERWORFEN.md` lassen sich 133 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
+schlecht, 38 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 35 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(46), Tests in Prozent (15) und Einträge ohne beide Zahlen (138) bekommen keine Marke. Diese Datei baut
+(46), Tests in Prozent (15) und Einträge ohne beide Zahlen (139) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -25,6 +25,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
 | Geduld praktisch ohne Stop | 337 | 1,40 |
+| Krypto-Band 4 Stunden, mit dem Ausbruch | 156 | 1,40 |
 | VIX-Sprung ab 7,5 % | 190 | 1,36 |
 | US-Indizes nach starken und schwachen Anleihe-Auktionen | 323 | 1,36 |
 | Geduld mit Notstop | 419 | 1,34 |
@@ -34,6 +35,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Ruhiger Termin-Bot: Tag vor einem Börsenfeiertag und Tag vor dem EZB-Entscheid | 140 | 1,33 |
 | 4-Std.-Ausbruch mit Ziel 1 R | 393 | 1,30 |
 | Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |
+| Krypto gegen den US100 | 360 | 1,30 |
 | Dark-Pool-Käufe (DIX) | 133 | 1,29 |
 | Coinbase-Aufschlag über 1,5 Streuungen kaufen | 217 | 1,28 |
 | Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
@@ -50,6 +52,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Zahlentage | 130 | 1,01 |
 | Dienstag-Regel US-Indizes | 87 | 0,99 |
 | Supertrend des S&P 500, USD/JPY in Gegenrichtung | 67 | 0,97 |
+| US100 Kanal, nur Käufe | 163 | 0,92 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
 | Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
 | Gold/Silber-Paar täglich (Verhältnis kehrt zum Schnitt zurück) | 18 | 0,53 |

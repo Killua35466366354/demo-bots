@@ -1,0 +1,298 @@
+{
+ "krypto_band4h": {
+  "trades": 155.8,
+  "summe_R": 41.82,
+  "gewinnfaktor": 1.402,
+  "gewinnfaktor_robust": 1.365,
+  "trefferquote": 0.332,
+  "haelften": [
+   1.484,
+   1.337
+  ],
+  "jahre": {
+   "2024": {
+    "trades": 54.0,
+    "gewinnfaktor": 1.419,
+    "summe_R": 13.8
+   },
+   "2025": {
+    "trades": 55.8,
+    "gewinnfaktor": 1.339,
+    "summe_R": 12.03
+   },
+   "2026": {
+    "trades": 46.0,
+    "gewinnfaktor": 1.449,
+    "summe_R": 15.99
+   }
+  },
+  "je_start": {
+   "0": 1.585,
+   "60": 1.379,
+   "120": 1.329,
+   "180": 1.316
+  },
+  "je_markt": {
+   "BTCUSD": {
+    "gewinnfaktor": 1.312,
+    "summe_R": 16.46
+   },
+   "ETHUSD": {
+    "gewinnfaktor": 1.494,
+    "summe_R": 25.35
+   }
+  },
+  "kaufen": [
+   86.0,
+   1.523,
+   29.94
+  ],
+  "verkaufen": [
+   69.8,
+   1.254,
+   11.88
+  ],
+  "ohne_5_beste": 0.984,
+  "kosten_R": 0.075,
+  "kosten_zahl": 0.37,
+  "zufall": {
+   "laeufe": 973,
+   "p": 0.029950083194675542,
+   "geschlagen_pct": 97.1,
+   "mittel_R": -3.36,
+   "z": 1.98,
+   "p_verschiebung": 0.029774127310061602,
+   "p_welten": 0.029950083194675542
+  },
+  "p_holm": 0.0649,
+  "durchgefallen_bei": [
+   "Zufall nach Holm"
+  ],
+  "urteil": "durchgefallen",
+  "auskunft": {
+   "fuenf Minuten später": {
+    "trades": 155.8,
+    "gewinnfaktor": 1.379,
+    "summe_R": 39.84,
+    "haelften": [
+     1.45,
+     1.323
+    ]
+   }
+  }
+ },
+ "krypto_gegen_aktien": {
+  "trades": 360.0,
+  "summe_R": 44.4,
+  "gewinnfaktor": 1.298,
+  "gewinnfaktor_robust": 1.233,
+  "trefferquote": 0.5,
+  "haelften": [
+   0.901,
+   1.756
+  ],
+  "jahre": {
+   "2024": {
+    "trades": 135.0,
+    "gewinnfaktor": 0.766,
+    "summe_R": -15.0
+   },
+   "2025": {
+    "trades": 113.0,
+    "gewinnfaktor": 1.672,
+    "summe_R": 26.61
+   },
+   "2026": {
+    "trades": 112.0,
+    "gewinnfaktor": 1.721,
+    "summe_R": 32.78
+   }
+  },
+  "je_start": {
+   "0": 1.298
+  },
+  "je_markt": {
+   "BTCUSD": {
+    "gewinnfaktor": 1.289,
+    "summe_R": 21.69
+   },
+   "ETHUSD": {
+    "gewinnfaktor": 1.307,
+    "summe_R": 22.71
+   }
+  },
+  "kaufen": [
+   132.0,
+   0.835,
+   -11.06
+  ],
+  "verkaufen": [
+   228.0,
+   1.675,
+   55.46
+  ],
+  "ohne_5_beste": 1.167,
+  "kosten_R": 0.058,
+  "kosten_zahl": 0.44,
+  "zufall": {
+   "laeufe": 973,
+   "p": 0.021630615640599003,
+   "geschlagen_pct": 98.8,
+   "mittel_R": -19.32,
+   "z": 2.3,
+   "p_verschiebung": 0.013347022587268994,
+   "p_welten": 0.021630615640599003
+  },
+  "p_holm": 0.0649,
+  "durchgefallen_bei": [
+   "Hälften",
+   "Zufall nach Holm"
+  ],
+  "urteil": "durchgefallen",
+  "auskunft": {
+   "fuenf Minuten später": {
+    "trades": 360.0,
+    "gewinnfaktor": 1.364,
+    "summe_R": 54.09,
+    "haelften": [
+     0.901,
+     1.886
+    ]
+   },
+   "Uhrzeit 4:00 UTC": {
+    "trades": 336.0,
+    "gewinnfaktor": 1.312,
+    "summe_R": 45.51,
+    "haelften": [
+     1.027,
+     1.653
+    ]
+   },
+   "Uhrzeit 8:00 UTC": {
+    "trades": 345.0,
+    "gewinnfaktor": 1.067,
+    "summe_R": 10.59,
+    "haelften": [
+     0.933,
+     1.209
+    ]
+   },
+   "Uhrzeit 12:00 UTC": {
+    "trades": 334.0,
+    "gewinnfaktor": 1.237,
+    "summe_R": 34.14,
+    "haelften": [
+     1.007,
+     1.467
+    ]
+   },
+   "Uhrzeit 14:00 UTC": {
+    "trades": 367.0,
+    "gewinnfaktor": 1.124,
+    "summe_R": 21.09,
+    "haelften": [
+     0.916,
+     1.351
+    ]
+   },
+   "Vorbild US500": {
+    "trades": 335.0,
+    "gewinnfaktor": 1.263,
+    "summe_R": 36.23,
+    "haelften": [
+     1.173,
+     1.371
+    ]
+   }
+  }
+ },
+ "us100_kanal_long": {
+  "trades": 162.5,
+  "summe_R": -6.43,
+  "gewinnfaktor": 0.918,
+  "gewinnfaktor_robust": 0.909,
+  "trefferquote": 0.385,
+  "haelften": [
+   0.911,
+   0.927
+  ],
+  "jahre": {
+   "2024": {
+    "trades": 56.5,
+    "gewinnfaktor": 1.099,
+    "summe_R": 2.91
+   },
+   "2025": {
+    "trades": 64.0,
+    "gewinnfaktor": 0.532,
+    "summe_R": -14.82
+   },
+   "2026": {
+    "trades": 42.0,
+    "gewinnfaktor": 1.308,
+    "summe_R": 5.48
+   }
+  },
+  "je_start": {
+   "0": 0.983,
+   "30": 0.859
+  },
+  "je_markt": {
+   "NSXUSD": {
+    "gewinnfaktor": 0.918,
+    "summe_R": -6.43
+   }
+  },
+  "kaufen": [
+   162.5,
+   0.918,
+   -6.43
+  ],
+  "verkaufen": [
+   0.0,
+   null,
+   0.0
+  ],
+  "ohne_5_beste": 0.634,
+  "kosten_R": 0.051,
+  "kosten_zahl": 0.26,
+  "zufall": {
+   "laeufe": 670,
+   "p": 0.7242921013412816,
+   "geschlagen_pct": 27.6,
+   "mittel_R": 2.08,
+   "z": -0.66,
+   "p_verschiebung": 0.7242921013412816,
+   "p_welten": 0.6722129783693843
+  },
+  "p_holm": 0.7243,
+  "durchgefallen_bei": [
+   "Gewinnfaktor",
+   "1,5-fache Kosten",
+   "Hälften",
+   "Startzeiten",
+   "Zufall nach Holm"
+  ],
+  "urteil": "durchgefallen",
+  "auskunft": {
+   "fuenf Minuten später": {
+    "trades": 163.0,
+    "gewinnfaktor": 0.911,
+    "summe_R": -7.04,
+    "haelften": [
+     0.916,
+     0.905
+    ]
+   },
+   "derselbe Weg im US500": {
+    "trades": 165.5,
+    "gewinnfaktor": 0.839,
+    "summe_R": -13.38,
+    "haelften": [
+     0.908,
+     0.752
+    ]
+   }
+  }
+ }
+}

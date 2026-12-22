@@ -435,14 +435,22 @@ def test_glueck_nimmt_bei_wenigen_werten_alle_bots():
     assert vg.glueck([2.0] * 5, 1.3, GLUECK, pool=[]) is None
 
 
+def _echtgeld_staende(v: dict) -> list[dict]:
+    """Alle Stände, bei denen "reif" den Schritt zu echtem Geld meint. Ein Zwilling ist "reif", wenn er sein Original auf
+    Demo ersetzen darf (suche/VORAB_zwilling.yaml). Er steigt nie auf und hat darum nie eine Zeile zum Glück."""
+    zwl = [b["aufstieg"] for b in v["rangliste"] if b["gruppe"] == "zwilling" and b.get("aufstieg")]
+    assert not any("glueck" in a for a in zwl)
+    return ([b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b["gruppe"] != "zwilling"]
+            + [v["kombi"]["aufstieg"], v["gruppe"]["aufstieg"]])
+
+
 def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
     monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
     monkeypatch.setattr(vg, "regel_glueck", lambda: GLUECK)
     monkeypatch.setattr(vg, "regel_beweis", lambda: None)          # ohne ihr Siegel gilt weiter die Glücks-Zeile
     v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
     assert v["regel_glueck"] == "festgelegt" and v["regel_beweis"] == "Prüfsumme fehlt"
-    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
-                                                                                          v["gruppe"]["aufstieg"]]:
+    for a in _echtgeld_staende(v):
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
     gl = v["gruppe"]["aufstieg"].get("glueck")
@@ -497,8 +505,7 @@ def test_beweiszeile_ersetzt_die_gluecks_zeile_und_nimmt_die_huerde_die_gilt(mon
     monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
     assert v["regel_beweis"] == "festgelegt"
-    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
-                                                                                          v["gruppe"]["aufstieg"]]:
+    for a in _echtgeld_staende(v):
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
     g, gl = v["gruppe"], v["gruppe"]["aufstieg"]["glueck"]
     soll = ALLE["gruppe"]["pf_nach_ausfall" if g["streng"]["draussen"] else "pf_mindestens"]

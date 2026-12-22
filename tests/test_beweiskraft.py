@@ -179,3 +179,18 @@ def test_p_geeicht_haelt_die_grenze_wo_das_vorzeichen_zu_freundlich_ist():
         geeicht += bk.p_geeicht(float(r.sum()), 100, alte, tage, 1000, i) <= 0.01
     assert vorzeichen > 10 and geeicht <= 5                                   # erwartet 1,5 von 150
     assert bk.p_geeicht(1.0, 0, alte, tage, 100, 1) == 1.0 and bk.p_geeicht(1.0, 100, [], [], 100, 1) == 1.0
+
+
+def test_kosten_zahl_sagt_was_eine_regel_ohne_vorteil_verliert():
+    """Eine Regel ohne Vorteil vor Kosten endet im Jahr im Mittel so viele Jahres-Schwankungen im Minus, wie die Zahl sagt."""
+    rng, ziel, kosten, n = np.random.default_rng(3), 2.0, 0.05, 400
+    jahre = np.where(rng.random((4000, n)) < 1 / (1 + ziel), ziel, -1.0).sum(axis=1) - kosten * n
+    zahl = bk.kosten_zahl(kosten, n, ziel_r=ziel)
+    assert zahl == pytest.approx(0.05 / 2 ** 0.5 * 20)
+    assert -jahre.mean() / jahre.std() == pytest.approx(zahl, abs=0.05)
+    assert bk.kosten_zahl(0.1, 1000) > bk.KOSTEN_GRENZE > bk.kosten_zahl(0.005, 54, streuung=0.47)      # Scalper, Gold 4 Std.
+    assert bk.kosten_zahl(0.0, 500) == 0.0
+    for falsch in ({"kosten_r": -0.1, "trades_je_jahr": 10}, {"kosten_r": 0.1, "trades_je_jahr": 10, "ziel_r": 0},
+                   {"kosten_r": 0.1, "trades_je_jahr": 10, "streuung": 0}):
+        with pytest.raises(ValueError):
+            bk.kosten_zahl(**falsch)

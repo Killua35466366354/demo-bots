@@ -23,8 +23,11 @@ Minuten später dort nach und berichtigt die Zeile."""
 
 from __future__ import annotations
 
+import pandas as pd
+
 ANDERER_KURS = "Schluss mit dem Kurs des Laufs gebucht"      # Ereignis im Log, dazu beide Kurse
 KURS_ANTEIL = 0.25      # so viel vom Stop-Abstand darf der bestätigte Kurs höchstens vom Kurs des Laufs abweichen
+ANLAUF = pd.Timedelta(minutes=5)      # so lange nach der Startzeit des Laufs kann in der Kontoaktivität noch die Eröffnung kommen
 
 
 def _num(x) -> float | None:
@@ -67,6 +70,30 @@ def belegt(client, conf: dict | None, deal_id: str, kurs: float | None,
               f"Kurs des Laufs")
         return kurs, angaben
     return schluss, {}
+
+
+def schluss_zeile(zeilen: list[dict], opened_utc, entry, eindeutig: tuple = ("SL", "TP", "CLOSE_OUT")) -> dict | None:
+    """Die Zeile der Kontoaktivität, mit der die Position schloss, sonst None. `zeilen` gehören zu dieser Position (type
+    POSITION, angenommen), je mit dateUTC, source, level und actions.
+
+    Zuerst zählt ein eindeutiger Schluss (Quelle in `eindeutig` oder POSITION_CLOSED). Sonst ein USER: So bucht der Broker
+    einen Schluss von Hand oder über die Schnittstelle, aber auch die Eröffnung durch den Bot. Darum zählt er erst
+    ANLAUF nach `opened_utc`, nie zum Einstiegskurs und nur, wenn der Broker keine actions nennt: Schiebt der Bot seinen
+    Stop, steht das dort auch als USER mit einem Kurs (STOP_LIMIT_AMENDED). Ohne diese zweite Suche fände ein Bot einen
+    Schluss von Hand nicht, wenn der Broker keine actions mitschickt, und buchte nach einer Stunde geschätzt den Stop."""
+    zeilen = sorted((z for z in zeilen if z.get("level") is not None), key=lambda z: str(z.get("dateUTC") or ""))
+    klar = [z for z in zeilen if z.get("source") in eindeutig or "POSITION_CLOSED" in (z.get("actions") or [])]
+    if klar:
+        return klar[-1]
+    ab = pd.Timestamp(opened_utc)
+    ab = (ab.tz_convert("UTC").tz_localize(None) if ab.tzinfo else ab) + ANLAUF
+    for z in reversed(zeilen):
+        wann = pd.to_datetime(z.get("dateUTC") or None, errors="coerce")
+        if z.get("source") == "USER" and not z.get("actions") and wann is not None and not pd.isna(wann):
+            wann = wann.tz_convert("UTC").tz_localize(None) if wann.tzinfo else wann
+            if wann >= ab and abs(float(z["level"]) - float(entry)) > 1e-9:
+                return z
+    return None
 
 
 def merken(op: dict, grund: str, kurs: float | None) -> None:

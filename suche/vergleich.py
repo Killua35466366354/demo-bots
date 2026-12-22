@@ -167,11 +167,16 @@ def eigene_schluesse(log: Path | None, rh: dict) -> set[str]:
 
 
 def _nach_quelle_hand(t: dict, rh: dict) -> bool:
+    """Nennt der Trade die Quelle USER, allein oder als "beim Broker (USER)"? So schreiben sie die Bots, die ihren Schluss
+    selbst in der Kontoaktivität nachlesen. Bei einem Trade aus mehreren Teilen (Groß-Box) reicht ein Teil, bei einem Paar
+    (Short nach Spätmeldung, Felder aktie_grund und us500_grund) eine Seite. Strenger geht es nicht: Reif ist nur, wer mit
+    und ohne diese Trades besteht."""
     h = rh["hand_ausstieg"]
     quellen = {str(q).upper() for q in h["quellen"]}
-    if any(str(t.get(f) or "").upper() in quellen for f in ("quelle", "reason", "grund")):
-        return True
-    return any(str(t.get(f) or "") in set(h["texte"]) for f in ("quelle", "reason", "grund"))
+    texte = set(h["texte"]) | {f"beim Broker ({q})" for q in h["quellen"]}
+    return any(str(x.get(f) or "").upper() in quellen or str(x.get(f) or "") in texte
+               for x in (t, *(t.get("teile") or []), {"quelle": t.get("aktie_grund"), "grund": t.get("us500_grund")})
+               for f in ("quelle", "reason", "grund"))
 
 
 def ohne_hand(trades: list[dict], rh: dict | None, log: Path | None) -> tuple[list[dict], list[dict]]:

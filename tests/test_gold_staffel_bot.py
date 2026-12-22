@@ -384,6 +384,31 @@ def test_position_weg_aber_kurs_unglaubwuerdig_ist_kein_schluss_von_hand(zeile_d
     assert lf.fertige[0]["exit"] == (4059.6 if zeile_da else 4060.0)
 
 
+def test_schluss_von_hand_nach_einer_ablehnung_ist_nicht_der_des_bots():
+    """Nach einer Ablehnung liegt die Position sicher noch offen. Der nächste Lauf versucht es wieder, und schließt Kiron
+    vorher von Hand, steht das im Trade."""
+    br = Broker()
+    st = offen(br)
+    echt = br.close_position
+    br.close_position = lambda deal: (br.closed.append(deal) or {"dealStatus": "REJECTED", "reason": "TEST"})
+    zu = {"stand": "2026-11-11T11:11:30+00:00", "position": None}
+    lf = gs.run(br, st, _utc("2026-11-11 11:13"), gold=zu)
+    assert br.closed == ["S1"] and not lf.fertige and "schliessen_versucht" not in lf.st["offen"]
+    assert any(e["event"] == "schließen abgelehnt" for e in lf.log)
+    stand = json.loads(json.dumps(lf.st))
+    br.pos.clear()
+    br.acts["S1"] = [{"dateUTC": "2026-11-11T11:15:00", "source": "USER", "type": "POSITION", "status": "ACCEPTED",
+                      "details": {"level": 4059.6, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    lf = gs.run(br, lf.st, _utc("2026-11-11 11:18"), gold=zu)
+    assert [(t["quelle"], t["exit"]) for t in lf.fertige] == [("von Hand geschlossen", 4059.6)]
+    # liegt sie noch da, schließt der nächste Lauf sie mit seinem Grund
+    br = Broker()
+    offen(br)
+    br.bid = 4060.0
+    lf = gs.run(br, stand, _utc("2026-11-11 11:18"), gold=zu)
+    assert lf.fertige[0]["quelle"] == "Gold-Bot zu"
+
+
 def test_je_lauf_nur_ein_versuch_zu_schliessen():
     """Wächter und Gold-Bot wollen im selben Lauf schließen: Der Grund des ersten Versuchs bleibt stehen."""
     br = Broker()

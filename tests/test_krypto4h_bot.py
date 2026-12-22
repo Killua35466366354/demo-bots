@@ -426,6 +426,21 @@ def test_ausstieg_nach_vier_fertigen_4h_kerzen_mit_gebuehr_je_nacht(w):
     assert st["trades"] == 1 and st["summe_r"] == r["r"]
 
 
+def test_nach_einer_ablehnung_merkt_sich_der_bot_nichts_und_schliesst_im_naechsten_lauf(w):
+    t_g = w.lang[0]
+    k = Konto(w.std, bid=kurs_um(w, t_g))
+    st, _, _, _ = kb.run(k, {}, utc(t_g + MIN))
+    t_max = pd.Timestamp(w.test[t_g]["t_max"])
+    echt = k.close_position
+    k.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "RISK_CHECK"}
+    st, log, fertig, _ = kb.run(k, st, utc(t_max + MIN))
+    assert not fertig and any(e["event"] == "schließen abgelehnt" for e in log)
+    assert "schliessen_versucht" not in btc(st)["trade"]
+    k.close_position = echt
+    st, _, fertig, _ = kb.run(k, st, utc(t_max + 16 * MIN))
+    assert fertig[0]["grund"] == "zeit" and btc(st)["trade"] is None
+
+
 def test_an_der_kerze_des_ausstiegs_kein_neuer_einstieg(w):
     """Endet ein Trade nach Zeit genau mit dem Schluss einer Kerze, nimmt der Test an dieser Kerze kein neues Signal
     (rueckblick.echte_trades: i0 <= frei_ab). Der Bot auch nicht."""

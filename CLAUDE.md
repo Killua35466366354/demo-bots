@@ -148,9 +148,10 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
   19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
   Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) liest danach den echten Kurs in der
-  Kontoaktivität und berichtigt die Zeile in `trades.jsonl`, der alte Kurs bleibt als `exit_confirm` stehen. Er kennt
-  noch nicht die Groß-Box, den Zwilling `gold-ausbruch4h-vier`, die Rücksetzer (R5 und US500), London, Vortag, Noise und
-  Short nach Spätmeldung, für sie gilt nur die Viertel-Grenze. Er fasst nur Dateien des 15-Minuten-Laufs an. Für einen Bot aus `pine5m.yml` gehört die Prüfung in den 5-Minuten-Lauf, sonst
+  Kontoaktivität und berichtigt die Zeile in `trades.jsonl`, der alte Kurs bleibt als `exit_confirm` stehen. Bei der
+  Groß-Box und bei Short nach Spätmeldung geht das je Teil, beim Zwilling `gold-ausbruch4h-vier` je Stück, und seine
+  Runde wird neu gezählt. Ein neuer Bot aus `demo-bots.yml` gehört dort in eine der Listen `BOTS` oder `ALTE`. Er fasst
+  nur Dateien des 15-Minuten-Laufs an. Für einen Bot aus `pine5m.yml` gehört die Prüfung in den 5-Minuten-Lauf, sonst
   scheitert das Sichern des Journals. `gold-cb` prüft seine Schlüsse selbst nach (`check_bot_closes`).
 - Ein Test, der das echte `journal/konten.json` liest, verlangt nie, dass ein Bot unter der Prüfung noch sein Konto
   hält. Die Prüfung kann ihn jederzeit ablösen, dann steht sein Konto frei. Ein solcher Test läuft vor dem Bot im
@@ -167,6 +168,11 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   0 bestanden, 3 Kandidaten).
 - Neue Regeldateien rechnen Holm, die nötige Zahl Trades und andere Auskünfte mit `suche/beweiskraft.py`, statt die
   Funktionen neu zu schreiben. Die alten Kopien in `suche/` bleiben, sie gehören zu versiegelten Rechnungen.
+- Jede neue Regeldatei legt `kosten_zahl` aus `suche/beweiskraft.py` als Sieb fest (VK-37). Die Zahl braucht nur Kosten, Stop,
+  Streuung und Trades im Jahr, kein Ergebnis. Fassungen über 1 nennt das Programm und lässt sie weg, bevor es Gewinne
+  rechnet, sie zählen dann auch bei Holm nicht mit. Müssen die Trades erst in echten Kursen gezählt werden, dann nach dem
+  Versiegeln. Nie nach dem Ergebnis anwenden. Eine Idee, die Kiron selbst bringt, wird trotzdem gerechnet. Für laufende
+  Bots ist die Zahl nur Auskunft.
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.

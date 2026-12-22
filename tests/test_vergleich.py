@@ -383,6 +383,18 @@ def test_streng_reif_nur_wenn_beide_reif():
     assert vg.streng(reif, sammelt, "x: ") == {"status": "sammelt", "text": "x: 80 von 100 Demo-Trades"}
 
 
+def test_hand_ausstieg_auch_als_beim_broker_user_und_in_einem_teil(tmp_path):
+    """So schreiben ihn die Bots, die ihren Schluss selbst in der Kontoaktivität nachlesen, und die Groß-Box je Teil."""
+    trades = [{"dealId": "A", "grund": "beim Broker (USER)", "r": 1.0}, {"dealId": "B", "grund": "beim Broker (CLOSE_OUT)", "r": -1.0},
+              {"id": "C", "teile": [{"grund": "ziel"}, {"grund": "beim Broker (USER)"}], "r": 0.8},
+              {"id": "D", "teile": [{"grund": "ziel"}, {"grund": "stop"}], "r": 0.2}, {"dealId": "E", "grund": "zeit", "r": 0.1},
+              {"id": "F", "aktie_grund": "zeit", "us500_grund": "beim Broker (USER)", "r": 0.7},
+              {"id": "G", "aktie_grund": "beim Broker (USER)", "us500_grund": "teil_weg", "r": 0.6},
+              {"id": "H", "aktie_grund": "beim Broker (SL)", "us500_grund": "teil_weg", "r": -0.4}]
+    ohne, hand = vg.ohne_hand(trades, HAND, None)
+    assert [t["r"] for t in hand] == [1.0, 0.8, 0.7, 0.6] and [t["r"] for t in ohne] == [-1.0, 0.2, 0.1, -0.4]
+
+
 def test_ein_bot_der_nur_durch_hand_ausstiege_besteht_ist_nicht_reif(tmp_path):
     e = ALLE["einzeln"]
     tr = _t([1.0, -1.0] * 50 + [4.0] * 12)                          # 112 Trades, die letzten 12 von Hand

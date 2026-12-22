@@ -656,7 +656,9 @@ def test_schluss_ohne_beleg_bucht_nichts_und_der_naechste_lauf_schliesst_wieder(
     echt = ohne_beleg(k, antwort=antwort)
     st, log, fertig, _ = lauf(k, st, spaeter, bid=3991.0)
     assert not fertig and st["trades"] == 0 and st["trade"]["dealId"] == deal
-    assert st["trade"]["schliessen_versucht"] == "zeit" and [e for e in log if e["event"] == ereignis]
+    # nach einer Ablehnung liegt die Position sicher noch offen, dann merkt sich der Bot keinen Grund
+    assert st["trade"].get("schliessen_versucht") == (None if antwort else "zeit")
+    assert [e for e in log if e["event"] == ereignis]
     k.close_position = echt
     st, log, fertig, _ = lauf(k, st, spaeter + MIN5, bid=3991.0)
     assert k.geschlossen() == [deal, deal] and [(t["grund"], t["exit"]) for t in fertig] == [("zeit", 3991.0)]
@@ -693,16 +695,31 @@ def test_position_weg_und_nichts_in_der_kontoaktivitaet_dann_gilt_nach_einer_stu
     assert fertig[0]["einstand"] and k.geschlossen() == [deal]
 
 
-def test_ziel_erreicht_und_schluss_ohne_beleg_dann_schliesst_der_naechste_lauf_auch_unter_dem_ziel(welt):
+@pytest.mark.parametrize("antwort", [None, {"dealStatus": "REJECTED", "reason": "TEST"}])
+def test_ziel_erreicht_und_schluss_ohne_beleg_dann_schliesst_der_naechste_lauf_auch_unter_dem_ziel(welt, antwort):
     k, st, deal = gefuellt(welt, level=3984.0)
     k.bid, k.offer = 4041.0, 4041.3                               # schon im ersten Lauf nach der Füllung über dem Ziel
-    echt = ohne_beleg(k)
+    echt = ohne_beleg(k, antwort=antwort)
     st, _, fertig, _ = lauf(k, st, NOW + MIN5, bid=4041.0)
     assert not fertig and k.geschlossen() == [deal] and k.aenderungen() == []      # ein Versuch, keine Änderung
     k.close_position = echt
     k.bid, k.offer = 4036.0, 4036.3
     st, _, fertig, _ = lauf(k, st, NOW + 2 * MIN5, bid=4036.0)
     assert [(t["grund"], t["exit"]) for t in fertig] == [("ziel", 4036.0)] and st["trade"] is None
+
+
+@pytest.mark.parametrize("quelle,grund", [("USER", "beim Broker (USER)"), ("SL", "stop")])
+def test_schluss_nach_einer_ablehnung_ist_nicht_der_des_bots(welt, quelle, grund):
+    """Der Broker lehnt den Schluss am Ziel ab. Schließt Kiron danach von Hand, darf das nicht als Ziel des Bots zählen."""
+    k, st, deal = gefuellt(welt, level=3984.0)
+    k.bid, k.offer = 4041.0, 4041.3
+    ohne_beleg(k, antwort={"dealStatus": "REJECTED", "reason": "TEST"})
+    st, _, fertig, _ = lauf(k, st, NOW + MIN5, bid=4041.0)
+    assert not fertig and k.geschlossen() == [deal]
+    del k.pos[deal]
+    k.acts[deal] = _zu(4038.0, NOW + 2 * MIN5, quelle)
+    st, _, fertig, _ = lauf(k, st, NOW + 2 * MIN5, bid=4038.0)
+    assert [(t["grund"], t["exit"]) for t in fertig] == [(grund, 4038.0)]
 
 
 def test_einstand_gelingt_spaeter_dann_zaehlt_der_alte_versuch_nicht_mehr(welt):

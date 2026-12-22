@@ -337,7 +337,7 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], warum=warum, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            tr["schliessen_versucht"] = warum
+            # nichts merken: Die Position liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=tr["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], self.kurs_raus(tr["richtung"]),
@@ -353,8 +353,8 @@ class Lauf:
 
     def schluss_beim_broker(self, tr: dict) -> tuple[float | None, str, pd.Timestamp]:
         """Schlusskurs, Quelle (SL, CLOSE_OUT, USER ...) und Zeit aus der Kontoaktivität zu dieser Position. Der Broker
-        gibt je Abruf höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist. Es
-        zählt nur ein eindeutiger Schluss, nie eine Änderung. (None, "", jetzt), wenn dort kein Schluss steht."""
+        gibt je Abruf höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist.
+        Welche Zeile zählt, sagt suche/schluss.py (schluss_zeile). (None, "", jetzt), wenn dort kein Schluss steht."""
         von = max(pd.Timestamp(tr["opened_utc"]) - pd.Timedelta(minutes=10),
                   self.now - pd.Timedelta(hours=23, minutes=59))
         try:
@@ -366,12 +366,10 @@ class Lauf:
                  "level": _num((a.get("details") or {}).get("level")),
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts or [] if a.get("type", "POSITION") == "POSITION" and a.get("status", "ACCEPTED") == "ACCEPTED"]
-        zu = sorted((r for r in rows if r["level"] is not None
-                     and (r["source"] in ("SL", "TP", "CLOSE_OUT") or "POSITION_CLOSED" in r["actions"])),
-                    key=lambda r: r["dateUTC"])
-        if not zu:
+        zu = belegt_pruefung.schluss_zeile(rows, tr["opened_utc"], tr["entry"])
+        if zu is None:
             return None, "", self.now
-        return zu[-1]["level"], str(zu[-1]["source"] or ""), _zeit(zu[-1]["dateUTC"], self.now)
+        return zu["level"], str(zu["source"] or ""), _zeit(zu["dateUTC"], self.now)
 
     # ---- Abgleich mit dem Konto ----
 

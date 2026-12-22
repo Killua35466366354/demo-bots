@@ -1,6 +1,6 @@
 """The demo bot must trade exactly like the 250-EUR backtest (`run_live`) and never send orders on its own."""
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -501,6 +501,81 @@ def test_opening_stores_the_open_trade(tmp_path, monkeypatch):
     assert state["open_trade"]["dealId"] == "d1" and state["open_trade"]["bar"] == "2026-10-30 09:00:00"
     assert state["open_trade"]["entry"] == 4000.3 and state["open_trade"]["stop"] == 3994.7
     assert trades_of(tmp_path) == []
+
+
+class SlowListClient(FillingClient):
+    """Wie Capital.com: Die Bestätigung nennt oben die Nummer der Order ("o1") und unter affectedDeals die der Position
+    ("d1"). Direkt nach der Order ist die Positionsliste noch leer oder nicht lesbar."""
+
+    def __init__(self, bars, position=None, liste="leer", affected=True):
+        super().__init__(bars, position)
+        self.liste, self.affected, self.frisch = liste, affected, False
+
+    def open_position(self, epic, direction, size, stop_level=None):
+        res = super().open_position(epic, direction, size, stop_level)
+        self.frisch = True
+        return {**res, "dealId": "o1", **({"affectedDeals": [{"dealId": "d1", "status": "OPENED"}]} if self.affected else {})}
+
+    def positions(self):
+        if self.frisch:
+            self.frisch = False
+            if self.liste == "fehler":
+                raise RuntimeError("500")
+            return []
+        return super().positions()
+
+    def activity(self, deal_id, since, until):
+        raise RuntimeError("404")
+
+
+def next_hour(monkeypatch, tmp_path, client):
+    """Der Lauf eine Stunde später ohne neues Signal."""
+    no_signals_patch(monkeypatch)
+    client.bars = hourly_bars(5, n=401, start="2026-10-13 18:00")
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW + timedelta(hours=1), notify=lambda m: None)
+    return runner.json.loads((tmp_path / "gold-state.json").read_text(encoding="utf-8"))["open_trade"]
+
+
+@pytest.mark.parametrize("liste", ["leer", "fehler"])
+def test_opening_keeps_the_position_number_when_the_list_is_late(tmp_path, monkeypatch, liste):
+    force_long_signal(monkeypatch)
+    client = SlowListClient(hourly_bars(5, n=400, start="2026-10-13 18:00"), liste=liste)
+    rec = runner.run(client, GoldLimits(stage=1), tmp_path, NOW, notify=lambda m: None)
+    trade = runner.json.loads((tmp_path / "gold-state.json").read_text(encoding="utf-8"))["open_trade"]
+    assert (trade["dealId"], trade["entry"], trade["stop"], trade["bar"]) == ("d1", 4000.3, 3994.7, rec["bar"])
+    assert (rec["results"][0]["dealId"], rec["results"][0]["position_dealId"]) == ("o1", "d1")
+    trade = next_hour(monkeypatch, tmp_path, client)
+    assert trade["dealId"] == "d1" and trade["bar"] == rec["bar"]
+    assert trades_of(tmp_path) == []                       # vorher stand hier ein Verlust, den es nie gab
+
+
+@pytest.mark.parametrize("liste", ["leer", "fehler"])
+def test_opening_without_a_position_number_never_books_a_false_loss(tmp_path, monkeypatch, liste):
+    force_long_signal(monkeypatch)
+    client = SlowListClient(hourly_bars(5, n=400, start="2026-10-13 18:00"), liste=liste, affected=False)
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW, notify=lambda m: None)
+    assert runner.json.loads((tmp_path / "gold-state.json").read_text(encoding="utf-8"))["open_trade"] is None
+    assert next_hour(monkeypatch, tmp_path, client)["dealId"] == "d1" and trades_of(tmp_path) == []
+
+
+def test_late_list_after_the_close_never_books_the_trade_twice(tmp_path, monkeypatch):
+    class Client(BrokerClient):
+        late = None
+
+        def close_position(self, deal_id):
+            self.late = self.position
+            return super().close_position(deal_id)
+
+        def positions(self):
+            late, self.late = self.late, None
+            return [late] if late else super().positions()
+
+    bars = hourly_bars(5, n=400, start="2026-10-13 18:00")
+    no_signals_patch(monkeypatch, exit_long=True)
+    client = Client(bars, position=open_long_state(tmp_path, bars))
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW, notify=lambda m: None)
+    assert next_hour(monkeypatch, tmp_path, client) is None
+    assert [t["reason"] for t in trades_of(tmp_path)] == ["Ausstiegssignal"]
 
 
 def test_exit_signal_writes_the_trade_with_profit(tmp_path, monkeypatch):

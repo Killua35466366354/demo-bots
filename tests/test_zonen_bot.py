@@ -625,6 +625,103 @@ def test_zeit_ausstieg_nach_14_kalendertagen(welt):
     assert k.geschlossen() == [deal] and [(t["grund"], t["exit"], t["naechte"]) for t in fertig] == [("zeit", 3991.0, 14)]
 
 
+def _zu(kurs, zeit, quelle="USER"):
+    return [{"dateUTC": pd.Timestamp(zeit).tz_convert(None).strftime("%Y-%m-%dT%H:%M:%S"), "source": quelle,
+             "type": "POSITION", "status": "ACCEPTED",
+             "details": {"level": kurs, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+
+
+def ohne_beleg(k, weg: bool = False, antwort: dict | None = None):
+    """Capital.com bestätigt den Schluss mit Unsinnskurs (so am 27.11.2026 beim Vorhersage-Modell) oder lehnt ihn ab. Mit
+    weg=True ist die Position trotzdem zu. Rückgabe: das echte Schließen, um es wieder einzusetzen."""
+    echt = k.close_position
+
+    def falsch(deal_id):
+        if weg:
+            echt(deal_id)
+        else:
+            k.calls.append(("DELETE", f"/positions/{deal_id}", None))
+        return dict(antwort or {"dealStatus": "ACCEPTED", "level": 0.24})
+    k.close_position = falsch
+    return echt
+
+
+@pytest.mark.parametrize("antwort,ereignis", [(None, "Schluss nicht belegt"),
+                                              ({"dealStatus": "REJECTED", "reason": "TEST"}, "schließen abgelehnt")])
+def test_schluss_ohne_beleg_bucht_nichts_und_der_naechste_lauf_schliesst_wieder(welt, antwort, ereignis):
+    k, st, deal = gefuellt(welt, level=3984.0)
+    st, *_ = lauf(k, st, NOW + MIN5, bid=3985.0)
+    spaeter = NOW + pd.Timedelta(days=14) + MIN5
+    k.bid, k.offer = 3991.0, 3991.3
+    echt = ohne_beleg(k, antwort=antwort)
+    st, log, fertig, _ = lauf(k, st, spaeter, bid=3991.0)
+    assert not fertig and st["trades"] == 0 and st["trade"]["dealId"] == deal
+    assert st["trade"]["schliessen_versucht"] == "zeit" and [e for e in log if e["event"] == ereignis]
+    k.close_position = echt
+    st, log, fertig, _ = lauf(k, st, spaeter + MIN5, bid=3991.0)
+    assert k.geschlossen() == [deal, deal] and [(t["grund"], t["exit"]) for t in fertig] == [("zeit", 3991.0)]
+    assert st["trade"] is None
+
+
+def test_position_weg_aber_kurs_unglaubwuerdig_liest_den_schluss_aus_der_kontoaktivitaet(welt):
+    """Der Broker schreibt USER, weil der Bot über die Schnittstelle schloss. Der Grund des Bots bleibt."""
+    k, st, deal = gefuellt(welt, level=3984.0)
+    st, *_ = lauf(k, st, NOW + MIN5, bid=3985.0)
+    spaeter = NOW + pd.Timedelta(days=14) + MIN5
+    k.bid, k.offer = 3991.0, 3991.3
+    ohne_beleg(k, weg=True)
+    st, log, fertig, _ = lauf(k, st, spaeter, bid=3991.0)
+    assert not fertig and deal not in k.pos and st["trade"]["dealId"] == deal
+    k.acts[deal] = _zu(3990.6, spaeter + pd.Timedelta(seconds=3))
+    st, log, fertig, _ = lauf(k, st, spaeter + MIN5, bid=3991.0)
+    assert [(t["grund"], t["exit"]) for t in fertig] == [("zeit", 3990.6)] and "exit_geschaetzt" not in fertig[0]
+    assert k.geschlossen() == [deal] and st["trade"] is None
+
+
+def test_position_weg_und_nichts_in_der_kontoaktivitaet_dann_gilt_nach_einer_stunde_der_kurs_des_laufs(welt):
+    k, st, deal = gefuellt(welt, level=3984.0)
+    st, *_ = lauf(k, st, NOW + MIN5, bid=3985.0)
+    k.bid, k.offer = 3984.05, 3984.35                             # 2 R waren da, der Kurs ist zurück am Einstieg
+    ohne_beleg(k, weg=True)
+    st, *_ = lauf(k, st, NOW + 2 * MIN5, bid=3990.0, k1510=(4000.2, 3984.0))
+    assert st["trade"]["schliessen_versucht"] == "einstand" and st["trade"]["einstand"] is None
+    k.bid, k.offer = 3980.0, 3980.3
+    st, _, fertig, _ = lauf(k, st, NOW + 3 * MIN5, bid=3980.0)
+    assert not fertig and st["trade"]["weg_seit"]                 # erst eine Stunde warten
+    st, _, fertig, _ = lauf(k, st, NOW + 15 * MIN5, bid=3980.0)
+    assert [(t["grund"], t["exit"], t["exit_geschaetzt"]) for t in fertig] == [("einstand", 3984.05, True)]
+    assert fertig[0]["einstand"] and k.geschlossen() == [deal]
+
+
+def test_ziel_erreicht_und_schluss_ohne_beleg_dann_schliesst_der_naechste_lauf_auch_unter_dem_ziel(welt):
+    k, st, deal = gefuellt(welt, level=3984.0)
+    k.bid, k.offer = 4041.0, 4041.3                               # schon im ersten Lauf nach der Füllung über dem Ziel
+    echt = ohne_beleg(k)
+    st, _, fertig, _ = lauf(k, st, NOW + MIN5, bid=4041.0)
+    assert not fertig and k.geschlossen() == [deal] and k.aenderungen() == []      # ein Versuch, keine Änderung
+    k.close_position = echt
+    k.bid, k.offer = 4036.0, 4036.3
+    st, _, fertig, _ = lauf(k, st, NOW + 2 * MIN5, bid=4036.0)
+    assert [(t["grund"], t["exit"]) for t in fertig] == [("ziel", 4036.0)] and st["trade"] is None
+
+
+def test_einstand_gelingt_spaeter_dann_zaehlt_der_alte_versuch_nicht_mehr(welt):
+    k, st, deal = gefuellt(welt, level=3984.0)
+    st, *_ = lauf(k, st, NOW + MIN5, bid=3985.0)
+    k.bid, k.offer = 3984.05, 3984.35
+    echt = ohne_beleg(k)
+    st, *_ = lauf(k, st, NOW + 2 * MIN5, bid=3990.0, k1510=(4000.2, 3984.0))
+    assert st["trade"]["schliessen_versucht"] == "einstand"
+    k.close_position = echt
+    k.bid, k.offer = 3995.0, 3995.3
+    st, *_ = lauf(k, st, NOW + 3 * MIN5, bid=3995.0)
+    assert st["trade"]["einstand"] and st["trade"]["stop"] == 3984.0 and "schliessen_versucht" not in st["trade"]
+    del k.pos[deal]                                               # später von Hand geschlossen: kein Schluss des Bots
+    k.acts[deal] = _zu(3994.0, NOW + 4 * MIN5)
+    st, _, fertig, _ = lauf(k, st, NOW + 4 * MIN5, bid=3994.0)
+    assert [t["grund"] for t in fertig] == ["beim Broker (USER)"]
+
+
 def test_fuellung_jenseits_der_inneren_linie_wird_sofort_geschlossen(welt):
     k, st, deal = gefuellt(welt, level=3981.0)                    # innere Linie 3982: Kurslücke durch die Zone
     st, log, fertig, _ = lauf(k, st, NOW + MIN5, bid=3982.0)

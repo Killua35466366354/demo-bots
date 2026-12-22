@@ -24,6 +24,8 @@ Live-Ausführung wie beim Gold-Short-Bot (gold/short_bot.py, dessen Hilfen der B
 - Nur Account 6 (Endung 3678), den er mit dem Laborbot London GBP/USD teilt (anderer Markt, kein Netting). Nie das
   Hauptkonto des Gold-Bots (Endung 3150). Er kennt seine Positionen an der Deal-ID. Liegt eine fremde Gold-Position auf
   dem Konto, öffnet er nichts Neues.
+- Ein Schluss zum Markt zählt nur mit Beleg (suche/schluss.py). Sonst bucht der Bot nichts und schließt im nächsten
+  Lauf wieder oder liest den Schlusskurs aus der Kontoaktivität.
 - Ab -25 R seit Start nichts Neues mehr (Sicherung), zurück nur mit Kirons Entscheidung.
 - Er schreibt nur journal/gold-grossbox/ und journal/gold-grossbox.json, nie die Dateien des Gold-Bots.
 """
@@ -44,6 +46,7 @@ import pandas as pd
 
 from gold import short_bot as sb
 from gold import tiktok_schatten as ts
+from suche import schluss as belegt_pruefung
 
 ROOT = ts.ROOT
 BOT_ID = "gold-grossbox"
@@ -164,6 +167,7 @@ class Lauf:
         self.st.setdefault("summe_r", 0.0)
         self.st.setdefault("trades", 0)
         self.andere_gold: list[str] = []
+        self.versucht: set[str] = set()       # Teile, die dieser Lauf schon schließen wollte: je Lauf ein Versuch
 
     def ev(self, event: str, **kw) -> None:
         self.log.append({"time": self.stamp, "event": event, **kw})
@@ -191,19 +195,35 @@ class Lauf:
             self.ev("ändern abgelehnt", dealId=teil["dealId"], warum=warum, grund=conf.get("reason"))
             return False
         teil["stop"] = body["stopLevel"]
+        teil.pop("schliessen_versucht", None)               # der Teil läuft weiter, ein alter Versuch zählt nicht mehr
+        teil.pop("schliessen_kurs", None)
         self.ev("geändert", dealId=teil["dealId"], **body, warum=warum)
         return True
 
     def schliesse(self, tr: dict, teil: dict, warum: str) -> None:
+        """Schließt einen Teil zum Markt. Er bleibt offen (teil["offen"]), solange der Schluss nicht belegt ist."""
+        kurs = self.kurs_raus(tr["richtung"])
         if not self.send:
-            self.ev("würde schließen", dealId=teil["dealId"], warum=warum, kurs=self.kurs_raus(tr["richtung"]))
+            self.ev("würde schließen", dealId=teil["dealId"], warum=warum, kurs=kurs)
             return
+        if teil["dealId"] in self.versucht:
+            return
+        self.versucht.add(teil["dealId"])
         try:
             conf = self.client.close_position(teil["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder, Stop liegt beim Broker
+            belegt_pruefung.merken(teil, warum, kurs)
             self.ev("schließen fehlgeschlagen", dealId=teil["dealId"], warum=warum, fehler=str(err)[:200])
             return
-        level = _num((conf or {}).get("level")) or self.kurs_raus(tr["richtung"])
+        if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+            belegt_pruefung.merken(teil, warum, kurs)
+            self.ev("schließen abgelehnt", dealId=teil["dealId"], warum=warum, grund=(conf or {}).get("reason"))
+            return
+        level, offen = belegt_pruefung.belegt(self.client, conf, teil["dealId"], kurs, float(tr["dist"]))
+        if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(teil, warum, kurs)
+            self.ev("Schluss nicht belegt", dealId=teil["dealId"], warum=warum, **offen)
+            return
         teil.update(offen=False, exit=round(float(level), 2), grund=warum, closed_utc=self.stamp)
         self.ev("geschlossen", dealId=teil["dealId"], kurs=level, warum=warum)
 
@@ -211,7 +231,8 @@ class Lauf:
 
     def abgleich(self, gold: list[dict]) -> None:
         """Teile, die beim Broker nicht mehr offen sind (Stop oder Ziel), schließen. Der Teil mit Ziel, der am Ziel oder
-        besser schloss, zählt als Ziel erreicht (dann Einstand für den Rest)."""
+        besser schloss, zählt als Ziel erreicht (dann Einstand für den Rest). Hat der Bot den Teil vorher selbst
+        geschlossen, ohne dass der Schluss belegt war, zählt sein Grund."""
         from suche.demo_bots import broker_exit
         pos = {str(p["position"].get("dealId")): p["position"] for p in gold}
         for tr in self.st["offen"]:
@@ -224,12 +245,14 @@ class Lauf:
                     teil["stop"] = _num(p.get("stopLevel")) or teil.get("stop")
                     teil["ziel"] = _num(p.get("profitLevel"))
                     continue
-                level, quelle = broker_exit(self.client, {"dealId": teil["dealId"], "opened_utc": tr["opened_utc"]},
-                                            self.now.to_pydatetime())
+                level, quelle, _ = belegt_pruefung.nach_versuch(teil, *broker_exit(
+                    self.client, {"dealId": teil["dealId"], "opened_utc": tr["opened_utc"]}, self.now.to_pydatetime()))
                 if level is None:
                     level, quelle = teil.get("stop") or teil["entry"], "geschätzt (Stop)"
                 orig, tol = teil.get("ziel_orig"), 0.1 * tr["dist"]
-                if orig is not None and (quelle == "TP" or d * (level - orig) >= -tol):
+                if quelle == teil.get("schliessen_versucht"):
+                    grund = quelle
+                elif orig is not None and (quelle == "TP" or d * (level - orig) >= -tol):
                     grund = "ziel"
                     tr["tp1"] = True
                 elif quelle in ("SL", "geschätzt (Stop)"):
@@ -272,7 +295,8 @@ class Lauf:
 
     def fuehren(self, box_jetzt: int) -> None:
         """1. Nach dem ersten Ziel Stop des Rests auf den Einstieg. 2. Zeigt die große Box in der Kerze "jetzt" nicht mehr
-        in Trade-Richtung: Rest zum Markt schließen (normaler Ausstieg "neue Box")."""
+        in Trade-Richtung: Rest zum Markt schließen (normaler Ausstieg "neue Box"). Gelingt eines davon nicht, versucht
+        es der nächste Lauf wieder. Ein fälliger Ausstieg bleibt fällig, auch wenn die Box zurückdreht."""
         q = self.q
         for tr in self.st["offen"]:
             d = tr["richtung"]
@@ -285,9 +309,11 @@ class Lauf:
                     zu_nah = d * (self.kurs_raus(d) - t["entry"]) <= (q.min_dist or 0)
                     if zu_nah or not self.aendere(t, t["entry"], "einstand"):
                         self.schliesse(tr, t, "einstand")
+                        if t["offen"]:
+                            tr["einstand"] = None           # nicht geklappt: der nächste Lauf versucht es wieder
                 offene = [t for t in tr["teile"] if t["offen"]]
-            if offene and box_jetzt != d:
-                tr["box_ende"] = self.stamp
+            if offene and (box_jetzt != d or tr.get("box_ende")):
+                tr["box_ende"] = tr.get("box_ende") or self.stamp
                 self.ev("Box zu Ende", trade=tr["id"], box_jetzt=int(box_jetzt))
                 for t in offene:
                     self.schliesse(tr, t, "neue_box")

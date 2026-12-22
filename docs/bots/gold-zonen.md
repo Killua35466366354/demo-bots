@@ -15,3 +15,6 @@
   Gold-Zonen war dort die vierte. Er scheiterte seit dem 14.12.2026 in jedem dritten Lauf, gerade im ersten Lauf nach
   dem Schluss einer 4-Std.-Kerze. Läuft der Zonen-Bot im Staffel-Schritt nicht mit, meldet sich sein eigener Schritt
   wie bisher selbst an.
+- Seit dem 22.12.2026 bucht er einen Schluss zum Markt nur mit Beleg (`suche/schluss.py`), wie die Groß-Box. Fehlt der
+  Beleg, merkt er sich den Grund (`schliessen_versucht`). Der nächste Lauf schließt wieder oder liest den Schlusskurs aus
+  der Kontoaktivität. Der Broker nennt solche Schlüsse USER, trotzdem zählt der Grund des Bots.

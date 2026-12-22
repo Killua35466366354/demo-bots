@@ -1,0 +1,162 @@
+# Schwarm-Runde vom 22.12.2026: sieben Wege aus einer Suche mit zehn Helfern, jeder auch mit Tracker.
+# Festgelegt, BEVOR einer dieser Wege mit Kursen ab 2024 gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/schwarm_tracker.py, Regeln in Worten und als Programm in suche/schwarm/.
+# Alles, was hier nicht steht, gilt unverändert aus der versiegelten Vorlage suche/VORAB_zeitebenen.yaml (Fenster, Kosten,
+# Zufallsvergleich).
+#
+# Kirons Auftrag vom 22.12.2026 18:12 UTC, wörtlich in Auszügen: "Versucht vielleicht eine andere Angehensweise und swarme mal
+# diese Idee mit irgendwie 10 Agenten und probiere eine andere Angehensweise, ob da irgendwas anderes probiert. Und wenn es
+# gar nicht funktioniert, dann merkt ihr einfach, dass sowas nicht funktioniert." Um 18:38 UTC kam der Tracker dazu: "wenn sie
+# einmal schon weiter oben waren, dass wenn sie dann wieder runtergehen, noch ins Take-Profit gehen, bevor sie ins Stop-Loss
+# kommen".
+#
+# Wie gesucht wurde: Neun Helfer bekamen je eine eigene Sichtweise und nur Kurse bis zum 29.12.2023 von 19 Märkten. Gesucht
+# haben sie auf 2016 bis 2020, geprüft auf 2021 bis 2023 (höchstens drei Blicke, benutzt wurden höchstens zwei). Ein zehnter
+# Helfer las jede Regel Zeile für Zeile und fand in keiner einen Blick in die Zukunft.
+#
+# Gewinnfaktor vor 2024 (Suche 2016 bis 2020, Probe 2021 bis 2023), Spread in Prozent des Kurses wie 2026:
+#   weg        1,24  1,14   oft getestete Marke, in Richtung des Durchbruchs
+#   nachbarn   1,07  1,02   gemeinsamer Fehlausbruch verwandter Märkte
+#   uhrzeit    1,28  0,91   Bruch des 20-Tage-Hochs nur in der Heimatzeit
+#   ruhe       1,23  0,77   Ausbruch aus einer ruhigen Zone mit Platz bis zum alten Hoch
+#   karte      1,13  0,82   das beste von 54 Fächern einer Landkarte der Lagen
+#   grossbild  1,11  0,90   Falle am Halbjahres-Extrem bei Währungen
+#   punkte     0,96  1,00   lernende Punkte auf alle Einstiege der Zeitebenen-Runde
+# Zwei Helfer lieferten keine Regel: "Bilder ansehen" (die Augen erkannten 38 von 96 späteren Gewinnern und Verlierern, Zufall
+# wäre 48) und "Rangliste" (der klarste Markt von 19 bringt vor Kosten weniger, als der Spread kostet).
+#
+# Ehrlich vorab:
+# - Kein Helfer empfiehlt seinen Weg. Gerechnet wird trotzdem jeder, weil 2024 bis 2026 im Projekt am meisten zählt und die
+#   Frage damit ein für alle Mal beantwortet ist.
+# - Wer in der Probe 2021 bis 2023 unter 1,0 lag, kann nur Kandidat werden, auch wenn er alle Hürden schafft.
+# - Der Zufallsvergleich ist hier etwas zu freundlich, weil viele Märkte gemeinsam laufen. Auf erfundenen, gemeinsam laufenden
+#   Kursen streute z beim Helfer "weg" 1,26 statt 1. Die Hürde z ab 3 bleibt trotzdem.
+# - Ein Tracker rettet Verlierer, die schon im Plus waren, und beendet Gewinner, die zwischendurch zurücklaufen. Ohne Vorteil
+#   im Einstieg gleicht sich das aus. Bei Gold C/B, Pine-K5 und sechs anderen Bots war eine solche Sicherung nicht besser
+#   (suche/VERWORFEN.md). Durchfallen ist das Wahrscheinlichste.
+
+format: 1
+schwarm_wege:
+  vorlage:
+    datei: suche/VORAB_zeitebenen.yaml
+    sha256: 5740b83151da33e10f69fa42831668556d7bd890c96d6ed63e1b45bb6f1c2b64
+    regel: Das Programm rechnet nur, wenn die Prüfsummen der Vorlage und dieser Datei stimmen.
+
+  wege:
+    maerkte: Je Weg die Liste MAERKTE in suche/schwarm/<weg>.py, die der Helfer vor 2024 festgelegt hat.
+    regel: >-
+      Kopf und Programm in suche/schwarm/<weg>.py. Vor dem Siegel ist geprüft, dass sie auf Kursen bis 2023 genau dieselben
+      Signale geben wie die Dateien der Helfer. Bei einem Unterschied zwischen Kopf und Programm zählt das Programm.
+    pruefsummen:
+      weg:       9d1410633e38f442e3d1d2a49eeaa43c6675fbccc538854a0ea1ade79b412ec7
+      nachbarn:  b5d1f27065538b9646f3f01bead388e3f3cc385c1fa30bd3314b8854f0e4da1d
+      uhrzeit:   25f9d5b7dd138a60189ca4a63cb3ec8ba89d420fee5596609736fb2fe788e7ba
+      ruhe:      80649f4f0b1a834df69d797606f75205c7b7802587cd11a69563e800e5a59771
+      karte:     f2d995b997c27f0cb1ed3cb203827e5785126beb13c5dfcdacaf49b8890e7e06
+      grossbild: f23eb22d09d6afa00cff4d80c3e2d6ca4ba38cda913e69e1b4af1f8f49fbefa7
+      punkte:    27e63205a7551e3c766e5722e77c2177b90fc3f9a64e008eda996a8b99e7945e
+    punkte_spread: >-
+      Die lernenden Punkte sehen beim Lernen den Spread in Prozent des Kurses wie 2026, wie bei der Suche. Alle Trades werden mit
+      dem Spread der Vorlage gerechnet.
+    kein_ziel: Fünf Wege haben kein Ziel (weg, nachbarn, uhrzeit, ruhe, grossbild). Im Programm liegt es dann 1.000 R entfernt.
+
+  tracker:
+    regel: >-
+      Das Programm merkt sich je Trade den besten Gewinn (nach Spread) aus allen fertigen Fünf-Minuten-Kerzen. Hat dieser
+      Gewinn den Anteil scharf_ab vom Weg erreicht, liegt der Stop ab der nächsten Kerze bei der Hälfte des besten Gewinns.
+      Er steigt mit jedem neuen besten Gewinn und fällt nie. Der Trade gibt also höchstens die Hälfte zurück und endet im
+      Plus (vor Rutschen, Lücken und Übernachtgebühr). Ziel, Stop davor und höchste Haltedauer bleiben.
+    weg: Abstand vom Einstieg zum Ziel. Regeln ohne Ziel nehmen weg_ohne_ziel_R mal den Stop-Abstand.
+    weg_ohne_ziel_R: 2.0
+    zurueck: 0.5
+    scharf_ab:
+      frueh: 0.25                # schon nach einem Viertel des Wegs
+      halb: 0.5                  # erst nach der Hälfte des Wegs
+    kerze: >-
+      Berührt eine Fünf-Minuten-Kerze Stop und Ziel, zählt der Stop. Ein neuer bester Gewinn zählt erst ab der nächsten
+      Kerze. Springt die Eröffnung über den Stop, zählt die Eröffnung. Rutschen wie in der Vorlage.
+
+  regeln:                        # 21 Fassungen, sieben Wege je ohne Tracker, mit frühem und mit spätem Tracker
+    weg:                      {weg: weg}
+    weg_frueh:                {weg: weg, tracker: frueh}
+    weg_halb:                 {weg: weg, tracker: halb}
+    nachbarn:                 {weg: nachbarn}
+    nachbarn_frueh:           {weg: nachbarn, tracker: frueh}
+    nachbarn_halb:            {weg: nachbarn, tracker: halb}
+    uhrzeit:                  {weg: uhrzeit, hoechstens_kandidat: true}
+    uhrzeit_frueh:            {weg: uhrzeit, hoechstens_kandidat: true, tracker: frueh}
+    uhrzeit_halb:             {weg: uhrzeit, hoechstens_kandidat: true, tracker: halb}
+    ruhe:                     {weg: ruhe, hoechstens_kandidat: true}
+    ruhe_frueh:               {weg: ruhe, hoechstens_kandidat: true, tracker: frueh}
+    ruhe_halb:                {weg: ruhe, hoechstens_kandidat: true, tracker: halb}
+    karte:                    {weg: karte, hoechstens_kandidat: true}
+    karte_frueh:              {weg: karte, hoechstens_kandidat: true, tracker: frueh}
+    karte_halb:               {weg: karte, hoechstens_kandidat: true, tracker: halb}
+    grossbild:                {weg: grossbild, hoechstens_kandidat: true}
+    grossbild_frueh:          {weg: grossbild, hoechstens_kandidat: true, tracker: frueh}
+    grossbild_halb:           {weg: grossbild, hoechstens_kandidat: true, tracker: halb}
+    punkte:                   {weg: punkte}
+    punkte_frueh:             {weg: punkte, tracker: frueh}
+    punkte_halb:              {weg: punkte, tracker: halb}
+
+  vergleiche:                    # mit gegen ohne Tracker. Auskunft, sie lassen nichts bestehen
+    paare:
+      weg_frueh:            [weg_frueh, weg]
+      weg_halb:             [weg_halb, weg]
+      nachbarn_frueh:       [nachbarn_frueh, nachbarn]
+      nachbarn_halb:        [nachbarn_halb, nachbarn]
+      uhrzeit_frueh:        [uhrzeit_frueh, uhrzeit]
+      uhrzeit_halb:         [uhrzeit_halb, uhrzeit]
+      ruhe_frueh:           [ruhe_frueh, ruhe]
+      ruhe_halb:            [ruhe_halb, ruhe]
+      karte_frueh:          [karte_frueh, karte]
+      karte_halb:           [karte_halb, karte]
+      grossbild_frueh:      [grossbild_frueh, grossbild]
+      grossbild_halb:       [grossbild_halb, grossbild]
+      punkte_frueh:         [punkte_frueh, punkte]
+      punkte_halb:          [punkte_halb, punkte]
+    min_z: 2.91                  # 14 Vergleiche, zweiseitig 5 % geteilt durch 14
+    tausch: >-
+      Dazu wird je Paar gezählt, wie viele Verlierer der Tracker besser macht und wie viele Gewinner schlechter, nur bei Trades,
+      die beide Fassungen haben.
+
+  huerden:                       # wie die Vorlage, Holm über alle Fassungen dieser Datei
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 21              # alle 21 Fassungen
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3, und der Weg lag 2021 bis 2023 nicht unter 1,0
+      kandidat: >-
+        alle Hürden und mindestens 95 % der verschobenen Läufe geschlagen, aber Holm, z oder die Probe 2021 bis 2023 verfehlt.
+        Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderer Tracker, kein anderer Stop, keine Auswahl einzelner Märkte oder nur einer Richtung nach dem Ergebnis.
+    folge: >-
+      Bestanden heißt nur eine Karte an Kiron für einen Demo-Bot, vorher noch verschobene Startzeiten der 4-Std.-Kerzen (Lehre
+      70) als Auskunft. Ein Kandidat bekommt höchstens ein Vorwärtszählen ab 2027 mit eigener Datei, wenn Kiron es will. Fällt
+      alles durch, steht im Archiv, dass Chart-Trading mit festen Regeln an alten Hochs und Tiefs hier nicht funktioniert.
+
+  auskunft:                      # nach der Rechnung, keine Hürde
+    ohne_kosten: Alle Fassungen ohne Spread, Rutschen und Übernachtgebühr.
+    verspaetung: Alle Fassungen eine Fünf-Minuten-Kerze später gekauft (Lehre 88).
+
+  melden:
+    ehrlich: Alle 21 Fassungen werden gemeldet, mit einem Beispiel in Euro (10 € Risiko je Trade).
+
+  vor_dem_siegel:
+    nur_vor_2024: Mit Kursen ab 2024 wurde vor dem Siegel keine dieser Fassungen gerechnet, auch nicht von den Helfern.
+    probelaeufe: >-
+      5 Läufe auf erfundenen Märkten ohne Vorteil, je 21 Fassungen, zusammen 105. z im Mittel 0,02 mit Streuung 0,98, also keine
+      Verzerrung. 5 von 105 schlugen 95 % der Verschiebungen (zu erwarten 5). Keine Fassung bestand oder wurde Kandidat,
+      Gewinnfaktor ohne Vorteil zwischen 0,47 und 1,10. Die erfundenen Märkte laufen unabhängig, echte laufen gemeinsam.
+    kosten_zahl: >-
+      Aus den Probeläufen grob geschätzt (suche/beweiskraft.py kosten_zahl, Sieb VK-37, Grenze 1) liegen 18 von 21 Fassungen über 1,
+      am höchsten karte (3,4 bis 4,3) und ruhe (2,4 bis 3,6). Sie werden trotzdem gerechnet, weil die Suche Kirons Auftrag ist.

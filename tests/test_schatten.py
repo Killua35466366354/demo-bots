@@ -155,3 +155,80 @@ def test_nachladen_speichert_keinen_teilmonat_und_ersetzt_ihn_spaeter(tmp_path, 
     assert any("geladen bis 2026-11-30" in z for z in out)
     assert sch.monat_vollstaendig(sch._letzte_kerze(ziel), "2026-11")
     assert sch.nachladen(kurs, "2026-11") == []                              # ganzer Monat wird nicht neu geholt
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Der geeichte Glücksvergleich (suche/VORAB_schatten_eichung.yaml, Vorschlag VK-28) macht die Hürde nur strenger
+
+def _eich(**neu):
+    return {**sch.lade_eichung(pruefen=False), "welten": 4000, **neu}
+
+
+def _vorwaerts(fassung, r):
+    n = len(r)
+    ein = pd.Timestamp("2026-11-24") + pd.to_timedelta(np.arange(n) * 16, unit="h")
+    return pd.DataFrame({"fassung": fassung, "ein_utc": ein, "aus_utc": ein + pd.Timedelta(hours=5), "R": r, "R_robust": r})
+
+
+def _alt(r):
+    return pd.DataFrame({"ein_utc": pd.date_range("2024-01-02", periods=len(r), freq="D").astype(str), "R": r})
+
+
+def test_eichung_ist_versiegelt_und_gilt_fuer_alle_53():
+    e = sch.lade_eichung(pruefen=True)
+    v, z = sch.lade_vorab(pruefen=True), sch.lade_zusatz(pruefen=True)
+    assert e["ab_trades"] == v["schatten"]["stufen"]["kandidat"]["trades"]
+    assert e["holm_alpha"] == v["schatten"]["stufen"]["kandidat"]["holm_alpha"]
+    alle = {**sch.fassungen(v, pruefen=False), **sch.fassungen_zusatz(z, pruefen=False)}
+    alte = sch.alte_trades(alle, e["pruefsummen"])
+    assert set(alte) == set(alle) and len(alle) == 53 and min(len(a) for a in alte.values()) >= e["ab_alten_trades"]
+    schief = {n.split(":")[1] for n, a in alte.items() if a["R"].skew() < e["seltene_grosse_verluste"]["schiefe_unter"]}
+    assert schief == set(e["seltene_grosse_verluste"]["fassungen"])
+    with pytest.raises(SystemExit):
+        sch.alte_trades(alle, {**e["pruefsummen"], "grosse_runde": "0" * 64})
+
+
+def test_wer_nur_die_alten_huerden_besteht_bekommt_keine_karte():
+    v = sch.lade_vorab(pruefen=False)
+    alle = {"a:x": {"regel": "x"}}
+    r = np.where(np.arange(110) % 11 == 5, -0.4, 0.3)
+    tr = _vorwaerts("a:x", r)
+    ohne = sch.bewerte(tr, alle, v, "2027-03-01")["a:x"]
+    assert ohne["stufe"] == "kandidat" and "p_geeicht" not in ohne and "hinweis" not in ohne
+    # Rückblick mit derselben Form: Die Vorwärts-Summe ist für eine Fassung ohne Vorteil unerreichbar, sie bleibt Kandidat
+    klar = sch.bewerte(tr, alle, v, "2027-03-01", eich=_eich(), alte={"a:x": _alt(np.tile(r, 4))})["a:x"]
+    assert klar["holm_geeicht"] and klar["geeicht_ok"] and klar["stufe"] == "kandidat"
+    # Rückblick mit viel mehr Streuung, dieselbe Summe ist dort Alltag
+    breit = {"a:x": _alt(np.tile([3.0, -3.0], 150))}
+    mit = sch.bewerte(tr, alle, v, "2027-03-01", eich=_eich(), alte=breit)["a:x"]
+    assert mit["p"] == ohne["p"] and mit["holm"] and not mit["holm_geeicht"] and mit["stufe"] == "glueck_moeglich"
+    text = sch.bericht({"a:x": mit}, "2027-03-01", "2026-11-23")
+    assert "Glück möglich, keine Karte" in text and "Kandidaten 0, Glück möglich 1" in text
+    # Unter 30 alten Trades ist die Form nicht bekannt
+    kurz = sch.bewerte(tr, alle, v, "2027-03-01", eich=_eich(), alte={"a:x": _alt(r[:29])})["a:x"]
+    assert kurz["p_geeicht"] == 1.0 and kurz["stufe"] == "glueck_moeglich"
+
+
+def test_seltene_grosse_verluste_bekommen_nie_eine_karte():
+    v = sch.lade_vorab(pruefen=False)
+    r = np.where(np.arange(120) % 40 == 7, -0.3, 0.3)                      # vorwärts fehlt der große Verlust
+    alte = {"a:geduld": _alt(np.where(np.arange(500) % 50 == 7, -9.0, 0.3))}  # im Rückblick jeder 50. Trade
+    e = sch.bewerte(_vorwaerts("a:geduld", r), {"a:geduld": {"regel": "x"}}, v, "2027-03-01", eich=_eich(holm_alpha=1.0),
+                    alte=alte)["a:geduld"]
+    assert e["holm"] and e["holm_geeicht"] and not e["geeicht_ok"] and e["stufe"] == "glueck_moeglich"
+    assert e["grosse_verluste"] == {"erwartet": 2.4, "gesehen": 0}
+    assert "Verluste ab 0,5 R waren 2,4 zu erwarten, gekommen sind 0. Diese Fassung bekommt keine Karte" in e["hinweis"]
+
+
+def test_eichung_macht_nie_jemanden_neu_zum_kandidaten():
+    """Auch wer das geeichte Maß glatt besteht, braucht weiter jede alte Hürde. Unter 100 Trades ist p immer 1."""
+    v = sch.lade_vorab(pruefen=False)
+    rng = np.random.default_rng(7)
+    for i in range(40):
+        n = int(rng.integers(30, 200))
+        r = rng.choice([1.4, -1.0], n, p=[0.55, 0.45])
+        tr, alte = _vorwaerts("a:x", r), {"a:x": _alt(rng.choice([1.4, -1.0], 300, p=[0.42, 0.58]))}
+        ohne = sch.bewerte(tr, {"a:x": {"regel": "x"}}, v, "2027-06-01")["a:x"]
+        mit = sch.bewerte(tr, {"a:x": {"regel": "x"}}, v, "2027-06-01", eich=_eich(welten=500), alte=alte)["a:x"]
+        assert mit["stufe"] == ohne["stufe"] or (ohne["stufe"], mit["stufe"]) == ("kandidat", "glueck_moeglich")
+        assert n >= 100 or mit["p_geeicht"] == 1.0

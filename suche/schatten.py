@@ -1,6 +1,7 @@
 """Schatten-Labor: alle 52 Fassungen der sechs versiegelten Runden vorwärts zählen, ohne Bot und ohne Order. Seit
 20.11.2026 zählt modell_breit aus der Runde "Kirons Trade-Notizen" als 53. Fassung mit (Kirons Wahl,
-suche/VORAB_schatten_modell_breit.yaml, Holm dann über 53).
+suche/VORAB_schatten_modell_breit.yaml, Holm dann über 53). Seit dem 22.12.2026 wird Kandidat nur, wer auch den geeichten
+Glücksvergleich besteht (suche/VORAB_schatten_eichung.yaml, Vorschlag VK-28). Das macht die Hürde nur strenger.
 
 Kirons Wunsch vom 20.11.2026: alle Strategien die ganze Zeit im Schatten testen. Regeln: suche/VORAB_schatten.yaml.
 Jede Fassung rechnet mit genau den Funktionen, Zahlen und Kosten ihres Tests (suche/rueckblick.py und die Runden, die
@@ -23,6 +24,7 @@ Die Grunddateien <Kursordner>/<SYMBOL>_5min.csv.gz werden nie überschrieben.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import pathlib
 import sys
@@ -32,6 +34,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from suche import beweiskraft as bk
 from suche import rueckblick as rb
 from suche.runde1 import journal_add, journal_lines, last_value, sha256_text
 
@@ -43,6 +46,8 @@ BINANCE = "https://data.binance.vision/data/spot/monthly/klines/{s}/5m/{s}-5m-{m
 DIX_URL = "https://squeezemetrics.com/monitor/static/DIX.csv"
 ZUSATZ = ROOT / "suche" / "VORAB_schatten_modell_breit.yaml"
 KEY_Z = "VORAB_schatten_modell_breit sha256 "
+EICHUNG = ROOT / "suche" / "VORAB_schatten_eichung.yaml"
+KEY_E = "VORAB_schatten_eichung sha256 "
 
 
 def lade_vorab(pruefen: bool = True) -> dict:
@@ -58,6 +63,14 @@ def lade_zusatz(pruefen: bool = True) -> dict:
     if pruefen and last_value(journal_lines(), KEY_Z) != sha256_text(text):
         raise SystemExit(f"{ZUSATZ.name} passt nicht zur Prüfsumme im Protokoll. Erst versiegeln, dann rechnen.")
     return yaml.safe_load(text)
+
+
+def lade_eichung(pruefen: bool = True) -> dict:
+    """suche/VORAB_schatten_eichung.yaml: Kandidat wird nur, wer auch den geeichten Glücksvergleich besteht."""
+    text = EICHUNG.read_text(encoding="utf-8")
+    if pruefen and last_value(journal_lines(), KEY_E) != sha256_text(text):
+        raise SystemExit(f"{EICHUNG.name} passt nicht zur Prüfsumme im Protokoll. Erst versiegeln, dann rechnen.")
+    return yaml.safe_load(text)["schatten_eichung"]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -181,24 +194,72 @@ def stufe(e: dict, s: dict, holm_ok: bool) -> str:
     return "zaehlt"
 
 
+def alte_trades(alle: dict[str, dict], pruefsummen: dict[str, str]) -> dict[str, pd.DataFrame]:
+    """Je Fassung ihre Trades aus dem eigenen Rückblick (Spalten ein_utc und R). Die Dateien müssen zu den Prüfsummen
+    passen."""
+    out = {}
+    for r in sorted({e["runde"] for e in alle.values()}):
+        datei = ROOT / "suche" / f"ergebnis_{r}_trades.csv.gz"
+        if hashlib.sha256(datei.read_bytes()).hexdigest() != pruefsummen[r]:
+            raise SystemExit(f"{datei.name} passt nicht zur Prüfsumme in {EICHUNG.name}.")
+        df = pd.read_csv(datei, usecols=["variante", "ein_utc", "R"])
+        for n, e in alle.items():
+            if e["runde"] == r:
+                out[n] = df[df["variante"].astype(str) == e["fassung"]]
+    return out
+
+
+def eiche(erg: dict[str, dict], vorwaerts: dict[str, np.ndarray], reihe: list[tuple[int, str]], eich: dict,
+          alte: dict[str, pd.DataFrame]) -> None:
+    """Schreibt je Fassung p_geeicht, holm_geeicht und geeicht_ok (darf Kandidat werden). Fassungen mit seltenen großen
+    Verlusten bekommen dazu die erwartete und die gesehene Zahl dieser Verluste."""
+    g = eich["seltene_grosse_verluste"]
+    for i, n in reihe:
+        e, a = erg[n], alte[n].sort_values("ein_utc", kind="stable")
+        r = a["R"].to_numpy(float)
+        genug = e["trades"] >= eich["ab_trades"] and len(r) >= eich["ab_alten_trades"]
+        e["p_geeicht"] = 1.0 if not genug else round(bk.p_geeicht(
+            float(vorwaerts[n].sum()), e["trades"], r, list(a["ein_utc"].astype(str).str[:10]), eich["welten"],
+            eich["saat"] + i), 5)
+        if len(r) > 2 and float(pd.Series(r).skew()) < g["schiefe_unter"]:
+            e["grosse_verluste"] = {"erwartet": round(float((r <= -g["verlust_ab_r"]).mean()) * e["trades"], 1),
+                                    "gesehen": int((vorwaerts[n] <= -g["verlust_ab_r"]).sum())}
+    ok = holm({n: e["p_geeicht"] for n, e in erg.items()}, eich["holm_alpha"])
+    for n, e in erg.items():
+        e["holm_geeicht"] = n in ok
+        e["geeicht_ok"] = n in ok and "grosse_verluste" not in e
+
+
 def bewerte(trades: pd.DataFrame, alle: dict[str, dict], v: dict, bis: str,
-            zusatz: dict[str, dict] | None = None) -> dict[str, dict]:
+            zusatz: dict[str, dict] | None = None, eich: dict | None = None,
+            alte: dict[str, pd.DataFrame] | None = None) -> dict[str, dict]:
     """Je Fassung Kennzahlen, p, Holm und Stufe. trades mit Spalte "fassung". Die Fassungen aus zusatz bekommen ihre
-    Saat nach den alten (saat plus 52 und weiter), Holm läuft über alle zusammen."""
+    Saat nach den alten (saat plus 52 und weiter), Holm läuft über alle zusammen. Mit eich (VORAB_schatten_eichung.yaml)
+    und den alten Trades wird Kandidat nur, wer auch den geeichten Vergleich besteht, sonst heißt die Stufe glueck_moeglich."""
     s = v["schatten"]
     t = s["test_vorteil"]
-    erg, p = {}, {}
+    erg, p, r_je = {}, {}, {}
     reihe = list(enumerate(sorted(alle))) + [(len(alle) + j, n) for j, n in enumerate(sorted(zusatz or {}))]
     alle = {**alle, **(zusatz or {})}
     for i, n in reihe:
         w = trades[trades["fassung"] == n].sort_values(["aus_utc", "ein_utc"]) if len(trades) else trades
         e = {**alle[n], **kennzahlen(w, bis)}
-        p[n] = e["p"] = round(p_vorzeichen(w["R"].to_numpy(float) if len(w) else np.array([]), t["laeufe"], t["saat"] + i), 5)
+        r_je[n] = w["R"].to_numpy(float) if len(w) else np.array([])
+        p[n] = e["p"] = round(p_vorzeichen(r_je[n], t["laeufe"], t["saat"] + i), 5)
         erg[n] = e
     ok = holm(p, s["stufen"]["kandidat"]["holm_alpha"])
+    if eich:
+        eiche(erg, r_je, reihe, eich, alte if alte is not None else alte_trades(alle, eich["pruefsummen"]))
     for n, e in erg.items():
         e["holm"] = n in ok
         e["stufe"] = stufe(e, s["stufen"], e["holm"])
+        if e["stufe"] == "kandidat" and not e.get("geeicht_ok", True):
+            e["stufe"] = "glueck_moeglich"
+        gv = e.get("grosse_verluste")
+        if gv and e["trades"]:
+            ab_r, erwartet = (f"{x:.1f}".replace(".", ",") for x in (eich["seltene_grosse_verluste"]["verlust_ab_r"], gv["erwartet"]))
+            e["hinweis"] = (f"verdient meist wenig und verliert selten viel. Verluste ab {ab_r} R waren {erwartet} zu "
+                            f"erwarten, gekommen sind {gv['gesehen']}. Diese Fassung bekommt keine Karte")
     return erg
 
 
@@ -206,7 +267,7 @@ def bewerte(trades: pd.DataFrame, alle: dict[str, dict], v: dict, bis: str,
 # Zählen
 
 def zaehle(arbeit: pathlib.Path, v: dict, ab: str, bis: str | None = None, pruefen: bool = True,
-           z: dict | None = None) -> tuple[dict, pd.DataFrame, str]:
+           z: dict | None = None, eich: dict | None = None) -> tuple[dict, pd.DataFrame, str]:
     """Alle Fassungen von ab bis zur letzten Kerze (oder bis). Nur Trades, die vor der letzten Kerze ihres Markts
     geschlossen sind. Mit z (suche/VORAB_schatten_modell_breit.yaml) auch die Zusatz-Fassung. Gibt (Bewertung, Trades,
     letzter Tag) zurück."""
@@ -252,26 +313,30 @@ def zaehle(arbeit: pathlib.Path, v: dict, ab: str, bis: str | None = None, pruef
     trades = pd.concat(teile, ignore_index=True) if teile else pd.DataFrame(
         columns=["fassung", "variante", "markt", "ein_utc", "aus_utc", "richtung", "R", "R_robust"])
     bis_alle = min(letzte) if letzte else ab
-    erg = bewerte(trades, alle, v, bis_alle, zus)
+    erg = bewerte(trades, alle, v, bis_alle, zus, eich)
     for n, h in hinweis.items():
-        erg[n]["hinweis"] = h
+        erg[n]["hinweis"] = ". ".join(x for x in (erg[n].get("hinweis"), h) if x)
     return erg, trades, bis_alle
 
 
 def bericht(erg: dict, bis: str, ab: str) -> str:
     st = pd.Series([e["stufe"] for e in erg.values()]).value_counts().to_dict()
     n = sum(e["trades"] for e in erg.values())
+    geeicht = (", auch mit dem geeichten Glücksvergleich (suche/VORAB_schatten_eichung.yaml)"
+               if any("p_geeicht" in e for e in erg.values()) else "")
     zeilen = [f"# Schatten-Labor, Stand {bis}", "",
               f"{len(erg)} Fassungen aus den versiegelten Runden werden ohne Order vorwärts gezählt, ab {ab}. "
-              f"Bisher {n} geschlossene Vorwärts-Trades. Kandidaten {st.get('kandidat', 0)}, Frühzeichen "
+              f"Bisher {n} geschlossene Vorwärts-Trades. Kandidaten {st.get('kandidat', 0)}, Glück möglich "
+              f"{st.get('glueck_moeglich', 0)}, Frühzeichen "
               f"{st.get('fruehzeichen', 0)}, schwach {st.get('schwach', 0)}, noch zu wenige Trades {st.get('zaehlt', 0)}.",
-              "", "Kandidat heißt 100 Trades, 61 Tage, Gewinnfaktor ab 1,3 und Holm über alle Fassungen bestanden. Dann "
-              "kommt eine Karte an Kiron. Ein Bot entsteht nur über einen PR (suche/VORAB_schatten.yaml).", "",
+              "", "Kandidat heißt 100 Trades, 61 Tage, Gewinnfaktor ab 1,3 und Holm über alle Fassungen bestanden"
+              + geeicht + ". Dann kommt eine Karte an Kiron. Ein Bot entsteht nur über einen PR (suche/VORAB_schatten.yaml).", "",
               "| Fassung | Regel | Trades | Summe R | Gewinnfaktor | mit 1,5-fachen Kosten | p | Stufe |",
               "|---|---|---|---|---|---|---|---|"]
     fmt = lambda x: "–" if x is None else f"{x:.2f}".replace(".", ",")         # noqa: E731
-    rang = {"kandidat": 0, "fruehzeichen": 1, "zaehlt": 2, "schwach": 3}
-    wort = {"kandidat": "Kandidat", "fruehzeichen": "Frühzeichen", "zaehlt": "zählt weiter", "schwach": "schwach"}
+    rang = {"kandidat": 0, "glueck_moeglich": 1, "fruehzeichen": 2, "zaehlt": 3, "schwach": 4}
+    wort = {"kandidat": "Kandidat", "glueck_moeglich": "Glück möglich, keine Karte", "fruehzeichen": "Frühzeichen",
+            "zaehlt": "zählt weiter", "schwach": "schwach"}
     for n, e in sorted(erg.items(), key=lambda kv: (rang[kv[1]["stufe"]], -(kv[1].get("summe_R") or 0), kv[0])):
         zeilen.append(f"| {n} | {e['regel']} | {e['trades']} | {fmt(e.get('summe_R'))} | {fmt(e.get('gewinnfaktor'))} | "
                       f"{fmt(e.get('gewinnfaktor_robust'))} | {e['p']:.4f} | {wort[e['stufe']]} |".replace(f"{e['p']:.4f}", f"{e['p']:.4f}".replace(".", ",")))
@@ -411,11 +476,12 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 2 and argv[0] == "zaehlen":
         v = lade_vorab(pruefen=True)
-        z = lade_zusatz(pruefen=True)
+        z, eich = lade_zusatz(pruefen=True), lade_eichung(pruefen=True)
         ab = v["schatten"]["zaehlt_ab"]
-        erg, tr, bis = zaehle(pathlib.Path(argv[1]), v, ab, z=z)
+        erg, tr, bis = zaehle(pathlib.Path(argv[1]), v, ab, z=z, eich=eich)
         kopf = {"modus": "Vorwärts-Zählung", "vorab_sha256": sha256_text(VORAB.read_text(encoding="utf-8")),
-                "zusatz_sha256": sha256_text(ZUSATZ.read_text(encoding="utf-8"))}
+                "zusatz_sha256": sha256_text(ZUSATZ.read_text(encoding="utf-8")),
+                "eichung_sha256": sha256_text(EICHUNG.read_text(encoding="utf-8"))}
         schreibe(erg, tr, bis, ab, ERGEBNIS, kopf)
         st = pd.Series([e["stufe"] for e in erg.values()]).value_counts().to_dict()
         journal_add(f"schatten zählung bis {bis}: {len(erg)} Fassungen, {len(tr)} Trades, Stufen "
@@ -424,7 +490,8 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 4 and argv[0] == "probelauf":
         v = lade_vorab(pruefen=False)
-        erg, tr, bis = zaehle(pathlib.Path(argv[1]), v, argv[2], argv[3], pruefen=False, z=lade_zusatz(pruefen=False))
+        erg, tr, bis = zaehle(pathlib.Path(argv[1]), v, argv[2], argv[3], pruefen=False, z=lade_zusatz(pruefen=False),
+                              eich=lade_eichung(pruefen=False))
         ziel = pathlib.Path(argv[1]) / "probelauf_schatten"
         schreibe(erg, tr, bis, argv[2], ziel, {"modus": "Probelauf auf alten Kerzen, kein Ergebnis"})
         print(bericht(erg, bis, argv[2]))

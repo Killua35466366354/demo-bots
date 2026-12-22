@@ -1,6 +1,6 @@
 # Marken zum Verworfen-Archiv
 
-Von 279 Einträgen in `suche/VERWORFEN.md` lassen sich 100 mit Trades und Gewinnfaktor einordnen. 67 davon sind klar
+Von 282 Einträgen in `suche/VERWORFEN.md` lassen sich 101 mit Trades und Gewinnfaktor einordnen. 68 davon sind klar
 schlecht, 28 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
@@ -11,7 +11,7 @@ schlecht, 28 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(33), Tests in Prozent (14) und Einträge ohne beide Zahlen (132) bekommen keine Marke. Diese Datei baut
+(33), Tests in Prozent (14) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -78,6 +78,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Turnaround Tuesday mit Stufen-Stop 0,5 ATR | 188 | 0,94 |
 | Zins-Schwung USD/JPY | 246 | 0,94 |
 | Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
+| Bündel aus allem, was im Rückblick ab 1,15 lag | 2.285 | 0,94 |
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
 | Supertrend 4 Std. | 379 | 0,91 |

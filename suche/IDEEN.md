@@ -455,3 +455,9 @@ Zufall. Bündeln hebt den Gewinnfaktor je Monat nur, wenn die Teile einen echten
 bis 2023 zusammen bei null. In alten und neuen Jahren gut war nur Williams %R, knapp dahinter der Tag nach einem VIX-Sprung.
 Ein Einsatz, der mit dem Abstand zur Rückgangsgrenze sinkt, war auf echten Trade-Folgen in 8 von 8 Vergleichen schlechter
 als ein fester kleiner Einsatz.
+
+**Angst-Aufschlag beim VIX (22.12.2026, zweite Runde Bündel-Schwarm):** VIX-CFD verkaufen, wenn die Terminkontrakte teurer sind
+als der VIX, und kaufen, wenn sie billiger sind (Simon und Campasano 2014, Karte gr-indizes-24). Ergebnis
+`suche/ergebnis_angst_aufschlag.md`, 0 von 2 bestanden. Seit 2024 Gewinnfaktor 0,77, mit Gegengewicht im US500 0,44, ohne jede
+Kosten 1,02 und 0,74. Der Spread kostet rund 0,8 % je Trade, die Prämie bringt in fünf Tagen weniger. Nicht mit anderer Schwelle
+oder Haltezeit neu rechnen.

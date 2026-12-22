@@ -142,7 +142,8 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Ein Schluss zum Markt wird nur mit Beleg gebucht (`suche/schluss.py`): Die Position steht nicht mehr in der
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
-  mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer.
+  mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
+  Rücksetzer, London, Vortag und beide Noise-Bots.
 - Ein Test, der das echte `journal/konten.json` liest, verlangt nie, dass ein Bot unter der Prüfung noch sein Konto
   hält. Die Prüfung kann ihn jederzeit ablösen, dann steht sein Konto frei. Ein solcher Test läuft vor dem Bot im
   selben Schritt, und wird er rot, handelt der Bot nicht. So stand Williams am 01.12.2026 einen Tag still, weil sein

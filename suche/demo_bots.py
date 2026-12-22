@@ -58,6 +58,7 @@ from gold.backtest.runde2 import pf
 from gold.bot import konten
 from gold.v2 import termine
 from gold.v2.fuehrung import manage
+from suche import schluss as belegt_pruefung
 from suche.runde3 import SIDES, fuehrung, prepare, richtung_on, trend_ema
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -493,6 +494,25 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
             pos_cache[aid] = client.positions()
         return pos_cache[aid]
 
+    def schliessen(bot, sb, op, grund, swap, q) -> float:
+        """Schließt zum Markt und bucht nur mit Beleg (suche/schluss.py). Rückgabe: gebuchtes R, sonst 0."""
+        res = client.close_position(op["dealId"])
+        ev = {"time": stamp, "bot": bot["id"]}
+        if res.get("dealStatus") != "ACCEPTED":
+            log.append({**ev, "event": "schließen abgelehnt", "res": str(res)[:200]})
+            return 0.0
+        kurs = q.bid if int(op["side"]) > 0 else q.offer
+        level, offen = belegt_pruefung.belegt(client, res, op["dealId"], kurs, op.get("stop_dist"))
+        if level is None:                    # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(op, grund, kurs)
+            log.append({**ev, "event": "Schluss nicht belegt", "warum": grund, **offen})
+            return 0.0
+        tr = trade_record(bot, op, level, nowts, grund, swap, False, q)
+        new_trades.append(tr)
+        sb["open"] = None
+        log.append({**ev, "event": "geschlossen", **{k: tr[k] for k in ("exit", "r", "reason")}})
+        return tr["r"] or 0.0
+
     # Konten zuordnen: nur wenn es mehr als ein Konto gibt und noch Bots ohne eigenes Konto sind
     if cfg.get("eigene_konten", True) and len(accounts) > 1 and haupt:
         vergeben = {haupt, *(kont.get("zuordnung") or {}).values(), *(kont.get("frei") or [])}
@@ -563,8 +583,8 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
             mine = own_position(positions, bot["epic"])
             # 1. Position weg, die der Bot hatte -> Broker hat geschlossen (Stop oder Ziel)
             if op and op.get("dealId") not in {p["position"].get("dealId") for p in mine}:
-                level, source = broker_exit(client, op, now)
-                tr = trade_record(bot, op, level, nowts, source or "SL", swap, level is None, q)
+                level, grund, geschaetzt = belegt_pruefung.nach_versuch(op, *broker_exit(client, op, now))
+                tr = trade_record(bot, op, level, nowts, grund, swap, geschaetzt, q)
                 new_trades.append(tr)
                 today_r += tr["r"] or 0.0
                 log.append({"time": stamp, "bot": bot["id"], "event": "vom Broker geschlossen", **{k: tr[k] for k in ("exit", "r", "reason")}})
@@ -576,12 +596,16 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
             # 2. Testende: offene Position schließen, dann nichts mehr
             if nowts >= ende:
                 if op and send_orders:
-                    res = client.close_position(op["dealId"])
-                    if res.get("dealStatus") == "ACCEPTED":
-                        tr = trade_record(bot, op, res.get("level"), nowts, "ende", swap, False, q)
-                        new_trades.append(tr)
-                        sb["open"] = None
+                    today_r += schliessen(bot, sb, op, "ende", swap, q)
+                    pos_cache.pop(aid, None)
                 sb["status"] = "beendet"
+                st["bots"][bot["id"]] = sb
+                continue
+            # Schluss im letzten Lauf nicht belegt und die Position liegt noch da: wieder schließen, ohne neue Kerze
+            if op and op.get("schliessen_versucht") and send_orders:
+                today_r += schliessen(bot, sb, op, op["schliessen_versucht"], swap, q)
+                pos_cache.pop(aid, None)
+                sb["status"] = "Position offen" if sb.get("open") else "wartet auf Signal"
                 st["bots"][bot["id"]] = sb
                 continue
             foreign = [p for p in mine if not op or p["position"].get("dealId") != op.get("dealId")]
@@ -612,16 +636,8 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
             sb["letzte_entscheidung"] = {k: d[k] for k in ("bar", "action", "why")}
             if d["action"] == "close" and op:
                 if send_orders:
-                    res = client.close_position(op["dealId"])
+                    today_r += schliessen(bot, sb, op, d["reason"], swap, q)
                     pos_cache.pop(aid, None)
-                    if res.get("dealStatus") == "ACCEPTED":
-                        tr = trade_record(bot, op, res.get("level"), nowts, d["reason"], swap, False, q)
-                        new_trades.append(tr)
-                        today_r += tr["r"] or 0.0
-                        sb["open"] = None
-                        log.append({"time": stamp, "bot": bot["id"], "event": "geschlossen", **{k: tr[k] for k in ("exit", "r", "reason")}})
-                    else:
-                        log.append({"time": stamp, "bot": bot["id"], "event": "schließen abgelehnt", "res": str(res)[:200]})
                 else:
                     log.append({"time": stamp, "bot": bot["id"], "event": "würde schließen (Trockenlauf)", "why": d["why"]})
             elif d["action"] == "open" and not nach:

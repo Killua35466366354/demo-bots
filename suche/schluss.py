@@ -43,3 +43,19 @@ def belegt(client, conf: dict | None, deal_id: str, kurs: float | None,
     if offen or weit or schluss is None:
         return None, {"kurs_bestaetigt": level, "kurs_lauf": kurs, "noch_offen": offen}
     return schluss, {}
+
+
+def merken(op: dict, grund: str, kurs: float | None) -> None:
+    """Schreibt in den offenen Trade, dass der Bot ihn schon schließen wollte: Grund und Kurs des Laufs."""
+    op["schliessen_versucht"], op["schliessen_kurs"] = grund, _num(kurs)
+
+
+def nach_versuch(op: dict, level: float | None, quelle: str) -> tuple[float | None, str, bool]:
+    """(Schlusskurs, Grund, geschätzt) für eine Position, die beim Broker weg ist. `level` und `quelle` kommen aus der
+    Kontoaktivität. Hat der Bot sie vorher selbst geschlossen, ohne dass der Schluss belegt war, zählt sein Grund: Die
+    Kontoaktivität nennt einen Schluss über die Schnittstelle wie einen von Hand USER. Steht dort noch kein Kurs, gilt der
+    Kurs des Laufs, in dem er schloss, und nicht der Stop."""
+    grund = op.get("schliessen_versucht")
+    if not grund or quelle in ("SL", "TP", "CLOSE_OUT"):
+        return level, quelle or "SL", level is None
+    return (op.get("schliessen_kurs") if level is None else level), grund, level is None

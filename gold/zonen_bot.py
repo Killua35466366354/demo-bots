@@ -297,6 +297,7 @@ class Lauf:
         tr["ziel_broker"] = body.get("profitLevel")
         tr.pop("schliessen_versucht", None)                 # der Trade läuft weiter, ein alter Versuch zählt nicht mehr
         tr.pop("schliessen_kurs", None)
+        tr.pop("ziel_faellig", None)
         self.ev("geändert", dealId=tr["dealId"], **body, warum=warum)
         return True
 
@@ -313,7 +314,10 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], warum=warum, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            belegt_pruefung.merken(tr, warum, kurs)
+            # Keinen Grund merken: Die Position liegt sicher noch offen, ein Schluss danach kann auch von Hand sein. Nur
+            # dass das Ziel schon da war, bleibt stehen, damit der nächste Lauf auch unter dem Ziel wieder schließt
+            if warum == "ziel":
+                tr["ziel_faellig"] = True
             self.ev("schließen abgelehnt", dealId=tr["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, float(tr["r_usd"]))
@@ -571,8 +575,9 @@ class Lauf:
         if not q.tradeable:
             return
         if tr.get("ziel_broker") is None or abs(tr["ziel_broker"] - tr["ziel"]) > 0.011:
-            # Kurs schon am Ziel oder dahinter, oder er war es, und der letzte Schluss ist nicht belegt
-            if d * (self.kurs_raus(d) - tr["ziel"]) >= 0 or tr.get("schliessen_versucht") == "ziel":
+            # Kurs schon am Ziel oder dahinter, oder er war es, und der letzte Schluss ist abgelehnt oder nicht belegt
+            if (d * (self.kurs_raus(d) - tr["ziel"]) >= 0 or tr.get("ziel_faellig")
+                    or tr.get("schliessen_versucht") == "ziel"):
                 self.schliesse(tr, "ziel")
                 return
             self.aendere(tr, tr["stop"], tr["ziel"], "ziel aus dem Füllkurs")

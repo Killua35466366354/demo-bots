@@ -698,7 +698,8 @@ jobs:
       # Wache (Projekt-Prüfung 11.11.2026, suche/wache.py): prüft alle Siegel der Regeldateien und zählt, welcher
       # Bot-Schritt in Folge gescheitert ist. Die Bot-Schritte laufen mit continue-on-error, ein Fehler dort ließ den
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
-      # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Liest nur, ändert
+      # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Ebenso, wenn ein Bot
+      # grün läuft und laut seinem Status nicht handeln kann (Check "bot-stumm", seit 22.12.2026). Liest nur, ändert
       # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den achtzehn
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)

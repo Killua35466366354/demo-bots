@@ -154,7 +154,7 @@ def test_ruhiger_lauf_schreibt_nur_beim_ersten_mal(tmp_path):
     a = wache.lauf("demo-bots", tmp_path, _steps(r6="success"), "KEY", stamp="t1", senden=senden)
     b = wache.lauf("demo-bots", tmp_path, _steps(r6="success"), "KEY", stamp="t2", senden=senden)
     assert a["gespeichert"] and not b["gespeichert"]
-    assert [u.split("/KEY/")[1] for u, _ in post] == ["siegel?create=1", "bot-schritte?create=1"] * 2
+    assert [u.split("/KEY/")[1] for u, _ in post] == ["siegel?create=1", "bot-stumm?create=1", "bot-schritte?create=1"] * 2
 
 
 def test_fehlendes_siegel_meldet_sofort(tmp_path):
@@ -297,18 +297,18 @@ ALT = {"kein_konto": {"blick": {"status": "Account 7 nicht gefunden, nichts geha
 
 
 def _stumm(tmp_path, bot, inhalt, minuten):
-    """Ein Lauf der Wache ab Montag, 30.11.2026, 00:00 UTC. Rückgabe: ihre Meldung zum Check "bot-schritte"."""
+    """Ein Lauf der Wache ab Montag, 30.11.2026, 00:00 UTC. Rückgabe: ihre Meldung zum Check "bot-stumm"."""
     from datetime import datetime, timedelta
     (tmp_path / "journal").mkdir(exist_ok=True)
     (tmp_path / "journal" / f"{bot}.json").write_text(json.dumps(inhalt), encoding="utf-8")
     gesendet = []
     wache.lauf("demo-bots", tmp_path, {}, "KEY", stamp=(datetime(2026, 11, 30) + timedelta(minutes=minuten)).strftime(wache.STAMP),
                senden=lambda url, text: gesendet.append((url, text)))
-    return next(text for url, text in gesendet if "/bot-schritte" in url)
+    return next(text for url, text in gesendet if "/bot-stumm" in url)
 
 
 def test_ein_bot_ohne_konto_faellt_nach_drei_stunden_auf(tmp_path):
-    ruhig = "kein Schritt scheitert wiederholt"
+    ruhig = "jeder Bot kann handeln"
     assert [_stumm(tmp_path, "welt-ausbruch4h", ALT["kein_konto"], m) for m in (0, 165)] == [ruhig, ruhig]
     text = _stumm(tmp_path, "welt-ausbruch4h", ALT["kein_konto"], 180)
     assert text == "welt-ausbruch4h läuft, kann aber seit 2026-11-30T00:00Z nicht handeln: Account 7 nicht gefunden, nichts gehandelt"
@@ -339,14 +339,47 @@ def test_der_bekannte_grund_meldet_sich_nicht_ein_neuer_daneben_schon(tmp_path):
     assert list(wache.stumme(tmp_path)) == ["vix-sprung"]                                          # gilt nur für den einen Bot
 
 
+def test_ein_abgefangener_fehler_faellt_nach_drei_laeufen_auf_auch_in_der_sammeldatei(tmp_path):
+    bots = {"bots": [{"bot": "r6-vortag-gbpusd", "status": "Fehler: POST /workingorders -> 400"},
+                     {"bot": "r6-london-gbpusd", "status": "wartet auf das nächste Signal"}]}
+    assert _stumm(tmp_path, "r6-bots", bots, 30) == "jeder Bot kann handeln"
+    assert _stumm(tmp_path, "r6-bots", bots, 74) == "jeder Bot kann handeln"
+    assert _stumm(tmp_path, "r6-bots", bots, 75).startswith("r6-vortag-gbpusd läuft, kann aber seit 2026-11-30T00:30Z nicht")
+
+
+def test_ein_anderer_grund_zaehlt_neu(tmp_path):
+    assert _stumm(tmp_path, "vix-sprung", ALT["vix"], 0) == _stumm(tmp_path, "vix-sprung", {"status": "Fehler: x"}, 25 * 60)
+    assert "seit 2026-12-01T01:00Z" in _stumm(tmp_path, "vix-sprung", {"status": "Fehler: y"}, 26 * 60)
+
+
+def test_was_kein_ausfall_ist_zaehlt_nicht_und_wie_lange_der_rest_dastehen_darf():
+    frei = "Markt gerade nicht handelbar"
+    grenzen = {"Fehler: Rate-Limit erreicht für /session": 0.75, "wartet auf ein eigenes Demokonto": 3,
+               "fremde Position auf diesem Markt, Bot wartet": 3, "keine Order: kein Plan": 3,
+               "keine Order: fremde Gold-Order auf dem Konto; Plan nicht aus dieser Stunde": 3, "SEC nicht lesbar seit x": 26,
+               "kein Trade offen. Letzte Kerze (bis 2026-11-28 03:00 UTC): verfallen: In der Frist kam kein Lauf zum Zug": 72}
+    for text, stunden in grenzen.items():
+        assert wache.STUMM[wache.stumm_art(text)][1].total_seconds() == stunden * 3600, text
+    for text in ("wartet auf das nächste Signal", "keine Order: " + frei, "keine Order: Plan älter als 4 Stunden; " + frei,
+                 "keine Order: Wochenende (Freitag 16:45 bis Sonntag 18:05 Uhr New York); kein Plan", "Pause: drei Verluste in Folge",
+                 "keine Order, wartet auf den nächsten Bruch einer Zone", "beendet am 12.12.2026", "2 Kopien offen"):
+        assert wache.stumm_art(text) is None, text
+
+
 def test_die_bots_schreiben_ihre_gruende_noch_so():
     """Ändert ein Bot seinen Wortlaut, sähe die Wache ihn nicht mehr."""
-    woerter = {"modell_indizes_bot": ("noch nicht veröffentlicht: ", "nicht lesbar, kein Einstieg"),
-               "vix_sprung_bot": ("noch nicht veröffentlicht", "nicht lesbar, kein Einstieg"), "spaetmelder_bot": ("SEC nicht lesbar seit",),
-               "welt4h_bot": ("nichts gehandelt",), "krypto_bollinger_bot": ("nichts gehandelt",), "williams_bot": ("nichts gehandelt",)}
+    kerzen, konto = "verfallen: In der Frist kam kein Lauf", "nichts gehandelt"
+    woerter = {"suche/modell_indizes_bot": ("noch nicht veröffentlicht: ", "nicht lesbar, kein Einstieg"),
+               "suche/vix_sprung_bot": ("noch nicht veröffentlicht", "nicht lesbar, kein Einstieg"),
+               "suche/spaetmelder_bot": ("SEC nicht lesbar seit",), "suche/williams_bot": (konto,),
+               "suche/welt4h_bot": (konto, kerzen), "suche/krypto_bollinger_bot": (konto, kerzen),
+               "suche/krypto4h_bot": (kerzen,), "gold/ausbruch4h_bot": (kerzen,), "gold/ausbruch4h_vier": (kerzen,),
+               "suche/r6_bots": ("wartet auf ein eigenes", "Fehler: "), "suche/demo_bots": (", Bot wartet", "Fehler: "),
+               "gold/zonen_bot": ("keine Order: ", "kein Plan", "Plan älter", "fremde Gold", "nicht festgelegt", "vergeben",
+                                  "Wochenende", "nicht handelbar")}
     for name, teile in woerter.items():
-        code = (ROOT / "suche" / f"{name}.py").read_text(encoding="utf-8")
-        assert all(t in code and any(m.search(t) for m in wache.STUMM) for t in teile), name
+        code = (ROOT / f"{name}.py").read_text(encoding="utf-8")
+        assert all(t in code for t in teile), name
 
 
 def test_das_echte_journal_ist_lesbar():

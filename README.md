@@ -30,6 +30,8 @@ Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthch
   mit `continue-on-error`, ein Fehler macht den Lauf also nicht rot.
 - Check `abgleich`: Was auf den Demokonten liegt, stimmt mit den Aufzeichnungen der Bots überein (`suche/abgleich.py`,
   jede Stunde). In der ersten Woche nach dem Start schreibt der Abgleich nur mit und löst noch keinen Alarm aus.
+- Check `bot-stumm`: Kein Bot läuft grün, ohne handeln zu können, weil ihm zum Beispiel sein Konto oder eine Datenquelle
+  fehlt. Das steht sonst nur in seinem Status.
 
 ## Regeln
 

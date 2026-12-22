@@ -25,8 +25,9 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
 4. Bots, die grün laufen und nicht handeln können (VK-40). Manche Bots fanden ihr Konto oder eine Datenquelle nicht und
    schrieben das nur in ihren Status in journal/<bot>.json. Der Lauf blieb grün: Der 4-Std.-Ausbruch DAX/FTSE/Nikkei
    handelte bis zum 20.11.2026 nie, der VIX-Sprung wartete vom 23.11. bis 05.12.2026 auf einen Wert, der immer zu spät
-   kam. Steht so ein Grund zu lange da (STUMM), meldet es der Check "bot-schritte". Was Kiron kennt und so lassen will,
-   steht in STUMM_BEKANNT.
+   kam. Steht so ein Grund zu lange da (STUMM), meldet es der Check "bot-stumm". Er ist getrennt von "bot-schritte", weil
+   healthchecks.io nur beim Wechsel auf rot eine E-Mail schickt und ein stummer Bot sonst einen kaputten Schritt
+   verdeckt. Was Kiron kennt und so lassen will, steht in STUMM_BEKANNT.
 
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
@@ -61,14 +62,24 @@ ZUSTAND = {"demo-bots": "journal/wache.json", "pine5m": "journal/pine-wache.json
 CHECK_SIEGEL = "siegel"
 CHECK_SCHRITTE = "bot-schritte"
 CHECK_ABGLEICH = "abgleich"
+CHECK_STUMM = "bot-stumm"
 ABGLEICH = "journal/abgleich/state.json"   # schreibt suche/abgleich.py jede Stunde
 ABGLEICH_ALT = timedelta(hours=3)          # so lange darf die letzte Lesung her sein
 # Gründe im Status eines Bots, aus denen er nicht handeln kann, und wie lange sie dastehen dürfen (gezählt ohne Samstag und
-# Sonntag). "nichts gehandelt" schreibt ein Bot, der sein Konto nicht findet, das heilt nie von selbst. Eine Quelle darf
-# einen Tag fehlen, der Status eines Bots mit einem Einstieg am Tag steht dann rund 24 Stunden. "kein Ausbruch" oder
-# "wartet auf" gehören nicht dazu.
-STUMM = {re.compile(r"nichts gehandelt"): timedelta(hours=3),
-         re.compile(r"noch nicht veröffentlicht|nicht lesbar"): timedelta(hours=26)}
+# Sonntag). Der erste Treffer zählt. "kein Ausbruch", "wartet auf das nächste Signal" oder eine Pause gehören nicht dazu.
+STUMM = (
+    # ein abgefangener Fehler, der Schritt bleibt grün (Rücksetzer, Noise, r6-bots): drei Läufe, wie bei den Schritten
+    (re.compile(r"^Fehler: "), timedelta(minutes=45)),
+    # Konto nicht gefunden, noch keins bekommen oder von einer fremden Position belegt: heilt nicht von selbst
+    (re.compile(r"nichts gehandelt|wartet auf ein eigenes|, Bot wartet"), timedelta(hours=3)),
+    # Gold-Zonen, aber nicht am Wochenende und nicht in der täglichen Handelspause
+    (re.compile(r"^keine Order: (?!.*(?:Wochenende|nicht handelbar)).*(?:kein Plan|Plan älter|fremde Gold|nicht festgelegt"
+                r"|vergeben)"), timedelta(hours=3)),
+    # Eine Quelle darf einen Tag fehlen: Bei einem Einstieg am Tag steht der Status danach rund 24 Stunden.
+    (re.compile(r"noch nicht veröffentlicht|nicht lesbar"), timedelta(hours=26)),
+    # So endet jede Kerze am Wochenende und an Feiertagen, aber auch, wenn Kerzen fehlen oder ein Siegel nicht passt.
+    (re.compile(r"verfallen: In der Frist kam kein Lauf"), timedelta(hours=72)),
+)
 # Was bekannt ist und so bleiben soll, je Bot mit dem ganzen Grund. Sonst kommt jede Woche derselbe Alarm.
 # modell-indizes: Cboe schreibt den VIX nach der Frist des Bots (suche/VORAB_modell_indizes_2027.yaml, 22.12.2026).
 STUMM_BEKANNT = {"modell-indizes": re.compile(r"noch nicht veröffentlicht: (VIX|VXV)\w* vom [\d-]+(, (VIX|VXV)\w* vom [\d-]+)*"
@@ -226,24 +237,37 @@ def zustand_neu(lauf: str, alt: dict, steps, siegel: list[dict] | None, stamp: s
 
 # ---------- Bots, die grün laufen und nicht handeln können ----------
 
+def stumm_art(text: str) -> int | None:
+    """Der Platz des ersten passenden Grundes in STUMM."""
+    return next((i for i, (muster, _) in enumerate(STUMM) if muster.search(text)), None)
+
+
 def stumme(root: Path) -> dict[str, str]:
-    """Bot -> Grund aus seinem Status (oben oder unter "blick"), wenn er damit nicht handeln kann."""
+    """Bot -> Grund aus seinem Status, wenn er damit nicht handeln kann. Der Status steht in journal/<bot>.json oben oder
+    unter "blick", bei Dateien für mehrere Bots (r6-bots.json) unter "bots"."""
     out = {}
     for pfad in sorted((root / "journal").glob("*.json")):
         d = lesen(pfad)
-        for text in (d.get("status"), (d.get("blick") or {}).get("status") if isinstance(d.get("blick"), dict) else None):
-            bekannt = STUMM_BEKANNT.get(pfad.stem)
-            if isinstance(text, str) and any(m.search(text) for m in STUMM) and not (bekannt and bekannt.search(text)):
-                out[pfad.stem] = re.sub(r"\d{6,}", "***", text)[:200]
+        teile = [(pfad.stem, d), (pfad.stem, d.get("blick"))]
+        teile += [(str(b.get("bot") or pfad.stem), b) for b in d.get("bots") or [] if isinstance(b, dict)] \
+            if isinstance(d.get("bots"), list) else []
+        for bot, teil in teile:
+            text = teil.get("status") if isinstance(teil, dict) else None
+            bekannt = STUMM_BEKANNT.get(bot)
+            if isinstance(text, str) and stumm_art(text) is not None and not (bekannt and bekannt.search(text)):
+                out[bot] = re.sub(r"\d{6,}", "***", text)[:200]
     return out
 
 
 def stumm_zaehlen(alt, jetzt_da: dict[str, str], stamp: str) -> dict[str, dict]:
-    """Seit wann ein Bot ohne Pause einen solchen Grund nennt. Es bleibt der erste Text stehen, damit ein neues Datum darin
-    die Datei nicht bei jedem Lauf ändert."""
-    alt = alt if isinstance(alt, dict) else {}
-    return {bot: alt[bot] if isinstance(alt.get(bot), dict) and _zeit(alt[bot].get("seit"))
-            else {"seit": stamp, "grund": grund} for bot, grund in jetzt_da.items()}
+    """Seit wann ein Bot ohne Pause denselben Grund nennt. Es bleibt der erste Text stehen, damit ein neues Datum darin die
+    Datei nicht bei jedem Lauf ändert. Ein anderer Grund zählt neu."""
+    out = {}
+    for bot, grund in jetzt_da.items():
+        a = alt.get(bot) if isinstance(alt, dict) else None
+        gleich = isinstance(a, dict) and _zeit(a.get("seit")) and stumm_art(str(a.get("grund"))) == stumm_art(grund)
+        out[bot] = a if gleich else {"seit": stamp, "grund": grund}
+    return out
 
 
 def werktags(von: datetime, bis: datetime) -> timedelta:
@@ -261,8 +285,7 @@ def stumm_alarm(stumm, stamp: str) -> list[str]:
     jetzt, out = _zeit(stamp), []
     for bot, v in sorted((stumm or {}).items()):
         grund = str(v.get("grund"))
-        grenze = min((ab for m, ab in STUMM.items() if m.search(grund)), default=max(STUMM.values()))
-        if jetzt and werktags(_zeit(v["seit"]), jetzt) >= grenze:
+        if jetzt and werktags(_zeit(v["seit"]), jetzt) >= STUMM[stumm_art(grund) or 0][1]:
             out.append(f"{bot} läuft, kann aber seit {v['seit']} nicht handeln: {grund}")
     return out
 
@@ -334,10 +357,11 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
         return out
     ping(CHECK_SIEGEL, not siegel, key,
          "alle Siegel stimmen" if not siegel else "\n".join(s["text"] for s in siegel), senden)
-    schritte = [f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
-                + ", ".join(out["alarm"])] if out["alarm"] else []
-    ping(CHECK_SCHRITTE, not (schritte + stumm), key,
-         "\n".join(schritte + stumm) or "kein Schritt scheitert wiederholt", senden)
+    ping(CHECK_STUMM, not stumm, key, "\n".join(stumm) or "jeder Bot kann handeln", senden)
+    ping(CHECK_SCHRITTE, not out["alarm"], key,
+         "kein Schritt scheitert wiederholt" if not out["alarm"]
+         else (f"{ALARM_AB} Läufe in Folge oder {TAG_ALARM_AB}-mal in 24 Stunden gescheitert: "
+               + ", ".join(out["alarm"])), senden)
     if abgleich is not None:
         ping(CHECK_ABGLEICH, not abgleich, key, "Konten und Bücher stimmen überein" if not abgleich
              else "\n".join(abgleich), senden)

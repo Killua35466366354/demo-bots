@@ -80,7 +80,9 @@ nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Lä
 in 24 Stunden (seit 17.12.2026, ein Schritt scheiterte jeden dritten Lauf und blieb unbemerkt).
 
 Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` (Lebenszeichen), `siegel`,
-`bot-schritte`, `abgleich`. Zeitplan und Wartezeit richtet `ops/lebenszeichen.py` im privaten Repo ein.
+`bot-schritte`, `abgleich`, `bot-stumm` (ein Bot läuft grün, kann aber nicht handeln, Wortlaute und Fristen in `STUMM` in
+`suche/wache.py`, ein neuer Bot schreibt seinen Grund mit einem dieser Wortlaute in `status`). Zeitplan und Wartezeit
+richtet `ops/lebenszeichen.py` im privaten Repo ein.
 
 **Abgleich** (`suche/abgleich.py`): vergleicht jede Stunde alle Demokonten mit dem Buch der Bots und meldet, was zwei
 Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. In der ersten Woche schreibt

@@ -791,3 +791,11 @@ def test_beide_monate_stehen_nur_auf_der_reif_karte_und_aendern_kein_urteil(monk
     assert reif and all("zwei_monate" in a for a in reif)
     assert "alle Hürden bestanden. Die beiden Monate einzeln, nur als Auskunft. Vom " in vg.text(v)
     json.dumps(v)
+
+
+def test_nachtrag_steht_hinter_dem_rueckblick_und_nur_beim_betroffenen_bot():
+    assert vg._mit_nachtrag("gold-buendel", "Backtest.") == "Backtest." and vg._mit_nachtrag("gold-buendel", None) is None
+    text = vg._mit_nachtrag("buendel9", "Backtest.")
+    assert text.startswith("Backtest. Nachtrag vom 22.12.2026") and "2,6 % Rendite pro Monat" in text
+    from suche import mitnutzer                          # ein Tippfehler in der Kennung ließe den Nachtrag still weg
+    assert set(vg.NACHTRAG) <= {b["bot"] for b in mitnutzer.bots()}

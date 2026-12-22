@@ -27,6 +27,9 @@ Repo. Dieses Modul liest nur Dateien (journal/, suche/*.yaml), spricht mit keine
    die Hürden zusätzlich ohne die Trades bestehen, die Kiron von Hand geschlossen hat.
 7. Glücks-Rechnung nach suche/VORAB_gluecksrechnung.yaml (nur wenn versiegelt): ab 100 Trades und 61 Tagen steht beim
    Aufstieg, wie oft ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten dieselbe Hürde schafft. Nur Anzeige.
+8. Beweis-Zeile nach suche/VORAB_beweiszeile.yaml (VK-05, nur wenn versiegelt): ersetzt den Text aus Punkt 7. Sie zählt
+   auch das ständige Nachsehen, nennt die Chance eines Bots mit kleinem Vorteil und rechnet mit der Hürde, die wirklich
+   gilt (Gruppe 1,4, wenn ein Mitglied herausgefallen ist). Nur Anzeige.
 
     python -m suche.vergleich                # Text
     python -m suche.vergleich --schreiben    # dazu journal/vergleich.json und journal/vergleich.md
@@ -45,6 +48,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from suche import beweiskraft as bk
 from suche import demo_pruefung as dp
 from suche import standby
 from suche import wochenbericht as wb
@@ -61,6 +65,8 @@ VORAB_REGEL = ROOT / "suche" / "VORAB_aufstieg_regel.yaml"
 KEY_REGEL = "VORAB_aufstieg_regel sha256 "
 VORAB_GLUECK = ROOT / "suche" / "VORAB_gluecksrechnung.yaml"
 KEY_GLUECK = "VORAB_gluecksrechnung sha256 "
+VORAB_BEWEIS = ROOT / "suche" / "VORAB_beweiszeile.yaml"
+KEY_BEWEIS = "VORAB_beweiszeile sha256 "
 AUSWAHL = ROOT / "suche" / "auswahl.yaml"
 WOCHEN_BEWERTUNG = (pd.Timestamp("2026-10-30") - pd.Timestamp("2025-01-01")).days / 7   # Fenster der Bewertung
 EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
@@ -108,6 +114,11 @@ def regel_hand() -> dict | None:
 def regel_glueck() -> dict | None:
     """Die Glücks-Rechnung für jede reif-Karte (VORAB_gluecksrechnung.yaml), nur wenn versiegelt."""
     return _versiegelt(VORAB_GLUECK, KEY_GLUECK, "gluecksrechnung")
+
+
+def regel_beweis() -> dict | None:
+    """Die Beweis-Zeile für jede reif-Karte (VORAB_beweiszeile.yaml), nur wenn versiegelt. Sonst gilt die Glücks-Zeile."""
+    return _versiegelt(VORAB_BEWEIS, KEY_BEWEIS, "beweiszeile")
 
 
 def _log_von(datei: Path | None) -> Path | None:
@@ -203,6 +214,48 @@ def _glueck_text(gl: dict) -> str:
     return (f"Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa "
             f"{de(gl['chance'] * 100, 0, False)} von 100 Fällen. Unterwegs sind {gl['unterwegs']} Bots, ohne jeden "
             f"Vorteil bestünden davon im Mittel etwa {de(gl['erwartet'], 1, False)}.")
+
+
+def erster_blick(trades: list[dict], feld: str, start, zeit: dict | None, ab_trades: int) -> int:
+    """Bei so vielen gezählten Trades hat pruefe() die Hürde zum ersten Mal geprüft (VORAB_beweiszeile.yaml): alle mit
+    Schluss vor dem Ende der ersten mindestens_tage Tage, mindestens ab_trades."""
+    s = wb._ts(start) if start is not None and not isinstance(start, pd.Timestamp) else start
+    if s is None or not zeit:
+        return ab_trades
+    ende = (pd.Timestamp(s.date()) + pd.Timedelta(days=zeit["mindestens_tage"])).date().isoformat()
+    return max(ab_trades, sum(1 for t in trades if t.get(feld) is not None and str(t.get("closed_utc") or "") < ende))
+
+
+def beweis(werte: list[float], huerde: float, rb: dict, erster: int, pool: list[float] | None = None) -> dict | None:
+    """Was beweist das Bestehen der Hürde (VORAB_beweiszeile.yaml)? chance ist das Glück bei einem einzigen Blick (dieselbe
+    Rechnung wie glueck()), chance_nachsehen das Glück bei einem Blick nach jedem Trade seit erster, chance_klein die
+    Chance eines Bots mit kleinem Vorteil bei denselben Blicken."""
+    eigene = len(werte) >= int(rb["wenige_werte"])
+    w = werte if eigene else (pool or [])
+    if not w:
+        return None
+    n = max(len(werte), 100)
+    blicke = list(range(min(max(erster, 100), n), n + 1))
+    einmal = bk.chance(w, huerde, rb, vorteil=0.0, trades=n)
+    ohne = bk.chance_beim_nachsehen(w, huerde, rb, blicke, 0.0)["einmal"]
+    klein = bk.chance_beim_nachsehen(w, huerde, rb, blicke)["einmal"]
+    return {"chance": einmal, "chance_nachsehen": ohne, "chance_klein": klein,
+            "vorteil": round(bk.VORTEIL_JE_STREUUNG * float(np.std(w)), 2), "mal": bk.beleg(ohne, klein)["mal"],
+            "erster_blick": blicke[0], "werte": "eigene" if eigene else "alle Bots", "trades_je_lauf": n, "huerde": huerde}
+
+
+def _beweis_text(gl: dict, einheit: str = "R") -> str:
+    de = wb._de
+
+    def von100(x: float) -> str:
+        return de(x * 100, 0, False)
+    oft = "" if gl["erster_blick"] == gl["trades_je_lauf"] else (
+        f", wenn man einmal nachsieht, und in etwa {von100(gl['chance_nachsehen'])}, wenn man so oft nachsieht wie hier")
+    mal = "" if gl["mal"] is None else f", also {de(gl['mal'], 1, False)}-mal so oft"
+    return (f"Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa "
+            f"{von100(gl['chance'])} von 100 Fällen{oft}. Ein Bot mit kleinem Vorteil ({de(gl['vorteil'], 2, False)} "
+            f"{einheit} je Trade) schafft sie in etwa {von100(gl['chance_klein'])} von 100 Fällen{mal}. Unterwegs sind "
+            f"{gl['unterwegs']} Bots, ohne jeden Vorteil bestünden davon im Mittel etwa {de(gl['erwartet'], 1, False)}.")
 
 
 def kern_bots(rg_alle: dict | None, rg_vortag: dict | None) -> set[str]:
@@ -439,6 +492,9 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
                     "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),
                     "gezaehlt": [float(t[feld]) for t in (trades if hand_bot else ohne)],
+                    "erster_blick": None if rg_alle is None else erster_blick(
+                        trades if hand_bot else ohne, feld, _start(trades, seit), rg_alle["zeit"],
+                        rg_alle["einzeln"]["ab_trades"]),
                     "aufstieg": auf})
     return out, None, alle_trades
 
@@ -537,6 +593,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             else neuere_haelfte(trades if bid in hand_bots else ohne),
             "gezaehlt": [float(t["r"]) for t in (trades if bid in hand_bots else ohne) if t.get("r") is not None],
             "huerde": None if not ek else ek["pf_mindestens"],
+            "erster_blick": None if not ek else erster_blick(trades if bid in hand_bots else ohne, "r", start, zeit,
+                                                             ek["ab_trades"]),
             "aufstieg": auf})
     # ---- Mess-Zeile "Gold nur Long" (Kritik F2/D4, suche/VORAB_messbots.yaml): die C-Trades des Hauptkontos ----
     if GOLD in alle_trades:
@@ -601,7 +659,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                 starts.setdefault(bid, wb._ts(_start(gt[bid])))
         st = [starts[b] for b in gt if starts.get(b) is not None]
         gruppe = pruefe_gruppe(gt, rg_alle["gruppe"], zeit, min(st, default=None), tag)
-        gruppe_gezaehlt = [float(t["r"]) for bid in gruppe["mitglieder"] for t in gt[bid] if t.get("r") is not None]
+        gruppe_ts, gruppe_raus = [t for bid in gruppe["mitglieder"] for t in gt[bid]], gruppe["draussen"]
         if rh is not None:                             # VORAB_aufstieg_regel.yaml: ohne Hand-Bots und Hand-Ausstiege
             g2 = dict(rg_alle["gruppe"])
             g2["mitglieder"] = [m for m in g2["mitglieder"] if m not in hand_bots]
@@ -612,18 +670,19 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             gruppe["streng"] = {k: s2[k] for k in ("fest", "mitglieder", "draussen", "ist", "neuere_haelfte", "bestes",
                                                    "ohne_bestes", "aufstieg")}
             gruppe["aufstieg"] = streng(gruppe["aufstieg"], s2["aufstieg"], "ohne Hand-Bots und Hand-Ausstiege: ")
-            gruppe_gezaehlt = [float(t["r"]) for bid in s2["mitglieder"] for t in gt2[bid] if t.get("r") is not None]
+            gruppe_ts, gruppe_raus = [t for bid in s2["mitglieder"] for t in gt2[bid]], s2["draussen"]
         if sammeln is not None:
             sammeln["gruppe"] = gt
-    # ---- Glücks-Rechnung (VORAB_gluecksrechnung.yaml): erst ab 100 Trades und 61 Tagen, nur Anzeige ----
+    # ---- Beweis-Zeile (VORAB_beweiszeile.yaml), sonst Glücks-Rechnung (VORAB_gluecksrechnung.yaml): erst ab 100 Trades
+    # und 61 Tagen, nur Anzeige ----
     einzeln_pf = ((rg_alle or {}).get("einzeln") or {}).get("pf_mindestens")
-    werte = {}                                          # id(aufstieg) -> (gezählte Werte, Hürde, in R?)
+    werte = {}                                          # id(aufstieg) -> (gezählte Werte, Hürde, in R?, erster Blick)
     for b in zeilen + wunsch:
-        gez, huerde = b.pop("gezaehlt", None), b.pop("huerde", None) or einzeln_pf
+        gez, huerde, erster = b.pop("gezaehlt", None), b.pop("huerde", None) or einzeln_pf, b.pop("erster_blick", None)
         if gez is not None and b.get("aufstieg"):
-            werte[id(b["aufstieg"])] = (gez, huerde, b.get("einheit", "R") == "R")
-    rgl = regel_glueck()
-    if rgl is not None and rg_alle is not None:
+            werte[id(b["aufstieg"])] = (gez, huerde, b.get("einheit", "R") == "R", erster or 100)
+    rgl, rb = regel_glueck(), regel_beweis()
+    if (rgl is not None or rb is not None) and rg_alle is not None:
         status = ("sammelt", "nicht_reif", "reif")
         bots = [b["aufstieg"] for b in zeilen if b.get("aktiv") and b["gruppe"] not in ("messung", "zwilling")
                 and b.get("aufstieg")] + [b["aufstieg"] for b in wunsch if b.get("aufstieg")]
@@ -631,17 +690,24 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                 for x in werte[id(a)][0]]
         if kr is not None:
             werte[id(kombi["aufstieg"])] = ([float(t["r"]) for t in kt_streng if t.get("r") is not None],
-                                            kr["pf_mindestens"], True)
+                                            kr["pf_mindestens"], True,
+                                            erster_blick(kt_streng, "r", k_start, zeit, kr["ab_trades"]))
         if gruppe is not None:
-            werte[id(gruppe["aufstieg"])] = (gruppe_gezaehlt, rg_alle["gruppe"]["pf_mindestens"], True)
+            g = rg_alle["gruppe"]
+            werte[id(gruppe["aufstieg"])] = (
+                [float(t["r"]) for t in gruppe_ts if t.get("r") is not None],
+                g["pf_nach_ausfall"] if rb is not None and gruppe_raus else g["pf_mindestens"], True,
+                erster_blick(gruppe_ts, "r", min(st, default=None), zeit, g["ab_trades"]))
         auf = bots + [kombi["aufstieg"]] + ([gruppe["aufstieg"]] if gruppe else [])
         unterwegs = sum(1 for a in auf if a.get("status") in status)
         for a in auf:
             if a.get("status") in ("reif", "nicht_reif") and id(a) in werte and werte[id(a)][1] is not None:
-                gl = glueck(werte[id(a)][0], float(werte[id(a)][1]), rgl, pool)
+                w, huerde, in_r, erster = werte[id(a)]
+                gl = glueck(w, float(huerde), rgl, pool) if rb is None else beweis(w, float(huerde), rb, erster, pool)
                 if gl is not None:
-                    gl.update(unterwegs=unterwegs, erwartet=round(unterwegs * gl["chance"], 1))
-                    gl["text"] = _glueck_text(gl)
+                    gl["unterwegs"] = unterwegs
+                    gl["erwartet"] = round(unterwegs * gl["chance" if rb is None else "chance_nachsehen"], 1)
+                    gl["text"] = _glueck_text(gl) if rb is None else _beweis_text(gl, "R" if in_r else "%")
                     a["glueck"] = gl
     return {"format": 1, "tag": tag.date().isoformat(), "letzter_trade_utc": letzte,
             "regel_aufstieg": "festgelegt" if rg else "Prüfsumme fehlt",
@@ -649,6 +715,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             "regel_aufstieg_vortag": "festgelegt" if rg_vortag else "Prüfsumme fehlt",
             "regel_aufstieg_hand": "festgelegt" if rh else "Prüfsumme fehlt",
             "regel_glueck": "festgelegt" if rgl else "Prüfsumme fehlt",
+            "regel_beweis": "festgelegt" if rb else "Prüfsumme fehlt",
             "rangliste": zeilen, "kombi": kombi, "gruppe": gruppe, "wunsch": wunsch, "wunsch_fehler": wunsch_fehler,
             "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung "
                        "2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast "
@@ -665,7 +732,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
 
 
 def _auf_text(b: dict) -> str:
-    """Aufstieg mit Hand-Ausstiegen (VORAB_aufstieg_regel.yaml) und Glücks-Zeile (VORAB_gluecksrechnung.yaml)."""
+    """Aufstieg mit Hand-Ausstiegen (VORAB_aufstieg_regel.yaml) und Beweis-Zeile (VORAB_beweiszeile.yaml)."""
     de = wb._de
     a = b.get("aufstieg")
     if not a:

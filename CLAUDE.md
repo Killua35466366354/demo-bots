@@ -27,7 +27,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
    mit Quelle USER ist nur dann von Hand, wenn das Log des Bots keinen eigenen Schluss zeigt (der Abfänger schließt auch
-   über die Schnittstelle). Jede reif-Karte nennt die Glücks-Zeile aus `suche/VORAB_gluecksrechnung.yaml`.
+   über die Schnittstelle). Jede reif-Karte nennt die Beweis-Zeile aus
+   `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und beim ständigen Nachsehen, Chance mit kleinem Vorteil).
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,

@@ -438,6 +438,13 @@ verdiente nur mit Käufen, darum kein Beleg. Das Netz traf auf Lern-Bildern 65 %
 noch einmal mit anderem Stop, anderem Ziel, nur Käufen oder ausgesuchten Märkten rechnen. Nicht geprüft: Einstieg mit
 Stop-Order an der Linie und Umsatz beim Ausbruch (steht nicht in den Kursdaten).
 
+**Chart-Blick (22.12.2026, zweite Runde zu Kirons Nachricht "probiere auch logisches vissuells chart traden"):** Ein
+KI-Sprachmodell liest 600 Tages-Charts ohne Namen, Datum und Preise mit bloßem Auge, jeden auch auf den Kopf gestellt.
+Versiegelt in `suche/VORAB_chart_blick.yaml` (08:13 UTC), Ergebnis `suche/ergebnis_chart_blick.md`. Ungültig, weil es bei 26
+von 48 Charts Markt und Monat erkannte, und trotzdem 0 von 3 bestanden (Gewinnfaktor 0,96, bei hoher Sicherheit 0,76, bei
+Einigkeit beider Leser 0,90). Richtung in 49,6 % der Fälle richtig. Kein Sprachmodell mehr auf alten Charts prüfen, auch
+nicht mit anderer Frage, mehr Kerzen oder einem anderen Modell. Ehrlich wäre nur das Zählen nach vorn.
+
 **Runde Angehensweisen (22.12.2026, Kirons Nachricht "auf vielleicht ganz vielen anderen logischen Angehensweisen"):** Neun
 Wege in `suche/VORAB_angehensweisen.yaml`, Ergebnis `suche/ergebnis_angehensweisen.md`, einer bestanden. Der 4-Std.-Ausbruch
 auf Gold hätte 2024 bis 2026 mit Kerzen ab 18, 19, 20 und 21 Uhr New York verdient (Gewinnfaktor 1,91 bis 2,37, zusammen

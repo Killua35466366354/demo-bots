@@ -1,6 +1,6 @@
 # Marken zum Verworfen-Archiv
 
-Von 286 Einträgen in `suche/VERWORFEN.md` lassen sich 105 mit Trades und Gewinnfaktor einordnen. 70 davon sind klar
+Von 292 Einträgen in `suche/VERWORFEN.md` lassen sich 108 mit Trades und Gewinnfaktor einordnen. 73 davon sind klar
 schlecht, 30 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
@@ -11,7 +11,7 @@ schlecht, 30 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(33), Tests in Prozent (14) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
+(36), Tests in Prozent (14) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -76,6 +76,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | NR7-Ausbruch | 1.018 | 0,97 |
 | Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
 | Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
+| KI liest Charts mit bloßem Auge, jede Antwort | 577 | 0,96 |
 | Spiegel: Tagestrend, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 6.209 | 0,95 |
 | Turnaround Tuesday mit Stufen-Stop 0,5 ATR | 188 | 0,94 |
 | Zins-Schwung USD/JPY | 246 | 0,94 |
@@ -88,6 +89,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
+| KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
@@ -116,6 +118,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Angst-Aufschlag: nur den VIX-CFD nach der Terminkurve handeln | 101 | 0,77 |
 | Runde Marken bei Devisen | 182 | 0,76 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, 4 Std. | 2.772 | 0,76 |
+| KI liest Charts mit bloßem Auge, nur sichere Antworten | 254 | 0,76 |
 | Verfallstag-Morgen in New York | 134 | 0,75 |
 | Fahne nach steilem Mast, 4 Std. | 162 | 0,74 |
 | Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |

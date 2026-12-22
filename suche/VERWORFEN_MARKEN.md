@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 317 Einträgen in `suche/VERWORFEN.md` lassen sich 122 mit Trades und Gewinnfaktor einordnen. 82 davon sind klar
-schlecht, 34 hatten zu wenig Daten für ein sicheres Nein.
+Von 329 Einträgen in `suche/VERWORFEN.md` lassen sich 130 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
+schlecht, 35 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 34 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(46), Tests in Prozent (15) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
+(46), Tests in Prozent (15) und Einträge ohne beide Zahlen (138) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -37,6 +37,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Dark-Pool-Käufe (DIX) | 133 | 1,29 |
 | Coinbase-Aufschlag über 1,5 Streuungen kaufen | 217 | 1,28 |
 | Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
+| Bruch des 20-Tage-Hochs nur in der Heimatzeit | 337 | 1,27 |
 | Acht Chart-Muster mit berichtigten Wendepunkten | 195 | 1,26 |
 | Schwung nach der Fed | 89 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
@@ -73,9 +74,11 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bollinger + RSI Krypto umgedreht, Stop 1,5 ATR, Ziel 2 R | 1.150 | 1,07 |
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,5 ATR | 1.805 | 1,06 |
 | Vorhersage-Modell, 3 Stufen, Ziel 0,5 ATR | 2.438 | 1,05 |
+| Gemeinsamer Fehlausbruch verwandter Märkte | 705 | 1,05 |
 | ICT Silver Bullet | 1.298 | 1,01 |
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,2 ATR | 2.659 | 1,01 |
 | Geduld, eine Kerze später | 464 | 1,00 |
+| Oft getestete Marken brechen | 743 | 0,99 |
 | Turnaround Tuesday beide Seiten, Ziel 0,5 ATR | 247 | 0,98 |
 | Geduld, zwei Kerzen später | 428 | 0,98 |
 | Vorhersage-Modell, 3 Stufen, Ziel 0,2 ATR | 3.462 | 0,98 |
@@ -84,6 +87,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Mehrere Zeitebenen umgedreht (Stop und Ziel getauscht) | 2.784 | 0,97 |
 | Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
 | KI liest Charts mit bloßem Auge, jede Antwort | 577 | 0,96 |
+| Lernende Punkte auf Einstiege an alten Hochs | 1.254 | 0,96 |
 | Spiegel: Tagestrend, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 6.209 | 0,95 |
 | Turnaround Tuesday mit Stufen-Stop 0,5 ATR | 188 | 0,94 |
 | Zins-Schwung USD/JPY | 246 | 0,94 |
@@ -92,6 +96,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
 | Ausbruch über das Hoch oder Tief der Vorwoche | 295 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
+| Landkarte der Lagen, das beste von 54 Fächern | 934 | 0,92 |
 | Supertrend 4 Std. | 379 | 0,91 |
 | Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
@@ -102,6 +107,8 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Mehrere Zeitebenen mit früherem Gewinnziel | 2.884 | 0,88 |
+| Tracker, früher raus wenn der Trade schon weiter oben war | 3.072 | 0,88 |
+| Ausbruch aus einer ruhigen Zone mit Platz | 734 | 0,87 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
 | Bollinger + RSI umgedreht (gespiegelt) | 4.001 | 0,86 |
 | Spiegel: ohne Vorhersage, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 5.329 | 0,86 |
@@ -142,6 +149,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bitcoin nach dem Fonds-Fenster | 199 | 0,68 |
 | Finanzierungssatz als Gegenzeichen | 619 | 0,67 |
 | Spiegel: VIX-Sprung, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 860 | 0,66 |
+| Falle am Halbjahres-Hoch bei Währungen | 200 | 0,65 |
 | Realzins und Gold | 184 | 0,64 |
 | CME-Lücke mit halber Lücke als Ziel | 160 | 0,61 |
 | Vorhersage-Modell Devisen | 1.158 | 0,57 |

@@ -121,3 +121,15 @@ def test_marke_ordnet_alte_tests_ein():
     assert bk.marke(100, 0.80) == "klar schlecht" and bk.marke(100, 0.85) == "zu wenig Daten"
     assert bk.marke(1000, 1.12) == "klar schlecht" and bk.marke(945, 1.21) == "genug Daten, andere Hürde"
     assert bk.marke(None, 1.3) == bk.marke(50, None) == "nicht einzuordnen"
+
+
+def test_ein_blick_ist_genau_chance_und_viele_blicke_finden_mehr_glueck():
+    w = [2.0, -1.0, -1.0, 1.5, -1.0, 0.3] * 30
+    for vorteil in (0.0, None):
+        ein = bk.chance_beim_nachsehen(w, 1.3, GLUECK, [180], vorteil)
+        assert ein == {"einmal": bk.chance(w, 1.3, GLUECK, vorteil=vorteil), "jedes_mal": ein["einmal"]}
+    fest = bk.chance_beim_nachsehen(w, 1.3, GLUECK, [100, 200, 400], 0.0)
+    oft = bk.chance_beim_nachsehen(w, 1.3, GLUECK, range(100, 401), 0.0)
+    assert oft["jedes_mal"] <= fest["jedes_mal"] < fest["einmal"] < oft["einmal"]
+    with pytest.raises(ValueError):
+        bk.chance_beim_nachsehen(w, 1.3, GLUECK, [])

@@ -11,6 +11,7 @@ suche/ gehören zu versiegelten Rechnungen und bleiben, neue Rechnungen nehmen h
 - noetige_trades, trennschaerfe: wie viele Trades ein Test braucht, um einen kleinen Vorteil zu sehen.
 - chance: wie oft ein Bot mit einem angenommenen Vorteil die Hürde für echtes Geld schafft. Mit vorteil=0 dieselbe Zahl
   wie die Glücks-Rechnung (suche/vergleich.py glueck, VORAB_gluecksrechnung.yaml).
+- chance_beim_nachsehen: dasselbe, wenn die Hürde mehrmals geprüft wird. Jeder Blick ist eine neue Chance für das Glück.
 - marke: ordnet einen alten Test ein, "klar schlecht" oder "zu wenig Daten".
 """
 from __future__ import annotations
@@ -151,6 +152,33 @@ def chance(werte: list[float], huerde: float, regel: dict, pool: list[float] | N
         x = rng.choice(w, size=(min(block, laeufe - ab), n), replace=True)
         ok += int((pf_ab(x, huerde) & (np.round(x.sum(axis=1), 2) > 0) & pf_ab(x[:, n // 2:], 1.0)).sum())
     return round(ok / laeufe, 3)
+
+
+def chance_beim_nachsehen(werte: list[float], huerde: float, regel: dict, blicke: list[int],
+                          vorteil: float | None = None) -> dict:
+    """Wie chance(), aber mit mehreren Blicken auf dieselbe Reihe Trades. blicke sind die Trade-Zahlen, bei denen
+    geprüft wird, zum Beispiel range(100, 201) für jeden Trade oder [100, 200, 400] für feste Punkte. einmal ist der
+    Anteil, der irgendwann besteht, jedes_mal der Anteil, der an jedem Punkt besteht. Wer oft nachsieht, findet öfter
+    Glück: chance() allein ist darum zu freundlich, wenn eine Hürde nach jedem Trade neu geprüft wird."""
+    blicke = sorted({int(b) for b in blicke})
+    if not blicke or blicke[0] < 2:
+        raise ValueError("blicke braucht Trade-Zahlen ab 2.")
+    w = np.asarray(werte, dtype=float)
+    w = w - w.mean() + (VORTEIL_JE_STREUUNG * float(w.std()) if vorteil is None else vorteil)
+    laeufe, block = int(regel["laeufe"]), max(1, 2_000_000 // blicke[-1])
+    rng = np.random.default_rng(int(regel["saat"]))
+    einmal = jedes = 0
+
+    def pf_ab(g: np.ndarray, v: np.ndarray, mindestens: float) -> np.ndarray:
+        return (v < 1e-9) | (np.round(g / np.where(v < 1e-9, 1.0, v), 2) >= mindestens)
+
+    for ab in range(0, laeufe, block):
+        x = rng.choice(w, size=(min(block, laeufe - ab), blicke[-1]), replace=True)
+        g, v = np.cumsum(np.where(x > 0, x, 0.0), axis=1), np.cumsum(np.where(x < 0, -x, 0.0), axis=1)
+        ok = np.stack([pf_ab(g[:, n - 1], v[:, n - 1], huerde) & (np.round(g[:, n - 1] - v[:, n - 1], 2) > 0)
+                       & pf_ab(g[:, n - 1] - g[:, n // 2 - 1], v[:, n - 1] - v[:, n // 2 - 1], 1.0) for n in blicke])
+        einmal, jedes = einmal + int(ok.any(axis=0).sum()), jedes + int(ok.all(axis=0).sum())
+    return {"einmal": round(einmal / laeufe, 3), "jedes_mal": round(jedes / laeufe, 3)}
 
 
 def beleg(chance_ohne: float, chance_mit: float, anteil_echt: float = 0.1) -> dict:

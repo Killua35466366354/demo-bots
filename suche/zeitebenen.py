@@ -21,12 +21,12 @@ import sys
 import numpy as np
 import pandas as pd
 import yaml
-from numba import njit
 
 from suche import beweiskraft
 from suche import chart_muster as cm
 from suche import grosse_runde as gr
 from suche import rueckblick as rb
+from suche.rueckblick import njit             # ohne numba dieselbe Rechnung in reinem Python (so laufen die Tests)
 from suche.runde1 import journal_add, journal_lines, last_value, sha256_text
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

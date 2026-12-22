@@ -27,6 +27,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 
 **Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 231 Trades, +30,02 R, Gewinnfaktor 1,24. Aufstieg: 231 von 100 Demo-Trades, 49 von 61 Tagen.
 Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 122 Trades, -1,60 R, Gewinnfaktor 0,97.
+Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld (suche/VORAB_prueftage.yaml).
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades

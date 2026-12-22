@@ -8,6 +8,7 @@
  "regel_aufstieg_hand": "festgelegt",
  "regel_glueck": "festgelegt",
  "regel_beweis": "festgelegt",
+ "regel_prueftage": "festgelegt",
  "rangliste": [
   {
    "id": "gold-cb",
@@ -786,7 +787,8 @@
     "status": "sammelt",
     "text": "122 von 100 Demo-Trades, 49 von 61 Tagen"
    }
-  }
+  },
+  "ende": "2027-03-10"
  },
  "wunsch": [
   {
@@ -1444,5 +1446,5 @@
   }
  ],
  "wunsch_fehler": null,
- "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml). Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml)."
+ "hinweis": "Nur Demokonten (Spielgeld, kleinste Größen): verglichen wird in R. Soll = Schnitt der Bewertung 2025-2026 im selben Zeitraum (1 % Risiko auf 1.000 € = 10 € je R). Wenige Trades sagen fast nichts; über echtes Geld entscheidet immer Kiron. Aufstieg nach suche/VORAB_aufstieg_alle.yaml: 100 Trades und mindestens 61 Tage, die letzten 61 Tage im Plus, Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe. Die drei Vortag-Bots brauchen allein 1,3 (suche/VORAB_aufstieg_vortag.yaml). Hand-Ausstiege zählen für den Aufstieg nicht, Pine-K5 steigt als Hand-Bot nur allein auf und zählt nie in Gruppe oder Kombi (suche/VORAB_aufstieg_regel.yaml). Geprüft wird nur nach 100, 200 und 400 gezählten Trades, frühestens an Tag 61 (suche/VORAB_prueftage.yaml)."
 }

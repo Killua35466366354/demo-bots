@@ -1,0 +1,294 @@
+# Zeitebenen-Runde vom 22.12.2026: 4 Stunden, 30, 15 und 5 Minuten zusammen lesen und an alten Hochs und Tiefs handeln.
+# Festgelegt, BEVOR ein Trade dieser Regeln mit echten Kursen ausgewertet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/zeitebenen.py.
+#
+# Woher die Idee kommt: Kirons Nachricht vom 22.12.2026 16:58 UTC, wörtlich in Auszügen: "... so eine Strategie
+# theoretisch, wo man zum Beispiel einfach auf den Live-Markt guckt und halt die ganze Zeit eventuell den Chart im 4
+# Stunden, 15 Minuten und 30 Minuten und 5 Minuten oder 10 Minuten Chart lang halt guckt. Und dann sozusagen die letzten
+# oder alten Highs rausguckt ... und halt sichere Trades zu nehmen ... und halt so die die falschen Trades zu minimieren
+# und wenn ein profitabler Trade ist, dann halt auch die Profite eventuell nicht unbedingt komplett zu maximieren, aber
+# halt um sie zu sichern. Und ansonsten auch wenn der Trade nicht so gut ist, man kann ja manchmal warten auch einfach,
+# bis es wieder gut wird. Am besten ist dann sozusagen manchmal auch, wenn du am besten irgendwie kaufst, wenn es gerade
+# in der Mitte mäßig ist. ... Überleg dir da, was so die schlausten Kaufmethoden sind".
+#
+# Gelesen wird das so (eigene Festlegung, Kiron hat keine Zahlen genannt):
+# - Vier Zeitebenen: Die 4-Std.-Kerzen geben die Richtung und die alten Hochs und Tiefs, 30 und 15 Minuten müssen
+#   zustimmen (das soll die falschen Trades aussortieren), 5 Minuten geben den Zeitpunkt.
+# - Vier Kaufmethoden, die Händler am häufigsten nennen: beim Ausbruch über das alte Hoch, beim Rücklauf an das
+#   gebrochene Hoch, in der Mitte der Spanne im Aufwärtstrend (Kirons Vorschlag) und nach einem Fehlausbruch unter das
+#   alte Tief. Verkauft (short) wird spiegelbildlich.
+# - Drei Ausstiege: festes Ziel und Stop (fest), früh die Hälfte sichern und den Rest auf Einstand (sichern), und statt am
+#   Stop zu verkaufen warten, bis der Einstiegskurs wieder da ist (abwarten).
+# - Vier Kontrollen: jede Kaufmethode mit festem Ziel OHNE den Blick auf 30 und 15 Minuten. Sie beantworten nur, ob mehrere
+#   Zeitebenen helfen. Sie können nicht bestehen.
+#
+# Was es schon gab (suche/VERWORFEN.md, 297 Einträge): Swing-Tief kaufen und Swing-Hoch verkaufen auf einer Ebene
+# (Gewinnfaktor 0,82 bis 0,86), klassische Chart-Muster (0 von 11), Gold nur in Richtung der großen Box (0,98 und 1,05),
+# Gold-Zonen mit Rücklauf (durchgefallen), Gold-Ausstiege mit Teilverkauf und Einstand (durchgefallen), Aktien-Indizes mit
+# kleinem Ziel und fernem Notstop ("Geduld", 93 bis 96 % Treffer, ein Notstop frisst 14 bis 45 kleine Gewinne). Der Bot
+# gold-ausbruch4h kauft auf Gold schon Ausbrüche über alte 4-Std.-Hochs. NEU ist hier: alle vier Ebenen zugleich, auf
+# neun Märkten, alle vier Kaufmethoden nebeneinander mit denselben drei Ausstiegen und eine Kontrolle für den Nutzen der
+# kleinen Ebenen.
+#
+# Forschung (Recherche vom 22.12.2026):
+# - Osler, "Stop-Loss Orders and Price Cascades in Currency Markets", New York Fed Staff Report 125
+#   (https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf): Gewinnziele liegen gehäuft auf runden
+#   Kursen, Stops gehäuft knapp dahinter. Darum drehen Kurse oft an einer Marke und laufen nach dem Bruch schneller. Das
+#   ist der beste Grund für Ausbruch und Fehlausbruch. Gezeigt für Devisen Ende der 1990er Jahre, ohne Handelsgewinn nach
+#   Kosten.
+# - Kaminski und Lo, "When Do Stop-Loss Rules Stop Losses?", 2014 (https://dspace.mit.edu/handle/1721.1/114876): Bei
+#   Kursen ohne Gedächtnis kosten Stops Rendite, sie helfen nur, wenn Kurse einem Trend folgen.
+# - Für "mehrere Zeitebenen müssen zustimmen" und für Rücklauf gegen Ausbruch wurde keine begutachtete Arbeit mit
+#   Handelsgewinn nach Kosten gefunden. Ein Durchfallen ist das Wahrscheinlichste.
+#
+# Prüfung des Programms vor dem Siegel (nichts davon ist ein Ergebnis): steht unten unter "vor_dem_siegel".
+
+format: 1
+zeitebenen:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    aeltere_jahre: Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.
+    eine_stufe: Es gibt keine Auswahl-Stufe. Alle zwölf Fassungen und vier Kontrollen stehen hier fest und werden einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py (Spread-Profil von Capital.com).
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab:
+      GRXEUR: "2023-12-04"       # DAX-Datei davor fehlerhaft (Befund vom 04.11.2026)
+    pause_min: 60                # kein Einstieg in der Stunde 17 bis 18 Uhr New York (Tageswechsel)
+
+  trend:
+    regel: Wird nicht benutzt. Der Wert steht nur, weil der Markt ihn braucht.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr.
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht über 17:00 New York
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      fx: {long: 0.02, short: 0.02}
+    kerze: >-
+      Berührt eine Fünf-Minuten-Kerze Stop und Ziel, zählt der Stop. Springt die Eröffnung über den Stop, zählt die
+      Eröffnung. Beim Sichern gilt eine Kerze, die Teilziel und Stop berührt, als Stop. Beim Abwarten kann der Kurs erst
+      ab der Kerze nach dem Berühren des Stops auf den Einstieg zurückkommen.
+    ergebnis: >-
+      R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand. Auch beim Abwarten ist R der
+      einfache Stop-Abstand, dort kostet der Notstop also etwa 3 R. So haben alle Ausstiege dieselbe Stückzahl.
+    eine_position: Je Markt und Fassung höchstens ein Trade gleichzeitig. Ein Signal, während ein Trade läuft, verfällt.
+
+  regel_text:
+    grosse_ebene: >-
+      4-Std.-Kerzen ab 18, 22, 2, 6, 10 und 14 Uhr New York (die Stunde 17 bis 18 Uhr zählt zur Kerze ab 14 Uhr), voll mit
+      mindestens min_kerzen Fünf-Minuten-Kerzen, nur volle zählen. Aufwärts heißt: Schluss über der EMA linie_4h und
+      diese EMA höher als vor zurueck Kerzen. ATR atr_n nach Wilder. Altes Hoch und altes Tief sind die letzten festen
+      Wendepunkte eines Zickzacks (Umkehr um zickzack_atr ATR, fest mit dem Schluss der Kerze, in der das passiert). Er
+      rechnet wie in suche/chart_muster.py mit einer Berichtigung: Ein neues Bein beginnt erst in einer Kerze nach dem
+      Extrem, eine einzelne breite Kerze liefert also nie Tief und Hoch zugleich. Es zählt immer der Stand der letzten
+      fertigen 4-Std.-Kerze.
+    kleine_ebenen: >-
+      30- und 15-Minuten-Kerzen zur vollen Uhrzeit. Aufwärts heißt: Schluss über der EMA linie_klein und diese höher als
+      vor zurueck Kerzen, je Stand der letzten fertigen Kerze. Beide Ebenen müssen in Richtung des Trades zeigen.
+    ausloeser: Eine grüne Fünf-Minuten-Kerze, deren Schluss über dem höchsten Hoch der ausloeser_kerzen Kerzen davor liegt.
+    ausbruch: >-
+      4 Std. aufwärts. Eine grüne Fünf-Minuten-Kerze schließt über dem alten Hoch, höchstens nah_atr ATR darüber, und die
+      kleinen Ebenen zeigen aufwärts. Schließt der Kurs vorher weiter weg, ist dieses Hoch erledigt (nicht nachlaufen). Je
+      Hoch ein Signal. Stop stop_atr ATR unter dem alten Hoch.
+    ruecklauf: >-
+      4 Std. aufwärts, und der Kurs hat mindestens weg_atr ATR über dem alten Hoch geschlossen. Danach kommt er innerhalb
+      von ruecklauf_frist_min Minuten an die Linie zurück (Tief höchstens beruehr_atr ATR darüber), ohne mehr als unter_atr
+      ATR darunter zu schließen. Gekauft wird beim Auslöser mit Zustimmung der kleinen Ebenen, wenn der Schluss zwischen der
+      Linie und nah_atr ATR darüber liegt. Je Hoch ein Signal, ein neuer Bruch ersetzt den alten. Stop stop_atr ATR unter
+      der Linie.
+    mitte: >-
+      4 Std. aufwärts, das alte Hoch ist jünger als das alte Tief (der Kurs kommt also von oben zurück). Der Schluss liegt
+      zwischen mitte_von und mitte_bis der Spanne vom alten Tief zum alten Hoch. Gekauft wird beim Auslöser mit Zustimmung
+      der kleinen Ebenen. Je Paar aus Tief und Hoch ein Signal. Stop puffer_atr ATR unter dem alten Tief, Ziel ist das alte
+      Hoch. Kein Trade, wenn das Ziel näher als ziel_min_R mal das Risiko liegt.
+    fehlausbruch: >-
+      4 Std. aufwärts, der Kurs fällt unter das alte Tief, höchstens tiefer_atr ATR tief, und schließt innerhalb von
+      fehl_frist_min Minuten wieder darüber. Mit den kleinen Ebenen müssen auch eine 15- und eine 30-Minuten-Kerze, die
+      nach dem Bruch begonnen haben, darüber schließen (die EMA-Richtung der kleinen Ebenen wird hier nicht verlangt,
+      nach einem Rutsch zeigt sie fast immer abwärts). Je Tief ein Signal. Stop puffer_atr ATR unter dem tiefsten Kurs.
+    alle: >-
+      Der Stop liegt mindestens stop_min_atr und höchstens stop_max_atr ATR vom Einstieg, sonst wird er erweitert oder es
+      gibt keinen Trade. Ziel ist ziel_R mal das Risiko, bei "mitte" das alte Hoch. Verkäufe sind das genaue Spiegelbild.
+    einstieg: >-
+      Zum Markt zur Eröffnung der nächsten Fünf-Minuten-Kerze, die nicht in der Stunde 17 bis 18 Uhr New York, nicht von
+      20:55 bis 23:05 UTC und nicht 15 Minuten vor bis nach Fed, CPI und NFP liegt (gold/v2/termine.yaml), höchstens
+      frist_min danach.
+    fest: Ziel, Stop oder zum Markt nach halte_tage Handelstagen zur Uhrzeit des Einstiegs.
+    sichern: >-
+      Auf halbem Weg zum Ziel wird die Hälfte verkauft, der Stop des Rests liegt ab dann auf dem Einstiegskurs. Sonst wie
+      fest.
+    abwarten: >-
+      Am Stop wird nicht verkauft. Ist der Kurs einmal dort gewesen, wird beim Einstiegskurs verkauft, sobald er wieder
+      erreicht ist. Notstop beim notstop_R-fachen Stop-Abstand, spätestens nach halte_tage_abwarten Handelstagen ist Schluss.
+
+  gemeinsam:
+    min_kerzen: 24
+    atr_n: 14
+    zickzack_atr: 2.0
+    linie_4h: 50
+    linie_klein: 20
+    zurueck: 5
+    ausloeser_kerzen: 6
+    nah_atr: 0.5
+    weg_atr: 0.25
+    beruehr_atr: 0.1
+    unter_atr: 0.5
+    ruecklauf_frist_min: 10080
+    mitte_von: 0.35
+    mitte_bis: 0.65
+    puffer_atr: 0.25
+    tiefer_atr: 1.0
+    fehl_frist_min: 1440
+    stop_atr: 1.5
+    stop_min_atr: 1.5
+    stop_max_atr: 6.0
+    ziel_R: 2.0
+    ziel_min_R: 0.5
+    notstop_R: 3.0
+    halte_tage: 5
+    halte_tage_abwarten: 20
+    sperre_utc: [1255, 1385]
+    termin_sperre_min: 15
+    frist_min: 240
+    versatz_min: 0
+
+  streuung_R: {ausbruch: 1.39, ruecklauf: 1.34, mitte: 0.88, fehlausbruch: 1.40}   # Streuung eines Trades (fest) auf dem erfundenen Markt, nur für die Kosten-Zahl vor dem Siegel
+
+  regeln:
+    ausbruch_fest:          {einstieg: ausbruch, ausstieg: fest, mit_klein: true}
+    ausbruch_sichern:       {einstieg: ausbruch, ausstieg: sichern, mit_klein: true}
+    ausbruch_abwarten:      {einstieg: ausbruch, ausstieg: abwarten, mit_klein: true}
+    ruecklauf_fest:         {einstieg: ruecklauf, ausstieg: fest, mit_klein: true}
+    ruecklauf_sichern:      {einstieg: ruecklauf, ausstieg: sichern, mit_klein: true}
+    ruecklauf_abwarten:     {einstieg: ruecklauf, ausstieg: abwarten, mit_klein: true}
+    mitte_fest:             {einstieg: mitte, ausstieg: fest, mit_klein: true}
+    mitte_sichern:          {einstieg: mitte, ausstieg: sichern, mit_klein: true}
+    mitte_abwarten:         {einstieg: mitte, ausstieg: abwarten, mit_klein: true}
+    fehlausbruch_fest:      {einstieg: fehlausbruch, ausstieg: fest, mit_klein: true}
+    fehlausbruch_sichern:   {einstieg: fehlausbruch, ausstieg: sichern, mit_klein: true}
+    fehlausbruch_abwarten:  {einstieg: fehlausbruch, ausstieg: abwarten, mit_klein: true}
+    ohne_ausbruch:          {einstieg: ausbruch, ausstieg: fest, mit_klein: false, kontrolle: true}
+    ohne_ruecklauf:         {einstieg: ruecklauf, ausstieg: fest, mit_klein: false, kontrolle: true}
+    ohne_mitte:             {einstieg: mitte, ausstieg: fest, mit_klein: false, kontrolle: true}
+    ohne_fehlausbruch:      {einstieg: fehlausbruch, ausstieg: fest, mit_klein: false, kontrolle: true}
+
+  varianten:                     # genau diese 12 Fassungen und 4 Kontrollen, jede auf allen neun Märkten zusammen
+    ausbruch_fest:          {regel: ausbruch_fest, maerkte: &neun [SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, XAUUSD, EURUSD, GBPUSD, USDJPY]}
+    ausbruch_sichern:       {regel: ausbruch_sichern, maerkte: *neun}
+    ausbruch_abwarten:      {regel: ausbruch_abwarten, maerkte: *neun}
+    ruecklauf_fest:         {regel: ruecklauf_fest, maerkte: *neun}
+    ruecklauf_sichern:      {regel: ruecklauf_sichern, maerkte: *neun}
+    ruecklauf_abwarten:     {regel: ruecklauf_abwarten, maerkte: *neun}
+    mitte_fest:             {regel: mitte_fest, maerkte: *neun}
+    mitte_sichern:          {regel: mitte_sichern, maerkte: *neun}
+    mitte_abwarten:         {regel: mitte_abwarten, maerkte: *neun}
+    fehlausbruch_fest:      {regel: fehlausbruch_fest, maerkte: *neun}
+    fehlausbruch_sichern:   {regel: fehlausbruch_sichern, maerkte: *neun}
+    fehlausbruch_abwarten:  {regel: fehlausbruch_abwarten, maerkte: *neun}
+    ohne_ausbruch:          {regel: ohne_ausbruch, maerkte: *neun}
+    ohne_ruecklauf:         {regel: ohne_ruecklauf, maerkte: *neun}
+    ohne_mitte:             {regel: ohne_mitte, maerkte: *neun}
+    ohne_fehlausbruch:      {regel: ohne_fehlausbruch, maerkte: *neun}
+
+  vergleiche:                    # Antworten auf Kirons Fragen. Auskunft, sie lassen nichts bestehen
+    paare:
+      zeitebenen_ausbruch:     [ausbruch_fest, ohne_ausbruch]
+      zeitebenen_ruecklauf:    [ruecklauf_fest, ohne_ruecklauf]
+      zeitebenen_mitte:        [mitte_fest, ohne_mitte]
+      zeitebenen_fehlausbruch: [fehlausbruch_fest, ohne_fehlausbruch]
+      sichern_ausbruch:        [ausbruch_sichern, ausbruch_fest]
+      sichern_ruecklauf:       [ruecklauf_sichern, ruecklauf_fest]
+      sichern_mitte:           [mitte_sichern, mitte_fest]
+      sichern_fehlausbruch:    [fehlausbruch_sichern, fehlausbruch_fest]
+      abwarten_ausbruch:       [ausbruch_abwarten, ausbruch_fest]
+      abwarten_ruecklauf:      [ruecklauf_abwarten, ruecklauf_fest]
+      abwarten_mitte:          [mitte_abwarten, mitte_fest]
+      abwarten_fehlausbruch:   [fehlausbruch_abwarten, fehlausbruch_fest]
+    min_z: 2.87                  # 12 Vergleiche, zweiseitig 5 % geteilt durch 12
+    grenze: >-
+      z rechnet beide Gruppen als unabhängig. Viele Trades sind in beiden dieselben, darum ist z eher zu klein als zu groß.
+      Unter 2,87 heißt "kein belegter Unterschied", nicht "gleich gut".
+
+  startzeiten:                   # Lehre 70, reine Auskunft nach der Rechnung, keine Hürde
+    versatz_min: [60, 120, 180]
+    regel: Alle Fassungen noch einmal mit 4-Std.-Kerzen, die 1, 2 oder 3 Stunden später beginnen, ohne Zufallsvergleich.
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Fassung wandert als Block um k gültige Handelstage nach vorn, je Markt.
+    schwankung: Stop-Abstand, Ziel-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 der Handelstage am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    ausstieg: Der Zwilling benutzt denselben Ausstieg (fest, sichern oder abwarten) wie der echte Trade.
+    verschiebungen: 1 bis N minus 61, N ist die kleinste Zahl gültiger Handelstage im Fenster über die Märkte der Fassung.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Ob die Zeitpunkte mehr bringen als dieselben Trades (Uhrzeit, Richtung, Haltedauer, Stop, Ziel, Ausstieg) an
+      beliebigen anderen Handelstagen. Ein Vorteil allein aus der Richtung zählt darum nicht.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die große Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 12              # alle 12 Fassungen, ohne die 4 Kontrollen (sie können nicht bestehen)
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber Holm oder z verfehlt. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Kein anderes Fenster, keine andere Linie, kein anderer Stop, kein anderes Ziel, keine andere Haltedauer, kein Markt
+      weniger, keine Auswahl einzelner Märkte und keine zweite Fassung nach dem Ergebnis. Eine neue Idee bekommt eine neue
+      Datei mit eigenem Siegel.
+
+  folge:
+    bestanden: >-
+      Nur eine Karte an Kiron für einen Demo-Bot mit dieser einen Fassung, Urteil nach suche/VORAB_wechsel.yaml und
+      Aufstieg nach suche/VORAB_aufstieg_alle.yaml. Live nur nach Kirons Wahl und über einen PR. Kein echtes Geld.
+    kandidat: höchstens ein Vorwärtszählen ab 2027 mit eigener versiegelter Datei, wenn Kiron es will. Kein Bot.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+
+  melden:
+    je_fassung: >-
+      Trades, Gewinnfaktor, Summe in R, Trefferquote, robust, Hälften, 2026, Kauf und Verkauf getrennt, je Markt, ohne die
+      5 besten Trades, Zufallsvergleich, Auskunft vor dem Fenster, größter Verlust, tiefstes Tal, Haltedauer.
+    vergleiche: alle zwölf, auch wenn keiner belegt ist
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro (1.000 € Konto, 10 € je R).
+
+  vor_dem_siegel:
+    nur_gezaehlt: >-
+      Mit echten Kursen wurden vor dem Siegel nur Signale und Kosten gezählt, nie ein Ausstieg oder ein Ergebnis (erst bis
+      Ende 2023, dann für die Kosten-Zahl auch im Hauptfenster). Im Hauptfenster gibt es auf neun Märkten zusammen etwa 490
+      Ausbrüche, 215 Rückläufe, 260 Käufe in der Mitte und 130 Fehlausbrüche im Jahr.
+    kosten_zahl: >-
+      Kosten je Trade in R durch die Streuung eines Trades mal Wurzel der Trades im Jahr (suche/beweiskraft.py kosten_zahl,
+      Sieb VK-37, Grenze 1). Der erste Entwurf hatte 20 Märkte und einen Stop von einer ATR, Silber und mehrere
+      Devisenpaare kosteten dort 0,12 bis 0,30 R je Trade. Darum stehen hier die neun Märkte der Swing-Runde
+      (suche/VORAB_swing_runde.yaml) und 1,5 ATR Stop. Damit kostet ein Trade 0,03 bis 0,04 R, und die Zahl liegt bei 0,70
+      (Ausbruch), 0,57 (Mitte), 0,42 (Rücklauf) und 0,35 (Fehlausbruch), ohne die kleinen Ebenen höchstens 0,73. Keine
+      Fassung fällt durch das Sieb, alle zwölf zählen bei Holm. Die Regel, erst zu versiegeln und dann zu zählen, kam am
+      22.12.2026 mit PR 132 dazu, als hier schon gezählt war. Ein Ergebnis hatte dabei niemand gesehen.
+    sichtpruefung: >-
+      Je Kaufmethode wurde ein Einstieg im US100 von 2021 im Chart angesehen, nur bis zur Kerze des Einstiegs. Dabei fiel
+      auf, dass der Zickzack der Chart-Muster-Runde (21.12.2026) in einer breiten Kerze Tief und Hoch zugleich setzte. Auf
+      4-Std.-Kerzen betraf das 12 bis 22 % der Wendepunkte (US100, Gold, EUR/USD, USD/JPY bis Ende 2023). Hier ist das
+      berichtigt und geprüft (tests/test_zeitebenen.py). Ob es das Ergebnis der Muster-Runde ändert, klärt eine eigene
+      versiegelte Nachprüfung.
+    probelaeufe: >-
+      12 Läufe auf erfundenen Märkten ohne Vorteil (jede Fünf-Minuten-Kerze bekommt ein zufälliges Vorzeichen), je zwölf
+      Fassungen, zusammen 144. z im Mittel -0,04 mit Streuung 0,93, also keine Verzerrung. 4 von 144 schlugen 95 % der
+      Verschiebungen (zu erwarten etwa 7). Kein Kandidat, keiner bestanden, Gewinnfaktor ohne Vorteil zwischen 0,69 und
+      1,05 (Mitte 0,85, die Kosten drücken ihn unter 1). Bei den Vergleichen lag kein z über 2,13.

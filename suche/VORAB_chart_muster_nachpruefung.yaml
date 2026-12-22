@@ -1,0 +1,37 @@
+# Nachprüfung der Chart-Muster-Runde vom 21.12.2026 mit berichtigten Wendepunkten. Festgelegt am 22.12.2026, BEVOR ein
+# Muster mit der Berichtigung gerechnet wurde (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md).
+# Code: suche/chart_muster_nachpruefung.py.
+#
+# Anlass: Beim Bau der Zeitebenen-Runde (suche/VORAB_zeitebenen.yaml) fiel auf, dass chart_muster.zickzack in einer
+# einzigen breiten Kerze Tief und Hoch zugleich als Wendepunkt setzen kann. Das neue Bein begann "am tiefsten Tief seit dem
+# Hoch" und zählte die Kerze des Hochs mit. Niemand weiß, was in dieser Kerze zuerst kam, und ein Mensch sähe dort keine zwei
+# Punkte. Gezählt bis Ende 2023 (US100, Gold, EUR/USD, USD/JPY) betrifft das 12 bis 22 % der Wendepunkte auf
+# 4-Std.-Kerzen und 2 bis 23 % auf Tageskerzen. Alle acht Muster bauen auf diesen Punkten auf.
+#
+# Das ist die Berichtigung eines Fehlers, keine neue Idee und keine Nachbesserung, um ein Muster zu retten. Das alte
+# Urteil (0 von 11) bleibt im Protokoll stehen. Diese Datei beantwortet nur: Ändert der Fehler etwas daran?
+
+format: 1
+chart_muster_nachpruefung:
+  grundlage: >-
+    Alles wie in der versiegelten Datei suche/VORAB_chart_muster.yaml (Fenster, Märkte, Kosten, Muster, Einstieg, Stop,
+    Ziel, Zwilling, Hürden). Das Programm liest sie und prüft ihre Prüfsumme.
+  berichtigung: >-
+    Einziger Unterschied: Die Wendepunkte kommen aus suche/zeitebenen.py zickzack. Ein neues Bein beginnt erst in einer
+    Kerze NACH dem Extrem, eine Kerze liefert also höchstens einen Wendepunkt. Umkehr weiter 2 ATR.
+  varianten: [doppel_4h, doppel_tag, kopf_schulter_4h, dreieck_4h, dreieck_tag, fahne_4h, kerze_4h, kerze_tag]
+  bild_modelle: >-
+    Die drei Bild-Modelle der Runde benutzen keine Wendepunkte. Für sie ändert sich nichts, sie werden nicht neu gerechnet.
+  holm_anzahl: 19                # die 11 Fassungen vom 21.12.2026 und die 8 hier, damit der zweite Blick mitzählt
+  kosten_zahl: >-
+    Nicht als Sieb benutzt, weil dieselben Fassungen schon gerechnet sind und nur ein Fehler berichtigt wird.
+  folge:
+    bestanden: Nur eine Karte an Kiron mit dem Hinweis, dass es der zweite Blick auf dieselben Jahre war. Live nur nach Kirons Wahl und per PR.
+    kandidat: Wie in VORAB_chart_muster.yaml höchstens ein Vorwärtszählen mit eigener Datei, wenn Kiron es will. Kein Bot.
+    durchgefallen: Das Urteil der Runde bleibt, der Archiv-Eintrag bekommt den Hinweis auf die Nachprüfung.
+  keine_nachbesserung: Kein dritter Lauf mit anderen Wendepunkten, anderen Zahlen oder weniger Märkten.
+  melden: Alle acht mit altem und neuem Gewinnfaktor nebeneinander, auch wenn sich nichts ändert.
+  vor_dem_siegel: >-
+    8 Läufe auf erfundenen Märkten ohne Vorteil, zusammen 64 Fassungen. z im Mittel -0,10 mit Streuung 1,02, 1 von
+    64 schlugen 95 % der Verschiebungen (zu erwarten etwa 3), 0 Kandidaten, 0 bestanden,
+    Gewinnfaktor zwischen 0,61 und 1,12. Mit echten Kursen wurde vor dem Siegel kein Muster neu gerechnet.

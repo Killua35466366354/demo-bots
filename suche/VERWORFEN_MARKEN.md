@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 300 Einträgen in `suche/VERWORFEN.md` lassen sich 108 mit Trades und Gewinnfaktor einordnen. 73 davon sind klar
-schlecht, 30 hatten zu wenig Daten für ein sicheres Nein.
+Von 308 Einträgen in `suche/VERWORFEN.md` lassen sich 113 mit Trades und Gewinnfaktor einordnen. 77 davon sind klar
+schlecht, 31 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 30 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(43), Tests in Prozent (15) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
+(46), Tests in Prozent (15) und Einträge ohne beide Zahlen (134) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -35,6 +35,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Dark-Pool-Käufe (DIX) | 133 | 1,29 |
 | Coinbase-Aufschlag über 1,5 Streuungen kaufen | 217 | 1,28 |
 | Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
+| Acht Chart-Muster mit berichtigten Wendepunkten | 195 | 1,26 |
 | Schwung nach der Fed | 89 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
 | Schwung nach der Fed, mit richtiger Uhr nachgerechnet | 105 | 1,20 |
@@ -87,6 +88,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Supertrend 4 Std. | 379 | 0,91 |
 | Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
+| Mehrere Zeitebenen, Ausbruch über das alte Hoch | 1.245 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
@@ -98,6 +100,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 3 Kerzen | 16.286 | 0,86 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 3 Kerzen | 4.477 | 0,86 |
 | Bild-Modell, kleines neuronales Netz (nach Jiang, Kelly und Xiu 2023) | 2.325 | 0,86 |
+| Mehrere Zeitebenen, Kauf in der Mitte der Spanne | 637 | 0,86 |
 | Tagestrend, 3 Stufen, Ziel 0,2 ATR | 5.996 | 0,85 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen | 4.576 | 0,85 |
 | Verfalls-Abrechnung in Tokio und Frankfurt | 136 | 0,84 |
@@ -106,6 +109,8 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Spiegel: Vorhersage-Modell, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 3.575 | 0,84 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 3 Kerzen nur mit dem Tagestrend | 7.600 | 0,84 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 3 Kerzen nur mit dem Tagestrend | 2.068 | 0,84 |
+| Mehrere Zeitebenen, Rücklauf an das gebrochene Hoch | 566 | 0,84 |
+| Mehrere Zeitebenen, Fehlausbruch unter das alte Tief | 343 | 0,84 |
 | Vormittag sagt Nachmittag in Tokio | 461 | 0,83 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen nur mit dem Tagestrend | 2.083 | 0,83 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, Stunde, raus nach 2 Kerzen | 16.815 | 0,82 |

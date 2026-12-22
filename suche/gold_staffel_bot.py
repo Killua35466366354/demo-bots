@@ -189,7 +189,7 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], quelle=quelle, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            belegt_pruefung.merken(tr, quelle, kurs)
+            # nichts merken: Die Position liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=tr["dealId"], quelle=quelle, grund=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, tr.get("dist"))

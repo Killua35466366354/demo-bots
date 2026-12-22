@@ -549,6 +549,23 @@ def test_schluss_ohne_beleg_wird_nicht_gebucht_und_der_naechste_lauf_schliesst_w
     assert len(fertig) == 1 and fertig[0]["grund"] == "zeit" and st["trade"] is None and abs(fertig[0]["r"]) < 10
 
 
+def test_nach_einer_ablehnung_merkt_sich_der_bot_nichts(w):
+    """Die Position liegt dann sicher noch offen. Schließt Kiron sie von Hand, zählt das nicht als Schluss des Bots."""
+    z = _zeit_trade(w)
+    tx = pd.Timestamp(z.zeit_aus)
+    st0, pos = _offener(w, z)
+    k = Konto(w.std, bid=kurs_um(w, tx))
+    k.pos["D0"] = pos
+    k.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "RISK_CHECK"}
+    st, log, fertig, _ = ab.run(k, st0, utc(tx + MIN))
+    assert not fertig and log[-1]["event"] == "schließen abgelehnt" and "schliessen_versucht" not in st["trade"]
+    k.pos.pop("D0")
+    k.acts["D0"] = [{"dateUTC": (tx + 5 * MIN).strftime("%Y-%m-%dT%H:%M:%S.000"), "source": "USER", "type": "POSITION",
+                     "status": "ACCEPTED", "details": {"level": k.bid, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    st, log, fertig, _ = ab.run(k, st, utc(tx + 16 * MIN))
+    assert fertig[0]["grund"] == "beim Broker (USER)"
+
+
 def test_position_weg_aber_kurs_unglaubwuerdig_liest_den_schluss_aus_der_kontoaktivitaet(w):
     z = _zeit_trade(w)
     tx = pd.Timestamp(z.zeit_aus)

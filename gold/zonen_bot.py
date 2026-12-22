@@ -297,6 +297,7 @@ class Lauf:
         tr["ziel_broker"] = body.get("profitLevel")
         tr.pop("schliessen_versucht", None)                 # der Trade läuft weiter, ein alter Versuch zählt nicht mehr
         tr.pop("schliessen_kurs", None)
+        tr.pop("ziel_faellig", None)
         self.ev("geändert", dealId=tr["dealId"], **body, warum=warum)
         return True
 
@@ -313,7 +314,10 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], warum=warum, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            belegt_pruefung.merken(tr, warum, kurs)
+            # Keinen Grund merken: Die Position liegt sicher noch offen, ein Schluss danach kann auch von Hand sein. Nur
+            # dass das Ziel schon da war, bleibt stehen, damit der nächste Lauf auch unter dem Ziel wieder schließt
+            if warum == "ziel":
+                tr["ziel_faellig"] = True
             self.ev("schließen abgelehnt", dealId=tr["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, float(tr["r_usd"]))
@@ -450,9 +454,9 @@ class Lauf:
 
     def schluss_beim_broker(self, tr: dict) -> tuple[float | None, str]:
         """Schlusskurs und Quelle (SL, TP, ...) aus der Kontoaktivität zu dieser Position. Der Broker gibt je Abruf
-        höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist. Es zählt nur ein
-        eindeutiger Schluss (Stop, Ziel, Zwangsschluss oder POSITION_CLOSED), nie eine Änderung von Stop oder Ziel.
-        (None, ""), wenn dort kein Schluss steht oder die Aktivität nicht lesbar ist."""
+        höchstens einen Tag her, darum die letzten 23 Std. 59 Min., auch wenn der Trade älter ist. Welche Zeile
+        zählt, sagt suche/schluss.py (schluss_zeile), nie eine Änderung von Stop oder Ziel. (None, ""), wenn dort kein
+        Schluss steht oder die Aktivität nicht lesbar ist."""
         von = max(pd.Timestamp(tr["opened_utc"]) - pd.Timedelta(minutes=10),
                   self.now - pd.Timedelta(hours=23, minutes=59))
         try:
@@ -464,10 +468,8 @@ class Lauf:
                  "level": _num((a.get("details") or {}).get("level")),
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts or [] if a.get("type", "POSITION") == "POSITION" and a.get("status", "ACCEPTED") == "ACCEPTED"]
-        zu = sorted((r for r in rows if r["level"] is not None
-                     and (r["source"] in ("SL", "TP", "CLOSE_OUT") or "POSITION_CLOSED" in r["actions"])),
-                    key=lambda r: r["dateUTC"])
-        return (zu[-1]["level"], str(zu[-1]["source"] or "")) if zu else (None, "")
+        zu = belegt_pruefung.schluss_zeile(rows, tr["opened_utc"], tr["entry"])
+        return (zu["level"], str(zu["source"] or "")) if zu else (None, "")
 
     @staticmethod
     def passt(o: dict, p: dict) -> bool:
@@ -573,8 +575,9 @@ class Lauf:
         if not q.tradeable:
             return
         if tr.get("ziel_broker") is None or abs(tr["ziel_broker"] - tr["ziel"]) > 0.011:
-            # Kurs schon am Ziel oder dahinter, oder er war es, und der letzte Schluss ist nicht belegt
-            if d * (self.kurs_raus(d) - tr["ziel"]) >= 0 or tr.get("schliessen_versucht") == "ziel":
+            # Kurs schon am Ziel oder dahinter, oder er war es, und der letzte Schluss ist abgelehnt oder nicht belegt
+            if (d * (self.kurs_raus(d) - tr["ziel"]) >= 0 or tr.get("ziel_faellig")
+                    or tr.get("schliessen_versucht") == "ziel"):
                 self.schliesse(tr, "ziel")
                 return
             self.aendere(tr, tr["stop"], tr["ziel"], "ziel aus dem Füllkurs")

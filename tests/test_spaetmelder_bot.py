@@ -470,6 +470,19 @@ def test_ausstieg_am_60_handelstag_und_buchung_in_r():
     assert w.st["paare"] == [] and w.st["trades"] == 1 and w.st["summe_r"] == t["r"]
 
 
+def test_nach_einer_ablehnung_merkt_sich_der_bot_nichts_und_schliesst_im_naechsten_lauf():
+    w = Welt()
+    w.bis_paar()
+    echt = w.konto.close_position
+    w.konto.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "RISK_CHECK"}
+    lauf = w.lauf(ny("2027-03-05", "15:41"))
+    p, = w.st["paare"]
+    assert not lauf.fertige and "schliessen_versucht" not in p["aktie"] and "schliessen_versucht" not in p["us500"]
+    w.konto.close_position = echt
+    (t,) = w.lauf(ny("2027-03-05", "15:56")).fertige
+    assert t["aktie_grund"] == t["us500_grund"] == "zeit" and not w.konto.pos
+
+
 def test_ausstieg_vor_15_40_nicht_und_am_kurzen_tag_ab_12_40():
     w = Welt()
     w.bis_paar()

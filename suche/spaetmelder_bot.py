@@ -826,7 +826,7 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", id=p["id"], teil=bein, grund=grund, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            b["schliessen_versucht"] = grund
+            # nichts merken: Der Teil liegt sicher noch offen, danach kann ihn auch der Broker oder eine Hand schließen
             self.ev("schließen abgelehnt", id=p["id"], teil=bein, grund=grund, antwort=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, b["dealId"], kurs, SCHLUSS_ABSTAND * kurs)
@@ -856,12 +856,10 @@ class Lauf:
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts or []
                 if a.get("type", "POSITION") == "POSITION" and a.get("status", "ACCEPTED") == "ACCEPTED"]
-        zu = sorted((r for r in rows if r["level"] is not None
-                     and (r["source"] in ("SL", "TP", "CLOSE_OUT", "DEALER") or "POSITION_CLOSED" in r["actions"])),
-                    key=lambda r: r["dateUTC"])
-        if not zu:
+        zu = belegt_pruefung.schluss_zeile(rows, b["opened_utc"], b["entry"], ("SL", "TP", "CLOSE_OUT", "DEALER"))
+        if zu is None:
             return None, "", self.now
-        return zu[-1]["level"], str(zu[-1]["source"] or ""), mb._zeit(zu[-1]["dateUTC"], self.now)
+        return zu["level"], str(zu["source"] or ""), mb._zeit(zu["dateUTC"], self.now)
 
     def bein_weg(self, p: dict, bein: str) -> None:
         """Ein Teil steht nicht mehr im Konto (Handelsstopp, Kapitalmaßnahme, Schluss durch den Broker)."""

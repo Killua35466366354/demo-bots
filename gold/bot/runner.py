@@ -190,7 +190,8 @@ def close_activity(raw: list[dict], opened_utc: str | None) -> dict | None:
     clear = [a for a in rows if "POSITION_CLOSED" in (a.get("actions") or []) or a.get("source") in ("SL", "TP", "CLOSE_OUT")]
     if clear:
         return clear[0]
-    user = [a for a in rows if a.get("source") == "USER"]
+    # nennt der Broker eine andere Aktion (eröffnet, Stop geändert), ist es kein Schluss
+    user = [a for a in rows if a.get("source") == "USER" and not a.get("actions")]
     opened = _utc(opened_utc) if opened_utc else None
     if opened is not None:
         later = [a for a in user if (_utc(a.get("dateUTC")) or _EPOCH) > opened + timedelta(seconds=5)]

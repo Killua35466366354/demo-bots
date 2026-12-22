@@ -15,6 +15,9 @@
 - **Zählung:** Eine Runde ist ein Trade. Sie nimmt Stücke auf, solange eines offen ist, jede Startzeit höchstens einmal.
   R der Runde ist die Summe der Stücke geteilt durch vier. `trades.jsonl` hat eine Zeile je Runde, `stuecke.jsonl` eine
   je Stück. Im Rückblick waren es 1,37 Runden je Woche, 40 Runden dauern also etwa 29 Wochen.
+- **Schlusskurs:** Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) sieht für jedes selbst geschlossene
+  Stück in der Kontoaktivität nach, sobald seine Runde fertig ist. Er berichtigt `stuecke.jsonl` und zählt die Runde in
+  `trades.jsonl` neu, ihr erstes Ergebnis bleibt als `r_confirm` stehen. Die Summe für die Pause im Zustand bleibt.
 - **Urteil:** nach 40 Runden, je Runde und je Stück (`suche/zwilling.py`). Um das Original zu ersetzen, braucht er mehr R
   als das Original im selben Zeitraum. Nie echtes Geld, nie in Kombi, Gruppe oder Bündeln.
 - **Lauf:** Er nimmt die Anmeldung des Originals mit (`gold/ausbruch4h_bot.py --zwilling-danach`), nachdem dessen Journal

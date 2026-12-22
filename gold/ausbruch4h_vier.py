@@ -301,7 +301,7 @@ class Stueck(ab.Lauf):
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], warum=warum, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            tr["schliessen_versucht"] = warum
+            # nichts merken: Das Stück liegt sicher noch offen, ein Schluss danach kann auch von Hand sein
             self.ev("schließen abgelehnt", dealId=tr["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], self.kurs_raus(tr["richtung"]),

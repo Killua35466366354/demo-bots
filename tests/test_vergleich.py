@@ -305,9 +305,18 @@ def test_vergleich_gibt_den_vortag_bots_die_huerde_1_3(monkeypatch):
         gesehen.append(k)
         return echt(trades, k, *a, **kw)
     monkeypatch.setattr(vg, "pruefe", merke)
+    # Eigene Zuordnung mit einem Kern-Bot und einer erfundenen Kontonummer: Löst die Prüfung alle Bots ab, stünde im echten
+    # journal/konten.json keiner mehr, und dieser Test hielte vor dem Vergleich den ganzen Schritt an.
+    kern_bot = ALLE["kern"][2]
+    lesen = vg.wb._read
+
+    def konten(pfad, sonst):
+        k = lesen(pfad, sonst)
+        return {**k, "zuordnung": {kern_bot: "111122223333"}} if pfad.name == "konten.json" else k
+    monkeypatch.setattr(vg.wb, "_read", konten)
     monkeypatch.setattr(vg, "kern_bots", lambda rg_alle, rg_vortag: {"x"} if rg_vortag else set(rg_alle["kern"]))
     vg.vergleich(datetime(2026, 11, 21, 12, 0, tzinfo=timezone.utc))
-    assert ALLE["einzeln_kern"] not in gesehen                     # kein Bot aus der Rangliste heißt "x"
+    assert gesehen and ALLE["einzeln_kern"] not in gesehen         # kein Bot aus der Rangliste heißt "x"
     gesehen.clear()
     monkeypatch.setattr(vg, "regel_vortag", lambda: None)
     vg.vergleich(datetime(2026, 11, 21, 12, 0, tzinfo=timezone.utc))
@@ -376,6 +385,7 @@ def test_ein_bot_der_nur_durch_hand_ausstiege_besteht_ist_nicht_reif(tmp_path):
 def test_pine_k5_steigt_nur_allein_auf_und_zaehlt_nie_in_gruppe_oder_kombi(monkeypatch):
     monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
     monkeypatch.setattr(vg, "regel_glueck", lambda: None)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: None)
     v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
     assert v["regel_aufstieg_hand"] == "festgelegt" and "VORAB_aufstieg_regel" in v["hinweis"]
     pk = next(b for b in v["wunsch"] if b["id"] == "pine-k5")
@@ -397,6 +407,7 @@ def test_pine_k5_steigt_nur_allein_auf_und_zaehlt_nie_in_gruppe_oder_kombi(monke
 def test_ohne_siegel_bleibt_der_aufstieg_wie_vorher(monkeypatch):
     monkeypatch.setattr(vg, "regel_hand", lambda: None)
     monkeypatch.setattr(vg, "regel_glueck", lambda: None)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: None)
     v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
     assert v["regel_aufstieg_hand"] == "Prüfsumme fehlt" and v["regel_glueck"] == "Prüfsumme fehlt"
     assert "streng" not in v["gruppe"] and "VORAB_aufstieg_regel" not in v["hinweis"]
@@ -424,8 +435,9 @@ def test_glueck_nimmt_bei_wenigen_werten_alle_bots():
 def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
     monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
     monkeypatch.setattr(vg, "regel_glueck", lambda: GLUECK)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: None)          # ohne ihr Siegel gilt weiter die Glücks-Zeile
     v = vg.vergleich(datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc))
-    assert v["regel_glueck"] == "festgelegt"
+    assert v["regel_glueck"] == "festgelegt" and v["regel_beweis"] == "Prüfsumme fehlt"
     for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
                                                                                           v["gruppe"]["aufstieg"]]:
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
@@ -436,3 +448,75 @@ def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
     assert gl["erwartet"] == round(gl["unterwegs"] * gl["chance"], 1)
     assert gl["text"].startswith("Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa ")
     assert f"Unterwegs sind {gl['unterwegs']} Bots" in gl["text"] and gl["text"] in vg.text(v)
+
+
+# ---- Beweis-Zeile (suche/VORAB_beweiszeile.yaml, Vorschlag VK-05) ----
+BEWEIS = yaml.safe_load(open("suche/VORAB_beweiszeile.yaml", encoding="utf-8"))["beweiszeile"]
+
+
+def test_beweiszeile_ist_versiegelt_und_rechnet_wie_die_gluecks_zeile():
+    assert vg.regel_beweis() == BEWEIS, "Prüfsumme von VORAB_beweiszeile.yaml fehlt im Protokoll oder ist veraltet"
+    assert all(BEWEIS[k] == GLUECK[k] for k in ("laeufe", "saat", "wenige_werte"))
+    w = [2.0, -1.0, -1.0] * 50
+    ein = vg.beweis(w, 1.3, BEWEIS, 150)
+    assert ein["chance"] == ein["chance_nachsehen"] == vg.glueck(w, 1.3, GLUECK)["chance"] and ein["erster_blick"] == 150
+    assert ein["vorteil"] == 0.14 and ein["trades_je_lauf"] == 150      # ein Zehntel der Streuung von 1,41 R
+
+
+def test_beweiszeile_zaehlt_jeden_blick_und_den_kleinen_vorteil():
+    w = [2.0, -1.0, -1.0] * 50
+    b = vg.beweis(w, 1.3, BEWEIS, 100)
+    assert b == vg.beweis(w, 1.3, BEWEIS, 100)
+    assert b["chance"] < b["chance_nachsehen"] < b["chance_klein"] and b["mal"] > 1
+    assert b["chance_nachsehen"] > vg.beweis(w, 1.3, BEWEIS, 140)["chance_nachsehen"]       # weniger Blicke, weniger Glück
+    assert vg.beweis(w, 1.4, BEWEIS, 100)["chance_nachsehen"] < b["chance_nachsehen"]
+    p = vg.beweis([2.0, -1.0] * 10, 1.3, BEWEIS, 100, pool=w)
+    assert p["werte"] == "alle Bots" and p["trades_je_lauf"] == 100 == p["erster_blick"]
+    assert vg.beweis([2.0] * 5, 1.3, BEWEIS, 100, pool=[]) is None
+
+
+def test_erster_blick_ist_tag_61_oder_der_hundertste_trade():
+    zeit = ALLE["zeit"]
+    ts = _t([1.0] * 200)                                               # ein Trade je Tag ab dem 01.01.2027, 15 Uhr
+    assert vg.erster_blick(ts, "r", "2027-01-01T09:00:00", zeit, 100) == 100
+    ts = [{**x, "closed_utc": (pd.Timestamp("2027-01-01") + pd.Timedelta(hours=6 * i)).isoformat()} for i, x in enumerate(ts)]
+    assert vg.erster_blick(ts, "r", "2027-01-01T09:00:00", zeit, 100) == 200
+    ts = ts + [{"r": 1.0, "closed_utc": "2027-03-02T23:59:00"}, {"r": 1.0, "closed_utc": "2027-03-03T00:00:00"},
+               {"r": None, "closed_utc": "2027-03-01T00:00:00"}]
+    assert vg.erster_blick(ts, "r", "2027-01-01T09:00:00", zeit, 100) == 201     # der 03.03. ist Tag 61
+    assert vg.pruefe(ts, ALLE["einzeln"], zeit=zeit, start="2027-01-01", tag=pd.Timestamp("2027-03-02"))["status"] == "sammelt"
+    assert vg.pruefe(ts, ALLE["einzeln"], zeit=zeit, start="2027-01-01", tag=pd.Timestamp("2027-03-03"))["status"] != "sammelt"
+    assert vg.erster_blick(ts, "r", None, zeit, 100) == 100
+
+
+def test_beweiszeile_ersetzt_die_gluecks_zeile_und_nimmt_die_huerde_die_gilt(monkeypatch):
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
+    v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
+    assert v["regel_beweis"] == "festgelegt"
+    for a in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg")] + [v["kombi"]["aufstieg"],
+                                                                                          v["gruppe"]["aufstieg"]]:
+        assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
+    g, gl = v["gruppe"], v["gruppe"]["aufstieg"]["glueck"]
+    soll = ALLE["gruppe"]["pf_nach_ausfall" if g["streng"]["draussen"] else "pf_mindestens"]
+    # bei einem einzigen Blick können beide Glücks-Zahlen an der Rundung des Gewinnfaktors um ein paar Läufe abweichen
+    assert gl["huerde"] == soll and 0 <= gl["chance"] <= gl["chance_nachsehen"] + 0.005 and gl["chance_klein"] <= 1
+    assert gl["chance_nachsehen"] <= gl["chance_klein"]
+    assert gl["trades_je_lauf"] == max(g["streng"]["ist"]["trades"], 100) and gl["erster_blick"] <= gl["trades_je_lauf"]
+    assert gl["erwartet"] == round(gl["unterwegs"] * gl["chance_nachsehen"], 1)
+    assert gl["text"].startswith("Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa ")
+    assert "Ein Bot mit kleinem Vorteil (" in gl["text"] and f"Unterwegs sind {gl['unterwegs']} Bots" in gl["text"]
+    assert gl["text"] in vg.text(v)
+    assert not any(k in b for b in v["rangliste"] + v["wunsch"] for k in ("gezaehlt", "huerde", "erster_blick"))
+
+
+def test_beweis_text_sagt_beide_gluecks_zahlen():
+    gl = {"chance": 0.167, "chance_nachsehen": 0.322, "chance_klein": 0.807, "vorteil": 0.15, "mal": 2.5,
+          "erster_blick": 100, "trades_je_lauf": 200, "unterwegs": 20, "erwartet": 6.4}
+    assert vg._beweis_text(gl) == (
+        "Ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten schafft diese Hürde in etwa 17 von 100 Fällen, wenn man "
+        "einmal nachsieht, und in etwa 32, wenn man so oft nachsieht wie hier. Ein Bot mit kleinem Vorteil (0,15 R je "
+        "Trade) schafft sie in etwa 81 von 100 Fällen, also 2,5-mal so oft. Unterwegs sind 20 Bots, ohne jeden Vorteil "
+        "bestünden davon im Mittel etwa 6,4.")
+    ein = vg._beweis_text({**gl, "erster_blick": 200, "mal": None}, "%")
+    assert "nachsieht" not in ein and "mal so oft" not in ein and "0,15 % je Trade" in ein

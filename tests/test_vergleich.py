@@ -2,6 +2,7 @@
 import json
 from datetime import datetime, timezone
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -432,7 +433,15 @@ def test_glueck_nimmt_bei_wenigen_werten_alle_bots():
     assert vg.glueck([2.0] * 5, 1.3, GLUECK, pool=[]) is None
 
 
+# Für Tests mit den echten Trade-Dateien: Fällt später ein Mitglied heraus, hätte die Gruppe am 20.01.2027 vielleicht keine
+# 100 Trades, und der Test würde im Betrieb rot, ohne dass etwas kaputt ist. Hier fällt darum nur pine-tp3 heraus (beendet,
+# Gewinnfaktor 0,52 nach 49 Trades).
+GRUPPE_FEST = {**ALLE, "gruppe": {**ALLE["gruppe"], "jedes_mitglied": {"ab_trades": 49, "pf_mindestens": 0.6}}}
+
+
 def test_glueck_steht_erst_ab_100_trades_und_61_tagen(monkeypatch):
+    monkeypatch.setattr(vg, "regel_alle", lambda: GRUPPE_FEST)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: None)
     monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
     monkeypatch.setattr(vg, "regel_glueck", lambda: GLUECK)
     monkeypatch.setattr(vg, "regel_beweis", lambda: None)          # ohne ihr Siegel gilt weiter die Glücks-Zeile
@@ -490,6 +499,8 @@ def test_erster_blick_ist_tag_61_oder_der_hundertste_trade():
 
 
 def test_beweiszeile_ersetzt_die_gluecks_zeile_und_nimmt_die_huerde_die_gilt(monkeypatch):
+    monkeypatch.setattr(vg, "regel_alle", lambda: GRUPPE_FEST)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: None)          # ohne Prüftage zählt jeder Trade als Blick
     monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
     monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
     v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))   # die Gruppe hat dann 100 Trades und 61 Tage
@@ -498,7 +509,8 @@ def test_beweiszeile_ersetzt_die_gluecks_zeile_und_nimmt_die_huerde_die_gilt(mon
                                                                                           v["gruppe"]["aufstieg"]]:
         assert ("glueck" in a) == (a["status"] in ("reif", "nicht_reif")), a
     g, gl = v["gruppe"], v["gruppe"]["aufstieg"]["glueck"]
-    soll = ALLE["gruppe"]["pf_nach_ausfall" if g["streng"]["draussen"] else "pf_mindestens"]
+    assert [d["id"] for d in g["streng"]["draussen"]] == ["pine-tp3"]
+    soll = ALLE["gruppe"]["pf_nach_ausfall"]
     # bei einem einzigen Blick können beide Glücks-Zahlen an der Rundung des Gewinnfaktors um ein paar Läufe abweichen
     assert gl["huerde"] == soll and 0 <= gl["chance"] <= gl["chance_nachsehen"] + 0.005 and gl["chance_klein"] <= 1
     assert gl["chance_nachsehen"] <= gl["chance_klein"]
@@ -520,3 +532,213 @@ def test_beweis_text_sagt_beide_gluecks_zahlen():
         "bestünden davon im Mittel etwa 6,4.")
     ein = vg._beweis_text({**gl, "erster_blick": 200, "mal": None}, "%")
     assert "nachsieht" not in ein and "mal so oft" not in ein and "0,15 % je Trade" in ein
+
+
+# ---- Feste Prüftage (suche/VORAB_prueftage.yaml, Kirons Wahl vom 22.12.2026 "Feste Tage, Gruppe bis 10.03.") ----
+TAGE = yaml.safe_load(open("suche/VORAB_prueftage.yaml", encoding="utf-8"))["prueftage"]
+AB = "2027-01-01"                                                     # Start der Beispiele, Tag 61 ist der 03.03.2027
+
+
+def _reihe(rs, je_tag=1, ab=AB, **mehr):
+    """Trades mit je_tag Schlüssen am Tag, gleichmäßig verteilt, der erste um 01:00 Uhr."""
+    t0 = pd.Timestamp(ab) + pd.Timedelta(hours=1)
+    return [{"r": r, "closed_utc": (t0 + pd.Timedelta(hours=24 / je_tag * i)).isoformat(timespec="seconds"), **mehr}
+            for i, r in enumerate(rs)]
+
+
+def _allein(trades, tag, ohne=None, rp=TAGE):
+    return vg.aufstieg_bot(trades, ohne, ALLE["einzeln"], None, "r", Z, AB, pd.Timestamp(tag), rp)
+
+
+def test_prueftage_sind_versiegelt_und_lassen_die_huerden_wie_sie_sind():
+    assert vg.regel_prueftage() == TAGE, "Prüfsumme von VORAB_prueftage.yaml fehlt im Protokoll oder ist veraltet"
+    assert TAGE["punkte"] == [100, 200, 400] and TAGE["gruppe_ende"]["letzter_tag"] == "2027-03-10"
+    assert all(ALLE[k]["ab_trades"] == TAGE["punkte"][0] for k in ("einzeln", "einzeln_kern", "kombi", "gruppe"))
+    assert vg.regel_alle() == ALLE and vg.regel_hand() == HAND and vg.regel_vortag() is not None
+
+
+def test_erster_prueftag_ist_tag_61_oder_der_hundertste_trade():
+    def tage(ts, tag):
+        return [(p["tag"], p["trades"]) for p in vg.prueftage(lambda b: len(vg._bis(ts, b)), [t["closed_utc"] for t in ts],
+                                                              TAGE["punkte"], Z, AB, pd.Timestamp(tag))]
+    langsam = _reihe([1.0] * 420)                                     # ein Trade am Tag, an Tag 61 sind es 61
+    assert tage(langsam, "2027-04-09") == [] and tage(langsam, "2027-04-10") == [("2027-04-10", 100)]
+    assert tage(langsam, "2028-12-31") == [("2027-04-10", 100), ("2027-07-19", 200), ("2028-02-04", 400)]
+    schnell = _reihe([1.0] * 420, 2)                                  # zwei am Tag, an Tag 61 sind es 122
+    assert tage(schnell, "2027-03-02") == [] and tage(schnell, "2027-03-03") == [("2027-03-03", 122)]
+    assert tage(schnell, "2027-12-31") == [("2027-03-03", 122), ("2027-04-10", 200), ("2027-07-19", 400)]
+    sehr = _reihe([1.0] * 420, 4)                                     # 244 an Tag 61, der Punkt 200 fällt weg
+    assert tage(sehr, "2027-12-31") == [("2027-03-03", 244), ("2027-04-10", 400)]
+    assert tage(_reihe([1.0] * 500, 8), "2027-12-31") == [("2027-03-03", 488)]
+    assert vg.prueftage(lambda b: 500, [], TAGE["punkte"], Z, None, pd.Timestamp("2027-12-31")) == []
+
+
+def test_punkt_zaehlt_nur_beim_ersten_mal_und_ein_sprung_ist_ein_prueftag():
+    stand = {"2027-03-03": 150, "2027-03-05T10:00:00": 205, "2027-03-06T10:00:00": 180, "2027-03-07T10:00:00": 201,
+             "2027-03-08T10:00:00": 390, "2027-03-09T10:00:00": 420}
+    pt = vg.prueftage(stand.get, list(stand)[1:], TAGE["punkte"], Z, AB, pd.Timestamp("2027-06-01"))
+    assert [(p["tag"], p["trades"]) for p in pt] == [("2027-03-03", 150), ("2027-03-05", 205), ("2027-03-09", 420)]
+    stand = {"2027-03-03": 99, "2027-03-05T10:00:00": 230}
+    pt = vg.prueftage(stand.get, list(stand)[1:], TAGE["punkte"], Z, AB, pd.Timestamp("2027-06-01"))
+    assert [(p["tag"], p["trades"]) for p in pt] == [("2027-03-05", 230)]
+
+
+def test_zwischen_den_prueftagen_aendert_sich_kein_nein():
+    schlecht, gut = [1.0, -1.0] * 50, [1.0, 1.0, -1.0] * 40
+    ts = _reihe(schlecht + gut)                                       # 100 Trades mit 1,0, danach nur noch gute
+    a = _allein(ts, "2027-07-18")
+    assert vg.pruefe(_allein_bis(ts, "2027-07-19"), ALLE["einzeln"], None, "r", Z, AB, pd.Timestamp("2027-07-18"))[
+        "status"] == "reif"                                           # der alte Weg hätte hier Ja gesagt
+    assert a["status"] == "nicht_reif" and a["prueftage"]["naechster_nach_trades"] == 200
+    assert a["text"] == ("Prüftag am 10.04.2027 nach 100 Trades nicht bestanden (Gewinnfaktor 1.00 unter 1.3; Summe +0.00 R "
+                         "nicht über 0; letzte 61 Tage +0.00 R nicht über 0), nächster nach 200 Trades")
+    a = _allein(ts, "2027-08-07")
+    assert a["status"] == "reif" and [p["bestanden"] for p in a["prueftage"]["stand"]] == [False, True]
+    assert a["text"].startswith("reif für Kirons Entscheidung")
+    assert _allein(ts, "2027-08-07", rp=None) == vg.pruefe(ts, ALLE["einzeln"], None, "r", Z, AB, pd.Timestamp("2027-08-07"))
+
+
+def _allein_bis(ts, tag):
+    return [t for t in ts if t["closed_utc"] < tag]
+
+
+def test_bestanden_reicht_nicht_wenn_die_huerden_heute_nicht_halten():
+    ts = _reihe([1.0, 1.0, -1.0] * 34 + [-1.0] * 40)
+    assert _allein(_allein_bis(ts, "2027-04-11"), "2027-04-10")["status"] == "reif"
+    a = _allein(ts, "2027-05-22")
+    assert a["status"] == "nicht_reif" and a["prueftage"]["stand"][0]["bestanden"]
+    assert a["text"].startswith("Prüftag am 10.04.2027 nach 100 Trades bestanden, heute aber nicht (Gewinnfaktor ")
+
+
+def test_nach_400_trades_gibt_es_keinen_prueftag_mehr():
+    ts = _reihe([1.0, -1.0] * 200 + [1.0] * 200, 4)
+    a = _allein(ts, "2027-06-30")
+    assert a["status"] == "nicht_reif" and a["prueftage"]["naechster_nach_trades"] is None
+    assert a["text"].endswith(", kein weiterer Prüftag") and a["prueftage"]["stand"][-1]["trades"] == 400
+
+
+def test_vor_dem_ersten_prueftag_steht_der_text_wie_bisher():
+    ts = _reihe([1.0, 1.0, -1.0] * 30)
+    a = _allein(ts, "2027-04-01")
+    assert a == {"status": "sammelt", "text": "90 von 100 Demo-Trades, 90 von 61 Tagen"}
+    # 110 Trades, davon 20 von Hand: gezählt sind erst 90, also noch kein Prüftag
+    viele = _reihe([1.0, -1.0] * 45 + [-1.0] * 20)
+    a = _allein(viele, "2027-04-21", ohne=viele[:90])
+    assert a == {"status": "sammelt", "text": "ohne Hand-Ausstiege: 90 von 100 Demo-Trades, 110 von 61 Tagen"}
+
+
+def test_prueftag_braucht_beide_pruefungen_und_zaehlt_ohne_hand():
+    ts = vg._sortiert(_reihe([1.0, -1.0] * 60) + _reihe([3.0] * 20, 1, "2027-03-05", hand=True))
+    ohne = [t for t in ts if not t.get("hand")]
+    a = _allein(ts, "2027-05-01", ohne=ohne)
+    assert [(p["trades"], p["tag"]) for p in a["prueftage"]["stand"]] == [(100, "2027-04-10")]  # 120 mit Hand, 100 ohne
+    assert a["status"] == "nicht_reif" and "ohne Hand-Ausstiege: Gewinnfaktor 1.00 unter 1.3" in a["text"]
+    a = _allein(ts, "2027-05-01")                                                        # ein Hand-Bot zählt alle
+    assert a["status"] == "reif" and a["prueftage"]["stand"][0]["tag"] < "2027-04-10"
+
+
+def _gruppe_bei(trades, tag, rp=TAGE, ohne=None, g_ohne=None):
+    return vg.aufstieg_gruppe(trades, G5, ohne, g_ohne, Z, AB, pd.Timestamp(tag), rp)
+
+
+G5 = {**ALLE["gruppe"], "mitglieder": ["a", "b", "c", "gold1"], "gold": ["gold1"]}
+GUT = [1.0, 1.0, -1.0]
+
+
+def test_gruppe_endet_am_10_maerz_wenn_sie_nicht_reif_ist():
+    ts = {"a": _reihe(GUT * 40), "b": _reihe([1.0, -1.0] * 60), "gold1": _reihe([1.0, -1.0] * 60)}
+    a = _gruppe_bei(ts, "2027-03-10")
+    assert a["status"] == "nicht_reif" and [p["trades"] for p in a["prueftage"]["stand"]] == [183, 201]
+    b = _gruppe_bei(ts, "2027-03-11")
+    assert b["status"] == "beendet" and b["text"].startswith("Am 10.03.2027 nicht reif, damit kein Weg mehr zu echtem Geld (")
+    assert "nächster" not in b["text"] and b["prueftage"]["naechster_nach_trades"] is None
+    spaeter = {k: v + _reihe([1.0] * 200, 4, "2027-05-02") for k, v in ts.items()}                  # zu spät gut
+    assert _gruppe_bei(spaeter, "2027-08-01")["status"] == "beendet"
+    assert _gruppe_bei(spaeter, "2027-08-01", rp=None)["status"] == "reif"                           # ohne Siegel wie vorher
+
+
+def test_reife_gruppe_laeuft_nach_dem_10_maerz_weiter():
+    ts = {k: _reihe(GUT * 50) for k in ("a", "b", "gold1")}
+    a = _gruppe_bei(ts, "2027-03-11")
+    assert a["status"] == "reif" and [p["trades"] for p in a["prueftage"]["stand"]] == [183, 201]
+    a = _gruppe_bei(ts, "2027-05-20")
+    assert a["status"] == "reif" and [p["trades"] for p in a["prueftage"]["stand"]] == [183, 201, 402]
+
+
+def test_gruppe_zaehlt_an_jedem_prueftag_mit_den_mitgliedern_von_damals():
+    # c verliert erst spät und fällt am 16.03. heraus. An Tag 61 zählt es noch mit.
+    c = _reihe([1.0] * 61) + _reihe([-1.0] * 70, 6, "2027-03-05")
+    ts = {"a": _reihe(GUT * 40), "b": _reihe(GUT * 40), "c": c}
+    a = _gruppe_bei(ts, "2027-03-10")
+    assert [p["trades"] for p in a["prueftage"]["stand"]] == [183, 200] and "c" in vg.pruefe_gruppe(
+        {k: vg._bis(v, "2027-03-10") for k, v in ts.items()}, G5, Z, AB, pd.Timestamp("2027-03-10"))["mitglieder"]
+    heute = vg.pruefe_gruppe(ts, G5, Z, AB, pd.Timestamp("2027-03-20"))
+    assert [d["id"] for d in heute["draussen"]] == ["c"] and heute["ist"]["trades"] == 240
+
+
+def test_kombi_hat_dieselben_prueftage():
+    k, jm = ALLE["kombi"], ALLE["kombi"]["jedes_mitglied"]
+    ts = {"a": _reihe(GUT * 34)[:100], "b": _reihe([-1.0] * 30)}            # b fällt nach 10 Trades heraus
+    a = vg.aufstieg_kombi(ts, None, k, jm, Z, AB, pd.Timestamp("2027-04-10"), TAGE)
+    assert a["status"] == "reif" and [p["trades"] for p in a["prueftage"]["stand"]] == [100]
+    a = vg.aufstieg_kombi(ts, {"a": ts["a"][::2]}, k, jm, Z, AB, pd.Timestamp("2027-04-10"), TAGE)
+    assert a == {"status": "sammelt", "text": "ohne Hand-Bots und Hand-Ausstiege: 50 von 100 Demo-Trades, 99 von 61 Tagen"}
+
+
+def test_prueftage_wie_ein_programm_das_nach_jedem_trade_laeuft():
+    """Gegenprobe: Ein einfaches Programm, das nach jedem Trade läuft und sich seine Prüftage merkt, kommt auf dasselbe."""
+    rng = np.random.default_rng(5)
+    for lauf in range(12):
+        ts = {k: _reihe(rng.choice([1.6, -1.0], 160, p=[0.5, 0.5]), float(rng.choice([0.7, 1, 1.5])),
+                        f"2027-01-0{rng.integers(1, 6)}") for k in ("a", "b", "c", "gold1")}
+        gemerkt, offen, letzter = [], list(TAGE["punkte"]), None
+        for tag in pd.date_range("2027-03-03", "2027-03-10"):
+            d = tag.date().isoformat()
+            if tag == pd.Timestamp("2027-03-03"):
+                zeiten = [d]
+            else:
+                zeiten = []
+            zeiten += sorted({t["closed_utc"] for x in ts.values() for t in x if t["closed_utc"][:10] == d})
+            for z in zeiten:
+                g = vg.pruefe_gruppe({k: [t for t in x if t["closed_utc"] <= z] for k, x in ts.items()}, G5, Z, AB, tag)
+                if offen and g["ist"]["trades"] >= offen[0]:
+                    gemerkt.append((d, g["ist"]["trades"]))
+                    offen = [p for p in offen if p > g["ist"]["trades"]]
+                    letzter = g["aufstieg"]["status"]
+            bis_heute = {k: [t for t in x if t["closed_utc"][:10] <= d] for k, x in ts.items()}
+            heute = vg.pruefe_gruppe(bis_heute, G5, Z, AB, tag)["aufstieg"]["status"]
+            soll = "sammelt" if letzter is None else "reif" if letzter == heute == "reif" else "nicht_reif"
+            for daten in (ts, bis_heute):                      # spätere Trades ändern keinen früheren Prüftag
+                a = _gruppe_bei(daten, tag)
+                assert [(p["tag"], p["trades"]) for p in (a.get("prueftage") or {"stand": []})["stand"]] == gemerkt
+            assert a["status"] == soll, (lauf, d)
+
+
+def test_beweiszeile_nimmt_nur_die_prueftage_als_blicke():
+    w = [2.0, -1.0, -1.0] * 70                                       # 210 Trades heute, Prüftage bei 100 und 200
+    b = vg.beweis(w, 1.3, BEWEIS, 100, blicke=[100, 200])
+    assert b["trades_je_lauf"] == 200 and b["erster_blick"] == 100
+    assert b["chance"] < b["chance_nachsehen"] < vg.beweis(w, 1.3, BEWEIS, 100)["chance_nachsehen"]
+    ein = vg.beweis(w, 1.3, BEWEIS, 100, blicke=[130])
+    assert ein["trades_je_lauf"] == ein["erster_blick"] == 130 and abs(ein["chance"] - ein["chance_nachsehen"]) <= 0.005
+    assert "nachsieht" not in vg._beweis_text({**ein, "unterwegs": 3, "erwartet": 0.4})
+
+
+def test_vergleich_zeigt_die_prueftage_und_das_ende_der_gruppe(monkeypatch):
+    monkeypatch.setattr(vg, "regel_alle", lambda: GRUPPE_FEST)
+    monkeypatch.setattr(vg, "regel_hand", lambda: HAND)
+    monkeypatch.setattr(vg, "regel_beweis", lambda: BEWEIS)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: TAGE)
+    v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))
+    a = v["gruppe"]["aufstieg"]
+    assert v["regel_prueftage"] == "festgelegt" and "VORAB_prueftage" in v["hinweis"] and v["gruppe"]["ende"] == "2027-03-10"
+    st = a["prueftage"]["stand"]
+    assert st[0]["tag"] == "2027-01-03" and st[0]["trades"] >= 100                       # Tag 61 seit dem 03.11.2026
+    assert a["glueck"]["erster_blick"] == st[0]["trades"] and a["glueck"]["trades_je_lauf"] == st[-1]["trades"]
+    for x in [b["aufstieg"] for b in v["rangliste"] + v["wunsch"] if b.get("aufstieg") and b.get("gruppe") != "zwilling"]:
+        assert ("prueftage" in x) == ("glueck" in x) == (x["status"] in ("reif", "nicht_reif")), x
+    assert "Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld" in vg.text(v)
+    json.dumps(v)
+    monkeypatch.setattr(vg, "regel_prueftage", lambda: None)
+    v = vg.vergleich(datetime(2027, 1, 20, 18, 0, tzinfo=timezone.utc))
+    assert v["regel_prueftage"] == "Prüfsumme fehlt" and "ende" not in v["gruppe"] and "prueftage" not in v["gruppe"]["aufstieg"]

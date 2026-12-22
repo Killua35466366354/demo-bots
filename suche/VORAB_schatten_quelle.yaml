@@ -1,0 +1,50 @@
+# Schatten-Labor: zweite Kursquelle, wenn HistData einen Monat nicht ganz liefert.
+#
+# Diese Datei ergänzt suche/VORAB_schatten.yaml und ändert dort nichts. Fassungen, Kosten, Hürden, Zählbeginn und Holm bleiben,
+# nur die Herkunft der Kerzen kann eine andere sein. Code: suche/schatten_quelle.py. suche/schatten.py bleibt unverändert.
+#
+# Warum: HistData hat am 04.12., am 07.12. und am 22.12.2026 für November nur Kerzen bis zum 13.11. gezeigt und für Dezember
+# nichts. Gezählt wird ab dem 23.11.2026. Ohne zweite Quelle zählt das Schatten-Labor nie etwas.
+#
+# Festgelegt am 22.12.2026. Bis dahin war keine einzige Kerze ab dem Zählbeginn für diese Regel geladen oder gezählt, aus
+# keiner der beiden Quellen. Kiron stimmt der Quelle mit seinem Merge zu. Ohne seinen Merge gilt sie nicht.
+
+format: 1
+schatten_quelle:
+  quelle: >-
+    5-Minuten-Kerzen (Bid) vom Demokonto bei Capital.com, einmal im Monat nur lesend geladen (schatten-kerzen.yml im privaten
+    Repo). Bei Capital.com laufen auch die Demo-Bots. Die Kerzen selbst kommen nie in dieses Repo.
+  maerkte: 20                    # suche/rueckblick_daten.py MAERKTE. Krypto kommt weiter von Binance, DIX wie bisher
+  vorrang: >-
+    HistData. Hat HistData einen Monat ganz (suche/schatten.py monat_vollstaendig), wird er von dort genommen. Ein Monat, der
+    einmal von Capital.com übernommen ist, behält seine Quelle, auch wenn HistData ihn später nachliefert. So ändert sich ein
+    gezählter Trade nicht nachträglich.
+  plaetze:                       # Capital.com hat bei Indizes etwa 7 Prozent Kerzen zu Uhrzeiten, die HistData nie liefert
+    ab: "2025-12-01"             # aus den HistData-Grunddateien ab hier
+    anteil_wochen: 0.5           # nur Plätze (Wochentag und Uhrzeit in New York), an denen HistData in der Hälfte der Wochen handelt
+  monat:
+    gefuellt_mindestens: 0.9     # Anteil der erlaubten Plätze mit Kerze. Kleinster Wert Dezember 2025 bis Oktober 2026 war 0,93
+  abgleich:                      # auf dem Teil des Monats, den HistData hat (für November 2026 der 01. bis 13.11.)
+    kerzen_mindestens: 2000
+    fehlt_hoechstens: 0.05       # Anteil der HistData-Kerzen, die bei Capital.com fehlen
+    abweichung_hoechstens: 0.5   # mittlerer Abstand der Schlusskurse ohne festen Versatz, geteilt durch die mittlere Kerzenspanne
+    tagesspanne_von: 0.9         # Tagesspanne Capital.com geteilt durch HistData, Mitte aller Tage
+    tagesspanne_bis: 1.1
+    uhr: Die Kursänderungen passen ohne Verschiebung am besten, verglichen mit 1 und 12 Kerzen davor und danach
+  ohne_teilmonat: >-
+    Hat HistData für einen Monat gar nichts, reicht es, dass der Markt den Abgleich in einem früheren Monat bestanden hat
+    (monate/quelle.json im Projektordner)
+  wenn_etwas_durchfaellt: >-
+    Fällt ein Markt durch, wird für keinen Markt etwas übernommen und nicht gezählt. Kiron bekommt eine Zeile. Die Zahlen hier
+    werden danach nicht angepasst.
+  grundlage: >-
+    15-Minuten-Kerzen beider Quellen von Dezember 2025 bis 30.10.2026, alle 20 Märkte. Gleichlauf der Kursänderungen 0,92 bis
+    0,999, am besten ohne Verschiebung, Abweichung 0,01 bis 0,12 Kerzenspannen, Tagesspanne 0,97 bis 1,01, fehlende Kerzen 0
+    bis 1,8 Prozent. Alle 53 Fassungen vom 08.06. bis 28.10.2026 einmal mit jeder Quelle gerechnet (je 15-Minuten-Kerze drei
+    gleich gebaute 5-Minuten-Kerzen). HistData 4.341 Trades und -370 R, Capital.com 4.373 Trades und -379 R. 96 Prozent der Trades
+    beginnen in derselben Kerze, 52 von 53 Fassungen haben dasselbe Vorzeichen. Das ist ein Vergleich der Daten und kein Urteil
+    über eine Strategie, der Zeitraum gehört schon zum Rückblick der Fassungen.
+  grenze: >-
+    Fassungen mit sehr engem Stop (silver_bullet, nr7_ausbruch, bollinger_rsi_1h) hängen am einzelnen Kurs. Dort kann die Summe über
+    fünf Monate um 6 bis 16 R anders ausfallen, je nach Quelle.
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Quelle oder andere Zahlen bekommen eine neue Datei.

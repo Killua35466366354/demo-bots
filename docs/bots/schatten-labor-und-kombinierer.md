@@ -26,3 +26,9 @@
   zählt nicht. Ein Trade zählt nur, wenn sein Sicherheitsgeld bei Hebel 20 noch auf das Konto passt. Liegt das Konto
   30 % unter seinem Höchststand, ist die Zählung beendet. Urteil nach 100 gezählten Trades und 61 Tagen mit
   Gewinnfaktor 1,3. "reif" heißt nur eine Karte an Kiron. Kein neuer Bot, kein Konto, keine Zwillings-Regel berührt.
+- **Zweite Kursquelle** (seit 22.12.2026, `suche/schatten_quelle.py`, `suche/VORAB_schatten_quelle.yaml`): HistData liefert
+  seit dem 13.11.2026 keine neuen Kerzen. Hat HistData einen Monat nicht ganz, kommen die 5-Minuten-Kerzen von Capital.com
+  (Lauf `schatten-kerzen.yml` im privaten Repo, am 3. des Monats, nur lesen). Nach `nachladen` prüft
+  `python -m suche.schatten_quelle <Kursordner> <Kerzenordner> <JJJJ-MM>` sie gegen den Teil, den HistData hat, wirft
+  Uhrzeiten weg, die HistData nie liefert, und legt sie als Monatsdateien ab. Fällt ein Markt durch, wird nichts übernommen.
+  Die Teilmonate von HistData bleiben in `monate/teil/`, die Akte steht in `monate/quelle.json`.

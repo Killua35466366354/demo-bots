@@ -380,3 +380,5 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-22 20:57 UTC: VORAB_neubau sha256 54f6d04d107e994736e18dbd4ba505c8bc09ba81c7bcf1f9d281f3319015e55b
 - 2026-12-22 21:05 UTC: Runde "Neubau" (drei neue Fassungen für Bots ohne Gewinn) einmal gerechnet (suche/ergebnis_neubau.md, ergebnis_neubau.json sha256 9885ac04091ff7ff7f76fd903dccc20ba9a9156beb6e15398dbebf7a7e8a719f): 0 von 3 bestanden. 01/2024 bis 10/2026 Krypto-Band 4 Stunden 156 Trades, Gewinnfaktor 1,40, +41,8 R, alle drei Jahre im Plus, nur Zufall nach Holm 6,5 % statt höchstens 5 %. Krypto nach dem US100 360 Trades, 1,30, +44,4 R, erste Hälfte 0,90. US100 Kanal nur Käufe 163 Trades, 0,92. Zweites Programm trifft dieselben Zahlen. Kein Bot.
 - 2026-12-22 21:05 UTC: VORAB_aufstieg_nachtgebuehr sha256 6cadfc69d73e14c306e9cfe3f6f27074c5591f593d53d8186a4a0528721ceac3
+- 2026-12-22 23:56 UTC: VORAB_vier_fragen sha256 1d23607668c65d6241d2299b79d3b6e9662b1e1c367165de3c85687587dbd54b
+- 2026-12-22 23:56 UTC: vier_fragen_welten.jsonl sha256 f85e63eccc55cc0f5f23d9aea8aac073051573e639945b9a1dc6eef670f2deaf

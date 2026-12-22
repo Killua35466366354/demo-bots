@@ -564,4 +564,5 @@ def test_mitnutzer_und_kein_zweiter_gold_bot_auf_dem_konto(monkeypatch):
     assert alle[av.BOT_ID] == {"bot": av.BOT_ID, "konto": av.KONTO, "konto_name": "Account 7", "neu": True,
                                "quelle": "gold/ausbruch4h_vier.py"}
     daneben = {b["bot"] for b in mn.bots() if b["konto"] == av.KONTO} - {av.BOT_ID}
-    assert daneben == {"welt-ausbruch4h", "williams-us"}, "Kirons Ja vom 22.12.2026 gilt nur neben diesen beiden Bots"
+    # Kirons Ja vom 22.12.2026 02:43 UTC gilt neben den ersten beiden, um 18:11 UTC wählte er dort auch den Bot für USD/JPY
+    assert daneben == {"welt-ausbruch4h", "williams-us", "tokio-usdjpy"}, "neben anderen Bots gilt Kirons Ja nicht"

@@ -242,9 +242,11 @@ def stumm_art(text: str) -> int | None:
     return next((i for i, (muster, _) in enumerate(STUMM) if muster.search(text)), None)
 
 
-def stumme(root: Path) -> dict[str, str]:
-    """Bot -> Grund aus seinem Status, wenn er damit nicht handeln kann. Der Status steht in journal/<bot>.json oben oder
-    unter "blick", bei Dateien für mehrere Bots (r6-bots.json) unter "bots"."""
+def stumme(root: Path) -> dict[str, dict]:
+    """Bot -> Grund aus seinem Status, wenn er damit nicht handeln kann, und die Frist dazu in Stunden. Die Frist wird am
+    ganzen Status bestimmt und mitgespeichert, denn der Grund kann hinter der Stelle stehen, an der der Text gekürzt wird.
+    Der Status steht in journal/<bot>.json oben oder unter "blick", bei Dateien für mehrere Bots (r6-bots.json) unter
+    "bots"."""
     out = {}
     for pfad in sorted((root / "journal").glob("*.json")):
         d = lesen(pfad)
@@ -254,19 +256,20 @@ def stumme(root: Path) -> dict[str, str]:
         for bot, teil in teile:
             text = teil.get("status") if isinstance(teil, dict) else None
             bekannt = STUMM_BEKANNT.get(bot)
-            if isinstance(text, str) and stumm_art(text) is not None and not (bekannt and bekannt.search(text)):
-                out[bot] = re.sub(r"\d{6,}", "***", text)[:200]
+            art = stumm_art(text) if isinstance(text, str) else None
+            if art is not None and not (bekannt and bekannt.search(text)):
+                out[bot] = {"frist": STUMM[art][1] / timedelta(hours=1), "grund": re.sub(r"\d{6,}", "***", text)[:500]}
     return out
 
 
-def stumm_zaehlen(alt, jetzt_da: dict[str, str], stamp: str) -> dict[str, dict]:
-    """Seit wann ein Bot ohne Pause denselben Grund nennt. Es bleibt der erste Text stehen, damit ein neues Datum darin die
-    Datei nicht bei jedem Lauf ändert. Ein anderer Grund zählt neu."""
+def stumm_zaehlen(alt, jetzt_da: dict[str, dict], stamp: str) -> dict[str, dict]:
+    """Seit wann ein Bot ohne Pause einen Grund mit derselben Frist nennt. Es bleibt der erste Text stehen, damit ein neues
+    Datum darin die Datei nicht bei jedem Lauf ändert. Ein Grund mit anderer Frist zählt neu."""
     out = {}
-    for bot, grund in jetzt_da.items():
+    for bot, neu in jetzt_da.items():
         a = alt.get(bot) if isinstance(alt, dict) else None
-        gleich = isinstance(a, dict) and _zeit(a.get("seit")) and stumm_art(str(a.get("grund"))) == stumm_art(grund)
-        out[bot] = a if gleich else {"seit": stamp, "grund": grund}
+        gleich = isinstance(a, dict) and _zeit(a.get("seit")) and a.get("frist") == neu["frist"]
+        out[bot] = a if gleich else {"seit": stamp, **neu}
     return out
 
 
@@ -284,9 +287,8 @@ def werktags(von: datetime, bis: datetime) -> timedelta:
 def stumm_alarm(stumm, stamp: str) -> list[str]:
     jetzt, out = _zeit(stamp), []
     for bot, v in sorted((stumm or {}).items()):
-        grund = str(v.get("grund"))
-        if jetzt and werktags(_zeit(v["seit"]), jetzt) >= STUMM[stumm_art(grund) or 0][1]:
-            out.append(f"{bot} läuft, kann aber seit {v['seit']} nicht handeln: {grund}")
+        if jetzt and werktags(_zeit(v["seit"]), jetzt) >= timedelta(hours=v["frist"]):
+            out.append(f"{bot} läuft, kann aber seit {v['seit']} nicht handeln: {v['grund']}")
     return out
 
 

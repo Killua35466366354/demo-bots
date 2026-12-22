@@ -353,6 +353,20 @@ def test_ein_anderer_grund_zaehlt_neu(tmp_path):
     assert "seit 2026-12-01T01:00Z" in _stumm(tmp_path, "vix-sprung", {"status": "Fehler: y"}, 26 * 60)
 
 
+def test_die_frist_kommt_vom_ganzen_text_auch_wenn_der_grund_weit_hinten_steht(tmp_path):
+    """Echter Status vom 05.12.2026. Früher wurde er vor dem Bestimmen der Frist gekürzt, dann galten 45 Minuten statt drei
+    Tagen. Es fiel im Nachspiel nicht auf, weil es immer samstags geschah."""
+    lang = {"status": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf "
+                      "Standby). kein Trade offen. Letzte Kerze (bis 2026-12-05 07:00 UTC): verfallen: In der Frist kam kein Lauf "
+                      "zum Zug (Markt zu, Stundenkerze fehlte oder Lauf fiel aus)"}
+    assert _stumm(tmp_path, "krypto-ausbruch4h", lang, 0) == "jeder Bot kann handeln"
+    assert _stumm(tmp_path, "krypto-ausbruch4h", lang, 72 * 60 - 1) == "jeder Bot kann handeln"
+    assert _stumm(tmp_path, "krypto-ausbruch4h", lang, 72 * 60).endswith("oder Lauf fiel aus)")
+    spaet = {"status": "x" * 900 + " SEC nicht lesbar seit gestern"}                                # noch weiter hinten
+    assert "vix-sprung" not in _stumm(tmp_path, "vix-sprung", spaet, 5 * 24 * 60)
+    assert wache.stumme(tmp_path)["vix-sprung"]["frist"] == 26
+
+
 def test_was_kein_ausfall_ist_zaehlt_nicht_und_wie_lange_der_rest_dastehen_darf():
     frei = "Markt gerade nicht handelbar"
     grenzen = {"Fehler: Rate-Limit erreicht für /session": 0.75, "wartet auf ein eigenes Demokonto": 3,

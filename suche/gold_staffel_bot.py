@@ -148,6 +148,7 @@ class Lauf:
         self.st.setdefault("start", now.strftime("%Y-%m-%dT%H:%M:%S"))
         self.log: list[dict] = []
         self.fertige: list[dict] = []
+        self.versucht = False                # hat dieser Lauf schon schließen wollen? Je Lauf ein Versuch
         self.stamp = now.strftime("%Y-%m-%dT%H:%M:%S")
 
     def ev(self, event: str, **kw) -> None:
@@ -177,17 +178,23 @@ class Lauf:
         if not self.send:
             self.ev("würde schließen", dealId=tr["dealId"], quelle=quelle)
             return False
+        if self.versucht:
+            return False
+        self.versucht = True
+        kurs = q.bid if tr["richtung"] > 0 else q.offer
         try:
             conf = self.client.close_position(tr["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder
+            belegt_pruefung.merken(tr, quelle, kurs)
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], quelle=quelle, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+            belegt_pruefung.merken(tr, quelle, kurs)
             self.ev("schließen abgelehnt", dealId=tr["dealId"], quelle=quelle, grund=(conf or {}).get("reason"))
             return False
-        level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"],
-                                              q.bid if tr["richtung"] > 0 else q.offer, tr.get("dist"))
+        level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, tr.get("dist"))
         if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(tr, quelle, kurs)
             self.ev("Schluss nicht belegt", dealId=tr["dealId"], quelle=quelle, **offen)
             return False
         self.buche(tr, level, quelle, q)
@@ -199,11 +206,13 @@ class Lauf:
         tr = self.st["offen"]
         if not tr or tr["dealId"] in {str(p["position"].get("dealId")) for p in positionen}:
             return
-        level, quelle = broker_exit(self.client, {"dealId": tr["dealId"], "opened_utc": tr["opened_utc"]},
-                                    self.now.to_pydatetime())
-        quelle, von = str(quelle or "").upper(), tr.get("stop_von")
+        level, quelle, geschaetzt = belegt_pruefung.nach_versuch(tr, *broker_exit(
+            self.client, {"dealId": tr["dealId"], "opened_utc": tr["opened_utc"]}, self.now.to_pydatetime()))
+        von = tr.get("stop_von")
         stop_name = "Abfänger-Stop" if von == "Abfänger" else (f"Wächter-Stop {von}" if von else "Stop")
-        if level is None:                    # Kontoaktivität nicht lesbar: der Stop von zuletzt als Schätzung
+        if level is not None and quelle == tr.get("schliessen_versucht"):   # der Bot hatte schon geschlossen
+            name = quelle + (" (geschätzt)" if geschaetzt else "")
+        elif level is None:                  # Kontoaktivität nicht lesbar: der Stop von zuletzt als Schätzung
             name, level = stop_name + " (geschätzt)", float(tr["stop"])
         elif quelle == "TP" or tr["richtung"] * (level - tr["tp"][2]) >= 0:
             name = "TP3"
@@ -263,6 +272,8 @@ class Lauf:
             self.ev("nachziehen abgelehnt", dealId=tr["dealId"], wer=wer, grund=(conf or {}).get("reason"))
             return
         tr["stufe"], tr["stop"], tr["stop_von"] = max(stufe, ziel), body["stopLevel"], wer
+        tr.pop("schliessen_versucht", None)  # der Trade läuft weiter, ein alter Versuch zählt nicht mehr
+        tr.pop("schliessen_kurs", None)
         self.ev("Wächter zieht nach" if wer != "Abfänger" else "Abfänger zieht nach", dealId=tr["dealId"],
                 stufe=tr["stufe"], stop=body["stopLevel"], wer=wer)
 

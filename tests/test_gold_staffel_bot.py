@@ -362,6 +362,39 @@ def test_schluss_ohne_beleg_bucht_nichts_und_schliesst_im_naechsten_lauf():
     assert lf.fertige[0]["r"] == pytest.approx((4060.0 - 4050.8) / 20.8, abs=1e-3)
 
 
+@pytest.mark.parametrize("zeile_da", [True, False])
+def test_position_weg_aber_kurs_unglaubwuerdig_ist_kein_schluss_von_hand(zeile_da):
+    """Der Broker schreibt USER, weil der Bot über die Schnittstelle schloss. Es zählt der Grund des Bots. Steht nichts in
+    der Kontoaktivität, gilt der Kurs des Laufs und nicht der Stop."""
+    br = Broker()
+    st = offen(br)
+    echt = br.close_position
+    br.close_position = lambda deal: {**echt(deal), "level": 0.24}
+    br.bid = 4060.0
+    zu = {"stand": "2026-11-11T11:11:30+00:00", "position": None}
+    lf = gs.run(br, st, _utc("2026-11-11 11:13"), gold=zu)
+    assert br.closed == ["S1"] and not br.pos and not lf.fertige and lf.st["offen"]["dealId"] == "S1"
+    if zeile_da:
+        br.acts["S1"] = [{"dateUTC": "2026-11-11T11:13:05", "source": "USER", "type": "POSITION", "status": "ACCEPTED",
+                          "details": {"level": 4059.6, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+    br.bid = 4040.0
+    lf = gs.run(br, lf.st, _utc("2026-11-11 11:18"), gold=zu)
+    assert lf.st["offen"] is None and br.closed == ["S1"]
+    assert lf.fertige[0]["quelle"] == ("Gold-Bot zu" if zeile_da else "Gold-Bot zu (geschätzt)")
+    assert lf.fertige[0]["exit"] == (4059.6 if zeile_da else 4060.0)
+
+
+def test_je_lauf_nur_ein_versuch_zu_schliessen():
+    """Wächter und Gold-Bot wollen im selben Lauf schließen: Der Grund des ersten Versuchs bleibt stehen."""
+    br = Broker()
+    st = offen(br)
+    br.close_position = lambda deal: (br.closed.append(deal) or {"dealStatus": "ACCEPTED", "level": 0.24})
+    br.kerzen = [kerze("2026-11-11T10:15:00", 4093, 4080)]         # TP1 4092,4 berührt, der Kurs ist zurück darunter
+    br.bid = 4088.0
+    lf = gs.run(br, st, _utc("2026-11-11 11:13"), gold={"stand": "2026-11-11T11:11:30+00:00", "position": None})
+    assert br.closed == ["S1"] and lf.st["offen"]["schliessen_versucht"].startswith("Wächter TP1")
+
+
 def test_broker_schliesst_mit_tp3_oder_stop():
     br = Broker()
     st = offen(br)

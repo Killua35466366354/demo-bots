@@ -354,6 +354,95 @@ def test_box_dreht_alter_trade_zu_neuer_in_gegenrichtung(welt):
     assert "ein Trade der Gegenrichtung ist noch offen (kein Hedging)" in log2[-1]["gruende"]
 
 
+def _zu(kurs, quelle="USER", zeit="2026-03-04T15:20:00"):
+    return [{"dateUTC": zeit, "source": quelle, "type": "POSITION", "status": "ACCEPTED",
+             "details": {"level": kurs, "actions": [{"actionType": "POSITION_CLOSED"}]}}]
+
+
+@pytest.mark.parametrize("antwort", [{"dealStatus": "ACCEPTED", "level": 0.24}, {"dealStatus": "REJECTED", "reason": "TEST"}])
+def test_schluss_ohne_beleg_bucht_nichts_und_der_naechste_lauf_schliesst_wieder(welt, antwort):
+    """Bestätigt mit Unsinnskurs (so am 27.11.2026 beim Vorhersage-Modell) oder abgelehnt: Die Position liegt weiter
+    offen. Der nächste Lauf schließt wieder, auch wenn die Box inzwischen zurückgedreht hat."""
+    welt["box"] = 0
+    tr = _offener()
+    k = Konto(bid=4010.0, offer=4010.3)
+    _pos_aus(k, tr)
+    echt, versuche = k.close_position, []
+    k.close_position = lambda deal_id: versuche.append(deal_id) or dict(antwort)
+    st, log, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
+    assert versuche == ["aP0", "aP1"] and not fertig and not st.get("trades") and st["summe_r"] == 0.0
+    assert all(t["offen"] and t.get("exit") is None for t in st["offen"][0]["teile"])
+    assert {t["schliessen_versucht"] for t in st["offen"][0]["teile"]} == {"neue_box"}
+    ereignis = "schließen abgelehnt" if antwort["dealStatus"] == "REJECTED" else "Schluss nicht belegt"
+    assert len([e for e in log if e["event"] == ereignis]) == 2
+    k.close_position = echt
+    welt["box"] = 1
+    st, log, fertig, _ = gb.run(k, st, NOW)
+    assert not st["offen"] and not k.pos and fertig[0]["r"] == pytest.approx(0.5, abs=1e-3)
+    assert {x["grund"] for x in fertig[0]["teile"]} == {"neue_box"}
+
+
+@pytest.mark.parametrize("zeile_da", [True, False])
+def test_position_weg_aber_kurs_unglaubwuerdig(welt, zeile_da):
+    """Der Schluss kommt aus der Kontoaktivität und behält den Grund des Bots, obwohl der Broker USER schreibt. Steht dort
+    nichts, gilt der Kurs des Laufs und nicht der Stop."""
+    welt["box"] = 0
+    tr = _offener()
+    k = Konto(bid=4010.0, offer=4010.3)
+    _pos_aus(k, tr)
+    echt = k.close_position
+    k.close_position = lambda deal_id: {**echt(deal_id), "level": 0.24}
+    st, log, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
+    assert not fertig and not k.pos and len(st["offen"]) == 1
+    if zeile_da:
+        k.acts = {f"aP{i}": _zu(4009.0) for i in range(2)}
+    k.bid, k.offer = 3985.0, 3985.3
+    st, log, fertig, _ = gb.run(k, st, NOW)
+    assert not st["offen"] and {x["grund"] for x in fertig[0]["teile"]} == {"neue_box"}
+    assert fertig[0]["exit"] == (4009.0 if zeile_da else 4010.0)
+
+
+def test_stop_nach_einem_versuch_heisst_weiter_stop(welt):
+    welt["box"] = 0
+    tr = _offener()
+    k = Konto(bid=3985.0, offer=3985.3)
+    _pos_aus(k, tr)
+    k.close_position = lambda deal_id: (_ for _ in ()).throw(RuntimeError("Netz weg"))
+    st, *_ = gb.run(k, {"offen": [tr]}, NOW)
+    k.pos.clear()
+    k.acts = {f"aP{i}": _zu(3980.0, "SL") for i in range(2)}
+    st, _, fertig, _ = gb.run(k, st, NOW)
+    assert fertig[0]["r"] == -1.0 and {x["grund"] for x in fertig[0]["teile"]} == {"stop"}
+
+
+def test_einstand_scheitert_dann_versucht_es_der_naechste_lauf(welt):
+    """Kurs zu nah am Einstieg und der Schluss ohne Beleg: ein Versuch je Lauf, auch wenn die Box endet. Danach steht der
+    Kurs wieder weit weg, der Stop geht auf den Einstieg, und der alte Versuch zählt nicht mehr."""
+    welt["box"] = 0
+    tr = _offener()
+    tr["tp1"] = True
+    tr["teile"][0].update(offen=False, exit=4020.0, grund="ziel")
+    k = Konto(bid=4000.05, offer=4000.35)
+    _pos_aus(k, tr)
+    echt, versuche = k.close_position, []
+    k.close_position = lambda deal_id: versuche.append(deal_id) or {"dealStatus": "ACCEPTED", "level": 0.24}
+    st, *_ = gb.run(k, {"offen": [tr]}, NOW)
+    t = st["offen"][0]
+    assert versuche == ["aP1"] and t["einstand"] is None and t["teile"][1]["schliessen_versucht"] == "einstand"
+    # ohne Ende der Box: der Stop geht im nächsten Lauf auf den Einstieg
+    welt["box"], t["box_ende"] = 1, None
+    k.close_position = echt
+    k.bid, k.offer = 4010.0, 4010.3
+    st, log, fertig, _ = gb.run(k, st, NOW)
+    t = st["offen"][0]
+    assert not fertig and t["einstand"] and k.pos["aP1"]["stopLevel"] == 4000.0
+    assert "schliessen_versucht" not in t["teile"][1] and "schliessen_kurs" not in t["teile"][1]
+    k.pos.clear()                                                # später schließt Kiron von Hand: kein Schluss des Bots
+    k.acts["aP1"] = _zu(4008.0)
+    st, _, fertig, _ = gb.run(k, st, NOW)
+    assert fertig[0]["teile"][1]["grund"] == "beim Broker (USER)"
+
+
 def test_pause_ab_minus_25_r(welt):
     tr = _offener()
     k = Konto(bid=3980.0, offer=3980.3)

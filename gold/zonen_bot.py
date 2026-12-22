@@ -27,6 +27,8 @@ Live-Ausführung (alle 5 Minuten im Lauf pine5m.yml):
 - Nur Account 2 (Endung 2606), den er mit dem Mess-Bot Vortag EUR/USD 1 ATR teilt (anderer Markt). Nie das Hauptkonto
   des Gold-Bots (Endung 3150). Er kennt seine Order und seine Position an der Deal-ID. Liegt eine fremde Gold-Position
   oder eine fremde Gold-Order auf dem Konto, legt er keine Order.
+- Ein Schluss zum Markt zählt nur mit Beleg (suche/schluss.py). Sonst bucht der Bot nichts und schließt im nächsten
+  Lauf wieder oder liest den Schlusskurs aus der Kontoaktivität.
 - Ab -25 R seit Start keine neue Order mehr (Sicherung), zurück nur mit Kirons Entscheidung.
 - Er schreibt nur journal/gold-zonen/ und journal/gold-zonen.json, nie die Dateien des Gold-Bots.
 """
@@ -46,6 +48,7 @@ import pandas as pd
 
 from gold import short_bot as sb
 from suche import gold_zonen as gz
+from suche import schluss as belegt_pruefung
 
 ROOT = gz.ROOT
 BOT_ID = "gold-zonen"
@@ -292,24 +295,33 @@ class Lauf:
             return False
         tr["stop"] = body["stopLevel"]
         tr["ziel_broker"] = body.get("profitLevel")
+        tr.pop("schliessen_versucht", None)                 # der Trade läuft weiter, ein alter Versuch zählt nicht mehr
+        tr.pop("schliessen_kurs", None)
         self.ev("geändert", dealId=tr["dealId"], **body, warum=warum)
         return True
 
     def schliesse(self, tr: dict, warum: str) -> bool:
+        kurs = self.kurs_raus(tr["richtung"])
         if not self.send:
-            self.ev("würde schließen", dealId=tr["dealId"], warum=warum, kurs=self.kurs_raus(tr["richtung"]))
+            self.ev("würde schließen", dealId=tr["dealId"], warum=warum, kurs=kurs)
             return False
         try:
             self.nur_mein_konto()
             conf = self.client.close_position(tr["dealId"])
         except Exception as err:            # noqa: BLE001 - nächster Lauf versucht es wieder, Stop liegt beim Broker
+            belegt_pruefung.merken(tr, warum, kurs)
             self.ev("schließen fehlgeschlagen", dealId=tr["dealId"], warum=warum, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+            belegt_pruefung.merken(tr, warum, kurs)
             self.ev("schließen abgelehnt", dealId=tr["dealId"], warum=warum, grund=(conf or {}).get("reason"))
             return False
-        level = _num((conf or {}).get("level")) or self.kurs_raus(tr["richtung"])
-        self.abschluss(tr, float(level), warum, self.now)
+        level, offen = belegt_pruefung.belegt(self.client, conf, tr["dealId"], kurs, float(tr["r_usd"]))
+        if level is None:                   # nichts buchen: der nächste Lauf schließt wieder oder liest den Schlusskurs
+            belegt_pruefung.merken(tr, warum, kurs)
+            self.ev("Schluss nicht belegt", dealId=tr["dealId"], warum=warum, **offen)
+            return False
+        self.abschluss(tr, level, warum, self.now)
         return True
 
     def loesche(self, o: dict, warum: str) -> None:
@@ -394,16 +406,19 @@ class Lauf:
                 tr["ziel_broker"] = _num(p.get("profitLevel"))
                 tr.pop("weg_seit", None)
             else:
-                level, quelle = self.schluss_beim_broker(tr)
-                geschaetzt = level is None
+                level, quelle, geschaetzt = belegt_pruefung.nach_versuch(tr, *self.schluss_beim_broker(tr))
                 seit = tr.setdefault("weg_seit", self.stamp)
                 if geschaetzt and self.now - pd.Timestamp(seit) < SCHLUSS_WARTEN:
                     if seit == self.stamp:                  # ein Ziel darf nie als Stop gebucht werden: erst nachsehen
                         self.ev("Position beim Broker zu, Schlusskurs noch nicht lesbar", trade=tr["id"])
                 else:
-                    if geschaetzt:
+                    if level is None:
                         level, quelle = tr.get("stop") or tr["stop_plan"], "SL"
-                    if quelle == "TP":
+                    if quelle == tr.get("schliessen_versucht"):   # der Bot hatte schon geschlossen, nur ohne Beleg
+                        grund = quelle
+                        if grund == "einstand":
+                            tr["einstand"] = seit
+                    elif quelle == "TP":
                         grund = "ziel"
                     elif quelle == "SL":
                         grund = "einstand" if tr.get("einstand") else "stop"
@@ -556,11 +571,11 @@ class Lauf:
         if not q.tradeable:
             return
         if tr.get("ziel_broker") is None or abs(tr["ziel_broker"] - tr["ziel"]) > 0.011:
-            if d * (self.kurs_raus(d) - tr["ziel"]) >= 0:   # Kurs schon am Ziel oder dahinter
-                if self.schliesse(tr, "ziel"):
-                    return
-            else:
-                self.aendere(tr, tr["stop"], tr["ziel"], "ziel aus dem Füllkurs")
+            # Kurs schon am Ziel oder dahinter, oder er war es, und der letzte Schluss ist nicht belegt
+            if d * (self.kurs_raus(d) - tr["ziel"]) >= 0 or tr.get("schliessen_versucht") == "ziel":
+                self.schliesse(tr, "ziel")
+                return
+            self.aendere(tr, tr["stop"], tr["ziel"], "ziel aus dem Füllkurs")
         if (not tr.get("einstand") and tr.get("bestes") is not None
                 and d * (tr["bestes"] - tr["entry"]) >= gz.EINSTAND_R * tr["r_usd"]):
             zu_nah = d * (self.kurs_raus(d) - tr["entry"]) <= (q.min_dist or 0)
@@ -568,9 +583,9 @@ class Lauf:
                 tr["einstand"] = self.stamp
             else:
                 tr["einstand"] = self.stamp                 # steht im gebuchten Trade
-                if self.schliesse(tr, "einstand"):
-                    return
-                tr["einstand"] = None                       # nicht geklappt: der nächste Lauf versucht es wieder
+                if not self.schliesse(tr, "einstand"):
+                    tr["einstand"] = None                   # nicht geklappt: der nächste Lauf versucht es wieder
+                return
         if self.now >= pd.Timestamp(tr["opened_utc"]) + pd.Timedelta(days=gz.HALTE_TAGE):
             self.schliesse(tr, "zeit")
 

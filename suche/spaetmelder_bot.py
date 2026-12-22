@@ -826,7 +826,7 @@ class Lauf:
             self.ev("schließen fehlgeschlagen", id=p["id"], teil=bein, grund=grund, fehler=str(err)[:200])
             return False
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-            b["schliessen_versucht"] = grund
+            # nichts merken: Der Teil liegt sicher noch offen, danach kann ihn auch der Broker oder eine Hand schließen
             self.ev("schließen abgelehnt", id=p["id"], teil=bein, grund=grund, antwort=(conf or {}).get("reason"))
             return False
         level, offen = belegt_pruefung.belegt(self.client, conf, b["dealId"], kurs, SCHLUSS_ABSTAND * kurs)

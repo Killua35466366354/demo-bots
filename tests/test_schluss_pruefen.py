@@ -78,6 +78,7 @@ def test_der_falsche_ether_kurs_wird_berichtigt(tmp_path):
     log = lies(tmp_path, "krypto-bollinger", "log.jsonl")
     assert len(log) == 1 and log[0]["event"] == "Schlusskurs berichtigt" and log[0]["kurs_alt"] == 1525.74
     assert erg[0]["ergebnis"] == "berichtigt" and "111" not in json.dumps(erg)
+    assert erg[0]["quelle"] == "USER" and erg[0]["aktionen"] == []
     # der nächste Lauf fragt nicht noch einmal
     assert sp.auftraege(tmp_path, TS) == {} and sp.pruefe(c, {"krypto-bollinger": "111"}, tmp_path, JETZT) == []
 
@@ -165,6 +166,73 @@ def test_welche_teile_der_gross_box_nachgeprueft_werden():
     (_, s), = sp.stuecke("gold-grossbox", t)
     assert sp.offen(s, TS) and s["closed_utc"] == "2026-12-16T20:16:51"            # die Zeit des Teils, nicht des Trades
     assert sp.stuecke("gold-grossbox", {}) == [] and sp.stuecke("vix-sprung", ETHER) == [(None, ETHER)]
+
+
+def runde(*schluesse, offen=()):
+    """Stücke und Runde von gold-ausbruch4h-vier, gebucht mit dem Code des Bots. Schlüsse: (Versatz, Schlusskurs, Grund)."""
+    from gold import ausbruch4h_vier as vb
+    v = vb.Vier(None, {}, datetime(2026, 12, 18, 20, tzinfo=timezone.utc), e={}, bisher=[], original=[])
+    v.st["runden"] = []
+    for versatz, *_ in [*schluesse, *offen]:
+        vb.runde_zuordnen(v.st["runden"], versatz, f"2026-12-18T{versatz // 60:02d}", 1.2)
+    for versatz, ende, grund in schluesse:
+        r = (ende - 4000.0) / 40.0
+        v.stueck_fertig(versatz, {"id": f"2026-12-18T{versatz // 60:02d}", "richtung": 1, "dealId": f"D-V{versatz}", "size": 0.03,
+                                  "entry": 4000.0, "stop": 3960.0, "dist": 40.0, "opened_utc": "2026-12-18T00:16:00",
+                                  "exit": ende, "grund": grund, "closed_utc": "2026-12-18T16:16:20", "r_roh": round(r, 3),
+                                  "gebuehr_r": 0.01, "r": round(r - 0.01, 3), "pnl_usd": round((ende - 4000) * 0.03, 2),
+                                  "pnl_eur": round((ende - 4000) * 0.03 / 1.10, 2)})
+    v.runden_buchen()
+    return v
+
+
+def lege_runde(tmp_path, v):
+    lege(tmp_path, "gold-ausbruch4h-vier", *v.runden_fertig)
+    (tmp_path / "gold-ausbruch4h-vier" / "stuecke.jsonl").write_text(
+        "".join(json.dumps(s) + "\n" for s in v.stuecke_fertig), encoding="utf-8")
+
+
+def test_ein_stueck_wird_berichtigt_und_seine_runde_neu_gezaehlt(tmp_path):
+    """Danach stehen Stück und Runde da, als wären sie gleich richtig gebucht."""
+    falsch, richtig = (runde((0, 4000.0, "zeit"), (60, 4031.0, "zeit"), (120, 3960.0, "stop")),
+                       runde((0, 4032.5, "zeit"), (60, 4031.0, "zeit"), (120, 3960.0, "stop")))
+    lege_runde(tmp_path, falsch)
+    c = Client({"D-V0": [zeile(4032.5, "2026-12-18T16:16:25"), zeile(4000.0, "2026-12-18T00:16:02")],
+                "D-V60": [zeile(4031.0, "2026-12-18T16:16:25")]})
+    erg = sp.pruefe(c, {"gold-ausbruch4h-vier": "444"}, tmp_path, JETZT)
+    assert sorted(f[0] for f in c.fragen) == ["D-V0", "D-V60"] and sorted(e["ergebnis"] for e in erg) == ["berichtigt", "stimmt"]
+    s0, s60, s120 = lies(tmp_path, "gold-ausbruch4h-vier", "stuecke.jsonl")
+    assert s0["exit"] == 4032.5 and s0["exit_confirm"] == 4000.0 and s0["exit_geprueft"] and s60["exit_geprueft"]
+    assert s120 == falsch.stuecke_fertig[2]                                    # der Stop kam schon aus der Kontoaktivität
+    t, = lies(tmp_path, "gold-ausbruch4h-vier")
+    soll = richtig.runden_fertig[0]
+    assert t["r"] == pytest.approx(soll["r"], abs=1e-3) and t["pnl_eur"] == pytest.approx(soll["pnl_eur"], abs=0.02)
+    assert t["r_confirm"] == falsch.runden_fertig[0]["r"] and t["berichtigt"]
+    assert [x["r"] for x in t["stuecke"]] == pytest.approx([x["r"] for x in soll["stuecke"]], abs=1e-3)
+    gleich = set(soll) - {"r", "pnl_eur", "stuecke"}
+    assert {k: t[k] for k in gleich} == {k: soll[k] for k in gleich}
+    assert sp.auftraege(tmp_path, TS) == {}
+
+
+def test_ein_stueck_einer_offenen_runde_wartet(tmp_path):
+    """Es liegt auch noch im Zustand des Bots. Geprüft wird es, wenn die Runde in trades.jsonl steht."""
+    v = runde((0, 4000.0, "zeit"), offen=[(60,)])
+    assert not v.runden_fertig
+    lege_runde(tmp_path, v)
+    assert sp.auftraege(tmp_path, TS) == {}
+    fertig = runde((0, 4000.0, "zeit"), (60, 4031.0, "stop"))
+    lege_runde(tmp_path, fertig)
+    assert sp.auftraege(tmp_path, TS) == {"gold-ausbruch4h-vier": [0]}
+
+
+def test_eine_andere_runde_mit_gleicher_uhrzeit_bleibt(tmp_path):
+    v = runde((0, 4000.0, "zeit"))
+    fremd = {**v.runden_fertig[0], "id": "x", "stuecke": [{**v.runden_fertig[0]["stuecke"][0], "versatz": 60}]}
+    lege_runde(tmp_path, v)
+    lege(tmp_path, "gold-ausbruch4h-vier", fremd, v.runden_fertig[0])
+    sp.pruefe(Client({"D-V0": [zeile(4032.5, "2026-12-18T16:16:25")]}), {"gold-ausbruch4h-vier": "444"}, tmp_path, JETZT)
+    a, b = lies(tmp_path, "gold-ausbruch4h-vier")
+    assert a == fremd and b["r"] == pytest.approx((32.5 / 40 - 0.01) / 4, abs=1e-3)
 
 
 def test_gleicher_kurs_wird_nur_abgehakt(tmp_path):
@@ -379,6 +447,26 @@ def test_ein_geschaetzter_teil_eines_paars(tmp_path):
     assert [f[0] for f in c.fragen] == ["D-US"] and erg[0]["ergebnis"] == "stimmt" and t["r"] == vom_broker["r"]
     assert t["us500_exit_geprueft"] is True and t["us500_exit_geschaetzt"] is False and t["exit_geschaetzt"] is False
     assert "aktie_exit_geprueft" not in t
+
+
+def test_ein_als_stop_geschaetzter_schluss_wird_nachgeholt(tmp_path):
+    """Fand ein Bot den Schluss eine Stunde lang nicht, bucht er den Stop und liest nie mehr nach."""
+    t0 = {**ETHER, "exit": 1492.58, "grund": "stop", "exit_geschaetzt": True, "r_roh": -1.045, "r": -1.071}
+    lege(tmp_path, "krypto-bollinger", t0)
+    c = Client({"D-ETH": [zeile(1557.31, "2026-12-19T18:02:05"), zeile(1525.74, "2026-12-18T22:17:27")]})
+    sp.pruefe(c, {"krypto-bollinger": "1"}, tmp_path, JETZT)
+    t, = lies(tmp_path, "krypto-bollinger")
+    assert t["exit"] == 1557.31 and t["exit_geschaetzt"] is False and t["exit_quelle"] == "USER" and t["grund"] == "stop"
+    assert t["r_roh"] == pytest.approx(0.995, abs=2e-3)
+
+
+def test_ohne_bekanntes_konto_keine_anmeldung(tmp_path, monkeypatch, capsys):
+    from gold.bot import capital
+    lege(tmp_path, "r6-bots", {**aus_r6(1.302), "closed_utc": (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=1)).isoformat()})
+    monkeypatch.setattr(sp, "JOURNAL", tmp_path)
+    monkeypatch.setattr(sp, "alle_konten", lambda: {})
+    monkeypatch.setattr(capital, "CapitalClient", lambda *a, **k: pytest.fail("Anmeldung"))
+    assert sp.main([]) == 0 and "nichts nachgeprüft" in capsys.readouterr().out
 
 
 def test_das_konto_einer_zeile_kommt_aus_der_kontoliste(monkeypatch):

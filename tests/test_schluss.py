@@ -80,6 +80,21 @@ def test_jeder_bot_bucht_den_schluss_nur_mit_beleg(name):
     assert "belegt_pruefung.belegt(" in quelle and '"Schluss nicht belegt"' in quelle
 
 
+def test_nach_einer_ablehnung_merkt_sich_kein_bot_seinen_grund():
+    """Capital.com lehnt den Schluss ab: Die Position liegt sicher noch offen. Merkte sich der Bot trotzdem seinen Grund,
+    zählte ein Schluss von Hand danach als seiner, und der Aufstieg ließe den Hand-Ausstieg mitzählen."""
+    from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot
+    from suche import (buendel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, spaetmelder_bot, vix_sprung_bot,
+                       welt4h_bot, williams_bot)
+    klassen = [m.Lauf for m in (ausbruch4h_bot, buendel_bot, grossbox_bot, krypto4h_bot, krypto_bollinger_bot,
+                                modell_indizes_bot, spaetmelder_bot, vix_sprung_bot, welt4h_bot, williams_bot)]
+    for klasse in [*klassen, ausbruch4h_vier.Stueck]:
+        _, danach = inspect.getsource(klasse.schliesse).split('== "REJECTED":')
+        ablehnung = danach.split("return")[0]
+        assert "abgelehnt" in ablehnung, klasse.__module__
+        assert "schliessen_versucht" not in ablehnung and "merken(" not in ablehnung, klasse.__module__
+
+
 def test_die_aelteren_bots_buchen_den_schluss_nur_mit_beleg():
     """Rücksetzer (demo_bots, us500), London, Vortag, Noise und Nasdaq Noise schließen nicht in Lauf.schliesse."""
     from suche import demo_bots, london_bot, r6_bots

@@ -13,9 +13,10 @@ Was es ändert: nur die Zeilen in journal/<bot>/trades.jsonl. Der alte Kurs blei
 `exit_geprueft` sagt, dass nachgesehen wurde (false: der Broker zeigt den Schluss auch nach 24 Stunden nicht, bis dahin
 sieht jeder Lauf wieder nach). Ein Trade der Groß-Box besteht aus mehreren Teilen mit eigenem Schluss, dort stehen diese
 Felder an jedem Teil, den der Bot selbst geschlossen hat. Short nach Spätmeldung hat zwei Schlüsse je Zeile, dort heißen
-sie aktie_exit_confirm, us500_exit_geprueft und so weiter. Jede Berichtigung steht im Log des Bots. Die Zustände der Bots
-(Summe R für die Pause, Kontostand der Bündel) rechnet es nicht um. Es sendet keine Order und liest beim Broker nur. Gibt
-es nichts nachzuprüfen, meldet es sich gar nicht erst an.
+sie aktie_exit_confirm, us500_exit_geprueft und so weiter. Der Zwilling gold-ausbruch4h-vier führt seine Stücke in
+stuecke.jsonl und zählt Runden in trades.jsonl: Berichtigt wird das Stück, und seine Runde wird neu zusammengezählt. Jede
+Berichtigung steht im Log des Bots. Die Zustände der Bots (Summe R für die Pause, Kontostand der Bündel) rechnet es nicht
+um. Es sendet keine Order und liest beim Broker nur. Gibt es nichts nachzuprüfen, meldet es sich gar nicht erst an.
 
     python -m suche.schluss_pruefen                # nachprüfen und schreiben
     python -m suche.schluss_pruefen --nur-zeigen   # nur zeigen, was offen ist, ohne Anmeldung
@@ -39,12 +40,12 @@ EINZELN = ("krypto-bollinger", "krypto-ausbruch4h", "welt-ausbruch4h", "modell-i
            "gold-ausbruch4h")                              # Stop-Abstand steht in `dist`
 KOPIEN = ("buendel9", "gold-buendel", "v1-wachsend")       # Stop-Abstand ist Einstieg minus `stop_start`
 TEILE = ("gold-grossbox",)                                 # ein Trade aus mehreren `teile`, jeder mit eigenem Schluss
+RUNDEN = ("gold-ausbruch4h-vier",)                         # Stücke in stuecke.jsonl (wie EINZELN), Runden in trades.jsonl
 # Nur Bots aus demselben Workflow (demo-bots.yml). Die Dateien der Pine-Bots, Scalper, Gold-Staffel und Gold-Zonen schreibt
 # der 5-Minuten-Lauf. Änderte dieser Schritt dort eine Zeile, während der andere Lauf eine anhängt, ließe sich das Journal
-# des ganzen Laufs nicht mehr sichern. Aus demo-bots.yml fehlt noch der Zwilling gold-ausbruch4h-vier (Runden aus mehreren
-# Stücken). Für ihn gilt bis dahin nur die Grenze von einem Viertel Stop-Abstand in suche/schluss.py.
+# des ganzen Laufs nicht mehr sichern.
 PAARE = ("spaetmelder-short",)         # zwei Schlüsse je Zeile, Felder aktie_* (Verkauf) und us500_* (Kauf)
-BOTS = EINZELN + KOPIEN + TEILE + PAARE
+BOTS = EINZELN + KOPIEN + TEILE + RUNDEN + PAARE
 # Ordner der Rücksetzer (R3, R5, US500), London-, Vortag- und Noise-Bots: Felder `side`, `reason` und `stop_dist` oder
 # `stop_level`. In einer Datei stehen mehrere Bots, und ein Konto kann nach der Prüfung zu einem anderen Bot wechseln.
 # Darum kommt das Konto aus der Zeile, dort steht es gekürzt.
@@ -55,8 +56,8 @@ WARTEN = pd.Timedelta(minutes=10)      # so lange nach dem Schluss sieht es frü
 AUFGEBEN = pd.Timedelta(hours=24)      # so lange sucht es jeden Lauf wieder, wenn der Broker den Schluss noch nicht zeigt
 FRIST = pd.Timedelta(days=30)          # ältere Trades bleiben, wie sie sind (wie beim Gold-Bot)
 VOR, NACH = pd.Timedelta(minutes=2), pd.Timedelta(minutes=15)      # Fenster um den Lauf, der geschlossen hat
-VOR_LANG = pd.Timedelta(hours=23)      # PAARE und ALTE buchen einen Schluss ohne Beleg erst Läufe später. Mit NACH bleibt
-#                                        das Fenster unter dem einen Tag, den Capital.com je Abfrage erlaubt
+VOR_LANG = pd.Timedelta(hours=23)      # Fenster für geschätzte Schlüsse, PAARE und ALTE: Sie buchen einen Schluss ohne Beleg
+#                                        erst Läufe später. Mit NACH bleibt es unter dem einen Tag, den Capital.com erlaubt
 HOECHSTENS = 40                        # Abfragen je Lauf, der Rest kommt im nächsten
 GLAUBHAFT = 0.2                        # weiter als 20 % vom Einstieg ist kein Schlusskurs (0,24 am 27.11.2026)
 
@@ -118,6 +119,8 @@ def stuecke(bot: str, t: dict) -> list[tuple[int | str | None, dict]]:
         return [(None, _aus_alten(t))]
     if bot in PAARE:
         return [(bein, _aus_paar(t, bein)) for bein in ("aktie", "us500")]
+    if bot in EINZELN + RUNDEN and t.get("exit_geschaetzt"):   # auch sie lesen einen geschätzten Schluss nie nach
+        return [(None, {**t, "grund": "geschätzt", "exit_geschaetzt": False, "lang": True})]
     if bot not in TEILE:
         return [(None, t)]
     kopf = {k: t[k] for k in ("id", "epic", "opened_utc", "closed_utc") if k in t}
@@ -135,20 +138,21 @@ def _setze(t: dict, nr: int | str | None, felder: dict) -> dict:
 
 
 def _abgehakt(t: dict, nr: int | str | None, quelle: str | None = None) -> dict:
-    """Die Zeile, wenn der Broker den Schluss zeigt. Eine Schätzung von `ALTE` und `PAARE` ist dann keine mehr."""
+    """Die Zeile, wenn der Broker den Schluss zeigt. Eine Schätzung ist dann keine mehr."""
     neu = _setze(t, nr, {"exit_geprueft": True, **({} if quelle is None else {"exit_quelle": quelle})})
-    if nr is None and neu.get("geschaetzt"):
-        neu["geschaetzt"] = False
+    if nr is None:
+        neu.update({f: False for f in ("geschaetzt", "exit_geschaetzt") if neu.get(f)})
     if isinstance(nr, str) and neu.get(f"{nr}_exit_geschaetzt"):
         neu[f"{nr}_exit_geschaetzt"] = False
         neu["exit_geschaetzt"] = any(neu.get(f"{bein}_exit_geschaetzt") for bein in ("aktie", "us500"))
     return neu
 
 
-def schlusskurs(client, t: dict, jetzt: pd.Timestamp) -> tuple[float | None, str]:
-    """(Kurs, Quelle), zu dem die Position laut Kontoaktivität schloss, (None, "") ohne eindeutigen Schluss. Das Fenster
-    beginnt erst kurz vor dem Schluss: Die Eröffnung steht dort auch, mit dem Einstiegskurs, und darf nie als Schluss
-    gelten."""
+def schlusskurs(client, t: dict, jetzt: pd.Timestamp) -> tuple[float | None, str, list]:
+    """(Kurs, Quelle, Aktionen), zu dem die Position laut Kontoaktivität schloss, (None, "", []) ohne eindeutigen Schluss.
+    Die Aktionen stehen nur in der Ausgabe des Laufs: In allen Rohzeilen im Journal sind sie leer, die Bots lassen einen
+    Schluss mit der Quelle USER aber nur mit POSITION_CLOSED gelten (schluss_beim_broker). Das Fenster beginnt erst kurz
+    vor dem Schluss: Die Eröffnung steht dort auch, mit dem Einstiegskurs, und darf nie als Schluss gelten."""
     from gold.bot.runner import _activity_rows, close_activity
     zu = _zeit(t["closed_utc"])
     auf = _zeit(t.get("opened_utc"))
@@ -159,14 +163,14 @@ def schlusskurs(client, t: dict, jetzt: pd.Timestamp) -> tuple[float | None, str
         von = max(von, auf + pd.Timedelta(minutes=1))
     bis = min(zu + NACH, jetzt)
     if von >= bis:
-        return None, ""
+        return None, "", []
     zeilen = [z for z in _activity_rows(client, t["dealId"], von.to_pydatetime(), bis.to_pydatetime())
               if _zeit(z.get("dateUTC")) is not None and von <= _zeit(z["dateUTC"]) <= bis]
     schluss = close_activity(zeilen, von.isoformat()) or {}
     kurs = _zahl(schluss.get("level"))
     if not kurs or abs(kurs / float(t.get("bezug") or t["entry"]) - 1) > GLAUBHAFT:
-        return None, ""
-    return kurs, str(schluss.get("source") or "")
+        return None, "", []
+    return kurs, str(schluss.get("source") or ""), schluss.get("actions") or []
 
 
 def berichtigt(bot: str, t: dict, kurs: float, lot: float, eur_kurs: float | None, stempel: str) -> dict:
@@ -239,6 +243,44 @@ def _neu_gerechnet(bot: str, t: dict, nr: int | str | None, *wie) -> dict:
     return berichtigt(bot, t, *wie) if nr is None else berichtigt_teil(t, nr, *wie)
 
 
+def datei(journal: Path, bot: str) -> Path:
+    """Die Datei mit den Schlüssen des Bots: seine Trades, beim Zwilling mit vier Startzeiten seine Stücke."""
+    return journal / bot / ("stuecke.jsonl" if bot in RUNDEN else "trades.jsonl")
+
+
+def _schluessel(stueck: dict) -> tuple:
+    return stueck.get("versatz"), stueck.get("id")
+
+
+def fertige_stuecke(journal: Path, bot: str) -> set[tuple]:
+    """Die Stücke, deren Runde schon in trades.jsonl steht. Solange eine Runde offen ist, liegt ihr Stück auch noch im Zustand
+    des Bots, und den fasst dieses Programm nicht an. Es prüft das Stück dann, wenn die Runde fertig ist."""
+    return {_schluessel(s) for z in _zeilen(journal / bot / "trades.jsonl") if z.strip() for s in json.loads(z)["stuecke"]}
+
+
+def runde_nachziehen(zeilen: list[str], neu: dict, stempel: str) -> list[str]:
+    """Die Zeilen von trades.jsonl, in denen die Runde des berichtigten Stücks neu zusammengezählt ist, gerechnet wie beim
+    Buchen (gold/ausbruch4h_vier.py, runde_fertig). `r_confirm` ist das R der Runde vor der ersten Berichtigung."""
+    from gold.ausbruch4h_vier import runde_fertig
+    out = []
+    for z in zeilen:
+        t = json.loads(z) if z.strip() else {}
+        if any(_schluessel(s) == _schluessel(neu) for s in t.get("stuecke") or []):
+            teile = [{**s, "r": neu["r"], "pnl_eur": neu.get("pnl_eur")} if _schluessel(s) == _schluessel(neu) else s
+                     for s in t["stuecke"]]
+            t = {**t, **runde_fertig({"id": t["id"], "stuecke": teile}), "r_confirm": t.get("r_confirm", t["r"]),
+                 "berichtigt": stempel}
+            z = json.dumps(t, ensure_ascii=False, default=str)
+        out.append(z)
+    return out
+
+
+def _schreiben(pfad: Path, zeilen: list[str]) -> None:
+    text = "\n".join(zeilen) + "\n"
+    if zeilen and text != pfad.read_text(encoding="utf-8"):
+        pfad.write_text(text, encoding="utf-8")
+
+
 def _zeilen(pfad: Path) -> list[str]:
     return pfad.read_text(encoding="utf-8").splitlines() if pfad.exists() else []
 
@@ -247,13 +289,25 @@ def auftraege(journal: Path, jetzt: pd.Timestamp, hoechstens: int = HOECHSTENS) 
     """Je Bot die Zeilen seiner trades.jsonl, die noch nachgeprüft werden, die neuesten zuerst."""
     alle = []
     for bot in BOTS + ALTE:
-        for i, zeile in enumerate(_zeilen(journal / bot / "trades.jsonl")):
+        fertig = fertige_stuecke(journal, bot) if bot in RUNDEN else None
+        for i, zeile in enumerate(_zeilen(datei(journal, bot))):
             t = json.loads(zeile) if zeile.strip() else {}
-            if any(offen(s, jetzt) for _, s in stuecke(bot, t)):
+            if (fertig is None or _schluessel(t) in fertig) and any(offen(s, jetzt) for _, s in stuecke(bot, t)):
                 alle.append((_zeit(t["closed_utc"]), bot, i))
     out: dict[str, list[int]] = {}
     for _, bot, i in sorted(alle, reverse=True)[:hoechstens]:
         out.setdefault(bot, []).append(i)
+    return out
+
+
+def nach_konto(auf: dict[str, list[int]], konten: dict[str, str], journal: Path) -> dict[tuple[str, str], list[int]]:
+    """Die Zeilen aus auftraege() je (Konto, Bot), das Konto ist leer, wenn es nicht bekannt ist."""
+    out: dict[tuple[str, str], list[int]] = {}
+    for bot, nummern in auf.items():
+        zeilen = _zeilen(datei(journal, bot))
+        for i in nummern:
+            konto = konten.get(str(json.loads(zeilen[i]).get("konto") or "") if bot in ALTE else bot) or ""
+            out.setdefault((konto, bot), []).append(i)
     return out
 
 
@@ -263,14 +317,9 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
     from suche.demo_bots import eur_rate, quote_from_market
     ts = _zeit(jetzt)
     stempel = ts.isoformat(timespec="seconds")
-    ergebnis, rates, gruppen = [], {}, {}
-    for bot, nummern in auftraege(journal, ts, hoechstens).items():
-        zeilen = _zeilen(journal / bot / "trades.jsonl")
-        for i in nummern:
-            konto = konten.get(str(json.loads(zeilen[i]).get("konto") or "") if bot in ALTE else bot) or ""
-            gruppen.setdefault((konto, bot), []).append(i)
+    ergebnis, rates = [], {}
     # Bots auf demselben Konto nacheinander: Capital.com nimmt nur wenige Wechsel kurz hintereinander an
-    for (konto, bot), nummern in sorted(gruppen.items()):
+    for (konto, bot), nummern in sorted(nach_konto(auftraege(journal, ts, hoechstens), konten, journal).items()):
         if not konto:
             ergebnis.append({"bot": bot, "ergebnis": "kein Konto"})
             continue
@@ -279,8 +328,10 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
         except Exception as err:            # noqa: BLE001 - der nächste Lauf versucht es wieder
             ergebnis.append({"bot": bot, "ergebnis": f"Konto nicht erreichbar: {type(err).__name__}"})
             continue
-        pfad = journal / bot / "trades.jsonl"
+        pfad = datei(journal, bot)
+        runden_pfad = journal / bot / "trades.jsonl" if bot in RUNDEN else None
         zeilen, log = _zeilen(pfad), []
+        runden = _zeilen(runden_pfad) if runden_pfad else []
         for i, nr in [(n, nr) for n in nummern for nr, s in stuecke(bot, json.loads(zeilen[n])) if offen(s, ts)]:
             t = json.loads(zeilen[i])
             s = dict(stuecke(bot, t))[nr]
@@ -288,7 +339,9 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
             wer = {"bot": name, "trade": t.get("id"), "zu": s["closed_utc"],
                    **({} if nr is None else {"teil": nr if isinstance(nr, str) else nr + 1})}
             try:
-                kurs, quelle = schlusskurs(client, s, ts)
+                kurs, quelle, aktionen = schlusskurs(client, s, ts)
+                if kurs is not None:
+                    wer |= {"quelle": quelle, "aktionen": aktionen}
                 if kurs is None and ts - _zeit(s["closed_utc"]) < AUFGEBEN:
                     ergebnis.append({**wer, "ergebnis": "Schluss noch nicht in der Kontoaktivität"})
                     continue
@@ -304,6 +357,8 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
                     neu = _abgehakt(neu, nr, quelle)
                     angaben = {"kurs_alt": s["exit"], "kurs_neu": dict(stuecke(bot, neu))[nr]["exit"],
                                "r_alt": t.get("r"), "r_neu": neu.get("r")}
+                    if runden_pfad:
+                        runden = runde_nachziehen(runden, neu, stempel)
                     ergebnis.append({**wer, "ergebnis": "berichtigt", **angaben})
                     log.append({"time": stempel, **({"bot": name} if bot in ALTE else {}),
                                 "event": "Schlusskurs berichtigt", "markt": t.get("markt"), "epic": s.get("epic"),
@@ -312,9 +367,9 @@ def pruefe(client, konten: dict[str, str], journal: Path, jetzt: datetime, hoech
                 ergebnis.append({**wer, "ergebnis": f"nicht lesbar: {str(err)[:120]}"})
                 continue
             zeilen[i] = json.dumps(neu, ensure_ascii=False, default=str)
-        neuer_text = "\n".join(zeilen) + "\n"
-        if neuer_text != pfad.read_text(encoding="utf-8"):
-            pfad.write_text(neuer_text, encoding="utf-8")
+        if runden_pfad:
+            _schreiben(runden_pfad, runden)
+        _schreiben(pfad, zeilen)
         if log:
             with open(journal / bot / "log.jsonl", "a", encoding="utf-8") as fh:
                 fh.writelines(json.dumps(z, ensure_ascii=False, default=str) + "\n" for z in log)
@@ -348,6 +403,10 @@ def main(argv: list[str]) -> int:
     print("Offene Schlusskurse:", {bot: len(n) for bot, n in auf.items()} or "keine")
     if args.nur_zeigen or not auf:
         return 0
+    konten = alle_konten()
+    if not any(konto for konto, _ in nach_konto(auf, konten, JOURNAL)):
+        print("Zu keiner Zeile ist das Konto bekannt, nichts nachgeprüft")
+        return 0
     creds = clean_credentials({k: os.environ.get(k, "") for k in CRED_KEYS})
     if not all(creds):
         print("Keine Capital.com-Zugangsdaten, nichts nachgeprüft")
@@ -355,7 +414,7 @@ def main(argv: list[str]) -> int:
     client = CapitalClient(*creds, environment="demo")
     client.login()
     try:
-        ergebnis = pruefe(client, alle_konten(), JOURNAL, jetzt)
+        ergebnis = pruefe(client, konten, JOURNAL, jetzt)
     finally:
         with contextlib.suppress(Exception):
             client.logout()

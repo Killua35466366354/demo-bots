@@ -2,147 +2,24 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-22T14:47:12",
+ "stand": "2026-12-22T15:02:30",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
- "status": "2 offen (Verkauf ab 3648.20, Verkauf ab 3636.46), große Box: Verkauf",
+ "status": "kein Trade offen, große Box: keine (1 Std. und 4 Std. uneinig)",
  "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
  "backtest": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
  "vorab": "suche/VORAB_gold_grossbox.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "2026-12-21T09:00",
-   "art": "a",
-   "richtung": -1,
-   "einstieg_zeit": "2026-12-21 09:00:00",
-   "dist": 28.3,
-   "tp1": true,
-   "einstand": "2026-12-21T14:31:55",
-   "teile": [
-    {
-     "size": 0.06,
-     "entry": 3648.2,
-     "stop": 3676.5,
-     "ziel": 3619.9,
-     "offen": false
-    },
-    {
-     "size": 0.12,
-     "entry": 3648.08,
-     "stop": 3648.08,
-     "ziel": null,
-     "offen": true
-    }
-   ]
-  },
-  {
-   "id": "2026-12-21T12:30",
-   "art": "c",
-   "richtung": -1,
-   "einstieg_zeit": "2026-12-21 12:30:00",
-   "dist": 15.37,
-   "tp1": true,
-   "einstand": "2026-12-21T14:16:50",
-   "teile": [
-    {
-     "size": 0.11,
-     "entry": 3636.46,
-     "stop": 3651.83,
-     "ziel": 3621.09,
-     "offen": false
-    },
-    {
-     "size": 0.23,
-     "entry": 3636.35,
-     "stop": 3636.35,
-     "ziel": null,
-     "offen": true
-    }
-   ]
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 47,
-  "pf_r": 1.537,
-  "summe_r": 9.1,
-  "trefferquote": 0.596,
-  "summe_eur": 39.26,
+  "trades": 49,
+  "pf_r": 1.708,
+  "summe_r": 12.0,
+  "trefferquote": 0.612,
+  "summe_eur": 53.25,
   "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt"
  },
  "letzte_trades": [
-  {
-   "id": "2026-12-14T15:30",
-   "art": "c",
-   "signal": "2026-12-14 15:30:00",
-   "einstieg_zeit": "2026-12-14 15:30:00",
-   "opened_utc": "2026-12-14T15:31:41",
-   "dist": 30.33,
-   "richtung": -1,
-   "seite": "Verkauf",
-   "size": 0.16,
-   "entry": 3675.55,
-   "exit": 3695.24,
-   "closed_utc": "2026-12-15T04:01:51",
-   "r": -0.649,
-   "pnl_usd": -3.15,
-   "pnl_eur": -2.94,
-   "teile": [
-    {
-     "dealId": "00000000-7ab6-344b-049c-70210015549e",
-     "size": 0.05,
-     "entry": 3675.54,
-     "exit": 3695.16,
-     "grund": "neue_box",
-     "ziel_nr": 1
-    },
-    {
-     "dealId": "00000000-7ab6-345a-049c-70210015549e",
-     "size": 0.11,
-     "entry": 3675.55,
-     "exit": 3695.28,
-     "grund": "neue_box",
-     "ziel_nr": 2
-    }
-   ],
-   "erstes_ziel": false
-  },
-  {
-   "id": "2026-12-16T06:00",
-   "art": "a",
-   "signal": "2026-12-16 06:00:00",
-   "einstieg_zeit": "2026-12-16 06:00:00",
-   "opened_utc": "2026-12-16T06:01:51",
-   "dist": 29.66,
-   "richtung": -1,
-   "seite": "Verkauf",
-   "size": 0.18,
-   "entry": 3684.1,
-   "exit": 3654.3,
-   "closed_utc": "2026-12-16T21:01:51",
-   "r": 1.005,
-   "pnl_usd": 5.36,
-   "pnl_eur": 5.03,
-   "teile": [
-    {
-     "dealId": "00000000-7b14-2238-049c-70210015549e",
-     "size": 0.06,
-     "entry": 3684.03,
-     "exit": 3654.36,
-     "grund": "ziel",
-     "ziel_nr": 1
-    },
-    {
-     "dealId": "00000000-7b14-2247-049c-70210015549e",
-     "size": 0.12,
-     "entry": 3684.13,
-     "exit": 3654.27,
-     "grund": "neue_box",
-     "ziel_nr": 2
-    }
-   ],
-   "erstes_ziel": true
-  },
   {
    "id": "2026-12-16T08:00",
    "art": "b",
@@ -430,28 +307,85 @@
     }
    ],
    "erstes_ziel": true
+  },
+  {
+   "id": "2026-12-21T09:00",
+   "art": "a",
+   "signal": "2026-12-21 09:00:00",
+   "einstieg_zeit": "2026-12-21 09:00:00",
+   "opened_utc": "2026-12-21T09:01:51",
+   "dist": 28.3,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "size": 0.18,
+   "entry": 3648.12,
+   "exit": 3611.53,
+   "closed_utc": "2026-12-22T15:02:30",
+   "r": 1.293,
+   "pnl_usd": 6.59,
+   "pnl_eur": 6.15,
+   "teile": [
+    {
+     "dealId": "00000000-7c35-0312-049c-70210015549e",
+     "size": 0.06,
+     "entry": 3648.2,
+     "exit": 3619.82,
+     "grund": "ziel",
+     "ziel_nr": 1
+    },
+    {
+     "dealId": "00000000-7c35-033e-049c-70210015549e",
+     "size": 0.12,
+     "entry": 3648.08,
+     "exit": 3607.39,
+     "grund": "neue_box",
+     "ziel_nr": 2
+    }
+   ],
+   "erstes_ziel": true
+  },
+  {
+   "id": "2026-12-21T12:30",
+   "art": "c",
+   "signal": "2026-12-21 12:30:00",
+   "einstieg_zeit": "2026-12-21 12:30:00",
+   "opened_utc": "2026-12-21T12:32:06",
+   "dist": 15.37,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "size": 0.34,
+   "entry": 3636.39,
+   "exit": 3611.68,
+   "closed_utc": "2026-12-22T15:02:30",
+   "r": 1.607,
+   "pnl_usd": 8.4,
+   "pnl_eur": 7.84,
+   "teile": [
+    {
+     "dealId": "00000000-7c36-5fa1-049c-70210015549e",
+     "size": 0.11,
+     "entry": 3636.46,
+     "exit": 3621.05,
+     "grund": "ziel",
+     "ziel_nr": 1
+    },
+    {
+     "dealId": "00000000-7c36-5fb4-049c-70210015549e",
+     "size": 0.23,
+     "entry": 3636.35,
+     "exit": 3607.2,
+     "grund": "neue_box",
+     "ziel_nr": 2
+    }
+   ],
+   "erstes_ziel": true
   }
  ],
  "blick": {
   "kerzen": 2268,
-  "letzte_kerze": "2026-12-22 14:30:00",
-  "kurs": 3620.43,
-  "grosse_box": "Verkauf",
-  "modell_offen": [
-   {
-    "einstieg_zeit": "2026-12-21 09:00:00",
-    "richtung": -1,
-    "art": "a",
-    "einstieg": 3645.64,
-    "stop": 3676.28
-   },
-   {
-    "einstieg_zeit": "2026-12-21 12:30:00",
-    "richtung": -1,
-    "art": "c",
-    "einstieg": 3638.37,
-    "stop": 3651.55
-   }
-  ]
+  "letzte_kerze": "2026-12-22 14:45:00",
+  "kurs": 3606.96,
+  "grosse_box": "keine (1 Std. und 4 Std. uneinig)",
+  "modell_offen": []
  }
 }

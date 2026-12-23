@@ -1,4 +1,4 @@
-"""Die Probe für tests.yml: Tests vor den Bot-Schritten, wenn die Prüfung alle ihre Bots abgelöst hat."""
+"""Die Probe für tests.yml: Tests vor den Bot-Schritten, mit Zugangsdaten und nachdem die Prüfung ihre Bots abgelöst hat."""
 
 import json
 from pathlib import Path
@@ -41,6 +41,25 @@ def test_ein_test_wie_bei_williams_faellt_auf(tmp_path, capsys):
 
 def test_ein_test_der_beide_faelle_kennt_bleibt_gruen(tmp_path):
     assert pa.probe(_repo(tmp_path, "k['zuordnung'].get('a') or '111111110001' in k['frei']")) == []
+
+
+def test_ein_test_der_ohne_zugangsdaten_rechnet_faellt_auf(tmp_path, monkeypatch):
+    """Der Fall vom 23.12.2026: Der Test war im PR-Check grün, weil dort keine Zugangsdaten in der Umgebung stehen."""
+    monkeypatch.delenv("CAPITAL_API_KEY", raising=False)
+    monkeypatch.setenv("NO_PROXY", "*")
+    root = _repo(tmp_path, "'CAPITAL_API_KEY' not in __import__('os').environ")
+    assert pa.probe(root) == []                                                  # dieser Workflow gibt kein Secret weiter
+    wf = root / ".github/workflows/demo-bots.yml"
+    wf.write_text(wf.read_text(encoding="utf-8") + "env: ${{ secrets.CAPITAL_API_KEY }}\n", encoding="utf-8")
+    assert pa.probe(root) == ["tests/test_a.py"]
+    env = pa.umgebung(root)
+    assert env["CAPITAL_API_KEY"] == "erfunden" and env["NO_PROXY"] == "" and env["HTTPS_PROXY"] == "http://127.0.0.1:9"
+
+
+def test_die_probe_kennt_alle_secrets_der_bot_schritte():
+    env = pa.umgebung()
+    assert all(env[n] == "erfunden" for n in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_API_PASSWORD",
+                                              "TIINGO_TOKEN", "NTFY_TOKEN"))
 
 
 def test_die_probe_kennt_die_bot_schritte_und_laeuft_bei_jedem_pr():

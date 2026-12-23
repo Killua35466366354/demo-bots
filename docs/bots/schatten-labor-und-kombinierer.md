@@ -34,3 +34,12 @@
   `python -m suche.schatten_quelle <Kursordner> <Kerzenordner> <JJJJ-MM>` sie gegen den Teil, den HistData hat, wirft
   Uhrzeiten weg, die HistData nie liefert, und legt sie als Monatsdateien ab. Fällt ein Markt durch, wird nichts übernommen.
   Die Teilmonate von HistData bleiben in `monate/teil/`, die Akte steht in `monate/quelle.json`.
+- **Fremde Reihen** (seit 23.12.2026): 15 der 53 Fassungen lesen VIX, VIX3M, US-Zinsen (`DGS10`, `DGS2`, `DFII10`), DIX oder
+  die Funding-Sätze von Binance. Bis dahin lud das Labor nur den DIX nach. Die anderen Dateien endeten am 18.11.2026 oder
+  früher, neun Fassungen hätten ohne Warnung null Trades gezählt und vier falsche (gefunden vom Verbesserungs-Komitee, bevor
+  zum ersten Mal gezählt wurde). `nachladen` holt jetzt alle als neue Dateien nach `strategie-suche/daten/monate/`, aus
+  denselben Quellen wie in den versiegelten Regeldateien. `daten/fred/` und `krypto/funding/` bleiben unberührt, denn ihre
+  Prüfsummen stehen in versiegelten Regeldateien. `daten` nimmt die alten Werte von dort und hängt nur neuere Tage an.
+  `zaehlen` bricht ab, wenn eine Reihe seit dem Zählbeginn mehr als 5 Tage ohne Wert ist (Funding 1 Tag), auch am Ende. Das
+  Datum des letzten Werts steht in `suche/ergebnis_schatten.json` unter `fremde_reihen_bis`. Eine neue Reihe gehört in `REIHEN`
+  in `suche/schatten.py`, ein Test vergleicht die Liste mit allen gezählten Fassungen.

@@ -1,0 +1,90 @@
+# Übungs-Bot "Übung: Gold über dem 15-Tage-Hoch", live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/uebung_bots.py, Regel: suche/uebung_regeln.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 23.12.2026 im Projekt-Chat:
+# - 22:39 UTC: "kannst du den von 1 bis 5 mit den einzelnen Regeln so einrichten, eventuell, dass wenn diese Sachen nochmal so
+#   vorkommen, mit diesen Regeln getradet werden können".
+# - 22:42 UTC: "dann brauchst du das nicht nochmal warten, bis es nochmal vorkommt, um es dazu zu bestätigen, sondern kannst es
+#   beim nächsten Mal vorkommen direkt nehmen" und, wo der Rückblick schwach war, "ob es mit den News abgleichbar ist und dann
+#   musst du halt die Regeln verschärfen".
+# - 22:43 UTC: "Soll halt grob perfekt zur Vergangenheit passen".
+#
+# Ehrlich vorab:
+# - Diese Regel hat KEINEN versiegelten Test bestanden. Die Jahre 2024 bis 2026 waren schon angeschaut, der Rückblick unten ist
+#   darum kein Beweis. Für alle fünf Übungs-Bots zusammen wurden acht Fassungen gerechnet, jede einmal, mit vorher
+#   aufgeschriebener Auswahl (Projektordner bot-rat/uebung-bots/VORHER.md, sha256
+#   b0f72ba408035b45f961bc58a6986aa418e20a8fc517f00da2a10001074e0be3).
+# - Die Verschärfung ist der Tagestrend. Ohne ihn waren es 138 Trades mit Gewinnfaktor 1,69, die Verkäufe brachten fast
+#   nichts (1,18) und vor 2024 blieb nichts übrig. Gold stieg 2024 bis 2026 wegen der Käufe der Zentralbanken und sinkender
+#   Zinsen, darum zählt ein Ausbruch nur mit dem Trend.
+# - Vor 2024 brachte die Regel auch mit Trend nichts (251 Trades, 1,01). Steigt Gold nicht weiter, verdient sie wohl nichts.
+# - Kiron hatte am 18.11.2026 keinen achten Gold-Bot gewollt (suche/VORAB_gold_extrem.yaml). Sein Auftrag vom 23.12.2026
+#   geht vor. Die Gold-Bots verlieren oft gemeinsam.
+# - Erwartet wird die Hälfte des Rückblicks (VK-36), bei dieser Regel etwa 5 Euro im Monat bei 5 Euro Risiko.
+
+format: 1
+bot:
+  id: uebung-gold-hoch15
+  name: "Übung: Gold über dem 15-Tage-Hoch"
+  regel: hoch15
+  maerkte: [GOLD]    # Epics bei Capital.com
+  werte:
+    tage: 15                           # so viele Broker-Tage (Mitternacht Athen) zählen für Hoch und Tief
+    puffer: 0.0009                     # Kaufmarke 0,09 % über dem Hoch, Verkaufsmarke 0,09 % unter dem Tief
+    min_stunden: 9                     # so viele Stundenkerzen braucht ein Tag, der mitzählt
+    von_std: 2                         # Broker-Zeit, in Berlin 1 bis 18 Uhr, Montag bis Freitag
+    bis_std: 19
+    stop_anteil: 0.006                 # Stop 0,6 % vom Kurs
+    ziel_anteil: 0.021                 # Ziel 2,1 % vom Kurs
+    halte_min: 10080                   # höchstens sieben Tage
+    trend: true                        # nur mit dem Tagestrend (Verschärfung)
+  nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}      # Gebühr über Nacht, Anteil am Wert im Jahr, der Bot bucht sie selbst
+  risiko_eur: 5.0
+  text: >-
+    Gold steigt über das höchste Hoch der letzten 15 Tage plus 0,09 % und war in der Stunde davor noch darunter, dann Kauf.
+    Verkauf gespiegelt am tiefsten Tief. Nur mit dem Tagestrend (Schluss über dem EMA 50 und EMA 50 höher als vor fünf Tagen).
+    Stop 0,6 %, Ziel 2,1 %, höchstens sieben Tage, 5 Euro Risiko.
+  rueckblick: >-
+    Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 112 Trades, Gewinnfaktor 1,88 und plus 65 R. Vor 2024 nur
+    1,01. Fast der ganze Gewinn kommt aus Käufen in einem steigenden Goldmarkt.
+
+rueckblick:                            # 01/2024 bis 30.10.2026, nach Kosten, Kauf fünf Minuten nach dem Signal
+  trades: 112
+  gewinnfaktor: 1.88
+  summe_r: 65.0
+  gewinnfaktor_kosten_1_5: 1.84
+  je_jahr: {2024: 1.64, 2025: 1.74, 2026: 2.37}
+  je_seite: {kauf: 1.96, verkauf: 1.55}
+  ohne_die_5_besten: 1.64
+  vor_2024: {trades: 251, gewinnfaktor: 1.01}
+  spaeter: im anderen Viertelstunden-Raster 1.64
+  kostenzahl: 0.09                     # Sieb aus suche/beweiskraft.py (VK-37), Grenze 1
+  tagesbeginn_verschoben: {6_std: 1.73, 12_std: 1.67, 18_std: 1.87}      # Lehre 70, Auskunft
+
+konto:
+  name: "US500"
+  geteilt_mit: [us500-ruecksetzer, r5-ruecksetzer-us100, r7-nasdaq-noise-long]
+  warum_es_geht: >-
+    Die drei handeln nur US-Indizes, Gold und Krypto handelt dort niemand. Jeder Bot kennt seine Positionen an der Deal-ID und
+    fasst fremde nie an. Mindestens 200 Euro bleiben für die drei frei, eine Order bindet höchstens 40 % des freien Gelds.
+    Wollen zwei Übungs-Bots auf einem Markt in verschiedene Richtungen, braucht das Konto den Hedging-Modus. Ohne ihn lässt der
+    Bot den zweiten Trade aus.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml, ein Schritt für alle fünf Übungs-Bots
+  frist_min: 25                        # so lange nach dem Signal darf er noch kaufen, danach verfällt es
+  order: >-
+    Zum Markt, Stop und Ziel liegen beim Broker, am Bid gemessen wie im Rückblick. Nie eine zweite Order für dieselbe
+    Signalzeit. Höchstens ein Trade je Markt. Fehlen Kurse, wartet der Bot bis zum Ende der Frist und lässt den Trade dann
+    aus.
+  sicherung: Ab -25 R seit Start nichts Neues mehr, zurück nur mit Kirons Entscheidung
+
+urteil:
+  zwischencheck: Nach 15 Trades Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen
+  nach_40: Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn zu stoppen oder neu zu bauen
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach
+    100 gezählten Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden
+    und Kirons Wahl. Die Karte muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks sind 100
+    Trades nach etwa zweieinhalb Jahren erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu

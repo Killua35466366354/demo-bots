@@ -1,0 +1,86 @@
+# Übungs-Bot "Übung: Coinbase-Aufschlag", live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/uebung_bots.py, Regel: suche/uebung_regeln.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 23.12.2026 im Projekt-Chat:
+# - 22:39 UTC: "kannst du den von 1 bis 5 mit den einzelnen Regeln so einrichten, eventuell, dass wenn diese Sachen nochmal so
+#   vorkommen, mit diesen Regeln getradet werden können".
+# - 22:42 UTC: "dann brauchst du das nicht nochmal warten, bis es nochmal vorkommt, um es dazu zu bestätigen, sondern kannst es
+#   beim nächsten Mal vorkommen direkt nehmen" und, wo der Rückblick schwach war, "ob es mit den News abgleichbar ist und dann
+#   musst du halt die Regeln verschärfen".
+# - 22:43 UTC: "Soll halt grob perfekt zur Vergangenheit passen".
+#
+# Ehrlich vorab:
+# - Diese Regel hat KEINEN versiegelten Test bestanden. Die Jahre 2024 bis 2026 waren schon angeschaut, der Rückblick unten ist
+#   darum kein Beweis. Für alle fünf Übungs-Bots zusammen wurden acht Fassungen gerechnet, jede einmal, mit vorher
+#   aufgeschriebener Auswahl (Projektordner bot-rat/uebung-bots/VORHER.md, sha256
+#   b0f72ba408035b45f961bc58a6986aa418e20a8fc517f00da2a10001074e0be3).
+# - Nur 95 Trades und plus 8 R in 34 Monaten. Der weite Stop macht jeden Trade klein, der Bot bringt auch im guten Fall nur
+#   wenige Cent bis Euro.
+# - Eine Verschärfung wurde nicht gerechnet, alle drei Jahre waren im Plus.
+# - Der Bot liest die Kurse öffentlich bei Coinbase und Binance, ohne Konto und ohne Schlüssel. Fallen sie aus, handelt er
+#   nicht.
+# - Erwartet wird die Hälfte des Rückblicks (VK-36), bei dieser Regel etwa 0,60 Euro im Monat bei 5 Euro Risiko.
+
+format: 1
+bot:
+  id: uebung-coinbase
+  name: "Übung: Coinbase-Aufschlag"
+  regel: aufschlag
+  maerkte: [BTCUSD, ETHUSD]    # Epics bei Capital.com
+  werte:
+    mittel_std: 24                     # Aufschlag von Coinbase gegen Binance im Mittel eines Tages
+    mittel_min: 18
+    fenster_std: 720                   # verglichen mit den letzten 30 Tagen
+    fenster_min: 500
+    z_ueber: 2.0                       # so viele Streuungen über dem Mittel
+    stop_atr: 2.0                      # Stop zwei ATR 14 der Tage
+    halte_min: 1440                    # Ausstieg nach einem Tag
+  nacht_pro_jahr: {kauf: 0.2, verkauf: 0.2}      # Gebühr über Nacht, Anteil am Wert im Jahr, der Bot bucht sie selbst
+  risiko_eur: 5.0
+  text: >-
+    Jede volle Stunde. Ist Bitcoin oder Ether auf Coinbase im Mittel der letzten 24 Stunden ungewöhnlich viel teurer als auf
+    Binance (zwei Streuungen über dem Mittel der letzten 30 Tage), dann Kauf, weil große US-Käufer da sind. Stop zwei ATR 14,
+    kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.
+  rueckblick: >-
+    Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit nur 95 Trades, Gewinnfaktor 1,81 und plus 8 R. Ohne die fünf
+    besten Trades bleiben 1,21.
+
+rueckblick:                            # 01/2024 bis 30.10.2026, nach Kosten, Kauf fünf Minuten nach dem Signal
+  trades: 95
+  gewinnfaktor: 1.81
+  summe_r: 8.1
+  gewinnfaktor_kosten_1_5: 1.74
+  je_jahr: {2024: 1.53, 2025: 1.58, 2026: 2.95}
+  je_seite: {kauf: 1.81}
+  ohne_die_5_besten: 1.21
+  vor_2024: {trades: 150, gewinnfaktor: 1.78}
+  spaeter: {15_min: 1.74}
+  kostenzahl: 0.14                     # Sieb aus suche/beweiskraft.py (VK-37), Grenze 1
+  verschobene_startzeit: Entfällt, die Regel sieht jede Stunde nach
+
+konto:
+  name: "US500"
+  geteilt_mit: [us500-ruecksetzer, r5-ruecksetzer-us100, r7-nasdaq-noise-long]
+  warum_es_geht: >-
+    Die drei handeln nur US-Indizes, Gold und Krypto handelt dort niemand. Jeder Bot kennt seine Positionen an der Deal-ID und
+    fasst fremde nie an. Mindestens 200 Euro bleiben für die drei frei, eine Order bindet höchstens 40 % des freien Gelds.
+    Wollen zwei Übungs-Bots auf einem Markt in verschiedene Richtungen, braucht das Konto den Hedging-Modus. Ohne ihn lässt der
+    Bot den zweiten Trade aus.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml, ein Schritt für alle fünf Übungs-Bots
+  frist_min: 25                        # so lange nach dem Signal darf er noch kaufen, danach verfällt es
+  order: >-
+    Zum Markt, Stop liegt beim Broker, am Bid gemessen wie im Rückblick. Nie eine zweite Order für dieselbe Signalzeit.
+    Höchstens ein Trade je Markt. Fehlen Kurse, wartet der Bot bis zum Ende der Frist und lässt den Trade dann aus.
+  sicherung: Ab -25 R seit Start nichts Neues mehr, zurück nur mit Kirons Entscheidung
+
+urteil:
+  zwischencheck: Nach 15 Trades Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen
+  nach_40: Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn zu stoppen oder neu zu bauen
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach
+    100 gezählten Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden
+    und Kirons Wahl. Die Karte muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks sind 100
+    Trades nach etwa drei Jahren erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu

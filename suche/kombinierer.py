@@ -23,6 +23,10 @@ des Trades, nicht der nachgezogene (suche/VORAB_kombinierer_margin_stop.yaml).
 Gold-Duo doppelt (seit 25.11.2026, suche/gold_duo.py, suche/VORAB_gold_duo_doppelt.yaml): eine eigene Zählung ohne
 Order, Gold-Bot C/B und Pine-K5 mit doppeltem Einsatz auf einem gedachten Konto mit 1.000 €. Sie steht als eigener
 Abschnitt am Ende des Berichts und unter "gold_duo" in der JSON-Datei. Ein Fehler dort hält den Kombinierer nie auf.
+
+Herausgefallene Bots (seit 23.12.2026): Die Gruppe lässt einen Bot mit schlechtem Gewinnfaktor mit allen seinen Trades weg
+(suche/VORAB_aufstieg_alle.yaml). Der Satz und der Bericht nennen ihn darum beim Namen und zeigen zum Vergleich dieselbe
+Rechnung mit ihm (Gruppe "demo_mit_draussen"). Kein Urteil hängt daran.
 """
 from __future__ import annotations
 
@@ -272,6 +276,10 @@ def demo_gruppen(now: datetime | None = None, m: dict | None = None) -> tuple[di
         alle = [x for ts in gruppen.values() for x in ts]
         for ts in gruppen.values():
             margin_auffuellen(ts, alle)
+    draussen = [d["id"] for d in (v.get("gruppe") or {}).get("draussen", [])]
+    weg = [x for bid in draussen for x in als_konto_trades(bid, sammeln.get("gruppe", {}).get(bid, []), m)]
+    if weg:                                             # nach dem Auffüllen, damit sich an den anderen Gruppen nichts ändert
+        gruppen["demo_mit_draussen"] = [*gruppen["demo_gruppe"], *(weg if m is None else margin_auffuellen(weg, weg + alle))]
     return gruppen, v
 
 
@@ -309,12 +317,16 @@ def satz(stand: dict) -> str:
     if not g or not g["ohne_grenzen"]["trades"]:
         return "Der Kombinierer wartet auf die ersten Demo-Trades der Gruppe aller Bots."
     o, k = g["ohne_grenzen"], g["konto"]
-    return (f"Alle Demo-Bots zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei {_eur(o['summe_eur'])} "
+    a, weg = stand["gruppen"].get("demo_mit_draussen"), " und ".join(stand.get("draussen", []))
+    return (f"Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei {_eur(o['summe_eur'])} "
             f"nach {o['trades']} Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) "
             f"hätte es {k['genommen']} davon genommen und {_eur(k['summe_eur'])} gebracht."
             + (f" Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es "
                f"{g['konto_margin']['genommen']} Trades und {_eur(g['konto_margin']['summe_eur'])} gewesen."
-               if "konto_margin" in g else ""))
+               if "konto_margin" in g else "")
+            + (f" Nicht dabei ist {weg}, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne "
+               f"Grenzen {_eur(a['ohne_grenzen']['summe_eur'])} nach {a['ohne_grenzen']['trades']} Trades und mit den Regeln "
+               f"eines echten Kontos {_eur(a['konto']['summe_eur'])}." if a and weg else ""))
 
 
 def bericht(stand: dict) -> str:
@@ -324,8 +336,11 @@ def bericht(stand: dict) -> str:
          "Sicherheitsgeld, das der Broker für offene Trades festhält. "
          + ("Seit dem 22.12.2026 zählt dafür der erste Stop eines Trades, nicht der nachgezogene "
             "(suche/VORAB_kombinierer_margin_stop.yaml). " if stand.get("erster_stop") else "") + "Nur Demokonten, nur Auskunft, kein Bot liest "
-         "diese Datei.", ""]
-    titel = {"demo_gruppe": "Gruppe aller Bots (wie im Demo-Vergleich)", "demo_kern": "Kern-Kombi"}
+         "diese Datei. Es zählen nur geschlossene Trades mit Stop. Schließt ein Trade, der noch offen ist, kann sich "
+         "nachträglich ändern, welche anderen das Konto genommen hätte.", ""]
+    weg = ", ".join(stand.get("draussen", []))
+    titel = {"demo_gruppe": "Gruppe aller Bots (wie im Demo-Vergleich)" + (f", ohne {weg}" if weg else ""),
+             "demo_kern": "Kern-Kombi", "demo_mit_draussen": f"Zum Vergleich die Gruppe mit {weg}"}
     for g, erg in stand["gruppen"].items():
         z += [f"## {titel.get(g, g)}", "", "| Regeln | Trades genommen | verpasst | Summe | größter Rückgang | "
               "Schnitt je Monat | größte Margin |", "|---|---|---|---|---|---|---|"]
@@ -351,10 +366,13 @@ def stand(now: datetime | None = None) -> dict | None:
     m = regel_margin()
     k = mit_margin(k, m)
     now = now or datetime.now(timezone.utc)
-    gruppen, _ = demo_gruppen(now, m)
+    gruppen, v = demo_gruppen(now, m)
     out = {"format": 1, "tag": now.astimezone(timezone.utc).date().isoformat(), "topf_eur": k["topf_eur"],
            "eur_je_r": k["topf_eur"] * k["risiko_je_trade_pct"] / 100, "regeln": k["regeln"],
            "gruppen": {g: alle_regeln(ts, k) for g, ts in gruppen.items()}}
+    if "demo_mit_draussen" in gruppen:
+        da = {x["id"] for x in gruppen["demo_mit_draussen"]}
+        out["draussen"] = [d["id"] for d in v["gruppe"]["draussen"] if d["id"] in da]
     if m is not None:
         out["erster_stop"] = m["erster_stop"]
         out["margin_geschaetzt"] = {g: [sum(1 for x in ts if x.get("margin_geschaetzt") or x.get("margin_je_r") is None),

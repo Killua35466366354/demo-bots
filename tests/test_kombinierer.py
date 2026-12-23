@@ -74,7 +74,42 @@ def test_satz_ohne_doppelpunkt_und_semikolon():
     tr = [t(1, "A", "2026-01-05 10:00", "2026-01-05 12:00", 2.0)]
     s = {"tag": "2026-01-06", "gruppen": {"demo_gruppe": k.alle_regeln(tr, rg)}}
     satz = k.satz(s)
-    assert "+20 €" in satz and ":" not in satz and ";" not in satz
+    assert "+20 €" in satz and ":" not in satz and ";" not in satz and "Nicht dabei" not in satz
+
+
+def _vergleich(mitglieder, draussen):
+    def vergleich(now=None, sammeln=None):
+        zeit = {"opened_utc": "2026-12-01T10:00:00", "closed_utc": "2026-12-01T12:00:00"}
+        sammeln["gruppe"] = {"gold-cb": [{**zeit, "r": 2.0, "entry": 4000.0, "stop_start": 3980.0}],
+                             "pine-tp3": [{**zeit, "r": -3.0, "entry": 4000.0, "stop_start": 3990.0}], "scalp-de40": []}
+        sammeln["kern"] = {}
+        return {"gruppe": {"mitglieder": mitglieder, "draussen": [{"id": b, "warum": "Gewinnfaktor"} for b in draussen]}}
+    return vergleich
+
+
+def test_herausgefallene_bots_werden_genannt_und_daneben_gerechnet(monkeypatch):
+    from suche import vergleich as vg
+    monkeypatch.setattr(k, "_gold_duo", lambda now: None)
+    monkeypatch.setattr(vg, "vergleich", _vergleich(["gold-cb", "scalp-de40"], ["pine-tp3"]))
+    s = k.stand()
+    assert s["draussen"] == ["pine-tp3"] and list(s["gruppen"]) == ["demo_gruppe", "demo_kern", "demo_mit_draussen"]
+    assert s["gruppen"]["demo_gruppe"]["ohne_grenzen"]["summe_eur"] == 20.0          # die versiegelte Gruppe bleibt
+    mit = s["gruppen"]["demo_mit_draussen"]["ohne_grenzen"]
+    assert mit["summe_eur"] == -10.0 and mit["trades"] == 2 and s["margin_geschaetzt"]["demo_mit_draussen"] == [0, 2]
+    assert "Nicht dabei ist pine-tp3" in s["satz"] and "−10 € nach 2 Trades" in s["satz"]
+    assert ":" not in s["satz"] and ";" not in s["satz"]
+    text = k.bericht(s)
+    assert "## Gruppe aller Bots (wie im Demo-Vergleich), ohne pine-tp3" in text
+    assert "## Zum Vergleich die Gruppe mit pine-tp3" in text
+
+
+def test_ohne_herausgefallene_trades_kein_vergleich(monkeypatch):
+    from suche import vergleich as vg
+    monkeypatch.setattr(k, "_gold_duo", lambda now: None)
+    monkeypatch.setattr(vg, "vergleich", _vergleich(["gold-cb", "pine-tp3"], ["scalp-de40"]))   # draussen, aber ohne Trade
+    s = k.stand()
+    assert "draussen" not in s and "demo_mit_draussen" not in s["gruppen"] and "Nicht dabei" not in s["satz"]
+    assert "Zum Vergleich die Gruppe" not in k.bericht(s)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

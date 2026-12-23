@@ -14,7 +14,9 @@
 - **Kombinierer** (`suche/kombinierer.py`, Schritt im 15-Minuten-Lauf): rechnet die Gruppe aller Bots und die
   Kern-Kombi als ein Konto mit 1.000 € und 10 € je R, ohne Grenzen und mit den Regeln eines echten Kontos
   (höchstens 3 offen, einer je Markt, Tagesstopp 3 %, Bremse 20 %). Die Trades kommen aus `suche/vergleich.py`
-  (`sammeln`), es gibt keine zweite Liste. Ergebnis in `journal/kombinierer.md`.
+  (`sammeln`), es gibt keine zweite Liste. Ergebnis in `journal/kombinierer.md`. Fällt ein Bot mit schlechtem
+  Gewinnfaktor aus der Gruppe, fehlen dort alle seine Trades. Seit dem 23.12.2026 nennt der Bericht ihn und zeigt dieselbe
+  Rechnung mit ihm daneben (am 23.12. ohne `pine-tp3` +309 €, mit ihm +163 €).
 - **Margin-Ampel** (seit 20.11.2026, Kirons Ja, `suche/VORAB_kombinierer_margin.yaml`): zwei weitere Regeln im
   Kombinierer. Ein Trade zählt nur, wenn die Margin aller offenen Trades mit ihm höchstens 30 % (zum Vergleich 50 %)
   des Kontostands ist. Margin = 10 € mal Einstieg durch Stop-Abstand durch Hebel (30 Devisen, 20 Gold und Indizes).
@@ -34,3 +36,12 @@
   `python -m suche.schatten_quelle <Kursordner> <Kerzenordner> <JJJJ-MM>` sie gegen den Teil, den HistData hat, wirft
   Uhrzeiten weg, die HistData nie liefert, und legt sie als Monatsdateien ab. Fällt ein Markt durch, wird nichts übernommen.
   Die Teilmonate von HistData bleiben in `monate/teil/`, die Akte steht in `monate/quelle.json`.
+- **Fremde Reihen** (seit 23.12.2026): 15 der 53 Fassungen lesen VIX, VIX3M, US-Zinsen (`DGS10`, `DGS2`, `DFII10`), DIX oder
+  die Funding-Sätze von Binance. Bis dahin lud das Labor nur den DIX nach. Die anderen Dateien endeten am 18.11.2026 oder
+  früher, neun Fassungen hätten ohne Warnung null Trades gezählt und vier falsche (gefunden vom Verbesserungs-Komitee, bevor
+  zum ersten Mal gezählt wurde). `nachladen` holt jetzt alle als neue Dateien nach `strategie-suche/daten/monate/`, aus
+  denselben Quellen wie in den versiegelten Regeldateien. `daten/fred/` und `krypto/funding/` bleiben unberührt, denn ihre
+  Prüfsummen stehen in versiegelten Regeldateien. `daten` nimmt die alten Werte von dort und hängt nur neuere Tage an.
+  `zaehlen` bricht ab, wenn eine Reihe seit dem Zählbeginn mehr als 5 Tage ohne Wert ist (Funding 1 Tag), auch am Ende. Das
+  Datum des letzten Werts steht in `suche/ergebnis_schatten.json` unter `fremde_reihen_bis`. Eine neue Reihe gehört in `REIHEN`
+  in `suche/schatten.py`, ein Test vergleicht die Liste mit allen gezählten Fassungen.

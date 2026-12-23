@@ -108,13 +108,14 @@ def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
-    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, welt4h_bot, williams_bot
+    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, uebung_bots, welt4h_bot, williams_bot
     alle = {b["bot"]: b for b in mn.bots()}
     erwartet = ({b.bot_id for b in scalper_bot.BOTS} | {b.bot_id for b in pine5m_bot.BOTS}
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
                    ausbruch4h_bot.BOT_ID, ausbruch4h_vier.BOT_ID, welt4h_bot.BOT_ID, krypto_bollinger_bot.BOT_ID, modell_indizes_bot.BOT_ID,
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
-                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID})
+                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID}
+                | {b.bot_id for b in uebung_bots.BOTS})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
     assert alle["gold-staffel"]["konto"] == gold_staffel_bot.KONTO == scalper_bot.KONTO
     assert alle["gold-grossbox"]["konto"] == grossbox_bot.KONTO
@@ -135,6 +136,9 @@ def test_liste_kommt_aus_dem_code_der_bots():
     tk = alle["tokio-usdjpy"]
     assert tk["konto"] == tokio_bot.KONTO == welt4h_bot.KONTO and tk["konto_name"] == "Account 7" and tk["neu"]
     assert not {tokio_bot.EPIC} & {*welt4h_bot.MAERKTE.values(), *williams_bot.MAERKTE.values(), "GOLD"}
+    # Die Übungs-Bots handeln Gold und Krypto auf "US500", dort handelt sonst nur US-Indizes, wer noch etwas öffnet
+    assert {alle[b.bot_id]["konto"] for b in uebung_bots.BOTS} == {uebung_bots.KONTO} and uebung_bots.KONTO not in gold
+    assert {b for b, e in alle.items() if e["konto"] == uebung_bots.KONTO and e["neu"]} == {b.bot_id for b in uebung_bots.BOTS}
     k = alle["krypto-bollinger"]
     assert k["konto"] == krypto_bollinger_bot.KONTO and k["konto_name"] == "Account 3"
     assert krypto_bollinger_bot.KONTO not in gold + [gold_staffel_bot.KONTO, welt4h_bot.KONTO]
@@ -248,8 +252,10 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             # Vorhersage-Modell Indizes.
             assert mit[str(aid)] == [grossbox_bot.BOT_ID, modell_indizes_bot.BOT_ID]
         elif str(aid) == tp3:
-            # "US500" wird frei, wenn die Prüfung den Rücksetzer US500 ablöst. Dort ruht pine-tp3.
-            assert mit[str(aid)] == ["pine-tp3 (ruht)"]
+            # "US500" wird frei, wenn die Prüfung den Rücksetzer US500 ablöst. Dort ruht pine-tp3, und seit Dezember 2026
+            # handeln dort die fünf Übungs-Bots, die Prüfung vergibt das Konto darum nie.
+            from suche import uebung_bots
+            assert sorted(mit[str(aid)]) == sorted(["pine-tp3 (ruht)", *(b.bot_id for b in uebung_bots.BOTS)])
         elif str(aid) in mit:
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)

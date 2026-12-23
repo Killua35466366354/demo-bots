@@ -11,7 +11,8 @@ name: Demo-Bots (Strategie-Suche, nur Demokonto)
 # 4-Std.-Ausbruch auf Bitcoin und Ether (suche/krypto4h_bot.py), dazu zwei Bündel (suche/buendel_bot.py), die Trades
 # anderer Bots auf "Vortag USDJPY" kopieren: buendel9 ohne Gold und seit 26.11.2026 das Gold-Bündel. Seit Dezember 2026
 # läuft neben dem Gold 4-Std.-Ausbruch sein Zwilling mit vier Startzeiten (gold/ausbruch4h_vier.py), dazu der
-# Tokio-Ausbruch USD/JPY (suche/tokio_bot.py). Gold-Short-Bot und Gold-Hand-Bot ruhen. Die alten
+# Tokio-Ausbruch USD/JPY (suche/tokio_bot.py) und fünf Übungs-Bots auf dem Konto "US500" (suche/uebung_bots.py).
+# Gold-Short-Bot und Gold-Hand-Bot ruhen. Die alten
 # Runde-3-Bots in suche/demo_bots.py sind alle abgelöst und öffnen nichts mehr. Pine-Bots, Scalper und Gold-Staffel laufen im
 # 5-Minuten-Lauf (pine5m.yml). Welcher Bot auf welchem Konto handelt, steht in CLAUDE.md.
 #
@@ -74,7 +75,7 @@ jobs:
 
       # Tests nur nach einer Code-Änderung und einmal am Tag (Minuten sparen, 05.11.2026): Die Tests brauchten gut die
       # Hälfte jedes 15-Minuten-Laufs, obwohl sich der Code zwischen zwei Läufen fast nie ändert. Der Schlüssel ist der
-      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle neunzehn Testgruppen mit genau diesem Stand
+      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle zwanzig Testgruppen mit genau diesem Stand
       # heute schon grün, springt jede Gruppe darüber. Sonst gilt wie immer: ohne grüne Tests kein Lauf.
       - name: Code-Stand für die Tests
         id: code
@@ -593,6 +594,34 @@ jobs:
             python -m suche.spaetmelder_bot
           fi
 
+      # Fünf Übungs-Bots nach Regel 14 in CLAUDE.md (Kirons Auftrag vom 23.12.2026 22:39 und 22:42 UTC): Gold über dem
+      # 15-Tage-Hoch, Gold läuft auf einmal weit, Krypto gegen den US100, Krypto-Ausbruch aus dem 4-Std.-Band und der
+      # Coinbase-Aufschlag. Keine der fünf Regeln hat einen versiegelten Test bestanden. Nur Demo, Konto "US500" (geteilt mit
+      # den Rücksetzern US500 und US100 und dem Noise-Bot Nasdaq, andere Märkte), je 5 € Risiko, 200 € bleiben für die
+      # anderen frei. Regeln in suche/VORAB_uebung_*.yaml, Code suche/uebung_bots.py. Kurse von Coinbase und Binance liest er
+      # öffentlich, ohne Schlüssel. Er schreibt nur journal/uebung-*/, journal/uebung-*.json und journal/uebung/. Ein Fehler
+      # in einem der fünf hält die anderen nicht auf, der Schritt gilt dann als gescheitert.
+      - name: Übungs-Bots Gold und Krypto (Konto US500)
+        id: uebung
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_uebung_bots.py
+            touch .tests-ok/uebung
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m suche.uebung_bots --dry-run
+          else
+            python -m suche.uebung_bots
+          fi
+
       # Die drei Kopierer in einem Schritt mit EINER Anmeldung bei Capital.com (seit 26.11.2026: im ersten Lauf mit V1 um
       # 14:19 UTC antwortete Capital.com den beiden letzten von drei Anmeldungen kurz hintereinander mit "Rate-Limit
       # erreicht für /session"). Keiner erfindet ein Signal, jeder kopiert neue Trades seiner Mitglieder mit Stop und
@@ -638,7 +667,7 @@ jobs:
       # Schließen manchmal einen falschen Kurs. Dieser Schritt liest den Kurs jedes Trades, den ein Bot selbst geschlossen
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
       # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
-      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den neunzehn Testgruppen.
+      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den zwanzig Testgruppen.
       # Einmal in der Stunde vergleicht er mit derselben Anmeldung, was auf den Demokonten liegt, mit dem Buch der Bots
       # (suche/abgleich.py, journal/abgleich/). Auch das liest nur. Den Alarm schickt die Wache am Ende des Laufs.
       - name: Schlusskurse nachprüfen und Konten abgleichen (nur lesen)
@@ -659,7 +688,7 @@ jobs:
       # Demo-Vergleich aller Bots und Aufstiegs-Check (Kirons Wunsch vom 05.11.2026: Profite abgleichen und bewerten;
       # suche/vergleich.py, suche/VORAB_aufstieg.yaml). Liest nur das Journal, spricht mit keinem Broker, ein paar
       # Sekunden. Schreibt journal/vergleich.json und journal/vergleich.md; ohne neuen Trade ändern sie sich höchstens
-      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den neunzehn Testgruppen.
+      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den zwanzig Testgruppen.
       - name: Demo-Vergleich aller Bots
         id: vergleich
         if: ${{ !cancelled() && inputs.dry_run != true }}
@@ -720,13 +749,13 @@ jobs:
         continue-on-error: true
         run: python -c "from gold.bot.capital import sitzung_schliessen; print(sitzung_schliessen())"
 
-      # Nur wenn alle neunzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
+      # Nur wenn alle zwanzig Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}
         run: |
           n=$(ls .tests-ok | wc -l)
-          if [ "$n" -ge 19 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 19 Testgruppen grün"; fi
+          if [ "$n" -ge 20 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 20 Testgruppen grün"; fi
 
       - name: Grünen Stand merken
         if: ${{ !cancelled() && steps.alle.outputs.gruen == 'true' }}
@@ -740,7 +769,7 @@ jobs:
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
       # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Ebenso, wenn ein Bot
       # grün läuft und laut seinem Status nicht handeln kann (Check "bot-stumm", seit 22.12.2026). Liest nur, ändert
-      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den neunzehn
+      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den zwanzig
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)
         if: ${{ !cancelled() }}

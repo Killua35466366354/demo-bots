@@ -38,7 +38,7 @@ def test_jede_regeldatei_der_laufenden_bots_wird_bewacht():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from gold.bot import schalter
     from suche import demo_pruefung, gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vergleich
-    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, vix_sprung_bot, welt4h_bot, williams_bot
+    from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, uebung_bots, vix_sprung_bot, welt4h_bot, williams_bot
     bewacht = {f"{p.stem} sha256 " for p in wache.vorab_dateien()}
     keys = {ausbruch4h_bot.KEY, ausbruch4h_vier.KEY, welt4h_bot.KEY, krypto_bollinger_bot.KEY, modell_indizes_bot.KEY, vix_sprung_bot.KEY,
             williams_bot.KEY, krypto4h_bot.KEY, buendel_bot.KEY, buendel_bot.KEY_OHNE_GOLD, buendel_bot.KEY_GOLD, buendel_bot.KEY_V1,
@@ -46,7 +46,7 @@ def test_jede_regeldatei_der_laufenden_bots_wird_bewacht():
             schalter.KEY, gold_staffel_bot.KEY, gold_staffel_bot.KEY_ABFANG, scalper_bot.KEY, vergleich.KEY,
             demo_pruefung.KEY, demo_pruefung.LABOR_KEY, demo_pruefung.MESS_KEY, demo_pruefung.RUTSCH_KEY,
             demo_pruefung.FRIST_KEY, demo_pruefung.WOCHE_KEY, spaetmelder_bot.KEY,
-            tokio_bot.KEY}
+            tokio_bot.KEY, *(b.key for b in uebung_bots.BOTS)}
     assert keys <= bewacht, f"nicht bewacht: {sorted(keys - bewacht)}"
 
 
@@ -389,7 +389,8 @@ def test_die_bots_schreiben_ihre_gruende_noch_so():
                "suche/vix_sprung_bot": ("noch nicht veröffentlicht", "nicht lesbar, kein Einstieg"),
                "suche/spaetmelder_bot": ("SEC nicht lesbar seit",), "suche/williams_bot": (konto,),
                "suche/welt4h_bot": (konto, kerzen), "suche/krypto_bollinger_bot": (konto, kerzen),
-               "suche/krypto4h_bot": (kerzen,), "suche/tokio_bot": (konto, "verpasst, kein Lauf"), "gold/ausbruch4h_bot": (kerzen,), "gold/ausbruch4h_vier": (kerzen,),
+               "suche/krypto4h_bot": (kerzen,), "suche/tokio_bot": (konto, "verpasst, kein Lauf"),
+               "suche/uebung_bots": (konto, kerzen, "nicht lesbar"), "gold/ausbruch4h_bot": (kerzen,), "gold/ausbruch4h_vier": (kerzen,),
                "suche/r6_bots": ("wartet auf ein eigenes", "Fehler: "), "suche/demo_bots": (", Bot wartet", "Fehler: "),
                "gold/zonen_bot": ("keine Order: ", "kein Plan", "Plan älter", "fremde Gold", "nicht festgelegt", "vergeben",
                                   "Wochenende", "nicht handelbar")}

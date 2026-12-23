@@ -4,6 +4,7 @@ Alle Kontonummern sind erfunden."""
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -509,13 +510,39 @@ def test_ein_geschaetzter_teil_der_gross_box(tmp_path):
     assert t["r"] == pytest.approx((0.1 * 20 + 0.2 * 7) / (0.3 * 20), abs=1e-3) and sp.auftraege(tmp_path, TS) == {}
 
 
-def test_ohne_bekanntes_konto_keine_anmeldung(tmp_path, monkeypatch, capsys):
-    from gold.bot import capital
+def ohne_bekanntes_konto(tmp_path, monkeypatch, abgleich_faellig: bool):
+    from suche import abgleich
     lege(tmp_path, "r6-bots", {**aus_r6(1.302), "closed_utc": (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=1)).isoformat()})
     monkeypatch.setattr(sp, "JOURNAL", tmp_path)
     monkeypatch.setattr(sp, "alle_konten", lambda: {})
+    monkeypatch.setattr(sp, "pruefe", lambda *a, **k: pytest.fail("ohne Konto gibt es nichts nachzuprüfen"))
+    monkeypatch.setattr(abgleich, "faellig", lambda *a: abgleich_faellig)
+
+
+def test_ohne_bekanntes_konto_keine_anmeldung(tmp_path, monkeypatch, capsys):
+    from gold.bot import capital
+    ohne_bekanntes_konto(tmp_path, monkeypatch, abgleich_faellig=False)
     monkeypatch.setattr(capital, "CapitalClient", lambda *a, **k: pytest.fail("Anmeldung"))
     assert sp.main([]) == 0 and "nichts nachgeprüft" in capsys.readouterr().out
+
+
+def test_ein_faelliger_abgleich_laeuft_auch_ohne_bekanntes_konto(tmp_path, monkeypatch, capsys):
+    from gold.bot import capital
+    from suche import abgleich
+    ohne_bekanntes_konto(tmp_path, monkeypatch, abgleich_faellig=True)
+    getan = []
+    client = SimpleNamespace(account_id="1", login=lambda: getan.append("an"), logout=lambda: getan.append("ab"),
+                             switch_account=lambda konto: getan.append(f"zurück auf {konto}"))
+    monkeypatch.setattr(capital, "CapitalClient", lambda *a, **k: client)
+    monkeypatch.setattr(abgleich, "lesung", lambda *a, **k: getan.append("Abgleich"))
+    assert sp.main([]) == 0 and "nichts nachgeprüft" in capsys.readouterr().out
+    assert getan == ["an", "Abgleich", "zurück auf 1", "ab"]
+
+
+def test_tests_kennen_nur_erfundene_zugangsdaten():
+    """Die Bot-Schritte testen mit den echten Zugangsdaten in der Umgebung (tests/conftest.py)."""
+    from gold.bot.runner import CRED_KEYS
+    assert {os.environ[name] for name in CRED_KEYS} == {"erfunden"}
 
 
 def test_das_konto_einer_zeile_kommt_aus_der_kontoliste(monkeypatch):

@@ -10407,6 +10407,30 @@
     "grund": "neue_box",
     "ende": "2026-12-22 15:00:00",
     "offen": false
+   },
+   {
+    "signal": "2026-12-23 14:00:00",
+    "einstieg_zeit": "2026-12-23 14:00:00",
+    "richtung": -1,
+    "art": "a",
+    "einstieg": 3577.81,
+    "stop": 3616.63,
+    "tp1": 3538.99,
+    "tp2": null,
+    "tp3": null,
+    "r_usd": 38.82,
+    "teile": [
+     {
+      "grund": "neue_box",
+      "px": 3610.75,
+      "zeit": "2026-12-23 18:00:00",
+      "anteil": 1.0
+     }
+    ],
+    "ergebnis_r": -0.848,
+    "grund": "neue_box",
+    "ende": "2026-12-23 18:00:00",
+    "offen": false
    }
   ],
   "gross_box": [
@@ -12245,6 +12269,30 @@
     "grund": "neue_box",
     "ende": "2026-12-22 15:00:00",
     "offen": false
+   },
+   {
+    "signal": "2026-12-23 14:00:00",
+    "einstieg_zeit": "2026-12-23 14:00:00",
+    "richtung": -1,
+    "art": "a",
+    "einstieg": 3577.81,
+    "stop": 3616.63,
+    "tp1": 3538.99,
+    "tp2": null,
+    "tp3": null,
+    "r_usd": 38.82,
+    "teile": [
+     {
+      "grund": "neue_box",
+      "px": 3610.75,
+      "zeit": "2026-12-23 18:00:00",
+      "anteil": 1.0
+     }
+    ],
+    "ergebnis_r": -0.848,
+    "grund": "neue_box",
+    "ende": "2026-12-23 18:00:00",
+    "offen": false
    }
   ],
   "box_1h": [
@@ -13095,6 +13143,29 @@
     "ergebnis_r": -0.852,
     "grund": "gegensignal",
     "ende": "2026-12-23 14:00:00",
+    "offen": false
+   },
+   {
+    "signal": "2026-12-23 14:00:00",
+    "einstieg_zeit": "2026-12-23 14:00:00",
+    "richtung": -1,
+    "einstieg": 3577.81,
+    "stop": 3616.63,
+    "tp1": 3538.99,
+    "tp2": null,
+    "tp3": null,
+    "r_usd": 38.82,
+    "teile": [
+     {
+      "grund": "gegensignal",
+      "px": 3610.75,
+      "zeit": "2026-12-23 18:00:00",
+      "anteil": 1.0
+     }
+    ],
+    "ergebnis_r": -0.848,
+    "grund": "gegensignal",
+    "ende": "2026-12-23 18:00:00",
     "offen": false
    }
   ],
@@ -16679,7 +16750,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.047,
+   "ergebnis_r": 0.902,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16702,61 +16773,23 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.133,
+   "ergebnis_r": 0.97,
    "grund": "offen",
    "ende": null,
    "offen": true
   },
-  "gross_box_kerze": [
-   {
-    "signal": "2026-12-23 14:00:00",
-    "einstieg_zeit": "2026-12-23 14:00:00",
-    "richtung": -1,
-    "art": "a",
-    "einstieg": 3577.81,
-    "stop": 3616.63,
-    "tp1": 3538.99,
-    "tp2": null,
-    "tp3": null,
-    "r_usd": 38.82,
-    "teile": [],
-    "ergebnis_r": -0.847,
-    "grund": "offen",
-    "ende": null,
-    "offen": true
-   }
-  ],
-  "gross_box": [
-   {
-    "signal": "2026-12-23 14:00:00",
-    "einstieg_zeit": "2026-12-23 14:00:00",
-    "richtung": -1,
-    "art": "a",
-    "einstieg": 3577.81,
-    "stop": 3616.63,
-    "tp1": 3538.99,
-    "tp2": null,
-    "tp3": null,
-    "r_usd": 38.82,
-    "teile": [],
-    "ergebnis_r": -0.847,
-    "grund": "offen",
-    "ende": null,
-    "offen": true
-   }
-  ],
   "box_1h": {
-   "signal": "2026-12-23 14:00:00",
-   "einstieg_zeit": "2026-12-23 14:00:00",
-   "richtung": -1,
-   "einstieg": 3577.81,
-   "stop": 3616.63,
-   "tp1": 3538.99,
+   "signal": "2026-12-23 18:00:00",
+   "einstieg_zeit": "2026-12-23 18:00:00",
+   "richtung": 1,
+   "einstieg": 3610.75,
+   "stop": 3572.37,
+   "tp1": 3649.13,
    "tp2": null,
    "tp3": null,
-   "r_usd": 38.82,
+   "r_usd": 38.38,
    "teile": [],
-   "ergebnis_r": -0.847,
+   "ergebnis_r": -0.116,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16779,7 +16812,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.047,
+   "ergebnis_r": 0.902,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16789,18 +16822,18 @@
   "richtung": 1,
   "linie": 3594.11,
   "gerade_gedreht": false,
-  "kerze": "2026-12-23 18:00:00",
-  "kurs": 3610.18,
+  "kerze": "2026-12-23 19:00:00",
+  "kurs": 3606.31,
   "genauer_175": {
    "richtung": 1,
    "linie": 3595.99,
    "gerade_gedreht": false
   },
-  "grosse_box": -1,
+  "grosse_box": 0,
   "text": "Kauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
   "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
-  "text_gross": "Große Box Verkauf (gross_box_kerze, nur in dieser Richtung neue Trades)",
-  "text_gesamt": "Alle sieben zusammen: 3 Long und 3 Short offen (Gesamt-Strategie, alle Teile zugleich)"
+  "text_gross": "Keine große Box, 1 Std. und 4 Std. uneinig (gross_box_kerze, nur in dieser Richtung neue Trades)",
+  "text_gesamt": "Alle sieben zusammen: 4 Long und 0 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
  "zusammenfassung": {
   "stream_box": {
@@ -16825,24 +16858,24 @@
    "urteil": "durchgefallen, Schatten endet"
   },
   "gross_box_kerze": {
-   "trades": 57,
-   "pf_r": 2.013,
-   "summe_r": 25.41,
-   "trefferquote": 0.544,
+   "trades": 58,
+   "pf_r": 1.947,
+   "summe_r": 24.57,
+   "trefferquote": 0.534,
    "urteil": "bestanden, Vorschlag an Kiron"
   },
   "gross_box": {
-   "trades": 67,
-   "pf_r": 2.074,
-   "summe_r": 30.19,
-   "trefferquote": 0.567,
+   "trades": 68,
+   "pf_r": 2.013,
+   "summe_r": 29.35,
+   "trefferquote": 0.559,
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   },
   "box_1h": {
-   "trades": 33,
-   "pf_r": 1.048,
-   "summe_r": 0.63,
-   "trefferquote": 0.455,
+   "trades": 34,
+   "pf_r": 0.984,
+   "summe_r": -0.22,
+   "trefferquote": 0.441,
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   },
   "box_laufen": {
@@ -16853,8 +16886,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-23T18:11:35+00:00",
- "letzte_kerze": "2026-12-23 17:45:00",
+ "stand": "2026-12-23T19:11:39+00:00",
+ "letzte_kerze": "2026-12-23 18:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",
@@ -16868,21 +16901,21 @@
  },
  "gesamt": {
   "start": "2026-11-06 10:00:00",
-  "trades": 621,
-  "pf_r": 1.405,
-  "summe_r": 96.42,
-  "trefferquote": 0.509,
+  "trades": 624,
+  "pf_r": 1.39,
+  "summe_r": 93.88,
+  "trefferquote": 0.506,
   "kaeufe": 281,
-  "verkaeufe": 340,
-  "offen_long": 3,
-  "offen_short": 3,
+  "verkaeufe": 343,
+  "offen_long": 4,
+  "offen_short": 0,
   "je_teil": {
-   "gross_box_kerze": 25.41,
-   "gross_box": 30.19,
+   "gross_box_kerze": 24.57,
+   "gross_box": 29.35,
    "stream_box": 10.48,
    "box_175": 16.44,
    "gross_klein_3": -1.08,
-   "box_1h": 0.63,
+   "box_1h": -0.22,
    "box_laufen": 14.34
   },
   "urteil": "bestanden am 2026-12-04, Vorschlag an Kiron (350 Trades, PF_R 1.707)"

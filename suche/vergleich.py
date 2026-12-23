@@ -86,16 +86,16 @@ EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
 GOLD = dp.HAUPT_BOT                 # Gold-Bot C/B auf dem Hauptkonto
 GOLD_LONG = "gold-cb-long"           # Mess-Zeile: nur die C-Trades des Gold-Bots (suche/VORAB_messbots.yaml)
 # Nachträge zum Rückblick einer Karte. Der Text selbst steht in der versiegelten Regeldatei und bleibt dort, wie er war.
-NACHTRAG = {"buendel9": "Nachtrag vom 22.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 "
-                        "Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 18 € im Monat (2,6 % Rendite "
-                        "pro Monat).",
+NACHTRAG = {"buendel9": "Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 "
+                        "Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 20 € im Monat (knapp 3 % "
+                        "Rendite pro Monat).",
             "v1-wachsend": "Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Mit der heutigen Gold-Regel und "
                            "Scalper-Kopien, die wie live rund 15 Minuten nach dem Plan kaufen, werden ab 01.2026 aus "
-                           "1.000 € rund 1.400 € statt 2.309 € und ab 11.2024 rund 2.400 € statt 11.112 €. Der tiefste "
-                           "Rückgang ist dann 61 % statt 50 %.",
-            "gold-buendel": "Nachtrag vom 23.12.2026: Mit der heutigen Gold-Regel und der richtigen Uhr sind es 384 "
-                            "Trades, rund 32 € im Monat und für 2026 rund 24 €. Kaufen die Kopien so spät wie live, "
-                            "bleiben für 2026 grob 6 € im Monat. Diese letzte Zahl ist unsicher, weil sie an wenigen "
+                           "1.000 € rund 1.200 € statt 2.309 € und ab 11.2024 rund 2.150 € statt 11.112 €. Der tiefste "
+                           "Rückgang ist dann 60 % statt 50 %.",
+            "gold-buendel": "Nachtrag vom 23.12.2026: Mit der heutigen Gold-Regel und der richtigen Uhr sind es 380 "
+                            "Trades, rund 30 € im Monat und für 2026 rund 17 €. Kaufen die Kopien so spät wie live, "
+                            "bleibt für 2026 kaum etwas übrig. Diese letzte Aussage ist unsicher, weil sie an wenigen "
                             "großen Gewinnern hängt."}
 MESS_TEXT = {"status": "messung", "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"}
 # Gold fürs Urteil: nur Trades mit der jetzigen Regel (Stop 1 x ATR seit 03.11.2026 09:05 UTC, gleicher Start wie

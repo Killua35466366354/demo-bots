@@ -94,10 +94,10 @@ REGEL = ("Kopiert jeden neuen Trade von 9 Demo-Bots (Gold-Bot C/B, Gold-Zonen, G
          "und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf "
          "gedachte 700 €. Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Konto-Wächter: Margin höchstens "
          "50 % des Kontostands, Bremse ab 30 % Rückgang.")
-TEST = ("Backtest November 2024 bis Oktober 2026 (Auskunft): alle 996 Trades passen durch den Wächter, +75,6 € im "
-        "Monat auf 700 € (10,8 % Rendite pro Monat), schlimmster Rückgang 149 €, 6 von 24 Monaten im Minus. Die 9 sind "
-        "an denselben Monaten ausgesucht, live wird es weniger. 47 % des Gewinns kamen von den Scalpern, deren Test "
-        "durchgefallen ist.")
+TEST = ("Backtest November 2024 bis Oktober 2026 (Auskunft): 1.019 von 1.025 Trades passen durch den Wächter, +64,0 € im "
+        "Monat auf 700 € (9,1 % Rendite pro Monat), schlimmster Rückgang 137 €, 5 von 24 Monaten im Minus. Kaufen die "
+        "Kopien der Scalper so spät wie live, sind es 47,5 € (6,8 %). Die 9 sind an denselben Monaten ausgesucht, live "
+        "wird es weniger. 49 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.")
 
 
 # --------------------------------------------------------------------------------------------------------------------

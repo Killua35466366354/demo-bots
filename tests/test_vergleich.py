@@ -809,8 +809,8 @@ def test_beide_monate_stehen_nur_auf_der_reif_karte_und_aendern_kein_urteil(monk
 def test_nachtrag_steht_hinter_dem_rueckblick_und_nur_beim_betroffenen_bot():
     assert vg._mit_nachtrag("gold-zonen", "Backtest.") == "Backtest." and vg._mit_nachtrag("gold-zonen", None) is None
     text = vg._mit_nachtrag("buendel9", "Backtest.")
-    assert text.startswith("Backtest. Nachtrag vom 22.12.2026") and "2,6 % Rendite pro Monat" in text
-    assert "rund 1.400 € statt 2.309 €" in vg._mit_nachtrag("v1-wachsend", None)
+    assert text.startswith("Backtest. Nachtrag vom 23.12.2026") and "knapp 3 % Rendite pro Monat" in text
+    assert "rund 1.200 € statt 2.309 €" in vg._mit_nachtrag("v1-wachsend", None)
     assert vg._mit_nachtrag("gold-buendel", "Backtest.").startswith("Backtest. Nachtrag vom 23.12.2026")
     from suche import mitnutzer                          # ein Tippfehler in der Kennung ließe den Nachtrag still weg
     assert set(vg.NACHTRAG) <= {b["bot"] for b in mitnutzer.bots()}

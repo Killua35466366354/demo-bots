@@ -824,6 +824,7 @@ def test_vortag_eurusd_handelt_auf_dem_zugeordneten_konto(monkeypatch):
     lang = next(r[3] for r in posts if r[3]["direction"] == "BUY")
     assert abs(lang["level"] - round(150.5 * f + 0.00002, 5)) < 1e-9
     assert st["bots"]["r6-vortag-eurusd"]["status"] == "Stop-Orders liegen"
+    assert st["bots"]["r6-vortag-eurusd"]["konto_id"] == "…3678"                # im Journal nur die Endung
     assert "wartet auf ein eigenes Demokonto" in st["bots"]["r6-vortag-gbpusd"]["status"]
     assert st["bots"]["r6-vortag-usdjpy"]["status"].startswith("beendet")
     assert fb.account_id == HAUPT

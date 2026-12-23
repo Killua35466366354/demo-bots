@@ -1,5 +1,26 @@
 # Ergebnis: Zins-Carry auf acht Währungen
 
+**Nachtrag 23.12.2026: c1 brachte +194 € und nicht +213 €, und "bestanden" hing am Zufallsgenerator.**
+
+| c1, drei Kreuze zu je 1.000 € (zusammen 3.000 € Nennwert) | veröffentlicht | richtig |
+|---|---|---|
+| Summe Januar 2024 bis Oktober 2026 | +213 € | +194 € |
+| Gewinnfaktor, robust | 1,33 und 1,17 | 1,29 und 1,14 |
+| 1. Hälfte | 1,02 | 0,99 |
+| schlechtester Monat | −101 € | −107 € |
+| 2015 bis 2023 | −265 € | −329 € |
+| p gegen Zufall (Grenze 0,025) | 0,025 mit 2.000 Läufen | 0,0266 mit 1.000.000 Läufen |
+
+- **Euro:** Der Gewinn fällt in der verkauften Währung an und wurde nicht in Euro umgerechnet. Mit dem echten Aufschlag von 1,5 % statt 2 %
+  wären es +237 € und eine 1. Hälfte von 1,03, die beiden Fehler heben sich also etwa auf.
+- **Saat:** Die Saat ist die Startzahl des Zufallsgenerators. Mit der versiegelten Saat waren 49 von 2.000 Läufen besser, genau das Höchste,
+  was noch besteht. Von 30 anderen Saaten bestehen nur 11.
+- **Zinsen:** Der Satz "Ohne sie wäre c1 im Minus" stimmt nicht. Ohne Zinsen und Aufschlag bleiben +10,7 %. Der Gewinn kommt auch nicht vom
+  Zinsabstand seit 2022, denn 2022 und 2023 brachten zusammen −1,5 %. Er kommt vom Kursweg seit Juni 2025.
+
+Das Urteil: bestanden nach dem Wortlaut der Regel, genau gerechnet knapp verfehlt. c2 und c3 bleiben durchgefallen. Kirons Wahl "Ruhen
+lassen" vom 22.12.2026 passt dazu. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, V01. Ab hier folgt der alte Text.
+
 Regel `VORAB_carry.yaml` im Projektordner `bot-rat/2026-12-10-carry/`, versiegelt am 10.12.2026 um 17:10 UTC (sha256
 `5b4705d2…`, Zinsdaten sha256 `ae78e12b…`), Rechner `carry.py` (nach einem Abbruch vor jeder Ausgabe um 17:11 UTC neu
 versiegelt, sha256 `2d988754…`), gerechnet am 10.12.2026. Alle Zahlen stehen dort in `ergebnis.json`, die Monate der

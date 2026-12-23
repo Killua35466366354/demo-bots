@@ -1,5 +1,11 @@
 # Kirons Pine A (Long) und B (Short) auf 5 Min.
 
+**Nachtrag 23.12.2026: Das Urteil (kein Markt hat bestanden) bleibt, die Zahlen für Gold sind mit richtiger Uhr andere.** Die Kerzen standen
+im europäischen Sommer eine Stunde zu spät, der Test handelte dort also zu falschen Stunden. Auf Gold hat die Variante `pine` richtig 2.390
+Trades, Gewinnfaktor 0,94 und −121,2 R statt 2.438, 0,96 und −86,8 R. Die Variante `abfaenger` hat 3.114 Trades, 1,04 und +52,3 R statt
+3.199, 1,05 und +66,4 R. Die anderen 20 Märkte sind nicht neu gerechnet. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, B14. Ab
+hier folgt der alte Text.
+
 Regeln suche/VORAB_pine5m.yaml. Zeitraum 2024-11-01 bis 2026-10-30, Kontrolle 2022-11-01 bis 2024-10-31. R = 3 x ATR(14) auf 5 Min. Spread ×1, robust ×1,5. Swap 5 %/Jahr.
 
 **Bester Markt: XAUUSD**, kein Markt hat bestanden.

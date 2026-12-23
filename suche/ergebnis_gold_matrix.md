@@ -1,5 +1,11 @@
 # Gold-Matrix: Ergebnis
 
+**Nachtrag 23.12.2026: Die Zufalls-Erwartung bei "schlägt 90 % der Zwillinge" war zu niedrig angesetzt.** Bei 100 Zwillingen schafft das
+eine Variante ohne Vorteil in 11 von 101 Fällen, also 10,9 % und nicht 10 %. Von den 40.317 wertbaren Varianten sind darum 4.391 mit Zufall
+zu erwarten und nicht 4.031,7. Echt waren es 4.251. Die Matrix lag damit leicht unter dem Zufall und nicht darüber. Die Werte je Einstieg in
+dieser Spalte steigen um dieselben 9 %. Das Urteil (0 bestanden, 3 Kandidaten) hängt nicht daran und bleibt. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V06. Ab hier folgt der alte Text.
+
 Regeln: suche/VORAB_gold_matrix.yaml (Prüfsumme 3037f7b5 im Protokoll, festgelegt vor der Rechnung). Finalisten: suche/VORAB_gold_matrix_finalisten.yaml (Prüfsumme 2ef85c2f, festgelegt vor der Bestätigung).
 Daten: XAUUSD 1 Min. (HistData, echte UTC), Spread 0,50 USD, Übernachtgebühr eingerechnet. Hauptfenster: Einstieg 01.01.2024 bis 30.10.2026, Auswahl bis 31.05.2025, Bestätigung danach.
 

@@ -2,7 +2,7 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-23T11:02:48",
+ "stand": "2026-12-23T20:31:54",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
  "status": "kein Trade offen, große Box: keine (1 Std. und 4 Std. uneinig)",
@@ -12,51 +12,14 @@
  "vorab_ok": true,
  "offen": [],
  "zusammenfassung": {
-  "trades": 49,
-  "pf_r": 1.667,
-  "summe_r": 11.3,
-  "trefferquote": 0.612,
-  "summe_eur": 53.25,
+  "trades": 50,
+  "pf_r": 1.591,
+  "summe_r": 10.49,
+  "trefferquote": 0.6,
+  "summe_eur": 49.58,
   "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt"
  },
  "letzte_trades": [
-  {
-   "id": "2026-12-16T08:00",
-   "art": "b",
-   "signal": "2026-12-16 08:00:00",
-   "einstieg_zeit": "2026-12-16 08:00:00",
-   "opened_utc": "2026-12-16T08:01:48",
-   "dist": 16.81,
-   "richtung": -1,
-   "seite": "Verkauf",
-   "size": 0.31,
-   "entry": 3674.6,
-   "exit": 3655.33,
-   "closed_utc": "2026-12-16T21:01:51",
-   "r": 1.146,
-   "pnl_usd": 5.97,
-   "pnl_eur": 5.6,
-   "teile": [
-    {
-     "dealId": "00000000-7b14-c882-049c-70210015549e",
-     "size": 0.1,
-     "entry": 3674.63,
-     "exit": 3657.6,
-     "grund": "ziel",
-     "ziel_nr": 1
-    },
-    {
-     "dealId": "00000000-7b14-c891-049c-70210015549e",
-     "size": 0.21,
-     "entry": 3674.59,
-     "exit": 3654.25,
-     "grund": "neue_box",
-     "ziel_nr": 2,
-     "exit_geprueft": true
-    }
-   ],
-   "erstes_ziel": true
-  },
   {
    "id": "2026-12-16T08:30",
    "art": "c",
@@ -383,12 +346,57 @@
     }
    ],
    "erstes_ziel": true
+  },
+  {
+   "id": "2026-12-23T14:00",
+   "art": "a",
+   "signal": "2026-12-23 14:00:00",
+   "einstieg_zeit": "2026-12-23 14:00:00",
+   "opened_utc": "2026-12-23T14:01:56",
+   "dist": 40.25,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "size": 0.12,
+   "size_geplant": 0.12,
+   "entry": 3576.65,
+   "exit": 3609.31,
+   "closed_utc": "2026-12-23T18:01:51",
+   "r": -0.812,
+   "pnl_usd": -3.92,
+   "pnl_eur": -3.67,
+   "teile": [
+    {
+     "dealId": "00000000-7c9f-24da-049c-70210015549e",
+     "size": 0.04,
+     "entry": 3576.62,
+     "exit": 3609.36,
+     "grund": "neue_box",
+     "ziel_nr": 1,
+     "closed_utc": "2026-12-23T18:01:51",
+     "selbst": true,
+     "geschaetzt": false,
+     "exit_geprueft": true
+    },
+    {
+     "dealId": "00000000-7c9f-24f5-049c-70210015549e",
+     "size": 0.08,
+     "entry": 3576.66,
+     "exit": 3609.29,
+     "grund": "neue_box",
+     "ziel_nr": 2,
+     "closed_utc": "2026-12-23T18:01:51",
+     "selbst": true,
+     "geschaetzt": false,
+     "exit_geprueft": true
+    }
+   ],
+   "erstes_ziel": false
   }
  ],
  "blick": {
-  "kerzen": 2145,
-  "letzte_kerze": "2026-12-23 10:45:00",
-  "kurs": 3607.31,
+  "kerzen": 2183,
+  "letzte_kerze": "2026-12-23 20:15:00",
+  "kurs": 3617.93,
   "grosse_box": "keine (1 Std. und 4 Std. uneinig)",
   "modell_offen": []
  }

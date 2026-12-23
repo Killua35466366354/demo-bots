@@ -1,5 +1,24 @@
 # Komitee-Wechsler: Bots je nach Marktlage abwechseln (04.12.2026)
 
+**Nachtrag 23.12.2026: Der Vorsprung der Vormonats-Sieger ist kleiner als unten steht und nicht mehr sicher von Zufall zu trennen.** Die
+Trade-Liste enthielt falsche Trades, vor allem Gewinne der Vortag-Bots, die es so nicht gab. Je Platz über 23 Monate:
+
+| Bots | Sieger-Platz | Durchschnitts-Bot | besser in | p |
+|---|---|---|---|---|
+| veröffentlicht, 24 Bots | 79,6 R | 23,8 R | 16 von 23 Monaten | 0,003 |
+| richtige Liste, alle 24 | 39,1 R | 4,2 R | 12 von 23 | 0,026 |
+| richtige Liste, 19 laufende | 46,1 R | 28,7 R | 12 von 23 | 0,125 |
+
+- Als Summe sind es 117,2 gegen 90,8 R (alle) und 138,4 gegen 477,2 R (laufende) statt 238,8 gegen 512,6 R.
+- Die Kontrolle "die drei mit den meisten Trades" bringt bei den laufenden Bots 59,6 R je Platz statt 3,9 R und liegt damit vor den Siegern.
+- Wechsel-Karte: Alle Bots zusammen kommen auf +147 R statt +590 R, die laufenden allein auf +533 R. Die Devisen liegen bei −245 R statt
+  +207 R. Das ist die strengste Lesart, die Wahrheit liegt dazwischen.
+- Pine-K5 ohne Bremse hat mit richtiger Uhr 3.174 Trades, +45,5 R und Gewinnfaktor 1,03 statt 3.297, +24,6 R und 1,01. Die Kostenbremse ist
+  nicht neu gerechnet.
+
+Die vier Urteile (alle durchgefallen) hängen nicht an der Vormonats-Auskunft und bleiben. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03 und B14. Ab hier folgt der alte Text.
+
 Regeldatei `suche/VORAB_wechsler.yaml`, versiegelt 04.12.2026 12:22 UTC (sha256 103685369c4f…, Commit 94be46c), Rechnung
 `suche/wechsler.py`, Zahlen in `/mnt/project-files/komitee-wechsler-2026-12-04/ergebnis.json`. Urteil nur im Fenster
 01.01.2024 bis 30.10.2026 (34 Monate), 10 € je R, also 1 R = 1 % eines Kontos mit 1.000 €. Die Jahre 2015 bis 2023

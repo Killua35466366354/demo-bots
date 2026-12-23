@@ -1,5 +1,18 @@
 # Verlust-Sperre: Aus Verlust-Trades lernen (04.12.2026)
 
+**Nachtrag 23.12.2026: Das Urteil (0 von 3) bleibt und wird deutlicher, die Zahlen unten sind falsch.** Die Trade-Liste enthielt falsche
+Trades. Berichtigt sind elf Bots und Pine-K5, zehn Bots stehen noch mit den alten Zeilen darin.
+
+| Sperre | veröffentlicht: Summe der gesperrten Trades, p | berichtigt |
+|---|---|---|
+| nach zwei eigenen Verlusten | +229,2 R, 0,22 | +325,1 R, 0,83 |
+| 24 Std. nach einem vollen Stop | +159,7 R, 0,021 | +271,7 R, 0,36 |
+| gelernte schlechte Tageszeit | +4,6 R, 0,34 | +13,8 R, 0,60 |
+
+Die Pause nach zwei Verlusten hätte also rund 3.250 € statt 2.290 € gekostet (2.132 statt 2.397 gesperrte Trades). Der Gewinnfaktor wäre
+dabei von 1,24 auf 1,20 gefallen und nicht gestiegen. Die 24-Stunden-Sperre lag nicht "knapp darüber", sondern weit weg von der Grenze. 2015
+bis 2024 ist nicht neu gerechnet. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, V02. Ab hier folgt der alte Text.
+
 Keine der drei Sperren besteht. Wer nach Verlusten aussetzt, verpasst vor allem Gewinner. Die Trades, die ein Bot direkt
 nach zwei eigenen Verlusten in Folge nahm, brachten in den zwei Jahren 11/2024 bis 10/2026 zusammen +229 R. Bei 10 € je R
 sind das rund 2.290 €, die eine solche Sperre gekostet hätte.

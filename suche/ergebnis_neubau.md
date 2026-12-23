@@ -1,5 +1,9 @@
 # Neubau für Bots ohne Gewinn, Ergebnis vom 22.12.2026
 
+**Nachtrag 23.12.2026:** Der tiefste Rückgang des Krypto-Bands ist Trade für Trade gezählt −18,0 R (180 €), nicht −16,9 R. Die
+alte Zahl verglich nur Monatssummen. Am Urteil ändert sich nichts. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/funde/V07.md`, Fund 2. Ab hier folgt der alte Text.
+
 Keine der drei neuen Fassungen hat ganz bestanden. Eine Krypto-Regel mit 4-Stunden-Kerzen verdiente in allen drei Jahren und scheiterte nur
 an der strengsten Probe gegen Glück. Für alle anderen Märkte fand die Suche nichts, was besser ist als Zufall.
 

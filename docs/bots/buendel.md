@@ -1,7 +1,7 @@
 # Bündel ohne Gold und Gold-Bündel
 
-- `suche/buendel_bot.py`, ein Code für zwei Bündel auf dem Konto "Vortag USDJPY", das sie mit dem Kern-Bot Vortag
-  GBP/USD und dem ruhenden pine-hand teilen. Welches Bündel ein Lauf führt, sagt `--regel`. Die Kontonummer liest er
+- `suche/buendel_bot.py`, ein Code für zwei Bündel auf dem Konto "Vortag USDJPY", das sie mit dem ruhenden
+  pine-hand teilen (der Kern-Bot Vortag GBP/USD dort ist seit dem 12.12.2026 beendet). Welches Bündel ein Lauf führt, sagt `--regel`. Die Kontonummer liest er
   nach dem Namen aus `journal/konten.json`.
   - `buendel9`: Kirons Wahl vom 20.11.2026 16:20 UTC "Ein Konto mit 9 Bots", erste Regel `suche/VORAB_buendel9_bot.yaml`
     (versiegelt am 20.11.2026, bleibt unverändert). Seit Kirons Wahl vom 26.11.2026 09:59 UTC "Zwei Bündel auf einem

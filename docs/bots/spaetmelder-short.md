@@ -8,7 +8,8 @@
   2024 bis November 2026 66 Fälle, Short gegen SPY nach Kosten im Mittel +8,35 %, Gewinnfaktor 2,31, Holm-p 0,0444,
   also knapp bestanden. 2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Bei Capital.com gibt es
   49 der 56 Aktien, also 59 der 66 Fälle (dort +6,85 %, Gewinnfaktor 1,98). Nach `suche/VORAB_bewertung_2024_26.yaml`
-  nicht bestanden, weil unter 100 Trades. Darum ein Vorwärtstest, Urteil nach 40 Trades (etwa Ende 2027).
+  nicht bestanden, weil unter 100 Trades. Darum ein Vorwärtstest, Urteil nach 40 Trades (bei rund 2 Fällen im
+  Monat etwa 2029).
 - Nachtrag vom 23.12.2026: Im Test fehlten sieben Fälle von Firmen, die inzwischen übernommen sind. Das ließ die Regeldatei offen
   zu. Mit ihnen sind es 73 Fälle, im Mittel +7,3 %, Gewinnfaktor 2,15 und Holm-p 0,056, also knapp nicht bestanden. Ohne den
   einen Fall SkyWater (-36 %) wäre er bestanden, das Urteil war also nie fest. Das versiegelte Urteil und die Regel des Bots bleiben, der
@@ -34,7 +35,7 @@
   Es hat dieselben Zeilen (geprüft an fünf Tagen mit 1 bis 125 Spätmeldungen). Vom 07. bis 11.12.2026 gab es bei der
   SEC nur dieses, und der Bot las nichts. Eine Datei, die es nicht gibt, beantwortet die SEC mit 403 und "AccessDenied",
   das zählt als "noch nicht da". Ist die SEC über 26 Stunden nicht lesbar oder fehlen 3 Handelstage vor heute, endet
-  der Lauf mit Fehler (`Alarm` im Zustand und im Cockpit), und die Wache meldet es nach 3 Läufen.
+  der Lauf mit Fehler (`Alarm` im Zustand und in der Statusdatei), und die Wache meldet es nach 3 Läufen.
 - Dasselbe gilt für Tiingo, solange ein Fall auf Kurse wartet: Antwortet Tiingo 3 Stunden lang nur mit Fehlern oder fehlt
   der Schlüssel, endet der Lauf mit Fehler. Vorher fiel ein Ausfall nicht auf, der Fall endete still als `ohne_kurse`.
   Hat Tiingo nur den Kurs vom Tag D nicht, ist das kein Alarm. So war es bei Car-Mart (CRMT) am 11.12.2026: Die Aktie
@@ -51,9 +52,9 @@
   schließt den anderen Teil im nächsten Lauf mit offenem Markt.
 - Jeder Fall mit Kürzel steht mit seinem Ergebnis in `journal/spaetmelder-short/ereignisse.jsonl` (`eroeffnet`,
   `ohne_kurse`, `zu_billig`, `zu_wenig_umsatz`, `nicht_bei_capital`, `zu_teuer`, `sperre`, `verfallen`, `abgelehnt`).
-  Die Zähler stehen im Zustand und im Cockpit (`journal/spaetmelder-short.json`).
+  Die Zähler stehen im Zustand und in der Statusdatei (`journal/spaetmelder-short.json`).
 - Der Kalender der Börse New York steht im Code von 2024 bis 2028 (2024 bis 2026 nur für die Gegenprobe). Ab 2028
-  meldet das Cockpit, dass er ergänzt werden muss.
+  meldet die Statusdatei, dass er ergänzt werden muss.
 - Gegenprobe vor dem Start (Projektordner `demo-check/spaetmelder/`): Die Auswahl des Bots auf den Rohdaten des Tests
   (Verzeichnisse der SEC, Kürzel-Liste, Kurse) ergibt dieselben Fälle wie der Test.
 - Ab -25 R seit Start öffnet er nichts mehr, zurück nur mit Kirons Entscheidung. Urteil nach `suche/VORAB_wechsel.yaml`

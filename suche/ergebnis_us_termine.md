@@ -1,5 +1,11 @@
 # Laufende Bots rund um US-Termine (22.12.2026)
 
+**Nachtrag 23.12.2026: Eine Zahl unter der Rechnung passt nicht zum Bot von heute.** Der Gold-Bot C/B steht in dieser Rechnung mit seiner
+alten Grenze (nur Signale mit Stop bis 22,34 $): 188 Trades und +50,1 R seit 2024. Seit dem 11.11.2026 handelt er auch die anderen Signale
+mit kleinerer Größe, das wären 209 Trades und +39,5 R. Die Summe aller zwölf Bots "wie heute" wäre damit rund 45 € im Monat statt 46,6 €.
+Die drei Methoden sind nicht neu gerechnet, das Urteil (0 von 3) bleibt so stehen. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`,
+B12. Ab hier folgt der alte Text.
+
 **Ergebnis: 0 von 3 bestanden.** Es ist nicht bewiesen, dass die Bots mehr verdienen, wenn sie rund um Fed, US-Inflation und
 US-Arbeitsmarkt weniger handeln. Am nächsten kam "am Tag davor nicht kaufen" mit 6,23 € mehr im Monat, aber das kann Glück sein, und
 2026 hätte es Geld gekostet. Auftrag von Kiron am 22.12.2026 16:58 und 17:02 UTC. Versiegelt um 17:34 UTC

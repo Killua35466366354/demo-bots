@@ -1138,7 +1138,7 @@ def run(client, state: dict, kont: dict, now, send_orders: bool = True,
                     lauf.ereignis(bot, "konto zugeordnet", konto=konten.kurz(aid), name=acc0.get("accountName"))
                 acc = next(a for a in lauf.accounts if str(a.get("accountId")) == aid)
                 bal = acc.get("balance") or {}
-                st.update(konto_id=aid, konto=konten.kurz(aid), konto_name=acc.get("accountName"),
+                st.update(konto_id=konten.kurz(aid), konto=konten.kurz(aid), konto_name=acc.get("accountName"),
                           kontostand=bal.get("balance"), waehrung=acc.get("currency"))
                 st.setdefault("start_utc", lauf.stamp)
                 st.setdefault("start_kontostand", bal.get("balance"))

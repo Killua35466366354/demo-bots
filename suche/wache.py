@@ -28,6 +28,8 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
    kam. Steht so ein Grund zu lange da (STUMM), meldet es der Check "bot-stumm". Er ist getrennt von "bot-schritte", weil
    healthchecks.io nur beim Wechsel auf rot eine E-Mail schickt und ein stummer Bot sonst einen kaputten Schritt
    verdeckt. Was Kiron kennt und so lassen will, steht in STUMM_BEKANNT.
+   Einige Bots haben keinen solchen Status (Scalper, Pine-Gold, Gold-Hand). Sie schreiben "kein Konto" nur in ihr
+   journal/<bot>/log.jsonl. Darum zählt seit dem 23.12.2026 auch das letzte Ereignis dort (STUMM_EREIGNIS, VK-48).
 
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
@@ -80,6 +82,11 @@ STUMM = (
     # So endet jede Kerze am Wochenende und an Feiertagen, aber auch, wenn Kerzen fehlen oder ein Siegel nicht passt.
     (re.compile(r"verfallen: In der Frist kam kein Lauf"), timedelta(hours=72)),
 )
+# Dasselbe für Bots ohne Status: Diese Ereignisse schreiben sie bei jedem Lauf als letzte Zeile in ihr log.jsonl, solange
+# der Grund da ist. Ist die Zeile älter als EREIGNIS_ALT, ist er vorbei. "Fehler" fehlt hier, damit scheitert der Schritt.
+STUMM_EREIGNIS = re.compile(r"^(kein Konto|anderes Konto aktiv|Regeln nicht versiegelt|zu wenig Kerzen)")
+EREIGNIS_FRIST = timedelta(hours=3)
+EREIGNIS_ALT = timedelta(hours=1)
 # Was bekannt ist und so bleiben soll, je Bot mit dem ganzen Grund. Sonst kommt jede Woche derselbe Alarm.
 # modell-indizes: Cboe schreibt den VIX nach der Frist des Bots (suche/VORAB_modell_indizes_2027.yaml, 22.12.2026).
 STUMM_BEKANNT = {"modell-indizes": re.compile(r"noch nicht veröffentlicht: (VIX|VXV)\w* vom [\d-]+(, (VIX|VXV)\w* vom [\d-]+)*"
@@ -242,6 +249,32 @@ def stumm_art(text: str) -> int | None:
     return next((i for i, (muster, _) in enumerate(STUMM) if muster.search(text)), None)
 
 
+def letztes_ereignis(pfad: Path) -> tuple[str, datetime] | None:
+    """Text und Zeit (UTC) der letzten lesbaren Zeile eines log.jsonl."""
+    try:
+        zeilen = pfad.read_text(encoding="utf-8").splitlines()
+    except (OSError, ValueError):
+        return None
+    for zeile in reversed(zeilen):
+        try:
+            e = json.loads(zeile)
+            zeit = datetime.fromisoformat(str(e["time"]))
+            return str(e["event"]), zeit if zeit.tzinfo else zeit.replace(tzinfo=timezone.utc)
+        except (ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
+def stumme_ereignisse(root: Path, stamp: str) -> dict[str, dict]:
+    """Bot -> Grund aus der letzten Zeile seines log.jsonl, wenn er damit nicht handeln kann und die Zeile frisch ist."""
+    jetzt, out = _zeit(stamp), {}
+    for pfad in sorted((root / "journal").glob("*/log.jsonl")):
+        letztes = letztes_ereignis(pfad)
+        if jetzt and letztes and STUMM_EREIGNIS.search(letztes[0]) and jetzt - letztes[1] <= EREIGNIS_ALT:
+            out[pfad.parent.name] = {"frist": EREIGNIS_FRIST / timedelta(hours=1), "grund": letztes[0][:500]}
+    return out
+
+
 def stumme(root: Path) -> dict[str, dict]:
     """Bot -> Grund aus seinem Status, wenn er damit nicht handeln kann, und die Frist dazu in Stunden. Die Frist wird am
     ganzen Status bestimmt und mitgespeichert, denn der Grund kann hinter der Stelle stehen, an der der Text gekürzt wird.
@@ -340,7 +373,7 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     siegel = siegel_pruefen(root) if name == "demo-bots" else None
     neu = zustand_neu(name, alt, steps, siegel, stamp)
     if name == "demo-bots":
-        stumm = stumm_zaehlen(alt.get("stumm"), stumme(root), stamp)
+        stumm = stumm_zaehlen(alt.get("stumm"), {**stumme_ereignisse(root, stamp), **stumme(root)}, stamp)
         if stumm:
             neu["stumm"] = stumm
     geaendert = neu != alt

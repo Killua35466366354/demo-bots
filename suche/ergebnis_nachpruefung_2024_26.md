@@ -1,5 +1,24 @@
 # Nachprüfung: Welche alten Tests bestehen, wenn 2024 bis 2026 zählt?
 
+**Nachtrag 23.12.2026: Diese Liste taugt nicht mehr als Beleg für einen Bot.** Die Trades standen im europäischen Sommer eine Stunde zu
+spät. Dazu beginnt die Rechnung bei 36 der 38 bestandenen Varianten erst am 01.11.2024 und nicht am 01.01.2024, das stand nicht dabei. Für
+die vier Bots, die laufen, ist beides neu gerechnet (Trades, Gewinnfaktor):
+
+| Bot | veröffentlicht | richtige Uhr ab 11/2024 | richtige Uhr ab 01/2024 | besteht ab 01/2024 |
+|---|---|---|---|---|
+| Nasdaq Eröffnungskerze | 123, 2,06 | 135, 1,74 | 182, 1,46 | nein, schlägt den Zufall nur zu 91,3 % (nötig 95 %) |
+| DAX Eröffnungskerze | 123, 1,63 | 129, 1,81 | 175, 1,66 | nein, schlägt den Zufall nur zu 92,0 % |
+| Nikkei letzte halbe Stunde | 174, 1,53 | 170, 1,09 | 231, 0,99 | nein |
+| Gold Groß-Box | 945, 1,21 | 946, 1,25 | 1.386, 1,13 | nein, nötig ist 1,2 |
+
+Der DAX hätte schon nach der alten Rechnung nicht bestehen dürfen. Er schlug den Zufall nur zu 90,5 %, das Programm hat das nicht geprüft.
+
+Von den 1.285 Varianten "Scalping mit Opens" bestanden mit alter Uhr 17. Mit richtiger Uhr sind es 25 ab 11/2024 und 19 ab 01/2024, aber
+jeweils nur 8 davon standen schon auf der alten Liste. Nicht mehr dabei sind zum Beispiel Gold Eröffnungskerze mit Filter Monat (0,93 statt
+1,28) und FTSE Eröffnungskerze 2R mit Filter Quartal (0,86 statt 1,21). Die 577 anderen Varianten sind nicht neu gerechnet, darunter alle
+aus Runde 12 (Gold) und Gotobi. Das Urteil "38 bestehen" gilt also nicht mehr. Für die laufenden Bots zählen ihre Demo-Trades. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/`, V11, B10 und B15. Ab hier folgt der alte Text.
+
 Regel: `suche/VORAB_bewertung_2024_26.yaml`. Kiron hat sie am 10.11.2026 um 17:05 UTC gewünscht, versiegelt wurde sie, bevor
 nachgeprüft wurde.
 

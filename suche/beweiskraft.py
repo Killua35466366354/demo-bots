@@ -207,7 +207,7 @@ def chance(werte: list[float], huerde: float, regel: dict, pool: list[float] | N
     def pf_ab(x: np.ndarray, mindestens: float) -> np.ndarray:
         g = np.where(x > 0, x, 0.0).sum(axis=1)
         v = -np.where(x < 0, x, 0.0).sum(axis=1)
-        return (v == 0) | (np.round(g / np.where(v == 0, 1.0, v), 2) >= mindestens)
+        return (v == 0) | (g / np.where(v == 0, 1.0, v) >= mindestens - 1e-9)     # ohne Runden wie in pruefe()
 
     ok, block = 0, max(1, 2_000_000 // n)
     for ab in range(0, laeufe, block):
@@ -234,7 +234,7 @@ def chance_beim_nachsehen(werte: list[float], huerde: float, regel: dict, blicke
     einmal = jedes = 0
 
     def pf_ab(g: np.ndarray, v: np.ndarray, mindestens: float) -> np.ndarray:
-        return (v < 1e-9) | (np.round(g / np.where(v < 1e-9, 1.0, v), 2) >= mindestens)
+        return (v < 1e-9) | (g / np.where(v < 1e-9, 1.0, v) >= mindestens - 1e-9)
 
     for ab in range(0, laeufe, block):
         m = min(block, laeufe - ab)

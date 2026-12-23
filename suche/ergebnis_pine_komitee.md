@@ -1,5 +1,11 @@
 # Pine-K5-Komitee vom 10.12.2026: Ergebnis
 
+**Nachtrag 23.12.2026: Die Trades dieser Prüfung standen im Sommer auf der falschen Uhr.** Die Kerzen standen im europäischen Sommer eine
+Stunde zu spät, der Test handelte dort also zu falschen Stunden. Pine-K5 ohne Eingriff hat von Januar 2024 bis Oktober 2026 mit richtiger
+Uhr 3.174 Trades, Gewinnfaktor 1,03 und +45,5 R statt 3.297, 1,01 und +24,6 R. Die zwei Prüfungen selbst (p 0,033 und 0,968) sind nicht neu
+gerechnet. Das Urteil (0 von 2) bleibt darum so stehen, e1 lag aber nah an der Grenze und ist mit richtiger Uhr nicht geprüft. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/`, B14. Ab hier folgt der alte Text.
+
 Versiegelt 22:10 UTC im Projektordner `bot-rat/2026-12-10-pine-komitee/` (VORAB_pine_komitee.yaml sha256 d69a1ac47f16…,
 komitee.py e8dc98ec…, protokoll.md). Gegenprobe
 in Ordnung (13.124 Trades gleich dem Export, Einzel-Trade gleich Markt.trade). Bild pine_komitee.png.

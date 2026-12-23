@@ -59,3 +59,11 @@ def test_grund(tmp_path):
     datei.write_text("standby: [kaputt\n", encoding="utf-8")
     assert standby.grund("bot-a", datei).startswith("Standby, weil suche/standby.yaml nicht lesbar ist")
     assert standby.grund("bot-a", tmp_path / "fehlt.yaml").startswith("Standby, weil")
+
+
+def test_eine_liste_statt_einer_zuordnung_haelt_alle_bots_an(tmp_path):
+    """Ein Tippfehler in der Liste (Striche statt Namen) darf keinen Bot aus dem Standby fallen lassen."""
+    datei = tmp_path / "standby.yaml"
+    datei.write_text("standby:\n  - r6-vortag-eurusd\n", encoding="utf-8")
+    assert "nicht lesbar" in standby.grund("r6-vortag-eurusd", datei)
+    assert "nicht lesbar" in standby.grund("irgendein-bot", datei)

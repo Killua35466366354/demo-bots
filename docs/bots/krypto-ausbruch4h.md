@@ -1,5 +1,7 @@
 # 4-Std.-Ausbruch Bitcoin und Ether
 
+- **Seit dem 03.12.2026 im Standby** (`suche/standby.yaml`). Er öffnet nichts Neues und steht bei 7 Trades. Das Urteil
+  nach 40 Trades kommt so nicht.
 - `suche/krypto4h_bot.py`, Regeln `suche/VORAB_krypto_ausbruch4h_bot.yaml` (versiegelt am 20.11.2026). Die Fassung
   `ausbruch4h_krypto` der YouTube-Runde (`suche/VORAB_youtube_runde.yaml`) unverändert auf Bitcoin und Ether (Epics
   BTCUSD, ETHUSD) auf Account 5, den er mit `pine-k5`, dem Labor-Bot Dow-Rücksetzer und dem VIX-Sprung teilt (kein

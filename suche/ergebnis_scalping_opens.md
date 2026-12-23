@@ -1,5 +1,21 @@
 # Scalping mit den Open-Filtern aus Kirons Video: die 3 mit dem höchsten Gewinnfaktor
 
+**Nachtrag 23.12.2026: Alle Zahlen unten standen im europäischen Sommer auf der falschen Uhr, eine Stunde zu spät.** Mit richtiger Uhr,
+gleicher Zeitraum:
+
+| Bot | veröffentlicht: Trades, Gewinnfaktor, 1,5-fache Kosten | richtig |
+|---|---|---|
+| Nasdaq Eröffnungskerze | 123, 2,06, 2,04 | 135, 1,74, 1,71 |
+| DAX Eröffnungskerze | 123, 1,63, 1,36 | 129, 1,81, 1,75 |
+| Nikkei letzte halbe Stunde | 174, 1,53, 1,33 | 170, 1,09, 0,95 |
+
+- Der Nikkei-Bot hat damit keinen guten Rückblick mehr hinter sich. "Schlägt den Zufall zu 100 %" galt nur für die alte Uhr.
+- Mit richtiger Uhr hätte dieselbe Regel andere drei gewählt: S&P 500 letzte halbe Stunde gegen den Tag mit Filter Woche (1,90), dasselbe
+  auf dem Nasdaq (1,82) und die DAX Eröffnungskerze (1,81).
+
+Die Wahl ist versiegelt und bleibt, die Bots laufen weiter auf Demo. Ihr Urteil hängt an den Demo-Trades. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V11 und B15. Ab hier folgt der alte Text.
+
 Regeln: suche/VORAB_scalping_opens.yaml (versiegelt vor dem Rechnen). Runde-2b-Kombinationen auf 5 und 15 Min. mal 5 Open-Filter (Jahr, Quartal, Monat, Woche, alle), Zeitraum 01.11.2024 bis 30.10.2026, mindestens 100 Trades, Rang nach Gewinnfaktor, 3 verschiedene Märkte. Mit Stop in R, ohne Stop in Prozent. Live gehen die 3 auf Kirons Wunsch auf jeden Fall (Account 1, Demo).
 
 **Varianten: 1285, davon mit mindestens 100 Trades: 730.**

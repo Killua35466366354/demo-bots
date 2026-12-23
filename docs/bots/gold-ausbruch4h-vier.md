@@ -8,7 +8,7 @@
   Grenze: Eine Runde und alle offenen Stücke riskieren zusammen nie mehr als 5 €. Sonst fällt das Stück aus.
 - Der Test ist bestanden (`suche/ergebnis_angehensweisen.md`, `raster_gold`), brachte im Rückblick aber nicht mehr Geld als
   das Original (211 € statt 232 € bei 10 € Risiko), nur ein flacheres Tal (12 statt 16 €). Vor 2024 verlor die Regel.
-- **Konto:** Account 7, geteilt mit `welt-ausbruch4h` und `williams-us` (beide ohne Gold). `suche/VORAB_zwilling.yaml`
+- **Konto:** Account 7, geteilt mit `welt-ausbruch4h`, `williams-us` und `tokio-usdjpy` (alle ohne Gold). `suche/VORAB_zwilling.yaml`
   verbietet einem Zwilling ein besetztes Konto. Kirons "Ja, Account 7 teilen" vom 22.12.2026 02:43 UTC ersetzt diesen Satz
   nur für diesen Zwilling. `suche/zwilling.py` erlaubt ein geteiltes Konto nur mit `geteilt_mit` und `geteilt_ja` im
   Eintrag.

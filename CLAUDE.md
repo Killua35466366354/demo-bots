@@ -31,7 +31,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    über die Schnittstelle). Seit Kirons Wahl vom 22.12.2026 (`suche/VORAB_prueftage.yaml`)
    zählen die Hürden nur an festen Prüftagen, nach 100, 200 und 400 gezählten Trades und frühestens an Tag 61. Ein Nein
    gilt bis zum nächsten Prüftag, ein Ja nur, solange die Hürden auch heute halten. Ist die Gruppe am 10.03.2027 nicht
-   reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Jede reif-Karte nennt die
+   reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Verglichen wird immer
+   der genaue Wert, gerundet nur die Anzeige (Gewinnfaktor 1,298 schafft 1,3 nicht). Jede reif-Karte nennt die
    Beweis-Zeile aus `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und an allen Prüftagen, Chance mit kleinem
    Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`). Seit dem 22.12.2026 zieht `suche/vergleich.py`
    bei Bots, die ihr R ohne die Gebühr über Nacht buchen, diese Gebühr ab (`suche/VORAB_aufstieg_nachtgebuehr.yaml`). Ein neuer

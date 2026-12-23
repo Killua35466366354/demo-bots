@@ -382,3 +382,5 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-22 21:05 UTC: VORAB_aufstieg_nachtgebuehr sha256 6cadfc69d73e14c306e9cfe3f6f27074c5591f593d53d8186a4a0528721ceac3
 - 2026-12-22 23:56 UTC: VORAB_vier_fragen sha256 1d23607668c65d6241d2299b79d3b6e9662b1e1c367165de3c85687587dbd54b
 - 2026-12-22 23:56 UTC: vier_fragen_welten.jsonl sha256 f85e63eccc55cc0f5f23d9aea8aac073051573e639945b9a1dc6eef670f2deaf
+- 2026-12-23 00:00 UTC: Runde "Vier Fragen" (Kirons Hand-Ausstiege bei Pine-K5 als feste Regel, drei Fassungen) einmal gerechnet (suche/ergebnis_vier_fragen.md, ergebnis_vier_fragen.json sha256 4418efa44b86b57b9b56d3005242f054c1eb7b47232c5607c0efe9a91ceca686): 0 von 3 bestanden. 01/2024 bis 10/2026 gegen den Bot allein (3.166 Trades, Gewinnfaktor 1,04): vor einem Termin oder Wochenende +18,5 R (p 0,28), Schub vorbei -56,6 R, zwei von drei Gründen -66,0 R. Zweites Programm trifft dieselben Zahlen.
+- 2026-12-23 00:00 UTC: VORAB_aussteige_buch sha256 dfed436eac7bfea8ab2e933873ad9eaee232d49a0c3b426ba28cb04003429143

@@ -52,3 +52,14 @@ def test_keine_volle_kontonummer_in_journalen_tests_und_texten():
         if any(v in text for v in voll):
             treffer.append(name)
     assert not treffer, f"volle Kontonummer in {', '.join(treffer)}, nur die letzten vier Stellen sind erlaubt"
+
+
+def test_volle_nummer_nur_bei_genau_einem_treffer():
+    k = {"zuordnung": {"a": "900000000001", "b": None}, "frei": ["900000000002"], "haupt": "900000000003"}
+    alle = mitnutzer.volle_nummern(k)
+    assert alle == {"900000000001", "900000000002", "900000000003"} and mitnutzer.volle_nummern(None) == set()
+    assert mitnutzer.volle_nummer("…0002", alle) == "900000000002"
+    assert mitnutzer.volle_nummer("900000000009", alle) == "900000000009"      # alte Dateien nennen die ganze Nummer
+    for leer in (None, "", "…", "…2", "…9999", "…abcd"):
+        assert mitnutzer.volle_nummer(leer, alle) == "", leer
+    assert mitnutzer.volle_nummer("…0002", alle | {"700000000002"}) == ""

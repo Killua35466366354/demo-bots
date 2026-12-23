@@ -349,7 +349,7 @@ wiederholen. Offen nur als neue Idee mit eigenem Siegel: das Modell als Filter f
 `suche/buendel_bot.py` (`suche/VORAB_buendel9_bot.yaml`) kopiert jeden neuen Trade von 9 Demo-Bots auf "Vortag
 USDJPY", 7 € Risiko auf gedachte 700 €, mit Konto-Wächter (Margin 50 %, Bremse 30 %). Backtest November 2024 bis
 Oktober 2026 als Auskunft: 993 von 996 Trades passen durch den Wächter, 10,9 % Rendite pro Monat, schlimmster Rückgang
-149 €. Mit höchstens einem Trade je Markt nur 6,3 %. Auf mehrere Konten verteilt weniger (zwei Konten 5,4 %, drei
+149 € (berichtigt am 23.12.2026: 1.019 von 1.025 Trades, 9,1 %, 137 €, mit so späten Scalper-Kopien wie live 6,8 %). Mit höchstens einem Trade je Markt nur 6,3 %. Auf mehrere Konten verteilt weniger (zwei Konten 5,4 %, drei
 Konten 2,6 %). Ohne die beiden Scalper 5,8 %. Urteil nach 100 Demo-Trades und 61 Tagen, etwa Mitte Februar 2027.
 
 **Spiegel der Vorhersage-Scalper (20.11.2026, Kirons Wunsch, `suche/VORAB_vorhersage_spiegel.yaml`): 0 von 8

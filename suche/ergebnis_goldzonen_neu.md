@@ -1,5 +1,10 @@
 # Gold-Zonen neu gedacht: Ergebnis (11.12.2026)
 
+**Nachtrag vom 23.12.2026, die Zahlen unten haben im Sommer die falsche Uhr** (siehe `suche/ergebnis_gold_zonen.md`). Mit der richtigen Uhr hat
+Gold-Zonen von Januar 2024 bis Oktober 2026 183 Trades, Gewinnfaktor 1,26 und +34,2 R. Ohne junge Zonen (z1) sind es 133 Trades, 1,27 und
++25,2 R, ohne den US-Vormittag (z2) 132 Trades, 1,02 und +1,6 R. Beide Regeln bringen weiter weniger als der Bot selbst, es bleibt bei 0 von 2.
+Aus 1.000 € wären mit 5 € Risiko je Trade 1.171 € geworden statt der 1.340 € unten. 2015 bis 2023 ist nicht neu gerechnet.
+
 Versiegelt 08:04 UTC im Projektordner `bot-rat/2026-12-11-goldzonen/` (VORAB_goldzonen_neu.yaml sha256 b4f906773e9a…,
 zonen_neu.py 0bc2ec2fbf9b…, protokoll.md). Bild goldzonen_neu.png liegt dort.
 

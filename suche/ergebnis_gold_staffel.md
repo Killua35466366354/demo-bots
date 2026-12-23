@@ -1,5 +1,20 @@
 # Gold-Staffel: gestaffelte Take-Profits mit Wächter (nur Auskunft)
 
+**Nachtrag vom 23.12.2026, die Rechnung unten lässt Trades weg, die der Bot heute macht.** Sie nahm nur Signale, deren Stop höchstens 22,34 $
+kostet. Seit Kirons Wahl vom 11.11.2026 ("Ja, kleiner handeln") handelt der Gold-Bot auch die anderen mit kleinerer Größe, und die Staffel
+kopiert sie. Mit allen Signalen (November 2024 bis Oktober 2026, 152 Trades):
+
+| Zeitraum | Trades | Gold-Bot | Staffel | Staffel mit Abfänger (läuft live) |
+|---|---|---|---|---|
+| 11/2024 bis 10/2026 | 152 | +39,6 R (1,34) | −1,1 R (0,99) | +1,9 R (1,03) |
+| davon 2025 | 71 | +35,1 R (1,67) | +13,9 R (1,32) | +9,8 R (1,34) |
+| davon 2026 bis Oktober | 65 | −1,0 R (0,98) | −16,7 R (0,67) | −10,0 R (0,70) |
+
+Es bleibt dabei, dass die Staffel schlechter ist als der Gold-Bot. Die Zahlen gelten für den Kauf zur vollen Stunde. Live kauft der Gold-Bot rund
+11 Minuten später und die Staffel danach, das kostet beide wahrscheinlich noch etwas (`suche/ergebnis_kaufmethoden.md`). Der Abfänger wartet im Test
+48 gehandelte Kerzen und im Bot vier Stunden nach der Uhr, der Unterschied ist klein. Nachgerechnet von der großen Prüfung (Projektordner
+`verbesserung/schwarm-2026-12-23/`, B13). Ab hier folgt der Bericht vom November.
+
 Nach `suche/VORAB_gold_staffel.yaml` (versiegelt 10.11.2026 16:29 UTC). Gerechnet im Projektordner mit
 `gold-bot/staffel/staffel.py` (gleiches Modell und gleiche Trades wie die Rechnung „Gewinn sichern“ vom 04.11.),
 Daten `strategie-suche/daten/XAUUSD_5min.csv.gz` (im VORAB steht gold-bot/data/, es sind dieselben Daten).

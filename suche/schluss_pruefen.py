@@ -204,15 +204,17 @@ def berichtigt(bot: str, t: dict, kurs: float, lot: float, eur_kurs: float | Non
 
 def berichtigt_teil(t: dict, nr: int, kurs: float, lot: float, eur_kurs: float | None, stempel: str) -> dict:
     """Der Trade aus mehreren Teilen mit dem richtigen Schlusskurs für Teil `nr`. Der Schlusskurs des Trades ist wie beim
-    Buchen das Mittel der Teile nach Größe (gold/grossbox_bot.py, buchen). R und Geld ändern sich nur um den Unterschied
-    der beiden Kurse. Der Trade behält seinen ersten Schlusskurs in `exit_confirm`, auch wenn zwei Teile falsch waren."""
+    Buchen das Mittel der Teile nach Größe, R zählt auf die geplante Größe (gold/grossbox_bot.py, buchen). R und Geld
+    ändern sich nur um den Unterschied der beiden Kurse. Der Trade behält seinen ersten Schlusskurs in `exit_confirm`,
+    auch wenn zwei Teile falsch waren."""
     teil = t["teile"][nr]
     neu = _setze(t, nr, {"exit": round(float(kurs), 4), "exit_confirm": teil["exit"], "berichtigt": stempel})
     groesse = sum(float(x["size"]) for x in neu["teile"])
     geld = int(t["richtung"]) * (float(kurs) - float(teil["exit"])) * float(teil["size"])
     neu.update(exit=round(sum(float(x["size"]) * float(x["exit"]) for x in neu["teile"]) / groesse, 2),
                exit_confirm=t.get("exit_confirm", t["exit"]), berichtigt=stempel)
-    for feld, plus, stellen in (("r", geld / (groesse * float(t["dist"])), 3), ("pnl_usd", geld * lot, 2),
+    plan = max(float(t.get("size_geplant") or 0), groesse)
+    for feld, plus, stellen in (("r", geld / (plan * float(t["dist"])), 3), ("pnl_usd", geld * lot, 2),
                                 ("pnl_eur", geld * lot / eur_kurs if eur_kurs else None, 2)):
         if t.get(feld) is not None and plus is not None:
             neu[feld] = round(float(t[feld]) + plus, stellen)

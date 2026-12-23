@@ -9,6 +9,10 @@
   also knapp bestanden. 2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Bei Capital.com gibt es
   49 der 56 Aktien, also 59 der 66 Fälle (dort +6,85 %, Gewinnfaktor 1,98). Nach `suche/VORAB_bewertung_2024_26.yaml`
   nicht bestanden, weil unter 100 Trades. Darum ein Vorwärtstest, Urteil nach 40 Trades (etwa Ende 2027).
+- Nachtrag vom 23.12.2026: Im Test fehlten sieben Fälle von Firmen, die inzwischen übernommen sind. Das ließ die Regeldatei offen
+  zu. Mit ihnen sind es 73 Fälle, im Mittel +7,3 %, Gewinnfaktor 2,15 und Holm-p 0,056, also knapp nicht bestanden. Ohne den
+  einen Fall SkyWater (-36 %) wäre er bestanden, das Urteil war also nie fest. Das versiegelte Urteil und die Regel des Bots bleiben, der
+  Vorwärtstest hat die Lücke nicht (Projektordner `verbesserung/schwarm-2026-12-23/pruefung/P01.md`).
 - Regel: Nach der ersten NT 10-Q oder NT 10-K einer Firma in 90 Kalendertagen (Tag D ist das Datum im Verzeichnis der
   SEC) prüft er das Kürzel (Nasdaq, NYSE, NYSE American, CBOE), den Schluss am Tag D (mindestens 5 Dollar) und den
   Median von Schluss mal Stückzahl der 20 Handelstage bis D (mindestens 20 Mio. Dollar). Dann verkauft er die Aktie

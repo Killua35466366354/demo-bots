@@ -270,6 +270,28 @@ def test_eine_woche_nur_mitschreiben_dann_alarm_und_von_hand_nur_einen_tag(tmp_p
     assert len(stand["alarm"]) == 1 and len(stand["befunde"]) == 2      # steht noch im Stand, meldet sich aber nicht mehr
 
 
+def test_waehrend_der_probe_des_bot_kontos_kein_alarm_wegen_fremder_positionen(tmp_path, monkeypatch):
+    konten = {**KONTEN, "gold-buendel": ZWEI}
+    probe = {"buendel9": {}, "gold-buendel": {}}
+    monkeypatch.setattr(ab.standby, "liste", lambda: probe)
+    lege(tmp_path, "gold-buendel/trades.jsonl", [{"dealId": "Z", "closed_utc": "2027-01-04T09:30:00"}])
+    c = Client()
+    lesen(c, tmp_path, 0, konten)
+    c.liegt = {ZWEI: [pos("P"), pos("Z")], EINS: [pos("H")]}
+    lesen(c, tmp_path, 24 * 7, konten)
+    stand = lesen(c, tmp_path, 24 * 7 + 1, konten)
+    assert {b["dealId"] for b in stand["befunde"]} == {"P", "Z", "H"}                 # im Stand steht alles
+    assert len(stand["alarm"]) == 2 and not [t for t in stand["alarm"] if "Vortag USDJPY und gehört keinem" in t]
+    assert any("als geschlossen gebucht" in t for t in stand["alarm"]) and any("Account 5 und gehört" in t for t in stand["alarm"])
+    probe.pop("gold-buendel")                                                        # die Probe ist vorbei
+    assert len(lesen(c, tmp_path, 24 * 7 + 2, konten)["alarm"]) == 3
+
+    def kaputt():
+        raise ValueError("nicht lesbar")
+    monkeypatch.setattr(ab.standby, "liste", kaputt)
+    assert ab.probe_konten({"Vortag USDJPY": ["buendel9", "gold-buendel"]}) == set()
+
+
 def test_die_wache_meldet_den_abgleich(tmp_path):
     jetzt = "2027-01-12T10:46Z"
     assert wache.abgleich_texte({}, jetzt) is None                       # vor der ersten Lesung keine Meldung

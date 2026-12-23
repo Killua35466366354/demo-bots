@@ -704,9 +704,9 @@ def _monate(trades: list[dict]) -> dict:
         if len(m) == 7 and t.get("r") is not None:
             e = out.setdefault(m, {"trades": 0, "summe_r": 0.0, "eur": 0.0})
             e["trades"] += 1
-            e["summe_r"] = round(e["summe_r"] + float(t["r"]), 2)
-            e["eur"] = round(e["eur"] + (euro(t) or 0.0), 2)
-    return dict(sorted(out.items()))
+            e["summe_r"] += float(t["r"])
+            e["eur"] += euro(t) or 0.0
+    return {m: {**e, "summe_r": round(e["summe_r"], 2), "eur": round(e["eur"], 2)} for m, e in sorted(out.items())}
 
 
 def _soll(p: dict, seit: pd.Timestamp, tag: pd.Timestamp) -> dict | None:
@@ -838,6 +838,39 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
     return out, None, alle_trades
 
 
+def _abgeschaltet(schon: set[str], rh: dict | None = None, rn: dict | None = None) -> list[dict]:
+    """Bots mit festem Konto, die nichts Neues mehr öffnen (suche/mitnutzer.py, neu ist False) und Trades haben: je eine
+    Zeile für die Rangliste mit aktiv False, wie ein abgelöster Bot der Prüfung. Sonst fehlten ihre Trades im Monat der
+    Abschaltung bei allen, die Monate vergleichen (suche/wechsler_vorwaerts.py, Fund M09 vom 23.12.2026), und ein Bot, der
+    wegen Verlusten ausgeht, zählte dort 0. In die Kombi kommen sie nicht, in der Gruppe zählen sie wie bisher.
+    monate steht hier ohne Abzug der Gebühr über Nacht: Solange der Bot läuft, liest der Wechsler das gebuchte r aus
+    seinem Journal, und an der Abschaltung soll sich seine Monatssumme nicht ändern."""
+    try:
+        from suche import mitnutzer
+        liste = [b["bot"] for b in mitnutzer.bots() if not b["neu"] and b["bot"] not in schon]
+    except Exception:                                   # noqa: BLE001 - den Fehler meldet schon _wunsch
+        return []
+    out = []
+    for bid in liste:
+        karte = wb._read(J / f"{bid}.json", {})
+        karte = karte if isinstance(karte, dict) else {}
+        alle = wb._lines(J / bid / "trades.jsonl")
+        feld = _einheit(alle)
+        roh = _sortiert([t for t in alle if t.get(feld) is not None])
+        if not roh:
+            continue                                    # nie gehandelt
+        trades = mit_gebuehr(bid, roh, rn)
+        hand = ohne_hand(trades, rh, J / bid / "log.jsonl")[1]
+        start = wb._ts(_start(trades, karte.get("start")))
+        out.append({"id": bid, "name": str(karte.get("name") or bid).split(" (")[0], "markt": None,
+                    "gruppe": "abgeschaltet", "aktiv": False, "standby": None, "konto": None,
+                    "seit": None if start is None else start.isoformat(), "ist": kennzahlen(trades, feld),
+                    "einheit": "%" if feld == "pct" else "R", "soll": None, "abweichung_r": None, "bewertung": None,
+                    "monate": _monate(roh), "nachtgebuehr_r": _gebuehr_summe(trades),
+                    "hand": _hand_info(hand, trades, feld) if hand else None, "neuere_haelfte": None, "aufstieg": None})
+    return out
+
+
 def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     """Der Demo-Vergleich. Mit sammeln (ein leeres dict) legt er dort die Trades ab, die er für die Gruppe ("gruppe")
     und die Kern-Kombi ("kern") zählt, je Bot, damit suche/kombinierer.py keine zweite Liste führen muss."""
@@ -942,6 +975,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
                        "soll": None, "abweichung_r": None, "bewertung": None, "monate": _monate(lt),
                        "aufstieg": {"status": "messung", "text": "Mess-Zeile: C allein gegen C und B, Urteil mit dem "
                                     "Gold-Bot Ende Januar 2027 (verpasst C-Signale, solange B offen ist)"}})
+    zeilen += _abgeschaltet({b["id"] for b in zeilen}, rh, rn)
     zeilen.sort(key=lambda b: (not b["aktiv"], -b["ist"]["summe_r"], (b["bewertung"] or {}).get("rang") or 999))
     for i, b in enumerate(zeilen, 1):
         b["rang"] = i
@@ -1120,7 +1154,8 @@ def text(v: dict) -> str:
         soll = "–" if not s else f"{de(s['trades'], 1, False)} Trades, {de(s['summe_r'])} R"
         auf = _auf_text(b)
         name = b["name"] + (" (Standby)" if b.get("standby") else "")
-        z.append(f"| {b['rang']} | {name} | {b['gruppe']} | {i['trades']} | {de(i['summe_r'])} | "
+        einheit = " %" if b.get("einheit") == "%" else ""             # ein Bot ohne Stop hat kein R
+        z.append(f"| {b['rang']} | {name} | {b['gruppe']} | {i['trades']} | {de(i['summe_r'])}{einheit} | "
                  f"{de(i['pf_r'], 2, False)} | {de(i['eur'])} | {soll} | {auf} |")
     k = v["kombi"]
     i = k["ist"]
@@ -1160,7 +1195,9 @@ def text(v: dict) -> str:
         z += ["", "## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades", "",
               "Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der Rangliste und nicht in der "
               "Kombi. Ihr Urteil nach 40 Trades steht in ihrer eigenen Regeldatei. Den Weg zu echtem Geld regelt "
-              "suche/VORAB_aufstieg_alle.yaml (Spalte Aufstieg).", ""]
+              "suche/VORAB_aufstieg_alle.yaml (Spalte Aufstieg). Wird einer abgeschaltet, steht er unten in der Rangliste. "
+              "Seine Monatssummen in journal/vergleich.json sind dort wie im Journal gebucht, ohne Abzug der Gebühr über "
+              "Nacht.", ""]
     if v.get("wunsch_fehler"):
         z.append(f"Die Liste ließ sich nicht lesen: {v['wunsch_fehler']}.")
     if w:

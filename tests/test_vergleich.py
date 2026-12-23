@@ -1,6 +1,7 @@
 """Vergleich der Demo-Profite und Aufstiegs-Check (suche/vergleich.py, suche/VORAB_aufstieg.yaml)."""
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -1017,3 +1018,86 @@ def test_text_am_prueftag_nennt_die_gezaehlten_trades():
     alle = vg._sortiert(gut + _reihe([-1.0] * 60, hand=True))
     a = _allein(alle, "2027-05-20", ohne=gut)
     assert a["status"] == "nicht_reif" and "nicht bestanden (mit allen Trades: Gewinnfaktor " in a["text"]
+
+
+# ---- Abgeschaltete Bots mit festem Konto bleiben sichtbar (Fund M09 der großen Prüfung vom 23.12.2026) ----
+
+def _wechsler(monkeypatch, v):
+    """Was suche/wechsler_vorwaerts.py aus diesem Vergleich und den echten Journalen liest."""
+    from suche import wechsler_vorwaerts as wv
+
+    def datei(commit, pfad, repo):
+        if pfad == "journal/vergleich.json":
+            return json.dumps(v)
+        p = vg.ROOT / pfad
+        return p.read_text(encoding="utf-8") if p.exists() else None
+    monkeypatch.setattr(wv, "_datei", datei)
+    return wv, wv.monatswerte("x")
+
+
+def test_abgeschalteter_bot_behaelt_seine_monate(monkeypatch):
+    """Ein Bot mit festem Konto wird abgeschaltet (der mit der höchsten Gebühr über Nacht): Seine Trades zählen im Ergebnis
+    des Monats weiter, er ist nur kein Kandidat mehr, und an Gruppe, Kombi und allen anderen Bots ändert sich nichts."""
+    from suche import mitnutzer as mn
+    from suche.wechsler_vorwaerts import NACHBILDER
+    jetzt, bots = datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc), mn.bots
+    an = vg.vergleich(jetzt)
+    alt = max((b for b in an["wunsch"] if b["einheit"] == "R" and b["id"] not in NACHBILDER),
+              key=lambda b: (b["nachtgebuehr_r"] or 0, b["ist"]["trades"]))
+    bid = alt["id"]
+    wv, w_an = _wechsler(monkeypatch, an)
+    monkeypatch.setattr(mn, "bots", lambda: [{**b, "neu": b["neu"] and b["bot"] != bid} for b in bots()])
+    aus = vg.vergleich(jetzt)
+    neu = next(b for b in aus["rangliste"] if b["id"] == bid)
+    assert neu["aktiv"] is False and neu["aufstieg"] is None and neu["gruppe"] == "abgeschaltet" and neu["konto"] is None
+    assert neu["ist"] == alt["ist"] and neu["nachtgebuehr_r"] == alt["nachtgebuehr_r"]      # mit Abzug wie vorher
+    assert bid not in {b["id"] for b in aus["wunsch"]}
+    w_aus = _wechsler(monkeypatch, aus)[1]
+    assert w_aus[bid]["monate"] and set(w_aus[bid]["monate"]) == set(w_an[bid]["monate"])
+    for monat in w_an[bid]["monate"]:
+        e_an, e_aus = wv.ergebnis(w_an, monat), wv.ergebnis(w_aus, monat)
+        assert set(e_an) == set(e_aus) and e_an == pytest.approx(e_aus, abs=0.0051), monat
+        kand = [k["bot"] for k in wv.kandidaten(w_an, monat)]
+        assert [k["bot"] for k in wv.kandidaten(w_aus, monat)] == [b for b in kand if b != bid]
+    assert aus["gruppe"]["ist"] == an["gruppe"]["ist"] and aus["kombi"] == an["kombi"]
+    assert f"| {alt['name']} | abgeschaltet | {alt['ist']['trades']} | " in vg.text(aus)
+
+
+def test_pine_tp3_steht_abgeschaltet_in_der_rangliste():
+    v = vg.vergleich(datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc))
+    b = next(b for b in v["rangliste"] if b["id"] == "pine-tp3")
+    assert b["aktiv"] is False and b["monate"]["2026-11"] == {"trades": 49, "summe_r": -14.63, "eur": -71.99}
+    assert "pine-hand" not in {b["id"] for b in v["rangliste"]}                         # hat nie gehandelt
+    assert [b["aktiv"] for b in v["rangliste"]] == sorted((b["aktiv"] for b in v["rangliste"]), reverse=True)
+
+
+def test_abgeschalteter_bot_ohne_stop_zeigt_prozent_und_keine_r_monate(monkeypatch, tmp_path):
+    from suche import mitnutzer as mn
+    monkeypatch.setattr(vg, "J", tmp_path)
+    (tmp_path / "x-pct").mkdir()
+    (tmp_path / "x-pct" / "trades.jsonl").write_text(json.dumps({"pct": -0.5, "closed_utc": "2027-01-04T10:00:00"}) + "\n")
+    monkeypatch.setattr(mn, "bots", lambda: [{"bot": "x-pct", "neu": False}, {"bot": "x-nie", "neu": False}])
+    (z,) = vg._abgeschaltet(set())
+    assert (z["id"], z["einheit"], z["ist"]["summe_r"], z["monate"]) == ("x-pct", "%", -0.5, {})
+    assert vg._abgeschaltet({"x-pct"}) == []
+
+    def kaputt():
+        raise RuntimeError("Bot-Code fehlt")
+    monkeypatch.setattr(mn, "bots", kaputt)
+    assert vg._abgeschaltet(set()) == []
+
+
+def test_kein_journal_mit_trades_faellt_aus_dem_vergleich():
+    """Ein abgeschalteter Bot bleibt in suche/mitnutzer.py mit neu False. Nimmt ihn jemand ganz heraus, fehlen seine Trades
+    im Monatsvergleich wieder, und dieser Test wird rot."""
+    from suche import demo_pruefung as dp
+    from suche import mitnutzer as mn
+    from suche import zwilling as zw
+    bekannt = {b["bot"] for b in mn.bots()} | {p.parent.name for p in dp.laeufe().values()}
+    bekannt |= {Path(e["trades"]).parent.name for e in zw.eintraege().values()}
+    assert {p.parent.name for p in vg.J.glob("*/trades.jsonl")} <= bekannt
+
+
+def test_monate_runden_erst_am_ende():
+    ts = [{"r": 0.004, "pnl_eur": 0.004, "closed_utc": "2026-12-01T10:00:00"}] * 100
+    assert vg._monate(ts) == {"2026-12": {"trades": 100, "summe_r": 0.4, "eur": 0.4}}

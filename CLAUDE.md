@@ -205,7 +205,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Kiron merged erst, wenn der grüne Haken da ist. Zeigt GitHub "Resolve conflicts", wartet er und schreibt dem Thread.
 - Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid). Die Spalte
   `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
-  Vor dem Rechnen `strategie-suche/daten/LIESMICH_zeit.md` lesen und umrechnen.
+  Kerzen darum nur mit `suche/kurse.py` laden (`kurse.lade`), es rechnet um und prüft die Uhr. Trade-Listen lädt
+  `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Ein neues Programm, das
+  daran vorbei lädt, macht `tests/test_kurse.py` rot. Hintergrund in `strategie-suche/daten/LIESMICH_zeit.md`.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort
   nachsehen, dann eine Idee neu testen. Die Trendfolge über viele Märkte ist zweimal durchgefallen (Runde 5 und
   `suche/ergebnis_nachpruefung_runde5.md`), Zonen und News auf Gold einmal (`suche/ergebnis_gold_zonen.md`), die
@@ -228,6 +230,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
   startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der drei Kopierer kommt bis zu eine
   Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
+- Eine neue Rechnung, die auf `suche/rueckblick.py` aufbaut, läuft vor dem Versiegeln einmal durch `suche/zukunft_probe.py`. Das
+  Programm ersetzt alles nach einem Einstieg durch andere Kurse und schaut, ob alte Trades sich ändern. Die 53 Fassungen des
+  Schatten-Labors und der 4-Std.-Ausbruch auf Gold haben am 23.12.2026 bestanden (zwei Läufe mit je 2.150 Einstiegen, kein alter Trade anders).
 - `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
   neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

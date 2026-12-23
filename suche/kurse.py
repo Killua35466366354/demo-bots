@@ -1,0 +1,137 @@
+"""Kursdateien und Trade-Listen richtig laden (VK-50 des Verbesserungs-Komitees, 23.12.2026).
+
+Warum: Die Spalte `utc` der Dateien *_5min.csv.gz steht im europäischen Sommer eine Stunde zu spät (LIESMICH_zeit.md). Das
+stand seit dem 11.11.2026 als Satz da, trotzdem rechneten danach 14 Programme auf der falschen Uhr. Diese Datei rechnet
+immer um und prüft das Ergebnis an der Börse selbst. Jede neue Rechnung lädt Kerzen und Listen hierüber:
+
+    from suche import kurse
+    gold = kurse.lade("XAUUSD", "2024-01-01", "2026-10-30")       # Index in echtem UTC, ohne Zeitzone
+    trades = kurse.lade_liste("/pfad/zur/liste.csv")               # bricht ab, wenn die Liste nicht stimmen kann
+
+Auf der Kommandozeile prüft `python3 kurse.py <liste.csv>` eine Liste und `python3 kurse.py` alle Kursdateien.
+Das Original liegt im Repo demo-bots (`suche/kurse.py`). Im Projektordner liegt eine gleiche Kopie neben den Kursdateien, für
+Programme ohne das Repo. Versiegelte alte Programme bleiben, wie sie sind (`tests/test_kurse.py`). Diese Datei liest nur.
+"""
+from __future__ import annotations
+
+import hashlib
+import pathlib
+import sys
+
+import pandas as pd
+
+ORDNER = pathlib.Path("/mnt/project-files/strategie-suche/daten")
+NY = "America/New_York"
+INDIZES = {"SPXUSD", "NSXUSD", "GRXEUR", "UKXGBP", "JPXJPY"}
+# Die Woche beginnt sonntags in New York: Devisen 17 Uhr, Indizes, Metalle und Öl 18 Uhr
+AB_18_UHR = INDIZES | {"XAUUSD", "XAGUSD", "WTIUSD"}
+# In dieser Zeit steht in der DAX-Datei ein anderer Index (Schluss 12.002, nächste Eröffnung 3.065)
+DAX_FALSCH = (pd.Timestamp("2020-06-15"), pd.Timestamp("2023-12-04"))
+GOLD = {"GOLD", "XAUUSD"}
+OHNE_PAUSE = {"BTCUSD", "ETHUSD", "BTC", "ETH", "SOLUSD", "XRPUSD", "LTCUSD"}   # Krypto handelt auch am Wochenende
+# Listen, die sich als falsch herausgestellt haben (falsche Uhr, alte Regeln). Prüfsumme -> Name
+FALSCHE_LISTEN = {
+    "f77cabede4a49abd320cead38dc1daa72633fd012d34e187a9c5d2d75ffcc9f0": "alle_margin.csv",
+    "d84868e5a08ced75581aa532370725d03ac864356e6ccbf8a02a2e7bebc555e1": "alle_margin_2026-12-22.csv",
+    "6edec3676255bf5528790c07724ec4655859eda227ca6caa83f5a04101a2239e": "alle.csv",
+    "80afe2f5c6db2eb9c6b2ba58429315e2c4642204b1a233d7bae312a8aa65b357": "ohne_vortag.csv",
+}
+ERSATZ = "verbesserung/schwarm-2026-12-23/liste/alle_trades_2026-12-23.csv"
+
+
+class FalscheDaten(RuntimeError):
+    """Die Daten können so nicht stimmen. Nicht umgehen, sondern die Ursache suchen."""
+
+
+def echtes_utc(zeiten) -> pd.DatetimeIndex:
+    """Dateizeit in echtes UTC. Dateizeit plus 2 Stunden ist Ortszeit Athen."""
+    ort = (pd.DatetimeIndex(zeiten) + pd.Timedelta(hours=2)).tz_localize("Europe/Athens", ambiguous="NaT", nonexistent="NaT")
+    return ort.tz_convert("UTC").tz_localize(None)
+
+
+def pruefe_uhr(zeiten, symbol: str) -> None:
+    """Beginnt die Handelswoche im Sommer und im Winter zur richtigen Uhrzeit? Sonst stimmt die Uhr nicht."""
+    z = pd.Series(pd.DatetimeIndex(zeiten))
+    z = z[z >= pd.Timestamp("2024-01-01")]                    # davor hatten DAX und FTSE andere Handelszeiten
+    ny = z[z.diff() > pd.Timedelta(hours=40)].dt.tz_localize("UTC").dt.tz_convert(NY)
+    soll = 18 * 60 if symbol in AB_18_UHR else 17 * 60
+    minute, sommer = ny.dt.hour * 60 + ny.dt.minute, ny.map(lambda t: bool(t.dst()))
+    for name, teil in (("Sommer", minute[sommer]), ("Winter", minute[~sommer])):
+        if len(teil) >= 4 and abs(teil.median() - soll) > 20:
+            ist = int(teil.median())
+            raise FalscheDaten(f"{symbol}: Die Woche beginnt im {name} um {ist // 60:02d}:{ist % 60:02d} New York statt um "
+                               f"{soll // 60}:00. Die Uhr der Daten stimmt nicht.")
+
+
+def lade(symbol: str, von=None, bis=None, ordner=None, dax_luecke: bool = True) -> pd.DataFrame:
+    """5-Minuten-Kerzen (Bid) in echtem UTC. `bis` gehört nicht mehr dazu, ein reines Datum meint 0 Uhr UTC."""
+    d = pd.read_csv(pathlib.Path(ordner or ORDNER) / f"{symbol}_5min.csv.gz", index_col=0, parse_dates=True)
+    d.index = echtes_utc(d.index)
+    d = d[~d.index.isna()].sort_index(kind="stable")
+    d = d[~d.index.duplicated(keep="last")]
+    d.index.name = "utc"
+    pruefe_uhr(d.index, symbol)
+    if symbol == "GRXEUR" and dax_luecke:
+        d = d[(d.index < DAX_FALSCH[0]) | (d.index >= DAX_FALSCH[1])]
+    if von is not None:
+        d = d[d.index >= pd.Timestamp(von)]
+    if bis is not None:
+        d = d[d.index < pd.Timestamp(bis)]
+    return d
+
+
+def fehler_in_liste(t: pd.DataFrame) -> list[str]:
+    """Was in einer Trade-Liste nicht stimmen kann. Leere Liste heißt: nichts gefunden, nicht: alles richtig."""
+    aus = []
+    ein, raus = pd.to_datetime(t["ein"]), pd.to_datetime(t["aus"])
+    if ein.isna().any() or raus.isna().any() or pd.to_numeric(t["r"], errors="coerce").isna().any():
+        aus.append("Zeilen ohne Zeit oder ohne Ergebnis")
+    if (raus < ein).any():
+        aus.append(f"{int((raus < ein).sum())} Trades enden vor ihrem Einstieg")
+    # derselbe Einstieg mit verschiedenem Ausstieg ist erlaubt (zwei Stücke, zwei Signale), die gleiche Zeile zweimal nicht
+    gleich = t.duplicated([s for s in ("id", "markt", "ein", "aus", "r", "richtung", "stop_abstand") if s in t])
+    if gleich.any():
+        aus.append(f"{int(gleich.sum())} Trades stehen doppelt da")
+    markt = t["markt"].astype(str)
+    zu = {"Goldpause": 0, "Wochenende": 0}
+    for spalte, zeit in (("ein", ein), ("aus", raus)):
+        ny = zeit.dt.tz_localize("UTC").dt.tz_convert(NY)
+        rand = (spalte == "aus") & (ny.dt.minute < 15)       # das Ende der letzten Kerze vor der Pause ist erlaubt
+        zu["Goldpause"] += int((markt.isin(GOLD) & (ny.dt.hour == 17) & ~rand).sum())
+        tag, h = ny.dt.weekday, ny.dt.hour
+        geschlossen = (tag == 5) | ((tag == 4) & (h >= 17) & ~((h == 17) & rand)) | ((tag == 6) & (h < 17))
+        zu["Wochenende"] += int((~markt.isin(OHNE_PAUSE) & geschlossen).sum())
+    for name, n in zu.items():
+        if n:
+            aus.append(f"{n} Zeiten liegen in der {name}, da ist die Börse zu (falsche Uhr?)" if name == "Goldpause"
+                       else f"{n} Zeiten liegen am {name}, da ist die Börse zu (falsche Uhr?)")
+    if {"r_brutto", "kosten_r"} <= set(t.columns):
+        falsch = (t["r_brutto"] - t["kosten_r"] - t["r"]).abs() > 1e-6
+        if falsch.any():
+            aus.append(f"bei {int(falsch.sum())} Trades ist r nicht r_brutto minus kosten_r (Kosten doppelt oder gar nicht)")
+    return aus
+
+
+def lade_liste(pfad) -> pd.DataFrame:
+    """Trade-Liste mit den Spalten id, markt, ein, aus, r. Bricht ab, wenn sie bekannt falsch ist oder nicht stimmen kann."""
+    roh = pathlib.Path(pfad).read_bytes()
+    name = FALSCHE_LISTEN.get(hashlib.sha256(roh).hexdigest())
+    if name:
+        raise FalscheDaten(f"{name} ist als falsch bekannt. Ersatz: {ERSATZ} im Projektordner.")
+    t = pd.read_csv(pfad, parse_dates=["ein", "aus"])
+    funde = fehler_in_liste(t)
+    if funde:
+        raise FalscheDaten(f"{pathlib.Path(pfad).name}: " + ", ".join(funde))
+    return t
+
+
+if __name__ == "__main__":
+    schlecht = 0
+    for ziel in sys.argv[1:] or sorted(p.name[:6] for p in ORDNER.glob("*_5min.csv.gz")):
+        try:
+            n = len(lade_liste(ziel)) if len(sys.argv) > 1 else len(lade(ziel))
+            print(f"{ziel}: in Ordnung, {n} Zeilen", flush=True)
+        except FalscheDaten as e:
+            schlecht += 1
+            print(f"FALSCH {e}", flush=True)
+    sys.exit(1 if schlecht else 0)

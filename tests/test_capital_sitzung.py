@@ -147,6 +147,24 @@ def test_nach_einem_wechsel_ohne_antwort_wird_nichts_weitergegeben(welt):
     assert broker.orders == ["haupt"] and len(broker.anmeldungen) == 2
 
 
+def test_nach_einem_wechsel_ohne_antwort_gilt_kein_konto_als_aktiv(welt, monkeypatch):
+    """Sonst täte der nächste Wechsel auf das alte Konto nichts, und der Bot läse und handelte auf dem falschen. So könnte
+    das Gold-Bündel nach buendel9 (gleiches Konto, gleiche Anmeldung) seine Kopien nicht finden."""
+    broker, _, _ = welt
+    monkeypatch.delenv("CAPITAL_SITZUNG")
+    c = CapitalClient("k", "i", "p", session=broker)
+    c.login()
+    c.switch_account("k1")
+    broker.put_kaputt = True
+    with pytest.raises(ConnectionError):
+        c.switch_account("haupt")
+    broker.put_kaputt = False
+    assert c.account_id is None, "die Bots handeln nur, wenn ihr Konto als aktiv gilt"
+    c.switch_account("k1")
+    c.open_position("GOLD", "BUY", 0.5)
+    assert broker.orders == ["k1"]
+
+
 def test_scheitert_der_weg_zurueck_wird_die_sitzung_geschlossen(welt):
     broker, _, datei = welt
     c = CapitalClient("k", "i", "p", session=broker)

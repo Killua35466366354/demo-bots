@@ -198,7 +198,7 @@ class CapitalClient:
         Capital.com lehnt den Wechsel auf das aktive Konto mit 400 ab. Neue Tokens in der Antwort gelten ab sofort."""
         if not account_id or account_id == self.account_id:
             return
-        self._wechsel_offen = True
+        self._wechsel_offen, self.account_id = True, None        # bis zur Antwort gilt kein Konto als aktiv
         response = self._sitzung("PUT", json={"accountId": account_id})
         for key in ("CST", "X-SECURITY-TOKEN"):
             if response.headers.get(key):

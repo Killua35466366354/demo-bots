@@ -1,6 +1,24 @@
 {
  "format": 1,
  "lauf": "demo-bots",
- "schritte": {},
- "siegel": []
+ "schritte": {
+  "schlusskurse": {
+   "in_folge": 1,
+   "seit": "2026-12-23T00:05Z"
+  }
+ },
+ "tag": {
+  "schlusskurse": {
+   "seit": "2026-12-23T00:05Z",
+   "fehler": 1
+  }
+ },
+ "siegel": [],
+ "stumm": {
+  "tokio-usdjpy": {
+   "seit": "2026-12-23T00:05Z",
+   "frist": 26.0,
+   "grund": "kein Trade offen. 2026-12-22: verpasst, kein Lauf konnte bis 6:45 Uhr Broker-Zeit Orders legen"
+  }
+ }
 }

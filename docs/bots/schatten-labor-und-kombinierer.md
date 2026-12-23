@@ -14,7 +14,9 @@
 - **Kombinierer** (`suche/kombinierer.py`, Schritt im 15-Minuten-Lauf): rechnet die Gruppe aller Bots und die
   Kern-Kombi als ein Konto mit 1.000 € und 10 € je R, ohne Grenzen und mit den Regeln eines echten Kontos
   (höchstens 3 offen, einer je Markt, Tagesstopp 3 %, Bremse 20 %). Die Trades kommen aus `suche/vergleich.py`
-  (`sammeln`), es gibt keine zweite Liste. Ergebnis in `journal/kombinierer.md`.
+  (`sammeln`), es gibt keine zweite Liste. Ergebnis in `journal/kombinierer.md`. Fällt ein Bot mit schlechtem
+  Gewinnfaktor aus der Gruppe, fehlen dort alle seine Trades. Seit dem 23.12.2026 nennt der Bericht ihn und zeigt dieselbe
+  Rechnung mit ihm daneben (am 23.12. ohne `pine-tp3` +309 €, mit ihm +163 €).
 - **Margin-Ampel** (seit 20.11.2026, Kirons Ja, `suche/VORAB_kombinierer_margin.yaml`): zwei weitere Regeln im
   Kombinierer. Ein Trade zählt nur, wenn die Margin aller offenen Trades mit ihm höchstens 30 % (zum Vergleich 50 %)
   des Kontostands ist. Margin = 10 € mal Einstieg durch Stop-Abstand durch Hebel (30 Devisen, 20 Gold und Indizes).

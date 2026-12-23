@@ -1,0 +1,361 @@
+{
+ "vorab_sha256": "1d23607668c65d6241d2299b79d3b6e9662b1e1c367165de3c85687587dbd54b",
+ "ohne_kiron": {
+  "haupt": {
+   "trades": 3166,
+   "gewinnfaktor": 1.035,
+   "summe_R": 73.2,
+   "treffer_pct": 50.3,
+   "groesster_verlust_R": -9.12,
+   "rueckgang_R": 141.4
+  },
+  "haelfte_1": {
+   "trades": 1630,
+   "gewinnfaktor": 0.972,
+   "summe_R": -31.2,
+   "treffer_pct": 49.4,
+   "groesster_verlust_R": -7.26,
+   "rueckgang_R": 141.4
+  },
+  "haelfte_2": {
+   "trades": 1536,
+   "gewinnfaktor": 1.111,
+   "summe_R": 104.4,
+   "treffer_pct": 51.3,
+   "groesster_verlust_R": -9.12,
+   "rueckgang_R": 56.0
+  },
+  "jahr_2024": {
+   "trades": 1217,
+   "gewinnfaktor": 0.937,
+   "summe_R": -54.8,
+   "treffer_pct": 48.1,
+   "groesster_verlust_R": -7.26,
+   "rueckgang_R": 141.4
+  },
+  "jahr_2025": {
+   "trades": 1034,
+   "gewinnfaktor": 1.125,
+   "summe_R": 79.4,
+   "treffer_pct": 51.9,
+   "groesster_verlust_R": -9.12,
+   "rueckgang_R": 72.0
+  },
+  "jahr_2026": {
+   "trades": 915,
+   "gewinnfaktor": 1.085,
+   "summe_R": 48.6,
+   "treffer_pct": 51.6,
+   "groesster_verlust_R": -7.66,
+   "rueckgang_R": 56.0
+  },
+  "frueher": {
+   "trades": 9515,
+   "gewinnfaktor": 0.806,
+   "summe_R": -1356.5,
+   "treffer_pct": 43.9,
+   "groesster_verlust_R": -16.15,
+   "rueckgang_R": 1414.6
+  }
+ },
+ "ohne_kiron_robust": 0.987,
+ "ohne_kiron_ablauf_R": 73.2,
+ "varianten": {
+  "f1_termin": {
+   "haupt": {
+    "trades": 3166,
+    "gewinnfaktor": 1.045,
+    "summe_R": 91.7,
+    "treffer_pct": 51.4,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 135.0
+   },
+   "haelfte_1": {
+    "trades": 1630,
+    "gewinnfaktor": 0.984,
+    "summe_R": -17.6,
+    "treffer_pct": 50.4,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 135.0
+   },
+   "haelfte_2": {
+    "trades": 1536,
+    "gewinnfaktor": 1.119,
+    "summe_R": 109.3,
+    "treffer_pct": 52.5,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 58.3
+   },
+   "jahr_2024": {
+    "trades": 1217,
+    "gewinnfaktor": 0.942,
+    "summe_R": -49.6,
+    "treffer_pct": 49.0,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 135.0
+   },
+   "jahr_2025": {
+    "trades": 1034,
+    "gewinnfaktor": 1.151,
+    "summe_R": 93.5,
+    "treffer_pct": 52.9,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 66.1
+   },
+   "jahr_2026": {
+    "trades": 915,
+    "gewinnfaktor": 1.085,
+    "summe_R": 47.8,
+    "treffer_pct": 53.0,
+    "groesster_verlust_R": -7.66,
+    "rueckgang_R": 58.3
+   },
+   "frueher": {
+    "trades": 9515,
+    "gewinnfaktor": 0.799,
+    "summe_R": -1395.2,
+    "treffer_pct": 44.5,
+    "groesster_verlust_R": -16.15,
+    "rueckgang_R": 1455.1
+   },
+   "robust": 0.995,
+   "delta_R": {
+    "haupt": 18.5,
+    "haelfte_1": 13.6,
+    "haelfte_2": 4.9,
+    "jahr_2024": 5.2,
+    "jahr_2025": 14.1,
+    "jahr_2026": -0.8,
+    "frueher": -38.7,
+    "robust": 17.5,
+    "eine_kerze_spaeter": 23.2,
+    "beste_5_pct": -51.1,
+    "alle_anderen": 69.6
+   },
+   "ausstiege": 230,
+   "ablauf": {
+    "trades": 3175,
+    "summe_R": 108.5,
+    "gewinnfaktor": 1.053
+   },
+   "zufall": {
+    "p_vorzeichen": 0.26417,
+    "p": 0.27772
+   },
+   "holm": {
+    "p": 0.2777222777222777,
+    "grenze": 0.005555555555555556,
+    "p_holm": 1.0,
+    "bestanden": false
+   },
+   "nicht_besser_bei": [],
+   "huerden_verfehlt": [
+    "Gewinnfaktor",
+    "Kosten",
+    "Hälften"
+   ],
+   "urteil": "durchgefallen"
+  },
+  "f2_schub_vorbei": {
+   "haupt": {
+    "trades": 3166,
+    "gewinnfaktor": 1.008,
+    "summe_R": 16.5,
+    "treffer_pct": 51.7,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 132.0
+   },
+   "haelfte_1": {
+    "trades": 1630,
+    "gewinnfaktor": 0.92,
+    "summe_R": -89.8,
+    "treffer_pct": 50.5,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 132.0
+   },
+   "haelfte_2": {
+    "trades": 1536,
+    "gewinnfaktor": 1.116,
+    "summe_R": 106.4,
+    "treffer_pct": 52.9,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 57.0
+   },
+   "jahr_2024": {
+    "trades": 1217,
+    "gewinnfaktor": 0.878,
+    "summe_R": -104.8,
+    "treffer_pct": 48.9,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 132.0
+   },
+   "jahr_2025": {
+    "trades": 1034,
+    "gewinnfaktor": 1.094,
+    "summe_R": 57.6,
+    "treffer_pct": 53.6,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 70.2
+   },
+   "jahr_2026": {
+    "trades": 915,
+    "gewinnfaktor": 1.112,
+    "summe_R": 63.7,
+    "treffer_pct": 53.2,
+    "groesster_verlust_R": -7.66,
+    "rueckgang_R": 57.0
+   },
+   "frueher": {
+    "trades": 9515,
+    "gewinnfaktor": 0.782,
+    "summe_R": -1501.2,
+    "treffer_pct": 45.2,
+    "groesster_verlust_R": -16.15,
+    "rueckgang_R": 1552.7
+   },
+   "robust": 0.964,
+   "delta_R": {
+    "haupt": -56.6,
+    "haelfte_1": -58.6,
+    "haelfte_2": 2.0,
+    "jahr_2024": -50.0,
+    "jahr_2025": -21.7,
+    "jahr_2026": 15.1,
+    "frueher": -144.7,
+    "robust": -47.7,
+    "eine_kerze_spaeter": -62.0,
+    "beste_5_pct": -114.8,
+    "alle_anderen": 58.2
+   },
+   "ausstiege": 458,
+   "ablauf": {
+    "trades": 3207,
+    "summe_R": 20.3,
+    "gewinnfaktor": 1.01
+   },
+   "zufall": {
+    "p_vorzeichen": 0.92381,
+    "p": 0.93506
+   },
+   "holm": {
+    "p": 0.935064935064935,
+    "grenze": 0.00625,
+    "p_holm": 1.0,
+    "bestanden": false
+   },
+   "nicht_besser_bei": [
+    "Unterschied",
+    "Hälfte 1",
+    "1,5-fache Kosten",
+    "echter Ablauf"
+   ],
+   "huerden_verfehlt": [
+    "Gewinnfaktor",
+    "Kosten",
+    "Hälften"
+   ],
+   "urteil": "durchgefallen"
+  },
+  "f3_vier_fragen": {
+   "haupt": {
+    "trades": 3166,
+    "gewinnfaktor": 1.004,
+    "summe_R": 7.2,
+    "treffer_pct": 51.9,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 126.4
+   },
+   "haelfte_1": {
+    "trades": 1630,
+    "gewinnfaktor": 0.937,
+    "summe_R": -70.0,
+    "treffer_pct": 50.9,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 126.4
+   },
+   "haelfte_2": {
+    "trades": 1536,
+    "gewinnfaktor": 1.084,
+    "summe_R": 77.2,
+    "treffer_pct": 52.9,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 58.7
+   },
+   "jahr_2024": {
+    "trades": 1217,
+    "gewinnfaktor": 0.892,
+    "summe_R": -92.0,
+    "treffer_pct": 49.1,
+    "groesster_verlust_R": -7.26,
+    "rueckgang_R": 126.4
+   },
+   "jahr_2025": {
+    "trades": 1034,
+    "gewinnfaktor": 1.102,
+    "summe_R": 62.1,
+    "treffer_pct": 53.9,
+    "groesster_verlust_R": -9.12,
+    "rueckgang_R": 68.5
+   },
+   "jahr_2026": {
+    "trades": 915,
+    "gewinnfaktor": 1.065,
+    "summe_R": 37.0,
+    "treffer_pct": 53.2,
+    "groesster_verlust_R": -7.66,
+    "rueckgang_R": 58.7
+   },
+   "frueher": {
+    "trades": 9515,
+    "gewinnfaktor": 0.783,
+    "summe_R": -1484.7,
+    "treffer_pct": 45.3,
+    "groesster_verlust_R": -16.15,
+    "rueckgang_R": 1529.0
+   },
+   "robust": 0.959,
+   "delta_R": {
+    "haupt": -66.0,
+    "haelfte_1": -38.8,
+    "haelfte_2": -27.2,
+    "jahr_2024": -37.2,
+    "jahr_2025": -17.3,
+    "jahr_2026": -11.6,
+    "frueher": -128.2,
+    "robust": -57.0,
+    "eine_kerze_spaeter": -65.1,
+    "beste_5_pct": -136.5,
+    "alle_anderen": 70.5
+   },
+   "ausstiege": 426,
+   "ablauf": {
+    "trades": 3208,
+    "summe_R": 24.8,
+    "gewinnfaktor": 1.012
+   },
+   "zufall": {
+    "p_vorzeichen": 0.93581,
+    "p": 0.93581
+   },
+   "holm": {
+    "p": 0.9358064193580642,
+    "grenze": 0.0071428571428571435,
+    "p_holm": 1.0,
+    "bestanden": false
+   },
+   "nicht_besser_bei": [
+    "Unterschied",
+    "Hälfte 1",
+    "Hälfte 2",
+    "1,5-fache Kosten",
+    "echter Ablauf"
+   ],
+   "huerden_verfehlt": [
+    "Gewinnfaktor",
+    "Kosten",
+    "Hälften"
+   ],
+   "urteil": "durchgefallen"
+  }
+ }
+}

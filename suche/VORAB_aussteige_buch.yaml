@@ -1,0 +1,67 @@
+# Vorab festgelegt am 23.12.2026, bevor der erste Moment beantwortet wurde. Nur eine Zählung, kein Bot, kein Konto, keine
+# Order, keine Regeländerung. Pine-K5 und Kirons Hand laufen genau weiter wie bisher. Diese Datei wird nie geändert.
+#
+# Anlass: Kiron, Projekt-Chat 22.12.2026 23:45 UTC. Er will seine Hand-Ausstiege bei Pine-K5 nachmachen lassen und nennt
+# vier Fragen: Glaube ich, dass es weiter hoch oder runter geht? Was sagen die News? Fühle ich mich mit dem Geld sicher?
+# Ist es mir genug? Zwei der Fragen (Richtung aus dem Bauch, unerwartete Nachrichten) lassen sich in alten Kursen nicht
+# prüfen, weil es für 2024 bis 2026 keine Nachrichten-Sammlung mit Uhrzeit gibt. Darum wird ab jetzt vorwärts gezählt.
+#
+# Schon bekannt und nicht blind: Als feste Regel sind die vier Fragen auf 01/2024 bis 10/2026 durchgefallen
+# (ergebnis_vier_fragen.md, 0 von 3). Der KI-Prüfer des Gold-Bots beendete Gewinner zu früh. Bei Kirons 15 Hand-Ausstiegen
+# vom 12.11. bis 10.12.2026 hätte der Bot allein nach einer Schätzung mehr verdient (rund 174 € statt 135 €).
+# Erwartung vorher: eher nicht besser als der Bot allein.
+
+format: 1
+aussteige_buch:
+  start: "2026-12-23T08:00:00"          # UTC, gezählt werden Pine-K5-Trades, die ab dann öffnen
+  spalten:
+    kiron: was wirklich gebucht wurde, mit seinen Hand-Ausstiegen
+    bot: >-
+      der Bot allein. Hat Kiron einen Trade von Hand beendet, wird der Abfänger auf 5-Minuten-Kerzen weitergerechnet
+      (ab der 4. Stunde, Stop 0,5 R hinter dem besten Schlusskurs, Schritte ab 0,05 R), sonst zählt das gebuchte
+      Ergebnis. Probe an 85 echten Abfänger-Schlüssen: echt 4,4 R, gerechnet rund 6 R, je Trade im Mittel 0,45 R daneben.
+    checker: der Bot allein, aber der Live-Checker darf Gewinner früher schließen
+  kurse: >-
+    Gold-Future GC=F in 5-Minuten-Kerzen (Yahoo), je Trade am Einstieg auf den Kurs des Bots verschoben. Spanne 0,5 $ je
+    Ausstieg. Einmal gespeicherte Kerzen werden nie überschrieben.
+  blick: >-
+    jede volle Stunde von 8 bis 22 Uhr Berlin, Montag bis Freitag, solange der offene Gewinn aller Trades zusammen
+    mindestens 1,6 R ist. Blicke nach dem Einstieg eines noch offenen Trades warten bis zur nächsten Woche, damit sich
+    die Liste der Blicke nie im Nachhinein ändert.
+  genug_r: 1.6
+  anstieg_r: 1.5
+  spanne: 0.5
+  fragen:
+    genug: Programm, offener Gewinn mindestens 1,6 R
+    sicher: Programm, der Gewinn ist in 60 Minuten um mindestens 1,5 R gestiegen und kann schnell wieder weg sein
+    richtung: Live-Checker (KI), "weiter" oder "dreht", bezogen auf die Richtung der Gewinner in den nächsten Stunden
+    news: Live-Checker (KI), "bleiben" oder "raus", aus Weltblatt und Terminen
+  regel: >-
+    Raus heißt genug und mindestens zwei von drei Gründen (sicher, richtung dreht, news raus). Dann schließt der Checker
+    alle Trades im Plus zur Eröffnung der nächsten 5-Minuten-Kerze. Trades im Minus bleiben beim Bot.
+  ablauf: >-
+    Jeden Sonntag im Bot-Rat als erster Schritt, bevor etwas anderes über die Woche gelesen wird. Das Programm zeigt immer
+    nur den nächsten Blick, mit Kursen bis zu diesem Moment, dem letzten Weltblatt davor und den Terminen der nächsten 24
+    Stunden. Erst wenn die Antwort gespeichert ist, kommt der nächste. Antworten werden nur angehängt und nie geändert. Beim
+    Antworten wird nichts nachgeschlagen, kein Netz, keine Datei, kein Ergebnis. Wer die Kurse der Woche schon kennt,
+    schreibt das zur Antwort dazu (Feld gesehen), solche Blicke zählen beim Urteil nicht.
+  ehrlich: >-
+    Die Antworten entstehen bis zu sechs Tage später und heißen darum "nachgespielt wie live", nicht "live".
+  kirons_grund: >-
+    Nennt Kiron bei einem Ausstieg ein Wort (genug, dreht, News, sicher), steht es in gruende.jsonl neben dem Trade. Es
+    ändert nichts an der Rechnung und zeigt später, welche der vier Fragen bei ihm entscheidet.
+  urteil:
+    phasen: 40
+    letzter_tag: "2027-06-30"
+    p_max: 0.05
+    laeufe: 10000
+    saat: 20261223
+  urteil_text: >-
+    Eine Phase ist eine Kette von Blicken mit höchstens 3 Stunden Abstand am selben Tag. Ein einziges Mal gerechnet, wenn
+    40 Phasen beantwortet sind, spätestens am 30.06.2027. Verglichen wird Checker minus Bot in R je Kalendertag des Blicks,
+    10.000 Läufe mit zufälligem Vorzeichen je Tag. Der Checker ist besser, wenn die Summe über 0 liegt und p höchstens 0,05
+    ist. Sind bis zum 30.06.2027 keine 40 Phasen da, endet die Zählung ohne Urteil. Kiron minus Bot wird genauso gerechnet
+    und ist Auskunft, weil Kiron selten eingreift.
+  folge: >-
+    Besser führt nur zu einer Karte an Kiron, ob der Checker auf Demo als eigener Bot daneben laufen soll. Zwischenstände
+    dürfen gezeigt werden, ändern aber nichts. Keine andere Grenze und keine andere Frage nach dem Start.

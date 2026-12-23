@@ -1,0 +1,91 @@
+# Vorab festgelegt am 23.12.2026, bevor eine Fassung dieser Regel mit echten Kursen gerechnet wurde. Nur Rechnung, kein
+# Bot, kein Konto, keine Order, keine Regeländerung. Diese Datei wird nie geändert. Eine neue Regel bekommt eine neue
+# Datei.
+#
+# Anlass: Kiron, Projekt-Chat 22.12.2026 23:45 UTC. Er will verstehen, wie die rund 135 € aus seinen 15 Hand-Ausstiegen
+# bei Pine-K5 zusammengekommen sind, "und dass du solche Trades auch nachmachen kannst, beziehungsweise diese Exits".
+# Er nennt dabei zum ersten Mal selbst seine vier Fragen: Glaube ich, dass es weiter hoch oder runter geht? Was sagen die
+# News? Fühle ich mich mit dem Geld sicher? Ist es mir genug?
+#
+# Was seine 7 Entscheidungen zeigen (10.11. bis 21.12.2026, nicht blind, nachgesehen in ereignis.py und vergleich7.py im
+# Projektordner bot-rat/2026-12-23-hand-ausstiege/, verglichen mit 140 anderen Momenten in 20 Phasen, in denen der offene
+# Gewinn genauso groß war und er nicht ausstieg):
+#   - Der offene Gewinn war bei seinen Ausstiegen nicht größer als in den anderen Momenten (Mitte 2,3 gegen 2,3 R).
+#   - Ein großer, vorher bekannter Termin lag in 4 von 7 Fällen in den nächsten 8 Stunden (Fed-Chef Warsh am 16.11.,
+#     Fed-Protokoll am 18.11. zweimal, Zinsentscheid am 09.12.), sonst in etwa 3 von 10. Am Freitag, 20.11., kam drei
+#     Stunden später das Wochenende.
+#   - In 6 von 7 Fällen war Gold in der Stunde davor mindestens 0,15 % in seine Richtung gelaufen (sonst in etwa 7 bis 8
+#     von 10). In 4 von 7 Fällen kam es in den letzten 15 Minuten nicht mehr voran (sonst in etwa 5 von 10).
+#   Alles das sind 7 Fälle. Es ist eine Spur, die nach dem Ergebnis gesucht wurde, und kein Beleg. Darum dieser Test auf
+#   Kursen, die vor diesen Trades liegen.
+#
+# Schon bekannt und nicht blind: Pine-K5 ohne Hand hat 01/2024 bis 10/2026 3.166 Trades, Gewinnfaktor 1,04, +73,2 R. Schon
+# durchgefallen: sein Blick aufs Konto (k1 bis k3, VORAB_kiron_blick, alle schlechter als der Bot), Nachziehen nach dem
+# Pine-Signal (n1 bis n3), alles schließen kurz vor Fed, Inflation und Arbeitsmarkt (Minuten vorher, ohne Blick auf den
+# Gewinn). Neu ist, dass "genug" allein nie reicht. Es muss ein Grund dazukommen, der Termin oder das Ende des Schubs.
+# Erwartung vorher: eher durchgefallen, weil jeder frühe Ausstieg die wenigen langen Wellen abschneidet.
+
+format: 1
+vier_fragen:
+  basis: >-
+    Pine-Gold K5 ohne Kiron, unverändert wie in VORAB_kiron_blick (Einstiege, Kontoregeln, Kosten aus suche/pine5m.py,
+    pine5m_konto5.py, pine5m_abfang4h.py, kein Ausstieg zum Pine-Signal, ab der 4. Stunde der Abfänger).
+  blick: >-
+    Ein Blick am Schluss der 5-Minuten-Kerze zu jeder vollen Stunde, 8 bis 22 Uhr echte Berliner Zeit, Montag bis Freitag.
+    Gesehen wird der offene Gewinn aller Pine-K5-Trades zusammen in R nach Spread. Sagt die Regel raus, schließen zur
+    Eröffnung der nächsten Kerze alle Trades, die im Plus sind. Trades im Minus bleiben beim Abfänger, wie bei Kiron.
+  fragen:
+    genug: offener Gewinn aller Trades zusammen mindestens 1,6 R (Kirons kleinster Ausstieg lag bei 1,7 R)
+    news: >-
+      ein großer Termin kommt in den nächsten 8 Stunden (Fed-Zinsentscheid, Fed-Protokoll, US-Inflation,
+      US-Arbeitsmarkt) oder es ist Freitag ab 14 Uhr Berlin. Alle Termine standen lange vorher fest.
+    richtung: >-
+      Gold lief in 60 Minuten mindestens 0,15 % in die Richtung der Gewinner und in den letzten 15 Minuten höchstens noch
+      0,05 %, der Schub ist also vorbei. Richtung der Gewinner heißt Summe ihrer Seiten, bei Gleichstand die Seite des
+      größten Gewinners.
+    sicher: >-
+      Der offene Gewinn derselben Trades ist in 60 Minuten um mindestens 1,5 R gestiegen, viel Geld ist also frisch und
+      kann schnell wieder weg sein. Neue Trades beginnen bei 0.
+  varianten:
+    f1_termin: genug und news
+    f2_schub_vorbei: genug und richtung
+    f3_vier_fragen: genug und mindestens zwei von news, richtung, sicher
+  zahlen: {genug_r: 1.6, termin_std: 8, freitag_ab: 14, lauf_pct: 0.15, pause_pct: 0.05, anstieg_r: 1.5, von_uhr: 8, bis_uhr: 22}
+  # Fed-Protokoll, 14 Uhr New York, federalreserve.gov, üblich drei Wochen nach der Sitzung
+  fed_protokoll: ["2024-01-03", "2024-02-21", "2024-04-10", "2024-05-22", "2024-07-03", "2024-08-21", "2024-10-09",
+                  "2024-11-26", "2025-01-08", "2025-02-19", "2025-04-09", "2025-05-28", "2025-07-09", "2025-08-20",
+                  "2025-10-08", "2025-11-19", "2025-12-30", "2026-02-18", "2026-04-08", "2026-05-20", "2026-07-08",
+                  "2026-08-19", "2026-10-07"]
+  vorlauf: "2015-01-01"
+  start: "2015-04-01"
+  fenster: {von: "2024-01-01", bis: "2026-10-30", mitte_bis: "2025-05-31", mitte: "2025-06-01"}
+  vorzeichen_laeufe: 10000
+  welten: 1000
+  saat: 20261223
+  liste: >-
+    Urteil auf der festen Trade-Liste der Basis, jeder Trade wird mit sich selbst verglichen. Dazu ein Lauf im echten
+    Ablauf, in dem frei gewordene Plätze neue Signale nehmen.
+  zufallsvergleich: >-
+    Unterschied je Trade zur Basis im Hauptfenster, je Kalendertag summiert, 10.000 Läufe mit zufälligem Vorzeichen je Tag.
+    Geeicht wie in VORAB_kiron_blick: p ist der Anteil von 1.000 erfundenen Goldwelten ohne Vorteil
+    (vier_fragen_welten.jsonl, versiegelt), in denen dieselbe Rechnung ein höchstens so kleines p ergibt, und nie
+    kleiner als das eigene p.
+  urteil:
+    holm_anzahl: 9
+  urteil_text: >-
+    Holm mit alpha 0,05 über 9 Versuche, die drei Fassungen hier und die sechs früheren Nachbauten von Kirons Ausstiegen.
+    Besser heißt Unterschied im Hauptfenster über 0, in jeder Hälfte mindestens 0, mit 1,5-fachem Spread über 0 und im
+    echten Ablauf eine höhere Summe als die Basis. Hürden wie suche/VORAB_bewertung_2024_26.yaml. Bestanden heißt alles
+    erfüllt. Besser und Holm bestanden, aber Hürden verfehlt, heißt "hilft, Bot bleibt unter der Hürde". Alles andere ist
+    durchgefallen und kommt ins Verworfen-Archiv.
+  sieb: >-
+    kosten_zahl wird nur genannt. Die Idee kommt von Kiron und wird darum in jedem Fall gerechnet.
+  folge: >-
+    Bestanden oder hilft führt nur zu einer Karte an Kiron. Der laufende Bot bleibt, wie er ist. Die Zählung ab jetzt mit
+    allen Nachrichten (VORAB_aussteige_buch) läuft unabhängig vom Ergebnis, weil es für unerwartete Nachrichten keine
+    Sammlung mit Uhrzeit für 2024 bis 2026 gibt.
+  auskunft: >-
+    2015 bis 2023 (nur richtung und sicher sind dort vollständig, Fed-Protokolle fehlen vor 2024, Fed, Inflation und
+    Arbeitsmarkt vor 2023), Trefferquote, größter Verlust, Rückgang, Wirkung auf die besten 5 % der Trades, Ausstieg eine
+    Kerze später.
+  keine_nachbesserung: keine andere Grenze, kein anderer Takt, kein anderes Fenster und keine weitere Fassung nach dem Ergebnis.

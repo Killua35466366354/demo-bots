@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-22, 333 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-23, 336 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -113,6 +113,7 @@ Stand 2026-12-22, 333 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 101. **Chart-Trading mit festen Regeln an alten Hochs und Tiefs bringt hier nichts.** Fünf Runden am 21. und 22.12.2026, Muster, Bild-Modelle, Sprachmodell am Chart, mehrere Zeitebenen, umgedreht, frühere Ziele, sieben andere Wege und Tracker, zusammen 95 Fassungen, 0 bestanden. Vor Kosten bleibt oft ein kleiner Rest, Spread und Gebühren sind größer. Neu gerechnet wird nur, wenn eine neue Information dazukommt, die nicht im Kurs steht. Kirons Wort dazu vom 22.12.2026: "wenn es gar nicht funktioniert, dann merkt ihr einfach, dass sowas nicht funktioniert".
 102. **Eine Suche zählt erst, wenn sie auf erfundenen Märkten nichts Gleiches findet.** Neubau (22.12.2026): Je Markt rund 2.500 Fassungen auf alten Kursen. In 13 von 20 Suchen fanden mindestens fünf von 24 erfundenen Märkten ohne Vorteil genauso Gutes. Nur Krypto (zweimal) und der US100 (einmal) waren besser als Glück, und der US100 fiel danach mit 0,92 durch. Die Glücksprobe über die ganze Suche kommt darum immer vor dem Siegel, nicht nur der Zufallsvergleich der fertigen Regel.
 103. **Berührt eine Kerze beide Enden einer Spanne, ist es ein sicherer Verlust.** Neubau (22.12.2026): Bei Ausbrüchen aus einer Spanne kann eine 5-Minuten-Kerze beide Enden treffen. Wer solche Tage weglässt, rechnet sich reich, denn live lösen beide Orders aus. Sie zählen als Verlust. Ein Stop, der enger ist als die Spanne der Kerze, lässt sich mit 5-Minuten-Kerzen gar nicht ehrlich rechnen.
+104. **Ein guter Ausstieg von Hand fühlt sich besser an, als er ist.** Vier Fragen (23.12.2026): Kirons 15 Hand-Ausstiege brachten 135 €, der Bot allein hätte rund 175 € gemacht. In 4 von 7 Fällen war die Hand besser, aber die drei anderen kosteten viermal so viel, weil der Kurs weiterlief. Als feste Regel auf 01/2024 bis 10/2026 machen alle drei Nachbauten viele kleine Trades besser und schneiden die wenigen großen ab. Darum jeden Hand-Ausstieg gegen das rechnen, was der Bot allein gemacht hätte, nie nur die gebuchte Summe ansehen.
 
 ## Einträge
 
@@ -221,6 +222,9 @@ Stand 2026-12-22, 333 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Pine-K5 mit Kirons vier Fragen aussteigen | Gold · Account 5 | 5 Min., Blick jede Stunde | 01/2024 bis 10/2026: Gewinnfaktor 1,00, -66,0 R gegen den Bot allein, beide Hälften schlechter, p 0,94. Durchgefallen. Bauchgefühl und unerwartete Nachrichten zählt das Aussteige-Buch ab 23.12.2026 vorwärts mit. | im Test durchgefallen | Gewinnfaktor zu klein, Gewinner zu früh beendet |
+| – | Pine-K5 im Gewinn schließen, wenn der Schub vorbei ist | Gold · Account 5 | 5 Min., Blick jede Stunde | 01/2024 bis 10/2026: Gewinnfaktor 1,01, -56,6 R gegen den Bot allein, p 0,94. Durchgefallen. | im Test durchgefallen | Gewinnfaktor zu klein, Gewinner zu früh beendet |
+| – | Pine-K5 im Gewinn schließen, wenn ein großer Termin oder das Wochenende kommt | Gold · Account 5 | 5 Min., Blick jede Stunde | 01/2024 bis 10/2026: Gewinnfaktor 1,05 statt 1,04, +18,5 R gegen den Bot allein, Hälften +13,6 und +4,9 R, 2026 -0,8 R, p 0,28. Durchgefallen am Zufall. 2015 bis 2023 -38,7 R. | im Test durchgefallen | Zufall, Gewinnfaktor zu klein |
 | – | Große Suche nach neuen Regeln für Gold, Yen, Pfund, Dollar-Paare und Indizes | Gold, Silber, GBP/JPY, GBP/USD, Yen- und Dollar-Paare, US500, FTSE, Nikkei | 5 Min. bis 1 Tag | Auf 24 erfundenen Märkten ohne jeden Vorteil findet dieselbe Suche in 2 bis 24 Fällen genauso Gutes. Darum wurde nichts davon ab 2024 gerechnet. Betrifft gold-staffel, gold-zonen, welt-ausbruch4h, scalp-j225, r6-vortag-gbpjpy und r6-london-gbpusd. Der DAX fehlt, seine Kurse vor Dezember 2023 sind fehlerhaft. | ohne Rechnung verworfen | Zufall |
 | – | US100 Kanal, nur Käufe | US100 | 1 Std. | 2015 bis 2023 1,32, danach 01/2024 bis 10/2026 163 Trades, Gewinnfaktor 0,92, −6,4 R. Im US500 0,84. | im Test durchgefallen | Gewinnfaktor zu klein, Hälften |
 | – | Krypto gegen den US100 | Bitcoin, Ether | 1 Tag, 13:30 UTC | 01/2024 bis 10/2026 360 Trades, Gewinnfaktor 1,30, +44,4 R, aber 2024 0,77 (−15 R) und die erste Hälfte 0,90. Nur die Verkäufe verdienen (1,68), Käufe 0,84. Andere Uhrzeiten 1,07 bis 1,31. Nach Holm 6,5 %. | im Test durchgefallen | Hälften, Zufall |

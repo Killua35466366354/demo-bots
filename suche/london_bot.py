@@ -204,12 +204,13 @@ def finde_konto(accounts: list[dict], kont: dict, haupt: str | None, st: dict, f
                 bot: BotDef | None = None) -> str | None:
     """Das Konto des Bots (reine Auswahl; `frei(aid)` sagt, ob ein Konto keine offene Position hat)."""
     from gold.bot.konten import AUS, _id_key
+    from suche.mitnutzer import volle_nummer
     bot = bot or LONDON
     ids = {str(a.get("accountId")): a for a in accounts if a.get("accountId")}
     zu = kont.get("zuordnung") or {}
     # belegt: Konten anderer Bots und freie Konten aus der Prüfung (suche/demo_pruefung.py vergibt sie)
     belegt = {str(haupt), *(str(v) for k, v in zu.items() if k != bot.bot_id), *(str(x) for x in kont.get("frei") or [])}
-    for aid in (zu.get(bot.bot_id), st.get("konto_id")):
+    for aid in (zu.get(bot.bot_id), volle_nummer(st.get("konto_id"), ids)):
         if aid and str(aid) in ids and str(aid) != str(haupt) and (aid == zu.get(bot.bot_id) or str(aid) not in belegt):
             return str(aid)
 
@@ -351,7 +352,7 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
             log.append({"time": stamp, "event": "konto zugeordnet", "konto": konten.kurz(aid)})
         acc = next(a for a in accounts if str(a.get("accountId")) == aid)
         bal = acc.get("balance") or {}
-        st.update(konto_id=aid, konto=konten.kurz(aid), konto_name=acc.get("accountName"),
+        st.update(konto_id=konten.kurz(aid), konto=konten.kurz(aid), konto_name=acc.get("accountName"),
                   kontostand=bal.get("balance"), waehrung=acc.get("currency"))
         st.setdefault("start_utc", stamp)
         st.setdefault("start_kontostand", bal.get("balance"))

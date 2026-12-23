@@ -88,7 +88,7 @@ def test_distances_none_when_price_already_past_target():
 
 # ---------- Lauf mit einem Demokonto im Kleinen ----------
 
-HAUPT, A1, NEU = "332117868107093150", "332263725196465310", "332264999999999999"
+HAUPT, A1, NEU = "100000000000001001", "100000000000002002", "332264999999999999"       # erfunden
 
 
 class FakeClient:
@@ -171,7 +171,7 @@ def test_run_takes_new_account_opens_and_returns_to_main():
     c = FakeClient(tag_bars("2026-11-04", "10:15", {"10:00": (1.1020, 1.1000)}))
     k = kont()
     st, neu, log = lb.run(c, {}, k, lauf_nach("2026-11-04", "10:00").to_pydatetime())
-    assert k["zuordnung"]["london-eurusd"] == NEU and st["konto_id"] == NEU
+    assert k["zuordnung"]["london-eurusd"] == NEU and st["konto_id"] == "…9999"     # im Journal nur die Endung
     assert len(c.orders) == 1 and c.orders[0][0] == NEU
     body = c.orders[0][1]
     assert body["epic"] == "EURUSD" and body["direction"] == "BUY" and body["size"] == 100
@@ -288,3 +288,16 @@ def test_position_weg_aber_kurs_unglaubwuerdig_liest_den_schluss_aus_der_kontoak
     st, neu, log = lb.run(c, st, k, lauf_nach("2026-11-04", "17:00").to_pydatetime())
     assert len(neu) == 1 and neu[0]["exit"] == 1.1004 and not neu[0]["geschaetzt"] and st["open"] is None
     assert neu[0]["reason"] == "17 Uhr London"                          # nicht "von Hand geschlossen"
+
+
+def test_konto_aus_dem_journal_nur_mit_eindeutiger_endung():
+    """Fehlt die Zuordnung, findet der Bot sein Konto über die Endung in seiner Datei wieder. Alte Dateien nennen noch die
+    ganze Nummer, eine Endung mit zwei Treffern gilt nicht."""
+    def finde(namen, kid, frei=lambda a: False):              # frei False: ein neues Konto bekäme er nicht
+        accounts = [{"accountId": a, "accountName": n, "status": "ENABLED"} for a, n in namen.items()]
+        return lb.finde_konto(accounts, {}, HAUPT, {"konto_id": kid}, frei)
+    namen = {HAUPT: "Account", A1: "Account 1", NEU: "Account 8"}
+    assert finde(namen, "…9999") == NEU and finde(namen, NEU) == NEU
+    assert finde(namen, "…1001") is None and finde(namen, "…7777") is None and finde(namen, None) is None
+    assert finde({**namen, "555500000000009999": "Account 9"}, "…9999") is None
+    assert finde({**namen, "555500000000009999": "Account 9"}, NEU) == NEU

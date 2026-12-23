@@ -163,7 +163,7 @@ def test_euro_respects_leverage_and_stop_unit():
 def test_mess_and_rutsch_rules_are_journaled():
     mb, ru = dp.mess_regel(), dp.rutsch_regel()
     assert mb is not None and ru is not None, "Prüfsumme von VORAB_messbots.yaml oder VORAB_rutschen.yaml fehlt"
-    assert mb["r6-vortag-eurusd-1atr"]["konto"] == "332263729491432606"            # Account 2
+    assert dp._kurz(mb["r6-vortag-eurusd-1atr"]["konto"]) == "…2606"         # Account 2
     assert set(ru["gilt_fuer"]) == {"r6-vortag-eurusd", "r6-vortag-gbpusd", "r6-vortag-gbpjpy"}
     assert "r6-vortag-eurusd-1atr" not in ru["gilt_fuer"] and ru["ab_trades"] == ru["fenster"] == 10
     from suche.r6_bots import BOTS

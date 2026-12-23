@@ -301,7 +301,7 @@ def test_falsch_gebuchte_offene_kopien_werden_wieder_gefuehrt(tmp_path):
     assert ("DELETE", "K-A") in b.calls and t["grund"] == "Quelle zu" and t["dealId"] == "K-A"
     assert t["r"] == pytest.approx((4050.0 - 4001.2) / 30, abs=1e-3)
     k = st["kopien"]["S-alt"]                        # B wird geführt und an den Stop der Quelle angeglichen
-    assert k["dealId"] == "K-B" and k["quelle_konto"] == QUELLE and k["stop"] == 20001.2
+    assert k["dealId"] == "K-B" and k["quelle_konto"] == "…1111" and k["stop"] == 20001.2
     assert ("PUT", "/positions/K-B", {"stopLevel": 20001.2, "profitLevel": 20500.0}) in b.calls
     assert set(st["kopien"]) == {"S-alt"} and "S-alt" not in st["gesehen"] and "G-alt" not in st["gesehen"]
     assert st["trades"] == 3 and st["summe_r"] == pytest.approx(-2.0 + t["r"], abs=1e-3)
@@ -503,6 +503,20 @@ def test_mitglied_mit_40_trades_unter_1_2_bekommt_keine_kopie(tmp_path):
     st, _, _ = lauf(b, journal(tmp_path, scalp={"dealId": "S1"}, vergleich=v))
     assert b.posts() == [] and "Mitglied raus" in st["gesehen"]["S1"]["grund"]
     assert set(st["raus"]) == {"scalp-de40"}
+
+
+def test_mitglied_knapp_unter_1_2_geht_auch_raus():
+    """Die Regel sagt "Gewinnfaktor unter 1,2". 1,196 steht in vergleich.json gerundet als 1,2 und muss trotzdem raus."""
+    from suche.vergleich import kennzahlen
+    knapp = kennzahlen([{"r": 1.196}, {"r": -1.0}] * 20)
+    assert (knapp["trades"], knapp["pf_r"], knapp["pf_genau"]) == (40, 1.2, 1.196)
+    ist = lambda **k: {"rangliste": [{"id": "scalp-de40", "ist": {"trades": 40, **k}}], "wunsch": []}   # noqa: E731
+    assert bb.mitglieder_raus(REGEL, ist(pf_r=1.2, pf_genau=1.196)) == {
+        "scalp-de40": "40 Demo-Trades, Gewinnfaktor 1.196 unter 1.2"}
+    for drin in ({"pf_r": 1.2, "pf_genau": 1.2}, {"pf_r": 1.2}, {"pf_r": None, "pf_genau": None}):
+        assert bb.mitglieder_raus(REGEL, ist(**drin)) == {}, drin
+    genau = kennzahlen([{"r": 0.12}, {"r": -0.1}] * 20)                  # genau 1,2 fällt nicht am Rechenrest
+    assert bb.mitglieder_raus(REGEL, {"rangliste": [{"id": "scalp-de40", "ist": genau}]}) == {}
 
 
 def test_ohne_hedging_hoechstens_eine_kopie_je_markt(tmp_path):
@@ -1013,3 +1027,76 @@ def test_startkarte_von_v1_im_journal():
     assert karte["vorab"] == "suche/VORAB_v1_wachsend_bot.yaml" and karte["name"] == V1["name"]
     assert karte["kapital_eur"] == 1000 and karte["mitglieder"] == list(V1["mitglieder"])
     assert karte["start"] is None or pd.Timestamp(karte["start"]) >= pd.Timestamp("2026-11-26")
+
+
+# ---------- Kontonummern nur mit der Endung (große Prüfung vom 23.12.2026, das Repo ist öffentlich) ----------
+
+KONTEN = {"zuordnung": {"us500-ruecksetzer": QUELLE, "x": BUENDEL}, "haupt": HAUPT, "frei": ["9000004444"]}
+
+
+def _us500(tmp_path, konto_id, deal="U1"):
+    j = journal(tmp_path)
+    (j / "us500-bot/state.json").write_text(json.dumps({"open": {"dealId": deal} if deal else None, "konto_id": konto_id}),
+                                            encoding="utf-8")
+    return j
+
+
+def test_konto_des_mitglieds_kommt_aus_der_endung(tmp_path):
+    def lies(konto_id, konten_daten=KONTEN, deal="U1"):
+        deals, gelesen, fehler = bb.quell_deals(REGEL, _us500(tmp_path, konto_id, deal), konten_daten)
+        return [d["konto"] for d in deals], "us500-ruecksetzer" in gelesen, fehler
+    assert lies("…1111") == lies(QUELLE) == ([QUELLE], True, [])                # neue und alte Datei
+    # Während sein Trade noch läuft, löst die Prüfung den Bot ab: Die Zuordnung zeigt woandershin oder ist weg, das Konto
+    # liegt unter frei oder bei seinem Nachfolger. Es zählt die Endung in seiner Datei.
+    assert lies("…1111", {**KONTEN, "zuordnung": {"us500-ruecksetzer": BUENDEL, "neuer-bot": QUELLE}})[0] == [QUELLE]
+    assert lies("…4444", {**KONTEN, "zuordnung": {}})[0] == ["9000004444"] and lies("…3150")[0] == [HAUPT]
+    kein = ([], False, ["us500-ruecksetzer: kein Konto"])                      # nicht gelesen: keine Kopie wird geschlossen
+    assert lies("…7777") == kein and lies("…") == kein and lies("") == kein and lies(None) == kein
+    assert lies("…1111", {**KONTEN, "frei": ["8000001111"]}) == kein            # zwei Konten mit derselben Endung
+    assert lies("…7777", deal=None) == ([], True, [])                          # ohne offenen Trade braucht es kein Konto
+
+
+@pytest.mark.parametrize("in_datei,in_kopie", [("…1111", QUELLE), (QUELLE, "…1111"), ("…1111", "…1111"), (QUELLE, QUELLE)])
+def test_alte_und_neue_dateien_gelten_nebeneinander(tmp_path, in_datei, in_kopie):
+    """Im ersten Lauf nach der Umstellung ist die Datei des Rücksetzers noch lang und die Kopie schon kurz oder umgekehrt."""
+    def ein_lauf(b, kopie):
+        return bb.run(b, {"kopien": {"U1": kopie}}, JETZT, jdir=_us500(tmp_path, in_datei), konten_daten=KONTEN, regel=REGEL)
+
+    def broker(quelle_offen):
+        b = Broker()
+        b.pos[BUENDEL]["K1"] = {"dealId": "K1", "epic": "DE40", "direction": "BUY", "level": 20001.2, "size": 0.13,
+                                "stopLevel": 19950.0, "profitLevel": 20500.0}
+        if quelle_offen:
+            b.quelle("U1")
+        return b
+
+    kopie = {**_kopie("U1", "K1", "us500-ruecksetzer", JETZT - timedelta(minutes=30), epic="DE40", richtung=1, size=0.13,
+                      entry=20001.2, stop=19950.0, konto=in_kopie), "ziel": 20500.0, "ziel_quelle": 20500.0}
+    b = broker(True)
+    st, _, fertig = ein_lauf(b, dict(kopie))
+    assert fertig == [] and st["kopien"]["U1"]["quelle_konto"] == "…1111" and not [c for c in b.calls if c[0] == "DELETE"]
+    b = broker(False)                                                          # beim Broker ist die Quelle schon zu
+    st, _, fertig = ein_lauf(b, dict(kopie))
+    assert ("DELETE", "K1") in b.calls and fertig[0]["grund"] == "Quelle beim Broker zu"
+
+
+def test_kopie_ohne_eindeutiges_quellkonto_bleibt_offen(tmp_path):
+    for kennung, mehr in (("…7777", []), (None, []), ("…1111", ["8000001111"])):
+        b = Broker()
+        b.pos[BUENDEL]["K1"] = {"dealId": "K1", "epic": "DE40", "direction": "BUY", "level": 20001.2, "size": 0.13,
+                                "stopLevel": 19950.0, "profitLevel": 20500.0}
+        echt = b.accounts
+        b.accounts = lambda: echt() + [{"accountId": a, "accountName": "Account 9", "currency": "EUR"} for a in mehr]
+        kopie = {**_kopie("U1", "K1", "us500-ruecksetzer", JETZT - timedelta(minutes=30), epic="DE40", richtung=1,
+                          size=0.13, entry=20001.2, stop=19950.0, konto=kennung)}
+        st, _, fertig = bb.run(b, {"kopien": {"U1": kopie}}, JETZT, jdir=_us500(tmp_path, QUELLE), konten_daten=KONTEN,
+                               regel=REGEL)
+        assert fertig == [] and "U1" in st["kopien"] and not [c for c in b.calls if c[0] == "DELETE"], kennung
+
+
+def test_eine_neue_kopie_nennt_nur_die_endung(tmp_path):
+    b = Broker()
+    b.quelle("U1")
+    st, _, _ = bb.run(b, {}, JETZT, jdir=_us500(tmp_path, "…1111"), konten_daten=KONTEN, regel=REGEL)
+    assert st["kopien"]["U1"]["quelle_konto"] == "…1111" and QUELLE not in json.dumps(st)
+    assert ("konto", QUELLE) in b.calls                                        # beim Broker zählt weiter die volle Nummer

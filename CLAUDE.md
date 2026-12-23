@@ -12,18 +12,21 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Einen Workflow von Hand anstoßen nur mit Kirons Ja für genau diesen Fall.
 4. **Tests werden vorab festgelegt.** Erst die Datei `suche/VORAB_<name>.yaml` schreiben, dann ihre Prüfsumme ins
    Protokoll, dann committen, erst danach mit echten Kursen rechnen. Nie nach dem Ergebnis nachbessern. Bei mehreren
-   Varianten Holm über alle.
+   Varianten Holm über alle. Fürs Üben auf Demo mit neuen Strategien gilt Regel 14.
 5. **Bewertung:** `suche/VORAB_bewertung_2024_26.yaml`. 2024 bis 2026 zählt am meisten, ältere Jahre sind Auskunft.
    Bestanden heißt mindestens 100 Trades, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0, beide Hälften und 2026
    über 1,0 und der Zufallsvergleich geschlagen.
-6. **Urteil über laufende Bots:** 15 Trades (Frühwarnung und Ablösung), 40 Trades (Urteil), Gewinnfaktor mindestens
-   1,2 (`suche/VORAB_wechsel.yaml`). **Aufstieg zu echtem Geld** (`suche/VORAB_aufstieg_alle.yaml`, Kirons Wahl vom
-   18.11.2026 "2 Monate und 100 Trades", ersetzt dafür `suche/VORAB_aufstieg.yaml` mit 40 Trades und Kombi 60): jeder
-   Bot allein, die Kombi der Kern-Bots und eine feste Gruppe aller Bots brauchen 100 Demo-Trades, mindestens 61 Tage,
-   in den letzten 61 Tagen eine Summe über 0 und eine neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots
-   und ihre Kombi, 1,3 für alle anderen und die Gruppe (1,4, seit mit `pine-tp3` ein Mitglied herausfiel,
-   `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch die drei
-   Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`). Mess-Bots und Zwillinge nie. Den Schritt zu echtem
+6. **Urteil über laufende Bots** (`suche/VORAB_wechsel.yaml`, für die Bots in `journal/konten.json`): Ein Bot wird abgelöst
+   nach 15 Trades mit Gewinnfaktor unter 0,6 und nach 40 Trades unter 1,0. Liegt er nach 40 Trades zwischen 1,0 und 1,2,
+   geht er nur, wenn ein bestandener Ersatz bereitsteht. Ein Bot mit festem Konto hat sein Urteil in seiner eigenen
+   Regeldatei, meist 1,2 nach 40 Trades, und Kiron entscheidet. **Aufstieg zu echtem Geld**
+   (`suche/VORAB_aufstieg_alle.yaml`, Kirons Wahl vom 18.11.2026 "2 Monate und 100 Trades", ersetzt dafür
+   `suche/VORAB_aufstieg.yaml` mit 40 Trades und Kombi 60): jeder Bot allein, die Kombi der Kern-Bots und eine feste
+   Gruppe aller Bots brauchen 100 Demo-Trades, mindestens 61 Tage, in den letzten 61 Tagen eine Summe über 0 und eine
+   neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe
+   (1,4, seit mit `pine-tp3` ein Mitglied herausfiel, `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch
+   die drei Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`, alle drei sind inzwischen beendet). Mess-Bots
+   und Zwillinge nie. Den Schritt zu echtem
    Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
@@ -31,7 +34,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    über die Schnittstelle). Seit Kirons Wahl vom 22.12.2026 (`suche/VORAB_prueftage.yaml`)
    zählen die Hürden nur an festen Prüftagen, nach 100, 200 und 400 gezählten Trades und frühestens an Tag 61. Ein Nein
    gilt bis zum nächsten Prüftag, ein Ja nur, solange die Hürden auch heute halten. Ist die Gruppe am 10.03.2027 nicht
-   reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Jede reif-Karte nennt die
+   reif, endet sie als Weg zu echtem Geld, einzelne Bots und die Kombi zählen weiter. Verglichen wird immer
+   der genaue Wert, gerundet nur die Anzeige (Gewinnfaktor 1,298 schafft 1,3 nicht). Jede reif-Karte nennt die
    Beweis-Zeile aus `suche/VORAB_beweiszeile.yaml` (Glück bei einem Blick und an allen Prüftagen, Chance mit kleinem
    Vorteil), gerechnet mit ganzen Tagen (`suche/VORAB_beweiszeile_tage.yaml`). Seit dem 22.12.2026 zieht `suche/vergleich.py`
    bei Bots, die ihr R ohne die Gebühr über Nacht buchen, diese Gebühr ab (`suche/VORAB_aufstieg_nachtgebuehr.yaml`). Ein neuer
@@ -44,7 +48,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
    höchstens einer je Original, höchstens ein neuer pro Woche, nie für `gold-cb` oder Mess-Bots.
-9. **Live geht nur nach Kirons Wahl** auf einer Karte und über einen PR, auch wenn ein Test bestanden hat.
+9. **Live geht nur nach Kirons Wahl** auf einer Karte und über einen PR, auch wenn ein Test bestanden hat. Für neue
+   Übungs-Bots nach Regel 14 reicht statt der Karte der PR, den er merged.
 10. **Keine Schlüssel, Passwörter oder Kontonummern** in Chat, Dokumenten, PR-Texten oder neuen Dateien. Das Repo ist
     öffentlich. Konten heißen in Texten nach ihrem Namen ("Account 5", "US500"). In Tests nur erfundene Nummern. Die
     Nummer eines Demokontos steht nur dort, wo ein Bot sie zum Handeln braucht: als Konstante `KONTO` in seinem Code
@@ -55,6 +60,17 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     `Co-Authored-By: Claude <noreply@anthropic.com>`, auch wenn die Arbeitsumgebung sie mit Modellnamen vorgibt.
     `tests/test_commit_nachrichten.py` prüft das für neue Commits.
 13. **Fremde Bereiche:** Jeder Thread im Projekt besitzt seinen Code und seine Zweige. Erst absprechen, dann ändern.
+14. **Üben auf Demo** (Kirons Wort vom 23.12.2026, 14:59 UTC). Gilt nur für Strategien und Fassungen, die noch nie live
+    liefen. Nötig sind ein Rückblick 2024 bis 2026, der nach Kosten im Plus ist, die Zahl der gerechneten Fassungen im
+    PR, eine eigene versiegelte Regeldatei vor dem Start und Kirons Merge. Ein bestandener versiegelter Test ist dafür
+    nicht nötig. Für eine kleine logische Änderung vor dem Start reichen drei Sätze im PR (was, warum, woran man merkt,
+    dass es falsch war) oder ein einfacher Rückblick. Ein Übungs-Bot gilt nie als bestanden, rückt nie als Ersatz nach,
+    zählt nicht in Gruppe oder Kombi und steigt nur allein auf (Gewinnfaktor 1,3). Alle Hürden vor echtem Geld gelten
+    auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
+    Woche. Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
+    nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
+    Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
+    weiter, auch die schlechten.
 
 ## Siegel und Protokoll
 
@@ -73,7 +89,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, Gold-Staffel, Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -114,6 +130,11 @@ dem Namen sucht, nimmt `suche.mitnutzer.konto_nach_name`. Sie findet die volle N
 `haupt`. Mit der gekürzten Nummer fanden `welt-ausbruch4h` und `krypto-bollinger` ihr Konto beim Broker nicht und
 handelten bis zum 20.11.2026 nie (Lauf meldet "kein Konto"). `tests/test_mitnutzer.py` prüft das jetzt.
 
+Auch jede andere Datei unter `journal/` nennt ein Konto nur mit seinen letzten vier Stellen, zum Beispiel `konto_id` und
+`quelle_konto` in den `state.json`. Wer daraus wieder die volle Nummer braucht, nimmt `suche.mitnutzer.volle_nummer`, nie
+die gekürzte. Trifft eine Endung kein oder mehr als ein Konto, gilt das Konto als unbekannt. `tests/test_kontonummern.py`
+wird rot, wenn eine volle Nummer in einem Journal, Test oder Text landet.
+
 Die Gruppen der Bots (Kern, Labor, Gold, Scalper und alle neueren) stehen in [docs/bots/README.md](docs/bots/README.md).
 Die Gold-Bots sind sechs Bots und ein Zwilling auf einem Markt, sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese
 auswerten.
@@ -124,7 +145,7 @@ auswerten.
   Ein Bot im Standby öffnet nichts Neues, löscht liegende Stop-Orders, führt eine offene Position nach seinen Regeln zu
   Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
   fragt, etwas Neues.
-- Den Standby kennen nur `suche/r6_bots.py` (Vortag, London, Noise) und `suche/krypto4h_bot.py`. Ein anderer Bot
+- Den Standby kennen nur `suche/r6_bots.py` (dort läuft noch London GBP/USD) und `suche/krypto4h_bot.py`. Ein anderer Bot
   braucht erst Code dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
   versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
@@ -166,7 +187,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
   mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
-  Rücksetzer, London, Vortag, beide Noise-Bots, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
+  Rücksetzer, London, der Noise-Bot Nasdaq, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
 - **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
   19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
   Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) liest danach den echten Kurs in der
@@ -201,10 +222,12 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.
 - Eine Regel, die auf eine schnelle Bewegung wettet (weiter oder zurück) oder Kerzen bis 15 Minuten nutzt, wird vor dem
-  Start auf Demo auch mit einer bis fünf Minuten Verspätung gerechnet (Lehre 88). Dabei wandern Stop, Ziel und Größe mit dem
-  späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine einzelne
-  Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die Bots kaufen rund zwei Minuten nach
-  der Signalkerze, die des 5-Minuten-Laufs rund vier. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
+  Start auf Demo auch mit einer bis fünf Minuten Verspätung gerechnet (Lehre 88). Dabei wandern Stop, Ziel und Größe mit
+  dem späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine
+  einzelne Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die meisten Bots kaufen
+  rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
+  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der drei Kopierer kommt bis zu eine
+  Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
   neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

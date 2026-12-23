@@ -1563,6 +1563,37 @@
    }
   },
   {
+   "id": "verbund",
+   "name": "Verbund-Bot",
+   "konto": "Account 3",
+   "standby": null,
+   "seit": "2026-12-23",
+   "start": "2026-12-23",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "%",
+   "nachtgebuehr_r": null,
+   "urteil": "Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf",
+   "vorab": "suche/VORAB_verbund_bot.yaml",
+   "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": null,
+   "gruppe": "messung",
+   "aufstieg": {
+    "status": "messung",
+    "text": "Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf"
+   }
+  },
+  {
    "id": "spaetmelder-short",
    "name": "Short nach Spätmeldung",
    "konto": "Account 1",
@@ -1638,6 +1669,201 @@
    "aufstieg": {
     "status": "sammelt",
     "text": "1 von 100 Demo-Trades, 1 von 61 Tagen"
+   }
+  },
+  {
+   "id": "uebung-gold-hoch15",
+   "name": "Übung: Gold über dem 15-Tage-Hoch",
+   "konto": "US500",
+   "standby": null,
+   "seit": null,
+   "start": null,
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_uebung_gold_hoch15.yaml",
+   "test": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 112 Trades, Gewinnfaktor 1,88 und plus 65 R. Vor 2024 nur 1,01. Fast der ganze Gewinn kommt aus Käufen in einem steigenden Goldmarkt.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
+   "id": "uebung-krypto-us100",
+   "name": "Übung: Krypto gegen den US100",
+   "konto": "US500",
+   "standby": null,
+   "seit": "2026-12-23",
+   "start": "2026-12-23",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_uebung_krypto_us100.yaml",
+   "test": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 360 Trades, Gewinnfaktor 1,36 und plus 54 R, aber 2024 im Minus (0,77). Die Käufe brachten nichts (1,01), die Verkäufe 1,65.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
+   "id": "uebung-krypto-band4h",
+   "name": "Übung: Krypto-Ausbruch aus dem 4-Std.-Band",
+   "konto": "US500",
+   "standby": null,
+   "seit": "2026-12-23",
+   "start": "2026-12-23",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_uebung_krypto_band4h.yaml",
+   "test": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 183 Trades, Gewinnfaktor 1,52 und plus 63 R. Ohne die fünf besten Trades bleiben 1,06.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
+   "id": "uebung-gold-schub",
+   "name": "Übung: Gold läuft auf einmal weit",
+   "konto": "US500",
+   "standby": null,
+   "seit": "2026-12-23",
+   "start": "2026-12-23",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_uebung_gold_schub.yaml",
+   "test": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 214 Trades, Gewinnfaktor 1,48 und plus 23 R. Vor 2024 war sie im Minus (0,86).",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
+   "id": "uebung-coinbase",
+   "name": "Übung: Coinbase-Aufschlag",
+   "konto": "US500",
+   "standby": null,
+   "seit": "2026-12-23",
+   "start": "2026-12-23",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_uebung_coinbase.yaml",
+   "test": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit nur 95 Trades, Gewinnfaktor 1,81 und plus 8 R. Ohne die fünf besten Trades bleiben 1,21.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
    }
   },
   {

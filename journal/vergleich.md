@@ -55,8 +55,14 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Bündel ohne Gold (Standby) | Vortag USDJPY | 2026-11-20 | 18 | -2,85 R | 0,69 | -19,76 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 18 von 100 Demo-Trades, 33 von 61 Tagen |
 | Gold-Bündel aus 3 Bots (Standby) | Vortag USDJPY | 2026-11-26 | 14 | -1,79 R | 0,79 | -11,80 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 14 von 100 Demo-Trades, 27 von 61 Tagen |
 | V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 24 | -1,19 R | 0,90 | -22,43 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 24 von 100 Demo-Trades, 27 von 61 Tagen |
+| Verbund-Bot | Account 3 | 2026-12-23 | 0 | +0,00 % | – | +0,00 | Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf | suche/VORAB_verbund_bot.yaml | Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf |
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 17 von 61 Tagen |
 | Tokio-Ausbruch USD/JPY | Account 7 | 2026-12-22 | 1 | -0,01 R | 0,00 | -0,02 | läuft (1 von 40 Trades) | suche/VORAB_tokio_usdjpy_bot.yaml | 1 von 100 Demo-Trades, 1 von 61 Tagen |
+| Übung: Gold über dem 15-Tage-Hoch | US500 | – | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_hoch15.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
+| Übung: Krypto gegen den US100 | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_krypto_us100.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
+| Übung: Krypto-Ausbruch aus dem 4-Std.-Band | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_krypto_band4h.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
+| Übung: Gold läuft auf einmal weit | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_schub.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
+| Übung: Coinbase-Aufschlag | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_coinbase.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 113 | +27,76 R | 1,38 | +141,37 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 113 von 100 Demo-Trades, 43 von 61 Tagen. Hand-Bot, Regel-Ausstiege 98 Trades +0,35 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

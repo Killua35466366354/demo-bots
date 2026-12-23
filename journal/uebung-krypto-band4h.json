@@ -2,11 +2,11 @@
  "bot": "uebung-krypto-band4h",
  "name": "Übung: Krypto-Ausbruch aus dem 4-Std.-Band",
  "konto": "US500",
- "stand": null,
- "start": null,
+ "stand": "2026-12-23T23:49:18",
+ "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "noch nie gelaufen, startet mit Kirons Merge",
+ "status": "kein Trade offen. Bitcoin (2026-12-23 23:00): Start des Bots nach der Signalzeit. Ether (2026-12-23 23:00): Start des Bots nach der Signalzeit",
  "regel": "Jede volle Stunde die 4-Stunden-Kerze, die gerade endet. Schließt sie über dem oberen Bollinger-Band (20, 2), steht der RSI über 70 und zeigt der Tagestrend nach oben, dann Kauf von Bitcoin oder Ether. Verkauf gespiegelt. Stop 1,5 ATR, kein Ziel, Ausstieg nach 72 Stunden, höchstens ein Trade je Coin, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 183 Trades, Gewinnfaktor 1,52 und plus 63 R. Ohne die fünf besten Trades bleiben 1,06.",
  "vorab": "suche/VORAB_uebung_krypto_band4h.yaml",
@@ -22,5 +22,12 @@
   "urteil": "läuft (0 von 40 Trades)"
  },
  "letzte_trades": [],
- "blick": {}
+ "blick": {
+  "BTCUSD": {
+   "kurs": 46934.0
+  },
+  "ETHUSD": {
+   "kurs": 1520.53
+  }
+ }
 }

@@ -807,9 +807,11 @@ def test_beide_monate_stehen_nur_auf_der_reif_karte_und_aendern_kein_urteil(monk
 
 
 def test_nachtrag_steht_hinter_dem_rueckblick_und_nur_beim_betroffenen_bot():
-    assert vg._mit_nachtrag("gold-buendel", "Backtest.") == "Backtest." and vg._mit_nachtrag("gold-buendel", None) is None
+    assert vg._mit_nachtrag("gold-zonen", "Backtest.") == "Backtest." and vg._mit_nachtrag("gold-zonen", None) is None
     text = vg._mit_nachtrag("buendel9", "Backtest.")
     assert text.startswith("Backtest. Nachtrag vom 22.12.2026") and "2,6 % Rendite pro Monat" in text
+    assert "rund 1.400 € statt 2.309 €" in vg._mit_nachtrag("v1-wachsend", None)
+    assert vg._mit_nachtrag("gold-buendel", "Backtest.").startswith("Backtest. Nachtrag vom 23.12.2026")
     from suche import mitnutzer                          # ein Tippfehler in der Kennung ließe den Nachtrag still weg
     assert set(vg.NACHTRAG) <= {b["bot"] for b in mitnutzer.bots()}
 
@@ -913,3 +915,105 @@ def test_abzug_macht_nie_einen_bot_besser(monkeypatch):
         for b in mit[teil]:
             assert b["ist"]["trades"] == alt[b["id"]]["trades"] and b["ist"]["eur"] == alt[b["id"]]["eur"]
             assert b["ist"]["summe_r"] <= alt[b["id"]]["summe_r"] + 0.005
+
+
+# ---- Hürden ohne Runden, Euro der Kopierer, Soll beendeter Bots (Funde der großen Prüfung vom 23.12.2026) ----
+
+def _reif(rs, k=ALLE["einzeln"], rueck=None):
+    return vg.pruefe(_t(rs), k, rueck, "r", Z, START, TAG)
+
+
+def test_huerde_wird_ohne_runden_geprueft():
+    knapp = _reif([1.298, -1.0] * 60)                                         # gerundet stünde hier 1,30
+    assert knapp == {"status": "nicht_reif", "text": "Gewinnfaktor 1.298 unter 1.3"}
+    assert _reif([1.3, -1.0] * 60)["status"] == "reif"                        # genau die Hürde besteht, auch mit Rechenrest
+    assert _reif([0.13, -0.1] * 60)["status"] == "reif"
+    assert vg.kennzahlen(_t([1.298, -1.0] * 60))["pf_r"] == 1.3               # die Anzeige bleibt gerundet
+    haelfte = _reif([2.0, -1.0] * 30 + [0.996, -1.0] * 30)
+    assert haelfte == {"status": "nicht_reif", "text": "neuere Hälfte Gewinnfaktor 0.996 unter 1.0"}
+
+
+def test_rueckgang_wird_ohne_runden_geprueft():
+    ts = [2.0] * 57 + [-1.0, -1.0, -1.004] + [2.0] * 60                       # größter Rückgang 3,004
+    assert _reif(ts, rueck=3.004)["status"] == "reif"
+    assert _reif(ts, rueck=3.0) == {"status": "nicht_reif", "text": "Rückgang 3.004 R über 3.000 R"}
+
+
+def test_mitglied_mit_0_996_faellt_heraus():
+    jm = ALLE["gruppe"]["jedes_mitglied"]
+    schwach = [0.996, -1.0] * jm["ab_trades"]
+    g, tr = _g(a=[2.0, -1.0] * 40, b=[2.0, -1.0] * 40, c=schwach)
+    p = vg.pruefe_gruppe(tr, g, Z, START, TAG)
+    assert p["draussen"] == [{"id": "c", "warum": f"Gewinnfaktor 0.996 nach {len(schwach)} Trades"}]
+    drin, aus = vg._kombi_drin({"a": _t([2.0, -1.0] * 40), "c": _t(schwach)}, jm)
+    assert drin == ["a"] and [x["id"] for x in aus] == ["c"]
+    # Ohne das beste Mitglied muss der Rest über 1,0 liegen, auch hier zählt der genaue Wert
+    g, tr = _g(a=[2.0, -1.0] * 60, b=[1.0, -1.0] * 40)
+    assert vg.pruefe_gruppe(tr, g, Z, START, TAG)["aufstieg"]["status"] == "nicht_reif"
+    g, tr = _g(a=[2.0, -1.0] * 60, b=[1.004, -1.0] * 40)
+    assert vg.pruefe_gruppe(tr, g, Z, START, TAG)["aufstieg"]["status"] == "reif"
+
+
+def test_gluecks_rechnung_rundet_die_huerde_auch_nicht():
+    """Bei 100 Würfen mit +1 und -1 gibt es nur die Gewinnfaktoren 57/43 = 1,3256 und 58/42 = 1,381 in diesem Bereich.
+    Gerundet schaffte 57/43 die Hürde 1,33, ohne Runden nicht."""
+    from suche import beweiskraft as bk
+    w = [1.0, -1.0] * 50
+    assert vg.glueck(w, 1.32, GLUECK)["chance"] > vg.glueck(w, 1.33, GLUECK)["chance"] == vg.glueck(w, 1.36, GLUECK)["chance"]
+    assert bk.chance(w, 1.33, GLUECK, vorteil=0.0) == vg.glueck(w, 1.33, GLUECK)["chance"]
+    assert (bk.chance_beim_nachsehen(w, 1.33, GLUECK, [100], 0.0)["einmal"] == vg.glueck(w, 1.33, GLUECK)["chance"])
+
+
+def test_euro_der_kopierer_stehen_in_kennzahlen_und_monaten():
+    kopie = [{"r": 1.0, "eur": 7.5, "closed_utc": "2026-12-01T10:00:00"}, {"r": -1.0, "eur": -7.0, "closed_utc": "2026-12-02T10:00:00"}]
+    assert vg.kennzahlen(kopie)["eur"] == 0.5 and vg._monate(kopie)["2026-12"]["eur"] == 0.5
+    assert vg.euro({"pnl_eur": 0.0, "eur": 3.0}) == 0.0 and vg.euro({"pnl_eur": None, "eur": 3.0}) == 3.0
+    assert vg.euro({"r": 1.0}) is None and vg.kennzahlen([{"r": 1.0}])["eur"] == 0      # ein Schatten ohne Order
+    for b in vg.vergleich()["wunsch"]:
+        if b["id"] in ("buendel9", "gold-buendel", "v1-wachsend"):
+            trades = [json.loads(z) for z in open(f"journal/{b['id']}/trades.jsonl", encoding="utf-8") if z.strip()]
+            assert b["ist"]["eur"] == pytest.approx(sum(t.get("eur") or 0 for t in trades if t.get("r") is not None), abs=0.01)
+
+
+def test_abgeschaltete_bots_zahlen_die_nachtgebuehr_in_der_gruppe_weiter(monkeypatch):
+    from suche import mitnutzer
+    jetzt = datetime(2026, 12, 23, 10, 0, tzinfo=timezone.utc)
+    vorher = vg.vergleich(jetzt)["gruppe"]
+    echt = mitnutzer.aktive()
+    monkeypatch.setattr(mitnutzer, "aktive", lambda: [b for b in echt if b["bot"] not in NACHT["bots"]])
+    nachher = vg.vergleich(jetzt)["gruppe"]
+    assert nachher["ist"] == vorher["ist"] and nachher["streng"]["ist"] == vorher["streng"]["ist"]
+
+
+def test_beendeter_bot_hat_in_der_kombi_ein_soll_bis_zu_seinem_ende():
+    p, seit, ende = {"trades": 95, "eur_1000": 950.0}, pd.Timestamp("2026-11-04"), "2026-11-25"
+    drei = vg._soll_bis_ende(p, seit, ende, pd.Timestamp("2026-12-23"))
+    assert drei["wochen"] == 3.0 and drei == vg._soll_bis_ende(p, seit, ende, pd.Timestamp("2027-02-01"))   # wächst nicht mehr
+    assert vg._soll_bis_ende(p, seit, ende, pd.Timestamp("2026-11-11"))["wochen"] == 1.0
+    assert vg._soll_bis_ende(p, seit, None, pd.Timestamp("2026-12-23")) is None
+    assert vg._ende("r6-vortag-gbpjpy", {}) == "2026-11-22"
+    assert vg._ende("x", {"abgeloest": {"x": {"seit": "2026-11-30T10:16:27"}}}) == "2026-11-30" and vg._ende("x", {}) is None
+    v = vg.vergleich(datetime(2026, 12, 23, 10, 0, tzinfo=timezone.utc))
+    laufend = sum(b["soll"]["trades"] for b in v["rangliste"] if b["id"] in v["kombi"]["mitglieder"] and b["soll"])
+    beendet = {b["id"] for b in v["rangliste"] if b["id"] in v["kombi"]["mitglieder"] and not b["aktiv"]}
+    if beendet - set(v["kombi"]["soll"]["ohne_soll"]):
+        assert v["kombi"]["soll"]["trades"] > laufend
+    v["kombi"]["soll"]["ohne_soll"] = ["x-bot"]
+    assert " R (ohne Soll für x-bot). Aufstieg: " in vg.text(v)
+
+
+def test_text_am_prueftag_nennt_die_gezaehlten_trades():
+    """Pine-K5 zählt in der Gruppe nicht. Zahl und Gewinnfaktor gehören darum beide zu den gezählten Trades, sonst stünde
+    dort die Zahl der einen und der Gewinnfaktor der anderen Rechnung."""
+    ts = {"a": _reihe([1.0, -1.0] * 70, 2), "b": _reihe([1.2, -1.0] * 70, 2)}
+    ohne, g_ohne = {"a": ts["a"]}, {**G5, "mitglieder": ["a"]}
+    a = _gruppe_bei(ts, "2027-03-05", ohne=ohne, g_ohne=g_ohne)
+    assert "nach 122 Trades nicht bestanden (ohne Hand-Bots und Hand-Ausstiege: Gewinnfaktor 1.00 unter 1.3" in a["text"]
+    assert "1.10" not in a["text"]
+    vorher = _gruppe_bei(ts, "2027-02-10", ohne=ohne, g_ohne=g_ohne)
+    assert vorher["text"].startswith("ohne Hand-Bots und Hand-Ausstiege: ") and vorher["status"] == "sammelt"
+    # Scheitern nur alle Trades zusammen, steht das ausdrücklich da
+    gut = _reihe([2.0, -1.0] * 60)
+    alle = vg._sortiert(gut + _reihe([-1.0] * 60, hand=True))
+    a = _allein(alle, "2027-05-20", ohne=gut)
+    assert a["status"] == "nicht_reif" and "nicht bestanden (mit allen Trades: Gewinnfaktor " in a["text"]

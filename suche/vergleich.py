@@ -88,11 +88,20 @@ GOLD_LONG = "gold-cb-long"           # Mess-Zeile: nur die C-Trades des Gold-Bot
 # Nachträge zum Rückblick einer Karte. Der Text selbst steht in der versiegelten Regeldatei und bleibt dort, wie er war.
 NACHTRAG = {"buendel9": "Nachtrag vom 22.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 "
                         "Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 18 € im Monat (2,6 % Rendite "
-                        "pro Monat)."}
+                        "pro Monat).",
+            "v1-wachsend": "Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Mit der heutigen Gold-Regel und "
+                           "Scalper-Kopien, die wie live rund 15 Minuten nach dem Plan kaufen, werden ab 01.2026 aus "
+                           "1.000 € rund 1.400 € statt 2.309 € und ab 11.2024 rund 2.400 € statt 11.112 €. Der tiefste "
+                           "Rückgang ist dann 61 % statt 50 %.",
+            "gold-buendel": "Nachtrag vom 23.12.2026: Mit der heutigen Gold-Regel und der richtigen Uhr sind es 384 "
+                            "Trades, rund 32 € im Monat und für 2026 rund 24 €. Kaufen die Kopien so spät wie live, "
+                            "bleiben für 2026 grob 6 € im Monat. Diese letzte Zahl ist unsicher, weil sie an wenigen "
+                            "großen Gewinnern hängt."}
 MESS_TEXT = {"status": "messung", "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"}
 # Gold fürs Urteil: nur Trades mit der jetzigen Regel (Stop 1 x ATR seit 03.11.2026 09:05 UTC, gleicher Start wie
 # gold/bot/VORAB_sicherheit.yaml). Der Wochenbericht zeigt zusätzlich alle Demo-Trades seit 31.10. (Kritik D7).
 GOLD_START = "2026-11-03T09:05:00"
+WINZIG = 1e-9                       # Rechenrest von Kommazahlen, kein Spielraum bei einer Hürde
 
 
 def _versiegelt(datei: Path, key: str, abschnitt: str) -> dict | None:
@@ -271,8 +280,8 @@ def streng(a: dict, b: dict, praefix: str = "ohne Hand-Ausstiege: ") -> dict:
 def glueck(werte: list[float], huerde: float, rgl: dict, pool: list[float] | None = None) -> dict | None:
     """Wie oft schafft ein Bot ohne Vorteil mit denselben Gewinnen und Verlusten die Hürde (VORAB_gluecksrechnung.yaml)?
     Die Werte werden um ihren Mittelwert verschoben und mit Zurücklegen gezogen, laeufe Mal je so viele wie gezählt
-    (mindestens 100). Bestanden heißt Gewinnfaktor ab huerde, Summe über 0 und neuere Hälfte ab 1,0, gerundet wie in
-    pruefe(). Unter wenige_werte eigenen Werten zählen die Werte aller Bots (pool)."""
+    (mindestens 100). Bestanden heißt Gewinnfaktor ab huerde, Summe über 0 und neuere Hälfte ab 1,0, verglichen wie in
+    pruefe(), der Gewinnfaktor also ohne Runden. Unter wenige_werte eigenen Werten zählen die Werte aller Bots (pool)."""
     eigene = len(werte) >= int(rgl["wenige_werte"])
     w = np.asarray(werte if eigene else (pool or []), dtype=float)
     if w.size == 0:
@@ -285,8 +294,7 @@ def glueck(werte: list[float], huerde: float, rgl: dict, pool: list[float] | Non
     def pf_ab(x: np.ndarray, mindestens: float) -> np.ndarray:
         g = np.where(x > 0, x, 0.0).sum(axis=1)
         v = -np.where(x < 0, x, 0.0).sum(axis=1)
-        pf = np.round(g / np.where(v == 0, 1.0, v), 2)
-        return (v == 0) | (pf >= mindestens)
+        return (v == 0) | (g / np.where(v == 0, 1.0, v) >= mindestens - WINZIG)
 
     ok, block = 0, max(1, 2_000_000 // n)
     for ab in range(0, laeufe, block):
@@ -356,21 +364,41 @@ def kern_bots(rg_alle: dict | None, rg_vortag: dict | None) -> set[str]:
     return set((rg_alle or {}).get("kern") or []) - set((rg_vortag or {}).get("bots") or [])
 
 
-def kennzahlen(trades: list[dict], feld: str = "r") -> dict:
-    """Trades nach Schlusszeit sortiert: Anzahl, Treffer, Summe R, Gewinnfaktor, Euro, größter Rückgang in R. Mit
-    feld="pct" dieselben Zahlen in Prozent vom Kurs (für Bots ohne Stop, die kein R haben); die Schlüssel heißen gleich."""
+def euro(t: dict) -> float | None:
+    """Der Gewinn eines Trades in Euro. Die drei Kopierer (suche/buendel_bot.py) schreiben ihn als eur, alle anderen als
+    pnl_eur. Ein Schatten ohne Order hat keinen."""
+    x = t.get("pnl_eur") if t.get("pnl_eur") is not None else t.get("eur")
+    return None if x is None else float(x)
+
+
+def _pf_genau(trades: list[dict], feld: str = "r") -> float | None:
+    """Der Gewinnfaktor ohne Runden, für jede Hürde. None ohne Verlust-Trade. Gerundet wird nur für die Anzeige."""
     r = [float(t[feld]) for t in trades if t.get(feld) is not None]
     g, v = sum(x for x in r if x > 0), -sum(x for x in r if x < 0)
+    return None if v == 0 else g / v
+
+
+def _rueckgang(trades: list[dict], feld: str = "r") -> float:
+    """Der größte Rückgang vom höchsten Stand, ohne Runden."""
     hoch = summe = rueck = 0.0
-    for x in r:
+    for x in (float(t[feld]) for t in trades if t.get(feld) is not None):
         summe += x
         hoch = max(hoch, summe)
         rueck = max(rueck, hoch - summe)
-    eur = [float(t["pnl_eur"]) for t in trades if t.get("pnl_eur") is not None]
+    return rueck
+
+
+def kennzahlen(trades: list[dict], feld: str = "r") -> dict:
+    """Trades nach Schlusszeit sortiert: Anzahl, Treffer, Summe R, Gewinnfaktor, Euro, größter Rückgang in R, gerundet für
+    die Anzeige. Mit feld="pct" dieselben Zahlen in Prozent vom Kurs (für Bots ohne Stop, die kein R haben); die Schlüssel
+    heißen gleich."""
+    r = [float(t[feld]) for t in trades if t.get(feld) is not None]
+    pf = _pf_genau(trades, feld)
+    eur = [x for x in map(euro, trades) if x is not None]
     return {"trades": len(r), "gewonnen": sum(1 for x in r if x > 0),
             "treffer_pct": None if not r else round(100 * sum(1 for x in r if x > 0) / len(r), 1),
-            "summe_r": round(sum(r), 2), "pf_r": None if v == 0 else round(g / v, 2),
-            "eur": round(sum(eur), 2), "rueckgang_r": round(rueck, 2)}
+            "summe_r": round(sum(r), 2), "pf_r": None if pf is None else round(pf, 2),
+            "eur": round(sum(eur), 2), "rueckgang_r": round(_rueckgang(trades, feld), 2)}
 
 
 def neuere_haelfte(trades: list[dict], feld: str = "r") -> dict:
@@ -378,8 +406,13 @@ def neuere_haelfte(trades: list[dict], feld: str = "r") -> dict:
     vor 100 Trades und 61 Tagen in vergleich.json. Das Feld ist nur Anzeige und kein "Hürde bestanden": Es zählt ohne
     Hand-Ausstiege (nur ein Hand-Bot mit allen), die Hürde prüft dann beides, mit und ohne. Wo pruefe nicht läuft
     (Zwilling, Mess-Bot, beendeter Bot), steht None. trades nach Schlusszeit sortiert."""
+    return kennzahlen(_neuere(trades, feld), feld)
+
+
+def _neuere(trades: list[dict], feld: str = "r") -> list[dict]:
+    """Die Trades der neueren Hälfte, bei einer ungeraden Zahl mit dem mittleren."""
     ts = [t for t in trades if t.get(feld) is not None]
-    return kennzahlen(ts[len(ts) // 2:], feld)
+    return ts[len(ts) // 2:]
 
 
 def zwei_monate(trades: list[dict], tag: pd.Timestamp, feld: str = "r") -> dict:
@@ -406,7 +439,16 @@ def _zwei_monate_text(z: dict, einheit: str = "R") -> str:
 
 
 def _pf_ok(pf: float | None, mindestens: float) -> bool:
-    return pf is None or pf >= mindestens          # ohne Verlust-Trade gilt der Gewinnfaktor als hoch
+    """Erreicht der ungerundete Gewinnfaktor die Hürde? Die Regeldateien sagen "mindestens", 1,1981 schafft 1,2 also nicht.
+    WINZIG fängt nur den Rechenrest von Kommazahlen auf. Ohne Verlust-Trade gilt der Gewinnfaktor als hoch."""
+    return pf is None or pf >= mindestens - WINZIG
+
+
+def _knapp(x: float, grenze: float, stellen: int = 2) -> str:
+    """Die Zahl mit so vielen Stellen, dass sie nicht gleich aussieht wie die Grenze. Sonst stünde dort "1.20 unter 1.2"."""
+    while stellen < 6 and round(x, stellen) == round(grenze, stellen):
+        stellen += 1
+    return f"{x:.{stellen}f}"
 
 
 def _tage(start, tag: pd.Timestamp | None) -> int:
@@ -440,8 +482,9 @@ def pruefe(trades: list[dict], k: dict, rueckgang_max: float | None = None, feld
         txt = f"{n} von {ab} Demo-Trades"
         return {"status": "sammelt", "text": txt if not zeit else f"{txt}, {tage} von {zeit['mindestens_tage']} Tagen"}
     fehlt = []
-    if not _pf_ok(z["pf_r"], k["pf_mindestens"]):
-        fehlt.append(f"Gewinnfaktor {z['pf_r']:.2f} unter {k['pf_mindestens']}")
+    pf = _pf_genau(trades, feld)
+    if not _pf_ok(pf, k["pf_mindestens"]):
+        fehlt.append(f"Gewinnfaktor {_knapp(pf, k['pf_mindestens'])} unter {k['pf_mindestens']}")
     if z["summe_r"] <= k["summe_r_ueber"]:
         fehlt.append(f"Summe {z['summe_r']:+.2f} {einheit} nicht über {k['summe_r_ueber']}")
     if zeit:
@@ -451,11 +494,13 @@ def pruefe(trades: list[dict], k: dict, rueckgang_max: float | None = None, feld
         if letzte <= zeit["summe_letzte_tage_ueber"]:
             fehlt.append(f"letzte {zeit['letzte_tage']} Tage {letzte:+.2f} {einheit} nicht über "
                          f"{zeit['summe_letzte_tage_ueber']}")
-    zweite = neuere_haelfte(trades, feld)
-    if not _pf_ok(zweite["pf_r"], k["zweite_haelfte_pf_mindestens"]):
-        fehlt.append(f"neuere Hälfte Gewinnfaktor {zweite['pf_r']:.2f} unter {k['zweite_haelfte_pf_mindestens']}")
-    if rueckgang_max is not None and z["rueckgang_r"] > rueckgang_max:
-        fehlt.append(f"Rückgang {z['rueckgang_r']:.1f} R über {rueckgang_max:.1f} R")
+    pf2 = _pf_genau(_neuere(trades, feld), feld)
+    if not _pf_ok(pf2, k["zweite_haelfte_pf_mindestens"]):
+        fehlt.append(f"neuere Hälfte Gewinnfaktor {_knapp(pf2, k['zweite_haelfte_pf_mindestens'])} unter "
+                     f"{k['zweite_haelfte_pf_mindestens']}")
+    rueck = _rueckgang(trades, feld)
+    if rueckgang_max is not None and rueck > rueckgang_max + WINZIG:
+        fehlt.append(f"Rückgang {_knapp(rueck, rueckgang_max, 1)} R über {_knapp(rueckgang_max, rueck, 1)} R")
     if fehlt:
         return {"status": "nicht_reif", "text": "; ".join(fehlt)}
     return {"status": "reif", "text": "reif für Kirons Entscheidung (echtes Geld nur nach seinem Ja und einem PR)"}
@@ -504,19 +549,30 @@ def aufstieg(alle, gezaehlt, zaehle, momente: list[str], rp: dict | None, zeit: 
         a = alle(b, t)
         return a if gezaehlt is None else streng(a, gezaehlt(b, t), praefix)
 
+    def am_prueftag(b, t):
+        """(bestanden, Text). Die Zahl der Trades am Prüftag ist die der gezählten Trades, darum gilt zuerst ihr Text.
+        Scheitert nur die Prüfung mit allen Trades, sagt der Text das dazu."""
+        a = alle(b, t)
+        if gezaehlt is None:
+            return a["status"] == "reif", a["text"]
+        g = gezaehlt(b, t)
+        if g["status"] != "reif":
+            return False, praefix + g["text"]
+        return a["status"] == "reif", a["text"] if a["status"] == "reif" else "mit allen Trades: " + a["text"]
+
     heute = beide(bis, tag)
     if rp is None or not zeit:
         return heute
     pt = prueftage(zaehle, momente, rp["punkte"], zeit, start, tag)
     if not pt:
-        if heute["status"] == "sammelt":
-            return heute
-        g = heute if gezaehlt is None else gezaehlt(bis, tag)
-        return {"status": "sammelt", "text": praefix + g["text"] if g["status"] == "sammelt" else "noch kein Prüftag"}
+        g = None if gezaehlt is None else gezaehlt(bis, tag)
+        if g is not None and g["status"] == "sammelt" and g["text"] != alle(bis, tag)["text"]:
+            return {"status": "sammelt", "text": praefix + g["text"]}      # die gezählten Trades, nicht die höhere Zahl
+        return heute if heute["status"] == "sammelt" else {"status": "sammelt", "text": "noch kein Prüftag"}
     stand = []
     for p in pt:
-        a = beide(p["bis"], pd.Timestamp(p["tag"]))
-        stand.append({"tag": p["tag"], "trades": p["trades"], "bestanden": a["status"] == "reif", "text": a["text"]})
+        ok, txt = am_prueftag(p["bis"], pd.Timestamp(p["tag"]))
+        stand.append({"tag": p["tag"], "trades": p["trades"], "bestanden": ok, "text": txt})
     letzter = stand[-1]
     naechster = next((x for x in sorted(rp["punkte"]) if x > letzter["trades"]), None)
     wann = f"Prüftag am {_datum(letzter['tag'])} nach {letzter['trades']} Trades"
@@ -524,7 +580,7 @@ def aufstieg(alle, gezaehlt, zaehle, momente: list[str], rp: dict | None, zeit: 
         out = {"status": "nicht_reif", "text": f"{wann} nicht bestanden ({letzter['text']}), " + (
             f"nächster nach {naechster} Trades" if naechster else "kein weiterer Prüftag")}
     elif heute["status"] != "reif":
-        out = {"status": "nicht_reif", "text": f"{wann} bestanden, heute aber nicht ({heute['text']})"}
+        out = {"status": "nicht_reif", "text": f"{wann} bestanden, heute aber nicht ({am_prueftag(bis, tag)[1]})"}
     else:
         out = dict(heute)
     return {**out, "prueftage": {"stand": stand, "naechster_nach_trades": naechster}}
@@ -550,9 +606,9 @@ def _kombi_drin(trades: dict[str, list[dict]], jm: dict) -> tuple[list[str], lis
     """(Mitglieder der Kombi, herausgefallene mit Grund) nach jedes_mitglied."""
     drin, aus = [], []
     for bid, ts in trades.items():
-        z = kennzahlen(ts)
-        if z["trades"] >= jm["ab_trades"] and not _pf_ok(z["pf_r"], jm["pf_mindestens"]):
-            aus.append({"id": bid, "warum": f"Gewinnfaktor {z['pf_r']:.2f} nach {z['trades']} Trades"})
+        n, pf = kennzahlen(ts)["trades"], _pf_genau(ts)
+        if n >= jm["ab_trades"] and not _pf_ok(pf, jm["pf_mindestens"]):
+            aus.append({"id": bid, "warum": f"Gewinnfaktor {_knapp(pf, jm['pf_mindestens'])} nach {n} Trades"})
         else:
             drin.append(bid)
     return drin, aus
@@ -615,9 +671,9 @@ def pruefe_gruppe(mitglied_trades: dict[str, list[dict]], g: dict, zeit: dict | 
     for bid in g["mitglieder"]:
         if bid not in mit_r:
             continue
-        z = kennzahlen(mit_r[bid])
-        if z["trades"] >= jm["ab_trades"] and not _pf_ok(z["pf_r"], jm["pf_mindestens"]):
-            draussen.append({"id": bid, "warum": f"Gewinnfaktor {z['pf_r']:.2f} nach {z['trades']} Trades"})
+        n, pf = kennzahlen(mit_r[bid])["trades"], _pf_genau(mit_r[bid])
+        if n >= jm["ab_trades"] and not _pf_ok(pf, jm["pf_mindestens"]):
+            draussen.append({"id": bid, "warum": f"Gewinnfaktor {_knapp(pf, jm['pf_mindestens'])} nach {n} Trades"})
         else:
             drin.append(bid)
     alle = _sortiert([t for bid in drin for t in mit_r[bid]])
@@ -629,9 +685,10 @@ def pruefe_gruppe(mitglied_trades: dict[str, list[dict]], g: dict, zeit: dict | 
     for bid in drin:
         einheiten.setdefault("gold" if bid in set(g.get("gold") or []) else bid, []).extend(mit_r[bid])
     bestes = max(einheiten, key=lambda e: (round(sum(float(t["r"]) for t in einheiten[e]), 6), e), default=None)
-    ohne = kennzahlen(_sortiert([t for e, ts in einheiten.items() if e != bestes for t in ts]))
-    if a["status"] == "reif" and not (ohne["trades"] and (ohne["pf_r"] is None or ohne["pf_r"] > g["ohne_bestes_pf_ueber"])):
-        pf = "–" if ohne["pf_r"] is None else f"{ohne['pf_r']:.2f}"
+    rest = _sortiert([t for e, ts in einheiten.items() if e != bestes for t in ts])
+    ohne, pf_ohne = kennzahlen(rest), _pf_genau(rest)
+    if a["status"] == "reif" and not (rest and (pf_ohne is None or pf_ohne > g["ohne_bestes_pf_ueber"] + WINZIG)):
+        pf = "–" if pf_ohne is None else _knapp(pf_ohne, g["ohne_bestes_pf_ueber"])
         a = {"status": "nicht_reif", "text": f"ohne ihr bestes Mitglied ({bestes}) Gewinnfaktor {pf}, nötig über "
                                               f"{g['ohne_bestes_pf_ueber']}"}
     return {"fest": len(g["mitglieder"]), "mitglieder": drin, "draussen": draussen, "ist": kennzahlen(alle),
@@ -647,7 +704,7 @@ def _monate(trades: list[dict]) -> dict:
             e = out.setdefault(m, {"trades": 0, "summe_r": 0.0, "eur": 0.0})
             e["trades"] += 1
             e["summe_r"] = round(e["summe_r"] + float(t["r"]), 2)
-            e["eur"] = round(e["eur"] + float(t.get("pnl_eur") or 0), 2)
+            e["eur"] = round(e["eur"] + (euro(t) or 0.0), 2)
     return dict(sorted(out.items()))
 
 
@@ -659,6 +716,21 @@ def _soll(p: dict, seit: pd.Timestamp, tag: pd.Timestamp) -> dict | None:
     return {"wochen": round(wochen, 1), "trades": round(p["trades"] / WOCHEN_BEWERTUNG * wochen, 1),
             "summe_r": None if p.get("eur_1000") is None
             else round(p["eur_1000"] / EUR_JE_R / WOCHEN_BEWERTUNG * wochen, 2)}
+
+
+def _ende(bid: str, kont: dict) -> str | None:
+    """Der Tag, an dem ein Bot beendet (suche/r6_bots.py, BEENDET) oder abgelöst wurde (journal/konten.json)."""
+    try:
+        from suche.r6_bots import BEENDET
+    except Exception:                                   # noqa: BLE001 - ein Fehler dort hält den Vergleich nie auf
+        BEENDET = {}
+    e = BEENDET.get(bid) or (kont.get("abgeloest") or {}).get(bid) or {}
+    return str(e.get("seit") or "")[:10] or None
+
+
+def _soll_bis_ende(p: dict, seit: pd.Timestamp, ende: str | None, tag: pd.Timestamp) -> dict | None:
+    """Das Soll eines beendeten Bots vom Start bis zu seinem Ende. Ohne bekanntes Ende gibt es keines."""
+    return None if ende is None else _soll(p, seit, min(pd.Timestamp(ende), tag))
 
 
 def _gruppe(bid: str, aus: dict, abgeloest: set, mess: set = frozenset()) -> str:
@@ -879,12 +951,17 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
     jm = (kr or {}).get("jedes_mitglied") or {"ab_trades": 10, "pf_mindestens": 1.0}
     drin, k_aus = _kombi_drin({bid: alle_trades[bid] for bid in mitglieder}, jm)
     kt = _sortiert([t for bid in drin for t in alle_trades[bid]])
-    soll_k = [b["soll"] for b in zeilen if b["id"] in drin and b["soll"]]
+    # Ein beendetes Mitglied zählt im Ist weiter, darum hat es auch ein Soll, aber nur bis zu seinem Ende
+    soll_je = {b["id"]: b["soll"] if b["aktiv"] else _soll_bis_ende(rang.get(b["id"], {}), starts[b["id"]],
+                                                                    _ende(b["id"], kont), tag) for b in zeilen
+               if b["id"] in drin}
+    soll_k = [x for x in soll_je.values() if x]
     k_start = min((starts[b] for b in mitglieder), default=None)
     kombi = {"mitglieder": drin, "draussen": k_aus, "ist": kennzahlen(kt), "neuere_haelfte": neuere_haelfte(kt),
              "monate": _monate(kt),
              "soll": {"trades": round(sum(s["trades"] for s in soll_k), 1),
-                      "summe_r": round(sum(s["summe_r"] or 0 for s in soll_k), 2)},
+                      "summe_r": round(sum(s["summe_r"] or 0 for s in soll_k), 2),
+                      "ohne_soll": [bid for bid, x in soll_je.items() if not x]},
              "aufstieg": {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg.yaml fehlt"}}
     kt_streng, k_ohne = kt, None
     if kr is not None and rh is not None:              # VORAB_aufstieg_regel.yaml: ohne Hand-Bots und Hand-Ausstiege
@@ -914,7 +991,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             elif bid in wunsch_trades:
                 gt[bid] = wunsch_trades[bid]
             elif (J / bid / "trades.jsonl").exists():
-                gt[bid] = _sortiert(wb._lines(J / bid / "trades.jsonl"))
+                gt[bid] = mit_gebuehr(bid, _sortiert(wb._lines(J / bid / "trades.jsonl")), rn)    # abgeschaltet
                 starts.setdefault(bid, wb._ts(_start(gt[bid])))
         st = [starts[b] for b in gt if starts.get(b) is not None]
         g2 = gt2 = None
@@ -1046,9 +1123,10 @@ def text(v: dict) -> str:
                  f"{de(i['pf_r'], 2, False)} | {de(i['eur'])} | {soll} | {auf} |")
     k = v["kombi"]
     i = k["ist"]
+    ohne = "" if not k["soll"].get("ohne_soll") else f" (ohne Soll für {', '.join(k['soll']['ohne_soll'])})"
     z += ["", f"**Kombi ({len(k['mitglieder'])} Kern-Strategien auf einem Konto):** {i['trades']} Trades, "
           f"{de(i['summe_r'])} R, Gewinnfaktor {de(i['pf_r'], 2, False)}, Soll bisher {de(k['soll']['trades'], 1, False)} "
-          f"Trades und {de(k['soll']['summe_r'])} R. Aufstieg: {_auf_text(k)}."]
+          f"Trades und {de(k['soll']['summe_r'])} R{ohne}. Aufstieg: {_auf_text(k)}."]
     if k.get("streng"):
         i2 = k["streng"]["ist"]
         z.append(f"Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml): {i2['trades']} Trades, "

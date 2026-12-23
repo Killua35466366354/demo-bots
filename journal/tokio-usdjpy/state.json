@@ -5,7 +5,25 @@
  "trades": 0,
  "maerkte": {
   "USDJPY": {
-   "trade": null,
+   "trade": {
+    "id": "USDJPY 2026-12-23 long",
+    "markt": "USDJPY",
+    "epic": "USDJPY",
+    "richtung": 1,
+    "grenze": "2026-12-23 04:00:00",
+    "dealId": "00000000-7c9c-551e-049c-70750015549e",
+    "size": 4200.0,
+    "entry": 161.709,
+    "stop": 161.504,
+    "dist": 0.205,
+    "tag": "2026-12-23",
+    "opened_utc": "2026-12-23 05:48:34.252000",
+    "satz_nacht": 0.0,
+    "lot": 1.0,
+    "eur_rate": 172.7375,
+    "order_level": 161.709,
+    "rutschen_pips": 0.0
+   },
    "letzter_tag": "2026-12-23",
    "letzte_pruefung": {
     "tag": "2026-12-23",
@@ -17,33 +35,8 @@
     "margin_eur": 131.0
    },
    "versuch": null,
-   "orders": {
-    "tag": "2026-12-23",
-    "gelegt_utc": "2026-12-23T04:02:10",
-    "long": {
-     "tag": "2026-12-23",
-     "size": 4200.0,
-     "dist": 0.205,
-     "lot": 1.0,
-     "eur_rate": 172.7375,
-     "dealId": "00000000-7c9b-e2af-049c-70750015549e",
-     "level": 161.709,
-     "stop": 161.504,
-     "ziel": null
-    },
-    "short": {
-     "tag": "2026-12-23",
-     "size": 4200.0,
-     "dist": 0.205,
-     "lot": 1.0,
-     "eur_rate": 172.7375,
-     "dealId": "00000000-7c9b-e2b5-049c-70750015549e",
-     "level": 161.504,
-     "stop": 161.709,
-     "ziel": null
-    }
-   }
+   "orders": null
   }
  },
- "stand": "2026-12-23T04:02:10"
+ "stand": "2026-12-23T06:02:34"
 }

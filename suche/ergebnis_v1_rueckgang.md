@@ -1,8 +1,8 @@
 # Ergebnis: Rückgänge von V1
 
 **Nachtrag vom 23.12.2026.** Diese Rechnung steht auf einer Trade-Liste, in der die Gold-Trades zum Teil falsch waren und die Scalper-Kopien
-pünktlich kauften. Mit der richtigen Liste wird aus 2.309 € (Januar bis Oktober 2026) rund 1.400 € und aus 11.112 € (ab November 2024) rund
-2.400 € mit einem Rückgang von 61 % (Projektordner `verbesserung/schwarm-2026-12-23/`, B20). Das Urteil ist nicht neu gerechnet und bleibt
+pünktlich kauften. Mit der richtigen Liste wird aus 2.309 € (Januar bis Oktober 2026) rund 1.200 € und aus 11.112 € (ab November 2024) rund
+2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist nicht neu gerechnet und bleibt
 durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
 
 Auch der Satz, dass vor allem Gold-Zonen die Rückgänge machte, stimmt nur halb. Mit der richtigen Uhr sind es im Sommer 2025 −25,0 R (33 Trades), im

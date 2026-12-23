@@ -32,14 +32,19 @@
   Rendite pro Monat, ohne Gold 5,5 % (84 % des Gewinns über zwei Jahre von den Scalpern, deren Test durchgefallen ist),
   Gold-Bündel 3,6 % (5 von 10 Monaten im Minus, 198 Käufe +109 R, 159 Verkäufe +9 R).
 - Beim Gold-Bündel waren zwei Trade-Listen falsch (`gold-cb` ließ Trades mit großem Stop weg, `gold-zonen` hatte im Sommer die
-  falsche Uhr). Richtig sind 384 Trades, 32,50 € im Monat (4,6 % von 700 €) und 2026 24 € im Monat (3,4 %), 220 Käufe +94 R und
-  164 Verkäufe +17 R (berichtigt am 23.12.2026). 2026 verdiente `gold-cb` darin nichts mehr. Rechnet man die Kopien so spät wie
-  live, bleiben 2026 rund 6 € im Monat, diese Zahl ist aber wacklig. Der Rückblick der ersten Regel mit 9 Bots zählt 996 Trades
-  und 75,60 € im Monat, nicht 993 und 76,50 €. Der Wächter lehnte keinen Trade ab.
+  falsche Uhr). Mit der berichtigten Liste vom 23.12.2026 sind es 380 Trades, 30 € im Monat (4,3 % von 700 €) und 2026 17 € im
+  Monat (2,5 %), 218 Käufe +94 R und 162 Verkäufe +8 R. 2026 verdiente `gold-cb` darin nichts mehr. Rechnet man die Kopien so
+  spät wie live, bleibt 2026 kaum etwas übrig, diese Zahl ist aber wacklig.
+- Der Rückblick der ersten Regel mit 9 Bots war ebenfalls zu gut. Richtig sind 64 € im Monat (9,1 % von 700 €) statt 76,50 €, und
+  2026 57 € (8,1 %). Die alte Liste kannte bei den Scalpern den Stop-Abstand der einzelnen Trades nicht und schätzte ihre Margin.
+  Mit dem echten Abstand lehnt der Wächter 6 von 1.025 Trades ab, weil ein sehr enger Stop viel Margin braucht. Darunter sind
+  drei der besten Trades des DAX-Scalpers mit je +10 R. Das Bündel ohne Gold kommt damit über zwei Jahre auf 35 statt 42 € im
+  Monat. Mit so späten Kopien der Scalper wie live sind es bei 9 Bots 47 € und ohne Gold 18 € im Monat (Projektordner
+  `bot-rat/2026-12-23-buendel-neue-liste/`).
 - Die 5,5 % sind zu gut (Messung des Verbesserungs-Komitees vom 22.12.2026, Projektordner
   `verbesserung/stopkosten/ERGEBNIS.md`). Der Rückblick ließ die Kopie zum Kurs der Quelle einsteigen. Live kommt die
   Kopie eines Scalpers rund 17 Minuten nach dem Plan. Nachgerechnet wird aus +121 R für die Scalper-Kopien +56 R (264
-  Trades, 11/2024 bis 10/2026), für 2026 bleiben grob 18 € statt 38 € im Monat (2,6 % Rendite pro Monat). Bei den
+  Trades, 11/2024 bis 10/2026), für 2026 bleiben grob 20 € statt 38 € im Monat (knapp 3 % Rendite pro Monat). Bei den
   Gold-Kopien war gegen ihre Quelle kein Unterschied messbar. Der Satz steht auch im Vergleich (`NACHTRAG` in `suche/vergleich.py`). Neue
   Rückblicke mit Kopien rechnen die Verspätung mit.
 - Beide laufen im 15-Minuten-Lauf nach den anderen Bots, erst `buendel9`, dann `gold-buendel`, danach `v1-wachsend`,

@@ -67,13 +67,32 @@ im Monat statt 46,6 €. Das Urteil bleibt gleich.
 
 ## Kaufen die Demo-Bots schnell genug? (nur Auskunft, kein Test)
 
-Ja, bis auf einen. Die Bots kaufen im Mittel rund zwei Minuten nach der Signalkerze. Gold-C/B kauft 11,5 Minuten später, weil sein Lauf zur
-Minute 11 startet. Das kostet ihn im Rückblick nichts Messbares (+0,1 ± 4,2 R).
+Berichtigt am 23.12.2026. Die erste Fassung vom 22.12.2026 war falsch gerechnet. Sie verschob nur den Kaufkurs und ließ Stop, Ziel und
+Ausstieg beim alten Trade stehen. Mehrere Bots messen den Stop aber vom späteren Kaufkurs. Dazu fielen bei den Scalpern Trades heraus, die
+schon in der ersten Viertelstunde am Stop endeten. Gefunden hat es die große Prüfung vom 23.12.2026 (Projektordner
+`verbesserung/schwarm-2026-12-23/`, V04, B04 und B12). Für Bollinger und die Scalper wurde es hier ein zweites Mal nachgerechnet.
 
-Nur Bollinger Krypto leidet. Mit Minutenkursen fällt sein Rückblick von +53,4 R auf +27,3 R, wenn er zwei Minuten später kauft (−26,1 ±
-8,6 R, Gewinnfaktor 1,04 statt 1,07). Er wettet auf eine schnelle Umkehr, und der erste Teil davon ist in den ersten Minuten vorbei.
-Dazu kommt der heute höhere Krypto-Spread (0,07 statt 0,05 R, Lehre 82), der ungefähr weitere 23 R kostet. Von seinem Vorteil bleibt damit
-fast nichts übrig. Der Bot läuft bis zu seinem Urteil nach 40 Trades unverändert weiter.
+Die Antwort ist jetzt: Bei den meisten Bots ja. Bei Gold-C/B, Bollinger Krypto und dem DAX-Scalper kostet das Warten wahrscheinlich Geld, bewiesen ist
+es bei keinem. Alle Zahlen ab 2024, "±" ist ein Standardfehler, erst ab etwa zwei davon ist ein Unterschied mehr als Zufall.
+
+| Bot | pünktlich | Unterschied durch das Warten |
+|---|---|---|
+| Gold-C/B (kauft 11,5 Minuten später) | +39,8 R | Minute 11 −37,6 ± 18,6 R, Minute 12 −22,4 ± 12,2 R |
+| Bollinger Krypto | +53,4 R | 1 bis 5 Minuten −47,9, −60,2, −15,5, −10,3 und −22,4 R, im Mittel −31,2 ± 19,8 R |
+| DAX-Scalper | +75,3 R | 5 Minuten −45,5 ± 16,0 R, im Mittel über 1 bis 5 Minuten −27,7 ± 11,0 R |
+| Nasdaq-Scalper | | im Mittel über 1 bis 5 Minuten +7,0 ± 13,0 R |
+| Groß-Box | | 5 Minuten +2,4 ± 16,6 R |
+| 4-Std.-Ausbrüche, Vorhersage-Modell, VIX-Sprung, Williams %R | | 5 Minuten höchstens etwa 4 R |
+
+- Gold-C/B: Der Schaden hängt an wenigen großen Gewinnern und springt von Minute zu Minute. Vorher stand hier +0,1 ± 4,2 R.
+- Bollinger Krypto: Wie viel er verliert, ist offen. Von November 2024 bis Oktober 2026 steht sein Rückblick schon ohne Warten bei −0,3 R. Von
+  seinem Vorteil bleibt also so oder so fast nichts übrig. Er wettet auf das Weiterlaufen, nicht auf eine Umkehr, wie hier vorher stand. Auch die
+  "weiteren 23 R" für den höheren Spread gibt es nicht. Der Rückblick zahlt schon 0,065 R je Trade, live sind es 0,063 R. Der Bot läuft bis
+  zu seinem Urteil nach 40 Trades unverändert weiter.
+- DAX-Scalper: Der Schaden wächst mit jeder Minute (−8,5, −21,2, −28,2, −34,8 und −45,5 R). Die Bots des 5-Minuten-Laufs kaufen rund 3,6 Minuten
+  nach der Kerze.
+
+Das versiegelte Urteil oben (0 von 6) hängt nicht daran. Es rechnet mit einem anderen Programm.
 
 ## Was offen bleibt
 
@@ -82,4 +101,5 @@ fast nichts übrig. Der Bot läuft bis zu seinem Urteil nach 40 Trades unveränd
 - Teure Stunden zu meiden spart höchstens 1,35 € im Monat (Vorhersage-Modell nachts), bei allen anderen Bots unter 0,35 €.
 
 Dateien im Projektordner `bot-rat/2026-12-22-kaufmethoden/`: `kaufmethoden.py`, `ergebnis.json`, `trades_kaufmethoden.csv.gz`,
-`welten.jsonl`, `selbsttest.json`, `gegenprobe_grossbox.json`, `verspaetung.json`, `minuten_krypto-bollinger.json`, `kaufmethoden.png`.
+`welten.jsonl`, `selbsttest.json`, `gegenprobe_grossbox.json`, `kaufmethoden.png`. Nicht mehr benutzen: `verspaetung.json` und
+`minuten_krypto-bollinger.json` (falsch gerechnet, siehe oben). Die Nachrechnung liegt in `bot-rat/2026-12-23-verspaetung-berichtigt/`.

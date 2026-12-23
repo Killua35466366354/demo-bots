@@ -7,7 +7,8 @@
   und dem Dow-Rücksetzer teilt. Die Kontonummer liest er nach dem Namen aus `journal/konten.json`. US nicht
   bestanden, Kandidat (Gewinnfaktor 1,93, z 2,17, vor 2024 1,13), Welt durchgefallen (1,41, vor 2024 0,85). Zusammen
   340 Trades an nur 68 Tagen, 2024 verloren. Der Bot läuft als Vorwärtstest auf Kirons Wunsch vom 20.11.2026
-  ("baue danach aber weiter aus"), Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt nur +0,049 R. Das
+  ("baue danach aber weiter aus"), Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt nur +0,044 R (Einstieg
+  22:30, mit dem alten Einstieg 0,049 R). Das
   Schatten-Labor zählt beide Fassungen unverändert weiter.
 - Ist der VIX-Schluss vom letzten Handelstag mindestens 10 % über dem davor, kauft er ab 22:30 New York alle fünf
   Märkte. Stop 3 ATR beim Broker, kein Ziel, Ausstieg im ersten Lauf ab 15:40 New York. Nur Käufe, höchstens ein Trade
@@ -15,8 +16,11 @@
   nichts.
 - Den VIX holt er von Cboe, der Quelle der FRED-Reihe des Tests. Ohne Sprung ist der Tag damit für alle fünf Märkte
   erledigt, ohne Kerzen vom Broker (etwa 91 % der Tage). Fehlt im letzten Lauf der Frist der Wert vom Vortag, lässt
-  er den Tag aus und zählt das im Zustand unter `ausgelassen` (Grund `vix_alt`). Die Feiertage der Börse New York
-  stehen im Code bis Ende 2027.
+  er den Tag aus und zählt das im Zustand unter `ausgelassen` (Grund `vix_alt`). Tage ganz ohne
+  VIX-Wert stehen im Code bis Ende 2027, das sind nur Weihnachten, Neujahr und Karfreitag. An den anderen US-Feiertagen
+  schreibt Cboe seit Mai 2022 einen Schluss (26.11.2026 26,80), und der Test rechnet damit. Bis zum 23.12.2026 standen
+  auch diese Tage in der Liste. Der Bot hätte dort einen einen Tag alten Wert für frisch gehalten, ein Trade war nie
+  betroffen. Der ATR des Stops ist der einfache Durchschnitt, nicht der nach Wilder.
 - Die Rechnung des Tests (`suche/grosse_runde.richtung_reihe`, `_tagestrades`) läuft auf Stundenkerzen des Brokers.
   `tests/test_vix_sprung_bot.py` und `python -m suche.vix_sprung_gegenprobe <Datenordner>` prüfen, dass Bot und Test
   dieselben Einstiege, Stops und Ausstiege sehen.

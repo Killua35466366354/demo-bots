@@ -27,7 +27,7 @@ Live-Ausführung:
 - Das Modell lernt im Test zu jedem Kalenderjahr neu, nur mit den Jahren davor. Live fehlen dem Bot die Kurse von
   HistData, darum nimmt er für jedes Jahr genau die Zahlen, die der Test in diesem Jahr benutzt
   (suche/modell_indizes_gewichte_2027.json, gebaut von suche/modell_indizes_2027.py, Prüfsumme in der Regeldatei). Für
-  2027 lernte es aus 2015 bis 30.10.2026 (Kirons Wahl vom 22.12.2026 "Ja, mit Kursen bis Oktober"). Für 2028 gibt es noch
+  2027 lernte es aus 2015 bis 29.10.2026 (Kirons Wahl vom 22.12.2026 "Ja, mit Kursen bis Oktober"). Für 2028 gibt es noch
   keine Gewichte, dann öffnet der Bot nichts, bis eine neue Datei per PR kommt.
 - Merkmale, Stop und Ausstiegszeit rechnet die Funktion des Tests (suche/grosse_runde.merkmale und _tagestrades) auf
   Stundenkerzen von Capital.com (420 Tage), jede als zwölf gleiche 5-Minuten-Zeilen, dahinter eine Zeile zur Minute

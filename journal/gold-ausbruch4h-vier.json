@@ -3,10 +3,10 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-23T10:02:00",
+ "stand": "2026-12-23T14:02:02",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
- "status": "kein Stück offen. Letzte Kerze (bis 2026-12-23 10:00 UTC): kein Ausbruch",
+ "status": "kein Stück offen. Letzte Kerze (bis 2026-12-23 14:00 UTC): kein Ausbruch",
  "regel": "Die Regel des Gold 4-Std.-Ausbruchs viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein Stück mit 1,25 € Risiko, zusammen höchstens 5 €. Stop hinter dem Tief der letzten 10 Kerzen, Ausstieg nach 4 fertigen 4-Std.-Kerzen. Eine Runde aus bis zu vier Stücken zählt als ein Trade.",
  "backtest": "Test bestanden (suche/ergebnis_angehensweisen.md): 2024 bis Oktober 2026 631 Stücke, Gewinnfaktor 2,15, 2026 allein 2,49. In Euro aber nicht mehr als das Original (211 € statt 232 € bei 10 € Risiko), größter Rückgang 12 statt 16 €. Vor 2024 verlor die Regel.",
  "vorab": "suche/VORAB_gold_ausbruch4h_vier.yaml",
@@ -37,63 +37,63 @@
  },
  "letzte_trades": [],
  "blick": {
-  "kurs": 3604.53,
+  "kurs": 3576.34,
   "fehler": [],
   "startzeiten": {
    "0": {
-    "naechste_4h_kerze_endet_utc": "2026-12-23 11:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-23 15:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-23 07:00:00",
+     "grenze": "2026-12-23 11:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 3594.56,
-     "hoch_davor": 3715.78,
+     "schluss": 3606.65,
+     "hoch_davor": 3712.19,
      "tief_davor": 3567.6,
      "trend": null,
      "dist": null
     }
    },
    "60": {
-    "naechste_4h_kerze_endet_utc": "2026-12-23 12:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-23 16:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-23 08:00:00",
+     "grenze": "2026-12-23 12:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 3609.97,
-     "hoch_davor": 3712.19,
+     "schluss": 3602.95,
+     "hoch_davor": 3690.02,
      "tief_davor": 3567.6,
      "trend": null,
      "dist": null
     }
    },
    "120": {
-    "naechste_4h_kerze_endet_utc": "2026-12-23 13:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-23 17:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-23 09:00:00",
+     "grenze": "2026-12-23 13:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 3608.18,
-     "hoch_davor": 3712.19,
+     "schluss": 3600.27,
+     "hoch_davor": 3690.02,
      "tief_davor": 3567.6,
      "trend": null,
      "dist": null
     }
    },
    "180": {
-    "naechste_4h_kerze_endet_utc": "2026-12-23 14:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-23 18:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-23 10:00:00",
+     "grenze": "2026-12-23 14:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 3602.79,
-     "hoch_davor": 3712.19,
+     "schluss": 3577.82,
+     "hoch_davor": 3710.01,
      "tief_davor": 3567.6,
      "trend": null,
      "dist": null
     },
     "signal": {
      "versatz": 180,
-     "grenze": "2026-12-23 10:00:00",
+     "grenze": "2026-12-23 14:00:00",
      "richtung": 0,
      "trend": null,
      "dist": null,
@@ -103,8 +103,8 @@
      "ergebnis": "kein Ausbruch",
      "kerzen_4h": 1696,
      "tageskerzen": 283,
-     "schluss": 3602.79,
-     "hoch_davor": 3712.19,
+     "schluss": 3577.82,
+     "hoch_davor": 3710.01,
      "tief_davor": 3567.6,
      "stunden": 4
     }

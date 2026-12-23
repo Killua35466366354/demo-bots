@@ -1,5 +1,10 @@
 # Sicherheitsgurt, Ergebnis vom 19.12.2026
 
+**Nachtrag vom 23.12.2026.** Diese Rechnung steht auf einer Trade-Liste, in der die Gold-Trades zum Teil falsch waren und die Scalper-Kopien
+pünktlich kauften. Mit der richtigen Liste wird aus 2.309 € (Januar bis Oktober 2026) rund 1.200 € und aus 11.112 € (ab November 2024) rund
+2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist nicht neu gerechnet und bleibt
+durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
+
 Ein Gurt, der den Einsatz im Rückgang kleiner macht, hilft nicht verlässlich. Er war im ganzen Rückblick besser als ein
 fester kleinerer Einsatz mit gleich tiefem Rückgang, aber 2026 und in der zweiten Hälfte schlechter, und er schlägt den
 Zufall nicht. Beide Gurte sind durchgefallen. V1 mit wachsendem Einsatz bleibt bei 2 % vom Kontostand ohne Gurt.

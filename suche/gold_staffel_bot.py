@@ -57,9 +57,9 @@ REGEL = ("Gleiche Einstiege, Größe und Stop wie der Gold-Bot C/B auf dem Haupt
          "TP1 +2 R, TP2 +4 R, TP3 +6 R beim Broker. Wächter alle 5 Minuten: nach TP1 kommt der Stop auf TP1, nach TP2 "
          "auf TP2, so endet ein Trade, der +2 R erreicht hat, nie mehr im Minus. Abfänger wie Account 5: nach 4 Std. "
          "Stop 0,5 R hinter dem besten Kurs. Schließt der Gold-Bot, schließt er auch.")
-TEST = ("Rechnung 2023-25 nur als Auskunft: +32,1 R statt +109,7 R beim Gold-Bot (GF 1,25 statt 1,69), 2026 -7,8 R "
-        "statt +8,0 R, 2015-22 -99,6 R statt -199,5 R. Mit Abfänger 2023-25 +6,8 R (GF 1,07), 2026 -7,4 R. Geht auf "
-        "Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).")
+TEST = ("Rechnung nur als Auskunft, 11/2024 bis 10/2026 mit allen 152 Signalen: +1,9 R (GF 1,03) statt +39,6 R beim "
+        "Gold-Bot (GF 1,34), 2026 -10,0 R statt -1,0 R. Die ältere Rechnung ließ Trades mit großem Stop weg, die der Bot "
+        "heute macht (berichtigt am 23.12.2026). Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).")
 
 
 def vorab_ok() -> bool:

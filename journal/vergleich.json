@@ -731,33 +731,33 @@
    }
   ],
   "ist": {
-   "trades": 236,
-   "gewonnen": 108,
-   "treffer_pct": 45.8,
-   "summe_r": 30.94,
+   "trades": 238,
+   "gewonnen": 110,
+   "treffer_pct": 46.2,
+   "summe_r": 31.17,
    "pf_r": 1.24,
-   "eur": 246.33,
+   "eur": 250.91,
    "rueckgang_r": 34.74
   },
   "neuere_haelfte": {
-   "trades": 118,
-   "gewonnen": 62,
-   "treffer_pct": 52.5,
-   "summe_r": 16.54,
-   "pf_r": 1.27,
-   "eur": 86.85,
+   "trades": 119,
+   "gewonnen": 63,
+   "treffer_pct": 52.9,
+   "summe_r": 12.89,
+   "pf_r": 1.21,
+   "eur": 68.56,
    "rueckgang_r": 13.66
   },
   "monate": {
    "2026-11": {
     "trades": 110,
-    "summe_r": 16.05,
+    "summe_r": 15.34,
     "eur": 163.33
    },
    "2026-12": {
-    "trades": 126,
-    "summe_r": 14.88,
-    "eur": 83.0
+    "trades": 128,
+    "summe_r": 15.81,
+    "eur": 87.58
    }
   },
   "bestes": "gold",
@@ -772,7 +772,7 @@
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "236 von 100 Demo-Trades, 50 von 61 Tagen"
+   "text": "238 von 100 Demo-Trades, 50 von 61 Tagen"
   },
   "streng": {
    "fest": 18,
@@ -805,8 +805,8 @@
     "trades": 127,
     "gewonnen": 51,
     "treffer_pct": 40.2,
-    "summe_r": -0.02,
-    "pf_r": 1.0,
+    "summe_r": -0.72,
+    "pf_r": 0.99,
     "eur": 89.18,
     "rueckgang_r": 17.76
    },
@@ -968,7 +968,7 @@
    "nachtgebuehr_r": 0.01,
    "urteil": "Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades",
    "vorab": "suche/VORAB_gold_staffel.yaml",
-   "test": "Rechnung 2023-25 nur als Auskunft: +32,1 R statt +109,7 R beim Gold-Bot (GF 1,25 statt 1,69), 2026 -7,8 R statt +8,0 R, 2015-22 -99,6 R statt -199,5 R. Mit Abfänger 2023-25 +6,8 R (GF 1,07), 2026 -7,4 R. Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
+   "test": "Rechnung nur als Auskunft, 11/2024 bis 10/2026 mit allen 152 Signalen: +1,9 R (GF 1,03) statt +39,6 R beim Gold-Bot (GF 1,34), 2026 -10,0 R statt -1,0 R. Die ältere Rechnung ließ Trades mit großem Stop weg, die der Bot heute macht (berichtigt am 23.12.2026). Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
@@ -996,8 +996,8 @@
     "trades": 49,
     "gewonnen": 30,
     "treffer_pct": 61.2,
-    "summe_r": 11.48,
-    "pf_r": 1.67,
+    "summe_r": 10.79,
+    "pf_r": 1.63,
     "eur": 53.25,
     "rueckgang_r": 6.49
    },
@@ -1005,7 +1005,7 @@
    "nachtgebuehr_r": 0.51,
    "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt",
    "vorab": "suche/VORAB_gold_grossbox.yaml",
-   "test": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall 95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.",
+   "test": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
@@ -1042,7 +1042,7 @@
    "nachtgebuehr_r": null,
    "urteil": "läuft (9 von 40 Trades)",
    "vorab": "suche/VORAB_gold_zonen_bot.yaml",
-   "test": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
+   "test": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 183 Trades (1,23 je Woche), GF 1,26, +34,2 R, Zufall nur 47,0 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 37,3 R, Shorts im Minus (GF 0,85). Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,51). Der letzte Trade war am Datenende noch offen (+6,3 R) und endete bei -0,05 R, damit sind es GF 1,21 und +27,8 R. Läuft auf Kirons Wunsch als Vorwärtstest.",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
@@ -1511,12 +1511,12 @@
    "seit": "2026-11-10",
    "start": "2026-11-10",
    "ist": {
-    "trades": 109,
-    "gewonnen": 57,
-    "treffer_pct": 52.3,
-    "summe_r": 30.97,
-    "pf_r": 1.44,
-    "eur": 157.15,
+    "trades": 111,
+    "gewonnen": 59,
+    "treffer_pct": 53.2,
+    "summe_r": 31.89,
+    "pf_r": 1.46,
+    "eur": 161.73,
     "rueckgang_r": 21.3
    },
    "einheit": "R",
@@ -1528,21 +1528,21 @@
    "hand": {
     "trades": 15,
     "summe": 27.41,
-    "regel_trades": 94,
-    "regel_summe": 3.55
+    "regel_trades": 96,
+    "regel_summe": 4.48
    },
    "neuere_haelfte": {
-    "trades": 55,
-    "gewonnen": 30,
-    "treffer_pct": 54.5,
-    "summe_r": 13.36,
-    "pf_r": 1.43,
-    "eur": 68.8,
+    "trades": 56,
+    "gewonnen": 31,
+    "treffer_pct": 55.4,
+    "summe_r": 10.67,
+    "pf_r": 1.34,
+    "eur": 55.57,
     "rueckgang_r": 14.25
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "109 von 100 Demo-Trades, 43 von 61 Tagen"
+    "text": "111 von 100 Demo-Trades, 43 von 61 Tagen"
    }
   }
  ],

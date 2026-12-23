@@ -28,3 +28,15 @@ standby:
     seit: "2026-12-03"
     grund: "Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby"
     zahlen: "5 Demo-Trades, Gewinnfaktor 0,02, -2,76 R, -13,62 Euro (Test nicht bestanden)"
+# Kirons Wort vom 23.12.2026 22:38 UTC, Karte "Soll die Probe auf dem Demokonto am 4. Januar starten?", Antwort "Ja, ab 4. Januar".
+# Das Programm für das eine Bot-Konto (Repo portfolio-manager) braucht für seine Probe ein Demokonto, auf dem sonst niemand
+# handelt. Darum ruhen die beiden Kopierer auf "Vortag USDJPY", bis die Probe vorbei ist, und kommen dann per PR zurück.
+# V1 mit wachsendem Einsatz kopiert auf Account 3 dieselben Trades weiter (seit 30.11.2026 waren es 27 der 28 Kopien).
+  buendel9:
+    seit: "2026-12-24"
+    grund: "Kirons Wort vom 23.12.2026 22:38 UTC: ruht, solange das Bot-Konto auf diesem Demokonto geprobt wird"
+    zahlen: "18 Kopien, Gewinnfaktor 0,69, -2,85 R, -19,76 Euro (nicht der Grund der Pause)"
+  gold-buendel:
+    seit: "2026-12-24"
+    grund: "Kirons Wort vom 23.12.2026 22:38 UTC: ruht, solange das Bot-Konto auf diesem Demokonto geprobt wird"
+    zahlen: "14 Kopien, Gewinnfaktor 0,79, -1,79 R, -11,80 Euro (nicht der Grund der Pause)"

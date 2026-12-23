@@ -126,6 +126,7 @@ def umgebung(monkeypatch):
     monkeypatch.setattr(bb, "KONTO", BUENDEL)
     monkeypatch.setattr(bb, "vorab_ok", lambda *a, **k: True)
     monkeypatch.setattr(bb, "_konto_aus_code", lambda modul: QUELLE)
+    monkeypatch.setattr(bb.standby_liste, "grund", lambda bot_id: None)      # die echte Liste ändert sich mit Kirons Wort
 
 
 def journal(tmp_path, scalp=None, gold_cb=None, us500=None, welt=None, vergleich=None):
@@ -321,6 +322,38 @@ def test_falsch_gebuchte_offene_kopien_werden_wieder_gefuehrt(tmp_path):
     assert not [e for e in log2 if e["event"] == "Kopie wieder geführt"] and fertig2 == []
     assert st2["trades"] == 3 and st2["summe_eur"] == st["summe_eur"]
     assert bb.stornieren(st2, tmp_path / "buendel9") == 0
+
+
+def test_im_standby_keine_neue_kopie_und_die_alte_laeuft_zu_ende(tmp_path, monkeypatch):
+    b = Broker(hedging=False)
+    b.quelle("S1")
+    j = journal(tmp_path, scalp={"dealId": "S1"})
+    st, _, _ = lauf(b, j)
+    assert set(st["kopien"]) == {"S1"}
+
+    b.hedging, n = False, len(b.calls)
+    grund = "Standby seit 2027-01-02 (Kirons Wort vom 28.12.2026: Probe)"
+    monkeypatch.setattr(bb.standby_liste, "grund", lambda bot_id: grund if bot_id == "buendel9" else None)
+    b.quelle("G1", epic="GOLD", level=4000.0, stop=3980.0, ziel=4100.0)
+    journal(tmp_path, gold_cb={"dealId": "G1"})
+    st2, log2, _ = lauf(b, j, st, now=JETZT + timedelta(minutes=5))
+    assert set(st2["kopien"]) == {"S1"} and st2["gesehen"]["G1"]["grund"] == grund
+    assert not [c for c in b.calls[n:] if c[0] != "konto"], "weder Order noch Hedging-Schalter"
+    assert [e["event"] for e in log2 if "Standby" in e["event"]] == ["Standby"]
+    assert bb.status(st2) == grund + ". 1 Kopie noch offen"
+
+    b.pos[QUELLE].pop("S1")                                              # Quelle zu: die alte Kopie schließt er wie immer
+    journal(tmp_path, scalp=None)
+    (j / "scalp-de40/state.json").write_text("{}", encoding="utf-8")
+    st3, log3, fertig = lauf(b, j, st2, now=JETZT + timedelta(minutes=20))
+    assert not st3["kopien"] and [t["grund"] for t in fertig] == ["Quelle zu"]
+    assert not [e for e in log3 if "Standby" in e["event"]], "nur der Wechsel steht im Log"
+
+    monkeypatch.setattr(bb.standby_liste, "grund", lambda bot_id: None)     # zurück: G1 aus der Pause holt er nicht nach
+    m = len(b.posts())
+    st4, log4, _ = lauf(b, j, st3, now=JETZT + timedelta(minutes=25))
+    assert not st4["kopien"] and len(b.posts()) == m and st4["standby"] is None
+    assert [e["event"] for e in log4 if "Standby" in e["event"]] == ["Standby beendet"]
 
 
 def test_ein_alter_trade_wird_nicht_kopiert(tmp_path):

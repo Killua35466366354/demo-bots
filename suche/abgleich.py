@@ -15,6 +15,9 @@ nie ausgeführt wurde (27.11.2026).
    - `unbekannt`: Niemand kennt sie, vielleicht hat Kiron sie selbst eröffnet.
    Die letzten beiden können von Kirons eigener Hand kommen, darum melden sie sich nur einen Tag lang.
    Wartende Orders sind keine Positionen und zählen nicht.
+   Auf dem Demokonto, auf dem das Bot-Konto aus dem privaten Repo geprobt wird, liegen Positionen, die hier kein Bot kennt.
+   Solange die Kopierer dort im Standby stehen (`RUHEN_ZUR_PROBE`), melden sich `unbekannt` von diesem Konto nicht. Sie stehen
+   weiter in state.json, und alles andere meldet sich auch dort.
 2. Geld, einmal am Tag. Um wie viel Euro hat sich der Kontostand ohne die offenen Gewinne bewegt, und um wie viel die
    Summe der gebuchten Trades? Der Rest sind Nachtgebühren, Umrechnung oder ein Fehler. Das wird erst einmal nur
    mitgeschrieben (geld.jsonl). Eine Grenze für einen Alarm kommt mit einem eigenen PR, wenn man die Reste kennt.
@@ -40,12 +43,14 @@ from pathlib import Path
 
 import pandas as pd
 
+from suche import standby
 from suche.schluss_pruefen import ALTE, _zahl, _zeilen, _zeit, datei
 
 GOLD_CB = "gold-cb"                    # Dateien ohne eigenen Ordner: gold-state.json, gold-trades.jsonl
 TAKT = pd.Timedelta(minutes=55)        # die Läufe kommen alle 15 Minuten, jeder vierte vergleicht
 PROBE = pd.Timedelta(days=7)           # so lange nach der ersten Lesung schreibt es nur mit, ohne Alarm
 VON_HAND = ("unbekannt", "anders")     # kann Kiron selbst gewesen sein
+RUHEN_ZUR_PROBE = frozenset({"buendel9", "gold-buendel"})      # machen ihr Konto frei für die Probe des Bot-Kontos
 VON_HAND_BIS = pd.Timedelta(hours=24)  # so lange meldet sich so ein Befund, danach steht er nur noch im Stand
 BESTAETIGT = 2                         # so viele Lesungen nacheinander
 BLIND = pd.Timedelta(hours=3)          # so lange darf ein Konto unlesbar sein, solange fällt dort und bei "fehlt" nichts auf
@@ -197,10 +202,19 @@ def befunde_neu(alt: list[dict], jetzt_da: list[dict], stand: pd.Timestamp, unle
     return out + [a for a in vorher.values() if a["konto"] in unlesbar or (a["konto"] is None and not vollstaendig)]
 
 
-def alarmtexte(befunde: list[dict], stand: pd.Timestamp) -> list[str]:
+def probe_konten(bots: dict[str, list[str]]) -> set[str]:
+    """Das Konto der Kopierer, solange beide im Standby stehen. Ist die Liste nicht lesbar, gibt es keine Ausnahme."""
+    try:
+        ruht = set(standby.liste())
+    except Exception:                       # noqa: BLE001 - lieber ein Alarm zu viel
+        return set()
+    return {name for name, b in bots.items() if RUHEN_ZUR_PROBE <= set(b) & ruht}
+
+
+def alarmtexte(befunde: list[dict], stand: pd.Timestamp, probe: set[str] = frozenset()) -> list[str]:
     return [f"{b.get('markt') or 'Eine Position'} {TEXT[b['art']].format(bot=b['bot'], konto=b['konto'])} "
             f"(seit {_zeit(b['seit']):%d.%m. %H:%M} UTC)"
-            for b in befunde if b.get("bestaetigt")
+            for b in befunde if b.get("bestaetigt") and not (b["art"] == "unbekannt" and b["konto"] in probe)
             and (b["art"] not in VON_HAND or stand - _zeit(b["bestaetigt"]) < VON_HAND_BIS)]
 
 
@@ -299,7 +313,7 @@ def lesung(client, konten: dict[str, str], journal: Path, jetzt, schlafen=time.s
     start = alt.get("start") or stand.isoformat()
     vorher = alt.get("nicht_lesbar") or {}
     blind = {name: vorher.get(name) or stand.isoformat() for name in sorted(unlesbar)}
-    texte = alarmtexte(befunde, stand) + [
+    texte = alarmtexte(befunde, stand, probe_konten(bots)) + [
         f"{name} ist seit {_zeit(seit):%d.%m. %H:%M} UTC nicht lesbar, so lange fällt eine fehlende Position nicht auf"
         for name, seit in blind.items() if stand - _zeit(seit) >= BLIND]
     neu = {"format": 1, "start": start, "stand": stand.isoformat(), "konten": len(bots), "nicht_lesbar": blind,

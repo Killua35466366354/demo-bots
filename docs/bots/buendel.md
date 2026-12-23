@@ -62,3 +62,8 @@
   Einsatz von `v1-wachsend`, der Unterschied ist je Trade kleiner als ein Stop. Schließt ein Kopierer selbst und fehlt der
   Beleg, bucht er im nächsten Lauf weiter seinen eigenen Grund ("Quelle zu") und nicht USER, sonst zählte der Aufstieg
   den Trade als Ausstieg von Hand.
+- Seit dem 24.12.2026 stehen `buendel9` und `gold-buendel` im Standby (`suche/standby.yaml`, Kirons Karte vom 23.12.2026, "Ja, ab 4.
+  Januar"). Ihr Konto ist für die Probe des Bot-Kontos aus dem privaten Repo frei, sobald ihre letzten Kopien zu Ende sind. Im Standby
+  kopieren sie nichts Neues, führen offene Kopien zu Ende und rühren auch den Hedging-Modus des Kontos nicht an. Trades aus dieser Zeit
+  holen sie danach nicht nach. `v1-wachsend` kopiert dieselben Trades auf Account 3 weiter. Der stündliche Abgleich meldet fremde
+  Positionen auf diesem Konto so lange nicht (`RUHEN_ZUR_PROBE` in `suche/abgleich.py`).

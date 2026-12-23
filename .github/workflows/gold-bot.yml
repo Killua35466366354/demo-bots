@@ -99,6 +99,17 @@ jobs:
           CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
         run: python -m gold.tiktok_schatten
 
+      # Bot-Konto im privaten Repo portfolio-manager (seit der Probe): Hat sich an einer offenen Position eines dort freigegebenen Bots
+      # etwas geändert, soll das Programm dort gleich laufen und kopieren. Ohne die Variable ECHTKONTO_BOTS passiert nichts.
+      # suche/anstoss.py liest nur das Journal.
+      - name: Bot-Konto, hat sich etwas geändert
+        id: anstoss
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          BOTS: ${{ vars.ECHTKONTO_BOTS }}
+        run: python -m suche.anstoss --bots "$BOTS" >> "$GITHUB_OUTPUT"
+
       - name: Journal sichern
         run: |
           git config user.name "gold-bot"
@@ -110,6 +121,24 @@ jobs:
             git commit -m "Gold-Bot: $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push
           fi
+
+      # Erst nach dem Sichern, denn das Programm liest den Stand auf main. Ohne das Secret ECHTKONTO_ANSTOSS passiert nichts. Damit
+      # ließe sich jeder Workflow im Repo portfolio-manager starten, auch der Wächter für das Depot. Darum steht es nur in diesem
+      # Schritt. Kommt der Anstoß dort nicht an, zum Beispiel weil der Schlüssel abgelaufen ist, meldet das healthchecks.io.
+      - name: Bot-Konto anstoßen
+        if: ${{ !cancelled() && steps.anstoss.outputs.weiter == 'ja' }}
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.ECHTKONTO_ANSTOSS }}
+          HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "Kein ECHTKONTO_ANSTOSS: kein Anstoß"; exit 0; fi
+          curl -fsS -m 10 --retry 3 -o /dev/null -X POST -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" -d '{"ref":"main","inputs":{"befehl":"lauf"}}' \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY_OWNER}/portfolio-manager/actions/workflows/echtkonto.yml/dispatches" && exit 0
+          echo "Der Anstoß kam nicht an"
+          if [ -n "$HC_PING_KEY" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "https://hc-ping.com/${HC_PING_KEY}/echtkonto/fail"; fi
+          exit 1
 
       # Alarm von außen (healthchecks.io): Bleibt diese Meldung aus, bekommt Kiron eine E-Mail. Zeitplan und Wartezeit
       # richtet takt.yml im privaten Repo ein (ops/lebenszeichen.py). Ohne das Secret HC_PING_KEY passiert nichts.

@@ -1,12 +1,13 @@
 """Standby für Demo-Bots (Kirons Wort vom 03.12.2026, suche/VORAB_standby.yaml, Liste suche/standby.yaml).
 
-Was die Bots im Standby tun, prüfen tests/test_r6_bots.py und tests/test_krypto4h_bot.py. Hier: die Liste selbst, das
+Was die Bots im Standby tun, prüfen tests/test_r6_bots.py, tests/test_krypto4h_bot.py und tests/test_buendel_bot.py. Hier: die Liste selbst, das
 Siegel der Regel und der Helfer suche/standby.py."""
 from __future__ import annotations
 
 import pandas as pd
 import yaml
 
+from suche import buendel_bot as bb
 from suche import demo_pruefung as dp
 from suche import krypto4h_bot as kb
 from suche import r6_bots as rb
@@ -37,7 +38,7 @@ def test_jeder_eintrag_hat_kirons_wort_ein_datum_und_zahlen():
 
 def test_nur_bots_deren_code_den_standby_kennt():
     """Ein Eintrag für einen Bot, dessen Code den Standby nicht liest, hätte keine Wirkung."""
-    kennt = {b.bot_id for b in rb.BOTS} | {kb.BOT_ID}
+    kennt = {b.bot_id for b in rb.BOTS} | {kb.BOT_ID, bb.BOT_ID, bb.GOLD_ID, bb.V1_ID}
     assert set(standby.liste()) <= kennt, f"ohne Wirkung: {sorted(set(standby.liste()) - kennt)}"
 
 

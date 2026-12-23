@@ -56,7 +56,9 @@ from pathlib import Path
 import pandas as pd
 
 from gold.bot.konten import HAUPT_ENDUNG  # Hauptkonto des Gold-Bots, hier nie handeln
+from gold.bot.konten import kurz as _kurz
 from suche import schluss as belegt_pruefung
+from suche.mitnutzer import volle_nummer, volle_nummern
 
 ROOT = Path(__file__).resolve().parents[1]
 J = ROOT / "journal"
@@ -244,8 +246,11 @@ def quell_deals(regel: dict, jdir: Path = J, konten_daten: dict | None = None) -
     """Offene Trades der Mitglieder: [{bot, konto, dealId}], die Mitglieder, deren Datei lesbar war, und Fehler.
 
     Das Konto kommt aus dem Code des Mitglieds (Konstante KONTO), aus seiner Datei (konto_id) oder ist das Hauptkonto
-    (gold-cb). Ein Mitglied ohne lesbare Datei oder ohne Konto zählt als nicht gelesen: dann schließt der Bot keine
-    Kopie dieses Mitglieds, weil er nicht weiß, ob die Quelle noch offen ist."""
+    (gold-cb). In der Datei steht nur die Endung (…1234). Die volle Nummer dazu kommt aus allen Nummern in konten.json,
+    nicht aus der Zuordnung des Mitglieds: Löst die Prüfung es ab, solange sein Trade läuft, gehört die Zuordnung schon
+    einem anderen, seine Datei nennt aber noch das richtige Konto. Ein Mitglied ohne lesbare Datei oder ohne eindeutiges
+    Konto zählt als nicht gelesen: dann schließt der Bot keine Kopie dieses Mitglieds, weil er nicht weiß, ob die Quelle
+    noch offen ist."""
     if konten_daten is None:
         from gold.bot import konten
         konten_daten = konten.load()
@@ -258,7 +263,7 @@ def quell_deals(regel: dict, jdir: Path = J, konten_daten: dict | None = None) -
             if art == "haupt":
                 konto = str((konten_daten or {}).get("haupt") or "")
             elif art == "konto_id":
-                konto = str(daten.get("konto_id") or "")
+                konto = volle_nummer(daten.get("konto_id"), volle_nummern(konten_daten))
             else:
                 konto = _konto_aus_code(art)
         except Exception as err:            # noqa: BLE001 - ein Mitglied hält die anderen nie auf
@@ -343,6 +348,7 @@ class Lauf:
         self.konto = konto_fuer(self.konto_name)
         self.sperr = tuple(regel.get("sperr_maerkte") or SPERR_MAERKTE)
         self.nachbarn = tuple(regel.get("buendel_auf_konto") or BUENDEL)
+        self.kontenliste: set[str] = set()  # alle Konten, die der Broker nennt, für die Endung unter quelle_konto
         self.fremde: dict[str, dict] = {}   # offene Kopien der anderen Bündel auf diesem Konto (fremde_kopien)
         self.erster_lauf = not (state or {}).get("start")
         self.log: list[dict] = []
@@ -543,7 +549,7 @@ class Lauf:
             if k["quelle"] in gelesen and qd not in offen_quelle:
                 self.schliesse(k, "Quelle zu")
                 continue
-            if k.get("quelle_konto") in konten_ok and qd not in quell_pos:
+            if volle_nummer(k.get("quelle_konto"), self.kontenliste | konten_ok) in konten_ok and qd not in quell_pos:
                 self.schliesse(k, "Quelle beim Broker zu")
                 continue
             p = (quell_pos.get(qd) or {}).get("position") or {}
@@ -605,7 +611,7 @@ class Lauf:
                 "size": t["size"], "stop": stop, "ziel": ziel,
                 "margin_eur": round(margin_eur(float(t["size"]), float(t["entry"]), q), 2),
                 "risiko_eur": t.get("risiko_eur"), "dealId": did, "entry": t["entry"], "stop_start": t["stop_start"],
-                "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": konto_von.get(qd), "lot": q.lot,
+                "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(konto_von.get(qd)), "lot": q.lot,
                 "eur_rate": q.eur_rate, "opened_utc": t["opened_utc"], "wieder_seit": self.stamp}
             self.st["gesehen"].pop(qd, None)
             vergeben.add(did)
@@ -720,7 +726,7 @@ class Lauf:
             entry = _num((conf or {}).get("level")) or kurs
             self.st["versuche"].pop(qd, None)
             self.st["kopien"][qd] = {**info, "dealId": deal, "entry": entry, "stop_start": body["stopLevel"],
-                                     "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": d["konto"],
+                                     "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(d["konto"]),
                                      "lot": q.lot, "eur_rate": q.eur_rate, "opened_utc": self.stamp,
                                      "quelle_opened_utc": eroeffnet.strftime(FMT)}
             if available is not None:
@@ -746,6 +752,9 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         lauf.ev("kein Konto", konto=str(regel.get("konto_name")))
         lauf.st["stand"] = lauf.stamp
         return lauf.st, lauf.log, []
+    for k in (lauf.st.get("kopien") or {}).values():    # bis 23.12.2026 stand hier die volle Nummer, das Repo ist öffentlich
+        if k.get("quelle_konto"):
+            k["quelle_konto"] = _kurz(k["quelle_konto"])
     lauf.fremde = fremde_kopien(lauf.bot_id, jdir, lauf.nachbarn)
     lauf.neue_regel(Path(vorab).name)
     lauf.st.setdefault("versuche", {})
@@ -757,6 +766,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         lauf.st["stand"] = lauf.stamp
         return lauf.st, lauf.log, []
     konten = client.accounts()
+    lauf.kontenliste = {str(a["accountId"]) for a in konten if a.get("accountId")}
     acc = next((a for a in konten if str(a.get("accountId")) == konto), None)
     if acc is None or _norm(acc.get("accountName") or konto_name) != _norm(konto_name):
         lauf.ev("kein Konto", konto=konto_name)

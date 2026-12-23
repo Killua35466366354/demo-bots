@@ -51,15 +51,28 @@ def konto_nach_name(name: str, konten_daten: dict | None = None) -> str:
         return ""
     if not kurz[0].startswith("…"):                # ältere Form: die volle ID steht schon unter "konten"
         return kurz[0] if kurz[0].isdigit() and len(kurz[0]) > 4 else ""
-    endung = kurz[0][1:]
+    return volle_nummer(kurz[0], volle_nummern(k))
+
+
+def volle_nummern(konten_daten: dict | None) -> set[str]:
+    """Alle vollen Konto-IDs, die journal/konten.json nennt: "zuordnung", "frei" und "haupt"."""
+    k = konten_daten or {}
+    voll = {str(v) for v in (k.get("zuordnung") or {}).values() if v} | {str(x) for x in k.get("frei") or [] if x}
+    return voll | ({str(k["haupt"])} if k.get("haupt") else set())
+
+
+def volle_nummer(kennung: str | None, nummern) -> str:
+    """Die volle Konto-ID zu einer Kennung aus einem Journal. Dort steht nur noch die Endung (…1234), denn das Repo ist
+    öffentlich. Leer, wenn die Endung fehlt, zu kurz ist oder nicht genau eine der vollen `nummern` meint. Dateien von
+    vor dem 23.12.2026 nennen noch die ganze ID, sie kommt unverändert zurück."""
+    kennung = str(kennung or "")
+    if not kennung.startswith("…"):
+        return kennung
+    endung = kennung[1:]
     if len(endung) < 4 or not endung.isdigit():
         return ""
-    voll = {str(v) for v in (k.get("zuordnung") or {}).values() if v}
-    voll |= {str(x) for x in k.get("frei") or [] if x}
-    if k.get("haupt"):
-        voll.add(str(k["haupt"]))
-    treffer = sorted(v for v in voll if v.endswith(endung) and len(v) > len(endung) and v.isdigit())
-    return treffer[0] if len(treffer) == 1 else ""
+    treffer = {str(n) for n in nummern if n and str(n).isdigit() and len(str(n)) > len(endung) and str(n).endswith(endung)}
+    return treffer.pop() if len(treffer) == 1 else ""
 
 
 def bots() -> list[dict]:

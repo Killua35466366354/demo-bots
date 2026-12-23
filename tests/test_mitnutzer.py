@@ -254,3 +254,14 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)
     assert not {b["bot"] for b in mn.bots()} & set(kont.get("zuordnung") or {})
+
+
+def test_volle_nummer_nur_bei_genau_einem_treffer():
+    k = {"zuordnung": {"a": "900000000001", "b": None}, "frei": ["900000000002"], "haupt": "900000000003"}
+    alle = mn.volle_nummern(k)
+    assert alle == {"900000000001", "900000000002", "900000000003"} and mn.volle_nummern(None) == set()
+    assert mn.volle_nummer("…0002", alle) == "900000000002"
+    assert mn.volle_nummer("900000000009", alle) == "900000000009"      # alte Dateien nennen die ganze Nummer
+    for leer in (None, "", "…", "…2", "…9999", "…abcd"):
+        assert mn.volle_nummer(leer, alle) == "", leer
+    assert mn.volle_nummer("…0002", alle | {"700000000002"}) == ""

@@ -114,6 +114,11 @@ dem Namen sucht, nimmt `suche.mitnutzer.konto_nach_name`. Sie findet die volle N
 `haupt`. Mit der gekürzten Nummer fanden `welt-ausbruch4h` und `krypto-bollinger` ihr Konto beim Broker nicht und
 handelten bis zum 20.11.2026 nie (Lauf meldet "kein Konto"). `tests/test_mitnutzer.py` prüft das jetzt.
 
+Auch jede andere Datei unter `journal/` nennt ein Konto nur mit seinen letzten vier Stellen, zum Beispiel `konto_id` und
+`quelle_konto` in den `state.json`. Wer daraus wieder die volle Nummer braucht, nimmt `suche.mitnutzer.volle_nummer`, nie
+die gekürzte. Trifft eine Endung kein oder mehr als ein Konto, gilt das Konto als unbekannt. `tests/test_kontonummern.py`
+wird rot, wenn eine volle Nummer in einem Journal, Test oder Text landet.
+
 Die Gruppen der Bots (Kern, Labor, Gold, Scalper und alle neueren) stehen in [docs/bots/README.md](docs/bots/README.md).
 Die Gold-Bots sind sechs Bots und ein Zwilling auf einem Markt, sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese
 auswerten.

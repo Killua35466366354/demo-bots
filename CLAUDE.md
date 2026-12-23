@@ -16,14 +16,17 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 5. **Bewertung:** `suche/VORAB_bewertung_2024_26.yaml`. 2024 bis 2026 zählt am meisten, ältere Jahre sind Auskunft.
    Bestanden heißt mindestens 100 Trades, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0, beide Hälften und 2026
    über 1,0 und der Zufallsvergleich geschlagen.
-6. **Urteil über laufende Bots:** 15 Trades (Frühwarnung und Ablösung), 40 Trades (Urteil), Gewinnfaktor mindestens
-   1,2 (`suche/VORAB_wechsel.yaml`). **Aufstieg zu echtem Geld** (`suche/VORAB_aufstieg_alle.yaml`, Kirons Wahl vom
-   18.11.2026 "2 Monate und 100 Trades", ersetzt dafür `suche/VORAB_aufstieg.yaml` mit 40 Trades und Kombi 60): jeder
-   Bot allein, die Kombi der Kern-Bots und eine feste Gruppe aller Bots brauchen 100 Demo-Trades, mindestens 61 Tage,
-   in den letzten 61 Tagen eine Summe über 0 und eine neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots
-   und ihre Kombi, 1,3 für alle anderen und die Gruppe (1,4, seit mit `pine-tp3` ein Mitglied herausfiel,
-   `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch die drei
-   Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`). Mess-Bots und Zwillinge nie. Den Schritt zu echtem
+6. **Urteil über laufende Bots** (`suche/VORAB_wechsel.yaml`, für die Bots in `journal/konten.json`): Ein Bot wird abgelöst
+   nach 15 Trades mit Gewinnfaktor unter 0,6 und nach 40 Trades unter 1,0. Liegt er nach 40 Trades zwischen 1,0 und 1,2,
+   geht er nur, wenn ein bestandener Ersatz bereitsteht. Ein Bot mit festem Konto hat sein Urteil in seiner eigenen
+   Regeldatei, meist 1,2 nach 40 Trades, und Kiron entscheidet. **Aufstieg zu echtem Geld**
+   (`suche/VORAB_aufstieg_alle.yaml`, Kirons Wahl vom 18.11.2026 "2 Monate und 100 Trades", ersetzt dafür
+   `suche/VORAB_aufstieg.yaml` mit 40 Trades und Kombi 60): jeder Bot allein, die Kombi der Kern-Bots und eine feste
+   Gruppe aller Bots brauchen 100 Demo-Trades, mindestens 61 Tage, in den letzten 61 Tagen eine Summe über 0 und eine
+   neuere Hälfte ohne Verlust. Gewinnfaktor 1,2 für die Kern-Bots und ihre Kombi, 1,3 für alle anderen und die Gruppe
+   (1,4, seit mit `pine-tp3` ein Mitglied herausfiel, `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch
+   die drei Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`, alle drei sind inzwischen beendet). Mess-Bots
+   und Zwillinge nie. Den Schritt zu echtem
    Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
@@ -74,7 +77,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, Vortag-, London- und Noise-Bots, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, Gold-Staffel, Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -130,7 +133,7 @@ auswerten.
   Ein Bot im Standby öffnet nichts Neues, löscht liegende Stop-Orders, führt eine offene Position nach seinen Regeln zu
   Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
   fragt, etwas Neues.
-- Den Standby kennen nur `suche/r6_bots.py` (Vortag, London, Noise) und `suche/krypto4h_bot.py`. Ein anderer Bot
+- Den Standby kennen nur `suche/r6_bots.py` (dort läuft noch London GBP/USD) und `suche/krypto4h_bot.py`. Ein anderer Bot
   braucht erst Code dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
   versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
@@ -172,7 +175,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
   mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
-  Rücksetzer, London, Vortag, beide Noise-Bots, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
+  Rücksetzer, London, der Noise-Bot Nasdaq, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
 - **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
   19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
   Der Schritt "Schlusskurse nachprüfen" (`suche/schluss_pruefen.py`) liest danach den echten Kurs in der
@@ -207,10 +210,12 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.
 - Eine Regel, die auf eine schnelle Bewegung wettet (weiter oder zurück) oder Kerzen bis 15 Minuten nutzt, wird vor dem
-  Start auf Demo auch mit einer bis fünf Minuten Verspätung gerechnet (Lehre 88). Dabei wandern Stop, Ziel und Größe mit dem
-  späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine einzelne
-  Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die Bots kaufen rund zwei Minuten nach
-  der Signalkerze, die des 5-Minuten-Laufs rund vier. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
+  Start auf Demo auch mit einer bis fünf Minuten Verspätung gerechnet (Lehre 88). Dabei wandern Stop, Ziel und Größe mit
+  dem späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine
+  einzelne Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die meisten Bots kaufen
+  rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
+  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der drei Kopierer kommt bis zu eine
+  Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
   neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

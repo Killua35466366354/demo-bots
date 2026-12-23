@@ -1,0 +1,14 @@
+# Welche Pakete die Bots brauchen. Installiert wird immer requirements.txt: Dort steht jedes Paket mit genau einer Version
+# und den Prüfsummen seiner Dateien. Passt eine Prüfsumme nicht, bricht pip ab. Vorher holte jeder Lauf die neueste
+# Fassung, also oft wenige Stunden alten fremden Code in Schritte mit den Zugangsdaten von Capital.com.
+# Neue Versionen kommen nur per PR. requirements.txt nie von Hand ändern, sondern so neu schreiben:
+#   uv pip compile requirements.in -o requirements.txt --upgrade --exclude-newer "14 days" --python-version 3.12 \
+#     --universal --generate-hashes --only-binary :all: --emit-build-options --no-header
+# "14 days" lässt Fassungen aus, die jünger als zwei Wochen sind. Eine gekaperte Fassung fällt meist in den ersten Tagen
+# auf. Nur bei einer Sicherheitslücke in der jetzigen Fassung geht es schneller.
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+PyYAML>=6.0
+pytest>=8.0
+tzdata>=2024.1      # Börsenzeiten der Jagd (zoneinfo), falls das System keine Zeitzonen mitbringt

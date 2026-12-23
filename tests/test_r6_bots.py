@@ -898,6 +898,55 @@ def test_vortag_lauf_holt_verpassten_ausbruch_per_marktorder_nach(monkeypatch):
     assert st2["bots"]["r6-vortag-usdjpy"]["tag_erledigt"] == "2026-11-04"
 
 
+class LeereListe(FakeBroker):
+    """Direkt nach einer Marktorder ist die Positionsliste des Kontos noch leer. Die Bestätigung nennt oben die Order,
+    unten die Position, wie Capital.com."""
+
+    def __init__(self):
+        super().__init__()
+        self.leer = set()
+
+    def positions(self):
+        if self.account_id in self.leer:
+            self.leer.discard(self.account_id)
+            return []
+        return super().positions()
+
+    def _request(self, method, path, **kw):
+        antwort = super()._request(method, path, **kw)
+        if method == "POST" and path == "/positions":
+            self.leer.add(self.account_id)
+        return antwort
+
+    def confirm(self, ref):
+        return {"dealStatus": "ACCEPTED", "dealId": f"W{ref[1:]}", "affectedDeals": [{"dealId": f"P{ref[1:]}"}]}
+
+
+def test_leere_liste_nach_der_marktorder_merkt_sich_die_position(monkeypatch):
+    """Vorher merkte sich der Bot die Nummer der Order und hielt die Position im nächsten Lauf für geschlossen."""
+    ohne_zwilling(monkeypatch)
+    vortag_usdjpy_aktiv(monkeypatch)
+    fb = LeereListe()
+    fb.kurs["USDJPY"] = (150.52, 150.53)
+    jetzt = utc("2026-11-04", "06:31", NY)
+    monkeypatch.setattr(rb, "kerzen", lambda c, e, r, n, t: (nachhol_bars(t - pd.Timedelta(minutes=1)), pd.Series(dtype=float)))
+
+    def entscheidung(lauf, bot, st, state, op):
+        if bot.strategie == "london_stunde_long" or op:
+            return {"action": "none", "tag": "2026-11-04", "why": ["test"]}
+        return {"action": "open", "side": -1, "tag": "2026-11-04", "signal_bar": "2026-11-04 11:15:00",
+                "tageswerte": {"atr14": 1.2}, "why": ["test"]}
+    monkeypatch.setattr(rb, "entscheidung_markt", entscheidung)
+    kont = {"haupt": HAUPT, "zuordnung": {"anderer": ANDERER}}
+    st, neu, _, _ = rb.run(fb, {}, kont, jetzt)
+    offen = {b: st["bots"][b]["open"]["dealId"] for b in ("r6-vortag-usdjpy", "r6-noise-usdjpy")}
+    assert offen == {"r6-vortag-usdjpy": fb.pos[VT][0]["position"]["dealId"],
+                     "r6-noise-usdjpy": fb.pos[NB][0]["position"]["dealId"]} and not neu
+    st, neu, _, _ = rb.run(fb, st, kont, jetzt + pd.Timedelta(minutes=15))
+    assert not neu and {b: st["bots"][b]["open"]["dealId"] for b in offen} == offen
+    assert len([r for r in fb.requests if r[1] == "POST" and r[2] == "/positions"]) == 2
+
+
 def test_vortag_stop_rueckt_auf_den_mindestabstand_des_brokers(monkeypatch):
     """Ist 0,5 x ATR enger als der Mindestabstand des Brokers, liegt der Stop bei 1,05 x Mindestabstand von der Order."""
     ohne_zwilling(monkeypatch)

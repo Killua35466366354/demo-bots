@@ -1,11 +1,10 @@
-"""Nur prüfen, ob Capital.com den Login annimmt: anmelden und sofort wieder abmelden. Keine Kurse, keine
+"""Nur prüfen, ob Capital.com den Login am Demokonto annimmt: anmelden und sofort wieder abmelden. Keine Kurse, keine
 Position, keine Order.
 
     python -m gold.bot.login_check demo
-    python -m gold.bot.login_check live   # nur nach Kirons Ja
 
-Hilft beim Fehler 401 error.invalid.details: klappt live und scheitert demo, fehlt das Demokonto. Scheitern
-beide, passen Passwort oder E-Mail nicht zum Schlüssel.
+Bei 401 error.invalid.details passen Passwort oder E-Mail nicht zum Schlüssel, oder es gibt kein Demokonto. Das echte
+Konto prüft dieses Programm nie: Repo und Logs sind öffentlich, dort stünde sonst, ob der Schlüssel auch echt passt.
 """
 
 from __future__ import annotations
@@ -30,15 +29,15 @@ def check(client: CapitalClient) -> bool:
 
 def main(argv: list[str]) -> int:
     environment = argv[0] if argv else "demo"
-    if environment not in ("demo", "live"):
-        print(f"Unbekannte Umgebung {environment}, nur demo oder live")
+    if environment != "demo":
+        print(f"Unbekannte Umgebung {environment}, nur demo")
         return 2
     creds = clean_credentials({k: os.environ.get(k, "") for k in CRED_KEYS})
     if not all(creds):
         print("Keine Capital.com-Zugangsdaten in der Umgebung")
         return 2
-    # Live nur für diesen einen Login; der Client wird nirgends weitergegeben, Order-Aufrufe gibt es hier nicht.
-    client = CapitalClient(*creds, environment=environment, allow_live=environment == "live")
+    # Nur für diesen einen Login; der Client wird nirgends weitergegeben, Order-Aufrufe gibt es hier nicht.
+    client = CapitalClient(*creds, environment="demo")
     return 0 if check(client) else 1
 
 

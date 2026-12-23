@@ -314,7 +314,7 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
     bot = bot or LONDON
     from gold.bot import konten
     from suche.demo_bots import (_abl_text, broker_exit, eur_rate, frame, only_closed, open_market, own_position,
-                                 quote_from_market, size_for, uebergeben, utc_naive)
+                                 position_id, quote_from_market, size_for, uebergeben, utc_naive)
     nowts = utc_naive(now)
     stamp = nowts.isoformat()
     st, log, neu = dict(state), [], []
@@ -455,8 +455,7 @@ def run(client, state: dict, kont: dict, now: datetime, send_orders: bool = True
                     alle = own_position(positions_of(aid), bot.epic)
                     nach = [p for p in alle if p["position"].get("dealId") not in vorher] or ([] if gruppe else alle)
                     pos = nach[0]["position"] if nach else {}
-                    st["open"] = {"dealId": pos.get("dealId") or res.get("dealId")
-                                  or (res.get("affectedDeals") or [{}])[0].get("dealId"),
+                    st["open"] = {"dealId": pos.get("dealId") or position_id(res),
                                   "side": d["side"], "tag": d["tag"], "signal_bar": d["signal_bar"],
                                   "entry": pos.get("level") or res.get("level"), "oben": d.get("oben"),
                                   "unten": d.get("unten"),

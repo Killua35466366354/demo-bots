@@ -17,11 +17,11 @@ on:
         default: true
         type: boolean
       login_check:
-        description: "Nur den Login prüfen, keine Kurse und keine Order (live nur nach Kirons Ja)"
+        description: "Nur den Login am Demokonto prüfen, keine Kurse und keine Order"
         required: false
         default: aus
         type: choice
-        options: [aus, demo, live]
+        options: [aus, demo]
 
 permissions:
   contents: write
@@ -41,11 +41,11 @@ jobs:
       # Den neuesten Stand des Zweigs holen, nicht den Stand beim Auslösen: Wartet ein Lauf auf den vorigen
       # (concurrency), sieht er sonst ein altes journal/gold-state.json und rechnet dieselbe Kerze noch einmal
       # (04.11.2026, 00:11 UTC: GitHub-Zeitplan direkt nach dem cron-job.org-Lauf, Journal-Konflikt, Lauf rot).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: "3.12"
           cache: pip

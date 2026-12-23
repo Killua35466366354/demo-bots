@@ -188,6 +188,37 @@ def test_run_takes_new_account_opens_and_returns_to_main():
     assert neu[0]["reason"] == "17 Uhr London" and neu[0]["pct"] > 0 and c.account_id == HAUPT
 
 
+class LeereListe(FakeClient):
+    """Direkt nach der Order ist die Positionsliste noch leer. Die Bestätigung nennt oben die Order, unten die
+    Position, wie Capital.com."""
+    leer = False
+
+    def positions(self):
+        if self.leer:
+            self.leer = False
+            return []
+        return super().positions()
+
+    def _request(self, method, path, **kw):
+        antwort = super()._request(method, path, **kw)
+        self.leer = True
+        return antwort
+
+    def confirm(self, ref):
+        return {**super().confirm(ref), "dealId": "ORDER", "affectedDeals": [{"dealId": f"D{len(self.orders)}"}]}
+
+
+def test_leere_liste_nach_der_order_merkt_sich_die_position():
+    """Vorher merkte sich der Bot die Nummer der Order und hielt die Position im nächsten Lauf für geschlossen."""
+    c = LeereListe(tag_bars("2026-11-04", "10:15", {"10:00": (1.1020, 1.1000)}))
+    k = kont()
+    st, neu, _ = lb.run(c, {}, k, lauf_nach("2026-11-04", "10:00").to_pydatetime())
+    assert len(c.orders) == 1 and st["open"]["dealId"] == "D1"
+    c.bars = tag_bars("2026-11-04", "13:15", {"10:00": (1.1020, 1.1000)})
+    st, neu, _ = lb.run(c, st, k, lauf_nach("2026-11-04", "13:00").to_pydatetime())
+    assert not neu and st["open"]["dealId"] == "D1" and len(c.orders) == 1
+
+
 def test_run_waits_without_free_account():
     c = FakeClient(tag_bars("2026-11-04", "10:15", {"10:00": (1.1020, 1.1000)}), {HAUPT: "Account", A1: "Account 1"})
     st, neu, log = lb.run(c, {}, kont(), lauf_nach("2026-11-04", "10:00").to_pydatetime())

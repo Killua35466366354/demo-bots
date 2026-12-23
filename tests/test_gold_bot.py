@@ -369,6 +369,7 @@ def test_rejected_login_prints_the_hints_and_still_fails(monkeypatch, capsys):
 
 def test_login_check_only_signs_in_and_out(monkeypatch, capsys):
     from gold.bot import login_check
+    from gold.bot.runner import CRED_KEYS
 
     calls = []
 
@@ -390,18 +391,38 @@ def test_login_check_only_signs_in_and_out(monkeypatch, capsys):
             return Resp(self.status, {"CST": "c", "X-SECURITY-TOKEN": "x"})
 
     def client(environment, status):
-        return CapitalClient("k", "me@example.com", "pw", environment=environment,
-                             allow_live=environment == "live", session=Session(status))
+        return CapitalClient("k", "me@example.com", "pw", environment=environment, session=Session(status))
 
-    assert login_check.check(client("live", 200))
-    assert calls == [("POST", "https://api-capital.backend-capital.com", "/session"),
-                     ("DELETE", "https://api-capital.backend-capital.com", "/session")]
+    assert login_check.check(client("demo", 200))
+    assert calls == [("POST", "https://demo-api-capital.backend-capital.com", "/session"),
+                     ("DELETE", "https://demo-api-capital.backend-capital.com", "/session")]
     calls.clear()
     assert not login_check.check(client("demo", 401))
     assert calls == [("POST", "https://demo-api-capital.backend-capital.com", "/session")]
     assert "demo: Login abgelehnt" in capsys.readouterr().out
-    monkeypatch.delenv("CAPITAL_API_KEY", raising=False)
-    assert login_check.main(["live"]) == 2 and login_check.main(["echt"]) == 2
+    # Auch mit Zugangsdaten geht für alles außer demo keine einzige Anfrage hinaus.
+    calls.clear()
+    for name in CRED_KEYS:
+        monkeypatch.setenv(name, "erfunden")
+    monkeypatch.setattr("gold.bot.capital.requests.Session", lambda: Session(200))
+    assert login_check.main(["live"]) == 2 and login_check.main(["echt"]) == 2 and calls == []
+    assert login_check.main(["demo"]) == 0 and login_check.main([]) == 0
+    assert {url for _, url, _ in calls} == {"https://demo-api-capital.backend-capital.com"} and len(calls) == 4
+    monkeypatch.delenv("CAPITAL_API_KEY")
+    assert login_check.main(["demo"]) == 2 and len(calls) == 4
+
+
+def test_der_client_kennt_nur_demo():
+    """Das echte Konto ist aus diesem Repo nicht erreichbar (Kritik zum Echtgeld-Konto, 22.12.2026). Ob die Adresse sonst
+    irgendwo steht, prüft tests/test_pakete.py nur bei PRs, damit ein fremder Kommentar nie den Gold-Bot anhält."""
+    from gold.bot import capital
+
+    assert list(capital.BASE_URLS) == ["demo"]
+    for umgebung, fehler in (("live", PermissionError), ("echt", ValueError), ("", ValueError)):
+        with pytest.raises(fehler):
+            CapitalClient("k", "i", "p", environment=umgebung)
+    with pytest.raises(TypeError):
+        CapitalClient("k", "i", "p", environment="live", allow_live=True)
 
 
 class FillingClient(FakeClient):

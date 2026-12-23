@@ -31,6 +31,10 @@
   SEC nur dieses, und der Bot las nichts. Eine Datei, die es nicht gibt, beantwortet die SEC mit 403 und "AccessDenied",
   das zählt als "noch nicht da". Ist die SEC über 26 Stunden nicht lesbar oder fehlen 3 Handelstage vor heute, endet
   der Lauf mit Fehler (`Alarm` im Zustand und im Cockpit), und die Wache meldet es nach 3 Läufen.
+- Dasselbe gilt für Tiingo, solange ein Fall auf Kurse wartet: Antwortet Tiingo 3 Stunden lang nur mit Fehlern oder fehlt
+  der Schlüssel, endet der Lauf mit Fehler. Vorher fiel ein Ausfall nicht auf, der Fall endete still als `ohne_kurse`.
+  Hat Tiingo nur den Kurs vom Tag D nicht, ist das kein Alarm. So war es bei Car-Mart (CRMT) am 11.12.2026: Die Aktie
+  war seit Anfang Dezember nicht mehr an der Nasdaq, stand aber noch in der Kürzel-Liste der SEC.
 - Bei Capital.com meldet er sich nur an, wenn etwas fällig ist: ein Einstieg in seiner Frist, ein Ausstieg, ein Teil
   oder eine Order, die er klären muss, oder der tägliche Abgleich ab 15:40 New York, solange ein Paar offen ist.
 - Account 1 teilt er mit der Gold-Staffel und den Scalpern auf DE40, J225 und US100. Dort handelt kein anderer Bot

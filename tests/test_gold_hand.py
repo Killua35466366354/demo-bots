@@ -104,7 +104,7 @@ class Post:
     def __init__(self):
         self.calls = []
 
-    def __call__(self, url, json=None, timeout=None):
+    def __call__(self, url, json=None, timeout=None, headers=None):      # headers nur mit dem Secret NTFY_TOKEN
         self.calls.append((url, json))
         return type("R", (), {"status_code": 200})()
 
@@ -316,7 +316,7 @@ class Voll(Post):
         super().__init__()
         self.code = code
 
-    def __call__(self, url, json=None, timeout=None):
+    def __call__(self, url, json=None, timeout=None, headers=None):
         self.calls.append((url, json))
         return type("R", (), {"status_code": self.code})()
 

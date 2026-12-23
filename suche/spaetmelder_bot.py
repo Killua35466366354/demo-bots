@@ -111,6 +111,10 @@ SEC_FEHLT = (b"<Code>AccessDenied</Code>", b"<Code>NoSuchKey</Code>")
 # Tage blind, ohne dass es auffiel.
 ALARM_STUNDEN = 26
 ALARM_TAGE = 3
+# Dazu Tiingo (seit 22.12.2026): Wartet ein Fall auf Kurse, hat er nur die Nacht bis 10:15 New York. Darum meldet der Bot
+# schon nach 3 Stunden ohne lesbare Antwort und sofort, wenn der Schlüssel fehlt. Ohne wartenden Fall fragt er Tiingo
+# nicht und meldet nichts.
+ALARM_TIINGO_STUNDEN = 3
 # Börse New York: ganze Feiertage und verkürzte Tage (Schluss 13:00) 2024 bis 2028. 2024 bis 2026 braucht nur die
 # Gegenprobe gegen den Test. Ab 2029 fehlt der Kalender, der Bot meldet das im Cockpit.
 FEIERTAGE = frozenset([
@@ -600,8 +604,9 @@ class Lauf:
                 mit_kuerzel=neu, **({} if art == "form" else {"datei": f"{art}.idx"}))
 
     def alarm(self) -> None:
-        """Merkt sich einen Alarm im Zustand (st["alarm"]), wenn die SEC zu lange nicht lesbar ist oder Tage fehlen.
-        main() endet dann mit Fehler, damit die Wache es zählt und nach 3 Läufen meldet."""
+        """Merkt sich einen Alarm im Zustand (st["alarm"]), wenn die SEC zu lange nicht lesbar ist, Tage fehlen oder ein
+        Fall wartet und Tiingo keine Kurse liefert. main() endet dann mit Fehler, damit die Wache es zählt und nach 3
+        Läufen meldet."""
         sec = self.st["sec"]
         grund = None
         f = sec.get("fehler")
@@ -613,6 +618,7 @@ class Lauf:
             fehlen = handelstage(von, bis) if von <= bis else 0
             if fehlen >= ALARM_TAGE:
                 grund = f"Tagesverzeichnis der SEC seit {sec['gesehen_bis']} nicht gelesen ({fehlen} Handelstage)"
+        grund = grund or self.alarm_tiingo()
         alt = self.st.get("alarm")
         if grund and grund != alt:
             self.ev("Alarm", grund=grund)
@@ -622,6 +628,19 @@ class Lauf:
             self.st["alarm"] = grund
         else:
             self.st.pop("alarm", None)
+
+    def alarm_tiingo(self) -> str | None:
+        """Grund für einen Alarm, wenn ein Fall auf Kurse wartet und Tiingo sie nicht liefern kann. Ein Kurs, den Tiingo
+        noch nicht hat, ist kein Ausfall."""
+        if not any(k["status"] == "kurse" for k in self.st["kandidaten"]):
+            return None
+        if not self.token:
+            return "kein Tiingo-Schlüssel (Secret TIINGO_TOKEN), ein Fall wartet auf Kurse"
+        t = self.st["tiingo"]
+        seit = t.get("fehler_seit")
+        if t.get("fehler") and seit and self.now - pd.Timestamp(seit) >= timedelta(hours=ALARM_TIINGO_STUNDEN):
+            return f"Tiingo seit {seit[:16]} UTC nicht lesbar ({t['fehler']}), ein Fall wartet auf Kurse"
+        return None
 
     # ---- 2. Kurse von Tiingo ----
 
@@ -675,7 +694,9 @@ class Lauf:
     def kurse(self) -> None:
         offen = sorted((k for k in self.st["kandidaten"] if k["status"] == "kurse"),
                        key=lambda k: (k["einstieg_tag"], k["tag_d"], k["ticker"]))
-        if not offen:
+        if not offen:                        # ein alter Fehler zählt nicht für den nächsten Fall
+            for f in ("fehler", "fehler_seit"):
+                self.st["tiingo"].pop(f, None)
             return
         if not self.token:
             for k in offen:
@@ -696,7 +717,9 @@ class Lauf:
                 if self.st["tiingo"].get("fehler") != str(x):
                     self.ev("Tiingo nicht lesbar", fehler=str(x), ticker=k["ticker"])
                 self.st["tiingo"]["fehler"] = str(x)
+                self.st["tiingo"].setdefault("fehler_seit", self.stamp)
                 break
+            self.st["tiingo"].pop("fehler_seit", None)
             if self.st["tiingo"].pop("fehler", None):
                 self.ev("Tiingo wieder lesbar")
             if was == "unbekannt":

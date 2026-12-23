@@ -247,6 +247,14 @@ def open_market(client, epic: str, side: int, order: dict) -> dict:
     return client.confirm(ref)
 
 
+def position_id(res: dict | None) -> str | None:
+    """Deal-ID der Position aus der Bestätigung einer Marktorder. Capital.com schreibt oben die Deal-ID der Order und
+    unter affectedDeals die der Position, die beiden sind verschieden (Fehler im Bündel bis zum 26.11.2026). Gebraucht
+    wird sie nur, wenn die Positionsliste direkt nach der Order noch leer ist."""
+    res = res or {}
+    return (res.get("affectedDeals") or [{}])[0].get("dealId") or res.get("dealId")
+
+
 def own_position(positions: list[dict], epic: str, deal_ids: set[str] | None = None) -> list[dict]:
     out = [p for p in positions if p.get("market", {}).get("epic") == epic]
     return [p for p in out if p["position"].get("dealId") in deal_ids] if deal_ids is not None else out
@@ -658,7 +666,7 @@ def run(client, cfg: dict, r3: dict, state: dict, now: datetime, send_orders: bo
                     else:
                         after = own_position(positions_of(aid), bot["epic"])
                         pos = after[0]["position"] if after else {}
-                        sb["open"] = {"dealId": pos.get("dealId") or res.get("dealId") or (res.get("affectedDeals") or [{}])[0].get("dealId"),
+                        sb["open"] = {"dealId": pos.get("dealId") or position_id(res),
                                       "side": d["side"], "t_sig": d["t_sig"], "entry": pos.get("level") or res.get("level"),
                                       "stop_dist": order["stop_dist"], "tp_dist": order["tp_dist"], "size": order["size"],
                                       "lot": q.lot, "currency": q.currency, "eur_rate": q.eur_rate,

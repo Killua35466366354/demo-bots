@@ -81,6 +81,10 @@ Angestoßen wird von außen über cron-job.org. Bot-Schritte laufen mit `continu
 nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Läufen in Folge oder ab 6 Fehlern
 in 24 Stunden (seit 17.12.2026, ein Schritt scheiterte jeden dritten Lauf und blieb unbemerkt).
 
+Capital.com nimmt je API-Schlüssel höchstens 20 Anmeldungen in 5 Minuten an, über alle Workflows zusammen. Darum teilen
+sich die Bots in `demo-bots.yml` eine Anmeldung je Lauf (Umgebung `CAPITAL_SITZUNG`, `login` und `logout` in
+`gold/bot/capital.py`). Ein neuer Bot meldet sich wie die anderen mit `login()` an und mit `logout()` in `finally` ab.
+
 Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` (Lebenszeichen), `siegel`,
 `bot-schritte`, `abgleich`, `bot-stumm` (ein Bot läuft grün, kann aber nicht handeln, Wortlaute und Fristen in `STUMM` in
 `suche/wache.py`, ein neuer Bot schreibt seinen Grund mit einem dieser Wortlaute in `status`). Zeitplan und Wartezeit
@@ -155,6 +159,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 ## Arbeiten im Repo
 
 - Tests: `python -m pytest -p no:warnings`. Vor jedem Push lokal grün.
+- Pakete haben in `requirements.txt` eine feste Version und Prüfsummen, jede Action in den Workflows hängt an einem festen
+  Commit (`tests/test_pakete.py`). Nie von Hand ändern. Der Befehl für neue Fassungen steht in `requirements.in`. Nur per
+  PR, und erst wenn `tests.yml` damit grün war, denn passt eine Prüfsumme nicht, stehen alle Bots still.
 - Ein Schluss zum Markt wird nur mit Beleg gebucht (`suche/schluss.py`): Die Position steht nicht mehr in der
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots

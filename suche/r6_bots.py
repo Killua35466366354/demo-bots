@@ -379,6 +379,7 @@ def markt_order(client, epic: str, side: int, size: float, stop_level: float | N
 
 
 def deal_id(res: dict) -> str | None:
+    """Deal-ID einer wartenden Stop-Order (oben in der Bestätigung). Für Marktorders gilt demo_bots.position_id."""
     return res.get("dealId") or (res.get("affectedDeals") or [{}])[0].get("dealId")
 
 
@@ -784,7 +785,7 @@ def vortag_nachholen(lauf: Lauf, bot: Bot, st: dict, aid: str, q, d: dict) -> No
     Stop-Orders, solange der Kurs noch zwischen Stop und Ziel steht. Größe nach dem Abstand vom Kurs jetzt bis zum Stop
     (also wie immer höchstens 1 % bzw. 10 Euro Risiko). Die Einstiegskerze ist die Ausbruchskerze (für den Zwilling)."""
     from gold.bot import konten
-    from suche.demo_bots import own_position
+    from suche.demo_bots import own_position, position_id
     c, side, dec = lauf.client, d["side"], q.decimals
     versuche = st.setdefault("versuche", {})
     versuche[d["tag"]] = versuche.get(d["tag"], 0) + 1
@@ -832,7 +833,7 @@ def vortag_nachholen(lauf: Lauf, bot: Bot, st: dict, aid: str, q, d: dict) -> No
     entry = float(pos.get("level") or res.get("level") or preis)
     order_level = d["marke"] + (spread if side > 0 else 0.0)
     st["open"] = {
-        "dealId": pos.get("dealId") or deal_id(res), "side": side, "tag": d["tag"], "signal_bar": None,
+        "dealId": pos.get("dealId") or position_id(res), "side": side, "tag": d["tag"], "signal_bar": None,
         "einstieg_kerze": d["ausbruch_kerze"], "entry": entry, "marke": d["marke"], "order_level": round(order_level, dec),
         "stop_level": round(stop, dec), "ziel_level": round(ziel, dec), "size": size, "lot": q.lot,
         "currency": q.currency, "eur_rate": q.eur_rate, "opened_utc": pos.get("createdDateUTC") or lauf.stamp,
@@ -890,7 +891,7 @@ def lauf_markt(lauf: Lauf, bot: Bot, st: dict, state: dict, aid: str, q, neu: bo
     """Ein Lauf von London- oder Noise-Bot auf dem Konto `aid`. neu=False (beendeter oder abgelöster Bot): eine offene
     Position wird wie immer geführt und geschlossen, aber kein neuer Trade geöffnet."""
     from gold.bot import konten
-    from suche.demo_bots import own_position
+    from suche.demo_bots import own_position, position_id
     c = lauf.client
     mine = own_position(lauf.positionen(aid), bot.epic)
     op = st.get("open")
@@ -959,7 +960,7 @@ def lauf_markt(lauf: Lauf, bot: Bot, st: dict, state: dict, aid: str, q, neu: bo
     nach = own_position(lauf.positionen(aid), bot.epic)
     pos = nach[0]["position"] if nach else {}
     entry = float(pos.get("level") or res.get("level") or preis)
-    st["open"] = {"dealId": pos.get("dealId") or deal_id(res), "side": side, "tag": d["tag"],
+    st["open"] = {"dealId": pos.get("dealId") or position_id(res), "side": side, "tag": d["tag"],
                   "signal_bar": d.get("signal_bar"), "einstieg_kerze": str(einstieg_kerze), "entry": entry,
                   "stop_level": pos.get("stopLevel") or order["stop_level"] or round(entry - side * stop_dist, dec),
                   "ziel_level": order["ziel_level"], "notstop": stop_dist is not None, "size": size, "lot": q.lot,

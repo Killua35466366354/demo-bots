@@ -58,6 +58,7 @@ import pandas as pd
 from gold.bot.konten import HAUPT_ENDUNG  # Hauptkonto des Gold-Bots, hier nie handeln
 from gold.bot.konten import kurz as _kurz
 from suche import schluss as belegt_pruefung
+from suche import standby as standby_liste
 from suche.mitnutzer import volle_nummer, volle_nummern
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -627,6 +628,17 @@ class Lauf:
             self.ev("Kopie wieder geführt", quelle=t["quelle"], quelle_deal=qd, alt=t.get("dealId"), dealId=did,
                     zurueck_r=t.get("r"), zurueck_eur=t.get("eur"))
 
+    # ---- Standby ----
+
+    def standby(self) -> str | None:
+        """Standby (suche/VORAB_standby.yaml, Liste suche/standby.yaml): keine neue Kopie, offene Kopien laufen nach den
+        Regeln zu Ende. Trades, die eine Quelle in dieser Zeit öffnet, kopiert er auch danach nicht."""
+        g = standby_liste.grund(self.bot_id)
+        if g != self.st.get("standby"):
+            self.ev("Standby" if g else "Standby beendet", grund=g or self.st.get("standby"))
+        self.st["standby"] = g
+        return g
+
     # ---- Neue Kopien ----
 
     def offene_margin(self) -> float:
@@ -809,8 +821,12 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         lauf.nachpruefen(gebucht, eigene, deals)
         lauf.fuehren(deals, gelesen, quell_pos, konten_ok, eigene)
         neu = [d for d in deals if d["dealId"] not in lauf.st["kopien"] and d["dealId"] not in lauf.st["gesehen"]]
+        ruht = lauf.standby()
         if neu:
-            if not euro:
+            if ruht:                                     # auch der Hedging-Schalter des Kontos bleibt, wie er ist
+                for d in neu:
+                    lauf.merke(d["dealId"], d["bot"], ruht)
+            elif not euro:
                 for d in neu:
                     lauf.merke(d["dealId"], d["bot"], "Konto nicht in Euro")
             else:
@@ -841,6 +857,8 @@ def status(st: dict, kapital: float = 700.0) -> str:
     if st.get("gebremst"):
         return f"Bremse seit {str(st['gebremst']['zeit'])[:16]} UTC, kopiert nichts Neues mehr, nur Kirons Entscheidung"
     n = len(st.get("kopien") or {})
+    if st.get("standby"):
+        return f"{st['standby']}. {n} Kopie{'n' if n != 1 else ''} noch offen"
     stand = float(kapital) + float(st.get("summe_eur") or 0)
     teil = f"{n} Kopie offen" if n == 1 else f"{n} Kopien offen"
     return f"{teil}, gedachter Kontostand {stand:.2f} € nach {int(st.get('trades') or 0)} fertigen Kopien"
@@ -869,7 +887,7 @@ def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dic
             "raus": st.get("raus") or {}, "kapital_eur": regel["geld"]["kapital_eur"],
             "kontostand_gedacht_eur": round(float(regel["geld"]["kapital_eur"]) + float(st.get("summe_eur") or 0), 2),
             "risiko_naechste_kopie_eur": _risiko_naechste(st, regel),
-            "hedging": st.get("hedging"), "offen": offen, "zusammenfassung": bewertung(alle),
+            "hedging": st.get("hedging"), "standby": st.get("standby"), "offen": offen, "zusammenfassung": bewertung(alle),
             "regel_seit": ab, "regeln_vorher": st.get("regeln") or [],
             "seit_regel": bewertung([t for t in alle if str(t.get("opened_utc") or "") >= str(ab)]) if ab else None,
             "letzte_trades": alle[-10:]}

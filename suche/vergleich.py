@@ -398,6 +398,7 @@ def kennzahlen(trades: list[dict], feld: str = "r") -> dict:
     return {"trades": len(r), "gewonnen": sum(1 for x in r if x > 0),
             "treffer_pct": None if not r else round(100 * sum(1 for x in r if x > 0) / len(r), 1),
             "summe_r": round(sum(r), 2), "pf_r": None if pf is None else round(pf, 2),
+            "pf_genau": None if pf is None else round(pf, 6),       # für die Hürde der Bündel (buendel_bot.mitglieder_raus)
             "eur": round(sum(eur), 2), "rueckgang_r": round(_rueckgang(trades, feld), 2)}
 
 

@@ -94,8 +94,8 @@ REGEL = ("Kopiert jeden neuen Trade von 9 Demo-Bots (Gold-Bot C/B, Gold-Zonen, G
          "und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf "
          "gedachte 700 €. Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Konto-Wächter: Margin höchstens "
          "50 % des Kontostands, Bremse ab 30 % Rückgang.")
-TEST = ("Backtest November 2024 bis Oktober 2026 (Auskunft): 993 von 996 Trades passen durch den Wächter, +76,5 € im "
-        "Monat auf 700 € (10,9 % Rendite pro Monat), schlimmster Rückgang 149 €, 6 von 24 Monaten im Minus. Die 9 sind "
+TEST = ("Backtest November 2024 bis Oktober 2026 (Auskunft): alle 996 Trades passen durch den Wächter, +75,6 € im "
+        "Monat auf 700 € (10,8 % Rendite pro Monat), schlimmster Rückgang 149 €, 6 von 24 Monaten im Minus. Die 9 sind "
         "an denselben Monaten ausgesucht, live wird es weniger. 47 % des Gewinns kamen von den Scalpern, deren Test "
         "durchgefallen ist.")
 
@@ -291,9 +291,11 @@ def mitglieder_raus(regel: dict, vergleich: dict | None) -> dict[str, str]:
         if bid not in (regel.get("mitglieder") or {}) or bid in out:
             continue
         ist = z.get("ist") or {}
-        trades, pf = int(ist.get("trades") or 0), _num(ist.get("pf_r"))
+        genau = _num(ist.get("pf_genau"))                     # 1,196 steht unter pf_r als 1,2 und liegt doch unter 1,2
+        trades, pf = int(ist.get("trades") or 0), _num(ist.get("pf_r")) if genau is None else genau
         if trades >= n and pf is not None and pf < pf_min:
-            out[bid] = f"{trades} Demo-Trades, Gewinnfaktor {pf:.2f} unter {pf_min:.1f}"
+            from suche.vergleich import _knapp
+            out[bid] = f"{trades} Demo-Trades, Gewinnfaktor {_knapp(pf, pf_min)} unter {pf_min:.1f}"
     return out
 
 

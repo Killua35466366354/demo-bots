@@ -505,6 +505,20 @@ def test_mitglied_mit_40_trades_unter_1_2_bekommt_keine_kopie(tmp_path):
     assert set(st["raus"]) == {"scalp-de40"}
 
 
+def test_mitglied_knapp_unter_1_2_geht_auch_raus():
+    """Die Regel sagt "Gewinnfaktor unter 1,2". 1,196 steht in vergleich.json gerundet als 1,2 und muss trotzdem raus."""
+    from suche.vergleich import kennzahlen
+    knapp = kennzahlen([{"r": 1.196}, {"r": -1.0}] * 20)
+    assert (knapp["trades"], knapp["pf_r"], knapp["pf_genau"]) == (40, 1.2, 1.196)
+    ist = lambda **k: {"rangliste": [{"id": "scalp-de40", "ist": {"trades": 40, **k}}], "wunsch": []}   # noqa: E731
+    assert bb.mitglieder_raus(REGEL, ist(pf_r=1.2, pf_genau=1.196)) == {
+        "scalp-de40": "40 Demo-Trades, Gewinnfaktor 1.196 unter 1.2"}
+    for drin in ({"pf_r": 1.2, "pf_genau": 1.2}, {"pf_r": 1.2}, {"pf_r": None, "pf_genau": None}):
+        assert bb.mitglieder_raus(REGEL, ist(**drin)) == {}, drin
+    genau = kennzahlen([{"r": 0.12}, {"r": -0.1}] * 20)                  # genau 1,2 fällt nicht am Rechenrest
+    assert bb.mitglieder_raus(REGEL, {"rangliste": [{"id": "scalp-de40", "ist": genau}]}) == {}
+
+
 def test_ohne_hedging_hoechstens_eine_kopie_je_markt(tmp_path):
     b = Broker(hedging=False)
     b.hedging_fehler = True

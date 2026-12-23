@@ -340,7 +340,7 @@ def stand_text(k: dict, rg: dict) -> str:
         return f"{n} von {f} Trades bis zur ersten Prüfung"
     if n < u:
         return f"erste Prüfung bestanden, {n} von {u} Trades bis zum Urteil"
-    return f"Urteil nach {n} Trades bestanden"
+    return f"Bremse nach {u} Trades überstanden ({n} Trades), kein Beweis"
 
 
 def ersatz(kont: dict, pf: dict, lauf_ids, demo_abl: dict) -> str | None:

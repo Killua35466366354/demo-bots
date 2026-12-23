@@ -102,6 +102,7 @@ MESS_TEXT = {"status": "messung", "text": "Mess-Bot: Vergleich mit Vortag EUR/US
 # gold/bot/VORAB_sicherheit.yaml). Der Wochenbericht zeigt zusätzlich alle Demo-Trades seit 31.10. (Kritik D7).
 GOLD_START = "2026-11-03T09:05:00"
 WINZIG = 1e-9                       # Rechenrest von Kommazahlen, kein Spielraum bei einer Hürde
+BESTANDEN_40 = "bestanden nach 40 Trades"   # so steht es im Journal der Bots, urteil_text zeigt es ehrlicher an
 
 
 def _versiegelt(datei: Path, key: str, abschnitt: str) -> dict | None:
@@ -443,6 +444,15 @@ def _pf_ok(pf: float | None, mindestens: float) -> bool:
     """Erreicht der ungerundete Gewinnfaktor die Hürde? Die Regeldateien sagen "mindestens", 1,1981 schafft 1,2 also nicht.
     WINZIG fängt nur den Rechenrest von Kommazahlen auf. Ohne Verlust-Trade gilt der Gewinnfaktor als hoch."""
     return pf is None or pf >= mindestens - WINZIG
+
+
+def urteil_text(text):
+    """Das Urteil laut Bot, ohne dass es nach Beweis klingt. Ein Bot ohne Vorteil übersteht die 40 Trades in rund drei von
+    zehn Fällen. War die Chance vorher 50 zu 50, ist sie danach etwa 61 zu 39 (Rechnung vom 23.12.2026). Die Regel und das
+    Journal des Bots bleiben, wie sie sind, nur die Anzeige ändert sich."""
+    if not isinstance(text, str) or not text.startswith(BESTANDEN_40):
+        return text
+    return "Bremse nach 40 Trades überstanden, kein Beweis" + text[len(BESTANDEN_40):]
 
 
 def _knapp(x: float, grenze: float, stellen: int = 2) -> str:
@@ -826,7 +836,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "standby": standby.grund(bid),
                     "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
                     "einheit": "%" if feld == "pct" else "R", "nachtgebuehr_r": _gebuehr_summe(trades),
-                    "urteil": z.get("urteil"), "vorab": karte.get("vorab"),
+                    "urteil": urteil_text(z.get("urteil")), "vorab": karte.get("vorab"),
                     "test": _mit_nachtrag(bid, karte.get("test") or karte.get("backtest")),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
                     "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),

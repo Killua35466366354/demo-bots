@@ -1101,3 +1101,31 @@ def test_kein_journal_mit_trades_faellt_aus_dem_vergleich():
 def test_monate_runden_erst_am_ende():
     ts = [{"r": 0.004, "pnl_eur": 0.004, "closed_utc": "2026-12-01T10:00:00"}] * 100
     assert vg._monate(ts) == {"2026-12": {"trades": 100, "summe_r": 0.4, "eur": 0.4}}
+
+
+def test_bestanden_nach_40_trades_klingt_nicht_nach_beweis(monkeypatch):
+    """Drei von zehn wertlosen Bots überstehen die 40 Trades. Die Anzeige sagt darum "Bremse überstanden, kein Beweis",
+    für jeden Bot, der heute "bestanden nach 40 Trades" schreibt. Das Journal der Bots bleibt, wie es ist."""
+    quellen = [p for o in ("suche", "gold") for p in (vg.ROOT / o).glob("*_bot.py")
+               if '"bestanden nach 40' in p.read_text(encoding="utf-8")]
+    assert len(quellen) >= 10
+    for p in quellen:
+        assert f'"{vg.BESTANDEN_40}, Kiron entscheidet' in p.read_text(encoding="utf-8"), p.name
+    neu = "Bremse nach 40 Trades überstanden, kein Beweis, Kiron entscheidet über den nächsten Schritt"
+    assert vg.urteil_text(vg.BESTANDEN_40 + ", Kiron entscheidet über den nächsten Schritt") == neu
+    for gleich in ("läuft (9 von 40 Trades)", "durchgefallen nach 40 Trades, Vorschlag an Kiron: stoppen", None, ""):
+        assert vg.urteil_text(gleich) == gleich
+
+    echt = vg.wb._read
+
+    def mit_urteil(pfad, sonst):
+        x = echt(pfad, sonst)
+        if pfad.name == "gold-zonen.json" and isinstance(x, dict):
+            x = {**x, "zusammenfassung": {"urteil": vg.BESTANDEN_40 + ", Kiron entscheidet über den nächsten Schritt"}}
+        return x
+    monkeypatch.setattr(vg.wb, "_read", mit_urteil)
+    v = vg.vergleich()
+    assert next(b for b in v["wunsch"] if b["id"] == "gold-zonen")["urteil"] == neu
+    assert neu in vg.text(v) and vg.BESTANDEN_40 not in vg.text(v)
+    rg = {"frueh": {"ab_trades": 15}, "urteil": {"ab_trades": 40}}
+    assert vg.dp.stand_text({"trades": 44}, rg) == "Bremse nach 40 Trades überstanden (44 Trades), kein Beweis"

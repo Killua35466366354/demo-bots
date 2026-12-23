@@ -255,6 +255,9 @@ def test_vergleich_nutzt_100_trades_und_61_tage_fuer_alle():
         a = b["aufstieg"]
         assert a["status"] in ("sammelt", "nicht_reif", "reif"), b["id"]
         assert a["status"] != "sammelt" or ("von 100 Demo-Trades" in a["text"] and "von 61 Tagen" in a["text"]), b["id"]
+    # der Verbund-Bot misst nur, er ist der einzige Bot auf Kirons Wunsch ohne Weg zu echtem Geld
+    (vb,) = [b for b in v["wunsch"] if b.get("gruppe") == "messung"]
+    assert vb["id"] == "verbund" and vb["aufstieg"]["status"] == "messung" and vb["einheit"] == "%"
     k = v["kombi"]["aufstieg"]
     assert k["status"] != "sammelt" or "von 100 Demo-Trades" in k["text"]
     g = v["gruppe"]
@@ -296,7 +299,8 @@ def test_ohne_siegel_der_neuen_datei_gilt_die_alte_regel(monkeypatch):
         if b["aktiv"] and b["gruppe"] not in ("messung", "zwilling") and b["aufstieg"]["status"] == "sammelt":
             assert b["aufstieg"]["text"].endswith("von 40 Demo-Trades"), b["id"]
     assert v["kombi"]["aufstieg"]["status"] != "sammelt" or v["kombi"]["aufstieg"]["text"].endswith("von 60 Demo-Trades")
-    assert all(b["aufstieg"]["status"] == "keine_regel" for b in v["wunsch"])
+    assert all(b["aufstieg"]["status"] == "keine_regel" for b in v["wunsch"] if b.get("gruppe") != "messung")
+    assert [b["id"] for b in v["wunsch"] if b.get("gruppe") == "messung"] == ["verbund"]
     assert "40 Trades, Kombi 60" in v["hinweis"]
 
 

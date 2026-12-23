@@ -1,0 +1,182 @@
+# Verbund-Bot auf dem Demokonto "Account 3" (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Kirons Auftrag vom 23.12.2026, 22:42 bis 22:46 UTC, im Projekt-Chat:
+# - "Nach solchen logischen Regeln brauchst du keinen unbedingten krassen Backtest machen [...] sondern kannst es beim nächsten Mal
+#   vorkommen direkt nehmen und probieren mitzunehmen und Plus zu machen."
+# - "wenn eine Strategie gerade sozusagen temporär unapplied wird [...] dann wird diese Strategie auch applied"
+# - "Strategien kann halt auch übereinander laufen [...] Wichtig ist, dass halt die ganzen Sachen wie so einen riesen Strategien und
+#   Trading-Monster funktioniert, was da alle möglichen Strategien dann applied und auch schon irgendwie logisch verbunden hat [...] und
+#   vielleicht auch Gegenstrategien verwenden"
+# - "die ganzen Strategien mit dem [...] Welt-Checker [...] zu verbinden, sodass es davon auch ein bisschen abhängt"
+# Seine Wahl vom 23.12.2026 22:52 UTC auf der Karte "Darf der Weltcheck den Einsatz vier Wochen oder ab jetzt dauerhaft
+# mitsteuern?": "Vier Wochen zur Probe".
+#
+# Der Bot erfindet kein Signal. Er ist der vierte Kopierer (suche/buendel_bot.py). Kauf oder Verkauf, Stop und Ziel sind die der Quelle.
+# Neu ist nur, wie viel Einsatz ein Trade bekommt (suche/verbund.py). Kein Mitglied ändert sich.
+#
+# Übungs-Bot nach Regel 14 in CLAUDE.md, kein Beweis. Er rückt nie als Ersatz nach, zählt nicht in Gruppe oder Kombi und steigt nie von
+# selbst zu echtem Geld auf. Regel 14 erlaubt höchstens einen neuen Übungs-Bot pro Woche. Kiron hat ihn ausdrücklich verlangt.
+#
+# Rechnung vor dem Siegel (Projektordner schatten-labor/verbund, Regeln vorher festgelegt, 5 Fassungen, eine Rechnung, 17 Bots, 2.542
+# Trades von Mai 2025 bis Oktober 2026, mit Kopier-Kosten, Start 1.000 €, 1 % Einsatz):
+# - alle Trades mit gleichem Einsatz 2.136 €, tiefster Rückgang 32 %
+# - mit Zeitplan 3.091 € (35 %), dazu Einspringen 3.393 € (35 %), dazu Verstärken 3.610 € (36 %), dazu Gegenstrategie 3.628 € (36 %)
+# - Haben die Bots nur den halben Vorteil, verliert jede Fassung: aus 1.000 € werden rund 680 €, mit gleichem Einsatz 721 €.
+# Die Bots sind an denselben Monaten ausgesucht, darum ist das eine Auskunft und kein Beweis. Der Weltcheck war nicht in der Rechnung.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel
+# VORAB_verbund_bot). Ohne passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
+
+verbund_bot:
+  bot_id: verbund
+  name: "Verbund-Bot"
+  konto_name: "Account 3"         # geteilt mit v1-wachsend und krypto-bollinger. Nummer nach dem Namen aus journal/konten.json
+  waehrung: EUR
+  wahl: "Kirons Auftrag vom 23.12.2026 22:42 bis 22:46 UTC, alle Strategien verbunden auf Demo, sofort"
+  text: >-
+    Kopiert die Trades von 17 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein,
+    in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er
+    mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.
+  backtest_text: >-
+    Rückblick (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit
+    gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.
+
+  # Nicht dabei: krypto-bollinger (gleiches Konto, der Zeitplan gibt ihm ohnehin 0), krypto-ausbruch4h (seine Märkte gehören hier dem
+  # Bollinger-Bot), gold-ausbruch4h-vier (Zwilling), pine-k5 (Kirons Hand-Bot) und spaetmelder-short (Aktien, zwei Beine je Trade).
+  # gruppe: Bots einer Gruppe verlieren oft gemeinsam. wette: Bots mit demselben Namen setzen auf dasselbe und zählen beim Verstärken einmal.
+  mitglieder:
+    gold-cb:              {datei: gold-state.json,              feld: open_trade,      konto: haupt,                   gruppe: gold,    maerkte: [GOLD], wette: gold-cb}
+    gold-staffel:         {datei: gold-staffel/state.json,      feld: offen,           konto: suche.gold_staffel_bot,  gruppe: gold,    maerkte: [GOLD], wette: gold-cb}
+    gold-zonen:           {datei: gold-zonen/state.json,        feld: trade,           konto: gold.zonen_bot,          gruppe: gold,    maerkte: [GOLD]}
+    gold-ausbruch4h:      {datei: gold-ausbruch4h/state.json,   feld: trade,           konto: gold.ausbruch4h_bot,     gruppe: gold,    maerkte: [GOLD]}
+    gold-grossbox:        {datei: gold-grossbox/state.json,     feld: offen,           konto: gold.grossbox_bot,       gruppe: gold,    maerkte: [GOLD], stuecke: true}
+    us500-ruecksetzer:    {datei: us500-bot/state.json,         feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US500], wette: ruecksetzer}
+    r5-ruecksetzer-us100: {datei: us100-ruecksetzer/state.json, feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US100], wette: ruecksetzer}
+    r5-ruecksetzer-us30:  {datei: us30-ruecksetzer/state.json,  feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US30], wette: ruecksetzer}
+    r7-nasdaq-noise-long: {datei: r7-nasdaq-bot/state.json,     feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US100]}
+    scalp-de40:           {datei: scalp-de40/state.json,        feld: offen,           konto: suche.scalper_bot,       gruppe: index,   maerkte: [DE40], wette: scalper}
+    scalp-us100:          {datei: scalp-us100/state.json,       feld: offen,           konto: suche.scalper_bot,       gruppe: index,   maerkte: [US100], wette: scalper}
+    welt-ausbruch4h:      {datei: welt-ausbruch4h/state.json,   feld: maerkte.*.trade, konto: suche.welt4h_bot,        gruppe: index,   maerkte: [DE40, UK100, J225]}
+    modell-indizes:       {datei: modell-indizes/state.json,    feld: maerkte.*.trade, konto: suche.modell_indizes_bot, gruppe: index,  maerkte: [US500, US100, DE40, UK100, J225]}
+    vix-sprung:           {datei: vix-sprung/state.json,        feld: maerkte.*.trade, konto: suche.vix_sprung_bot,    gruppe: index,   maerkte: [US500, US100, DE40, UK100, J225]}
+    williams-us:          {datei: williams-us/state.json,       feld: maerkte.*.trade, konto: suche.williams_bot,      gruppe: index,   maerkte: [US500, US100]}
+    r6-london-gbpusd:     {datei: r6-bots/state.json,           feld: bots.r6-london-gbpusd.open, konto: konto_id, konto_feld: bots.r6-london-gbpusd.konto_id, gruppe: devisen, maerkte: [GBPUSD]}
+    tokio-usdjpy:         {datei: tokio-usdjpy/state.json,      feld: maerkte.*.trade, konto: suche.tokio_bot,         gruppe: devisen, maerkte: [USDJPY]}
+
+  sperr_maerkte: [BTCUSD, ETHUSD]            # Märkte des Bollinger-Bots auf diesem Konto, hier nie eine Kopie
+  buendel_auf_konto: [verbund, v1-wachsend]  # die Kopien von V1 sind hier fremd und werden nie angefasst
+
+  geld:
+    kapital_eur: 500              # gedachtes Konto, so viel wie Kirons geplanter Start auf dem echten Bot-Konto
+    risiko_anteil: 0.01           # Grundeinsatz 1 % des gedachten Kontostands. Gewinne gehen zurück ins Konto, der Einsatz wächst mit
+    risiko_eur: 5                 # nur der Start: 1 % von 500 €
+    max_risiko_faktor: 2.0        # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln, sonst keine Kopie
+
+  verbund:
+    formel: >-
+      Einsatz = Grundeinsatz mal zeit mal einspringen mal verstaerken, bei einer Gegenstrategie mindestens der Grundeinsatz, dann mal
+      welt, zusammen höchstens der doppelte Grundeinsatz. Danach die Grenzen. zeit gleich 0 heißt Pause, dann gibt es keine Kopie.
+    zeitplan:
+      # Gelernt aus 4.415 beendeten Trades bis zum 23.12.2026 mit dem versiegelten Programm schatten-labor/gezielt-2026-12-23/gezielt.py
+      # (Tabelle gebaut mit schatten-labor/verbund/tabelle_bauen.py). Die Tabelle ändert sich nie von selbst. Neue Zahlen brauchen eine neue
+      # Regeldatei. vorteil: Mittel durch Streuung je Bot, zur Mitte geschrumpft. abweichung: je Gruppe und Lage, auch geschrumpft.
+      faktor: [0.5, 1.5]          # Vorhersage geteilt durch bezug, begrenzt. Vorhersage bis 0: Pause
+      bezug: 0.14420
+      mitte: 0.16173              # für einen Bot ohne eigenen Wert
+      effizienz_tage: 20
+      trend_ab: 0.30
+      unruhe_tage: 10
+      unruhe_vergleich: 250
+      unruhe_mindestens: 200
+      unruhig_ab: 1.25
+      stand_hoechstens_tage: 6
+      termin_stunden: 24          # Tag vor Fed, Inflation und Arbeitsmarkt (gold/v2/termine.yaml)
+      vorteil:
+        gold-ausbruch4h: 0.25063   # 114 Trades
+        gold-cb: 0.12688   # 161 Trades
+        gold-grossbox: 0.08518   # 998 Trades
+        gold-staffel: 0.04460   # 160 Trades
+        gold-zonen: 0.14138   # 133 Trades
+        modell-indizes: 0.28149   # 449 Trades
+        r5-ruecksetzer-us100: 0.22813   # 28 Trades
+        r5-ruecksetzer-us30: 0.17466   # 24 Trades
+        us500-ruecksetzer: 0.20754   # 30 Trades
+        r6-london-gbpusd: 0.11731   # 50 Trades
+        r7-nasdaq-noise-long: 0.27199   # 22 Trades
+        scalp-de40: 0.16997   # 137 Trades
+        scalp-us100: 0.17201   # 145 Trades
+        tokio-usdjpy: 0.09322   # 500 Trades
+        vix-sprung: 0.22523   # 275 Trades
+        welt-ausbruch4h: 0.10727   # 300 Trades
+        williams-us: 0.20047   # 50 Trades
+      abweichung:
+        gold:
+          tageszeit: {abend: -0.09939, nachmittag: -0.00230, nacht: 0.09763, vormittag: -0.05433}
+          wochentag: {di: 0.01276, do: -0.01004, fr: 0.04304, mi: -0.07333, mo: 0.03771}
+          marktlage: {seitwaerts: -0.06424, trend: 0.15312}
+          unruhe: {normal: 0.02214, unruhig: -0.02013}
+          termin: {sonst: 0.01352, tag_davor: -0.10544}
+        index:
+          tageszeit: {abend: 0.0, nachmittag: 0.0, nacht: 0.0, vormittag: 0.0}
+          wochentag: {di: 0.00112, do: -0.00043, fr: -0.00259, mi: 0.00712, mo: -0.00115, wochenende: 0.00356}
+          marktlage: {seitwaerts: -0.00304, trend: -0.00304}
+          unruhe: {normal: -0.00678, unruhig: 0.00326}
+          termin: {sonst: 0.01061, tag_davor: -0.13838}
+        devisen:
+          tageszeit: {nachmittag: 0.0, nacht: 0.0, vormittag: 0.0}
+          wochentag: {di: -0.03350, do: 0.06863, fr: -0.01180, mi: 0.02381, mo: -0.04654}
+          marktlage: {seitwaerts: 0.00015, trend: 0.00015}
+          unruhe: {normal: 0.00015, unruhig: 0.00015}
+          termin: {sonst: -0.00608, tag_davor: 0.04033}
+    einspringen: {hoechstens: 1.5, text: "Pausieren n von N Bots in allen ihren Märkten, bekommt jeder neue Trade den Faktor N / (N - n)."}
+    verstaerken: {je: 0.25, hoechstens: 2, text: "Plus 25 % je anderer Strategie derselben Gruppe, die in derselben Richtung offen ist, höchstens plus 50 %. Dieselbe Wette zählt einmal."}
+    gegen: {mindestens: 1.0, text: "Geht ein Trade gegen das offene Risiko seiner Gruppe, bekommt er mindestens den Grundeinsatz und zählt nicht gegen die Grenze der Gruppe."}
+    welt:
+      von: "2027-01-04"           # Kirons Wahl "Vier Wochen zur Probe". Davor und danach schreibt der Bot die Richtung nur mit, Faktor 1
+      bis: "2027-01-29"
+      anteil: 0.25                # bestätigt plus 25 %, widerspricht minus 25 %, keine gültige Zeile oder "NICHTS": unverändert
+      maerkte: {GOLD: GOLD, US500: US500, US100: US500, US30: US500, DE40: DAX, UK100: DAX, GBPUSD: EURUSD}
+      text: "Gold-Kompass des Weltchecks (Projektordner gold-kompass). Noch ungeprüft, sein eigenes Urteil fällt am 30.06.2027. Es gilt nur eine Zeile, deren Zeitraum gerade läuft. Sein Lauf sieht nie Trades oder Ergebnisse dieses Bots."
+    grenzen:
+      faktor: 2.0                 # alle Teile zusammen höchstens der doppelte Grundeinsatz
+      gruppe: 0.04                # Risiko einer Gruppe bis zu den Stops, Kauf minus Verkauf, höchstens 4 % des gedachten Kontos
+      zusammen: 0.08              # Risiko aller Kopien bis zu den Stops höchstens 8 %
+      kleinster: 0.5              # passt weniger als der halbe Grundeinsatz unter die Grenzen, fällt der Trade weg, sonst wird er kleiner
+      halb_ab: 0.15               # halber Grundeinsatz ab 15 % unter dem Höchststand
+      voll_unter: 0.075           # wieder voll, wenn der Rückgang unter 7,5 % liegt
+    vergleich: "Jede Kopie speichert alle Teile ihres Einsatzes. journal/verbund.json zeigt das Ergebnis mit und ohne jeden Teil. Trades in einer Pause stehen mit der Deal-ID der Quelle in journal/verbund/log.jsonl."
+
+  kopieren:
+    frist_minuten: 30             # nur Trades, die die Quelle vor höchstens 30 Minuten eröffnet hat
+    doppelt_auf_konto: true       # auch Trades, die v1-wachsend auf diesem Konto schon kopiert hat, bekommen hier eine eigene Kopie
+    richtung: "Kauf oder Verkauf wie die Quelle. Keine eigene Richtungsregel."
+    stop: "Stop-Kurs der Quelle beim Broker. Ohne Stop der Quelle keine Kopie."
+    ziel: "Ziel-Kurs der Quelle, wenn sie eins hat"
+    folgen: "Ändert die Quelle Stop oder Ziel, gleicht der Bot die Kopie im nächsten Lauf an."
+    schliessen: "Ist der Trade der Quelle zu (nicht mehr in ihrer Datei oder nicht mehr beim Broker), schließt der Bot die Kopie zum Markt."
+    einmal: "Jeder Trade einer Quelle bekommt hier höchstens eine Kopie. Eine gescheiterte Order wird nie wiederholt."
+    groesse: "Einsatz geteilt durch den Abstand vom aktuellen Kurs zum Stop der Quelle, abgerundet auf die Schrittweite des Brokers, mindestens die kleinste Größe."
+    stuecke: "Hält die Quelle einen Trade in mehreren Stücken (Groß-Box), bekommt jedes Stück eine Kopie mit seinem Anteil am Einsatz."
+
+  waechter:
+    margin_anteil: 0.5            # Margin aller eigenen Kopien höchstens 50 % des gedachten Kontostands
+    frei_danach_eur: 500          # so viel bleibt beim Broker nach jeder Kopie mindestens frei, damit v1-wachsend und Bollinger Vorrang behalten
+    bremse_rueckgang: 0.4         # ab 40 % unter dem Höchststand kopiert er nichts Neues mehr, nur Kiron entscheidet
+    leer: "Fällt der gedachte Kontostand auf 0 € oder darunter, kopiert der Bot nichts Neues mehr."
+    hedging: "Das Konto braucht den Hedging-Modus, damit jede Kopie eine eigene Position ist. Ist er aus, höchstens eine Kopie je Markt auf dem ganzen Konto."
+    mitglied_raus:
+      trades: 40                  # wie die Prüfung der laufenden Bots (suche/VORAB_wechsel.yaml)
+      gewinnfaktor_unter: 1.0
+      quelle: "journal/vergleich.json (Rangliste und Bots mit festem Konto, Feld ist)"
+      text: "Hat ein Mitglied 40 eigene Demo-Trades und einen Gewinnfaktor unter 1,0, kopiert der Bot von ihm nichts Neues mehr. Offene Kopien laufen zu Ende."
+    nachbar: "v1-wachsend und krypto-bollinger handeln auf demselben Konto. Ihre Positionen fasst der Bot nie an, auch nicht beim Wiederfinden einer Kopie nach Markt, Richtung, Größe und Zeit."
+    nie: "Nie auf dem Hauptkonto, nie auf einem Konto eines Mitglieds, nie auf BTCUSD oder ETHUSD."
+
+  urteil:
+    zaehlen: "Ergebnis je Kopie in Prozent des gedachten Kontos, weil jeder Trade anders viel einsetzt. In R zählte ein kleiner Trade so viel wie ein großer."
+    blick: "Nach 100 fertigen Kopien schaut der Schatten-Thread, welche Teile geholfen haben (mit und ohne). Das ist eine Auskunft, keine Hürde."
+    echtes_geld: "Dieser Bot steigt nie von selbst auf. Den Schritt zu echtem Geld entscheidet nur Kiron, auf einer Karte und über einen PR."
+    eine_woche: "suche/VORAB_eine_woche.yaml: 7 Tage ab Start keine Regeländerung und keine Abschaltung."
+    zaehlung_juli: "Die versiegelte Zählung des Zeitplans ab dem 04.01.2027 (05.07.2027 und 05.01.2028) bleibt unverändert. Dieser Bot ist dort nicht dabei."
+
+  dateien: "Schreibt nur journal/verbund/ und journal/verbund.json."

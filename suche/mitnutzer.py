@@ -118,6 +118,10 @@ def bots() -> list[dict]:
     # eigene Regeldatei, auf "Account 3" neben dem Bollinger-Bot Krypto.
     out.append({"bot": buendel_bot.V1_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
                 "neu": True, "quelle": "suche/buendel_bot.py"})
+    # Der Verbund-Bot (Kirons Auftrag vom 23.12.2026 22:44 UTC, alle Strategien verbunden): derselbe Code, eigene Regeldatei, auch
+    # auf "Account 3".
+    out.append({"bot": buendel_bot.VERBUND_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
+                "neu": True, "quelle": "suche/buendel_bot.py"})
     # Short nach Spätmeldung (Kirons Wahl vom 06.12.2026 11:42 UTC "Ja, Demo-Bot bauen"): Aktie gegen US500 auf
     # "Account 1" neben der Gold-Staffel und den Scalpern (andere Märkte).
     out.append({"bot": spaetmelder_bot.BOT_ID, "konto": spaetmelder_bot.KONTO,

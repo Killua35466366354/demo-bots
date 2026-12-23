@@ -17,6 +17,11 @@ Konto), ohne Bremse, nur mit der Grenze des Brokers (Margin aller Kopien höchst
 beim Broker bleiben 250 € frei). Die Kopien der Bündel auf "Vortag USDJPY" liegen auf einem anderen Konto und sind
 für ihn nicht fremd.
 
+Seit Kirons Auftrag vom 23.12.2026 22:44 UTC läuft er ein viertes Mal als Verbund-Bot (`verbund`, suche/VORAB_verbund_bot.yaml),
+auch auf "Account 3". Er kopiert fast alle Bots, und wie viel Einsatz ein Trade bekommt, rechnet suche/verbund.py (Zeitplan,
+Einspringen, Verstärken, Gegenstrategie, Weltcheck). Trades, die V1 dort auch kopiert, kopiert er trotzdem, aber beide fassen die
+Kopien des anderen nie an.
+
 Kirons Wahl vom 20.11.2026 16:20 UTC auf der Karte "Wie soll das Bündel aller Strategien jetzt auf Demo laufen?": "Ein
 Konto mit 9 Bots". Davor sein Wunsch 15:57 UTC: ein Bot, der alle Strategien gleichzeitig mit demselben Geld handelt.
 Seit 16:27 UTC ist die Zahl der Demokonten voll, darum teilt das Bündel das Konto "Vortag USDJPY" mit dem Kern-Bot
@@ -59,6 +64,7 @@ from gold.bot.konten import HAUPT_ENDUNG  # Hauptkonto des Gold-Bots, hier nie h
 from gold.bot.konten import kurz as _kurz
 from suche import schluss as belegt_pruefung
 from suche import standby as standby_liste
+from suche import verbund
 from suche.mitnutzer import volle_nummer, volle_nummern
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,8 +84,11 @@ BUENDEL = (BOT_ID, GOLD_ID)            # alle Bündel auf "Vortag USDJPY": jedes
 VORAB_V1 = ROOT / "suche" / "VORAB_v1_wachsend_bot.yaml"             # V1 mit wachsendem Einsatz seit Kirons Wahl vom 26.11.2026
 KEY_V1 = "VORAB_v1_wachsend_bot sha256 "
 V1_ID = "v1-wachsend"
-V1_KONTO_NAME = "Account 3"            # geteilt mit krypto-bollinger (BTCUSD, ETHUSD), kein anderes Bündel
-ALLE_KOPIERER = (*BUENDEL, V1_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
+V1_KONTO_NAME = "Account 3"            # geteilt mit krypto-bollinger (BTCUSD, ETHUSD) und dem Verbund-Bot
+VORAB_VERBUND = ROOT / "suche" / "VORAB_verbund_bot.yaml"            # der Verbund-Bot seit Kirons Auftrag vom 23.12.2026
+KEY_VERBUND = "VORAB_verbund_bot sha256 "
+VERBUND_ID = verbund.BOT_ID            # auch auf "Account 3"
+ALLE_KOPIERER = (*BUENDEL, V1_ID, VERBUND_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
 JDIR = J / "buendel9"
 COCKPIT = J / "buendel9.json"
 FREMDE_DATEIEN = ("gold-trades.jsonl", "gold-state.json", "konten.json", "r6-bots.json", "vergleich.json")
@@ -136,6 +145,15 @@ def fremde_kopien(eigen: str, jdir: Path = J, buendel: tuple[str, ...] = BUENDEL
             daten = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
             out.update({str(qd): dict(k) for qd, k in (daten.get("kopien") or {}).items() if isinstance(k, dict)})
     return out
+
+
+def nachbar_kopien(eigen: str, konto_name: str, jdir: Path = J) -> list[dict]:
+    """Die offenen Kopien aller anderen Kopierer, die auf demselben Konto liegen können. Anders als fremde_kopien fragt das nicht die
+    Regeldatei: Die von V1 nennt nur ihn selbst, denn sie ist älter als der Verbund-Bot. Eine Kopie eines anderen Kopierers fasst
+    trotzdem keiner an, auch nicht beim Wiederfinden nach Markt, Größe und Zeit."""
+    auf = {V1_ID: V1_KONTO_NAME, VERBUND_ID: V1_KONTO_NAME}
+    andere = tuple(b for b in ALLE_KOPIERER if _norm(auf.get(b, KONTO_NAME)) == _norm(konto_name))
+    return list(fremde_kopien(eigen, jdir, andere).values())
 
 
 def konto_id(konten_daten: dict | None = None) -> str:
@@ -230,6 +248,18 @@ def _konto_aus_code(modul: str) -> str:
     return str(getattr(importlib.import_module(modul), "KONTO", "") or "")
 
 
+def _stuecke(daten: dict, feld: str) -> list[dict]:
+    """Die offenen Stücke eines Bots, der einen Trade in mehreren Teilen hält (Groß-Box: Liste unter `feld`, je Trade `teile`). Jedes
+    Stück hat seine eigene Deal-ID und bekommt eine eigene Kopie mit seinem Anteil am geplanten Trade."""
+    out = []
+    for tr in daten.get(feld) or []:
+        teile = [t for t in tr.get("teile") or [] if t.get("dealId")]
+        plan = max(float(tr.get("size_geplant") or 0), sum(float(t["size"]) for t in teile))
+        out += [{"dealId": t["dealId"], "anteil": round(float(t["size"]) / plan, 6), "trade": str(teile[0]["dealId"])}
+                for t in teile if t.get("offen")]
+    return out
+
+
 def _feld(daten: dict, feld: str) -> list[dict]:
     """Die offenen Trades unter `feld` (Punkt-Pfad, * = alle Einträge einer Ebene)."""
     stufe: list = [daten]
@@ -264,18 +294,22 @@ def quell_deals(regel: dict, jdir: Path = J, konten_daten: dict | None = None) -
             if art == "haupt":
                 konto = str((konten_daten or {}).get("haupt") or "")
             elif art == "konto_id":
-                konto = volle_nummer(daten.get("konto_id"), volle_nummern(konten_daten))
+                stelle = daten                          # bei mehreren Bots in einer Datei steht das Konto beim Bot (konto_feld)
+                for teil in str(m.get("konto_feld") or "konto_id").split("."):
+                    stelle = (stelle or {}).get(teil)
+                konto = volle_nummer(stelle, volle_nummern(konten_daten))
             else:
                 konto = _konto_aus_code(art)
+            trades = _stuecke(daten, m["feld"]) if m.get("stuecke") else _feld(daten, m["feld"])
         except Exception as err:            # noqa: BLE001 - ein Mitglied hält die anderen nie auf
             fehler.append(f"{bot}: {type(err).__name__}")
             continue
-        trades = _feld(daten, m["feld"])
         if trades and not konto:
             fehler.append(f"{bot}: kein Konto")
             continue
         gelesen.add(bot)
-        out += [{"bot": bot, "konto": konto, "dealId": str(t["dealId"])} for t in trades]
+        out += [{"bot": bot, "konto": konto, "dealId": str(t["dealId"]), **{k: t[k] for k in ("anteil", "trade") if m.get("stuecke")}}
+                for t in trades]
     return out, gelesen, fehler
 
 
@@ -353,6 +387,8 @@ class Lauf:
         self.nachbarn = tuple(regel.get("buendel_auf_konto") or BUENDEL)
         self.kontenliste: set[str] = set()  # alle Konten, die der Broker nennt, für die Endung unter quelle_konto
         self.fremde: dict[str, dict] = {}   # offene Kopien der anderen Bündel auf diesem Konto (fremde_kopien)
+        self.nachbar: list[dict] = []       # offene Kopien aller Kopierer auf diesem Konto (nachbar_kopien)
+        self.doppelt = bool((regel.get("kopieren") or {}).get("doppelt_auf_konto"))    # Verbund-Bot: auch, was V1 dort kopiert
         self.erster_lauf = not (state or {}).get("start")
         self.log: list[dict] = []
         self.fertige: list[dict] = []
@@ -370,11 +406,12 @@ class Lauf:
                      ("summe_r", 0.0), ("trades", 0)):
             self.st.setdefault(k, v)
         self.st.setdefault("hoechst", self.stand())
+        self.einsatz = verbund.Einsatz(self) if regel.get("verbund") else None         # nur der Verbund-Bot rechnet je Trade
 
     @property
     def fremd(self) -> set[str]:
-        """Deal-IDs der Kopien der anderen Bündel: fremde Positionen."""
-        return {str(k["dealId"]) for k in self.fremde.values() if k.get("dealId")}
+        """Deal-IDs der Kopien der anderen Kopierer: fremde Positionen."""
+        return {str(k["dealId"]) for k in [*self.fremde.values(), *self.nachbar] if k.get("dealId")}
 
     def ev(self, event: str, **kw) -> None:
         self.log.append({"time": self.stamp, "event": event, **kw})
@@ -414,10 +451,10 @@ class Lauf:
             self.quotes[epic] = q
         return self.quotes[epic]
 
-    def merke(self, quelle_deal: str, bot: str, grund: str) -> None:
+    def merke(self, quelle_deal: str, bot: str, grund: str, **mehr) -> None:
         if quelle_deal not in self.st["gesehen"]:
             self.st["gesehen"][quelle_deal] = {"bot": bot, "zeit": self.stamp, "grund": grund}
-            self.ev("nicht kopiert", quelle=bot, quelle_deal=quelle_deal, grund=grund)
+            self.ev("nicht kopiert", quelle=bot, quelle_deal=quelle_deal, grund=grund, **mehr)
 
     def aufraeumen(self, noch_offen: set[str]) -> None:
         """Nicht kopierte Trades vergisst er nach 3 Tagen, aber nur, wenn die Quelle sie nicht mehr offen hat."""
@@ -465,7 +502,8 @@ class Lauf:
                "epic": k["epic"], "richtung": d, "size": k["size"], "entry": k["entry"], "stop_start": k["stop_start"],
                "stop": k.get("stop"), "ziel": k.get("ziel"), "exit": round(float(level), 6), "grund": grund,
                "geschaetzt": geschaetzt, "opened_utc": k["opened_utc"], "closed_utc": wann.strftime(FMT),
-               "risiko_eur": k.get("risiko_eur"), "r": round(r, 4), "eur": round(eur, 2)}
+               "risiko_eur": k.get("risiko_eur"), "r": round(r, 4), "eur": round(eur, 2),
+               **({"verbund": k["verbund"]} if k.get("verbund") else {})}
         self.fertige.append(rec)
         del self.st["kopien"][k["quelle_deal"]]
         self.ev("Kopie zu", quelle=k["quelle"], dealId=k["dealId"], kurs=rec["exit"], grund=grund, r=rec["r"],
@@ -615,7 +653,8 @@ class Lauf:
                 "margin_eur": round(margin_eur(float(t["size"]), float(t["entry"]), q), 2),
                 "risiko_eur": t.get("risiko_eur"), "dealId": did, "entry": t["entry"], "stop_start": t["stop_start"],
                 "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(konto_von.get(qd)), "lot": q.lot,
-                "eur_rate": q.eur_rate, "opened_utc": t["opened_utc"], "wieder_seit": self.stamp}
+                "eur_rate": q.eur_rate, "opened_utc": t["opened_utc"], "wieder_seit": self.stamp,
+                **({"verbund": t["verbund"]} if t.get("verbund") else {})}
             self.st["gesehen"].pop(qd, None)
             vergeben.add(did)
             self.st["summe_eur"] = round(float(self.st["summe_eur"]) - float(t.get("eur") or 0), 2)
@@ -650,7 +689,7 @@ class Lauf:
             qd, bot = d["dealId"], d["bot"]
             if qd in self.st["kopien"] or qd in self.st["gesehen"]:
                 continue
-            if qd in self.fremde:
+            if qd in self.fremde and not self.doppelt:
                 self.merke(qd, bot, "schon vom anderen Bündel dieses Kontos kopiert")
                 continue
             p = quell_pos.get(qd)
@@ -670,7 +709,7 @@ class Lauf:
                 self.merke(qd, bot, "Siegel fehlt")
                 continue
             if self.st.get("gebremst"):
-                self.merke(qd, bot, "Bremse: 30 % unter dem Höchststand")
+                self.merke(qd, bot, f"Bremse: {self.bremse or 0:.0%} unter dem Höchststand".replace("%", " %"))
                 continue
             if self.stand() <= 0:
                 self.merke(qd, bot, "Konto leer: gedachter Kontostand 0 € oder darunter")
@@ -684,7 +723,7 @@ class Lauf:
             if stop is None:
                 self.merke(qd, bot, "Quelle ohne Stop")
                 continue
-            if not hedging and any(k.get("epic") == epic for k in [*self.st["kopien"].values(), *self.fremde.values()]):
+            if not hedging and any(k.get("epic") == epic for k in [*self.st["kopien"].values(), *self.fremde.values(), *self.nachbar]):
                 self.merke(qd, bot, "ohne Hedging höchstens eine Kopie je Markt")
                 continue
             try:
@@ -700,9 +739,20 @@ class Lauf:
             if dist <= max(q.min_dist, 0.0):
                 self.merke(qd, bot, "Kurs schon am oder hinter dem Stop der Quelle")
                 continue
-            size, warum = groesse(self.risiko_jetzt(), dist, q, self.faktor)
+            risiko, plan = self.risiko_jetzt(), None
+            if self.einsatz is not None:
+                plan = self.einsatz.einsatz(d, epic, seite, eroeffnet, kurs * q.margin_pct / 100 / dist,
+                                            None if available is None else available - self.frei_danach, raus)
+                if plan.get("grund"):
+                    self.merke(qd, bot, plan["grund"], verbund=plan)
+                    continue
+                risiko = plan["ziel_eur"]
+            size, warum = groesse(risiko, dist, q, self.faktor)
             if size is None:
                 self.merke(qd, bot, warum)
+                continue
+            if plan is not None and size * dist * euro_je_punkt(q) > plan["platz_eur"] + 0.01:
+                self.merke(qd, bot, f"kleinste Größe passt nicht unter die Grenzen ({plan['platz_eur']:.2f} € Risiko frei)")
                 continue
             marg = round(margin_eur(size, kurs, q), 2)
             if self.offene_margin() + marg > self.margin_anteil * self.stand():
@@ -718,7 +768,7 @@ class Lauf:
                 body["profitLevel"] = _rund(ziel, q)
             info = {"quelle": bot, "quelle_deal": qd, "epic": epic, "richtung": seite, "size": size,
                     "stop": body["stopLevel"], "ziel": body.get("profitLevel"), "margin_eur": marg,
-                    "risiko_eur": round(size * dist * euro_je_punkt(q), 2)}
+                    "risiko_eur": round(size * dist * euro_je_punkt(q), 2), **({"verbund": plan} if plan else {})}
             if not self.send:
                 self.ev("würde kopieren", kurs=kurs, **info)
                 continue
@@ -770,6 +820,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         if k.get("quelle_konto"):
             k["quelle_konto"] = _kurz(k["quelle_konto"])
     lauf.fremde = fremde_kopien(lauf.bot_id, jdir, lauf.nachbarn)
+    lauf.nachbar = nachbar_kopien(lauf.bot_id, konto_name, jdir)
     lauf.neue_regel(Path(vorab).name)
     lauf.st.setdefault("versuche", {})
     for qd in list(lauf.st["versuche"]):          # Order ohne Antwort im letzten Lauf: nie ein zweites Mal senden
@@ -853,6 +904,14 @@ def bewertung(trades: list[dict]) -> dict:
             "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"}
 
 
+def bewertung_verbund(trades: list[dict]) -> dict:
+    """Wie bewertung, aber jeder Trade zählt mit seinem Einsatz: Ergebnis in Prozent des gedachten Kontos."""
+    p = [t["pct"] for t in verbund.in_prozent(trades)]
+    gew, verl = sum(x for x in p if x > 0), -sum(x for x in p if x < 0)
+    return {"trades": len(p), "summe_pct": round(sum(p), 2), "gewinnfaktor": round(gew / verl, 2) if verl else None,
+            "summe_eur": round(sum(float(t.get("eur") or 0) for t in trades), 2), "urteil": verbund.AUFSTIEG["text"]}
+
+
 def status(st: dict, kapital: float = 700.0) -> str:
     if st.get("gebremst"):
         return f"Bremse seit {str(st['gebremst']['zeit'])[:16]} UTC, kopiert nichts Neues mehr, nur Kirons Entscheidung"
@@ -878,6 +937,8 @@ def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dic
     text, test = regel.get("text") or REGEL, regel.get("backtest_text") or TEST
     vorab = Path(vorab)
     ab = st.get("regel_seit")
+    bewerte = bewertung_verbund if regel.get("verbund") else bewertung
+    mehr = {"mit_und_ohne": verbund.mit_und_ohne(alle, regel["verbund"])} if regel.get("verbund") else {}
     return {"bot": bot_id(regel), "name": regel.get("name") or NAME, "konto": regel.get("konto_name") or KONTO_NAME,
             "stand": st.get("stand"), "start": st.get("start"),
             "status": status(st, regel["geld"]["kapital_eur"]), "regel": text, "backtest": test, "test": test,
@@ -887,9 +948,9 @@ def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dic
             "raus": st.get("raus") or {}, "kapital_eur": regel["geld"]["kapital_eur"],
             "kontostand_gedacht_eur": round(float(regel["geld"]["kapital_eur"]) + float(st.get("summe_eur") or 0), 2),
             "risiko_naechste_kopie_eur": _risiko_naechste(st, regel),
-            "hedging": st.get("hedging"), "standby": st.get("standby"), "offen": offen, "zusammenfassung": bewertung(alle),
+            "hedging": st.get("hedging"), "standby": st.get("standby"), "offen": offen, "zusammenfassung": bewerte(alle), **mehr,
             "regel_seit": ab, "regeln_vorher": st.get("regeln") or [],
-            "seit_regel": bewertung([t for t in alle if str(t.get("opened_utc") or "") >= str(ab)]) if ab else None,
+            "seit_regel": bewerte([t for t in alle if str(t.get("opened_utc") or "") >= str(ab)]) if ab else None,
             "letzte_trades": alle[-10:]}
 
 
@@ -944,6 +1005,8 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], regel: dict, jdir:
     for p in (jdir, cockpit_pfad):
         if p.name in FREMDE_DATEIEN or p.name in andere:
             raise RuntimeError(f"{p} gehört einem anderen Bot")
+    if cockpit_pfad.suffix != ".json":                    # nie eine Regeldatei überschreiben
+        raise RuntimeError(f"{cockpit_pfad} ist keine Karte im Journal")
     pfad = jdir / "state.json"
     alt = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else None
     if alt is not None and not log and not fertige and _ohne_zeit(alt) == _ohne_zeit(st) and cockpit_pfad.exists():
@@ -961,7 +1024,8 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], regel: dict, jdir:
     return True
 
 
-LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1)   # buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz
+# buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Verbund-Bot
+LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1, VORAB_VERBUND)
 
 
 def ein_kopierer(client, vorab: Path, dry_run: bool = False, now: datetime | None = None) -> dict:

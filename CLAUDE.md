@@ -89,7 +89,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Verbund-Bot, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, Gold-Staffel, Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -119,7 +119,7 @@ Welcher Bot auf welchem Konto handelt, steht an zwei Stellen. Beide sind die Que
 - `python -m suche.mitnutzer`: Bots mit festem Konto im Code (Scalper, Gold-Staffel, Groß-Box, Gold-Zonen, Gold
   4-Std.-Ausbruch und sein Zwilling, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
   Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, Bündel ohne Gold, Gold-Bündel,
-  V1 mit wachsendem Einsatz, Pine-Bots, Gold-Hand).
+  V1 mit wachsendem Einsatz, Verbund-Bot, Pine-Bots, Gold-Hand).
 
 Mehrere Bots teilen sich ein Konto. Ein Bot darf darum nie fremde Positionen als eigene zählen oder schließen. Die
 Prüfung vergibt kein Konto, auf dem ein Mitnutzer handelt. Ein neuer Bot mit festem Konto wird in `suche/mitnutzer.py`
@@ -145,7 +145,7 @@ auswerten.
   Ein Bot im Standby öffnet nichts Neues, löscht liegende Stop-Orders, führt eine offene Position nach seinen Regeln zu
   Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
   fragt, etwas Neues.
-- Den Standby kennen nur `suche/r6_bots.py` (dort läuft noch London GBP/USD), `suche/krypto4h_bot.py` und die drei Kopierer
+- Den Standby kennen nur `suche/r6_bots.py` (dort läuft noch London GBP/USD), `suche/krypto4h_bot.py` und die vier Kopierer
   in `suche/buendel_bot.py`. Ein anderer Bot braucht erst Code dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
   versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
@@ -174,6 +174,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | 4-Std.-Ausbruch Bitcoin und Ether (`krypto-ausbruch4h`) | [docs/bots/krypto-ausbruch4h.md](docs/bots/krypto-ausbruch4h.md) |
 | Bündel ohne Gold und Gold-Bündel (`buendel9`, `gold-buendel`) | [docs/bots/buendel.md](docs/bots/buendel.md) |
 | V1 mit wachsendem Einsatz (`v1-wachsend`) | [docs/bots/v1-wachsend.md](docs/bots/v1-wachsend.md) |
+| Verbund-Bot, 17 Bots verbunden mit eigenem Einsatz je Trade (`verbund`) | [docs/bots/verbund.md](docs/bots/verbund.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 
@@ -186,7 +187,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Ein Schluss zum Markt wird nur mit Beleg gebucht (`suche/schluss.py`): Die Position steht nicht mehr in der
   Liste des Kontos, und der bestätigte Kurs liegt höchstens einen Stop-Abstand vom Kurs des Laufs. Sonst bucht der
   Bot nichts und schließt im nächsten Lauf wieder oder liest den Kurs aus der Kontoaktivität. So arbeiten die Bots
-  mit Zeit-Ausstieg seit 19.11.2026 und die drei Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
+  mit Zeit-Ausstieg seit 19.11.2026 und die vier Kopierer, seit dem 22.12.2026 auch der Gold 4-Std.-Ausbruch, die
   Rücksetzer, London, der Noise-Bot Nasdaq, die Groß-Box, die Gold-Zonen und die Gold-Staffel.
 - **Der Kurs in der Bestätigung von Capital.com ist nicht immer der Schlusskurs** (18.11., 27.11., 08.12. und
   19.12.2026). Liegt er mehr als ein Viertel Stop-Abstand vom Kurs des Laufs weg, bucht der Bot den Kurs des Laufs.
@@ -228,7 +229,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   dem späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine
   einzelne Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die meisten Bots kaufen
   rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
-  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der drei Kopierer kommt bis zu eine
+  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der vier Kopierer kommt bis zu eine
   Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - Eine neue Rechnung, die auf `suche/rueckblick.py` aufbaut, läuft vor dem Versiegeln einmal durch `suche/zukunft_probe.py`. Das
   Programm ersetzt alles nach einem Einstieg durch andere Kurse und schaut, ob alte Trades sich ändern. Die 53 Fassungen des

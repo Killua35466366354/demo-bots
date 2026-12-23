@@ -1,6 +1,6 @@
 # Marken zum Verworfen-Archiv
 
-Von 336 Einträgen in `suche/VERWORFEN.md` lassen sich 133 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
+Von 340 Einträgen in `suche/VERWORFEN.md` lassen sich 133 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
 schlecht, 38 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
@@ -11,7 +11,7 @@ schlecht, 38 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(49), Tests in Prozent (15) und Einträge ohne beide Zahlen (139) bekommen keine Marke. Diese Datei baut
+(49), Tests in Prozent (15) und Einträge ohne beide Zahlen (143) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -64,7 +64,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell mit lernender Markt-Auswahl | 924 | 1,33 |
 | 4-Std.-Ausbruch Bitcoin, Ether mit vier Startzeiten | 1.262 | 1,29 |
 | Geduld auf fünf Indizes | 997 | 1,28 |
-| Große Box (Test) | 945 | 1,21 |
+| Große Box (Test) | 945 | 1,25 |
 | VIX-Sprung, 3 Stufen, Ziel 0,2 ATR | 833 | 1,18 |
 | Ausbruch aus der Spanne von 2 bis 6 Uhr Broker-Zeit | 955 | 1,17 |
 

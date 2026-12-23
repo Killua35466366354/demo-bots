@@ -95,10 +95,12 @@ FREMDE_DATEIEN = sb.GOLD_BOT_DATEIEN + ("konten.json", "r6-bots.json", "gold-gro
                                         "gold-hand.json")
 SEITE = {1: "Kauf", -1: "Verkauf"}
 NAMEN = {"SPXUSD": "US500", "NSXUSD": "US100", "GRXEUR": "DAX", "UKXGBP": "FTSE 100", "JPXJPY": "Nikkei 225"}
-# Werktage ohne VIX-Wert (Börse New York geschlossen), bis Ende 2027. Fehlt hier ein Feiertag, wartet der Bot am Tag
-# danach auf einen Wert, der nie kommt, und lässt den Tag aus. Er kauft dadurch nie mit einem falschen Wert.
-FEIERTAGE = ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
-             "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
+# Werktage ohne VIX-Wert, bis Ende 2027: nur Neujahr, Karfreitag und Weihnachten. An den anderen US-Feiertagen (zum
+# Beispiel Thanksgiving) schreibt Cboe seit Mai 2022 einen Schluss, und der Test benutzt ihn (FRED VIXCLS, geprüft am
+# 23.12.2026). Bis dahin standen sie auch hier, und am 26.11.2026 galt darum der Wert vom 25.11. als frisch. Fehlt hier ein
+# Tag, wartet der Bot am Tag danach auf einen Wert, der nie kommt, und lässt den Tag aus. Steht einer zu viel hier, hält
+# er einen alten Wert für frisch. VIX3M hat an diesen Feiertagen keinen Wert (suche/modell_indizes_bot.py).
+FEIERTAGE = ["2026-12-25", "2027-01-01", "2027-03-26", "2027-12-24"]
 REGEL = ("Tag nach einem VIX-Sprung (Fassungen vix_sprung_us und vix_sprung_welt): Schließt der VIX mindestens 10 % über "
          "dem Vortag, kauft der Bot US500, US100, DAX, FTSE 100 und Nikkei 225 mit dem ersten Kurs ab 22:30 New York, "
          "Notstop 3 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.")

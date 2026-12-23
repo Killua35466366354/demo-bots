@@ -6,10 +6,11 @@ echtes Geld.
 
 Kirons Wahl vom 11.11.2026 10:20 UTC ("Ja, Bruch-Variante als Demo-Bot") auf der Karte "Gold-Bot mit Zonen trotz
 durchgefallenem Test auf einem Demokonto starten?". Die Regel ist die Variante B_alle aus suche/VORAB_gold_zonen.yaml.
-Sie ist im Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades, Gewinnfaktor 1,51, +68,0 R,
-aber nur 78,2 % der Zufallsläufe geschlagen. Der Gewinn kam vor allem aus dem Goldanstieg. Der Bot ist ein
-Vorwärtstest auf Kirons Wunsch. Regeln, Abweichungen vom Test und Urteil stehen in suche/VORAB_gold_zonen_bot.yaml,
-Prüfsumme im Protokoll vor dem ersten Trade. Ohne passende Prüfsumme legt der Bot keine Order.
+Sie ist im Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 mit richtiger Uhr 183 Trades, Gewinnfaktor
+1,26, +34,2 R, aber nur 47,0 % der Zufallsläufe geschlagen (veröffentlicht waren 1,51 und 78,2 % mit falscher
+Sommer-Uhr). Der Gewinn kam vor allem aus dem Goldanstieg. Der Bot ist ein Vorwärtstest auf Kirons Wunsch. Regeln,
+Abweichungen vom Test und Urteil stehen in suche/VORAB_gold_zonen_bot.yaml, Prüfsumme im Protokoll vor dem ersten
+Trade. Ohne passende Prüfsumme legt der Bot keine Order.
 
 Regel kurz (Rechnung in suche/gold_zonen.py, dieselben Funktionen wie im Test):
 - Zonen aus bestätigten Swing-Hochs und Swing-Tiefs fertiger 4-Std.-Kerzen. Schließt eine 4-Std.-Kerze jenseits der
@@ -82,9 +83,9 @@ REGEL = ("Bruch mit Rollenwechsel: Schließt eine 4-Std.-Kerze jenseits einer Zo
          "alten Linie in Richtung des Bruchs (30 Kerzen gültig). Stop 0,25 ATR hinter der Zone, nach 2 R Einstand, Ziel "
          "die nächste Zone der Gegenseite ab 4 R, sonst 10 R, höchstens 14 Tage. Ein Trade und eine Order gleichzeitig, "
          "5 € Risiko.")
-TEST = ("Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, "
-        "Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). "
-        "2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.")
+TEST = ("Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 183 Trades (1,23 je Woche), GF 1,26, +34,2 R, "
+        "Zufall nur 47,0 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 37,3 R, Shorts im Minus (GF 0,85). "
+        "Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,51). Läuft auf Kirons Wunsch als Vorwärtstest.")
 
 _num = sb._num
 _jetzt = sb._jetzt

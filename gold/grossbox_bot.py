@@ -6,8 +6,10 @@
 Kirons Wahl vom 10.11.2026 17:35 UTC ("Gold Groß-Box" auf der Karte "Welche Strategie soll mit der neuen Regel live
 auf Demo?"). Grundlage ist die neue Bewertung (suche/VORAB_bewertung_2024_26.yaml, 2024 bis 2026 zählt): 11/2024 bis
 10/2026 945 Trades, 9,1 je Woche, Gewinnfaktor 1,21, 1,5-facher Spread 1,15, Zufall 95,5 %. Größter Rückgang im
-Backtest 76,7 R. Regeln und Urteil in suche/VORAB_gold_grossbox.yaml, Prüfsumme im Protokoll vor dem ersten Trade, ohne
-passende Prüfsumme öffnet der Bot nichts.
+Backtest 76,7 R. Das war mit falscher Sommer-Uhr, richtig sind 945 Trades, Gewinnfaktor 1,25, 1,5-facher Spread 1,19,
+Rückgang 67,7 R (berichtigt am 23.12.2026). Ab 01/2024 sind es nur 1,13, unter der Hürde 1,2. Regeln und Urteil in
+suche/VORAB_gold_grossbox.yaml, Prüfsumme im Protokoll vor dem ersten Trade, ohne passende Prüfsumme öffnet der Bot
+nichts.
 
 Regeln (gold/tiktok_schatten.gross_box, kerze=False, auf 15-Min.-Bid-Kerzen):
 - Große Box = SuperTrend 20/2 auf fertigen 1-Std.-Kerzen und letzter 4-Std.-Strukturbruch zeigen gleich, sie endet,
@@ -75,8 +77,9 @@ SEITE = {1: "Kauf", -1: "Verkauf"}
 REGEL = ("Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in "
          "Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel "
          "bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.")
-TEST = ("Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,21, +93 R, 1,5x Spread 1,15, Zufall "
-        "95,5 %. Größter Rückgang 76,7 R, 53 % der Wochen im Minus. 2024-26 war ein starker Gold-Aufwärtstrend.")
+TEST = ("Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter "
+        "Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt "
+        "am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R).")
 
 
 def vorab_ok() -> bool:
@@ -278,11 +281,14 @@ class Lauf:
                 continue
             d = tr["richtung"]
             size = sum(t["size"] for t in tr["teile"])
-            r = sum(t["size"] * d * (t["exit"] - t["entry"]) for t in tr["teile"]) / (size * tr["dist"])
+            # R zählt auf die geplante Größe: Kam nur ein Teil zustande, ist auch nur dieser Teil des Risikos eingesetzt.
+            # Bis zum 23.12.2026 zählte ein Drittel als ganzer Trade (13.11.2026, +1,007 statt +0,31 R).
+            plan = max(float(tr.get("size_geplant") or 0), size)
+            r = sum(t["size"] * d * (t["exit"] - t["entry"]) for t in tr["teile"]) / (plan * tr["dist"])
             pnl_usd = sum(t["size"] * (self.q.lot or 1.0) * d * (t["exit"] - t["entry"]) for t in tr["teile"])
             rate = self.q.eur_rate
             rec = {**{k: tr[k] for k in ("id", "art", "signal", "einstieg_zeit", "opened_utc", "dist", "richtung")},
-                   "seite": SEITE[d], "size": round(size, 4),
+                   "seite": SEITE[d], "size": round(size, 4), "size_geplant": round(plan, 4),
                    "entry": round(sum(t["size"] * t["entry"] for t in tr["teile"]) / size, 2),
                    "exit": round(sum(t["size"] * t["exit"] for t in tr["teile"]) / size, 2),
                    "closed_utc": self.stamp, "r": round(r, 3), "pnl_usd": round(pnl_usd, 2),
@@ -328,6 +334,23 @@ class Lauf:
                     self.schliesse(tr, t, "neue_box")
 
     # ---- Neuer Trade ----
+
+    def neue_position(self, gold: list[dict], vorher: set[str], d: int | None = None,
+                      size: float | None = None) -> tuple[list[dict], dict | None]:
+        """Liest nach einer Order die Gold-Positionen und sucht die eine, die vorher nicht da war. Kam keine Bestätigung,
+        nennt der Aufrufer Richtung und Größe, dann muss beides passen: Am 13.11.2026 lag Teil 2 beim Broker, der Bot
+        kannte ihn nicht und ließ fünf Tage lang jeden Einstieg aus ("fremde Gold-Position"). Ist die Liste nicht lesbar
+        oder nicht genau eine Position neu: die alte Liste oder keine Position, nie ein Abbruch mit offenem Trade."""
+        try:
+            gold = [p for p in self.client.positions() if p.get("market", {}).get("epic") == EPIC]
+        except Exception as err:                # noqa: BLE001 - Teil 1 kann schon offen sein und muss ins Buch
+            self.ev("Positionen nicht lesbar", fehler=str(err)[:200])
+            return gold, None
+        neu = [p["position"] for p in gold if str(p["position"].get("dealId")) not in vorher]
+        if size is not None:
+            seite = "BUY" if d > 0 else "SELL"
+            neu = [p for p in neu if p.get("direction") == seite and abs((_num(p.get("size")) or 0) - size) < 1e-9]
+        return gold, neu[0] if len(neu) == 1 else None
 
     def einstieg(self, b: ts.Basis, n: int, trades: list[dict], gold: list[dict], fremde: list[dict],
                  available_eur: float | None) -> None:
@@ -380,7 +403,8 @@ class Lauf:
         abst = [ZIEL_R * dist, None]
         tr = {"id": f"{t_ph:%Y-%m-%dT%H:%M}", "art": sig.get("art"), "richtung": d, "signal": sig["signal"],
               "einstieg_zeit": str(t_ph), "opened_utc": self.stamp, "dist": round(dist, 2),
-              "sim_einstieg": sig["einstieg"], "teile": [], "tp1": False, "einstand": None, "box_ende": None}
+              "sim_einstieg": sig["einstieg"], "size_geplant": round(sum(sizes), 8), "teile": [], "tp1": False,
+              "einstand": None, "box_ende": None}
         if not self.send:
             self.ev("würde " + ("kaufen" if d > 0 else "verkaufen"), **info, groessen=sizes,
                     ziele=[None if a is None else round(a, 2) for a in abst])
@@ -393,13 +417,16 @@ class Lauf:
                 conf = open_market(self.client, EPIC, d, order)
             except Exception as err:            # noqa: BLE001 - kein zweiter Versuch, damit nichts doppelt entsteht
                 self.ev("Order fehlgeschlagen", teil=nr, fehler=str(err)[:200])
-                break
-            if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
-                self.ev("Order abgelehnt", teil=nr, grund=(conf or {}).get("reason"))
-                break
-            gold = [p for p in self.client.positions() if p.get("market", {}).get("epic") == EPIC]
-            neu = [p for p in gold if str(p["position"].get("dealId")) not in vorher]
-            pos = neu[0]["position"] if len(neu) == 1 else None
+                gold, pos = self.neue_position(gold, vorher, d, size)
+                if pos is None:
+                    break
+                self.ev("Position trotzdem beim Broker", teil=nr, dealId=str(pos.get("dealId")))
+                conf = {}
+            else:
+                if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
+                    self.ev("Order abgelehnt", teil=nr, grund=(conf or {}).get("reason"))
+                    break
+                gold, pos = self.neue_position(gold, vorher)
             deal = str(pos.get("dealId")) if pos else str(((conf or {}).get("affectedDeals") or [{}])[0].get("dealId")
                                                            or conf.get("dealId"))
             level = (_num(pos.get("level")) if pos else _num((conf or {}).get("level"))) or (

@@ -176,9 +176,9 @@ def test_fassungen_kommen_aus_den_versiegelten_runden(w):
 @pytest.mark.parametrize("tag, erwartet", [
     ("2026-11-24", "2026-11-23"),
     ("2026-11-23", "2026-11-20"),                                # Montag: Wert vom Freitag
-    ("2026-11-27", "2026-11-25"),                                # Thanksgiving ohne Wert
+    ("2026-11-27", "2026-11-26"),                                # Thanksgiving hat einen Wert (Cboe 26,80)
     ("2026-12-28", "2026-12-24"),                                # Weihnachten ohne Wert
-    ("2027-01-19", "2027-01-15"),                                # Martin Luther King Day
+    ("2027-01-19", "2027-01-18"),                                # Martin Luther King Day hat einen Wert
     ("2027-03-29", "2027-03-25"),                                # Karfreitag
 ])
 def test_erwarteter_vix_wert(tag, erwartet):
@@ -188,6 +188,18 @@ def test_erwarteter_vix_wert(tag, erwartet):
 def test_feiertage_sind_werktage_und_reichen_bis_ende_2027():
     tage = pd.DatetimeIndex(vb.FEIERTAGE)
     assert (tage.weekday < 5).all() and tage.is_monotonic_increasing and tage.max().year == 2027
+    # nur Neujahr, Karfreitag und Weihnachten: An jedem anderen US-Feiertag schreibt Cboe einen VIX-Schluss
+    assert {(t.month, t.day) for t in tage} == {(12, 25), (1, 1), (3, 26), (12, 24)}
+
+
+def test_alter_wert_nach_einem_us_feiertag_ist_nicht_frisch(w):
+    """Abend des 26.11.2026: Cboe hatte erst den Wert vom 25.11. Der Bot hielt ihn für frisch und rechnete mit +7,3 %, nach
+    der Regel zählt der Wert vom 26.11. (-5,3 %)."""
+    vix = pd.Series([26.36, 28.29], index=pd.to_datetime(["2026-11-24", "2026-11-25"]))
+    assert vb.vix_stand(vix, pd.Timestamp("2026-11-27")) == {"datum": "2026-11-25", "erwartet": "2026-11-26",
+                                                             "frisch": False}
+    vix[pd.Timestamp("2026-11-26")] = 26.80
+    assert vb.vix_stand(vix, pd.Timestamp("2026-11-27"))["frisch"]
 
 
 def test_vix_von_cboe_wie_die_fred_datei(w, tmp_path):

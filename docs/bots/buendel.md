@@ -31,11 +31,16 @@
   zählt. Backtest (Auskunft, an denselben Monaten ausgesucht, 2026 mit eigenen 700 €): Bündel aus 9 Bots 9,2 %
   Rendite pro Monat, ohne Gold 5,5 % (84 % des Gewinns über zwei Jahre von den Scalpern, deren Test durchgefallen ist),
   Gold-Bündel 3,6 % (5 von 10 Monaten im Minus, 198 Käufe +109 R, 159 Verkäufe +9 R).
+- Beim Gold-Bündel waren zwei Trade-Listen falsch (`gold-cb` ließ Trades mit großem Stop weg, `gold-zonen` hatte im Sommer die
+  falsche Uhr). Richtig sind 384 Trades, 32,50 € im Monat (4,6 % von 700 €) und 2026 24 € im Monat (3,4 %), 220 Käufe +94 R und
+  164 Verkäufe +17 R (berichtigt am 23.12.2026). 2026 verdiente `gold-cb` darin nichts mehr. Rechnet man die Kopien so spät wie
+  live, bleiben 2026 rund 6 € im Monat, diese Zahl ist aber wacklig. Der Rückblick der ersten Regel mit 9 Bots zählt 996 Trades
+  und 75,60 € im Monat, nicht 993 und 76,50 €. Der Wächter lehnte keinen Trade ab.
 - Die 5,5 % sind zu gut (Messung des Verbesserungs-Komitees vom 22.12.2026, Projektordner
   `verbesserung/stopkosten/ERGEBNIS.md`). Der Rückblick ließ die Kopie zum Kurs der Quelle einsteigen. Live kommt die
   Kopie eines Scalpers rund 17 Minuten nach dem Plan. Nachgerechnet wird aus +121 R für die Scalper-Kopien +56 R (264
   Trades, 11/2024 bis 10/2026), für 2026 bleiben grob 18 € statt 38 € im Monat (2,6 % Rendite pro Monat). Bei den
-  Gold-Kopien war kein Unterschied messbar. Der Satz steht auch im Vergleich (`NACHTRAG` in `suche/vergleich.py`). Neue
+  Gold-Kopien war gegen ihre Quelle kein Unterschied messbar. Der Satz steht auch im Vergleich (`NACHTRAG` in `suche/vergleich.py`). Neue
   Rückblicke mit Kopien rechnen die Verspätung mit.
 - Beide laufen im 15-Minuten-Lauf nach den anderen Bots, erst `buendel9`, dann `gold-buendel`, danach `v1-wachsend`,
   alle drei im Schritt `buendel` mit einer Anmeldung (`main` mit mehreren `--regel`). Drei Anmeldungen kurz

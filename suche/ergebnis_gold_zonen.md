@@ -1,5 +1,22 @@
 # Gold-Zonen und News: Ergebnis
 
+**Nachtrag vom 23.12.2026, die Zahlen unten haben im Sommer die falsche Uhr.** Die Kerzen standen im europäischen Sommer eine Stunde zu
+spät (Projektordner `strategie-suche/daten/LIESMICH_zeit.md`), darum waren die 4-Std.-Kerzen dort falsch geschnitten. Mit der richtigen Uhr
+bleibt es bei 0 von 6, aber die Zahlen sind andere. Bei `A_aussen_hintergrund` schlägt der Zufallsvergleich mit 96,2 % die 95 %, Holm über
+alle 6 (p 0,038 gegen 0,0083) hält er nicht.
+
+| Variante, richtige Uhr | Trades | Gewinnfaktor | Summe R | 1,5x Kosten | Hälfte 1 | Hälfte 2 | 2026 | Zufall | 2024, 2025, 2026 in R |
+|---|---|---|---|---|---|---|---|---|---|
+| A_aussen_alle | 348 | 1,13 | 36,0 | 0,94 | 0,90 | 1,35 | 1,93 | 93,3 % | -24,2, -8,1, 68,3 |
+| A_aussen_hintergrund | 172 | 1,84 | 108,0 | 1,49 | 1,31 | 2,31 | 3,50 | 96,2 % | -4,7, 16,4, 96,3 |
+| A_innen_alle | 264 | 0,84 | -30,9 | 0,81 | 1,01 | 0,69 | 1,04 | 31,0 % | 7,0, -40,0, 2,1 |
+| A_innen_hintergrund | 161 | 1,19 | 20,6 | 1,15 | 1,37 | 1,00 | 1,29 | 34,2 % | 13,4, -2,3, 9,5 |
+| B_news | 32 | 2,60 | 32,3 | 2,53 | 1,28 | 5,35 | 6,59 | 86,1 % | -3,0, 18,3, 17,0 |
+| B_alle (läuft als Gold-Zonen-Bot) | 183 | 1,26 | 34,2 | 1,15 | 0,98 | 1,58 | 1,98 | 47,0 % | -16,0, 19,6, 30,5 |
+
+Der Bot auf Demo hängt an echten Capital.com-Kerzen, ihn betrifft der Fehler nicht. 2015 bis 2023 ist nicht neu gerechnet. Ab hier folgt der
+Bericht, wie er am Tag der Rechnung war.
+
 Regeln: suche/VORAB_gold_zonen.yaml (Prüfsumme 1975a3ed im Protokoll, festgelegt vor der Rechnung). Daten: XAUUSD 5 Min. (HistData), Spread 0,50 USD, Übernachtgebühr eingerechnet.
 Zonen im ganzen Zeitraum: 2313. Hauptfenster: Einstieg 01.01.2024 bis 30.10.2026.
 

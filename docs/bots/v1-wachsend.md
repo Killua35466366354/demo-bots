@@ -14,5 +14,9 @@
 - Vorher geprüft und durchgefallen: drei live erkennbare Gründe für die tiefen Rückgänge von V1
   (`suche/ergebnis_v1_rueckgang.md`, 0 von 3, umdrehen war überall schlechter). Darum hat er keinen Filter. Rückblick
   (Auskunft, an denselben Monaten ausgesucht): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, Rückgang 33 %.
+  Das ist zu gut (berichtigt am 23.12.2026). Mit den richtigen Gold-Trades und Scalper-Kopien, die wie live rund 15 Minuten
+  später kaufen, sind es rund 1.400 €. Ab November 2024 werden aus 11.112 € rund 2.400 €, und der tiefste Rückgang ist 61
+  statt 50 %. Kaufen auch die Gold-Kopien so spät wie live, bleiben ab Januar 2026 rund 900 €, diese Zahl ist aber wacklig.
+  Die 2 % Einsatz je Trade sind darum keine Vorlage für ein echtes Konto.
   Urteil nach `suche/VORAB_aufstieg_alle.yaml` einzeln (100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3). Echtes Geld
   entscheidet nur Kiron.

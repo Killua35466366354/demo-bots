@@ -200,10 +200,11 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.
-- Eine Regel, die auf eine schnelle Gegenbewegung wettet oder Kerzen bis 15 Minuten nutzt, wird vor dem Start auf Demo auch
-  mit zwei und fünf Minuten Verspätung gerechnet (Lehre 88). Die Bots kaufen rund zwei Minuten nach der Signalkerze, und
-  Bollinger Krypto verliert dadurch die Hälfte seines Rückblicks (`suche/ergebnis_kaufmethoden.md`). Das ist Auskunft und
-  keine Hürde und steht vorab in der VORAB-Datei.
+- Eine Regel, die auf eine schnelle Bewegung wettet (weiter oder zurück) oder Kerzen bis 15 Minuten nutzt, wird vor dem
+  Start auf Demo auch mit einer bis fünf Minuten Verspätung gerechnet (Lehre 88). Dabei wandern Stop, Ziel und Größe mit dem
+  späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine einzelne
+  Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die Bots kaufen rund zwei Minuten nach
+  der Signalkerze, die des 5-Minuten-Laufs rund vier. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - `suche/VERWORFEN_MARKEN.md` sagt je altem Test, ob er klar schlecht war oder nur zu wenig Daten hatte. Nach jedem
   neuen Archiv-Eintrag `strategie-katalog/marken_bauen.py` im Projektordner laufen lassen.
 - Texte für Kiron: Deutsch, einfache ganze Sätze, zuerst was er tun muss, Schritte nummeriert mit direktem Link.

@@ -232,6 +232,79 @@ def test_verkauf(welt):
     assert all(c[2]["direction"] == "SELL" for c in k.calls if c[0] == "POST")
 
 
+def _teil2(k: Konto, fall: str):
+    """Order für Teil 2: "404" führt aus, aber die Bestätigung kommt nicht (13.11.2026), "weg" führt nicht aus und bestätigt
+    nichts, "abgelehnt" ist eine Ablehnung des Brokers."""
+    echt, ref_fehlt = k._request, []
+
+    def request(method, path, json=None):
+        zweite = method == "POST" and sum(c[0] == "POST" for c in k.calls) == 1
+        antwort = echt(method, path, json)
+        if zweite:
+            if fall != "404":
+                k.pos.pop(f"D{k.nr}")
+            if fall == "abgelehnt":
+                k.refs[antwort.data["dealReference"]] = {"dealStatus": "REJECTED", "reason": "RISK_CHECK"}
+            else:
+                ref_fehlt.append(antwort.data["dealReference"])
+        return antwort
+
+    def confirm(ref):
+        if ref in ref_fehlt:
+            raise RuntimeError('GET /confirms -> 404: {"errorCode":"error.not-found.dealReference"}')
+        return k.refs.get(ref, {"dealStatus": "ACCEPTED"})
+
+    k._request, k.confirm = request, confirm
+
+
+def test_teil_2_ohne_bestaetigung_liegt_trotzdem_beim_broker(welt):
+    """Der Bot findet die Position in der Liste, führt sie und nimmt den nächsten Einstieg nicht als fremd."""
+    welt["trades"] = [_signal(d=-1)]
+    welt["box"] = -1
+    k = Konto()
+    _teil2(k, "404")
+    st, log, _, _ = gb.run(k, {}, NOW)
+    assert [t["size"] for t in st["offen"][0]["teile"]] == [0.09, 0.18]
+    assert {t["dealId"] for t in st["offen"][0]["teile"]} == set(k.pos)
+    assert {"Order fehlgeschlagen", "Position trotzdem beim Broker", "Verkauf eröffnet"} <= {x["event"] for x in log}
+    _, log, _, _ = gb.run(k, st, NOW)
+    assert "fremde Gold-Position" not in {x["event"] for x in log}
+
+
+@pytest.mark.parametrize("fall", ["weg", "abgelehnt"])
+def test_nur_ein_drittel_zaehlt_als_ein_drittel(welt, fall):
+    """Kommt Teil 2 nicht zustande, ist nur ein Drittel des Risikos eingesetzt, im Gewinn wie im Verlust."""
+    for kurs, grund, r in ((4020.3, "TP", 0.333), (3980.3, "SL", -0.333)):
+        welt["trades"] = [_signal(d=1)]
+        k = Konto()
+        _teil2(k, fall)
+        st, log, _, _ = gb.run(k, {}, NOW)
+        tr = st["offen"][0]
+        assert [t["size"] for t in tr["teile"]] == [0.09] and tr["size_geplant"] == 0.27
+        k.acts = {tr["teile"][0]["dealId"]: _zu(kurs, grund)}
+        k.pos.clear()
+        welt["trades"] = []
+        _, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+        assert fertig[0]["r"] == r and fertig[0]["size"] == 0.09 and fertig[0]["size_geplant"] == 0.27
+
+
+def test_positionen_nach_der_order_nicht_lesbar(welt):
+    """Teil 1 ist offen und muss ins Buch, auch wenn die Liste danach nicht kommt. Dann zählt die Bestätigung."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    echt = k.positions
+
+    def positions():
+        if any(c[0] == "POST" for c in k.calls):
+            raise RuntimeError("Netz weg")
+        return echt()
+
+    k.positions = positions
+    st, log, _, _ = gb.run(k, {}, NOW)
+    assert {t["dealId"] for t in st["offen"][0]["teile"]} == set(k.pos) and len(k.pos) == 2
+    assert [x["event"] for x in log].count("Positionen nicht lesbar") == 2
+
+
 def test_nie_auf_dem_hauptkonto(welt):
     welt["trades"] = [_signal()]
     k = Konto(konto6=False)
@@ -480,6 +553,19 @@ def test_einstand_scheitert_dann_versucht_es_der_naechste_lauf(welt):
     k.acts["aP1"] = _zu(4008.0)
     st, _, fertig, _ = gb.run(k, st, NOW)
     assert fertig[0]["teile"][1]["grund"] == "beim Broker (USER)"
+
+
+def test_schlusskurs_eines_drittels_wird_auf_die_geplante_groesse_berichtigt():
+    """Der Schritt "Schlusskurse nachprüfen" teilt wie der Bot durch die geplante Größe, bei alten Trades ohne das Feld
+    durch die Größe der Teile."""
+    from suche.schluss_pruefen import berichtigt_teil
+    t = {"id": "x", "richtung": 1, "dist": 10.0, "size": 0.04, "size_geplant": 0.12, "entry": 4000.0, "exit": 4010.0,
+         "r": 0.333, "pnl_usd": 0.4, "pnl_eur": 0.37,
+         "teile": [{"dealId": "a", "size": 0.04, "entry": 4000.0, "exit": 4010.0, "grund": "ziel", "ziel_nr": 1}]}
+    neu = berichtigt_teil(t, 0, 4004.0, 1.0, 1.08, "2026-12-23T00:00:00")
+    assert neu["r"] == pytest.approx(0.04 * 4.0 / (0.12 * 10.0), abs=1e-3) and neu["exit_confirm"] == 4010.0
+    alt = berichtigt_teil({**{k: v for k, v in t.items() if k != "size_geplant"}, "r": 1.0}, 0, 4004.0, 1.0, 1.08, "s")
+    assert alt["r"] == 0.4
 
 
 def test_pause_ab_minus_25_r(welt):

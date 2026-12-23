@@ -1,0 +1,181 @@
+# Gold-Extrem-Runde vom 23.12.2026: Lohnt ein Trade, wenn Gold auf einmal besonders tief oder hoch steht, und lässt sich
+# die Richtung für den Tag und die Nacht aus Zahlen vorhersagen? Festgelegt, BEVOR diese Regeln mit Kursen ab 2024
+# gerechnet wurden (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md). Code: suche/gold_extrem.py.
+#
+# Woher die Idee kommt: Kirons Nachricht vom 23.12.2026 11:14 UTC, wörtlich: "kannst du auch die idee probieren, so das
+# bauchgefühl + weltchecker + weltverstänis und so, zusammenlaufen um den tag und nacht in dem gold-chart als generelle
+# bewegung zu predicten,… so das eine gewisse richtung erraten werden kann für chart musstet, wenn gold aufeinmal
+# besonders tief ist oder besonders hoch unterbestimmten Bedingungen das mann daraus trades machen könnte um profitable
+# dadurch zu sein oder es als info hilfe nutzten".
+#
+# Gelesen wird das so (eigene Festlegung, Kiron hat keine Zahlen genannt):
+# - "auf einmal besonders tief oder hoch": Gold lief in einem Handelstag mindestens einen ganzen normalen Tag weit
+#   (ATR 14), oder es steht mindestens 1,75 normale Tage vom Schnitt der letzten 20 Tage weg.
+# - "unter bestimmten Bedingungen": mit oder ohne sichtbaren Grund (Dollar, großer US-Termin), oder gegen den Tagestrend.
+# - "Tag und Nacht": 9 bis 21 Uhr und 21 bis 9 Uhr Berliner Zeit.
+# - Bauchgefühl, Nachrichten und Weltchecker lassen sich nicht ehrlich rückwärts rechnen, weil ein Sprachmodell die alten
+#   Kurse kennt. Dieser Teil wird nur nach vorn gezählt, in einer eigenen Datei (Gold-Kompass, ab 04.01.2027).
+#
+# Ehrlich vorab (Archiv, suche/IDEEN.md, Gold-Lernjournal):
+# - Gold-Matrix (11.11.2026, 54.375 Varianten): Umkehr am 2,5-fachen Band bis 4 Std. und Rücksetzer im Trend, keine
+#   bestanden. Auf Tagesebene mit Bedingungen wurde es nie gerechnet.
+# - Gold über Nacht kaufen (0,73 nach Kosten), Realzins und Gold (0,64), Gold/Silber-Paar (0,53), Gold nach einem
+#   Schocktag an der Börse (0,67) und das Vorhersage-Modell auf Devisen (0,57) fielen durch. Dasselbe Modell auf Indizes
+#   bestand und läuft als modell-indizes.
+# - Für Gold-Ideen gibt es seit dem 04.11.2026 kein unberührtes Zeitfenster mehr. Ein Bestehen hier sortiert nur vor und
+#   muss nach vorn bestätigt werden (Hinweis des Gold-Threads vom 23.12.2026).
+# - Die Schwellen sind nach der Häufigkeit gewählt, nicht nach dem Ergebnis: Vor dem Siegel wurde nur gezählt, wie oft
+#   Gold sie 2024 bis 2026 erreicht (80 bis 232 Fälle, siehe vor_dem_siegel).
+# - Fassung 1 und 2 sind fast Spiegelbilder, die Varianten sind also nicht unabhängig. Holm zählt alle acht.
+
+format: 1
+gold_extrem:
+  fenster:
+    von: "2024-01-01"            # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml
+    bis: "2026-10-30"            # Ende der HistData-Kurse
+    mitte: "2025-06-01"          # Hälfte 1 bis 31.05.2025, Hälfte 2 ab 01.06.2025
+    aeltere_jahre: Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.
+    eine_stufe: Es gibt keine Auswahl-Stufe. Alle acht Varianten stehen hier fest und werden einmal gerechnet.
+
+  daten:
+    quelle: HistData 5-Minuten-Kerzen (Bid), echtes UTC, wie suche/rueckblick_daten.py (Spread-Profil von Capital.com).
+    handelstag: beginnt 17:00 New York und heißt wie der Kalendertag, an dem er endet. Montag bis Freitag.
+    krypto_alle_tage: []
+    min_kerzen_je_tag: 60
+    ab: {}
+    pause_min: 60                # kein Einstieg in der Stunde 17 bis 18 Uhr New York (Tageswechsel)
+    fremd: >-
+      DFII10 (US-Realzins 10 Jahre), VIXCLS (Angst-Index Aktien) und GVZCLS (Angst-Index Gold) von FRED, Projektordner
+      strategie-suche/daten/fred. Es zählen nur Werte, deren Datum mindestens zwei Tage vor dem Handelstag liegt.
+
+  trend:
+    regel: >-
+      Wie suche/VORAB_rueckblick.yaml. Aufwärts, wenn der Tagesschluss über dem EMA 50 der Tagesschlüsse liegt und der
+      EMA über seinem Wert von vor 5 Tagen, abwärts spiegelbildlich, sonst kein Trend. Es zählt der Trend am Ende des
+      Vortags.
+    vorlauf_tage: 100
+
+  kosten:
+    spread: Median des echten Capital.com-Spreads je Viertelstunde der New Yorker Uhr (Gold meist 0,50 USD).
+    rutschen_spread: 0.5         # Schutz-Stops füllen einen halben Spread schlechter
+    robust_faktor: 1.5           # zweite Rechnung mit 1,5-fachem Spread und 1,5-fachem Rutschen
+    nacht_pro_jahr:              # je Kalendernacht über 17:00 New York
+      index: {long: 0.065, short: 0.02}
+      metall: {long: 0.065, short: 0.02}
+      fx: {long: 0.02, short: 0.02}
+    kerze: Berührt eine Kerze den Stop, zählt der Stop. Springt die Eröffnung über den Stop, zählt die Eröffnung.
+    ergebnis: R = (Ergebnis in Kurspunkten minus Übernachtgebühr) geteilt durch den Stop-Abstand
+    eine_position: Höchstens ein Trade gleichzeitig je Variante. Ein Signal, während ein Trade läuft, verfällt.
+
+  messung:                       # gilt für alle Extrem-Regeln
+    kerzen: 276                  # ein Handelstag Gold in 5-Minuten-Kerzen
+    schnitt_tage: 20
+    korb: {EURUSD: -0.576, USDJPY: 0.136, GBPUSD: -0.119, USDCAD: 0.091, USDCHF: 0.036}   # Dollar-Korb der Gold-Matrix
+    max_alter_min: 120
+    streuung_punkte: 1380        # Streuung des Dollar-Wegs aus den Messpunkten davor (rund 60 Handelstage)
+    dollar_streuungen: 0.5
+    termin_stunden: 24
+    halte_stunden: 24
+    stop_atr: 1.0
+    sperre_utc: [1255, 1385]
+
+  regel_text: >-
+    Messpunkt ist jede volle Stunde mit einer 5-Minuten-Kerze. Weg = (letzter Schluss minus Schluss 276 Kerzen davor)
+    geteilt durch ATR 14 der Tage bis zum Vortag. Abstand = (letzter Schluss minus Schnitt der 20 Tagesschlüsse bis zum
+    Vortag) geteilt durch denselben ATR. Ein Signal gibt es nur, wenn die Schwelle an diesem Messpunkt erreicht ist und
+    am Messpunkt davor noch nicht. "zurueck" handelt gegen die Bewegung (tief kaufen, hoch verkaufen), "weiter" mit ihr.
+    Grund: Der Dollar-Korb lief über dieselbe Zeit gegen Gold, mindestens 0,5 seiner Streuung, oder in den 24 Stunden
+    davor war Fed, US-Inflation oder US-Arbeitsmarkt (gold/v2/termine.yaml). Fehlt der Dollar-Wert, zählt nur der Termin.
+    Einstieg zur Eröffnung der Kerze am Messpunkt zum Markt. Stop ein ATR vom Bid beim Einstieg, kein Ziel, Ausstieg 24
+    Stunden später zum Markt, fällt das auf ein Wochenende, 48 Stunden später. Kein Einstieg von 20:55 bis 23:05 UTC und
+    in der Stunde 17 bis 18 Uhr New York.
+    Modelle: Für jeden Handelstag schätzt eine logistische Regression mit Strafe 10, ob Gold am Ende des Fensters höher
+    steht als am Anfang. Merkmale, alle vor dem Einstieg bekannt: Weg von Gold über 138, 276, 1380 und 5520 Kerzen,
+    Abstand vom 20- und 50-Tage-Schnitt, Tagestrend, Weg von Dollar-Korb, Silber und S&P 500 über 138, 276 und 1380
+    Gold-Kerzen, Realzins, VIX und Gold-VIX mit ihrer Änderung über 5 Werte, großer US-Termin im Fenster, Wochentag. Das
+    Modell lernt zu jedem Jahresbeginn neu, nur mit allen Jahren davor. Ab 54 % für "steigt" wird gekauft, bis 46 %
+    verkauft. Einstieg zu Beginn des Fensters, Stop ein ATR, Ausstieg am Ende des Fensters.
+
+  regeln:
+    ploetzlich_zurueck:  {art: extrem, mass: weg,     schwelle: 1.0,  handel: zurueck}
+    ploetzlich_weiter:   {art: extrem, mass: weg,     schwelle: 1.0,  handel: weiter}
+    ohne_grund_zurueck:  {art: extrem, mass: weg,     schwelle: 1.0,  handel: zurueck, bedingung: ohne_grund}
+    mit_grund_weiter:    {art: extrem, mass: weg,     schwelle: 1.0,  handel: weiter,  bedingung: mit_grund}
+    gegen_trend_zurueck: {art: extrem, mass: weg,     schwelle: 0.75, handel: zurueck, bedingung: gegen_trend}
+    weit_weg_zurueck:    {art: extrem, mass: abstand, schwelle: 1.75, handel: zurueck}
+    modell_tag:   {art: modell, fenster: TAG,   wege_kerzen: [138, 276, 1380, 5520], schnitt_tage: [20, 50], fremde: [XAGUSD, SPXUSD], fremde_kerzen: [138, 276, 1380], fremde_alter_min: 180, reihen: [DFII10, VIXCLS, GVZCLS], toleranz_min: 30, strafe: 10.0, abstand: 0.04, min_lernzeilen: 700, min_lernjahre: 3, stop_atr: 1.0}
+    modell_nacht: {art: modell, fenster: NACHT, wege_kerzen: [138, 276, 1380, 5520], schnitt_tage: [20, 50], fremde: [XAGUSD, SPXUSD], fremde_kerzen: [138, 276, 1380], fremde_alter_min: 180, reihen: [DFII10, VIXCLS, GVZCLS], toleranz_min: 30, strafe: 10.0, abstand: 0.04, min_lernzeilen: 700, min_lernjahre: 3, stop_atr: 1.0}
+
+  varianten:                     # genau diese acht, nur Gold
+    ploetzlich_zurueck:  {regel: ploetzlich_zurueck,  maerkte: [XAUUSD]}
+    ploetzlich_weiter:   {regel: ploetzlich_weiter,   maerkte: [XAUUSD]}
+    ohne_grund_zurueck:  {regel: ohne_grund_zurueck,  maerkte: [XAUUSD]}
+    mit_grund_weiter:    {regel: mit_grund_weiter,    maerkte: [XAUUSD]}
+    gegen_trend_zurueck: {regel: gegen_trend_zurueck, maerkte: [XAUUSD]}
+    weit_weg_zurueck:    {regel: weit_weg_zurueck,    maerkte: [XAUUSD]}
+    modell_tag:          {regel: modell_tag,          maerkte: [XAUUSD]}
+    modell_nacht:        {regel: modell_nacht,        maerkte: [XAUUSD]}
+
+  zwilling:
+    regel: Wie suche/VORAB_rueckblick.yaml. Die ganze Variante wandert als Block um k gültige Handelstage nach vorn.
+    schwankung: Stop-Abstand und Spread des Zwillings sind die des echten Trades mal ATR 14 der Handelstage am Zwilling geteilt durch denselben ATR am echten Einstieg.
+    verschiebungen: 1 bis N minus 61, N ist die Zahl gültiger Handelstage im Fenster.
+    sperre_davor_tage: 60
+    spaet_min: 60
+    kennzahlen: p = (1 + Läufe mit mindestens der echten Summe) / (Läufe + 1). z = (echte Summe minus Mittel) / Standardabweichung.
+    was_er_misst: >-
+      Ob die Zeitpunkte mehr bringen als dieselben Trades (Uhrzeit, Richtung, Haltedauer, Stop) an beliebigen anderen
+      Handelstagen. Gold stieg 2024 bis 2026 stark. Ein Vorteil allein aus "meistens gekauft" steckt auch in den
+      Zwillingen und zählt darum nicht.
+
+  huerden:                       # suche/VORAB_bewertung_2024_26.yaml plus Zufallsvergleich, Holm und z wie die große Runde
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_robust: 1.0
+    haelften: beide Hälften des Hauptfensters je Gewinnfaktor über 1,0
+    jahr_2026_ab_trades: 20
+    min_rang_pct: 95
+    holm_alpha: 0.05
+    holm_anzahl: 8               # alle acht Varianten
+    min_z: 3.0
+    hoechstens_kandidat: false
+    urteile:
+      bestanden: alle Hürden, Holm und z mindestens 3
+      kandidat: alle Hürden und mindestens 95 % der Läufe geschlagen, aber Holm oder z verfehlt. Zählt als nicht bestanden und ist kein Beleg.
+      durchgefallen: alles andere
+    keine_nachbesserung: >-
+      Keine andere Schwelle, keine andere Haltedauer, kein anderer Stop, keine andere Bedingung, kein weiteres Merkmal
+      und keine zweite Fassung nach dem Ergebnis. Eine neue Idee bekommt eine neue Datei mit eigenem Siegel.
+
+  folge:
+    bestanden: >-
+      Zuerst vorwärts zählen, weil es für Gold kein unberührtes Zeitfenster mehr gibt. Ein Demo-Bot nur nach Kirons Wahl
+      auf einer Karte und über einen PR. In seinen Grundsätzen vom 18.11.2026 steht, dass es keinen achten Gold-Bot gibt,
+      das müsste er dafür selbst ändern. Kein echtes Geld.
+    kandidat: steht im Gold-Kompass als Auskunft neben der Vorhersage und wird dort mitgezählt. Kein Bot.
+    durchgefallen: Eintrag im Archiv suche/VERWORFEN.md und /mnt/project-files/strategie-katalog/verworfen/. Nicht noch einmal zurückrechnen.
+    modelle: Ein durchgefallenes Modell bekommt im Gold-Kompass keine Stimme.
+
+  melden:
+    je_variante: >-
+      Trades, Gewinnfaktor, Summe in R, Trefferquote, robust, Hälften, 2026, Kauf und Verkauf getrennt, ohne die 5 besten
+      Trades, Zufallsvergleich (Rang, p, z), Auskunft vor dem Fenster, größter Verlust, tiefstes Tal, Haltedauer.
+    modelle: dazu, wie oft die Richtung stimmte und wie oft "Gold steigt immer" gestimmt hätte (nur Auskunft).
+    ehrlich: Das Ergebnis wird gemeldet, auch wenn es durchfällt, mit einem Beispiel in Euro (1.000 € Konto, 10 € je R).
+
+  vor_dem_siegel:
+    haeufigkeit: >-
+      Ohne jedes Ergebnis gezählt, Trades von Januar 2024 bis Oktober 2026 mit höchstens einem zur Zeit. Weg ab 1,0 ATR
+      232, davon mit Grund 148 und ohne Grund 107 (einzeln gezählt), ab 1,25 ATR 131, ab 1,5 ATR 82. Abstand ab 1,75 ATR
+      100, ab 2,0 ATR 96. Gegen den Tagestrend ab 1,0 ATR nur 80, darum dort die Schwelle 0,75.
+    entwicklung: >-
+      Kurse von März 2021 bis Dezember 2023 (Auskunft-Jahre). Das Programm läuft auf allen acht Varianten, drei Signale
+      vom März 2023 und ein Merkmalsatz sind von Hand nachgerechnet. Gewinnfaktor zwischen 0,76 und 0,94, 89 bis 503
+      Trades, keine Variante über 64 % der verschobenen Läufe. Die Modelle lagen dort in 49,7 % (Tag) und 52,4 % (Nacht)
+      der Fälle richtig, "Gold steigt immer" in 47,3 % und 51,6 %. Keine Zahl der Regel wurde danach geändert. Das ist
+      kein Ergebnis. In den Kursen fehlen 2023 rund 50 Abende, im Hauptfenster fehlen nur Feiertage.
+    probelaeufe: >-
+      20 Läufe auf erfundenen Märkten ohne Vorteil (jede 5-Minuten-Kerze bekommt ein zufälliges Vorzeichen), je acht
+      Varianten, zusammen 160. z im Mittel -0,03 mit Streuung 1,09, also keine Verzerrung. 10 von 160 schlugen 95 % der
+      Verschiebungen (zu erwarten 8), 3 wurden Kandidat, keiner bestand. Gewinnfaktor ohne Vorteil im Mittel 0,86. Die
+      Modelle lagen dort im Mittel in 49,6 % der Fälle richtig (45,9 bis 54,3 %).

@@ -1,0 +1,642 @@
+{
+ "kopf": {
+  "modus": "Rechnung",
+  "vorab_sha256": "0a5889ac7c505a1a46cafe9c8e436c387e307baa7799674c92c20c3bddf353f2",
+  "fenster": {
+   "von": "2024-01-01",
+   "bis": "2026-10-30",
+   "mitte": "2025-06-01",
+   "aeltere_jahre": "Trades vor 2024 stehen nur als Auskunft im Ergebnis und lassen nichts bestehen oder durchfallen.",
+   "eine_stufe": "Es gibt keine Auswahl-Stufe. Alle acht Varianten stehen hier fest und werden einmal gerechnet."
+  },
+  "trefferquote_modelle": {
+   "modell_tag": {
+    "faelle": 731,
+    "modell_pct": 50.6,
+    "steigt_immer_pct": 53.9,
+    "brier": 0.2554
+   },
+   "modell_nacht": {
+    "faelle": 704,
+    "modell_pct": 54.7,
+    "steigt_immer_pct": 56.7,
+    "brier": 0.2483
+   }
+  }
+ },
+ "varianten": {
+  "ploetzlich_zurueck": {
+   "regel": "ploetzlich_zurueck",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 210,
+   "trades_je_woche": 1.42,
+   "gewinnfaktor": 0.59,
+   "summe_R": -31.34,
+   "R_je_trade": -0.149,
+   "trefferquote": 0.44,
+   "gewinnfaktor_robust": 0.58,
+   "haelfte_1": {
+    "trades": 107,
+    "gewinnfaktor": 0.5
+   },
+   "haelfte_2": {
+    "trades": 103,
+    "gewinnfaktor": 0.67
+   },
+   "jahr_2026": {
+    "trades": 55,
+    "gewinnfaktor": 0.66
+   },
+   "long": {
+    "trades": 81,
+    "gewinnfaktor": 0.81,
+    "summe_R": -4.92
+   },
+   "short": {
+    "trades": 129,
+    "gewinnfaktor": 0.47,
+    "summe_R": -26.42
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.46,
+    "summe_R": -40.86
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 210,
+     "gewinnfaktor": 0.59,
+     "summe_R": -31.34
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 622,
+    "gewinnfaktor": 0.82,
+    "summe_R": -32.35
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 0.1,
+    "p": 0.9985096870342772,
+    "mittel_R": -6.0,
+    "streuung_R": 9.58,
+    "z": -2.64,
+    "summe_fuer_z3": 22.75
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.074,
+    "mittlerer_gewinn_R": 0.488,
+    "tiefstes_tal_R": -32.17,
+    "haltedauer_tage_mittel": 1.36,
+    "haltedauer_tage_max": 3.4
+   }
+  },
+  "ploetzlich_weiter": {
+   "regel": "ploetzlich_weiter",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 212,
+   "trades_je_woche": 1.44,
+   "gewinnfaktor": 1.48,
+   "summe_R": 23.17,
+   "R_je_trade": 0.109,
+   "trefferquote": 0.53,
+   "gewinnfaktor_robust": 1.45,
+   "haelfte_1": {
+    "trades": 108,
+    "gewinnfaktor": 1.27
+   },
+   "haelfte_2": {
+    "trades": 104,
+    "gewinnfaktor": 1.7
+   },
+   "jahr_2026": {
+    "trades": 55,
+    "gewinnfaktor": 1.64
+   },
+   "long": {
+    "trades": 129,
+    "gewinnfaktor": 1.85,
+    "summe_R": 20.13
+   },
+   "short": {
+    "trades": 83,
+    "gewinnfaktor": 1.12,
+    "summe_R": 3.04
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 1.23,
+    "summe_R": 11.12
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 212,
+     "gewinnfaktor": 1.48,
+     "summe_R": 23.17
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 623,
+    "gewinnfaktor": 0.88,
+    "summe_R": -21.27
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 99.4,
+    "p": 0.007451564828614009,
+    "mittel_R": -0.75,
+    "streuung_R": 9.22,
+    "z": 2.59,
+    "summe_fuer_z3": 26.92
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "Kandidat",
+   "zusatz": {
+    "groesster_verlust_R": -1.079,
+    "mittlerer_gewinn_R": 0.63,
+    "tiefstes_tal_R": -4.28,
+    "haltedauer_tage_mittel": 1.41,
+    "haltedauer_tage_max": 3.4
+   }
+  },
+  "ohne_grund_zurueck": {
+   "regel": "ohne_grund_zurueck",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 102,
+   "trades_je_woche": 0.69,
+   "gewinnfaktor": 0.69,
+   "summe_R": -10.91,
+   "R_je_trade": -0.107,
+   "trefferquote": 0.47,
+   "gewinnfaktor_robust": 0.67,
+   "haelfte_1": {
+    "trades": 51,
+    "gewinnfaktor": 0.69
+   },
+   "haelfte_2": {
+    "trades": 51,
+    "gewinnfaktor": 0.68
+   },
+   "jahr_2026": {
+    "trades": 22,
+    "gewinnfaktor": 0.47
+   },
+   "long": {
+    "trades": 33,
+    "gewinnfaktor": 0.73,
+    "summe_R": -2.48
+   },
+   "short": {
+    "trades": 69,
+    "gewinnfaktor": 0.67,
+    "summe_R": -8.43
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.42,
+    "summe_R": -20.27
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 102,
+     "gewinnfaktor": 0.69,
+     "summe_R": -10.91
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 258,
+    "gewinnfaktor": 0.8,
+    "summe_R": -15.45
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 12.5,
+    "p": 0.8748137108792846,
+    "mittel_R": -3.7,
+    "streuung_R": 6.74,
+    "z": -1.07,
+    "summe_fuer_z3": 16.51
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.022,
+    "mittlerer_gewinn_R": 0.495,
+    "tiefstes_tal_R": -11.57,
+    "haltedauer_tage_mittel": 1.28,
+    "haltedauer_tage_max": 3.4
+   }
+  },
+  "mit_grund_weiter": {
+   "regel": "mit_grund_weiter",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 140,
+   "trades_je_woche": 0.95,
+   "gewinnfaktor": 1.44,
+   "summe_R": 13.9,
+   "R_je_trade": 0.099,
+   "trefferquote": 0.52,
+   "gewinnfaktor_robust": 1.41,
+   "haelfte_1": {
+    "trades": 72,
+    "gewinnfaktor": 1.28
+   },
+   "haelfte_2": {
+    "trades": 68,
+    "gewinnfaktor": 1.6
+   },
+   "jahr_2026": {
+    "trades": 40,
+    "gewinnfaktor": 1.47
+   },
+   "long": {
+    "trades": 81,
+    "gewinnfaktor": 1.91,
+    "summe_R": 12.3
+   },
+   "short": {
+    "trades": 59,
+    "gewinnfaktor": 1.09,
+    "summe_R": 1.61
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 1.11,
+    "summe_R": 3.58
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 140,
+     "gewinnfaktor": 1.44,
+     "summe_R": 13.9
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 458,
+    "gewinnfaktor": 0.89,
+    "summe_R": -14.66
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 97.2,
+    "p": 0.029806259314456036,
+    "mittel_R": -1.01,
+    "streuung_R": 7.52,
+    "z": 1.98,
+    "summe_fuer_z3": 21.54
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "Kandidat",
+   "zusatz": {
+    "groesster_verlust_R": -1.079,
+    "mittlerer_gewinn_R": 0.622,
+    "tiefstes_tal_R": -3.61,
+    "haltedauer_tage_mittel": 1.47,
+    "haltedauer_tage_max": 3.0
+   }
+  },
+  "gegen_trend_zurueck": {
+   "regel": "gegen_trend_zurueck",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 133,
+   "trades_je_woche": 0.9,
+   "gewinnfaktor": 0.99,
+   "summe_R": -0.5,
+   "R_je_trade": -0.004,
+   "trefferquote": 0.56,
+   "gewinnfaktor_robust": 0.97,
+   "haelfte_1": {
+    "trades": 70,
+    "gewinnfaktor": 0.99
+   },
+   "haelfte_2": {
+    "trades": 63,
+    "gewinnfaktor": 0.99
+   },
+   "jahr_2026": {
+    "trades": 36,
+    "gewinnfaktor": 0.93
+   },
+   "long": {
+    "trades": 103,
+    "gewinnfaktor": 1.08,
+    "summe_R": 2.39
+   },
+   "short": {
+    "trades": 30,
+    "gewinnfaktor": 0.65,
+    "summe_R": -2.88
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.76,
+    "summe_R": -8.97
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 133,
+     "gewinnfaktor": 0.99,
+     "summe_R": -0.5
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 443,
+    "gewinnfaktor": 0.75,
+    "summe_R": -31.44
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 32.4,
+    "p": 0.676602086438152,
+    "mittel_R": 2.72,
+    "streuung_R": 7.95,
+    "z": -0.41,
+    "summe_fuer_z3": 26.58
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.074,
+    "mittlerer_gewinn_R": 0.502,
+    "tiefstes_tal_R": -4.67,
+    "haltedauer_tage_mittel": 1.3,
+    "haltedauer_tage_max": 3.0
+   }
+  },
+  "weit_weg_zurueck": {
+   "regel": "weit_weg_zurueck",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 89,
+   "trades_je_woche": 0.6,
+   "gewinnfaktor": 0.68,
+   "summe_R": -8.61,
+   "R_je_trade": -0.097,
+   "trefferquote": 0.46,
+   "gewinnfaktor_robust": 0.66,
+   "haelfte_1": {
+    "trades": 46,
+    "gewinnfaktor": 0.77
+   },
+   "haelfte_2": {
+    "trades": 43,
+    "gewinnfaktor": 0.58
+   },
+   "jahr_2026": {
+    "trades": 32,
+    "gewinnfaktor": 0.58
+   },
+   "long": {
+    "trades": 30,
+    "gewinnfaktor": 1.13,
+    "summe_R": 0.88
+   },
+   "short": {
+    "trades": 59,
+    "gewinnfaktor": 0.52,
+    "summe_R": -9.49
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.43,
+    "summe_R": -15.18
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 89,
+     "gewinnfaktor": 0.68,
+     "summe_R": -8.61
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 351,
+    "gewinnfaktor": 0.71,
+    "summe_R": -30.53
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 16.9,
+    "p": 0.8315946348733234,
+    "mittel_R": -2.85,
+    "streuung_R": 6.27,
+    "z": -0.92,
+    "summe_fuer_z3": 15.96
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Trades",
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.222,
+    "mittlerer_gewinn_R": 0.444,
+    "tiefstes_tal_R": -9.43,
+    "haltedauer_tage_mittel": 1.46,
+    "haltedauer_tage_max": 3.5
+   }
+  },
+  "modell_tag": {
+   "regel": "modell_tag",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 439,
+   "trades_je_woche": 2.97,
+   "gewinnfaktor": 0.91,
+   "summe_R": -8.28,
+   "R_je_trade": -0.019,
+   "trefferquote": 0.48,
+   "gewinnfaktor_robust": 0.89,
+   "haelfte_1": {
+    "trades": 225,
+    "gewinnfaktor": 0.64
+   },
+   "haelfte_2": {
+    "trades": 214,
+    "gewinnfaktor": 1.38
+   },
+   "jahr_2026": {
+    "trades": 153,
+    "gewinnfaktor": 1.38
+   },
+   "long": {
+    "trades": 133,
+    "gewinnfaktor": 0.95,
+    "summe_R": -1.65
+   },
+   "short": {
+    "trades": 306,
+    "gewinnfaktor": 0.89,
+    "summe_R": -6.63
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 0.82,
+    "summe_R": -16.99
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 439,
+     "gewinnfaktor": 0.91,
+     "summe_R": -8.28
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 1036,
+    "gewinnfaktor": 0.88,
+    "summe_R": -28.33
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 44.9,
+    "p": 0.5514157973174366,
+    "mittel_R": -6.95,
+    "streuung_R": 10.72,
+    "z": -0.12,
+    "summe_fuer_z3": 25.21
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "1,5-fache Kosten",
+    "Hälften",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.036,
+    "mittlerer_gewinn_R": 0.4,
+    "tiefstes_tal_R": -26.74,
+    "haltedauer_tage_mittel": 0.5,
+    "haltedauer_tage_max": 2.6
+   }
+  },
+  "modell_nacht": {
+   "regel": "modell_nacht",
+   "maerkte": [
+    "XAUUSD"
+   ],
+   "trades": 500,
+   "trades_je_woche": 3.39,
+   "gewinnfaktor": 1.08,
+   "summe_R": 5.53,
+   "R_je_trade": 0.011,
+   "trefferquote": 0.52,
+   "gewinnfaktor_robust": 1.05,
+   "haelfte_1": {
+    "trades": 226,
+    "gewinnfaktor": 1.35
+   },
+   "haelfte_2": {
+    "trades": 274,
+    "gewinnfaktor": 0.92
+   },
+   "jahr_2026": {
+    "trades": 169,
+    "gewinnfaktor": 0.92
+   },
+   "long": {
+    "trades": 486,
+    "gewinnfaktor": 1.13,
+    "summe_R": 8.26
+   },
+   "short": {
+    "trades": 14,
+    "gewinnfaktor": 0.39,
+    "summe_R": -2.73
+   },
+   "ohne_5_beste": {
+    "gewinnfaktor": 1.0,
+    "summe_R": 0.09
+   },
+   "je_markt": {
+    "XAUUSD": {
+     "trades": 500,
+     "gewinnfaktor": 1.08,
+     "summe_R": 5.53
+    }
+   },
+   "auskunft_vor_fenster": {
+    "trades": 949,
+    "gewinnfaktor": 0.61,
+    "summe_R": -57.08
+   },
+   "zufall": {
+    "laeufe": 670,
+    "geschlagen_pct": 5.2,
+    "p": 0.9478390461997019,
+    "mittel_R": 15.39,
+    "streuung_R": 6.26,
+    "z": -1.57,
+    "summe_fuer_z3": 34.17
+   },
+   "holm": false,
+   "durchgefallen_bei": [
+    "Gewinnfaktor",
+    "Hälften",
+    "2026",
+    "Zufall 95 %",
+    "Holm",
+    "z unter 3"
+   ],
+   "urteil": "durchgefallen",
+   "zusatz": {
+    "groesster_verlust_R": -1.051,
+    "mittlerer_gewinn_R": 0.277,
+    "tiefstes_tal_R": -6.16,
+    "haltedauer_tage_mittel": 0.82,
+    "haltedauer_tage_max": 3.5
+   }
+  }
+ }
+}

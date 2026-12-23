@@ -13,27 +13,29 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 7 | Gold 4-Std.-Ausbruch, vier Startzeiten | zwilling | 0 | +0,00 | – | +0,00 | – | Zwilling: 0 von 40 Trades |
 | 8 | Trend-Rücksetzer Dow | labor | 2 | -1,02 | 0,00 | -2,11 | 1,6 Trades, +0,14 R | 2 von 100 Demo-Trades, 48 von 61 Tagen |
 | 9 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
-| 10 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
-| 11 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
-| 12 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
-| 13 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
-| 14 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
+| 10 | Gold-Hand-Bot | abgeschaltet | 2 | -2,03 | 0,00 | -9,94 | – | – |
+| 11 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
+| 12 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
+| 13 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
+| 14 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
+| 15 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
+| 16 | Pine-Gold TP 3 € | abgeschaltet | 49 | -14,63 | 0,52 | -71,99 | – | – |
 
-**Kombi (6 Kern-Strategien auf einem Konto):** 13 Trades, -10,82 R, Gewinnfaktor 0,03, Soll bisher 5,0 Trades und +0,74 R. Aufstieg: 13 von 100 Demo-Trades, 49 von 61 Tagen.
+**Kombi (6 Kern-Strategien auf einem Konto):** 13 Trades, -10,82 R, Gewinnfaktor 0,03, Soll bisher 22,1 Trades und +4,54 R. Aufstieg: 13 von 100 Demo-Trades, 49 von 61 Tagen.
 
 | Monat | Kombi-Trades | Summe R | mit 1.000 € bei 1 % |
 |---|---|---|---|
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 5 | -2,70 | -27 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 239 Trades, +30,36 R, Gewinnfaktor 1,23. Aufstieg: 239 von 100 Demo-Trades, 50 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 239 Trades, +30,36 R, Gewinnfaktor 1,23. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 128 von 100 Demo-Trades, 50 von 61 Tagen.
 Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 128 Trades, -1,53 R, Gewinnfaktor 0,97.
 Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld (suche/VORAB_prueftage.yaml).
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
 ## Auf Kirons Wunsch, außerhalb der Prüfung nach 15 und 40 Trades
 
-Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der Rangliste und nicht in der Kombi. Ihr Urteil nach 40 Trades steht in ihrer eigenen Regeldatei. Den Weg zu echtem Geld regelt suche/VORAB_aufstieg_alle.yaml (Spalte Aufstieg).
+Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der Rangliste und nicht in der Kombi. Ihr Urteil nach 40 Trades steht in ihrer eigenen Regeldatei. Den Weg zu echtem Geld regelt suche/VORAB_aufstieg_alle.yaml (Spalte Aufstieg). Wird einer abgeschaltet, steht er unten in der Rangliste. Seine Monatssummen in journal/vergleich.json sind dort wie im Journal gebucht, ohne Abzug der Gebühr über Nacht.
 
 | Bot | Konto | seit | Demo-Trades | Summe | Gewinnfaktor | Demo-€ | Urteil laut Bot | Regeldatei | Aufstieg |
 |---|---|---|---|---|---|---|---|---|---|
@@ -41,7 +43,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | DAX Eröffnungskerze | Account 1 | 2026-11-10 | 8 | -2,25 R | 0,63 | -11,46 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 8 von 100 Demo-Trades, 43 von 61 Tagen |
 | Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 9 | -0,45 % | 0,42 | -0,13 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 9 von 100 Demo-Trades, 43 von 61 Tagen |
 | Gold-Staffel | Account 1 | 2026-11-10 | 11 | -2,84 R | 0,52 | -28,86 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 11 von 100 Demo-Trades, 43 von 61 Tagen |
-| Gold Groß-Box | Account 6 | 2026-11-10 | 50 | +9,98 R | 1,56 | +49,58 | bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt | suche/VORAB_gold_grossbox.yaml | 50 von 100 Demo-Trades, 43 von 61 Tagen |
+| Gold Groß-Box | Account 6 | 2026-11-10 | 50 | +9,98 R | 1,56 | +49,58 | Bremse nach 40 Trades überstanden, kein Beweis, Kiron entscheidet über den nächsten Schritt | suche/VORAB_gold_grossbox.yaml | 50 von 100 Demo-Trades, 43 von 61 Tagen |
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 9 | -1,58 R | 0,74 | -7,26 | läuft (9 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 9 von 100 Demo-Trades, 42 von 61 Tagen |
 | Gold 4-Std.-Ausbruch mit Tagestrend | Account 4 | 2026-11-12 | 7 | +1,77 R | 3,18 | +7,93 | läuft (7 von 40 Trades) | suche/VORAB_gold_ausbruch4h_bot.yaml | 7 von 100 Demo-Trades, 41 von 61 Tagen |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei | Account 7 | 2026-11-19 | 6 | -0,79 R | 0,42 | -4,00 | läuft (6 von 40 Trades) | suche/VORAB_welt_ausbruch4h_bot.yaml | 6 von 100 Demo-Trades, 34 von 61 Tagen |
@@ -50,9 +52,9 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Tag nach einem VIX-Sprung | Account 5 | 2026-11-20 | 15 | +1,95 R | 4,93 | +9,55 | läuft (10 von 40 Trades) | suche/VORAB_vix_sprung_spaet.yaml | 15 von 100 Demo-Trades, 33 von 61 Tagen |
 | Williams %R | Account 7 | 2026-11-20 | 4 | +1,55 R | – | +6,27 | läuft (4 von 40 Trades) | suche/VORAB_williams_bot.yaml | 4 von 100 Demo-Trades, 33 von 61 Tagen |
 | 4-Std.-Ausbruch Bitcoin, Ether (Standby) | Account 5 | 2026-11-20 | 7 | -2,27 R | 0,27 | -11,18 | läuft (7 von 40 Trades) | suche/VORAB_krypto_ausbruch4h_bot.yaml | 7 von 100 Demo-Trades, 33 von 61 Tagen |
-| Bündel ohne Gold | Vortag USDJPY | 2026-11-20 | 18 | -2,85 R | 0,69 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 18 von 100 Demo-Trades, 33 von 61 Tagen |
-| Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 14 | -1,79 R | 0,79 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 14 von 100 Demo-Trades, 27 von 61 Tagen |
-| V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 24 | -1,19 R | 0,90 | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 24 von 100 Demo-Trades, 27 von 61 Tagen |
+| Bündel ohne Gold | Vortag USDJPY | 2026-11-20 | 18 | -2,85 R | 0,69 | -19,76 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 18 von 100 Demo-Trades, 33 von 61 Tagen |
+| Gold-Bündel aus 3 Bots | Vortag USDJPY | 2026-11-26 | 14 | -1,79 R | 0,79 | -11,80 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 14 von 100 Demo-Trades, 27 von 61 Tagen |
+| V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 24 | -1,19 R | 0,90 | -22,43 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 24 von 100 Demo-Trades, 27 von 61 Tagen |
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 17 von 61 Tagen |
 | Tokio-Ausbruch USD/JPY | Account 7 | 2026-12-22 | 1 | -0,01 R | 0,00 | -0,02 | läuft (1 von 40 Trades) | suche/VORAB_tokio_usdjpy_bot.yaml | 1 von 100 Demo-Trades, 1 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 111 | +31,89 R | 1,46 | +161,73 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 111 von 100 Demo-Trades, 43 von 61 Tagen. Hand-Bot, Regel-Ausstiege 96 Trades +4,48 R, Hand-Ausstiege 15 Trades +27,41 R |

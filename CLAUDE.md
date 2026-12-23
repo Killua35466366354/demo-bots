@@ -12,7 +12,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Einen Workflow von Hand anstoßen nur mit Kirons Ja für genau diesen Fall.
 4. **Tests werden vorab festgelegt.** Erst die Datei `suche/VORAB_<name>.yaml` schreiben, dann ihre Prüfsumme ins
    Protokoll, dann committen, erst danach mit echten Kursen rechnen. Nie nach dem Ergebnis nachbessern. Bei mehreren
-   Varianten Holm über alle.
+   Varianten Holm über alle. Fürs Üben auf Demo mit neuen Strategien gilt Regel 14.
 5. **Bewertung:** `suche/VORAB_bewertung_2024_26.yaml`. 2024 bis 2026 zählt am meisten, ältere Jahre sind Auskunft.
    Bestanden heißt mindestens 100 Trades, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0, beide Hälften und 2026
    über 1,0 und der Zufallsvergleich geschlagen.
@@ -48,7 +48,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
    höchstens einer je Original, höchstens ein neuer pro Woche, nie für `gold-cb` oder Mess-Bots.
-9. **Live geht nur nach Kirons Wahl** auf einer Karte und über einen PR, auch wenn ein Test bestanden hat.
+9. **Live geht nur nach Kirons Wahl** auf einer Karte und über einen PR, auch wenn ein Test bestanden hat. Für neue
+   Übungs-Bots nach Regel 14 reicht statt der Karte der PR, den er merged.
 10. **Keine Schlüssel, Passwörter oder Kontonummern** in Chat, Dokumenten, PR-Texten oder neuen Dateien. Das Repo ist
     öffentlich. Konten heißen in Texten nach ihrem Namen ("Account 5", "US500"). In Tests nur erfundene Nummern. Die
     Nummer eines Demokontos steht nur dort, wo ein Bot sie zum Handeln braucht: als Konstante `KONTO` in seinem Code
@@ -59,6 +60,17 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     `Co-Authored-By: Claude <noreply@anthropic.com>`, auch wenn die Arbeitsumgebung sie mit Modellnamen vorgibt.
     `tests/test_commit_nachrichten.py` prüft das für neue Commits.
 13. **Fremde Bereiche:** Jeder Thread im Projekt besitzt seinen Code und seine Zweige. Erst absprechen, dann ändern.
+14. **Üben auf Demo** (Kirons Wort vom 23.12.2026, 14:59 UTC). Gilt nur für Strategien und Fassungen, die noch nie live
+    liefen. Nötig sind ein Rückblick 2024 bis 2026, der nach Kosten im Plus ist, die Zahl der gerechneten Fassungen im
+    PR, eine eigene versiegelte Regeldatei vor dem Start und Kirons Merge. Ein bestandener versiegelter Test ist dafür
+    nicht nötig. Für eine kleine logische Änderung vor dem Start reichen drei Sätze im PR (was, warum, woran man merkt,
+    dass es falsch war) oder ein einfacher Rückblick. Ein Übungs-Bot gilt nie als bestanden, rückt nie als Ersatz nach,
+    zählt nicht in Gruppe oder Kombi und steigt nur allein auf (Gewinnfaktor 1,3). Alle Hürden vor echtem Geld gelten
+    auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
+    Woche. Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
+    nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
+    Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
+    weiter, auch die schlechten.
 
 ## Siegel und Protokoll
 

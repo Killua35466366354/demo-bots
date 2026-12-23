@@ -205,7 +205,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Kiron merged erst, wenn der grüne Haken da ist. Zeigt GitHub "Resolve conflicts", wartet er und schreibt dem Thread.
 - Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid). Die Spalte
   `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
-  Vor dem Rechnen `strategie-suche/daten/LIESMICH_zeit.md` lesen und umrechnen.
+  Kerzen darum nur mit `suche/kurse.py` laden (`kurse.lade`), es rechnet um und prüft die Uhr. Trade-Listen lädt
+  `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Ein neues Programm, das
+  daran vorbei lädt, macht `tests/test_kurse.py` rot. Hintergrund in `strategie-suche/daten/LIESMICH_zeit.md`.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort
   nachsehen, dann eine Idee neu testen. Die Trendfolge über viele Märkte ist zweimal durchgefallen (Runde 5 und
   `suche/ergebnis_nachpruefung_runde5.md`), Zonen und News auf Gold einmal (`suche/ergebnis_gold_zonen.md`), die

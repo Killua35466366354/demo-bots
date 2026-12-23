@@ -1,4 +1,9 @@
 """Schatten-Labor (suche/schatten.py, suche/VORAB_schatten.yaml): Zählen ohne Order, Holm, Stufen."""
+import inspect
+import io
+import re
+import zipfile
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -135,7 +140,8 @@ def test_nachladen_speichert_keinen_teilmonat_und_ersetzt_ihn_spaeter(tmp_path, 
     kurs = tmp_path / "kurs"
     (kurs / "monate").mkdir(parents=True)
     (kurs / "SPXUSD_5min.csv.gz").write_bytes(b"")                          # nur die Grunddatei zählt als Markt
-    (kurs / "monate" / "DIX_2026-11.csv").write_text("date,dix\n", encoding="utf-8")   # schon da, kein Netz im Test
+    for n, (_url, erste, spalte) in sch.REIHEN.items():                         # schon ganz da, kein Netz im Test
+        (kurs / "monate" / f"{n}_2026-11.csv").write_text(f"{erste},{spalte}\n2026-11-30,1.0\n", encoding="utf-8")
     monkeypatch.setattr(rd, "MAERKTE", ["SPXUSD"])
     bis = {"wert": "2026-11-13 21:55"}
 
@@ -232,3 +238,169 @@ def test_eichung_macht_nie_jemanden_neu_zum_kandidaten():
         mit = sch.bewerte(tr, {"a:x": {"regel": "x"}}, v, "2027-06-01", eich=_eich(welten=500), alte=alte)["a:x"]
         assert mit["stufe"] == ohne["stufe"] or (ohne["stufe"], mit["stufe"]) == ("kandidat", "glueck_moeglich")
         assert n >= 100 or mit["p_geeicht"] == 1.0
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Fremde Reihen (VIX, Zinsen, DIX, Funding): jeden Monat neu holen und nie mit stehen gebliebenen Werten zählen. Bis zum
+# 23.12.2026 endeten sie am 18.11.2026, neun Fassungen hätten ohne Warnung null Trades gezählt.
+
+ZAEHLT_AB = "2026-11-23"
+
+
+def _reihe(n, bis, von="2026-11-02", ohne=(), wert=1.0):
+    _url, erste, spalte = sch.REIHEN[n]
+    tage = [t.date().isoformat() for t in pd.bdate_range(von, bis)]
+    return f"{erste},{spalte}\n" + "".join(f"{t},{'' if t in ohne else wert}\n" for t in tage)
+
+
+def _funding_zip(monat, bis=None):
+    t = pd.date_range(monat + "-01", bis or pd.Timestamp(monat + "-01") + pd.offsets.MonthEnd(0) + pd.Timedelta(hours=16), freq="8h")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("f.csv", pd.DataFrame({"calc_time": t.astype("datetime64[ms]").astype("int64"), "funding_interval_hours": 8,
+                                          "last_funding_rate": 0.0001}).to_csv(index=False))
+    return b.getvalue()
+
+
+def _arbeit(tmp_path, bis="2026-12-30", funding=("2026-11", "2026-12"), kerzen="2026-12-31 21:55", **je_reihe):
+    arbeit = tmp_path / "arbeit"
+    (arbeit / "fred").mkdir(parents=True)
+    (arbeit / "funding").mkdir()
+    for sym in ("SPXUSD", "BTCUSD"):
+        np.savez(arbeit / f"{sym}.npz", t=np.array([kerzen], "datetime64[ns]"))
+    for n in sch.REIHEN:
+        text = je_reihe.get(n, _reihe(n, bis, ohne=("2026-11-26", "2026-12-25")))
+        (arbeit / "DIX.csv" if n == "DIX" else arbeit / "fred" / f"{n}.csv").write_text(text, encoding="utf-8")
+    for m in funding:
+        (arbeit / "funding" / f"BTCUSDT-fundingRate-{m}.zip").write_bytes(_funding_zip(m))
+    return arbeit
+
+
+def test_jede_reihe_der_gezaehlten_fassungen_wird_nachgeladen():
+    from suche import grosse_runde as gr
+    v, z = sch.lade_vorab(pruefen=False), sch.lade_zusatz(pruefen=False)
+    namen = set()
+    for cfg in [sch.runde(r)[0](False) for r in v["schatten"]["runden"]] + [sch.zusatz_cfg(z, pruefen=False)]:
+        for x in cfg["varianten"].values():
+            namen |= set(re.findall(r"'reihe': '(\w+)'", str(cfg.get("regeln", {}).get(x["regel"]))))
+    assert {"VIXCLS", "DGS10", "DGS2", "DFII10", "DIX"} <= namen
+    im_modell = re.findall(r'"([A-Z][A-Z0-9]{2,})"', inspect.getsource(gr.merkmale) + inspect.getsource(gr.zusatz_merkmale))
+    assert "VXVCLS" in im_modell
+    assert namen | set(im_modell) == set(sch.REIHEN)
+
+
+def test_frische_reihen_gehen_durch(tmp_path):
+    bis = sch.pruefe_reihen(_arbeit(tmp_path), ZAEHLT_AB)                    # mit leeren Feiertagen und Wochenenden
+    assert bis["VIXCLS"] == bis["DIX"] == "2026-12-30" and bis["BTCUSDT Funding"] == "2026-12-31"
+    assert set(bis) == {*sch.REIHEN, "BTCUSDT Funding"}                      # ETH hat hier keine Kerzen
+
+
+@pytest.mark.parametrize("fall, wort", [
+    ({"VIXCLS": _reihe("VIXCLS", "2026-11-18")}, "VIXCLS hat keinen Wert zwischen 2026-11-18 und 2026-12-31"),
+    ({"DGS2": _reihe("DGS2", "2026-12-30", ohne=[f"2026-12-{t:02d}" for t in range(7, 12)])}, "zwischen 2026-12-04 und 2026-12-14"),
+    ({"DIX": _reihe("DIX", "2026-12-24")}, "DIX hat keinen Wert zwischen 2026-12-24 und 2026-12-31"),
+    ({"DGS10": _reihe("DGS10", "2026-12-30", von="2026-11-25")}, "DGS10 hat keinen Wert vor dem 2026-11-23"),
+    ({"funding": ("2026-10", "2026-11")}, "BTCUSDT Funding hat keinen Wert zwischen 2026-11-30 und 2026-12-31"),
+    ({"funding": ("2026-11",), "kerzen": "2027-01-29 21:55", "bis": "2027-01-29"}, "BTCUSDT Funding"),
+    ({"funding": ()}, "BTCUSDT Funding fehlt im Arbeitsordner")])
+def test_alte_oder_lueckenhafte_reihen_brechen_ab(tmp_path, fall, wort):
+    arbeit = _arbeit(tmp_path, **fall)
+    with pytest.raises(SystemExit, match=wort):
+        sch.pruefe_reihen(arbeit, ZAEHLT_AB)
+
+
+def test_zaehlen_schreibt_nichts_mit_alten_reihen(tmp_path, monkeypatch):
+    arbeit = _arbeit(tmp_path)
+    (arbeit / "fred" / "DFII10.csv").unlink()
+    zeilen = []
+    monkeypatch.setattr(sch, "ERGEBNIS", tmp_path / "ergebnis")
+    monkeypatch.setattr(sch, "journal_add", zeilen.append)
+    monkeypatch.setattr(sch, "zaehle", lambda *a, **k: pytest.fail("darf nicht zählen"))
+    with pytest.raises(SystemExit, match="DFII10 fehlt im Arbeitsordner"):
+        sch.main(["zaehlen", str(arbeit)])
+    assert zeilen == [] and not list(tmp_path.glob("ergebnis*"))
+
+
+def test_runden_lesen_den_arbeitsordner_und_danach_wieder_die_festen_dateien(tmp_path):
+    from suche import grosse_runde as gr
+    vorher = gr.FRED, gr.FUNDING, dict(gr.FREMD)
+    arbeit = _arbeit(tmp_path, VIXCLS=_reihe("VIXCLS", "2026-12-30", wert=42.0))
+    with pytest.raises(ZeroDivisionError):
+        with sch.fremde_reihen(arbeit):
+            assert gr.fred("VIXCLS")[1][-1] == 42.0 and str(gr.fred("DIX")[0][-1]) == "2026-12-30"
+            assert len(gr.funding("BTCUSDT")[0]) == 61 * 3
+            1 / 0
+    assert (gr.FRED, gr.FUNDING, gr.FREMD) == vorher
+
+
+class _Netz:
+    """Statt requests.Session: antwortet mit den Texten in da, sonst 404."""
+    def __init__(self, da):
+        self.da, self.gefragt = da, []
+
+    def get(self, url, timeout=None):
+        self.gefragt.append(url)
+        inhalt = next((v for k, v in self.da.items() if k in url), None)
+        roh = inhalt.encode() if isinstance(inhalt, str) else inhalt or b""
+        return type("Antwort", (), {"ok": inhalt is not None, "content": roh, "text": roh.decode("latin-1")})()
+
+
+def _kurs(tmp_path):
+    kurs = tmp_path / "kurs"
+    for o in ("fred", "krypto/roh", "krypto/funding", "monate"):
+        (kurs / o).mkdir(parents=True)
+    for n in sch.FRED_REIHEN:
+        (kurs / "fred" / f"{n}.csv").write_text(_reihe(n, "2026-11-18", wert=5.0), encoding="utf-8")
+    (kurs / "krypto" / "funding" / "BTCUSDT-fundingRate-2026-10.zip").write_bytes(_funding_zip("2026-10"))
+    return kurs
+
+
+def test_nachladen_holt_reihen_und_funding_als_neue_dateien(tmp_path, monkeypatch):
+    import requests
+
+    from suche import rueckblick_daten as rd
+    kurs = _kurs(tmp_path)
+    fest = {p: p.read_bytes() for o in ("fred", "krypto/funding") for p in (kurs / o).iterdir()}
+    monkeypatch.setattr(rd, "MAERKTE", [])
+    da = {f"id={n}&": _reihe(n, "2026-12-29") for n in sch.FRED_REIHEN}
+    netz = _Netz({**da, "DIX.csv": _reihe("DIX", "2026-12-18"), "BTCUSDT-fundingRate-2026-12": _funding_zip("2026-12")})
+    monkeypatch.setattr(requests, "Session", lambda: netz)
+    out = sch.nachladen(kurs, "2026-12")
+    assert "VIXCLS 2026-12: geladen bis 2026-12-29" in out and "BTCUSDT Funding 2026-12: geladen" in out
+    assert "DIX 2026-12: erst bis 2026-12-18, nicht gespeichert" in out and "ETHUSDT Funding 2026-12: bei Binance noch nicht da" in out
+    assert not (kurs / "monate" / "DIX_2026-12.csv").exists()
+    netz.da.update({f"id={n}&": _reihe(n, "2027-01-05") for n in sch.FRED_REIHEN}, **{"DIX.csv": _reihe("DIX", "2027-01-05")})
+    out = sch.nachladen(kurs, "2026-12")                                     # die letzten Tage fehlten, also noch einmal
+    assert "VIXCLS 2026-12: geladen bis 2027-01-05" in out and "DIX 2026-12: geladen bis 2027-01-05" in out
+    netz.gefragt.clear()
+    sch.nachladen(kurs, "2026-12")
+    assert not [u for u in netz.gefragt if "fred" in u or "DIX" in u or "BTCUSDT-fundingRate" in u]   # jetzt ist alles da
+    assert {p: p.read_bytes() for o in ("fred", "krypto/funding") for p in (kurs / o).iterdir()} == fest
+
+
+def test_fehlerseite_statt_reihe_wird_nicht_gespeichert(tmp_path, monkeypatch):
+    import requests
+
+    from suche import rueckblick_daten as rd
+    kurs = _kurs(tmp_path)
+    monkeypatch.setattr(rd, "MAERKTE", [])
+    monkeypatch.setattr(requests, "Session", lambda: _Netz({"fred": "<html>Wartung</html>", "fundingRate": "<html>"}))
+    out = sch.nachladen(kurs, "2026-12")
+    assert "VIXCLS 2026-12: nicht geladen" in out and not list((kurs / "monate").iterdir())
+
+
+def test_arbeitsordner_behaelt_die_versiegelten_werte_und_haengt_neue_tage_an(tmp_path):
+    kurs = _kurs(tmp_path)
+    for n in sch.FRED_REIHEN:
+        (kurs / "monate" / f"{n}_2026-11.csv").write_text(_reihe(n, "2026-12-02", wert=6.0), encoding="utf-8")
+        (kurs / "monate" / f"{n}_2026-12.csv").write_text(_reihe(n, "2027-01-04", wert=7.0), encoding="utf-8")
+    (kurs / "monate" / "BTCUSDT-fundingRate-2026-11.zip").write_bytes(_funding_zip("2026-11"))
+    (kurs / "krypto" / "roh").rmdir()                                        # keine Krypto-Kerzen in diesem Test
+    arbeit = tmp_path / "arbeit"
+    out = sch.baue_arbeit(kurs, arbeit)
+    w = pd.read_csv(arbeit / "fred" / "VIXCLS.csv", index_col=0)["VIXCLS"]
+    assert (w[:"2026-11-18"] == 5.0).all() and (w["2026-11-19":] == 7.0).all() and w.index[-1] == "2027-01-04"
+    assert w.index.is_unique and w.index.is_monotonic_increasing
+    zeile = next(z for z in out if "VIXCLS" in z)
+    assert zeile["VIXCLS"] == "VIXCLS_2026-12.csv" and zeile["gemeinsame Tage"] == zeile["davon anders"] == 13
+    assert sorted(x.name for x in (arbeit / "funding").iterdir()) == [f"BTCUSDT-fundingRate-2026-{m}.zip" for m in (10, 11)]

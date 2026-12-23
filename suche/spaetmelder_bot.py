@@ -140,7 +140,8 @@ TEST = ("Test im Repo portfolio-manager bestanden, aber knapp (welt/VORAB_forens
         "2024 bis November 2026, Short gegen SPY nach Kosten im Mittel +8,35 %, Median +8,36 %, 67 % im Plus, "
         "Gewinnfaktor 2,31, Holm-p 0,0444. Bei Capital.com 59 der 66 Fälle, dort im Mittel +6,85 %, Gewinnfaktor 1,98. "
         "2015 bis 2023 nur +0,94 %, Gewinnfaktor 1,11, kein sicherer Vorteil. Nach suche/VORAB_bewertung_2024_26.yaml "
-        "nicht bestanden, weil unter 100 Trades. Etwa 3 Fälle im Monat.")
+        "nicht bestanden, weil unter 100 Trades. Nachtrag vom 23.12.2026: Mit sieben Fällen von Firmen, die inzwischen "
+        "übernommen sind, +7,3 %, Gewinnfaktor 2,15, Holm-p 0,056, also knapp nicht bestanden. Etwa 3 Fälle im Monat.")
 
 
 def konto_id(konten_daten: dict | None = None) -> str:

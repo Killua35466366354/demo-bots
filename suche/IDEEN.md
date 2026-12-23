@@ -516,3 +516,10 @@ Markt auf Kursen bis 2023, für Krypto, Gold, Yen, Pfund, Dollar-Paare und Indiz
 Fassungen waren besser als Glück und wurden ab 2024 gerechnet. Ergebnis `suche/ergebnis_neubau.md`, 0 von 3 bestanden. Das Krypto-Band
 auf 4-Stunden-Kerzen kam auf Gewinnfaktor 1,40 und 12 € im Monat bei 10 € je Trade und scheiterte nur knapp an der Zufallsprobe. Nicht mit
 anderen Uhrzeiten, Kerzen, Coins oder Startzeiten neu rechnen, entscheiden können nur neue Kurse.
+
+**Gold auf einmal besonders tief oder hoch (23.12.2026, Kirons Wunsch "wenn gold aufeinmal besonders tief ist oder besonders hoch
+unterbestimmten Bedingungen das mann daraus trades machen könnte"):** Sechs Fassungen nach einem Sprung um einen ganzen normalen Tag oder weit
+weg vom 20-Tage-Schnitt, mit Dollar, US-Terminen und Tagestrend als Bedingung, dazu zwei Rechenmodelle für Tag und Nacht. Ergebnis
+`suche/ergebnis_gold_extrem.md`, 0 von 8 bestanden. Auf die Umkehr zu wetten verlor klar (Gewinnfaktor 0,59, schlechter als fast jeder
+Zufallslauf). Mit der Bewegung gehen kam auf 1,48 und 7 € im Monat bei 10 € je Trade, scheiterte knapp an der Zufallsprobe und verlor vor
+2024. Es wird ab 04.01.2027 nur nach vorn mitgezählt. Nicht mit anderen Schwellen, Haltezeiten oder Bedingungen neu rechnen.

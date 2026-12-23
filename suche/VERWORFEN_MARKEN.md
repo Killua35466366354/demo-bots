@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 340 Einträgen in `suche/VERWORFEN.md` lassen sich 133 mit Trades und Gewinnfaktor einordnen. 89 davon sind klar
-schlecht, 38 hatten zu wenig Daten für ein sicheres Nein.
+Von 350 Einträgen in `suche/VERWORFEN.md` lassen sich 141 mit Trades und Gewinnfaktor einordnen. 93 davon sind klar
+schlecht, 42 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 38 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(49), Tests in Prozent (15) und Einträge ohne beide Zahlen (143) bekommen keine Marke. Diese Datei baut
+(51), Tests in Prozent (15) und Einträge ohne beide Zahlen (143) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -22,6 +22,8 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
 | Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
+| Gold nach einem plötzlichen Sprung mit der Bewegung gehen | 212 | 1,48 |
+| Gold-Sprung mit sichtbarem Grund, mit der Bewegung gehen | 140 | 1,44 |
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
 | Geduld praktisch ohne Stop | 337 | 1,40 |
@@ -49,8 +51,10 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Fed-Zyklus, Wochen 2, 4, 6 | 552 | 1,14 |
 | Dienstag-Regel DAX, FTSE, Nikkei | 188 | 1,13 |
 | Umschichtung zum Monatsende | 274 | 1,11 |
+| Rechenmodell für die Gold-Richtung in der Nacht (21 bis 9 Uhr) | 500 | 1,08 |
 | Zahlentage | 130 | 1,01 |
 | Dienstag-Regel US-Indizes | 87 | 0,99 |
+| Gold plötzlich gegen den Tagestrend, auf die Rückkehr in den Trend wetten | 133 | 0,99 |
 | Supertrend des S&P 500, USD/JPY in Gegenrichtung | 67 | 0,97 |
 | US100 Kanal, nur Käufe | 163 | 0,92 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
@@ -104,6 +108,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
 | Mehrere Zeitebenen, Ausbruch über das alte Hoch | 1.245 | 0,91 |
+| Rechenmodell für die Gold-Richtung am Tag (9 bis 21 Uhr) | 439 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
@@ -149,12 +154,15 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Doppeltop und Doppelboden, Tag | 206 | 0,70 |
 | Bollinger-Band mit RSI auf Krypto | 1.727 | 0,69 |
 | Montagsbereich bei Krypto | 286 | 0,69 |
+| Gold-Sprung ohne sichtbaren Grund, auf die Umkehr wetten | 102 | 0,69 |
 | Bitcoin nach dem Fonds-Fenster | 199 | 0,68 |
+| Gold weit weg vom 20-Tage-Schnitt, auf die Rückkehr wetten | 89 | 0,68 |
 | Finanzierungssatz als Gegenzeichen | 619 | 0,67 |
 | Spiegel: VIX-Sprung, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 860 | 0,66 |
 | Falle am Halbjahres-Hoch bei Währungen | 200 | 0,65 |
 | Realzins und Gold | 184 | 0,64 |
 | CME-Lücke mit halber Lücke als Ziel | 160 | 0,61 |
+| Gold plötzlich tief kaufen, plötzlich hoch verkaufen | 210 | 0,59 |
 | Vorhersage-Modell Devisen | 1.158 | 0,57 |
 | Schwung nach US-Zahlen, mit richtiger Uhr nachgerechnet | 585 | 0,57 |
 | Gold-Zonen (B_alle) auf GBP/JPY | 218 | 0,56 |

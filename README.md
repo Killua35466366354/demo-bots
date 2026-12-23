@@ -22,7 +22,7 @@ Welcher Bot auf welchem Konto handelt, zeigen `journal/konten.json` (Bots unter 
 ## Alarme
 
 Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthchecks.io) (Checks `gold-bot`, `demo-bots`,
-`pine5m`). Bleibt eine Meldung aus, kommt eine E-Mail. Dazu meldet `suche/wache.py` bei jedem 15-Minuten-Lauf drei Dinge.
+`pine5m`). Bleibt eine Meldung aus, kommt eine E-Mail. Dazu meldet `suche/wache.py` bei jedem 15-Minuten-Lauf vier Dinge.
 
 - Check `siegel`: Jede Regeldatei `suche/VORAB_*.yaml` steht mit ihrer Prüfsumme im Protokoll. Sonst öffnen die Bots
   nichts mehr, und das soll jemand merken.
@@ -48,7 +48,7 @@ Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthch
 
 Repository-Secrets (Settings, Secrets and variables, Actions): `CAPITAL_API_KEY`, `CAPITAL_IDENTIFIER`,
 `CAPITAL_API_PASSWORD`, dazu optional `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` für Meldungen und `HC_PING_KEY` für die
-Alarme.
+Alarme. `NTFY_THEMA` und `NTFY_TOKEN` braucht der Gold-Hand-Bot (ruht), `TIINGO_TOKEN` braucht Short nach Spätmeldung.
 Repository-Variable `GOLD_BOT_ENABLED` = `true`.
 
 Lokal testen: `pip install -r requirements.txt` und dann `python -m pytest -q`.

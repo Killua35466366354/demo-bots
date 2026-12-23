@@ -1,5 +1,22 @@
 # Viele schwache Strategien zu einem starken Bündel, Ergebnis vom 22.12.2026
 
+**Nachtrag 23.12.2026: Der Satz zum Live-Tracker im letzten Abschnitt ("8 von 8 Mal besser") gilt nicht mehr.** Zwei der acht Vergleiche
+lasen eine alte Trade-Liste mit falschen Trades. Bei 20 % Grenze wurde aus 1.000 €:
+
+| Trades | fester kleiner Einsatz | Live-Tracker |
+|---|---|---|
+| veröffentlicht, alle 19 Bots | 2.073 € | 1.522 € |
+| richtige Liste, alle 19 Bots | 1.067 € | 921 € |
+| richtige Liste, nur die 14 laufenden Bots | 1.958 € | 2.488 € |
+
+Bei 15 % Grenze sind es für die 14 laufenden Bots 1.576 € und 1.999 €. Mit ihnen war der feste Einsatz also nur noch 6 von 8 Mal besser. Ein
+Beleg für den Tracker ist das nicht. Es sind zwei Vergleiche an Monaten, die schon bekannt waren, die Margin fehlt darin, und der verwandte
+Sicherheitsgurt schnitt klar schlechter ab (`suche/ergebnis_sicherheitsgurt.md`). Ein neuer Versuch folgt daraus nicht.
+
+Die drei Wege A, B und D stehen nicht auf dieser Liste, ihr Urteil bleibt. In Weg B stecken 532 Trades des Vorhersage-Modells, die live
+nicht möglich sind, weil der VIX-Schluss beim Kauf noch fehlt. Ohne sie wären es 1,17 statt 1,15. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03. Ab hier folgt der alte Text.
+
 Kirons Idee vom 22.12.2026 02:45 UTC: Strategien mit Gewinnfaktor 1,15 oder 1,2 sammeln und zu einem Bündel verbinden,
 das zusammen 1,3 erreicht ("Vielleicht ist es auch Schwachsinn"). Regeldatei `VORAB_buendel_schwarm.yaml` im Projektordner
 `buendel-schwarm/`, versiegelt 03:28 UTC, Prüfsummen dort in `protokoll.md` und im Protokoll dieses Repos. Rechner und

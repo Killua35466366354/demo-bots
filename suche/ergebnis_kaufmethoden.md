@@ -1,5 +1,11 @@
 # Kaufmethoden der laufenden Bots (22.12.2026)
 
+**Nachtrag 23.12.2026: Eine Zahl unter der Rechnung passt nicht zum Bot von heute.** Der Gold-Bot C/B steht in dieser Rechnung mit seiner
+alten Grenze (nur Signale mit Stop bis 22,34 $): 188 Trades und +50,1 R seit 2024. Seit dem 11.11.2026 handelt er auch die anderen Signale
+mit kleinerer Größe, das wären 209 Trades und +39,5 R. Die Summe aller zwölf Bots bei "sofort kaufen" wäre damit rund 306 R statt 316,7 R.
+Die sechs Vergleiche sind nicht neu gerechnet. Ihr Abstand (−47 bis −172 R) ist viel größer als dieser Unterschied, das Urteil (0 von 6)
+bleibt. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, B12. Ab hier folgt der alte Text.
+
 **Ergebnis: 0 von 6 bestanden. Sofort kaufen, so wie die Bots es heute tun, bringt am meisten.** Auftrag von Kiron am 22.12.2026
 16:58 UTC ("Überleg dir da, was so die schlausten Kaufmethoden sind"). Versiegelt um 17:20 UTC (`suche/VORAB_kaufmethoden.yaml`,
 sha256 417f0f47…), danach einmal gerechnet.

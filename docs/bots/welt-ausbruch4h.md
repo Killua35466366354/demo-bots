@@ -1,8 +1,8 @@
 # 4-Std.-Ausbruch DAX, FTSE, Nikkei
 
 - `suche/welt4h_bot.py`, Regeln `suche/VORAB_welt_ausbruch4h_bot.yaml` (versiegelt am 19.11.2026). Der Kandidat der
-  Runde "Kirons Notizen" (Fassung `ausbruch4h_welt_ziel_1r`) auf Account 7, den er mit dem Labor-Bot Noise USD/JPY
-  teilt. Die Kontonummer liest er nach dem Namen aus `journal/konten.json`. Der Test ist nicht bestanden
+  Runde "Kirons Notizen" (Fassung `ausbruch4h_welt_ziel_1r`) auf Account 7, den er mit `williams-us`,
+  `tokio-usdjpy` und `gold-ausbruch4h-vier` teilt. Die Kontonummer liest er nach dem Namen aus `journal/konten.json`. Der Test ist nicht bestanden
   (`suche/ergebnis_notizen_runde.md`, z 2,26 statt 3). Der Bot läuft als Vorwärtstest auf Kirons Wahl vom 19.11.2026
   12:23 UTC, Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt nur +0,044 R.
 - Die Vorwärts-Zählung ohne Bot (`suche/VORAB_notizen_vorwaerts.yaml`) läuft daneben unverändert weiter.

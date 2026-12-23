@@ -1,5 +1,19 @@
 # Ergebnis Fenster-Sperre (18.12.2026)
 
+**Nachtrag 23.12.2026: Das Urteil (0 von 4) bleibt, die Zahlen für 11/2024 bis 10/2026 sind andere.** Die Trade-Liste enthielt falsche
+Trades. Mit der richtigen Liste bringen die laufenden Bots ohne Sperre 6.295 Trades, +533 R und Gewinnfaktor 1,20 statt 7.740 Trades, +715,4
+R und 1,23.
+
+| Summe der gesperrten Trades | veröffentlicht | richtig, laufende Bots | richtig, auch die beendeten (strengste Lesart) |
+|---|---|---|---|
+| 15 der letzten 20 im Plus | +490,5 R | +363 R | +213 R |
+| letzte 20 zusammen im Plus | +167,6 R | +153 R | +9 R |
+| letzte 10 zusammen im Plus | +275,4 R | +246 R | +91 R |
+| letzte 40 zusammen im Plus | +172,4 R | +133 R | −2 R |
+
+Bei den laufenden Bots kostet weiter jede der vier Sperren Gewinn. 2015 bis 2024 ist nicht neu gerechnet. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03. Ab hier folgt der alte Text.
+
 Regel `suche/VORAB_fenster_sperre.yaml`, versiegelt am 18.12.2026 um 09:24 UTC (sha256 `b3a8efae159e…`), bevor eine
 Zahl dieser Varianten gerechnet wurde. Einmal gerechnet mit `python -m suche.fenster_sperre rechnen`, volles Ergebnis
 im Projektordner `bot-rat/2026-12-18-fenster-sperre/ergebnis.json`, Bild `fenster-sperre.png` dort.

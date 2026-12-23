@@ -2,8 +2,8 @@
 
 - `suche/williams_bot.py`, Regeln `suche/VORAB_williams_bot.yaml` (versiegelt am 20.11.2026). Die Fassung
   `williams_us` der YouTube-Runde (`suche/VORAB_youtube_runde.yaml`) unverändert auf Account 7, den er mit dem
-  4-Std.-Ausbruch DAX, FTSE, Nikkei teilt. Der Labor-Bot Noise USD/JPY handelte dort bis zum 30.11.2026, dann löste
-  die Prüfung ihn nach 15 Trades ab. Seitdem steht das Konto frei und bleibt bei den beiden Mitnutzern. Die
+  4-Std.-Ausbruch DAX, FTSE, Nikkei, `tokio-usdjpy` und `gold-ausbruch4h-vier` teilt. Der Labor-Bot Noise USD/JPY handelte dort bis zum 30.11.2026, dann löste
+  die Prüfung ihn nach 15 Trades ab. Seitdem steht das Konto frei und bleibt bei den vier Mitnutzern. Die
   Kontonummer liest er nach dem Namen aus `journal/konten.json`. Der Test ist nicht bestanden
   (`suche/ergebnis_youtube_runde.md`, 77 Trades, Gewinnfaktor 2,66, Holm erfüllt, aber unter 100 Trades und z 2,35 statt 3, vor 2024 1,51). Das Plus kam vor allem 2024. Bei 47
   von 77 Trades kaufte auch der US500-Rücksetzer. Der Bot läuft als Vorwärtstest auf Kirons Wunsch vom 20.11.2026

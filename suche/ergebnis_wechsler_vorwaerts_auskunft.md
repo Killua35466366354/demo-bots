@@ -1,5 +1,16 @@
 # Monats-Wechsel vorwärts: Regel versiegelt, 10 Jahre als Erklärung (04.12.2026)
 
+**Nachtrag 23.12.2026: Zwei Dinge sind zu berichtigen, die Zählung ab Januar 2027 läuft unverändert.**
+
+1. Punkt 4 unter "Was ab Januar gezählt wird" ist verdreht. Richtig ist: Höchstens 2,5 % der Zufallsläufe dürfen **gleich gut oder besser**
+   sein als S. Die versiegelte Regel und das Programm machen es richtig, nur der Satz unten war falsch.
+2. Der Hinweis aus 12/2024 bis 10/2026, der zu dieser Regel führte (79,6 R je Sieger-Platz gegen 23,8 R, besser in 16 von 23 Monaten, siehe
+   `suche/ergebnis_wechsler.md`), stand auf falschen Trades. Mit der richtigen Liste sind es bei den laufenden Bots 46,1 gegen 28,7 R,
+   besser in 12 von 23 Monaten, p 0,125. Das ist von Zufall nicht sicher zu trennen.
+
+Die zehn alten Jahre unten sind nicht neu gerechnet. Ein Urteil gibt es noch nicht, es kommt frühestens am 05.07.2027. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, M09 und V03. Ab hier folgt der alte Text.
+
 Ab Januar 2027 zählen jeden Monat auf dem Papier die drei Bots mit der höchsten Summe R im Vormonat. Das Urteil kommt
 frühestens am 05.07.2027. In den zehn alten Jahren 05/2015 bis 10/2024 brachte ein Sieger-Platz +26 R, ein
 Durchschnitts-Bot −47 R. Das Plus kam aber ganz von den beiden Vortag-Bots, die an genau diesen Jahren gefunden wurden.

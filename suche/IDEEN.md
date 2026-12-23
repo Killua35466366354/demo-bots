@@ -17,6 +17,9 @@ Stand: 05.11.2026.
 
 ## 1. Was gerade live auf den Demokonten läuft
 
+**Veraltet (Stand 05.11.2026), nur noch als Beleg.** Was heute läuft, steht in `journal/vergleich.md`, `python -m
+suche.mitnutzer` und `docs/bots/README.md`.
+
 | Strategie | Konto | Gruppe | Bewertung 2025-2026 (Gewinnfaktor, Euro mit 1.000 € bei 1 %) |
 |---|---|---|---|
 | Vortag EUR/USD | Account 4 | behalten | 1,67, +426 € |
@@ -226,7 +229,8 @@ Ausstieg ändert sich, gepaarter Test über alle Jahre mit Holm über 8 Variante
 beim US100-Rücksetzer keinen Beleg (p 0,25 und 0,38). Beim Nasdaq Noise Long beendet der Stop auf Einstand gute Trades
 zu früh, seit 2025 sinkt der Gewinnfaktor von 4,33 auf 3,33. Einziger Kandidat ist der DAX-Scalper mit Stop mal 0,75 und
 Ziel mal 1,5 (607 Trades, Gewinnfaktor 1,26 auf 1,41, seit 2025 1,70 auf 1,84, p 0,013, Holm verlangt 0,006). Er ist
-durchgefallen und wird kein Zwilling. Nr. 10 (Dow) ist nicht gerechnet, im Projekt liegen keine Dow-Kerzen.
+durchgefallen und wird kein Zwilling. Nr. 10 (Dow) ist nicht gerechnet, im Projekt liegen keine Dow-Kerzen. Berichtigt am 23.12.2026: 184 der 607 Trades stammen aus einem
+falschen Index, auf dem echten DAX sind es 423 Trades (1,46 auf 1,64, p 0,015, Holm weiter nein).
 
 ## 11. Stop-Prüfung „Rettung“ (19.11.2026)
 
@@ -374,7 +378,8 @@ scalp-us100. 2026 brachten sie 138 € im Monat (13,8 % Rendite pro Monat, das B
 zeitweise 1.132 € Margin gebraucht, 104 % des Kontostands statt höchstens 80 %. Durchgefallen
 (`suche/ergebnis_buendel_max.md`, Eintrag in `suche/VERWORFEN.md`). Machbar blieb 2026 nur bis 1,5 % Einsatz, das
 brachte 8,3 %, weniger als das heutige Bündel. Nicht mit einer anderen Stufe oder Auswahl nachrechnen, das wäre
-Auswahl danach.
+Auswahl danach. Berichtigt am 23.12.2026: Die Trade-Liste war zum Teil falsch, richtig
+war keine Stufe machbar, auch nicht 0,5 % (Nachtrag in der Ergebnis-Datei).
 
 **Bots je nach Marktlage abwechseln (04.12.2026).** Kirons Wunsch: Bots pro Monat abwechseln, Gold auch in ruhigen
 Zeiten handeln und die Weltvorhersage dazunehmen. Versiegelt in `suche/VORAB_wechsler.yaml`, gerechnet mit `python -m
@@ -384,7 +389,8 @@ ohne Wirkung), US-Trendschalter mit W1 p 0,13 und weniger Gewinn (2015 bis 2023 
 täglich und 4 Std. klar im Minus. Nur Auskunft, wie versiegelt: Die drei Vormonats-Sieger brachten 12/2024 bis
 10/2026 zusammen 238,8 R, alle Bots zusammen 512,6 R, besser waren sie in 8 von 23 Monaten. Erst nach dem Ergebnis je
 Platz gerechnet, nur zur Erklärung: 79,6 R je Sieger-Platz gegen 23,8 R für einen durchschnittlichen Bot, an den
-Suchjahren der Bots. Ohne neue versiegelte Regel nicht weiter rechnen.
+Suchjahren der Bots. Ohne neue versiegelte Regel nicht weiter rechnen. Berichtigt am 23.12.2026: Die Summen in R stehen auf der alten Trade-Liste
+(Nachtrag in der Ergebnis-Datei).
 
 **Monats-Wechsel vorwärts (04.12.2026, Kirons Wahl 13:11 UTC "Ja, mit 10 Jahren als Erklärung"):** Die drei Bots mit
 der höchsten Summe R im Vormonat zählen ab Januar 2027 auf dem Papier, ohne Geld. Versiegelt in
@@ -401,7 +407,8 @@ gesperrten 2.397 Trades brachten +229,2 R (p 0,22). 24 Std. nach einem vollen St
 Trades mit +159,7 R gesperrt, Gewinnfaktor 1,23 auf 1,37, aber Summe kleiner (p 0,021, Holm nein). Gelernte schlechte
 Tageszeit: 2026 +4,6 R gesperrt (p 0,34). In den zehn alten Jahren half Aussetzen nur, weil die Bots damals verloren.
 Starke Gold-Trades: in 24 Monaten nur 2 Trades ab 10 R, die drei größten Gold-Trades je Monat im Schnitt 16,9 R. Ohne
-neue Daten nicht neu prüfen. Verlierer umdrehen wurde nicht noch einmal gerechnet.
+neue Daten nicht neu prüfen. Verlierer umdrehen wurde nicht noch einmal gerechnet. Berichtigt am 23.12.2026: Mit der richtigen Trade-Liste
+fällt die Sperre deutlicher durch (+325 R gesperrt, p 0,83, und +272 R, p 0,36).
 
 **Ruhiger Termin-Bot (13.12.2026, Kirons Wunsch vom 11.12. nach einem ruhigen Bot im Bündel):** Der Tag vor einem
 Börsenfeiertag auf US500, US100, DAX, FTSE und Nikkei und der Tag vor dem EZB-Entscheid auf dem DAX, als eine Regel.
@@ -426,7 +433,8 @@ Einsatz halbiert, solange das Konto 10 % unter seinem Hoch liegt, oder in Stufen
 ganzen Fenster besser als ein fester kleinerer Einsatz mit gleich tiefem Tal (+39 % und +4 %), aber in der zweiten
 Hälfte und 2026 schlechter (−16 % und −25 %, 2026 −10 % und −18 %), und nicht besser als zufällige Reihenfolgen (p 0,16
 und 0,41). Die Höhe des Einsatzes entscheidet über das Tal: 2 % fest ließen 11.112 € bei −50 % Tal, 1 % 3.967 € bei
-−28 %. Gurte nach dem Abstand vom Hoch nicht noch einmal auf diesen Trades rechnen.
+−28 %. Gurte nach dem Abstand vom Hoch nicht noch einmal auf diesen Trades rechnen. Berichtigt am 23.12.2026: Mit der richtigen Trade-Liste
+ließen 2 % fest 3.230 € und 1 % 2.972 €, der Gurt war in keinem Zeitraum besser (p 0,91 und 0,87).
 
 **Chart-Muster und Chart-Bilder (21.12.2026, Kirons Nachricht "probiere auch logisches vissuells chart traden"):** Acht
 Fassungen klassischer Muster als feste Regel (Doppeltop, Kopf-Schulter, Dreieck, Fahne, Umkehrkerze an alter Marke, 4 Std.
@@ -461,7 +469,8 @@ anderen Grenzen, anderem Rückblick, nur Käufen, einzelnen Märkten oder andere
 Zufall. Bündeln hebt den Gewinnfaktor je Monat nur, wenn die Teile einen echten Vorteil haben. Vor Kosten lagen alle Trades
 bis 2023 zusammen bei null. In alten und neuen Jahren gut war nur Williams %R, knapp dahinter der Tag nach einem VIX-Sprung.
 Ein Einsatz, der mit dem Abstand zur Rückgangsgrenze sinkt, war auf echten Trade-Folgen in 8 von 8 Vergleichen schlechter
-als ein fester kleiner Einsatz.
+als ein fester kleiner Einsatz. Berichtigt am 23.12.2026: Zwei der acht Vergleiche standen auf der alten Trade-Liste
+(Nachtrag in der Ergebnis-Datei).
 
 **Angst-Aufschlag beim VIX (22.12.2026, zweite Runde Bündel-Schwarm):** VIX-CFD verkaufen, wenn die Terminkontrakte teurer sind
 als der VIX, und kaufen, wenn sie billiger sind (Simon und Campasano 2014, Karte gr-indizes-24). Ergebnis

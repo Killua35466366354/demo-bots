@@ -31,5 +31,5 @@
   Kandidat, Welt 1,45 statt 1,41, an denselben 68 Tagen, zusammen +15,0 R statt +16,6 R. Die Rechnung des Tests mit
   spätem Einstieg ist `vix_sprung_bot.spaeter_einstieg()`, die Gegenprobe nutzt sie auch.
 - Das Urteil nach 40 Trades zählt nur Trades mit `einstieg_regel` gleich `"22:30"`. Die 5 Trades vom 23.11.2026 (Einstieg
-  ab 18:00) zeigt das Cockpit getrennt unter `alte_regel_18_uhr`. Der Demo-Vergleich (`suche/vergleich.py`) und der
+  ab 18:00) zeigt die Statusdatei `journal/vix-sprung.json` getrennt unter `alte_regel_18_uhr`. Der Demo-Vergleich (`suche/vergleich.py`) und der
   Aufstieg lesen weiter alle Trades des Bots.

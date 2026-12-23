@@ -1,5 +1,19 @@
 # Ergebnis Super-Bündel für 1.000 €
 
+**Nachtrag 23.12.2026: Keine Stufe war machbar, auch nicht die mit 0,5 % Einsatz.** Die Rechnung gab den zwei Scalpern eine feste Margin
+(das Geld, das der Broker als Sicherheit festhält). Mit dem echten Stop jedes Trades ist sie oft viel höher. Ein Nasdaq-Trade vom 08.11.2024
+braucht schon bei 0,5 % Einsatz 835 € Margin auf 1.000 €. Dazu waren die Gold- und Vortag-Trades zum Teil falsch.
+
+| Januar bis Oktober 2026 | veröffentlicht | richtig |
+|---|---|---|
+| gewählte Stufe 2,5 % mit 4 Bots | 138 € im Monat, Margin 104 % | 97 € im Monat, Rückgang 34 %, Margin 201 % |
+| machbar mit 6 Bots | bis 1,5 % | nur 0,5 % (19 € im Monat, Margin 57 %). 1,5 % braucht 140 % |
+| Bündel aus 9 Bots mit 1 % | 91 € im Monat (9,1 %), Margin 59 % | 78 € im Monat (7,8 %), Margin 94 % |
+| alle 19 Bots | 264 € im Monat | 69 € im Monat, nur die 14 laufenden 174 € |
+
+Das Urteil bleibt: nicht bestanden. Der Grund ist ein anderer, weil schon in der Wahl-Zeit keine Stufe passt. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03. Ab hier folgt der alte Text.
+
 Regeln: `suche/VORAB_buendel_max.yaml` (versiegelt vor dem Rechnen). Rechnung: `suche/buendel_max.py`.
 
 **Nicht bestanden.** Gründe: 2026 nicht machbar (Margin oder Rückgang zu hoch).

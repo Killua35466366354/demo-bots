@@ -1,5 +1,15 @@
 # Ergebnis: Trend oder Seitwärts
 
+**Nachtrag 23.12.2026: Das Urteil (0 von 14) bleibt, einzelne Zeilen der Tabelle sind falsch.** Die Trade-Liste enthielt falsche Gold- und
+Vortag-Trades. Mit der richtigen Liste bestehen 0 von 14 Filtern, bei den laufenden Bots 0 von 10. Das kleinste p ist 0,089 statt 0,100.
+Zwei Zeilen ändern sich deutlich:
+
+- Gold-Zonen bekäme den Filter "Seitwärts" statt "Trend" (Wahl-Zeit: Trend 18 Trades mit 1,33, Seitwärts 56 Trades mit 1,60).
+- Der Gold-Bot C/B hat 2026 in seiner gewählten Phase einen Gewinnfaktor von 0,91 statt 1,29.
+
+Bei der Groß-Box bleibt der Unterschied der Wahl-Zeit (Trend 2,10, Seitwärts 0,92). Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03. Ab hier folgt der alte Text.
+
 Regeln: `suche/VORAB_markt_regime.yaml`, versiegelt vor dem Rechnen. Rechnung: `python -m suche.markt_regime <Projektordner>`.
 
 **0 von 14 Filtern bestanden.** Kein Bot handelt im Urteil 2026 in seiner gewählten Phase klar besser.

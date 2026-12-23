@@ -1,5 +1,11 @@
 # Ergebnis: Pine-K5 schließt offene Trades vor US-Daten
 
+**Nachtrag 23.12.2026: Der Vergleichswert "heute" ist mit richtiger Uhr ein anderer.** Die Kerzen standen im europäischen Sommer eine Stunde
+zu spät, der Test handelte dort also zu falschen Stunden. Pine-K5 ohne Eingriff hat von Januar 2024 bis Oktober 2026 mit richtiger Uhr 3.174
+Trades, Gewinnfaktor 1,03 und +45,5 R statt 3.297, 1,01 und +24,6 R. Die drei Fassungen selbst sind nicht neu gerechnet, auch nicht, welche
+Trades vor den Terminen offen waren. Das Urteil (0 von 3) bleibt darum so stehen, ist aber mit richtiger Uhr nicht geprüft. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/`, B14. Ab hier folgt der alte Text.
+
 Regel `VORAB_pine_flach_vor_daten.yaml` im Projektordner `bot-rat/2026-12-10-gold-termine/`, versiegelt am 10.12.2026
 um 16:47 UTC (Verweis im Protokoll, sha256 `1dd857a3…`, Rechner `pine_flach.py` sha256 `25c1030b…`), gerechnet am
 10.12.2026 um 16:49 UTC. Alle Zahlen stehen dort in `ergebnis.json`. Nur Auswertung, kein Bot, keine Order. Pine-K5

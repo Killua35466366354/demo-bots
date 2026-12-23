@@ -2,12 +2,12 @@
  "bot": "gold-zonen",
  "name": "Gold-Zonen Bruch (Rollenwechsel)",
  "konto": "Account 2 …2606",
- "stand": "2026-12-23T10:03:40",
+ "stand": "2026-12-23T11:03:44",
  "start": "2026-11-11T11:48:44",
  "pausiert": null,
  "status": "Verkauf offen ab 3630.52, Stop 3630.52, Ziel 3462.30, Stop am Einstieg",
  "regel": "Bruch mit Rollenwechsel: Schließt eine 4-Std.-Kerze jenseits einer Zone, liegt eine Limit-Order auf der alten Linie in Richtung des Bruchs (30 Kerzen gültig). Stop 0,25 ATR hinter der Zone, nach 2 R Einstand, Ziel die nächste Zone der Gegenseite ab 4 R, sonst 10 R, höchstens 14 Tage. Ein Trade und eine Order gleichzeitig, 5 € Risiko.",
- "backtest": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 182 Trades (1,23 je Woche), GF 1,51, +68,0 R, Zufall nur 78,2 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 33,2 R, Shorts im Minus (GF 0,81). 2015 bis 2023 GF 0,90. Läuft auf Kirons Wunsch als Vorwärtstest.",
+ "backtest": "Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 183 Trades (1,23 je Woche), GF 1,26, +34,2 R, Zufall nur 47,0 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 37,3 R, Shorts im Minus (GF 0,85). Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,51). Der letzte Trade war am Datenende noch offen (+6,3 R) und endete bei -0,05 R, damit sind es GF 1,21 und +27,8 R. Läuft auf Kirons Wunsch als Vorwärtstest.",
  "vorab": "suche/VORAB_gold_zonen_bot.yaml",
  "vorab_ok": true,
  "offen": [
@@ -272,17 +272,17 @@
   }
  ],
  "blick": {
-  "kurs": 3604.18,
-  "plan_von": "2026-12-23 10:00:00",
-  "letzte_4h_kerze_bis": "2026-12-23 07:00:00",
-  "atr_4h": 28.07,
+  "kurs": 3607.15,
+  "plan_von": "2026-12-23 11:00:00",
+  "letzte_4h_kerze_bis": "2026-12-23 11:00:00",
+  "atr_4h": 27.54,
   "zonen": [
    {
     "zone": "U2026120704",
     "seite": "Verkauf",
     "linie": 3630.46,
     "stop": 3653.63,
-    "noch_kerzen": 20,
+    "noch_kerzen": 19,
     "stand": "verbraucht: gehandelt"
    },
    {
@@ -290,7 +290,7 @@
     "seite": "Verkauf",
     "linie": 3613.45,
     "stop": 3641.65,
-    "noch_kerzen": 23,
+    "noch_kerzen": 22,
     "stand": "verbraucht: Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"
    }
   ],

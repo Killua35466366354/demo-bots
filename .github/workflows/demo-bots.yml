@@ -714,13 +714,13 @@ jobs:
           fi
           python -m suche.stimmung
 
-      # Nur wenn alle neunzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       # Die gemeinsame Anmeldung der Bots (CAPITAL_SITZUNG) abmelden und ihre Datei löschen, auch nach einem Fehler.
       - name: Gemeinsame Sitzung schließen
         if: ${{ always() }}
         continue-on-error: true
         run: python -c "from gold.bot.capital import sitzung_schliessen; print(sitzung_schliessen())"
 
+      # Nur wenn alle neunzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}

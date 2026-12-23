@@ -97,7 +97,7 @@ REGEL = ("Kopiert jeden neuen Trade von 9 Demo-Bots (Gold-Bot C/B, Gold-Zonen, G
 TEST = ("Backtest November 2024 bis Oktober 2026 (Auskunft): 1.019 von 1.025 Trades passen durch den Wächter, +64,0 € im "
         "Monat auf 700 € (9,1 % Rendite pro Monat), schlimmster Rückgang 137 €, 5 von 24 Monaten im Minus. Kaufen die "
         "Kopien der Scalper so spät wie live, sind es 47,5 € (6,8 %). Die 9 sind an denselben Monaten ausgesucht, live "
-        "wird es weniger. 49 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.")
+        "wird es weniger. 43 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist.")
 
 
 # --------------------------------------------------------------------------------------------------------------------

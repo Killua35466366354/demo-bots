@@ -2,11 +2,24 @@
 
 **Nachtrag vom 23.12.2026.** Diese Rechnung steht auf einer Trade-Liste, in der die Gold-Trades zum Teil falsch waren und die Scalper-Kopien
 pünktlich kauften. Mit der richtigen Liste wird aus 2.309 € (Januar bis Oktober 2026) rund 1.200 € und aus 11.112 € (ab November 2024) rund
-2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist nicht neu gerechnet und bleibt
-durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
+2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist inzwischen neu
+gerechnet und bleibt durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
 
 Auch der Satz, dass vor allem Gold-Zonen die Rückgänge machte, stimmt nur halb. Mit der richtigen Uhr sind es im Sommer 2025 −25,0 R (33 Trades), im
 Rückgang von 2026 aber nur −10,3 R (25 Trades) statt −24,9 R.
+
+**Neu gerechnet, weiter 0 von 3.** Die p-Werte sind 0,54 (F1), 0,56 (F2) und 0,84 (F3) statt 0,61, 0,17 und 0,90. Auch F2 ist damit weit weg
+von der Grenze. Zu den Gold-Trades kam ein zweiter Fehler: Die Scalper hatten eine feste Margin. Mit dem echten Stop braucht ein Trade oft
+viel mehr, und der Broker lehnt ab November 2024 51 statt 5 Trades ab, die zusammen +57 R gebracht hätten. Das Konto ohne Filter, Start
+1.000 €:
+
+| Zeitraum | veröffentlicht: Ende, Rückgang | richtige Trades und Margin | dazu späte Scalper-Kopie wie live |
+|---|---|---|---|
+| ab November 2024 | 11.112 €, 50 % | 3.230 €, 55 % | 2.150 €, 60 % |
+| ab Januar 2026 | 2.309 €, 33 % | 1.603 €, 27 % | 1.211 €, 30 % |
+
+Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, V03 und B11, die letzte Spalte aus
+`bot-rat/2026-12-23-buendel-neue-liste/ergebnis_spaet.txt`. Ab hier folgt der alte Text.
 
 Regeln: `suche/VORAB_v1_rueckgang.yaml`, versiegelt vor dem Rechnen. Rechnung: `python -m suche.v1_rueckgang <Projektordner>`.
 

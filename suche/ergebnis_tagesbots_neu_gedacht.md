@@ -1,5 +1,17 @@
 # Alle Tages-Bots neu durchdacht (Zusammenfassung, 11.12.2026)
 
+**Nachtrag 23.12.2026: Die Schlüsse bleiben, einige Zahlen sind falsch.**
+
+- "Etwa 9 % im Monat" aus dem Super-Bündel-Test ist richtig 7,8 % für das Bündel aus 9 Bots, weil die Margin der Scalper zu klein angesetzt
+  war (`suche/ergebnis_buendel_max.md`).
+- Die Scalper standen in den alten Jahren (2015 bis Oktober 2022) im Sommer auf der falschen Uhr. Richtig hat der Nasdaq 541 Trades mit
+  Gewinnfaktor 0,88 und 6 von 8 Jahren im Minus (damals gerechnet 489 mit 0,76 und 7 von 8), der Nikkei 585 mit 0,58 und 8 von 8 (damals 572
+  mit 0,48).
+- Die Groß-Box und die Gold-Zonen haben mit richtiger Uhr andere Zahlen (`suche/ergebnis_grossbox_spaet.md`,
+  `suche/ergebnis_goldzonen_neu.md`). Bei Gold-Zonen brachten die gestrichenen Trades +9 R und +33 R statt +41 R und +37 R.
+
+Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, B11, B15 und V03. Ab hier folgt der alte Text.
+
 Kirons Auftrag vom 10.12.2026 18:13 UTC: jede tägliche Bot-Strategie von Grund auf neu denken, nur versiegelte Tests.
 Plan und Stand je Bot: `bot-rat/2026-12-10-tagesbots/plan.md`.
 

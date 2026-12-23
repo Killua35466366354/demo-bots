@@ -2,8 +2,30 @@
 
 **Nachtrag vom 23.12.2026.** Diese Rechnung steht auf einer Trade-Liste, in der die Gold-Trades zum Teil falsch waren und die Scalper-Kopien
 pünktlich kauften. Mit der richtigen Liste wird aus 2.309 € (Januar bis Oktober 2026) rund 1.200 € und aus 11.112 € (ab November 2024) rund
-2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist nicht neu gerechnet und bleibt
-durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
+2.150 € mit einem Rückgang von 60 % (Projektordner `bot-rat/2026-12-23-buendel-neue-liste/`). Das Urteil ist inzwischen neu
+gerechnet und bleibt durchgefallen, die Euro-Zahlen unten sind zu gut. Sie sind keine Vorlage für ein echtes Konto.
+
+**Neu gerechnet, der Gurt war nie besser, auch nicht im ganzen Rückblick.** Zu den Gold-Trades kam ein zweiter Fehler: Die Scalper hatten
+eine feste Margin. Mit dem echten Stop braucht ein Trade oft viel mehr, und der Broker lehnt bei 2 % Einsatz 51 statt 5 Trades ab. Beide
+Gurte fallen weiter durch, deutlicher als unten. Die zwei Tabellen hier rechnen die Scalper-Kopien noch pünktlich. Mit später Kopie bleiben
+die 2.150 € mit 60 % Tal von oben (ab Januar 2026 1.211 € mit 30 %).
+
+| Gurt | Vorteil gegen festen Einsatz mit gleichem Tal, ganz | p | Hälfte 1 | Hälfte 2 | 2026 |
+|---|---|---|---|---|---|
+| halb | −35 % statt +39 % (2.427 € gegen 3.761 €) | 0,91 statt 0,16 | −25 % | −17 % | +0,6 % |
+| Stufen | −37 % statt +4 % (2.306 € gegen 3.645 €) | 0,87 statt 0,41 | −8 % | −24 % | −25 % |
+
+| Einsatz je Trade | veröffentlicht: Ende, tiefstes Tal | richtig | vom Broker ausgelassen |
+|---|---|---|---|
+| 1 % | 3.967 €, −28 % | 2.972 €, −27 % | 5 statt 0 |
+| 2 % | 11.112 €, −50 % | 3.230 €, −55 % | 51 statt 5 |
+| 3 % | 26.358 €, −63 % | 876 €, −78 % | 133 statt 90 |
+| 4 % | 16.334 €, −77 % | 1.055 €, −79 % | 220 statt 204 |
+| 5 % | 10.574 €, −87 % | 6.027 €, −75 % | 317 statt 287 |
+
+Der Satz unten, dass mehr Einsatz bis etwa 3 % mehr Geld bringt, stimmt also nicht. Die 6.027 € bei 5 % sind Zufall des Wegs. Sicher ist
+nur: Mehr als 2 % bringt nicht verlässlich mehr, und 1 % kommt fast genauso weit mit einem halb so tiefen Tal. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, V03. Ab hier folgt der alte Text.
 
 Ein Gurt, der den Einsatz im Rückgang kleiner macht, hilft nicht verlässlich. Er war im ganzen Rückblick besser als ein
 fester kleinerer Einsatz mit gleich tiefem Rückgang, aber 2026 und in der zweiten Hälfte schlechter, und er schlägt den

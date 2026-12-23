@@ -1,5 +1,11 @@
 # Groß-Box: späte Einstiege weglassen, Ergebnis vom 11.12.2026
 
+**Nachtrag 23.12.2026: Das Urteil (0 von 2) bleibt, die Zahlen der Groß-Box selbst sind mit richtiger Uhr etwas besser.** Die Kerzen standen
+im europäischen Sommer eine Stunde zu spät. Von Januar 2024 bis Oktober 2026 hat die Groß-Box 1.386 Trades, Gewinnfaktor 1,13 und +89,5 R
+statt 1.375, 1,10 und +65,0 R. Die Hälften liegen bei 1,05 und 1,23. Den Zufall schlägt sie jetzt in 96,2 % statt 92 % der Läufe (nötig 95
+%), die Hürde 1,2 beim Gewinnfaktor verfehlt sie weiter. Die zwei Umbauten g1 und g2 sind nicht mit richtiger Uhr gerechnet. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/`, B10. Ab hier folgt der alte Text.
+
 Versiegelt 07:51 UTC im Projektordner `bot-rat/2026-12-11-grossbox/` (VORAB_grossbox_spaet.yaml sha256 6106341d…, grossbox_spaet.py 977b6f71…, protokoll.md).
 Gegenprobe in Ordnung (1.375 Trades gleich runde12d.gross_box, echter Ablauf gleich feste Liste). Bild
 grossbox_spaet.png.

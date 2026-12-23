@@ -1,5 +1,9 @@
 # Stop-Prüfung „Rettung“ für sechs Nicht-Gold-Bots
 
+**Nachtrag 23.12.2026: Beim DAX-Scalper stammen 184 der 607 Trades aus einem falschen Index.** Die Kursdatei enthält vom 15.06.2020
+bis 03.12.2023 nicht den DAX. Ohne sie sind es 423 Trades, Gewinnfaktor 1,46 und +128 R für den heutigen Bot. Am Urteil ändert
+sich nichts. Quelle: Projektordner `verbesserung/schwarm-2026-12-23/funde/V07.md`, Fund 1. Ab hier folgt der alte Text.
+
 Regeln: suche/VORAB_rettung_stops.yaml (versiegelt am 19.11.2026 um 18:03 UTC, vor dem Rechnen). Gerechnet einmal am 19.11.2026 um 18:05 UTC.
 Kirons Frage vom 19.11.2026: ob die Stops den Verlust so klein wie möglich halten, und ob man im Minus am Einstand oder mit kleinstem Minus schnell rausgehen sollte.
 Gleiche Einstiege wie der Bot, nur der Ausstieg ändert sich. Gepaarter Test über alle Jahre, Holm über alle 15 Fassungen, dazu das Hauptfenster 2024 bis 2026.

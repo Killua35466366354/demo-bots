@@ -1,5 +1,11 @@
 # Pine-Gold-Hand-Bot auf Account 5 (Gold 5 Min.)
 
+**Nachtrag 23.12.2026: Das Urteil (nicht bestanden) und die Wahl der Fassung bleiben, die Zahlen sind mit richtiger Uhr andere.** Die Kerzen
+standen im europäischen Sommer eine Stunde zu spät, der Test handelte dort also zu falschen Stunden. Die gewählte Fassung
+`k5_hedge_termin_hg` hat richtig 2.282 Trades, Gewinnfaktor 1,08 und +65,2 R statt 2.381, 1,09 und +76,2 R. Die Fassung `abfaenger` hat
+3.114 Trades, 1,04 und +52,3 R statt 3.199, 1,05 und +66,4 R. Die übrigen Zeilen sind nicht neu gerechnet. Quelle: Projektordner
+`verbesserung/schwarm-2026-12-23/`, B14. Ab hier folgt der alte Text.
+
 Regeln suche/VORAB_pine5m_konto5.yaml. Alle Varianten mit dem Abfänger aus VORAB_pine5m.
 
 **Live: k5_hedge_termin_hg** (Hintergrund drin), nicht bestanden: Gewinnfaktor 1.09; Kontrolle 2022-24 0.76.

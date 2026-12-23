@@ -1,5 +1,18 @@
 # Gold-Staffel mit Abfänger wie Account 5: Rechnung
 
+**Nachtrag 23.12.2026: Die Rechnung unten lässt Trades weg, die der Bot heute macht.** Sie nahm nur Signale, deren Stop höchstens 22,34 $
+kostet. Seit dem 11.11.2026 handelt der Gold-Bot auch die anderen, mit kleinerer Größe. Mit allen Signalen:
+
+| Zeitraum | Trades | Gold-Bot | Staffel | Staffel mit Abfänger |
+|---|---|---|---|---|
+| Januar bis Oktober 2026, veröffentlicht | 49 | +8,0 R | −7,8 R | −7,4 R |
+| Januar bis Oktober 2026, richtig | 65 | −1,0 R | −16,7 R | −10,0 R |
+| 11/2024 bis 10/2026, richtig | 152 | +39,6 R | −1,1 R | +1,9 R |
+
+Das Urteil bleibt: Die Staffel ist schlechter als der Gold-Bot, und der Abfänger ist nicht in allen Zeiträumen besser. 2015 bis Oktober 2024
+ist nicht neu gerechnet. Der Abfänger wartet im Test 48 gehandelte Kerzen, im Bot vier Stunden nach der Uhr, der Unterschied ist klein.
+Quelle: Projektordner `verbesserung/schwarm-2026-12-23/`, B13. Ab hier folgt der alte Text.
+
 Regel: `suche/VORAB_gold_staffel_abfang.yaml`, versiegelt am 10.11.2026 um 17:04 UTC, bevor gerechnet wurde. Rechnung: Projektordner `gold-bot/staffel/staffel_abfang.py`, gleiche Trades und Kosten wie die Staffel-Rechnung.
 
 Varianten: **heute** = Gold-Bot C/B ohne Änderung, **Staffel** = TP 2/4/6 R mit Wächter (live seit PR #34), **Staffel + Abfänger** = dazu nach 4 Std. Stop 0,5 R hinter dem besten Kurs (geht live), **Staffel + Break-even** = Stop auf den Einstieg ab +1 R (nur Auskunft).

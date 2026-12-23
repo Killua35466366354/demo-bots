@@ -1,5 +1,10 @@
 # Prüfer für den Pine-Gold-TP-Bot (Gold 5 Min.)
 
+**Nachtrag 23.12.2026: Das Urteil (keine Fassung hat bestanden) bleibt, die Zahlen sind mit richtiger Uhr leicht anders.** Die Kerzen
+standen im europäischen Sommer eine Stunde zu spät, der Test handelte dort also zu falschen Stunden. Die gewählte Fassung `pruefer_3_1` hat
+richtig 3.168 Trades, Gewinnfaktor 0,90 und −140,7 R statt 3.251, 0,90 und −143,3 R. Die übrigen Zeilen sind nicht neu gerechnet. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/`, B14. Ab hier folgt der alte Text.
+
 Regeln suche/VORAB_pine5m_pruefer.yaml. Variante pruefer_W_S: W Std. Wartezeit, Stop S R. Ziel +0,6 R = 3 €.
 
 **Gewählt: pruefer_3_1**, keine Variante hat bestanden.

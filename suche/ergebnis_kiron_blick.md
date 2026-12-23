@@ -1,5 +1,10 @@
 # Kirons Blick aufs Konto als Ausstieg für Pine-K5 (22.12.2026)
 
+**Nachtrag 23.12.2026: Die Kerzen standen im europäischen Sommer eine Stunde zu spät.** Mit richtiger Uhr macht Pine-K5 allein
+3.055 Trades und +64,1 R (Gewinnfaktor 1,03) statt 3.166 und +73,2 R (1,04), 2026 sind es +36,6 statt +48,6 R. Mit Kirons Blick
+(k1) bleiben +41,7 R, er kostet also rund 22 R. Das Nein bleibt. Die Fassungen k2 und k3 sind nicht neu gerechnet. Quelle:
+Projektordner `verbesserung/schwarm-2026-12-23/funde/V15.md`, Fund 4. Ab hier folgt der alte Text.
+
 **Ergebnis: 0 von 3 bestanden.** Kein Nachbau von Kirons Hand-Ausstiegen verdiente 2024 bis 2026 mehr als der Bot allein.
 Auftrag von Kiron am 22.12.2026 08:51 UTC. Versiegelt um 09:19 UTC (`VORAB_kiron_blick.yaml`, sha256 80a5f3ee…), einmal
 gerechnet um 09:24 UTC.

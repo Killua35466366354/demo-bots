@@ -1,0 +1,128 @@
+# Wochen-Pause: Hilft es, nach einer schwachen Woche bis zum Montag auszusetzen?
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld.
+#
+# Anlass: Kirons Nachricht vom 23.12.2026: "wenn so 'ne schlechte Woche ist, dann kannst du auch manche Strategien so ausmachen [...]
+# und dann aber in der nächsten Woche direkt wieder anschalten". Kiron nannte es selbst einen kleinen Nebengedanken ("wenn es keine gute
+# Idee war, dann egal"). Darum: einmal rechnen, kein zweiter Anlauf.
+#
+# Was dazu schon gerechnet ist (keine der beiden Fassungen unten ist darunter):
+# - Verlust-Sperre (04.12.2026): Pause nach zwei eigenen Verlusten, 24 Std. nach einem Stop auf dem Markt, gelernte Tageszeit. 0 von 3.
+# - Fenster-Sperre (18.12.2026): nur handeln, wenn die letzten 10, 20 oder 40 Trades im Plus waren (oder 15 von 20). 0 von 4.
+# - Gewinn-Sperre (05.12.2026): Pause bis Montag nach einem großen GEWINN und Monatsziele, nur Gold-C/B. 0 von 7.
+# - Verlustgrenze je Kalendermonat und Strategie (04.11.2026, nicht versiegelt, kein Zufallsvergleich, 17 damalige Strategien): bei 50 bis
+#   200 € Grenze 2.019 bis 2.099 € statt 1.980 €. Bei 50 € kam das Plus allein vom DAX, die anderen 16 verloren zusammen 428 €.
+# - Wechsel zwischen zwei Sätzen von Kontogrenzen je Monat (23.12.2026): 0 von 2. Vormonats-Sieger (Wechsler): zählt ab 01/2027 vorwärts.
+# - Eine Wochengrenze steht schon in zwei Regeln, aber ihr Nutzen wurde nie einzeln gemessen: 8 % beim Gold-Bot C/B
+#   (config/limits.yaml), 5 % im Echtgeld-Budget vom 17.12.2026 (VORAB_echtgeld_budget.yaml).
+#
+# Ehrlich vorab: Alle Ergebnisse oben sind bekannt, die der Verlust- und der Fenster-Sperre auch mit der berichtigten Trade-Liste
+# (funde/V02.md). Bekannt sind Summe R, Trefferquote und Streuung je Bot. Nicht angesehen wurde irgendeine Summe je Woche, wie oft eine
+# Pause greift oder wie Trades nach einer schwachen Wochenhälfte liefen. Erwartet wird ein Nein, weil sieben verwandte Sperren
+# durchfielen. An denselben Monaten wurden die Bots ausgesucht.
+
+wochen_pause:
+  status: "festgelegt am 23.12.2026, vor jeder Rechnung"
+  frage: >-
+    Verlieren die Trades, die ein Bot nach einem Minus in der laufenden Woche noch macht, mehr als die Trades, die eine gleich lange
+    Pause in einer zufällig gewählten anderen Woche getroffen hätte?
+
+  trades:
+    datei: "Projektordner verbesserung/schwarm-2026-12-23/liste/alle_trades_2026-12-23.csv"
+    sha256: 09084547effa6b91b4b41fd09c18d9a591b9372ab9e0be8d3e1349f875a8c7ac      # weicht sie ab, wird nichts gerechnet
+    filter: "live_moeglich gleich 1 und Einstieg im Hauptzeitraum, nur die Bots darunter"
+    bots: [gold-ausbruch4h, gold-cb, gold-grossbox, gold-staffel, gold-zonen, modell-indizes, r6-london-gbpusd, scalp-de40,
+           scalp-us100, vix-sprung, welt-ausbruch4h]
+    warum_diese: >-
+      Es sind die elf Bots des geplanten echten Kontos. Die Liste vom 23.12.2026 hat echtes UTC, die heutigen Regeln der Bots und echte
+      Schlusszeiten. Die alte Liste schatten-labor/alle_margin.csv wird nicht benutzt, sie hat bei vielen Bots falsche Zeiten.
+    einheit: "R je Trade wie in der Datei, Spread schon enthalten. Jeder Trade zählt 1 R Einsatz, bei jedem Bot gleich. In Euro mit 10 € je R."
+    schwaeche: >-
+      Die Schlusszeit ist je nach Bot Anfang oder Ende der Ausstiegskerze, also bis 15 Minuten ungenau. Vier Trades von scalp-us100 haben
+      eine geschätzte Schlusszeit.
+
+  woche: >-
+    Handelswoche von Sonntag 17:00 bis Sonntag 17:00 New Yorker Uhrzeit (mit Sommer- und Winterzeit von New York), wie in
+    VORAB_echtgeld_budget.yaml, fenster.woche. "Bis Montag" heißt also bis Sonntag 17:00 New York, denn dann beginnt der Handel am Montag.
+  hauptzeitraum: >-
+    104 ganze Handelswochen, von Sonntag 03.11.2024 bis zum Ende der Daten am 30.10.2026. Die angebrochene Woche mit dem 01.11.2024 zählt
+    nicht. Das Hauptfenster aus VORAB_bewertung_2024_26.yaml beginnt am 01.01.2024, frühere Trades hat diese Liste aber nicht.
+
+  fassungen:            # genau zwei, keine wird nach dem Ergebnis geändert
+    bot_woche: >-
+      Ein Bot, der in der Handelswoche im Minus liegt, setzt aus bis Montag. Genau: Nach jedem Schluss wird die Summe R aller genommenen
+      Trades dieses Bots gebildet, die in dieser Woche geschlossen wurden (auch wenn sie in der Vorwoche begannen). Liegt sie unter 0,
+      beginnt die Pause, und der Bot öffnet bis zum Wochenende nichts Neues.
+    gruppe_woche: >-
+      Die ganze Gruppe setzt aus bis Montag, sobald die Summe R aller genommenen Trades aller elf Bots, die in dieser Woche geschlossen
+      wurden, bei −5 R oder tiefer liegt.
+    warum_5_r: >-
+      Keine gesuchte Zahl. Kiron hat am 17.12.2026 für die Woche 5 % gewählt (VORAB_echtgeld_budget.yaml, stufen.mittel.woche_pct), bei 1 %
+      Einsatz je Trade sind das 5 R. Eine Grenze bei 0 ginge für die Gruppe nicht: Dann hielte oft schon der erste Verlust am Montag alle
+      elf Bots die ganze Woche an. Kiron meint eine "schlechte Woche", nicht einen schlechten Trade.
+  gemeinsam:
+    bekannt: >-
+      Für einen Einstieg zählen nur Schlüsse strikt davor. Schlüsse zur selben Zeit werden zuerst alle gebucht, dann wird einmal geprüft.
+    offen: "Trades, die beim Beginn der Pause schon laufen, laufen nach ihrer Regel zu Ende. Ihr Ergebnis hebt die Pause nicht auf."
+    gesperrt: "Ein Trade, der in der Pause begonnen hätte, fällt weg und zählt nirgends mit. Kein Schatten, kein Nachholen."
+    montag: "Jede Woche beginnt bei 0. Ein Minus der Vorwoche zählt nicht."
+
+  messen:
+    S: "Summe R aller gesperrten Trades. Die Pause spart nur Geld, wenn S unter 0 liegt."
+    T: >-
+      Summe über alle gesperrten Trades von (R minus mittleres R dieses Bots im Hauptzeitraum). T vergleicht fair, auch wenn eine Pause
+      mehr Trades trifft als eine andere oder andere Bots.
+    zufall: >-
+      Zufällig gewählte Pausen gleicher Länge. In 10.000 Läufen (numpy default_rng, Startwert 20261223, ein Generator, erst bot_woche, dann
+      gruppe_woche) wird die Reihenfolge der 104 Wochen neu gemischt. Jede echte Pause behält ihren Beginn in der Woche (Wochentag und
+      Uhrzeit in New York), ihre Länge bis zum Wochenende und ihre Bots, liegt aber in einer anderen Woche. In einem Lauf gilt für alle Bots
+      dieselbe Mischung, damit gemeinsame Verlustwochen gemeinsam bleiben. Gesperrt sind dann die Trades, die nach diesem Beginn anfingen.
+      p = (1 + Zahl der Läufe mit T höchstens so klein wie das echte T) / 10.001.
+    holm: >-
+      suche.beweiskraft.holm, Niveau 0,05, über neun p-Werte: die zwei neuen und die sieben versiegelten derselben Familie (Sperre nach der
+      eigenen Vorgeschichte), so wie veröffentlicht: 0,2249, 0,0205, 0,3368 (Verlust-Sperre), 0,0125, 0,4778, 0,7471, 0,7846
+      (Fenster-Sperre). Das kleinste p muss höchstens 0,05/9 = 0,0056 sein. So hielt es schon die Fenster-Sperre mit ihren Vorgängern.
+
+  bestanden_wenn:       # alles muss gelten, je Fassung einzeln
+    - "mindestens 100 gesperrte Trades und Pausen in mindestens 15 verschiedenen Wochen, sonst 'greift zu selten', kein Urteil"
+    - "S unter 0"
+    - "Holm bestanden"
+    - "S unter 0 in beiden Hälften (Wochen 1 bis 52 und 53 bis 104)"
+    - "S unter 0 für Einstiege ab 01.01.2026"
+    - "Probelauf brauchbar"
+
+  probelauf:
+    ohne_vorteil: >-
+      Vor dem Urteil 200 Läufe (Startwert 20261224): Die R jedes Bots werden unter seinen Trades gemischt, die Pausen neu bestimmt, p mit 500
+      Mischungen gerechnet. Liegt p bei einer Fassung in mehr als 10 % der Läufe bei höchstens 0,05, ist der Test unbrauchbar und die
+      Fassung besteht nicht.
+    mit_vorteil: >-
+      Danach 200 Läufe, in denen jeder Trade nach Beginn einer Pause zusätzlich 0,15 R verliert. Der Bericht nennt, in wie vielen Läufen p
+      höchstens 0,0056 war. So steht dabei, was ein Nein wert ist.
+    beweiskraft: >-
+      Grob vorab (suche.beweiskraft.trennschaerfe, Streuung 1,46 R, Holm über neun): Um einen Unterschied von 0,15 R je Trade in 80 von 100
+      Fällen zu sehen, braucht es rund 1.090 gesperrte Trades, bei 600 sind es 49 von 100. Weil Trades einer Woche zusammenhängen, ist es
+      eher weniger. Die elf Bots haben in der Liste rund 2.700 Trades.
+
+  sieb_kosten_zahl: "Entfällt (VK-37). Eine Pause macht keinen neuen Trade und hat keine eigenen Kosten. Außerdem ist es Kirons eigene Idee."
+  startzeit_und_verspaetung: "Entfällt (Lehren 70 und 88). Die Fassungen haben keine eigenen Kerzen und keinen eigenen Einstieg."
+
+  auskunft:             # kein Urteil, rettet keine Fassung und lässt keine durchfallen
+    - "je Bot: gesperrte Trades, S, Summe R mit und ohne Pause, Zahl der Wochen mit Pause"
+    - "tiefstes Tal in R mit und ohne Pause, daneben derselbe Weg mit einem festen kleineren Einsatz, der gleich tief fällt (wie beim Sicherheitsgurt)"
+    - "schlechteste Woche und schlechtester Monat mit und ohne Pause"
+    - "keine alten Jahre vor 2024: Dort fehlen richtige Uhr und Schlusszeiten"
+
+  keine_nachbesserung: >-
+    Keine andere Grenze, keine andere Pausenlänge, kein Tag oder Monat statt der Woche, keine Auswahl von Bots, kein Zurückholen im Schatten nach
+    dem Ergebnis. Fällt beides durch, ist die Idee auf diesen Monaten erledigt.
+  gegenprobe: "Ein zweites, getrennt geschriebenes Programm muss dieselben gesperrten Trades und dasselbe S finden, bevor das Ergebnis gilt."
+
+  dann:
+    durchgefallen: "Eintrag im Archiv der verworfenen Ideen (wochen-pause-bot, wochen-pause-gruppe) und ein kurzer Satz an Kiron."
+    bestanden: >-
+      Nichts ändert sich an einem Bot oder an den Kontogrenzen. Claude bringt Kiron eine Karte. Erst mit seinem Ja zählt die Pause vorwärts,
+      als Zwilling nach suche/VORAB_zwilling.yaml mit eigener Regeldatei, nie für gold-cb oder Mess-Bots.
+    bestehende_wochengrenzen: "8 % beim Gold-Bot C/B und 5 % im Echtgeld-Budget bleiben, wie sie sind. Dieses Ergebnis lockert oder verschärft sie nicht."
+    echtes_geld: "Den Schritt zu echtem Geld entscheidet nur Kiron."
+
+  dateien: "Rechnung suche/wochen_pause.py, Tests tests/test_wochen_pause.py, Ergebnis suche/ergebnis_wochen_pause.md"

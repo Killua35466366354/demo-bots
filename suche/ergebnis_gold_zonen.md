@@ -14,6 +14,9 @@ alle 6 (p 0,038 gegen 0,0083) hält er nicht.
 | B_news | 32 | 2,60 | 32,3 | 2,53 | 1,28 | 5,35 | 6,59 | 86,1 % | -3,0, 18,3, 17,0 |
 | B_alle (läuft als Gold-Zonen-Bot) | 183 | 1,26 | 34,2 | 1,15 | 0,98 | 1,58 | 1,98 | 47,0 % | -16,0, 19,6, 30,5 |
 
+Bei `B_alle` war der letzte Trade am Ende der Daten noch offen und zählt mit +6,3 R. Er endete am 04.11.2026 bei -0,05 R. Mit dem echten Ende
+sind es +27,8 R und Gewinnfaktor 1,21, 2026 +24,1 R.
+
 Der Bot auf Demo hängt an echten Capital.com-Kerzen, ihn betrifft der Fehler nicht. 2015 bis 2023 ist nicht neu gerechnet. Ab hier folgt der
 Bericht, wie er am Tag der Rechnung war.
 

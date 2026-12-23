@@ -79,7 +79,8 @@ REGEL = ("Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbr
          "bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.")
 TEST = ("Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter "
         "Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt "
-        "am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R).")
+        "am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und "
+        "dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.")
 
 
 def vorab_ok() -> bool:

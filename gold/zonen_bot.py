@@ -85,7 +85,8 @@ REGEL = ("Bruch mit Rollenwechsel: Schließt eine 4-Std.-Kerze jenseits einer Zo
          "5 € Risiko.")
 TEST = ("Test DURCHGEFALLEN (suche/ergebnis_gold_zonen.md): 2024 bis 2026 183 Trades (1,23 je Woche), GF 1,26, +34,2 R, "
         "Zufall nur 47,0 % (nötig 95 %). Trefferquote etwa 15 %, größter Rückgang 37,3 R, Shorts im Minus (GF 0,85). "
-        "Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,51). Läuft auf Kirons Wunsch als Vorwärtstest.")
+        "Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,51). Der letzte Trade war am Datenende noch offen (+6,3 R) und "
+        "endete bei -0,05 R, damit sind es GF 1,21 und +27,8 R. Läuft auf Kirons Wunsch als Vorwärtstest.")
 
 _num = sb._num
 _jetzt = sb._jetzt

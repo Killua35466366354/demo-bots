@@ -4,7 +4,7 @@ Am 27.11.2026 um 20:46 UTC schloss das Vorhersage-Modell seinen US500-Kauf zur A
 Schluss ohne "REJECTED" und mit dem Kurs 0,24, die Position lag aber weiter offen. Der Bot buchte -19,69 R statt etwa
 +0,2 R, hielt die Position im nächsten Lauf für fremd und führte sie nicht mehr. Dieselbe Buchung ohne Prüfung hatten
 der Tag nach einem VIX-Sprung, Williams %R, der 4-Std.-Ausbruch auf DAX, FTSE, Nikkei und auf Bitcoin, Ether, Bollinger
-Krypto und die drei Kopierer in suche/buendel_bot.py.
+Krypto und die vier Kopierer in suche/buendel_bot.py.
 
 Darum gilt ein Schluss erst als belegt, wenn die Position nicht mehr in der Liste des Kontos steht und der bestätigte Kurs
 höchstens einen Stop-Abstand vom Kurs des Laufs entfernt liegt. Sonst bucht der Bot nichts. Liegt die Position noch da,

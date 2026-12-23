@@ -11,6 +11,8 @@
 - Nie BTCUSD oder ETHUSD, nie eine Position des Bollinger-Bots. Die Kopien der Bündel auf "Vortag USDJPY" sind für ihn
   nicht fremd (anderes Konto), derselbe Trade kann dort und hier je eine Kopie bekommen. Er steht darum wie die Bündel
   nicht in der festen Gruppe aller Bots.
+- Seit dem Verbund-Bot (`docs/bots/verbund.md`) liegen auf Account 3 auch dessen Kopien, zum Teil von denselben Trades. V1 läuft vorher, fasst
+  sie nie an (`nachbar_kopien`) und ändert an seinen Regeln nichts. Er teilt sich mit ihm nur das freie Geld beim Broker.
 - Vorher geprüft und durchgefallen: drei live erkennbare Gründe für die tiefen Rückgänge von V1
   (`suche/ergebnis_v1_rueckgang.md`, 0 von 3, umdrehen war überall schlechter). Darum hat er keinen Filter. Rückblick
   (Auskunft, an denselben Monaten ausgesucht): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, Rückgang 33 %.

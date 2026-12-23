@@ -58,6 +58,7 @@ import yaml
 from suche import beweiskraft as bk
 from suche import demo_pruefung as dp
 from suche import standby
+from suche import verbund
 from suche import wochenbericht as wb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -366,7 +367,7 @@ def kern_bots(rg_alle: dict | None, rg_vortag: dict | None) -> set[str]:
 
 
 def euro(t: dict) -> float | None:
-    """Der Gewinn eines Trades in Euro. Die drei Kopierer (suche/buendel_bot.py) schreiben ihn als eur, alle anderen als
+    """Der Gewinn eines Trades in Euro. Die vier Kopierer (suche/buendel_bot.py) schreiben ihn als eur, alle anderen als
     pnl_eur. Ein Schatten ohne Order hat keinen."""
     x = t.get("pnl_eur") if t.get("pnl_eur") is not None else t.get("eur")
     return None if x is None else float(x)
@@ -821,13 +822,18 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         karte = karte if isinstance(karte, dict) else {}
         alle = wb._lines(J / bid / "trades.jsonl")
         feld = _einheit(alle)
+        mess = bid == verbund.BOT_ID                    # nur zum Messen, nie auf dem Weg zu echtem Geld
+        if mess:                                        # zählt in Prozent des gedachten Kontos, weil jeder Trade anders viel einsetzt
+            alle, feld = verbund.in_prozent(alle), "pct"
         trades = mit_gebuehr(bid, _sortiert([t for t in alle if t.get(feld) is not None]), rn)
         alle_trades[bid] = trades
         z = karte.get("zusammenfassung") if isinstance(karte.get("zusammenfassung"), dict) else {}
         seit = str(karte.get("start") or "")[:10] or None
         hand_bot = rh is not None and bid in set(rh["hand_bots"])
         ohne, hand = ohne_hand(trades, rh, J / bid / "log.jsonl")
-        if rg_alle is None:
+        if mess:
+            auf = dict(verbund.AUFSTIEG)
+        elif rg_alle is None:
             auf = {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg_alle.yaml fehlt"}
         else:
             auf = aufstieg_bot(trades, ohne if hand and not hand_bot else None, rg_alle["einzeln"], None, feld,
@@ -839,9 +845,9 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "urteil": urteil_text(z.get("urteil")), "vorab": karte.get("vorab"),
                     "test": _mit_nachtrag(bid, karte.get("test") or karte.get("backtest")),
                     "hand_bot": hand_bot, "hand": _hand_info(hand, trades, feld) if hand else None,
-                    "neuere_haelfte": None if rg_alle is None else neuere_haelfte(trades if hand_bot else ohne, feld),
-                    "gezaehlt": trades if hand_bot else ohne,
-                    "erster_blick": None if rg_alle is None else erster_blick(
+                    "neuere_haelfte": None if rg_alle is None or mess else neuere_haelfte(trades if hand_bot else ohne, feld),
+                    "gezaehlt": trades if hand_bot else ohne, **({"gruppe": "messung"} if mess else {}),
+                    "erster_blick": None if rg_alle is None or mess else erster_blick(
                         trades if hand_bot else ohne, feld, _start(trades, seit), rg_alle["zeit"],
                         rg_alle["einzeln"]["ab_trades"]),
                     "aufstieg": auf})

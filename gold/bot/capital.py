@@ -13,11 +13,15 @@ Doku: https://open-api.capital.com/
   des Logins, PUT /session {"accountId"} wechselt das aktive Konto dieser Sitzung. Orders, Positionen und
   Kontoaktivität gelten immer für das aktive Konto. Nach dem Login ist das bevorzugte Konto aktiv
   (`currentAccountId` in der Antwort).
+- Capital.com nimmt je API-Schlüssel höchstens 20 Anmeldungen (POST /session) in 5 Minuten an und eine je Sekunde
+  (Doku, FAQ). Der 15-Minuten-Lauf kam am 23.12.2026 auf 19, danach scheiterte die Gold-Staffel im 5-Minuten-Lauf. Darum
+  teilen sich die Bots eines Laufs eine Anmeldung, wenn die Umgebung CAPITAL_SITZUNG eine Datei nennt (siehe login).
 """
 
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import json
 import os
 import random
@@ -42,6 +46,11 @@ BESTAETIGUNG_WARTEN = (0.5, 1.0, 2.0, 3.0)
 # Wartezeiten in Sekunden vor einem neuen Versuch, wenn POST oder PUT /session mit 429 "Rate-Limit" abgelehnt wird.
 # Dazu kommt je Pause bis zu 0,5 s Zufall, damit zwei gleichzeitige Läufe nicht wieder in derselben Sekunde anfragen.
 ANMELDUNG_WARTEN = (1.5, 3.0, 6.0)
+
+
+# So alt darf eine weitergegebene Sitzung in Sekunden höchstens sein (Umgebung CAPITAL_SITZUNG, siehe login). Bei
+# Capital.com gilt sie 10 Minuten nach der letzten Nutzung.
+SITZUNG_HOECHSTENS = 300
 
 
 # Was bei einer Ablehnung ohne Grund ins Log kommt (mit_grund)
@@ -89,6 +98,8 @@ class CapitalClient:
         self._api_key = api_key
         self._tokens: dict[str, str] = {}
         self.account_id: str | None = None       # aktives Konto dieser Sitzung
+        self._startkonto: str | None = None      # nach der Anmeldung aktiv, dorthin geht es vor der Weitergabe zurück
+        self._wechsel_offen = False              # ein Kontowechsel ohne Antwort: Welches Konto aktiv ist, weiß niemand
 
     def _request(self, method: str, path: str, **kwargs):
         headers = {**self._tokens, **kwargs.pop("headers", {})}
@@ -100,7 +111,7 @@ class CapitalClient:
         return response
 
     def _sitzung(self, method: str, **kwargs):
-        """POST oder PUT /session. Capital.com nimmt je API-Schlüssel nur wenige Anmeldungen kurz hintereinander an.
+        """POST oder PUT /session. Capital.com nimmt je API-Schlüssel höchstens 20 Anmeldungen in 5 Minuten an.
         Seit dem 20.11.2026 melden sich in einem Lauf viele Bots nacheinander mit demselben Schlüssel an, und zweimal
         kam "Rate-Limit erreicht für /session" (welt-ausbruch4h mittags, Kunden-Stimmung 23:04 UTC). Eine Anmeldung
         oder ein Kontowechsel ändert beim Broker nichts, darum versucht es der Client nach einer Pause bis zu dreimal
@@ -113,14 +124,73 @@ class CapitalClient:
                     raise
                 time.sleep(warten + random.uniform(0, 0.5))
 
+    def _sitzung_datei(self) -> Path | None:
+        datei = os.environ.get("CAPITAL_SITZUNG", "").strip()
+        return Path(datei) if datei and self.environment == "demo" else None
+
+    def _uebernehmen(self) -> bool:
+        """Die Sitzung des Bots davor weiter benutzen. Die Datei ist danach weg, sie gehört immer nur einem Bot. Ist sie zu
+        alt, unlesbar oder von einem anderen Login, meldet sich der Bot neu an. Ebenso, wenn GET /session nicht das
+        Startkonto als aktives Konto nennt oder die Sitzung nicht mehr kennt. Das Konto zählt also nie nur laut Datei."""
+        datei = self._sitzung_datei()
+        if datei is None:
+            return False
+        try:
+            d = json.loads(datei.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            d = None
+        try:
+            datei.unlink(missing_ok=True)
+            if not d or d["login"] != self._kennung() or not 0 <= time.time() - d["zeit"] <= SITZUNG_HOECHSTENS:
+                return False
+            konto = str(d["konto"])
+            self._tokens = {k: str(d["tokens"][k]) for k in ("CST", "X-SECURITY-TOKEN")}
+            if str(self._get("/session").get("accountId")) != konto:
+                raise CapitalError("In der Sitzung ist ein anderes Konto aktiv")
+        except Exception as err:        # noqa: BLE001 - dann eben eine eigene Anmeldung
+            self._tokens = {}
+            print(f"Gemeinsame Sitzung nicht übernommen ({type(err).__name__}), eigene Anmeldung")
+            return False
+        self.account_id = self._startkonto = konto
+        return True
+
+    def _weitergeben(self) -> bool:
+        """Die Sitzung für den nächsten Bot des Laufs ablegen, immer mit dem Startkonto als aktivem Konto. Nach einem
+        Kontowechsel ohne klare Antwort nie: Sonst könnte der nächste Bot auf einem falschen Konto handeln."""
+        datei = self._sitzung_datei()
+        if datei is None or not self._tokens or not self._startkonto or self._wechsel_offen:
+            return False
+        try:
+            self.switch_account(self._startkonto)
+            text = json.dumps({"login": self._kennung(), "zeit": time.time(), "konto": self._startkonto,
+                               "tokens": self._tokens})
+            datei.unlink(missing_ok=True)
+            with open(os.open(datei, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
+                f.write(text)
+            return True
+        except Exception as err:        # noqa: BLE001 - dann wird die Sitzung wie sonst geschlossen
+            with contextlib.suppress(OSError):
+                datei.unlink(missing_ok=True)
+            print(f"Sitzung nicht weitergegeben ({type(err).__name__})")
+            return False
+
+    def _kennung(self) -> str:
+        return hashlib.sha256(json.dumps([self.base_url, self._api_key, self._login["identifier"]]).encode()).hexdigest()
+
     def login(self) -> dict:
+        """Meldet sich an. Mit der Umgebung CAPITAL_SITZUNG (demo-bots.yml, eine Datei außerhalb des Repos) nimmt der
+        Client zuerst die Sitzung, die der Bot davor bei logout abgelegt hat. So braucht ein Lauf mit 19 Bots eine
+        Anmeldung. Ohne diese Umgebung (Gold-Bot, 5-Minuten-Lauf) ist alles wie vor dem 23.12.2026."""
+        if self._uebernehmen():
+            return {"currentAccountId": self.account_id}
         response = self._sitzung("POST", json=self._login, headers={"X-CAP-API-KEY": self._api_key})
         cst, token = response.headers.get("CST"), response.headers.get("X-SECURITY-TOKEN")
         if not (cst and token):
             raise CapitalError("Anmeldung ohne CST oder X-SECURITY-TOKEN in der Antwort")
         self._tokens = {"CST": cst, "X-SECURITY-TOKEN": token}
         data = response.json()
-        self.account_id = data.get("currentAccountId")
+        self.account_id = self._startkonto = data.get("currentAccountId")
+        self._wechsel_offen = False
         return data
 
     def switch_account(self, account_id: str) -> None:
@@ -128,14 +198,18 @@ class CapitalClient:
         Capital.com lehnt den Wechsel auf das aktive Konto mit 400 ab. Neue Tokens in der Antwort gelten ab sofort."""
         if not account_id or account_id == self.account_id:
             return
+        self._wechsel_offen = True
         response = self._sitzung("PUT", json={"accountId": account_id})
         for key in ("CST", "X-SECURITY-TOKEN"):
             if response.headers.get(key):
                 self._tokens[key] = response.headers[key]
         self.account_id = account_id
+        self._wechsel_offen = False
 
     def logout(self) -> None:
-        self._request("DELETE", "/session")
+        """Schließt die Sitzung oder legt sie für den nächsten Bot des Laufs ab (siehe login)."""
+        if not self._weitergeben():
+            self._request("DELETE", "/session")
         self._tokens = {}
         self.account_id = None
 
@@ -202,3 +276,22 @@ class CapitalClient:
     def close_position(self, deal_id: str) -> dict:
         ref = self._request("DELETE", f"/positions/{deal_id}").json()["dealReference"]
         return self.confirm(ref)
+
+
+def sitzung_schliessen(session: requests.Session | None = None) -> str:
+    """Letzter Schritt eines Laufs mit CAPITAL_SITZUNG: meldet die gemeinsame Sitzung ab und löscht die Datei."""
+    client = CapitalClient("", "", "", environment="demo", session=session)
+    datei = client._sitzung_datei()
+    if datei is None or not datei.exists():
+        return "keine gemeinsame Sitzung offen"
+    try:
+        client._tokens = {k: str(v) for k, v in json.loads(datei.read_text(encoding="utf-8"))["tokens"].items()}
+    except (OSError, ValueError, KeyError, AttributeError):
+        return "Datei der gemeinsamen Sitzung unlesbar und gelöscht"
+    finally:
+        datei.unlink(missing_ok=True)
+    try:
+        client._request("DELETE", "/session")
+    except (CapitalError, requests.RequestException) as err:
+        return f"gemeinsame Sitzung nicht abgemeldet ({type(err).__name__}), sie endet von selbst nach 10 Minuten"
+    return "gemeinsame Sitzung abgemeldet"

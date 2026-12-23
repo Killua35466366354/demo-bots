@@ -81,6 +81,10 @@ Angestoßen wird von außen über cron-job.org. Bot-Schritte laufen mit `continu
 nicht aufhält. Darum zählt die Wache gescheiterte Schritte und meldet ab 3 Läufen in Folge oder ab 6 Fehlern
 in 24 Stunden (seit 17.12.2026, ein Schritt scheiterte jeden dritten Lauf und blieb unbemerkt).
 
+Capital.com nimmt je API-Schlüssel höchstens 20 Anmeldungen in 5 Minuten an, über alle Workflows zusammen. Darum teilen
+sich die Bots in `demo-bots.yml` eine Anmeldung je Lauf (Umgebung `CAPITAL_SITZUNG`, `login` und `logout` in
+`gold/bot/capital.py`). Ein neuer Bot meldet sich wie die anderen mit `login()` an und mit `logout()` in `finally` ab.
+
 Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` (Lebenszeichen), `siegel`,
 `bot-schritte`, `abgleich`, `bot-stumm` (ein Bot läuft grün, kann aber nicht handeln, Wortlaute und Fristen in `STUMM` in
 `suche/wache.py`, ein neuer Bot schreibt seinen Grund mit einem dieser Wortlaute in `status`). Zeitplan und Wartezeit

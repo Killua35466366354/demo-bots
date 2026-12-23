@@ -54,6 +54,10 @@ jobs:
       # Hier legt der Client ab, welche Positionen er auf welchem Konto gelesen hat (gold/bot/capital.py). Der Abgleich
       # nimmt sie, statt noch einmal zu fragen (suche/abgleich.py). Außerhalb des Repos, mit dem Rechner ist es weg.
       POSITIONEN_ORDNER: /tmp/positionen
+      # Alle Bots dieses Laufs teilen sich eine Anmeldung (gold/bot/capital.py, login). Capital.com nimmt je Schlüssel nur
+      # 20 in 5 Minuten an, mit einer je Bot waren es hier 19, und am 23.12.2026 scheiterte danach die Gold-Staffel im
+      # 5-Minuten-Lauf. Die Datei liegt außerhalb des Repos und kommt nie in den Cache oder ins Journal.
+      CAPITAL_SITZUNG: /tmp/capital-sitzung.json
     steps:
       # Mit dem Namen des Zweigs statt des festen Stands beim Anstoßen: Wartete der Lauf hinter dem Gold-Bot, holt er
       # so trotzdem den neuesten Stand der Demo-Bots.
@@ -711,6 +715,12 @@ jobs:
           python -m suche.stimmung
 
       # Nur wenn alle neunzehn Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
+      # Die gemeinsame Anmeldung der Bots (CAPITAL_SITZUNG) abmelden und ihre Datei löschen, auch nach einem Fehler.
+      - name: Gemeinsame Sitzung schließen
+        if: ${{ always() }}
+        continue-on-error: true
+        run: python -c "from gold.bot.capital import sitzung_schliessen; print(sitzung_schliessen())"
+
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}

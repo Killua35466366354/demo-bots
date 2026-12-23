@@ -1,0 +1,91 @@
+# Übungs-Bot "Übung: Krypto gegen den US100", live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/uebung_bots.py, Regel: suche/uebung_regeln.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 23.12.2026 im Projekt-Chat:
+# - 22:39 UTC: "kannst du den von 1 bis 5 mit den einzelnen Regeln so einrichten, eventuell, dass wenn diese Sachen nochmal so
+#   vorkommen, mit diesen Regeln getradet werden können".
+# - 22:42 UTC: "dann brauchst du das nicht nochmal warten, bis es nochmal vorkommt, um es dazu zu bestätigen, sondern kannst es
+#   beim nächsten Mal vorkommen direkt nehmen" und, wo der Rückblick schwach war, "ob es mit den News abgleichbar ist und dann
+#   musst du halt die Regeln verschärfen".
+# - 22:43 UTC: "Soll halt grob perfekt zur Vergangenheit passen".
+#
+# Ehrlich vorab:
+# - Diese Regel hat KEINEN versiegelten Test bestanden. Die Jahre 2024 bis 2026 waren schon angeschaut, der Rückblick unten ist
+#   darum kein Beweis. Für alle fünf Übungs-Bots zusammen wurden acht Fassungen gerechnet, jede einmal, mit vorher
+#   aufgeschriebener Auswahl (Projektordner bot-rat/uebung-bots/VORHER.md, sha256
+#   b0f72ba408035b45f961bc58a6986aa418e20a8fc517f00da2a10001074e0be3).
+# - 2024 war im Minus (0,77). Die Coins bewegten sich damals wegen eigener Nachrichten (Start der ETFs, Halving, Verkäufe im
+#   Juli, US-Wahl). Die Verschärfung auf eine ganze übliche Tagesbewegung wurde gerechnet und NICHT genommen. Sie hatte 168
+#   Trades mit Gewinnfaktor 1,12, 2024 blieb im Minus (0,81), und mit 15 Minuten Verspätung war sie insgesamt im Minus.
+# - Hier weicht der Bot-Rat von seiner vorher aufgeschriebenen Auswahl ab. Wörtlich hätte sie die Verschärfung genommen
+#   (schwächstes Jahr 0,81 statt 0,77). Entschieden wurde das nach dem Blick auf die Ergebnisse, weil die Verschärfung ihre
+#   Schwachstelle nicht behebt. Das macht den Rückblick noch ein Stück weniger wert.
+# - Die Uhrzeit ist wichtig. Als Auskunft wurden acht andere Uhrzeiten gerechnet. Bis 14:30 UTC blieb jede im Plus (1,08 bis
+#   1,31), ab 15:30 UTC verlor die Regel (0,72 bis 0,88). 13:30 UTC war die Zeit des alten Tests und zugleich die beste. Ein
+#   Teil des Ergebnisses ist also wohl Glück.
+# - Die Regel reagiert auf Verspätung. Mit Kauf nach 15 Minuten waren es Gewinnfaktor 1,22 und plus 35 R.
+# - Erwartet wird die Hälfte des Rückblicks (VK-36), bei dieser Regel etwa 4 Euro im Monat bei 5 Euro Risiko.
+
+format: 1
+bot:
+  id: uebung-krypto-us100
+  name: "Übung: Krypto gegen den US100"
+  regel: vorbild
+  maerkte: [BTCUSD, ETHUSD]    # Epics bei Capital.com
+  werte:
+    uhr_utc_min: 810                   # 13:30 UTC, einmal am Tag
+    frisch_min: 90                     # älter darf der letzte Kurs des US100 nicht sein, sonst kein Trade (Wochenende, Feiertag)
+    schwelle: 0.5                      # so viele übliche Tagesbewegungen (Streuungen) muss der US100 gelaufen sein
+    streuung_tage: 60
+    streuung_min: 40
+    stop_atr: 0.5                      # Stop eine halbe ATR 14 der Tage
+    halte_min: 1435                    # Ausstieg kurz vor der nächsten Prüfung
+  nacht_pro_jahr: {kauf: 0.2, verkauf: 0.2}      # Gebühr über Nacht, Anteil am Wert im Jahr, der Bot bucht sie selbst
+  risiko_eur: 5.0
+  text: >-
+    Jeden Tag um 13:30 UTC. Lief der US100 in den letzten 24 Stunden mehr als eine halbe übliche Tagesbewegung, dann bei
+    Bitcoin und Ether gegen diese Richtung, aber nur, wenn der Tagestrend des Coins auch dorthin zeigt. Stop eine halbe ATR
+    14, kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.
+  rueckblick: >-
+    Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 360 Trades, Gewinnfaktor 1,36 und plus 54 R, aber 2024 im
+    Minus (0,77). Die Käufe brachten nichts (1,01), die Verkäufe 1,65.
+
+rueckblick:                            # 01/2024 bis 30.10.2026, nach Kosten, Kauf fünf Minuten nach dem Signal
+  trades: 360
+  gewinnfaktor: 1.36
+  summe_r: 54.1
+  gewinnfaktor_kosten_1_5: 1.3
+  je_jahr: {2024: 0.77, 2025: 1.67, 2026: 1.93}
+  je_seite: {kauf: 1.01, verkauf: 1.65}
+  ohne_die_5_besten: 1.2
+  vor_2024: {trades: 428, gewinnfaktor: 1.31}
+  spaeter: {15_min: 1.22, 20_min: 1.23}
+  kostenzahl: 0.39                     # Sieb aus suche/beweiskraft.py (VK-37), Grenze 1
+  andere_uhrzeit_utc: {7_30: 1.15, 10_30: 1.22, 11_30: 1.12, 12_30: 1.31, 14_30: 1.08, 15_30: 0.72, 16_30: 0.88, 19_30: 0.88}      # Lehre 70, Auskunft
+
+konto:
+  name: "US500"
+  geteilt_mit: [us500-ruecksetzer, r5-ruecksetzer-us100, r7-nasdaq-noise-long]
+  warum_es_geht: >-
+    Die drei handeln nur US-Indizes, Gold und Krypto handelt dort niemand. Jeder Bot kennt seine Positionen an der Deal-ID und
+    fasst fremde nie an. Mindestens 200 Euro bleiben für die drei frei, eine Order bindet höchstens 40 % des freien Gelds.
+    Wollen zwei Übungs-Bots auf einem Markt in verschiedene Richtungen, braucht das Konto den Hedging-Modus. Ohne ihn lässt der
+    Bot den zweiten Trade aus.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml, ein Schritt für alle fünf Übungs-Bots
+  frist_min: 25                        # so lange nach dem Signal darf er noch kaufen, danach verfällt es
+  order: >-
+    Zum Markt, Stop liegt beim Broker, am Bid gemessen wie im Rückblick. Nie eine zweite Order für dieselbe Signalzeit.
+    Höchstens ein Trade je Markt. Fehlen Kurse, wartet der Bot bis zum Ende der Frist und lässt den Trade dann aus.
+  sicherung: Ab -25 R seit Start nichts Neues mehr, zurück nur mit Kirons Entscheidung
+
+urteil:
+  zwischencheck: Nach 15 Trades Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen
+  nach_40: Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn zu stoppen oder neu zu bauen
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach
+    100 gezählten Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden
+    und Kirons Wahl. Die Karte muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks sind 100
+    Trades nach etwa neun bis zehn Monaten erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu

@@ -4,7 +4,7 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 24.12.2026). Es handeln 26 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`) und vier, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
+Gruppen (Stand 24.12.2026). Es handeln 31 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), fünf Übungs-Bots und vier, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
 `v1-wachsend`, `verbund`). Ein weiterer steht im Standby. Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
@@ -50,8 +50,12 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
   Dazu `tokio-usdjpy`, der erste Ausbruch aus der Tokio-Spanne auf Dollar/Yen, Account 7. Die Regel ist aus einem
   öffentlichen Konto abgelesen und danach verbessert, der Test ist bestanden, 2026 aber schwach (Kirons Wahl vom
   22.12.2026 "Auf Demo testen"). Er zählt nicht in der festen Gruppe.
-  Dazu `verbund`, der Verbund-Bot auf Account 3. Er kopiert 17 Bots und setzt je Trade anders viel ein, nach Zeitplan, Einigkeit der
+  Dazu `verbund`, der Verbund-Bot auf Account 3. Er kopiert 19 Bots und setzt je Trade anders viel ein, nach Zeitplan, Einigkeit der
   Strategien und zur Probe nach dem Weltcheck (Kirons Auftrag vom 23.12.2026). Übungs-Bot, er misst nur.
+- **Übungs-Bots seit Dezember 2026** (Regel 14, kein bestandener Test, Kirons Auftrag vom 23.12.2026 22:39 UTC):
+  `uebung-gold-hoch15`, `uebung-gold-schub`, `uebung-krypto-us100`, `uebung-krypto-band4h` und `uebung-coinbase` auf dem
+  Konto "US500". Sie zählen nie in Gruppe oder Kombi, rücken nie als Ersatz nach und steigen nur allein auf. Kiron hatte am
+  18.11.2026 keinen achten Gold-Bot gewollt, sein Auftrag vom 23.12.2026 geht vor. Beschreibung in [uebung.md](uebung.md).
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge

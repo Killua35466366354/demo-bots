@@ -17,12 +17,17 @@
 # Übungs-Bot nach Regel 14 in CLAUDE.md, kein Beweis. Er rückt nie als Ersatz nach, zählt nicht in Gruppe oder Kombi und steigt nie von
 # selbst zu echtem Geld auf. Regel 14 erlaubt höchstens einen neuen Übungs-Bot pro Woche. Kiron hat ihn ausdrücklich verlangt.
 #
-# Rechnung vor dem Siegel (Projektordner schatten-labor/verbund, Regeln vorher festgelegt, 5 Fassungen, eine Rechnung, 17 Bots, 2.542
-# Trades von Mai 2025 bis Oktober 2026, mit Kopier-Kosten, Start 1.000 €, 1 % Einsatz):
+# Zwei der fünf neuen Übungs-Bots vom selben Abend sind dabei, uebung-gold-hoch15 und uebung-gold-schub (Kiron 22:42 UTC: "dass alle
+# gleichzeitig schon applied werden"). Sie haben noch keinen Demo-Trade und keinen bestandenen Test, darum bekommen sie in der Tabelle nur
+# die halbe Mitte und zählen beim Verstärken zusammen als eine Wette. Sie waren nicht in der Rechnung unten.
+#
+# Rechnung vor dem Siegel (Projektordner schatten-labor/verbund, Regeln vorher festgelegt, 5 Fassungen, eine Rechnung, die 17 alten Bots,
+# 2.542 Trades von Mai 2025 bis Oktober 2026, mit Kopier-Kosten, Start 1.000 €, 1 % Einsatz):
 # - alle Trades mit gleichem Einsatz 2.136 €, tiefster Rückgang 32 %
 # - mit Zeitplan 3.091 € (35 %), dazu Einspringen 3.393 € (35 %), dazu Verstärken 3.610 € (36 %), dazu Gegenstrategie 3.628 € (36 %)
 # - Haben die Bots nur den halben Vorteil, verliert jede Fassung: aus 1.000 € werden rund 680 €, mit gleichem Einsatz 721 €.
 # Die Bots sind an denselben Monaten ausgesucht, darum ist das eine Auskunft und kein Beweis. Der Weltcheck war nicht in der Rechnung.
+# - Kostenzahl (suche/beweiskraft.py, VK-37) aller Kopien zusammen 0,81, Grenze 1. Die Kosten einer verspäteten Kopie stecken in der Rechnung.
 #
 # Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel
 # VORAB_verbund_bot). Ohne passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
@@ -34,15 +39,16 @@ verbund_bot:
   waehrung: EUR
   wahl: "Kirons Auftrag vom 23.12.2026 22:42 bis 22:46 UTC, alle Strategien verbunden auf Demo, sofort"
   text: >-
-    Kopiert die Trades von 17 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein,
+    Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein,
     in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er
     mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.
   backtest_text: >-
-    Rückblick (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit
+    Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit
     gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.
 
   # Nicht dabei: krypto-bollinger (gleiches Konto, der Zeitplan gibt ihm ohnehin 0), krypto-ausbruch4h (seine Märkte gehören hier dem
-  # Bollinger-Bot), gold-ausbruch4h-vier (Zwilling), pine-k5 (Kirons Hand-Bot) und spaetmelder-short (Aktien, zwei Beine je Trade).
+  # Bollinger-Bot), gold-ausbruch4h-vier (Zwilling), pine-k5 (Kirons Hand-Bot), spaetmelder-short (Aktien, zwei Beine je Trade) und die drei
+  # Übungs-Bots auf Bitcoin und Ether (uebung-krypto-us100, uebung-krypto-band4h, uebung-coinbase, auch Märkte des Bollinger-Bots).
   # gruppe: Bots einer Gruppe verlieren oft gemeinsam. wette: Bots mit demselben Namen setzen auf dasselbe und zählen beim Verstärken einmal.
   mitglieder:
     gold-cb:              {datei: gold-state.json,              feld: open_trade,      konto: haupt,                   gruppe: gold,    maerkte: [GOLD], wette: gold-cb}
@@ -50,6 +56,8 @@ verbund_bot:
     gold-zonen:           {datei: gold-zonen/state.json,        feld: trade,           konto: gold.zonen_bot,          gruppe: gold,    maerkte: [GOLD]}
     gold-ausbruch4h:      {datei: gold-ausbruch4h/state.json,   feld: trade,           konto: gold.ausbruch4h_bot,     gruppe: gold,    maerkte: [GOLD]}
     gold-grossbox:        {datei: gold-grossbox/state.json,     feld: offen,           konto: gold.grossbox_bot,       gruppe: gold,    maerkte: [GOLD], stuecke: true}
+    uebung-gold-hoch15:   {datei: uebung-gold-hoch15/state.json, feld: maerkte.*.trade, konto: suche.uebung_bots,      gruppe: gold,    maerkte: [GOLD], wette: uebung-gold}
+    uebung-gold-schub:    {datei: uebung-gold-schub/state.json, feld: maerkte.*.trade, konto: suche.uebung_bots,       gruppe: gold,    maerkte: [GOLD], wette: uebung-gold}
     us500-ruecksetzer:    {datei: us500-bot/state.json,         feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US500], wette: ruecksetzer}
     r5-ruecksetzer-us100: {datei: us100-ruecksetzer/state.json, feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US100], wette: ruecksetzer}
     r5-ruecksetzer-us30:  {datei: us30-ruecksetzer/state.json,  feld: open,            konto: konto_id,                gruppe: index,   maerkte: [US30], wette: ruecksetzer}
@@ -97,6 +105,8 @@ verbund_bot:
         gold-grossbox: 0.08518   # 998 Trades
         gold-staffel: 0.04460   # 160 Trades
         gold-zonen: 0.14138   # 133 Trades
+        uebung-gold-hoch15: 0.08087   # 0 Trades, halbe Mitte
+        uebung-gold-schub: 0.08087   # 0 Trades, halbe Mitte
         modell-indizes: 0.28149   # 449 Trades
         r5-ruecksetzer-us100: 0.22813   # 28 Trades
         r5-ruecksetzer-us30: 0.17466   # 24 Trades

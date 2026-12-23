@@ -118,11 +118,11 @@ def fake_kopie(bot, seite, risiko, epic="GOLD", margin=10.0):
 def test_regel_passt_zu_den_bots_und_zu_ihrem_konto():
     assert REGEL["bot_id"] == bb.VERBUND_ID == vb.BOT_ID == "verbund" and REGEL["konto_name"] == bb.V1_KONTO_NAME == "Account 3"
     assert REGEL["geld"]["kapital_eur"] * REGEL["geld"]["risiko_anteil"] == REGEL["geld"]["risiko_eur"] == 5
-    assert set(REGEL["mitglieder"]) == set(Z["vorteil"]) and len(REGEL["mitglieder"]) == 17
+    assert set(REGEL["mitglieder"]) == set(Z["vorteil"]) and len(REGEL["mitglieder"]) == 19
     assert {m["gruppe"] for m in REGEL["mitglieder"].values()} == set(Z["abweichung"]) == {"gold", "index", "devisen"}
     assert set(REGEL["sperr_maerkte"]) == {"BTCUSD", "ETHUSD"}
     assert not {e for m in REGEL["mitglieder"].values() for e in m["maerkte"]} & set(REGEL["sperr_maerkte"])
-    assert not {"krypto-bollinger", "pine-k5", "gold-ausbruch4h-vier"} & set(REGEL["mitglieder"])
+    assert not {"krypto-bollinger", "pine-k5", "gold-ausbruch4h-vier", "uebung-coinbase"} & set(REGEL["mitglieder"])
     for g, teile in Z["abweichung"].items():
         assert set(teile) == set(vb.STUFEN), g
         for k, werte in teile.items():
@@ -142,6 +142,18 @@ def test_maerkte_der_mitglieder_stimmen_mit_ihrem_code():
         werte = echt.values() if isinstance(echt, dict) else echt
         epics = {w if isinstance(w, str) else w["epic"] if isinstance(w, dict) else getattr(w, "epic", w) for w in werte}
         assert set(m[bot]["maerkte"]) == epics, bot
+
+
+def test_neue_uebungs_bots_auf_gold_zaehlen_vorsichtig():
+    """Ohne einen einzigen Demo-Trade: halbe Mitte in der Tabelle, zusammen eine Wette, und Krypto bleibt draußen."""
+    from suche import uebung_bots
+    gold = {b.bot_id for b in uebung_bots.BOTS if b.maerkte == ("GOLD",)}
+    assert gold == {b for b in REGEL["mitglieder"] if b.startswith("uebung-")} == {"uebung-gold-hoch15", "uebung-gold-schub"}
+    assert all(Z["vorteil"][b] == pytest.approx(Z["mitte"] / 2, abs=1e-5) for b in gold)
+    assert {REGEL["mitglieder"][b]["wette"] for b in gold} == {"uebung-gold"}
+    x = leerer_lauf(Broker())
+    x.st["kopien"] = {str(i): fake_kopie(b, 1, 5) for i, b in enumerate(sorted(gold))}
+    assert x.einsatz.teile("gold-zonen", "GOLD", 1, T, {})["verstaerken"] == 1.25
 
 
 # ---------- Merkmale ----------
@@ -253,12 +265,12 @@ def test_pausieren_bots_springen_die_anderen_ein():
     v = x.einsatz.teile("gold-staffel", "GOLD", 1, abend, {})
     assert v["zeit"] == 0 and v["grund"] == "Zeitplan: Pause"
     n, pause = x.einsatz.pausen(abend, {})
-    assert n == 17 and pause >= 3
+    assert n == 19 and pause >= 3
     w = x.einsatz.teile("scalp-de40", "DE40", 1, abend, {})
-    assert w["einspringen"] == pytest.approx(min(17 / (17 - pause), 1.5), abs=1e-4) and w["pausen"] == pause
+    assert w["einspringen"] == pytest.approx(min(19 / (19 - pause), 1.5), abs=1e-4) and w["pausen"] == pause
     # ein ausgeschiedenes Mitglied zählt weder als Bot noch als Pause
     n2, pause2 = x.einsatz.pausen(abend, {"gold-staffel": "zu schwach"})
-    assert (n2, pause2) == (16, pause - 1)
+    assert (n2, pause2) == (18, pause - 1)
 
 
 # ---------- Grenzen ----------
@@ -561,7 +573,7 @@ def test_jedes_mitglied_wird_gelesen(tmp_path, bot):
     if REGEL["mitglieder"][bot].get("stuecke"):
         trade = [{"size_geplant": 1, "teile": [{"dealId": "D1", "size": 1, "offen": True}]}]
     deals, gelesen, fehler = bb.quell_deals(REGEL, journal(tmp_path, **{bot.replace("-", "_"): trade}), {"haupt": HAUPT, "frei": [QUELLE]})
-    assert [(d["bot"], d["dealId"]) for d in deals] == [(bot, "D1")] and not fehler and len(gelesen) == 17
+    assert [(d["bot"], d["dealId"]) for d in deals] == [(bot, "D1")] and not fehler and len(gelesen) == 19
     assert deals[0]["konto"] == (HAUPT if bot == "gold-cb" else QUELLE)
 
 

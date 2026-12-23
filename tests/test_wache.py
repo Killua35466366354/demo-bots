@@ -398,5 +398,60 @@ def test_die_bots_schreiben_ihre_gruende_noch_so():
         assert all(t in code for t in teile), name
 
 
+def _ereignis(tmp_path, bot, zeit, event, danach=""):
+    ordner = tmp_path / "journal" / bot
+    ordner.mkdir(parents=True, exist_ok=True)
+    with open(ordner / "log.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"time": zeit, "bot": bot, "event": event}) + "\n" + danach)
+
+
+def test_ein_bot_ohne_status_faellt_ueber_sein_letztes_ereignis_auf(tmp_path):
+    """Scalper, Pine-Gold und Gold-Hand haben keinen Status, "kein Konto" steht nur in ihrem log.jsonl (VK-48)."""
+    ruhig, leer = "jeder Bot kann handeln", {"letzte_entscheidung": {"action": "none"}}
+    _ereignis(tmp_path, "scalp-us100", "2026-11-29T23:58:00", "eröffnet")
+    assert _stumm(tmp_path, "scalp-us100", leer, 0) == ruhig
+    for m in range(15, 196, 15):                                        # der Bot schreibt es bei jedem Lauf
+        _ereignis(tmp_path, "scalp-us100", f"2026-11-30T{m // 60:02d}:{m % 60:02d}:00", "kein Konto", danach="{kaputt\n")
+        text = _stumm(tmp_path, "scalp-us100", leer, m)
+        assert (text == ruhig) is (m < 195), m
+    assert text == "scalp-us100 läuft, kann aber seit 2026-11-30T00:15Z nicht handeln: kein Konto"
+    assert _stumm(tmp_path, "scalp-us100", leer, 195 + 60) != ruhig     # höchstens eine Stunde alt: gilt noch
+    assert _stumm(tmp_path, "scalp-us100", leer, 195 + 61) == ruhig     # der Bot schreibt es nicht mehr: vorbei
+
+
+def test_welche_ereignisse_zaehlen_und_ein_status_geht_vor(tmp_path):
+    zeit, stamp = "2026-11-30 08:00:00+00:00", "2026-11-30T08:10Z"
+    for event, stumm in (("kein Konto", True), ("anderes Konto aktiv, nichts getan", True), ("zu wenig Kerzen", True),
+                         ("Regeln nicht versiegelt, nichts getan", True), ("kein Trade", False), ("Markt zu", False),
+                         ("Fehler", False), ("Order abgelehnt", False)):
+        _ereignis(tmp_path, "pine-k5", zeit, event)
+        assert bool(wache.stumme_ereignisse(tmp_path, stamp)) is stumm, event
+    _ereignis(tmp_path, "vix-sprung", zeit, "kein Konto")
+    (tmp_path / "journal" / "vix-sprung.json").write_text(json.dumps(ALT["vix"]), encoding="utf-8")
+    out = wache.lauf("demo-bots", tmp_path, {}, None, stamp=stamp)["zustand"]["stumm"]
+    assert list(out) == ["vix-sprung"] and out["vix-sprung"]["frist"] == 26
+
+
+def test_die_bots_ohne_status_schreiben_ihre_ereignisse_noch_so():
+    woerter = {"suche/scalper_bot": ("kein Konto", "anderes Konto aktiv", "Regeln nicht versiegelt"),
+               "gold/pine5m_bot": ("kein Konto", "anderes Konto aktiv", "zu wenig Kerzen"),
+               "gold/hand_bot": ("kein Konto", "zu wenig Kerzen"),
+               "suche/gold_staffel_bot": ("kein Konto", "anderes Konto aktiv", "Regeln nicht versiegelt")}
+    for name, teile in woerter.items():
+        code = (ROOT / f"{name}.py").read_text(encoding="utf-8")
+        assert all(f'ev("{t}' in code or f'"event": "{t}' in code for t in teile), name
+
+
 def test_das_echte_journal_ist_lesbar():
     assert isinstance(wache.stumme(ROOT), dict)
+    for pfad in (ROOT / "journal").glob("*/log.jsonl"):
+        assert wache.letztes_ereignis(pfad), pfad.parent.name
+
+
+def test_unbekannter_lauf_und_kaputte_protokolle_halten_nichts_auf(tmp_path, capsys):
+    assert wache.main(["--lauf", "gibt-es-nicht"]) == 0 and "Unbekannter Lauf" in capsys.readouterr().out
+    assert wache.letztes_ereignis(tmp_path / "fehlt.jsonl") is None
+    (tmp_path / "leer.jsonl").write_text("kein json\n[]\n{}\n", encoding="utf-8")
+    assert wache.letztes_ereignis(tmp_path / "leer.jsonl") is None
+    gesendet = []
+    assert wache.ping("siegel", True, None, senden=lambda *a: gesendet.append(a)) is False and gesendet == []

@@ -254,3 +254,22 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)
     assert not {b["bot"] for b in mn.bots()} & set(kont.get("zuordnung") or {})
+
+
+def test_konto_nach_name_findet_nur_was_eindeutig_ist():
+    """Lieber kein Konto (der Bot meldet es) als ein falsches. Alle Nummern sind erfunden."""
+    from suche.mitnutzer import konto_nach_name
+    gut = {"konten": [{"name": "Account X", "id": "…0011"}], "zuordnung": {"bot": "990011"}}
+    assert konto_nach_name("Account X", gut) == "990011"
+    assert konto_nach_name("Account X", {**gut, "zuordnung": {}, "frei": ["990011"]}) == "990011"
+    assert konto_nach_name("Account X", {**gut, "zuordnung": {}, "haupt": "990011"}) == "990011"
+    doppelt = {**gut, "konten": gut["konten"] * 2}                          # zwei Konten mit demselben Namen
+    zwei = {**gut, "frei": ["880011"]}                                      # zwei Nummern mit denselben Endziffern
+    for daten in ({}, doppelt, zwei, {**gut, "zuordnung": {}}, {**gut, "zuordnung": {"bot": "…0011"}},
+                  {**gut, "zuordnung": {"bot": "0011"}}):
+        assert konto_nach_name("Account X", daten) == "", daten
+    assert konto_nach_name("Account Y", gut) == ""
+    assert konto_nach_name("Account X", {"konten": [{"name": "Account X", "id": "990011"}]}) == "990011"     # ältere Form
+    for id_, soll in (("990011", "990011"), ("0011", ""), ("99001A", ""), ("…011", ""), ("…00A1", ""), ("", "")):
+        daten = {"konten": [{"name": "Account X", "id": id_}], "zuordnung": {"a": "990011", "b": "9900A1"}}
+        assert konto_nach_name("Account X", daten) == soll, id_

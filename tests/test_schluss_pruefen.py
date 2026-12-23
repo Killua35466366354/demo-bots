@@ -290,6 +290,16 @@ def test_nur_eigene_schluesse_im_zeitfenster():
     assert not sp.offen({**ETHER, "dealId": None}, TS) and not sp.offen({**ETHER, "closed_utc": None}, TS)
 
 
+def test_die_eroeffnung_gilt_auch_bei_einem_kurzen_trade_nie_als_schluss():
+    """Eine gute Minute nach dem Einstieg zu: Die Eröffnung liegt im Fenster vor dem Schluss, zählt aber nicht."""
+    kurz = {**ETHER, "opened_utc": "2026-12-19T22:15:30"}
+    auf, zu = zeile(1525.74, "2026-12-19T22:15:40"), zeile(1500.0, "2026-12-19T22:16:55")
+    assert sp.schlusskurs(Client({"D-ETH": [auf]}), kurz, TS) == (None, "")
+    assert sp.schlusskurs(Client({"D-ETH": [auf, zu]}), kurz, TS) == (1500.0, "USER")
+    c = Client({"D-ETH": [zu]})                                     # Schluss vor dem Einstieg: kein Fenster, keine Abfrage
+    assert sp.schlusskurs(c, {**ETHER, "opened_utc": "2026-12-19T23:00:00"}, TS) == (None, "") and c.fragen == []
+
+
 def test_hoechstens_vierzig_abfragen_die_neuesten_zuerst(tmp_path):
     zeiten = pd.date_range("2026-12-01", periods=50, freq="h").strftime("%Y-%m-%dT%H:%M:%S")
     lege(tmp_path, "modell-indizes", *({**ETHER, "dealId": f"D{i}", "opened_utc": "2026-11-30T00:00:00", "closed_utc": z}

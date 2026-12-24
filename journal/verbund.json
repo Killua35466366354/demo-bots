@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-24T01:47:36",
+ "stand": "2026-12-24T05:02:39",
  "start": "2026-12-23T23:49:27",
- "status": "0 Kopien offen, gedachter Kontostand 490.10 € nach 2 fertigen Kopien",
+ "status": "1 Kopie offen, gedachter Kontostand 490.10 € nach 2 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -38,7 +38,20 @@
  "risiko_naechste_kopie_eur": 4.9,
  "hedging": true,
  "standby": null,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "tokio-usdjpy",
+   "epic": "USDJPY",
+   "richtung": 1,
+   "entry": 161.855,
+   "stop": 161.71,
+   "ziel": null,
+   "size": 6300.0,
+   "risiko_eur": 5.28,
+   "margin_eur": 196.56,
+   "opened_utc": "2026-12-24T05:02:39"
+  }
+ ],
  "zusammenfassung": {
   "trades": 2,
   "summe_pct": -1.98,

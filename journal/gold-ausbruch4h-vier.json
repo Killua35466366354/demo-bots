@@ -3,10 +3,10 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-24T18:01:52",
+ "stand": "2026-12-24T19:32:00",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
- "status": "kein Stück offen. Letzte Kerze (bis 2026-12-24 18:00 UTC): kein Ausbruch",
+ "status": "kein Stück offen. Letzte Kerze (bis 2026-12-24 19:00 UTC): verfallen: In der Frist kam kein Lauf zum Zug (Markt zu, Stundenkerze fehlte oder Lauf fiel aus)",
  "regel": "Die Regel des Gold 4-Std.-Ausbruchs viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein Stück mit 1,25 € Risiko, zusammen höchstens 5 €. Stop hinter dem Tief der letzten 10 Kerzen, Ausstieg nach 4 fertigen 4-Std.-Kerzen. Eine Runde aus bis zu vier Stücken zählt als ein Trade.",
  "backtest": "Test bestanden (suche/ergebnis_angehensweisen.md): 2024 bis Oktober 2026 631 Stücke, Gewinnfaktor 2,15, 2026 allein 2,49. In Euro aber nicht mehr als das Original (211 € statt 232 € bei 10 € Risiko), größter Rückgang 12 statt 16 €. Vor 2024 verlor die Regel.",
  "vorab": "suche/VORAB_gold_ausbruch4h_vier.yaml",
@@ -37,20 +37,14 @@
  },
  "letzte_trades": [],
  "blick": {
-  "kurs": 3632.25,
+  "kurs": 3636.62,
   "fehler": [],
   "startzeiten": {
    "0": {
-    "naechste_4h_kerze_endet_utc": "2026-12-24 19:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-24 23:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 15:00:00",
-     "ergebnis": "kein Ausbruch",
-     "richtung": 0,
-     "schluss": 3640.49,
-     "hoch_davor": 3670.58,
-     "tief_davor": 3567.6,
-     "trend": null,
-     "dist": null
+     "grenze": "2026-12-24 19:00:00",
+     "ergebnis": "verfallen: In der Frist kam kein Lauf zum Zug (Markt zu, Stundenkerze fehlte oder Lauf fiel aus)"
     }
    },
    "60": {
@@ -90,23 +84,6 @@
      "tief_davor": 3567.6,
      "trend": null,
      "dist": null
-    },
-    "signal": {
-     "versatz": 180,
-     "grenze": "2026-12-24 18:00:00",
-     "richtung": 0,
-     "trend": null,
-     "dist": null,
-     "gesperrt": false,
-     "ok": false,
-     "warten": false,
-     "ergebnis": "kein Ausbruch",
-     "kerzen_4h": 1696,
-     "tageskerzen": 283,
-     "schluss": 3629.78,
-     "hoch_davor": 3662.3,
-     "tief_davor": 3567.6,
-     "stunden": 4
     }
    }
   }

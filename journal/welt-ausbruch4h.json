@@ -2,7 +2,7 @@
  "bot": "welt-ausbruch4h",
  "name": "4-Std.-Ausbruch DAX, FTSE, Nikkei",
  "konto": "Account 7",
- "stand": "2026-12-24T19:01:54",
+ "stand": "2026-12-24T19:32:03",
  "start": "2026-11-19T13:18:33",
  "pausiert": null,
  "status": "DAX: Kauf offen ab 26440.3, Stop 26045.7, Ziel 26819.9, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1). FTSE 100: Kauf offen ab 10969.4, Stop 10821.7, Ziel 11110.7, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 1)",
@@ -251,16 +251,9 @@
    "JPXJPY": {
     "epic": "J225",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 15:00:00",
-     "ergebnis": "kein Ausbruch",
-     "richtung": 0,
-     "schluss": 60947.5,
-     "hoch_davor": 61735.0,
-     "tief_davor": 60122.5,
-     "trend": null,
-     "dist": null
+     "grenze": "2026-12-24 19:00:00",
+     "ergebnis": "verfallen: In der Frist kam kein Lauf zum Zug (Markt zu, Stundenkerze fehlte oder Lauf fiel aus)"
     },
-    "wartet": "Markt zu",
     "kurs": 60742.0
    }
   }

@@ -1,53 +1,7 @@
 {
  "format": 1,
  "start": "2026-12-23T23:49:27",
- "kopien": {
-  "00000000-7cf1-735b-049c-70750015549e": {
-   "quelle": "tokio-usdjpy",
-   "quelle_deal": "00000000-7cf1-735b-049c-70750015549e",
-   "epic": "USDJPY",
-   "richtung": 1,
-   "size": 6300.0,
-   "stop": 161.71,
-   "ziel": null,
-   "margin_eur": 196.56,
-   "risiko_eur": 5.28,
-   "verbund": {
-    "zeit": 1.0823,
-    "vorhersage": 0.15607,
-    "merkmale": {
-     "tageszeit": "nacht",
-     "wochentag": "do",
-     "termin": "sonst",
-     "marktlage": "trend",
-     "unruhe": "normal"
-    },
-    "pausen": 0,
-    "einspringen": 1.0,
-    "verstaerken": 1.0,
-    "mit": [],
-    "gegen": false,
-    "welt_tipp": null,
-    "welt": 1.0,
-    "gesamt": 1.0823,
-    "konto_eur": 490.1,
-    "basis_eur": 4.901,
-    "platz_eur": 6.5859,
-    "ziel_eur": 5.3044,
-    "begrenzt": null
-   },
-   "dealId": "00000000-7ccd-9f8d-049c-701d0015549e",
-   "entry": 161.855,
-   "stop_start": 161.71,
-   "stop_quelle": 161.71,
-   "ziel_quelle": null,
-   "quelle_konto": "…6542",
-   "lot": 1.0,
-   "eur_rate": 172.9235,
-   "opened_utc": "2026-12-24T05:02:39",
-   "quelle_opened_utc": "2026-12-24T04:59:33"
-  }
- },
+ "kopien": {},
  "gesehen": {
   "00000000-7c4d-f8d0-049c-701a0015549e": {
    "bot": "gold-zonen",
@@ -98,18 +52,28 @@
    "bot": "welt-ausbruch4h",
    "zeit": "2026-12-24T15:02:58",
    "grund": "Grenze Margin: nur noch 0.00 € Risiko frei"
+  },
+  "00000000-7cf5-c63d-049c-70210015549e": {
+   "bot": "gold-grossbox",
+   "zeit": "2026-12-24T18:02:24",
+   "grund": "Zeitplan: Pause"
+  },
+  "00000000-7cf5-c64c-049c-70210015549e": {
+   "bot": "gold-grossbox",
+   "zeit": "2026-12-24T18:02:24",
+   "grund": "Zeitplan: Pause"
   }
  },
- "summe_eur": -9.9,
- "summe_r": -2.0,
- "trades": 2,
+ "summe_eur": -9.5,
+ "summe_r": -1.9241,
+ "trades": 3,
  "hoechst": 500.0,
  "vorab": "VORAB_verbund_bot.yaml",
  "versuche": {},
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-24T15:02:58",
+ "stand": "2026-12-24T18:02:24",
  "lage": {
   "GOLD": {
    "tag": "2026-12-24",

@@ -2,7 +2,7 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-24T10:02:01",
+ "stand": "2026-12-24T11:02:19",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "status": "Ether: Kauf offen ab 1566.31, Stop 1543.55, Ziel 1606.5, Ausstieg spätestens 2026-12-25 09:00 UTC",
@@ -305,48 +305,48 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-24 11:00:00",
+  "naechste_stunde_endet_utc": "2026-12-24 12:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 10:00:00",
-     "ergebnis": "Signal, aber kein Einstieg: Margin 210 € wäre mehr als 40% des freien Gelds (493 €)",
-     "richtung": 1,
-     "schluss": 48173.95,
-     "mitte": 47141.775,
-     "oben": 48023.405067,
-     "unten": 46260.144933,
-     "rsi": 71.73454,
-     "atr": 379.483699,
-     "dist": 569.225549
+     "grenze": "2026-12-24 11:00:00",
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
+     "richtung": 0,
+     "schluss": 48156.75,
+     "mitte": 47224.0025,
+     "oben": 48160.478897,
+     "unten": 46287.526103,
+     "rsi": 71.199752,
+     "atr": 373.217006,
+     "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-12-24 10:00:00",
-     "richtung": 1,
-     "dist": 569.225549,
-     "ziel_abstand": 1138.451098,
-     "ok": true,
+     "grenze": "2026-12-24 11:00:00",
+     "richtung": 0,
+     "dist": null,
+     "ziel_abstand": null,
+     "ok": false,
      "warten": false,
-     "ergebnis": "Kauf: Schluss über dem oberen Band, umgedreht",
+     "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 48173.95,
-     "mitte": 47141.775,
-     "oben": 48023.405067,
-     "unten": 46260.144933,
-     "rsi": 71.73454,
-     "atr": 379.483699
+     "schluss": 48156.75,
+     "mitte": 47224.0025,
+     "oben": 48160.478897,
+     "unten": 46287.526103,
+     "rsi": 71.199752,
+     "atr": 373.217006
     },
-    "kurs": 48174.15
+    "kurs": 48043.7
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 10:00:00",
+     "grenze": "2026-12-24 11:00:00",
      "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
     },
-    "kurs": 1570.56
+    "kurs": 1559.43
    }
   }
  }

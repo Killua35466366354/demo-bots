@@ -2,10 +2,10 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-24T05:02:11",
+ "stand": "2026-12-24T06:02:00",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
- "status": "kein Trade offen. Letzte Kerze (bis 2026-12-24 05:00 UTC): Schluss im Band oder RSI nicht extrem",
+ "status": "kein Trade offen. Letzte Kerze (bis 2026-12-24 06:00 UTC): Schluss im Band oder RSI nicht extrem",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -291,25 +291,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-24 06:00:00",
+  "naechste_stunde_endet_utc": "2026-12-24 07:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 05:00:00",
+     "grenze": "2026-12-24 06:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 47116.9,
-     "mitte": 46952.7525,
-     "oben": 47323.798522,
-     "unten": 46581.706478,
-     "rsi": 56.418785,
-     "atr": 355.965721,
+     "schluss": 47662.9,
+     "mitte": 46981.5875,
+     "oben": 47462.887374,
+     "unten": 46500.287626,
+     "rsi": 66.327671,
+     "atr": 381.857456,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-12-24 05:00:00",
+     "grenze": "2026-12-24 06:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -317,32 +317,32 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 47116.9,
-     "mitte": 46952.7525,
-     "oben": 47323.798522,
-     "unten": 46581.706478,
-     "rsi": 56.418785,
-     "atr": 355.965721
+     "schluss": 47662.9,
+     "mitte": 46981.5875,
+     "oben": 47462.887374,
+     "unten": 46500.287626,
+     "rsi": 66.327671,
+     "atr": 381.857456
     },
-    "kurs": 47137.95
+    "kurs": 47562.3
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-24 05:00:00",
+     "grenze": "2026-12-24 06:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 1528.82,
-     "mitte": 1515.7365,
-     "oben": 1536.303281,
-     "unten": 1495.169719,
-     "rsi": 58.715992,
-     "atr": 13.164872,
+     "schluss": 1541.93,
+     "mitte": 1516.963,
+     "oben": 1540.492593,
+     "unten": 1493.433407,
+     "rsi": 65.035001,
+     "atr": 13.490952,
      "dist": null
     },
     "signal": {
      "markt": "ETHUSD",
-     "grenze": "2026-12-24 05:00:00",
+     "grenze": "2026-12-24 06:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -350,14 +350,14 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 1528.82,
-     "mitte": 1515.7365,
-     "oben": 1536.303281,
-     "unten": 1495.169719,
-     "rsi": 58.715992,
-     "atr": 13.164872
+     "schluss": 1541.93,
+     "mitte": 1516.963,
+     "oben": 1540.492593,
+     "unten": 1493.433407,
+     "rsi": 65.035001,
+     "atr": 13.490952
     },
-    "kurs": 1528.99
+    "kurs": 1540.11
    }
   }
  }

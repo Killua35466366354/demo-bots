@@ -2,16 +2,43 @@
  "bot": "uebung-krypto-us100",
  "name": "Übung: Krypto gegen den US100",
  "konto": "US500",
- "stand": "2026-12-23T23:49:18",
+ "stand": "2026-12-24T13:32:26",
  "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Bitcoin (2026-12-23 13:30): Start des Bots nach der Signalzeit. Ether (2026-12-23 13:30): Start des Bots nach der Signalzeit",
+ "status": "Bitcoin: Verkauf offen ab 48522.9, Stop 49671.68, Ausstieg spätestens 2026-12-25 13:25 UTC. Ether: Verkauf offen ab 1566.75, Stop 1608.21, Ausstieg spätestens 2026-12-25 13:25 UTC",
  "regel": "Jeden Tag um 13:30 UTC. Lief der US100 in den letzten 24 Stunden mehr als eine halbe übliche Tagesbewegung, dann bei Bitcoin und Ether gegen diese Richtung, aber nur, wenn der Tagestrend des Coins auch dorthin zeigt. Stop eine halbe ATR 14, kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 360 Trades, Gewinnfaktor 1,36 und plus 54 R, aber 2024 im Minus (0,77). Die Käufe brachten nichts (1,01), die Verkäufe 1,65.",
  "vorab": "suche/VORAB_uebung_krypto_us100.yaml",
  "vorab_ok": true,
- "offen": [],
+ "offen": [
+  {
+   "id": "BTCUSD 2026-12-24T13:30",
+   "markt": "BTCUSD",
+   "epic": "BTCUSD",
+   "richtung": -1,
+   "entry": 48522.9,
+   "stop": 49671.68,
+   "ziel": null,
+   "size": 0.0046,
+   "dist": 1144.930357,
+   "opened_utc": "2026-12-24T13:32:26",
+   "bis_utc": "2026-12-25 13:25:00"
+  },
+  {
+   "id": "ETHUSD 2026-12-24T13:30",
+   "markt": "ETHUSD",
+   "epic": "ETHUSD",
+   "richtung": -1,
+   "entry": 1566.75,
+   "stop": 1608.21,
+   "ziel": null,
+   "size": 0.129,
+   "dist": 41.426429,
+   "opened_utc": "2026-12-24T13:32:26",
+   "bis_utc": "2026-12-25 13:25:00"
+  }
+ ],
  "zusammenfassung": {
   "trades": 0,
   "pf_r": null,
@@ -24,10 +51,10 @@
  "letzte_trades": [],
  "blick": {
   "BTCUSD": {
-   "kurs": 46934.0
+   "kurs": 48526.75
   },
   "ETHUSD": {
-   "kurs": 1520.53
+   "kurs": 1566.78
   }
  }
 }

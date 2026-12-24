@@ -5,21 +5,63 @@
  "trades": 0,
  "maerkte": {
   "BTCUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-23 13:30:00",
+   "trade": {
+    "id": "BTCUSD 2026-12-24T13:30",
+    "markt": "BTCUSD",
+    "epic": "BTCUSD",
+    "richtung": -1,
+    "grenze": "2026-12-24 13:30:00",
+    "dealId": "00000000-7d11-2a8e-049c-a0c30015549e",
+    "size": 0.0046,
+    "entry": 48522.9,
+    "stop": 49671.68,
+    "ziel": null,
+    "dist": 1144.930357,
+    "opened_utc": "2026-12-24T13:32:26",
+    "spaet_min": 2.4,
+    "bis_utc": "2026-12-25 13:25:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.069835,
+    "margin_eur": 104.33
+   },
+   "letzte_grenze": "2026-12-24 13:30:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-23 13:30:00",
-    "ergebnis": "Start des Bots nach der Signalzeit"
+    "grenze": "2026-12-24 13:30:00",
+    "ergebnis": "Verkauf eröffnet",
+    "us100_24h_pct": 1.44,
+    "trend": -1
    }
   },
   "ETHUSD": {
-   "trade": null,
-   "letzte_grenze": "2026-12-23 13:30:00",
+   "trade": {
+    "id": "ETHUSD 2026-12-24T13:30",
+    "markt": "ETHUSD",
+    "epic": "ETHUSD",
+    "richtung": -1,
+    "grenze": "2026-12-24 13:30:00",
+    "dealId": "00000000-7d11-2a9e-049c-a0c30015549e",
+    "size": 0.129,
+    "entry": 1566.75,
+    "stop": 1608.21,
+    "ziel": null,
+    "dist": 41.426429,
+    "opened_utc": "2026-12-24T13:32:26",
+    "spaet_min": 2.4,
+    "bis_utc": "2026-12-25 13:25:00",
+    "satz_nacht": 0.2,
+    "lot": 1.0,
+    "eur_rate": 1.069835,
+    "margin_eur": 94.46
+   },
+   "letzte_grenze": "2026-12-24 13:30:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-23 13:30:00",
-    "ergebnis": "Start des Bots nach der Signalzeit"
+    "grenze": "2026-12-24 13:30:00",
+    "ergebnis": "Verkauf eröffnet",
+    "us100_24h_pct": 1.44,
+    "trend": -1
    }
   }
  },
- "stand": "2026-12-23T23:49:18"
+ "stand": "2026-12-24T13:32:26"
 }

@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 373 Einträgen in `suche/VERWORFEN.md` lassen sich 149 mit Trades und Gewinnfaktor einordnen. 97 davon sind klar
-schlecht, 45 hatten zu wenig Daten für ein sicheres Nein.
+Von 395 Einträgen in `suche/VERWORFEN.md` lassen sich 156 mit Trades und Gewinnfaktor einordnen. 103 davon sind klar
+schlecht, 46 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 45 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(53), Tests in Prozent (15) und Einträge ohne beide Zahlen (156) bekommen keine Marke. Diese Datei baut
+(65), Tests in Prozent (15) und Einträge ohne beide Zahlen (159) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -62,6 +62,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | US100 Kanal, nur Käufe | 163 | 0,92 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
 | Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
+| Dollar kaufen, wenn Aktien und Gold zugleich fallen | 9 | 0,65 |
 | Gold/Silber-Paar täglich (Verhältnis kehrt zum Schnitt zurück) | 18 | 0,53 |
 
 ## Genug Daten, andere Hürde
@@ -92,12 +93,14 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,2 ATR | 2.659 | 1,01 |
 | Geduld, eine Kerze später | 464 | 1,00 |
 | Oft getestete Marken brechen | 743 | 0,99 |
+| Kauf-Order am Rand der ersten Kerze nach Börsenöffnung | 2.355 | 0,99 |
 | Turnaround Tuesday beide Seiten, Ziel 0,5 ATR | 247 | 0,98 |
 | Geduld, zwei Kerzen später | 428 | 0,98 |
 | Vorhersage-Modell, 3 Stufen, Ziel 0,2 ATR | 3.462 | 0,98 |
 | NR7-Ausbruch | 1.018 | 0,97 |
 | Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
 | Mehrere Zeitebenen umgedreht (Stop und Ziel getauscht) | 2.784 | 0,97 |
+| Am Tag nach einem ungewöhnlich großen Tag mitgehen | 1.036 | 0,97 |
 | Silver Bullet ohne Ziel bis 16 Uhr New York | 1.298 | 0,96 |
 | KI liest Charts mit bloßem Auge, jede Antwort | 577 | 0,96 |
 | Lernende Punkte auf Einstiege an alten Hochs | 1.254 | 0,96 |
@@ -112,6 +115,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Ausbruch über das Hoch oder Tief der Vorwoche | 295 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
 | Landkarte der Lagen, das beste von 54 Fächern | 934 | 0,92 |
+| Währung in ihren Heimatstunden verkaufen, danach kaufen | 2.929 | 0,92 |
 | Supertrend 4 Std. | 379 | 0,91 |
 | Spiegel: ohne Vorhersage, 3 Stufen, Stop 0,2 ATR, Ziel am alten Stop | 7.009 | 0,91 |
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
@@ -124,6 +128,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Mehrere Zeitebenen mit früherem Gewinnziel | 2.884 | 0,88 |
 | Tracker, früher raus wenn der Trade schon weiter oben war | 3.072 | 0,88 |
+| Den schwächeren Index kaufen und den stärkeren verkaufen | 449 | 0,88 |
 | Ausbruch aus einer ruhigen Zone mit Platz | 734 | 0,87 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
 | Bollinger + RSI umgedreht (gespiegelt) | 4.001 | 0,86 |
@@ -151,6 +156,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Spiegel: Vorhersage-Modell, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 2.741 | 0,81 |
 | 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |
+| Gold oben in seiner Monatsspanne verkaufen, unten kaufen | 269 | 0,78 |
 | CME-Lücke bei Bitcoin | 160 | 0,77 |
 | Angst-Aufschlag: nur den VIX-CFD nach der Terminkurve handeln | 101 | 0,77 |
 | Runde Marken bei Devisen | 182 | 0,76 |
@@ -158,6 +164,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | KI liest Charts mit bloßem Auge, nur sichere Antworten | 254 | 0,76 |
 | Verfallstag-Morgen in New York | 134 | 0,75 |
 | Fahne nach steilem Mast, 4 Std. | 162 | 0,74 |
+| Gold oben in seiner Drei-Monats-Spanne verkaufen, unten kaufen | 282 | 0,73 |
 | Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |
 | Doppeltop und Doppelboden, Tag | 206 | 0,70 |
 | Bollinger-Band mit RSI auf Krypto | 1.727 | 0,69 |

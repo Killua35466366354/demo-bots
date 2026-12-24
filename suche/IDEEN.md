@@ -183,7 +183,7 @@ Ergebnis in `suche/ergebnis_youtube_runde2.md`: keine besteht, kein Kandidat.
 | Bollinger + RSI auf Stunden, Devisen/Gold/Indizes (TradingLab) | 4.085 | 0,86 | durchgefallen |
 | Bollinger + RSI auf Stunden, Bitcoin/Ether | 1.727 | 0,69 | durchgefallen |
 
-Nicht gerechnet: Öl-Lagerbericht (Öl-Kurse 2024 und 2025 fehlen), Optionsverfall und Feiertage (unter 100 Trades),
+Nicht gerechnet: Öl-Lagerbericht (seit 24.12.2026 mit Brent von 2024 bis 10/2026 rechenbar, rund 50 Wetten im Jahr, es fehlt ein Grund für die Richtung), Optionsverfall und Feiertage (unter 100 Trades),
 Gold zu Silber und Paare (zwei Beine), Carry (Zinsdaten je Tag), Gitter und Martingale (kein fester Stop). Ichimoku,
 Heikin Ashi und MACD sind dieselbe Familie wie Supertrend.
 
@@ -532,3 +532,16 @@ weg vom 20-Tage-Schnitt, mit Dollar, US-Terminen und Tagestrend als Bedingung, d
 `suche/ergebnis_gold_extrem.md`, 0 von 8 bestanden. Auf die Umkehr zu wetten verlor klar (Gewinnfaktor 0,59, schlechter als fast jeder
 Zufallslauf). Mit der Bewegung gehen kam auf 1,48 und 7 € im Monat bei 10 € je Trade, scheiterte knapp an der Zufallsprobe und verlor vor
 2024. Es wird ab 04.01.2027 nur nach vorn mitgezählt. Nicht mit anderen Schwellen, Haltezeiten oder Bedingungen neu rechnen.
+
+**Riesenkomitee (24.12.2026, Kirons Auftrag "Verbesserung von Strategien, Verbesserung von Backtest-Analysen"):** 32 gerechnete Fassungen an
+fast allen Bots, die wichtigen von zwei Programmen. Genau eine macht die Trades auf beiden Zeiträumen klar besser, die Groß-Box nur mit dem Tagestrend
+(Gewinnfaktor 1,34 statt 1,12 ab 2024, 1,18 statt 1,06 von 2015 bis 2023, tiefster Rückgang 47 statt 67 R). Auf zwölf anderen Märkten half der
+Filter nicht, es ist also vor allem eine Wette auf steigendes Gold. Die übrigen stehen in `suche/VERWORFEN.md` (Einträge vom 24.12.2026).
+Vier Dinge gelten bis auf Weiteres, Kirons eigene Ideen sind immer ausgenommen:
+
+- Keine neue Regel auf Bitcoin oder Ether per CFD, bis einer der drei Übungs-Bots sein Urteil nach 40 Trades hat (wohl Ende April 2027).
+- Keine neue Regel aus denselben Devisen-Kerzen ohne neuen Grund oder neue Daten.
+- Von den Index-Regeln tragen nur Williams %R und der Rücksetzer auf S&P und Nasdaq auch vor 2024 (527 Trades von 2015 bis 2023,
+  Gewinnfaktor 1,32). Vorhersage-Modell, VIX-Sprung und der 4-Std.-Ausbruch auf DAX, FTSE und Nikkei verloren von 2018 bis 2023.
+- Nachrichten sagen, wann es wackelt, aber nicht wohin. Von den 20 schlechtesten Tagen lagen 3 auf einem angekündigten Termin, so viele
+  wie bei Zufall.

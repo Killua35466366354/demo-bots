@@ -139,6 +139,19 @@ def kosten_zahl(kosten_r: float, trades_je_jahr: float, ziel_r: float | None = N
     return kosten_r / streuung * math.sqrt(trades_je_jahr)
 
 
+def streng_gelesen(r, hoch, tief, stop_kurs, richtung) -> np.ndarray:
+    """R je Trade, wenn die Einstiegskerze gegen uns gelesen wird: Berührt sie den Stop, zählt der Trade höchstens -1 R.
+    hoch und tief gehören zu der Kerze, auf der gerechnet wird, beim Verkauf mit Spread (dort löst der Briefkurs aus).
+    Die Kerze sagt nicht, ob der Stop vor oder nach dem Kauf berührt wurde. Darum zählt für eine Hürde dieses R, und
+    liegt es weit unter dem freundlichen, braucht es feinere Kerzen (Lehre 10, Vortag: freundlich 1,10 bis 1,25, streng
+    0,31 bis 0,73)."""
+    r, hoch, tief, stop, d = (np.asarray(x, float) for x in (r, hoch, tief, stop_kurs, richtung))
+    if not len(r) or len({len(x) for x in (r, hoch, tief, stop, d)}) != 1 or not np.isfinite([r, hoch, tief, stop]).all() \
+            or not np.isin(d, (1, -1)).all():
+        raise ValueError("Zu jedem Trade gehören R, eine Einstiegskerze, ein Stop-Kurs und die Richtung 1 oder -1.")
+    return np.where(np.where(d > 0, tief <= stop, hoch >= stop), np.minimum(r, -1.0), r)
+
+
 def marke(trades: int | None, gewinnfaktor: float | None) -> str:
     """Einordnung eines alten Tests (Labor 21.12.2026, 1.7). Mittleres R grob als halber Abstand des Gewinnfaktors von 1.
     Klar schlecht heißt: selbst die obere 95-%-Grenze liegt unter dem kleinen Vorteil von 0,15 R. Zu wenig Daten heißt

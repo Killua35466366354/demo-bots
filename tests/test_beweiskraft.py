@@ -265,3 +265,15 @@ def test_wochen_vergleich_weist_falsche_eingaben_ab():
         bk.p_gleicher_wochentag(1.0, 0, np.ones(50), np.ones(50))
     with pytest.raises(ValueError):
         bk.p_gleicher_wochentag(1.0, 5, np.ones(10), np.ones(10))
+
+
+def test_streng_gelesen_zaehlt_den_beruehrten_stop_als_verlust():
+    # Kauf bei 100, Stop 99: berührt und Gewinn gebucht, nicht berührt, berührt und schon als Verlust gebucht. Dann ein Verkauf.
+    aus = bk.streng_gelesen([3.0, 3.0, -1.2, 2.0], [103, 103, 101, 101.5], [98.5, 99.5, 98, 97], [99, 99, 99, 101], [1, 1, 1, -1])
+    assert aus.tolist() == [-1.0, 3.0, -1.2, -1.0]
+    for falsch in (([], [], [], [], []), ([1], [2], [float("nan")], [1], [1]), ([1], [2], [1], [1], [0]), ([1, 2], [2], [1], [1], [1])):
+        try:
+            bk.streng_gelesen(*falsch)
+        except ValueError:
+            continue
+        raise AssertionError(falsch)

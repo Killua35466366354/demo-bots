@@ -226,9 +226,10 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   Versiegeln. Nie nach dem Ergebnis anwenden. Eine Idee, die Kiron selbst bringt, wird trotzdem gerechnet. Für laufende
   Bots ist die Zahl nur Auskunft.
 - Jede neue Regeldatei vergleicht zusätzlich mit Zufallsläufen, in denen jeder Trade seinen Wochentag behält (`wochen_summen` und
-  `p_gleicher_wochentag` in `suche/beweiskraft.py`, Komitee vom 24.12.2026). 2024 bis 2026 ist das eine Hürde, ältere Jahre sind
-  Auskunft. Der übliche Vergleich mischt die Wochentage und hält eine Regel, die nur gern montags kauft, für gut. Ist der
-  Wochentag selbst die Idee, steht das vorher in der Regeldatei. Für versiegelte Dateien und laufende Bots ändert sich nichts.
+  `p_gleicher_wochentag` in `suche/beweiskraft.py`, Komitee vom 24.12.2026). 2024 bis 2026 ist das eine Hürde, p höchstens 0,05
+  ohne Holm (mit 147 Wochen ist der kleinste mögliche p schon 0,7 %), ältere Jahre sind Auskunft. Der übliche Vergleich mischt
+  die Wochentage und hält eine Regel, die nur gern montags kauft, für gut. Ist der Wochentag selbst die Idee, steht das vorher
+  in der Regeldatei. Für versiegelte Dateien und laufende Bots ändert sich nichts.
 - Neue Regeldateien nennen ihr Ergebnis zweimal, freundlich und streng gelesen (`streng_gelesen` in `suche/beweiskraft.py`). Streng heißt,
   berührt schon die Einstiegskerze den Stop, zählt der Trade höchstens −1 R. Für jede Hürde und für Regel 14 zählt die strenge Zahl.
   Liegen beide weit auseinander, braucht es feinere Kerzen. Für laufende Bots ändert sich nichts.

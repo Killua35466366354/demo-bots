@@ -41,7 +41,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 |---|---|---|---|---|---|---|---|---|---|
 | Nasdaq Eröffnungskerze | Account 1 | 2026-11-10 | 1 | -1,01 R | 0,00 | -5,05 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 1 von 100 Demo-Trades, 44 von 61 Tagen |
 | DAX Eröffnungskerze | Account 1 | 2026-11-10 | 8 | -2,25 R | 0,63 | -11,46 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 8 von 100 Demo-Trades, 44 von 61 Tagen |
-| Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 9 | -0,45 % | 0,42 | -0,13 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 9 von 100 Demo-Trades, 44 von 61 Tagen |
+| Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 10 | -0,49 % | 0,40 | -0,15 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 10 von 100 Demo-Trades, 44 von 61 Tagen |
 | Gold-Staffel | Account 1 | 2026-11-10 | 12 | -3,84 R | 0,45 | -41,03 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 12 von 100 Demo-Trades, 44 von 61 Tagen |
 | Gold Groß-Box | Account 6 | 2026-11-10 | 50 | +9,98 R | 1,56 | +49,58 | Bremse nach 40 Trades überstanden, kein Beweis, Kiron entscheidet über den nächsten Schritt | suche/VORAB_gold_grossbox.yaml | 50 von 100 Demo-Trades, 44 von 61 Tagen |
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 10 | -1,61 R | 0,73 | -7,27 | läuft (10 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 10 von 100 Demo-Trades, 43 von 61 Tagen |

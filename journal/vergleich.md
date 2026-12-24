@@ -59,7 +59,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 18 von 61 Tagen |
 | Tokio-Ausbruch USD/JPY | Account 7 | 2026-12-22 | 1 | -0,01 R | 0,00 | -0,02 | läuft (1 von 40 Trades) | suche/VORAB_tokio_usdjpy_bot.yaml | 1 von 100 Demo-Trades, 2 von 61 Tagen |
 | Übung: Gold über dem 15-Tage-Hoch | US500 | 2026-12-24 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_hoch15.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
-| Übung: Krypto gegen den US100 | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_krypto_us100.yaml | 0 von 100 Demo-Trades, 1 von 61 Tagen |
+| Übung: Krypto gegen den US100 | US500 | 2026-12-23 | 1 | -1,01 R | 0,00 | -4,96 | läuft (1 von 40 Trades) | suche/VORAB_uebung_krypto_us100.yaml | 1 von 100 Demo-Trades, 1 von 61 Tagen |
 | Übung: Krypto-Ausbruch aus dem 4-Std.-Band | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_krypto_band4h.yaml | 0 von 100 Demo-Trades, 1 von 61 Tagen |
 | Übung: Gold läuft auf einmal weit | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_schub.yaml | 0 von 100 Demo-Trades, 1 von 61 Tagen |
 | Übung: Coinbase-Aufschlag | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_coinbase.yaml | 0 von 100 Demo-Trades, 1 von 61 Tagen |

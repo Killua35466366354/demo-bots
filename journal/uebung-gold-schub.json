@@ -2,11 +2,11 @@
  "bot": "uebung-gold-schub",
  "name": "Übung: Gold läuft auf einmal weit",
  "konto": "US500",
- "stand": "2026-12-23T23:49:18",
+ "stand": "2026-12-24T00:04:31",
  "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Gold (2026-12-23 23:00): Start des Bots nach der Signalzeit",
+ "status": "kein Trade offen. Gold (2026-12-24 00:00): keine Lage",
  "regel": "Jede volle Stunde. Lief Gold in den letzten 23 Handelsstunden zum ersten Mal mindestens eine ganze ATR 14 der Tage in eine Richtung, dann mit der Bewegung. Stop eine ATR 14, kein Ziel, Ausstieg nach 24 Handelsstunden, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 214 Trades, Gewinnfaktor 1,48 und plus 23 R. Vor 2024 war sie im Minus (0,86).",
  "vorab": "suche/VORAB_uebung_gold_schub.yaml",
@@ -24,7 +24,7 @@
  "letzte_trades": [],
  "blick": {
   "GOLD": {
-   "kurs": 3620.41
+   "kurs": 3617.97
   }
  }
 }

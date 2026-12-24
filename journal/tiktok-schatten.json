@@ -16910,8 +16910,15 @@
    "tp2": 3649.76,
    "tp3": 3662.62,
    "r_usd": 12.86,
-   "teile": [],
-   "ergebnis_r": 0.861,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3636.9,
+     "zeit": "2026-12-24 04:00:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.222,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16934,7 +16941,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.152,
+   "ergebnis_r": 1.53,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16950,7 +16957,7 @@
    "tp3": null,
    "r_usd": 38.38,
    "teile": [],
-   "ergebnis_r": 0.618,
+   "ergebnis_r": 0.776,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16965,8 +16972,15 @@
    "tp2": null,
    "tp3": null,
    "r_usd": 12.86,
-   "teile": [],
-   "ergebnis_r": 0.861,
+   "teile": [
+    {
+     "grund": "tp1",
+     "px": 3636.9,
+     "zeit": "2026-12-24 04:00:00",
+     "anteil": 0.333
+    }
+   ],
+   "ergebnis_r": 1.222,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -16974,13 +16988,13 @@
  },
  "vorhersage": {
   "richtung": 1,
-  "linie": 3620.46,
+  "linie": 3627.1,
   "gerade_gedreht": false,
-  "kerze": "2026-12-24 04:00:00",
-  "kurs": 3635.11,
+  "kerze": "2026-12-24 05:00:00",
+  "kurs": 3641.18,
   "genauer_175": {
    "richtung": 1,
-   "linie": 3622.08,
+   "linie": 3628.62,
    "gerade_gedreht": false
   },
   "grosse_box": 0,
@@ -17040,8 +17054,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-24T04:11:56+00:00",
- "letzte_kerze": "2026-12-24 03:45:00",
+ "stand": "2026-12-24T05:11:27+00:00",
+ "letzte_kerze": "2026-12-24 04:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",

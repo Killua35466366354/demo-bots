@@ -1,7 +1,98 @@
 {
  "format": 1,
  "start": "2026-12-23T23:49:27",
- "kopien": {},
+ "kopien": {
+  "00000000-7cfe-818b-049b-eb710015549e": {
+   "quelle": "gold-cb",
+   "quelle_deal": "00000000-7cfe-818b-049b-eb710015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.63,
+   "stop": 3625.66,
+   "ziel": null,
+   "margin_eur": 106.66,
+   "risiko_eur": 6.44,
+   "verbund": {
+    "zeit": 1.2891,
+    "vorhersage": 0.18589,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "do",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.2891,
+    "konto_eur": 500.0,
+    "basis_eur": 5.0,
+    "platz_eur": 15.0909,
+    "ziel_eur": 6.4455,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7ccc-fadd-049c-701d0015549e",
+   "entry": 3614.87,
+   "stop_start": 3625.66,
+   "stop_quelle": 3625.66,
+   "ziel_quelle": null,
+   "quelle_konto": "…3150",
+   "lot": 1.0,
+   "eur_rate": 1.067545,
+   "opened_utc": "2026-12-24T01:17:26",
+   "quelle_opened_utc": "2026-12-24T01:11:31"
+  },
+  "00000000-7ce2-3b1d-049c-70190015549e": {
+   "quelle": "gold-staffel",
+   "quelle_deal": "00000000-7ce2-3b1d-049c-70190015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.35,
+   "stop": 3625.66,
+   "ziel": 3534.66,
+   "margin_eur": 59.26,
+   "risiko_eur": 3.58,
+   "verbund": {
+    "zeit": 0.7185,
+    "vorhersage": 0.10361,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "do",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 0.7185,
+    "konto_eur": 500.0,
+    "basis_eur": 5.0,
+    "platz_eur": 8.6525,
+    "ziel_eur": 3.5925,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7ccc-fae8-049c-701d0015549e",
+   "entry": 3614.89,
+   "stop_start": 3625.66,
+   "stop_quelle": 3625.66,
+   "ziel_quelle": 3534.66,
+   "quelle_konto": "…5310",
+   "lot": 1.0,
+   "eur_rate": 1.067545,
+   "opened_utc": "2026-12-24T01:17:26",
+   "quelle_opened_utc": "2026-12-24T01:13:46"
+  }
+ },
  "gesehen": {
   "00000000-7c4d-f8d0-049c-701a0015549e": {
    "bot": "gold-zonen",
@@ -33,5 +124,50 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-23T23:49:27"
+ "stand": "2026-12-24T01:17:26",
+ "lage": {
+  "GOLD": {
+   "tag": "2026-12-24",
+   "marktlage": "seitwaerts",
+   "unruhe": "normal",
+   "bis": "2026-12-24T00:00"
+  },
+  "US500": {
+   "tag": "2026-12-24",
+   "marktlage": "seitwaerts",
+   "unruhe": "unruhig",
+   "bis": "2026-12-24T00:00"
+  },
+  "US100": {
+   "tag": "2026-12-24",
+   "marktlage": "seitwaerts",
+   "unruhe": "unruhig",
+   "bis": "2026-12-24T00:00"
+  },
+  "US30": {
+   "tag": "2026-12-24",
+   "marktlage": "seitwaerts",
+   "unruhe": "unruhig",
+   "bis": "2026-12-24T00:00"
+  },
+  "DE40": {
+   "tag": "2026-12-24",
+   "marktlage": "trend",
+   "unruhe": "normal",
+   "bis": "2026-12-24T00:00"
+  },
+  "GBPUSD": {
+   "tag": "2026-12-24",
+   "marktlage": "trend",
+   "unruhe": "normal",
+   "bis": "2026-12-24T00:00"
+  },
+  "USDJPY": {
+   "tag": "2026-12-24",
+   "marktlage": "trend",
+   "unruhe": "normal",
+   "bis": "2026-12-24T00:00"
+  }
+ },
+ "halb": false
 }

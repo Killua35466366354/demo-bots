@@ -194,3 +194,74 @@ def test_kosten_zahl_sagt_was_eine_regel_ohne_vorteil_verliert():
                    {"kosten_r": 0.1, "trades_je_jahr": 10, "streuung": 0}):
         with pytest.raises(ValueError):
             bk.kosten_zahl(**falsch)
+
+
+# ---------------------------------------------------------------- Zufallsvergleich mit gleichem Wochentag
+
+def erfundener_markt(rng, montag_plus=0.0, wochen=145):
+    """Werktage ohne ein paar Feiertage. Jeder Tag hat ein zufälliges Ergebnis, montags um montag_plus besser."""
+    tage = np.busday_offset("2024-01-01", np.arange(wochen * 5))
+    tage = np.delete(tage, rng.choice(len(tage), 25, replace=False))
+    montags = np.is_busday(tage, weekmask="Mon")
+    return tage, montags, rng.normal(0, 1, len(tage)) + montag_plus * montags
+
+
+def mit_werten(werte, platz):
+    return lambda wahl, k: werte[(platz[wahl] + k) % len(werte)].sum()
+
+
+def test_wochen_verschiebung_trifft_immer_denselben_wochentag():
+    tage, _, _ = erfundener_markt(np.random.default_rng(1))
+    platz = np.arange(3, len(tage), 7)
+    wochentag = np.array([t.astype(object).weekday() for t in tage])
+    gesehen = []
+
+    def summe(wahl, k):
+        ziel = (platz[wahl] + k) % len(tage)
+        assert (wochentag[ziel] == wochentag[platz[wahl]]).all()
+        wochen = (tage[ziel].astype(np.int64) - tage[platz[wahl]].astype(np.int64)) // 7
+        assert len(set(wochen % 145)) == 1                                    # alle gleich weit, im Kreis über 145 Wochen
+        gesehen.append((int(wochen[0] % 145), int(wahl.sum())))
+        return float(wahl.sum())
+    summen, anzahl = bk.wochen_summen(tage, tage[platz], summe)
+    assert len(summen) == 144 and (summen == anzahl).all()                    # kein Trade doppelt, keiner still verloren
+    assert {w for w, _ in gesehen} == set(range(1, 145))
+    assert anzahl.max() <= len(platz) and anzahl.mean() == pytest.approx(len(platz) * (1 - 25 / 725), rel=0.02)
+
+
+def test_wer_nur_gern_montags_kauft_besteht_nicht_oefter_als_glueck():
+    """Der Markt steigt montags. Die Regel kauft an zufälligen Montagen, sie kann also nichts. Der übliche Vergleich hält sie
+    fast immer für gut, der mit gleichem Wochentag nur in rund 5 von 100 Fällen."""
+    rng, streng, ueblich, n = np.random.default_rng(11), 0, 0, 400
+    for _ in range(n):
+        tage, montags, werte = erfundener_markt(rng, montag_plus=0.5)
+        platz = np.sort(rng.choice(np.flatnonzero(montags), 60, replace=False))
+        echt = werte[platz].sum()
+        streng += bk.p_gleicher_wochentag(echt, 60, *bk.wochen_summen(tage, tage[platz], mit_werten(werte, platz)))["p"] <= 0.05
+        zufall = np.array([werte[(platz + k) % len(tage)].sum() for k in range(1, len(tage))])
+        ueblich += (1 + (zufall >= echt).sum()) / len(tage) <= 0.05
+    assert 0.02 * n <= streng <= 0.085 * n
+    assert ueblich > 0.6 * n
+
+
+def test_eine_regel_mit_echtem_vorteil_besteht():
+    rng, bestanden = np.random.default_rng(12), 0
+    for _ in range(60):
+        tage, montags, werte = erfundener_markt(rng, montag_plus=0.5)
+        platz = np.sort(rng.choice(np.flatnonzero(montags), 60, replace=False))
+        werte[platz] += 0.6                                                   # sie findet die guten Montage
+        e = bk.p_gleicher_wochentag(werte[platz].sum(), 60, *bk.wochen_summen(tage, tage[platz], mit_werten(werte, platz)))
+        bestanden += e["p"] <= 0.05
+    assert bestanden >= 48
+
+
+def test_wochen_vergleich_weist_falsche_eingaben_ab():
+    tage, _, werte = erfundener_markt(np.random.default_rng(1))
+    with pytest.raises(ValueError):
+        bk.wochen_summen(tage, [np.datetime64("2024-01-06")], mit_werten(werte, np.array([0])))   # ein Samstag
+    with pytest.raises(ValueError):
+        bk.wochen_summen(tage[::-1], tage[:3], mit_werten(werte, np.arange(3)))
+    with pytest.raises(ValueError):
+        bk.p_gleicher_wochentag(1.0, 0, np.ones(50), np.ones(50))
+    with pytest.raises(ValueError):
+        bk.p_gleicher_wochentag(1.0, 5, np.ones(10), np.ones(10))

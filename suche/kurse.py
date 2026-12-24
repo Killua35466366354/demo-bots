@@ -2,7 +2,8 @@
 
 Warum: Die Spalte `utc` der Dateien *_5min.csv.gz steht im europäischen Sommer eine Stunde zu spät (LIESMICH_zeit.md). Das
 stand seit dem 11.11.2026 als Satz da, trotzdem rechneten danach 14 Programme auf der falschen Uhr. Diese Datei rechnet
-immer um und prüft das Ergebnis an der Börse selbst. Jede neue Rechnung lädt Kerzen und Listen hierüber:
+immer um und prüft das Ergebnis an der Börse selbst. Fehlt seit 2024 ein ganzer Handelstag, bricht sie ab (Komitee vom
+24.12.2026). Jede neue Rechnung lädt Kerzen und Listen hierüber:
 
     from suche import kurse
     gold = kurse.lade("XAUUSD", "2024-01-01", "2026-10-30")       # Index in echtem UTC, ohne Zeitzone
@@ -18,6 +19,7 @@ import hashlib
 import pathlib
 import sys
 
+import numpy as np
 import pandas as pd
 
 ORDNER = pathlib.Path("/mnt/project-files/strategie-suche/daten")
@@ -29,6 +31,15 @@ AB_18_UHR = INDIZES | {"XAUUSD", "XAGUSD", "WTIUSD"}
 DAX_FALSCH = (pd.Timestamp("2020-06-15"), pd.Timestamp("2023-12-04"))
 GOLD = {"GOLD", "XAUUSD"}
 OHNE_PAUSE = {"BTCUSD", "ETHUSD", "BTC", "ETH", "SOLUSD", "XRPUSD", "LTCUSD"}   # Krypto handelt auch am Wochenende
+KARFREITAG = {"2024-03-29", "2025-04-18", "2026-04-03", "2027-03-26", "2028-04-14", "2029-03-30", "2030-04-19"}
+# Löcher, die schon bekannt sind: Tag der letzten Kerze davor (UTC) -> Märkte, None heißt alle. Hier fehlt also etwas
+BEKANNTE_LOECHER = {
+    "2024-07-19": {"JPXJPY"},                # Freitag ab 05:05 UTC
+    "2024-09-13": {"JPXJPY"},                # die Nacht auf Montag, 16.09.
+    "2024-12-31": {"UKXGBP"},                # der 02.01.2025
+    "2026-03-23": {"EURJPY"},                # der 24.03.2026
+    "2026-09-24": None,                      # der 25.09.2026, für Gold steht er in XAUUSD_1min_utc.csv.gz
+}
 # Listen, die sich als falsch herausgestellt haben (falsche Uhr, alte Regeln). Prüfsumme -> Name
 FALSCHE_LISTEN = {
     "f77cabede4a49abd320cead38dc1daa72633fd012d34e187a9c5d2d75ffcc9f0": "alle_margin.csv",
@@ -63,6 +74,35 @@ def pruefe_uhr(zeiten, symbol: str) -> None:
                                f"{soll // 60}:00. Die Uhr der Daten stimmt nicht.")
 
 
+def loecher(zeiten, wochenende: bool = True) -> list[tuple[pd.Timestamp, pd.Timestamp, float]]:
+    """Wo fehlt ein Handelstag? Letzte Kerze davor, erste danach und die Stunden dazwischen. Die längste normale Pause ist im
+    Winter wie im Sommer rund 50 Stunden am Wochenende (56 nach einem frühen Freitagsschluss) und 5 Stunden sonst. Erlaubt sind
+    60 und 20 Stunden, dazu 24 für Karfreitag, Weihnachten und Neujahr. Halbe Tage findet das nicht. Nicht für Indizes, die nur
+    zu Börsenzeiten Kurse haben. wochenende=False für Krypto."""
+    t = pd.DatetimeIndex(zeiten)
+    ny, aus = t.tz_localize("UTC").tz_convert(NY).tz_localize(None), []
+    for i in np.flatnonzero(np.diff(t.values) > np.timedelta64(20, "h")):
+        mittag = pd.date_range(ny[i].normalize(), ny[i + 1]) + pd.Timedelta(hours=12)
+        tage = [x for x in mittag if ny[i] < x < ny[i + 1]]                  # nur Tage, deren Mittag fehlt
+        frei = sum(x.weekday() < 5 and ((x.month, x.day) in ((12, 25), (1, 1)) or f"{x:%Y-%m-%d}" in KARFREITAG) for x in tage)
+        stunden = (t[i + 1] - t[i]) / pd.Timedelta(hours=1)
+        if stunden > (60 if wochenende and any(x.weekday() == 5 for x in tage) else 20) + 24 * frei:
+            aus.append((t[i], t[i + 1], stunden))
+    return aus
+
+
+def pruefe_luecken(zeiten, symbol: str) -> None:
+    """Bricht ab, wenn seit 2024 ein Handelstag fehlt, den niemand kennt. Am 26.11.2026 fehlten den Terminkontrakten von Yahoo
+    33 Stunden, und der Rückblick der Groß-Box lag darum um 6,7 R falsch, ohne dass es jemand sah."""
+    z = pd.DatetimeIndex(zeiten)
+    for a, b, h in loecher(z[z >= pd.Timestamp("2024-01-01")], symbol not in OHNE_PAUSE):      # davor andere Handelszeiten
+        tag = f"{a:%Y-%m-%d}"
+        if tag in BEKANNTE_LOECHER and (BEKANNTE_LOECHER[tag] is None or symbol in BEKANNTE_LOECHER[tag]):
+            continue
+        raise FalscheDaten(f"{symbol}: Zwischen {a:%d.%m.%Y %H:%M} und {b:%d.%m.%Y %H:%M} UTC fehlen {h:.0f} Stunden Kerzen. "
+                           "Bitte nachladen. Gibt es sie nirgends, kommt der Tag mit Grund in BEKANNTE_LOECHER.")
+
+
 def lade(symbol: str, von=None, bis=None, ordner=None, dax_luecke: bool = True) -> pd.DataFrame:
     """5-Minuten-Kerzen (Bid) in echtem UTC. `bis` gehört nicht mehr dazu, ein reines Datum meint 0 Uhr UTC."""
     d = pd.read_csv(pathlib.Path(ordner or ORDNER) / f"{symbol}_5min.csv.gz", index_col=0, parse_dates=True)
@@ -71,6 +111,7 @@ def lade(symbol: str, von=None, bis=None, ordner=None, dax_luecke: bool = True) 
     d = d[~d.index.duplicated(keep="last")]
     d.index.name = "utc"
     pruefe_uhr(d.index, symbol)
+    pruefe_luecken(d.index, symbol)
     if symbol == "GRXEUR" and dax_luecke:
         d = d[(d.index < DAX_FALSCH[0]) | (d.index >= DAX_FALSCH[1])]
     if von is not None:

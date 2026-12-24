@@ -97,7 +97,12 @@ NACHTRAG = {"buendel9": "Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Die 
             "gold-buendel": "Nachtrag vom 23.12.2026: Mit der heutigen Gold-Regel und der richtigen Uhr sind es 380 "
                             "Trades, rund 30 € im Monat und für 2026 rund 17 €. Kaufen die Kopien so spät wie live, "
                             "bleibt für 2026 kaum etwas übrig. Diese letzte Aussage ist unsicher, weil sie an wenigen "
-                            "großen Gewinnern hängt."}
+                            "großen Gewinnern hängt.",
+            "scalp-us100": "Nachtrag vom 24.12.2026: Mit der richtigen Uhr ist der Gewinnfaktor rund 1,7 statt 2,06.",
+            "scalp-de40": "Nachtrag vom 24.12.2026: Mit der richtigen Uhr und dem Kauf, wie er live passiert (3 bis 4 "
+                          "Minuten später), sind es 129 Trades mit Gewinnfaktor 1,48, für 2026 nur 1,04.",
+            "scalp-j225": "Nachtrag vom 24.12.2026: Mit der richtigen Uhr ist der Gewinnfaktor 1,09 statt 1,53 und mit "
+                          "1,5-fachen Kosten 0,95. Der Satz mit den Zufallsläufen gilt nicht mehr."}
 MESS_TEXT = {"status": "messung", "text": "Mess-Bot: Vergleich mit Vortag EUR/USD, kein Aufstieg"}
 # Gold fürs Urteil: nur Trades mit der jetzigen Regel (Stop 1 x ATR seit 03.11.2026 09:05 UTC, gleicher Start wie
 # gold/bot/VORAB_sicherheit.yaml). Der Wochenbericht zeigt zusätzlich alle Demo-Trades seit 31.10. (Kritik D7).

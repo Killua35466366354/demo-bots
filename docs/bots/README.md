@@ -38,7 +38,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `verbund` | misst, ob ein kluger Einsatz je Trade mehr bringt als ein fester | eigenes Konto |
 | `gold-karte` | misst, ob eine monatlich lernende Karte die klar schlechten Gold-Trades erkennt | 15 € auf 500 € |
 | `wochenplan` | misst, ob der News-Checker die Woche richtig einschätzt. Kopiert 15 Bots mit halbem, vollem oder 1,5-fachem Einsatz | die 15 Bots zusammen, der Plan selbst zählt mit 0 € |
-| `nachlegen` | misst, ob ein zweiter Einsatz auf Trades, die aus dem Minus zurückkommen, mehr bringt als überall mehr Einsatz | 9 €, davon rund 3 € eigener Anteil |
+| `nachlegen` | misst, ob ein zweiter Einsatz auf Trades, die aus dem Minus zurückkommen, mehr bringt als überall mehr Einsatz | 9 €, davon rund 2 € eigener Anteil |
 | `gold-ausbruch4h-vier` | misst, ob vier Startzeiten ruhiger sind als eine | wie das Original |
 | `oel-schock` | der erste Bot, den der Welt-Checker startet. Misst, ob Öl nach einem Kriegsschock mehr bringt als Öl an anderen Tagen | 1 € |
 | `us100-vorboerse` | misst, wie gut der Broker Orders zum Börsenstart am billigsten Markt ausführt. Daran hängt, ob der Vorteil echt ist | 7 € |

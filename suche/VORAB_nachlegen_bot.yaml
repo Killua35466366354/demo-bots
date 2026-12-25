@@ -16,8 +16,13 @@
 # - Bestanden hat die Regel Z1 auf 14 Bots und allen Märkten (suche/VORAB_umdrehen_wahl.yaml). Dieser Bot ist eine engere Fassung davon und zählt darum
 #   als Übungs-Bot: Nur sieben Quellen auf billigen Märkten, die Groß-Box nur mit dem Tagestrend, nie teurer als der erste Kauf, höchstens vier zugleich.
 #   Die Einschränkungen wurden nach dem Test festgelegt. Fürs Nachlegen wurden vorher 9 Fassungen in den Lernjahren gerechnet, danach keine mehr.
-# - Der größte Teil des Gewinns kommt daher, dass die Quellen in dieser Zeit gut liefen. Mit gleich viel mehr Einsatz auf alle Trades der Quellen wären es
-#   +95 R statt +133 R gewesen. Der eigene Anteil des Bots ist also rund 38 R, und das ist noch kein Beweis (eine Standardabweichung über null).
+# - Der größte Teil des Gewinns kommt daher, dass die Quellen in dieser Zeit gut liefen. Mit gleich viel mehr Einsatz auf alle Trades derselben Quellen
+#   wären es rund +100 R statt +133 R gewesen. Der eigene Anteil des Bots ist also rund 33 R, und das ist noch kein Beweis (eine Standardabweichung über
+#   null).
+# - Dieser eigene Anteil kommt nur vom Gold, dort +54 R bei 299 Trades. Dollar/Yen, DAX und Nasdaq liegen zusammen 21 R unter ihren Quellen (192 Trades).
+#   Das kam erst nach dem Ergebnis heraus, darum bleiben alle sieben Quellen dabei. Streichen wäre Nachbessern. Gezählt wird beides getrennt.
+# - Die Demo kann den eigenen Anteil nicht beweisen. Nach 100 Trades sind rund 7 R davon zu erwarten, der Zufall streut um 15 R. Sie prüft, ob Ausführung
+#   und Kosten so sind wie im Rückblick.
 # - 2015 bis 2018 verdienten die Quellen fast nichts, der Bot dort +44 R bei Gewinnfaktor 1,17, und 2018 verlor er 18 R.
 # - Er macht rund 14 Trades im Monat. Bis zu 100 Demo-Trades dauert es also gut sieben Monate.
 # - Er setzt zusätzlich auf Trades, die schon laufen. Fällt der Kurs zurück bis zum Stop, verlieren Quelle und Bot zusammen.
@@ -30,6 +35,7 @@ nachlegen_bot:
   name: "Nachlegen beim Comeback"
   konto_name: "Account 1"         # geteilt mit den Scalpern, gold-praezise, gold-staffel (ruht) und spaetmelder-short. Nummer nach dem Namen
   waehrung: EUR
+  start: "mit Kirons Merge, ohne festen Tag"      # seine Worte von 18:03 UTC, "auch früher". Trades, die dann schon über eine Stunde offen sind, lässt er aus
   wahl: "Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC: abschätzen, wann man nach einem Minus noch einmal einsteigt, früher starten, auf Demo gleich voll"
   text: >-
     Schaut den Trades von sieben Demo-Bots zu (vier auf Gold, Tokio-Ausbruch USD/JPY, Scalper DAX und Nasdaq). War ein Trade mindestens einen halben
@@ -37,8 +43,8 @@ nachlegen_bot:
     denselben Trade. Stop, Ziel und Ausstieg wie die Quelle. Nie zu einem schlechteren Kurs als ihr erster Kauf, höchstens vier Trades zugleich.
   backtest_text: >-
     Das fertige Programm hat Januar 2024 bis Oktober 2026 nachgehandelt, alle 15 Minuten, mit Kosten und Gebühr über Nacht: 491 Trades, +133 R,
-    Gewinnfaktor 1,73, also rund 19 € im Monat bei 5 € je Trade. 2022 und 2023 Gewinnfaktor 1,70, 2015 bis 2018 nur 1,17. Nicht einmal ein Drittel
-    davon ist sein eigener Anteil, der Rest kommt von den guten Jahren seiner Quellen. Geplant wird mit der Hälfte.
+    Gewinnfaktor 1,73, also rund 19 € im Monat bei 5 € je Trade. 2022 und 2023 Gewinnfaktor 1,70, 2015 bis 2018 nur 1,17. Rund ein Viertel
+    davon ist sein eigener Anteil, und der kommt nur vom Gold. Der Rest kommt von den guten Jahren seiner Quellen. Geplant wird mit der Hälfte.
 
   rueckblick:                     # Programm und Listen im Projektordner verbesserung/nachlegen-bot-2026-12-25/ (ablauf.py, auskunft.py, echter_code.py)
     gerechnete_fassungen: "9 fürs Nachlegen in den Lernjahren, davon eine im versiegelten Test, dazu diese engere Fassung"
@@ -53,7 +59,12 @@ nachlegen_bot:
     kosten: "4,4 % des Risikos je Trade, siebenfach verdient (Regel 15)"
     spaeter: {plus_5_minuten: 1.79, plus_10_minuten: 1.78}      # Gewinnfaktor nach ablauf.py, wenn jeder Kauf und Schluss später kommt
     rueckgang_r: -18.6            # 93 € bei 5 € je Trade, in den Jahren 2015 bis 2018 waren es 23,7 R
-    eigener_anteil_r: 38.2
+    eigener_anteil:               # Summe minus Trades mal Durchschnitt derselben Quelle, gegengerechnet vom Bot-Rat. rest sind Dollar/Yen, DAX und Nasdaq
+      bis_2026_10: {summe_r: 33.1, gold: {trades: 299, r: 54.3}, rest: {trades: 192, r: -21.3}}
+      jahr_2022_2023: {summe_r: 56.6, gold: {trades: 250, r: 51.4}, rest: {trades: 105, r: 5.3}}
+      jahr_2015_2018: {summe_r: 66.8, gold: {trades: 420, r: 54.3}, rest: {trades: 267, r: 12.5}}
+      nach_100_trades: "rund 7 R zu erwarten bei 15 R Streuung, die Demo kann ihn also nicht beweisen"
+    schlechte_goldwochen: "in den zehn schlechtesten Goldwochen ab 2024 verloren die Gold-Quellen 91 R und der Bot 19 R"
     nach_100_trades_ab_1_3: "80 von 100 wie gemessen, 72 mit halbem eigenen Anteil, 61, wenn er nur so gut ist wie die Quellen, 20 ganz ohne Vorteil"
     nachrichten: >-
       Trades in den 24 Stunden vor einem großen US-Termin brachten nichts (59 Trades, +1 R), das ist Auskunft und keine Regel. Laute Tage: kein Zusammenhang.
@@ -115,5 +126,6 @@ nachlegen_bot:
     echtes_geld: "wie jeder Übungs-Bot (Regel 14): allein, 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 und alle Hürden vor echtem Geld. Nie in Gruppe oder Kombi"
     eigener_anteil: >-
       An jedem Prüftag rechnet das Verbesserungs-Komitee dazu, was mit demselben zusätzlichen Risiko auf alle Trades der sieben Quellen herausgekommen
-      wäre. Ist der Bot nicht besser, steht auf seiner Karte, dass mehr Einsatz bei den Quellen dasselbe bringt.
+      wäre, gerechnet je Quelle und getrennt nach Gold und den drei anderen Märkten. Ist der Bot nicht besser, steht auf seiner Karte, dass mehr Einsatz
+      bei den Quellen dasselbe bringt.
     erwartung: "14 Trades im Monat und die Hälfte des Rückblicks, also rund 10 € im Monat bei 5 € je Trade"

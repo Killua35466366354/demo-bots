@@ -1,0 +1,139 @@
+# Mit der Nachricht (mit-nachricht) auf dem Demokonto "Account 3" (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 25.12.2026 im Projekt-Chat.
+# 19:14 UTC: "versuche das Glück mitzunehmen und versuche vielleicht auch das Glück auf irgendeine Art und Weise zu verstehen, versuche so ein bisschen
+# reverse zu engineeren."
+# 18:03 UTC zu neuen Übungs-Bots: vorher viel mit alten Kursen prüfen, "bis es einigermaßen profitabel ist", auf Demo dann "direkt im vollen Ausmaß".
+#
+# Was das heißt: Ein Kopierer (suche/buendel_bot.py mit --regel suche/VORAB_mit_nachricht_bot.yaml) kauft Trades von 15 Demo-Bots ein zweites Mal, aber nur
+# in den 24 Stunden nach Fed, Inflation oder Arbeitsmarkt und nur in die Richtung, in die der Markt in der ersten Stunde nach der Zahl lief.
+#
+# Ehrlich dazu:
+# - KEIN Beweis und kein bestandener Test. Der versiegelte Test davor (mehr Einsatz mit, weniger gegen diese Richtung, ganze Woche) fiel am Zufallsvergleich
+#   durch (p 0,19). Danach wurden rund 40 Fassungen angesehen, um zu verstehen, woher das Plus kommt. Alle Jahre sind also schon gesehen.
+# - Vor der letzten Rechnung stand eine Hürde fest, strenger als Regel 14: der eigene Anteil in allen drei Zeiträumen über null. Sie ist NICHT geschafft.
+#   2015 bis 2018 lag er bei -2,1 R. 2022/23 waren es +48,7 R, 2024 bis 2026 +36,9 R. Hürde und Ergebnis bleiben so stehen. Gebaut wird der Bot trotzdem,
+#   weil nach Kirons Regeln das Urteil ab 2022 zählt, 2015 bis 2018 nur Vergleich ist und es Spielgeld ist. Ob er startet, entscheidet Kiron mit dem Merge.
+# - Wenige Termine tragen alles: Seit 2022 kamen 571 von 773 € der Trades mit der Richtung aus zehn Terminen (bei 5 € je Trade, vor dem Weg der Kopie).
+# - 2015 bis 2018 gab es keinen Vorteil. Dieselben Stunden ohne Nachricht brachten dort gleich viel (0,60 € je Trade). Der Grund ist wohl, dass Zinsen und
+#   Inflation den Markt erst seit 2022 so stark bewegen. Werden die Zahlen wieder unwichtig, verschwindet der Vorteil.
+# - Direkt nach der Zahl mit dem Kurs zu gehen bringt nichts, das ist zweimal durchgefallen. Der Bot braucht den Einstieg einer Quelle.
+# - Rund die Hälfte des Gewinns kommt daher, dass die Quellen gut liefen, das hätte mehr Einsatz auf alle ihre Trades auch gebracht.
+# - Kaufen Quelle und Kopie zusammen, verlieren sie auch zusammen.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel VORAB_mit_nachricht_bot). Ohne
+# passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
+
+mit_nachricht_bot:
+  bot_id: mit-nachricht
+  name: "Mit der Nachricht"
+  konto_name: "Account 3"         # geteilt mit v1-regelmaessig, verbund, gold-karte, wochenplan und krypto-bollinger. Nummer nach dem Namen aus journal/konten.json
+  waehrung: EUR
+  wahl: "Kirons Worte vom 25.12.2026 19:14 UTC: das Glück nach großen Nachrichten verstehen und mitnehmen"
+  text: >-
+    Kauft Trades von 15 Demo-Bots mit 5 € Risiko ein zweites Mal, aber nur in den 24 Stunden nach Fed-Entscheid, Inflation oder Arbeitsmarkt und nur in die
+    Richtung, in die der Markt in der ersten Stunde nach der Zahl lief. Höchstens vier Trades zugleich. Stop, Ziel und Ausstieg wie die Quelle.
+  backtest_text: >-
+    Kein bestandener Test. Nachgehandelt mit diesem Programm und alten Kursen 01/2024 bis 10/2026 207 Trades, Gewinnfaktor 2,1, 2022/23 137 Trades, 2,4,
+    2015 bis 2018 229 Trades, 1,1. Rund 40 Fassungen angesehen, zehn Termine tragen den größten Teil. Erwartet wird die Hälfte
+
+  # Nicht dabei: Kopierer, der Zwilling gold-ausbruch4h-vier, pine-k5 (Kirons Hand-Bot), die Übungs-Bots auf Gold und Krypto, FTSE und Dow (zu teuer, Regel 15)
+  # und scalp-us100, der in der Rechnung nicht dabei war.
+  mitglieder:
+    gold-grossbox:        {datei: gold-grossbox/state.json,     feld: offen,           konto: gold.grossbox_bot,        maerkte: [GOLD], stuecke: true}
+    gold-cb:              {datei: gold-state.json,              feld: open_trade,      konto: haupt,                    maerkte: [GOLD]}
+    gold-zonen:           {datei: gold-zonen/state.json,        feld: trade,           konto: gold.zonen_bot,           maerkte: [GOLD]}
+    gold-ausbruch4h:      {datei: gold-ausbruch4h/state.json,   feld: trade,           konto: gold.ausbruch4h_bot,      maerkte: [GOLD]}
+    tokio-usdjpy:         {datei: tokio-usdjpy/state.json,      feld: maerkte.*.trade, konto: suche.tokio_bot,          maerkte: [USDJPY]}
+    band-ausbruch2h:      {datei: band-ausbruch2h/state.json,   feld: maerkte.*.trade, konto: suche.band2h_bot,         maerkte: [US100, US500, USDJPY]}
+    us100-vorboerse:      {datei: us100-vorboerse/state.json,   feld: maerkte.*.trade, konto: suche.us100_vorboerse_bot, maerkte: [US100]}
+    modell-indizes:       {datei: modell-indizes/state.json,    feld: maerkte.*.trade, konto: suche.modell_indizes_bot, maerkte: [US500, US100, DE40, J225]}
+    vix-sprung:           {datei: vix-sprung/state.json,        feld: maerkte.*.trade, konto: suche.vix_sprung_bot,     maerkte: [US500, US100, DE40, J225]}
+    welt-ausbruch4h:      {datei: welt-ausbruch4h/state.json,   feld: maerkte.*.trade, konto: suche.welt4h_bot,         maerkte: [DE40, J225]}
+    williams-us:          {datei: williams-us/state.json,       feld: maerkte.*.trade, konto: suche.williams_bot,       maerkte: [US500, US100]}
+    us500-ruecksetzer:    {datei: us500-bot/state.json,         feld: open,            konto: konto_id,                 maerkte: [US500]}
+    r5-ruecksetzer-us100: {datei: us100-ruecksetzer/state.json, feld: open,            konto: konto_id,                 maerkte: [US100]}
+    r7-nasdaq-noise-long: {datei: r7-nasdaq-bot/state.json,     feld: open,            konto: konto_id,                 maerkte: [US100]}
+    scalp-de40:           {datei: scalp-de40/state.json,        feld: offen,           konto: suche.scalper_bot,        maerkte: [DE40]}
+
+  sperr_maerkte: [BTCUSD, ETHUSD]     # Märkte des Bollinger-Bots auf diesem Konto, hier nie eine Kopie
+  buendel_auf_konto: [mit-nachricht]  # was die anderen Kopierer dort kopieren, kopiert er trotzdem
+
+  nachricht:
+    ab_utc: "2027-01-11T00:00:00"     # die Wochen davor haben schon neue Übungs-Bots (Regel 14, höchstens einer pro Woche)
+    termine: "Fed-Entscheid, Inflation (CPI) und Arbeitsmarkt (NFP) aus gold/v2/termine.yaml, dort mit Quelle. Verschiebt das Amt einen Termin, wird er dort berichtigt"
+    fenster: {ab_minuten: 65, bis_stunden: 24}      # so lange nach dem letzten Termin muss die Quelle geöffnet haben
+    richtung:
+      minuten: 60                     # Schluss der letzten 5-Minuten-Kerze in der ersten Stunde nach dem Termin ...
+      kerze_davor_hoechstens_minuten: 30      # ... gegen die Eröffnung der letzten Kerze davor. Ist sie älter, war der Markt zu, und es gibt keine Richtung
+      text: "Gemessen im Markt des Trades, ohne Mindestgröße. Kaufen, wenn er stieg, verkaufen, wenn er fiel."
+    hoechstens: 4                     # so viele Trades hat der Bot höchstens zugleich offen, die zwei Stücke der Groß-Box zählen als einer
+    pause_ab_eur: -100                # ab -100 € seit dem Start nichts Neues mehr, zurück nur mit Kirons Wort. Mehr als der größte Rückgang im Rückblick
+
+  geld:
+    kapital_eur: 500              # gedachtes Konto, nur für Anzeige und Margin-Grenze
+    risiko_eur: 5                 # fest je Trade
+    max_risiko_faktor: 2.0        # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln, sonst keine Kopie
+
+  nachtgebuehr:                   # der Bot zieht sie beim Buchen von R und Euro ab, Sätze wie suche/VORAB_aufstieg_nachtgebuehr.yaml
+    saetze_pct_jahr:
+      metall: {long: 6.5, short: 2.0}
+      index: {long: 6.5, short: 2.0}
+      fx: {long: 2.0, short: 2.0}
+      krypto: {long: 20.0, short: 20.0}
+    metall: [GOLD, SILVER]
+    krypto: [BTCUSD, ETHUSD]
+    ohne_epic: metall
+
+  kopieren:
+    frist_minuten: 30             # nur Trades, die die Quelle vor höchstens 30 Minuten eröffnet hat
+    richtung: "Kauf oder Verkauf wie die Quelle. Keine eigene Richtungsregel."
+    stop: "Stop-Kurs der Quelle beim Broker. Ohne Stop der Quelle keine Kopie."
+    ziel: "Ziel-Kurs der Quelle, wenn sie eins hat"
+    folgen: "Ändert die Quelle Stop oder Ziel, gleicht der Bot die Kopie im nächsten Lauf an."
+    schliessen: "Ist der Trade der Quelle zu, schließt der Bot die Kopie im nächsten Lauf zum Markt."
+    einmal: "Jeder Trade einer Quelle bekommt von diesem Bot höchstens eine Kopie. Eine gescheiterte Order wird nie wiederholt."
+    stuecke: "Hält die Quelle einen Trade in zwei Stücken (Groß-Box), bekommt jedes Stück eine Kopie mit seinem Anteil am Einsatz."
+
+  waechter:
+    margin_anteil: 1.0            # Margin aller offenen Kopien plus der neuen höchstens 100 % des gedachten Kontostands
+    frei_danach_eur: 250          # nach jeder Kopie bleiben beim Broker mindestens 250 € frei, wie bei v1-regelmaessig
+    bremse_rueckgang: null        # statt einer Bremse in Prozent gilt die Pause
+    hedging: "Das Konto braucht den Hedging-Modus, damit jede Kopie eine eigene Position ist. Ist er aus, höchstens eine Kopie je Markt."
+    mitglied_raus:
+      trades: 40
+      gewinnfaktor_unter: 0       # kein Mitglied fliegt nach seinem Gewinnfaktor heraus
+      text: "Öffnet eine Quelle nach ihrem eigenen Urteil nichts mehr, gibt es dort auch nichts zu kopieren."
+    nie: "Nie auf dem Hauptkonto, nie auf einem Konto eines Mitglieds. Nie eine fremde Position anfassen. Nie auf BTCUSD oder ETHUSD."
+
+  urteil:
+    echtes_geld: "wie jeder Übungs-Bot (Regel 14): allein, 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 und alle Hürden vor echtem Geld. Nie in Gruppe oder Kombi"
+    papier: >-
+      Seit dem 26.12.2026 zählt das Verbesserungs-Komitee dieselbe Regel auf den Demo-Trades der Quellen (Projektordner verbesserung/nachricht-aufnahme-24/, vorher
+      festgelegt). Nach 50 Trades mit der Richtung wird einmal geschaut. Bestehen sie die Hürde dort nicht, schlägt das Komitee Kiron vor, diesen Bot in den Standby zu setzen.
+    eigener_anteil: >-
+      An jedem Prüftag rechnet das Komitee dazu, was derselbe zusätzliche Einsatz auf alle Trades der 15 Quellen gebracht hätte. Ist der Bot nicht besser, steht das
+      auf seiner Karte.
+    erwartung: >-
+      Im Rückblick ab 2022 rund sechs Trades im Monat und rund 11 € im Monat bei 5 € je Trade. Erwartet wird die Hälfte. 100 Trades dauern rund 16 Monate,
+      also bis etwa Mai 2028. Damit keine Kopie wegen zu wenig freiem Geld wegfällt, braucht das Demokonto rund 2.000 € Spielgeld (mit rund 900 € fällt jede
+      achte weg, gerechnet vom Bot-Rat).
+
+  dateien: "Schreibt nur journal/mit-nachricht/ und journal/mit-nachricht.json."
+
+rueckblick:                         # Auskunft, Projektordner verbesserung/nachricht-verstehen-2026-12-25/ (ERGEBNIS.md, ablauf_bot.py, echter_code.py)
+  stand: "25.12.2026, Kopie im nächsten 15-Minuten-Lauf, alle Kosten und die Gebühr über Nacht, 5 € je Trade. Trades der Quellen aus den Rückblicken des Bot-Rats"
+  fassungen_angesehen: 40           # ungefähr, über alle Schritte des Tages. Diese Fassung stand fest, bevor sie gerechnet wurde (VORHER_bot.md, Prüfsumme 8b4ba582)
+  programm:                         # dieses Programm gegen einen erfundenen Broker, jeder Lauf einzeln
+    2024_bis_10_2026: {trades: 207, r: 80.9, gewinnfaktor: 2.14, haelften: [2.09, 2.18], gewinnfaktor_2026: 2.13, eigener_anteil_r: 45.6, groesster_rueckgang_r: -8.1}
+    2022_bis_2023: {trades: 137, r: 61.4, gewinnfaktor: 2.42, haelften: [4.18, 1.06], eigener_anteil_r: 53.1, groesster_rueckgang_r: -10.1}
+    2015_bis_2018: {trades: 229, r: 8.5, gewinnfaktor: 1.09, haelften: [1.00, 1.15], eigener_anteil_r: -0.9, groesster_rueckgang_r: -15.9}
+  zweite_rechnung:                  # getrennt geschrieben (ablauf_bot.py), sie entschied über die Hürde. Für Erwartung und Urteil zählt je die kleinere Zahl
+    2024_bis_10_2026: {trades: 218, r: 73.4, gewinnfaktor: 2.01, haelften: [2.02, 1.99], gewinnfaktor_2026: 1.93, mit_anderthalbfachen_kosten: 1.96, eigener_anteil_r: 36.9}
+    2022_bis_2023: {trades: 141, r: 57.1, gewinnfaktor: 2.22, eigener_anteil_r: 48.7}
+    2015_bis_2018: {trades: 229, r: 7.2, gewinnfaktor: 1.07, eigener_anteil_r: -2.1}
+  je_jahr_r: {2015: 2.5, 2016: -1.1, 2017: 1.0, 2018: 6.1, 2022: 60.0, 2023: 1.4, 2024: 19.8, 2025: 32.6, 2026: 28.5}
+  ohne_die_fuenf_besten_termine_r: {2024_bis_10_2026: 20.4, 2022_bis_2023: 14.4, 2015_bis_2018: -26.1}
+  spaeter_gekauft: "5 oder 10 Minuten später 2024 bis 10/2026 +72 und +67 R statt +73 R"
+  erfundene_termine: "Von 100 erfundenen Kalendern war ab 2022 in keinem der zwei Zeiträume einer so gut wie der echte, 2015 bis 2018 waren es 38. Gerechnet auf den Trades der Quellen"
+  eigener_anteil_heisst: "R der Kopie minus das mittlere R aller Trades derselben Quelle im selben Zeitraum. So viel bringt die Auswahl, der Rest kommt von den Quellen"

@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 514 Einträgen in `suche/VERWORFEN.md` lassen sich 230 mit Trades und Gewinnfaktor einordnen. 137 davon sind klar
-schlecht, 84 hatten zu wenig Daten für ein sicheres Nein.
+Von 537 Einträgen in `suche/VERWORFEN.md` lassen sich 235 mit Trades und Gewinnfaktor einordnen. 139 davon sind klar
+schlecht, 85 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 84 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (200) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (218) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -64,6 +64,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Schwung nach der Fed | 89 | 1,25 |
 | Firma verkauft in den Kurssprung neue Aktien | 41 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
+| Dreifacher Einsatz, wenn der Markt plötzlich aufwacht | 413 | 1,22 |
 | Gold-Ausbruch aus der Spanne von 3 bis 6 Uhr Broker-Zeit | 554 | 1,21 |
 | Zinssprung nur, wenn der Kurs schon mitging | 101 | 1,21 |
 | Schwung nach der Fed, mit richtiger Uhr nachgerechnet | 105 | 1,20 |
@@ -107,12 +108,14 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 
 | Eintrag | Trades | Gewinnfaktor |
 |---|---|---|
+| Dreifacher Einsatz, wenn mehrere Strategien sich einig sind | 868 | 1,40 |
 | Vorhersage-Modell mit lernender Markt-Auswahl | 924 | 1,33 |
 | 4-Std.-Ausbruch Bitcoin, Ether mit vier Startzeiten | 1.262 | 1,29 |
 | Geduld auf fünf Indizes | 997 | 1,28 |
 | Trades schließen, die nach der halben Haltezeit nie im Plus waren | 3.588 | 1,27 |
 | Große Box (Test) | 945 | 1,25 |
 | Beim Rückfall auf +5, +10 oder +15 € nach den letzten 30 Kerzen entscheiden | 5.947 | 1,24 |
+| Dreifacher Einsatz am Tag, nachdem der VIX um 5 % gefallen ist | 947 | 1,23 |
 | Gold-Hand-Bot, nur ausgewählte 5-Minuten-Einstiege | 1.674 | 1,22 |
 | VIX-Sprung, 3 Stufen, Ziel 0,2 ATR | 833 | 1,18 |
 | Ausbruch aus der Spanne von 2 bis 6 Uhr Broker-Zeit | 955 | 1,17 |
@@ -125,6 +128,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Erste Kerze und EMA 12 (TikTok) | 2.807 | 1,18 |
 | Zwei-Stunden-Stoß bei Bitcoin und Ether, nur in Richtung des 20-Tage-Trends | 1.741 | 1,18 |
 | Sprung-Leser mit 23 Merkmalen | 2.468 | 1,16 |
+| Dreifacher Einsatz bei drei von fünf guten Zeichen | 782 | 1,11 |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei mit vier Startzeiten | 1.589 | 1,08 |
 | Gewinne in Stufen sichern, 5, 10 und 15 € | 5.947 | 1,08 |
 | Bollinger + RSI Krypto umgedreht, Stop 1,5 ATR, Ziel 2 R | 1.150 | 1,07 |
@@ -143,6 +147,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Turnaround Tuesday beide Seiten, Ziel 0,5 ATR | 247 | 0,98 |
 | Geduld, zwei Kerzen später | 428 | 0,98 |
 | Vorhersage-Modell, 3 Stufen, Ziel 0,2 ATR | 3.462 | 0,98 |
+| Dreifacher Einsatz, wenn man früh dabei ist und der Stop eng ist | 311 | 0,98 |
 | NR7-Ausbruch | 1.018 | 0,97 |
 | Montagsbereich mit Stufen-Stop 1 R | 286 | 0,97 |
 | Mehrere Zeitebenen umgedreht (Stop und Ziel getauscht) | 2.784 | 0,97 |

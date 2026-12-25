@@ -34,15 +34,15 @@ standby:
 # V1 mit wachsendem Einsatz kopierte auf Account 3 dieselben Trades (seit 30.11.2026 waren es 27 der 28 Kopien) und ruht
 # seit dem 25.12.2026 selbst, siehe unten.
 # Kirons Wort vom 25.12.2026 07:28 UTC zu buendel9: "Bündel ohne Gold. Ja, so wie es aussieht, wird er auch schon pausiert und
-# soll dann pausiert werden." Er bleibt also auch nach der Probe im Standby, nur das Gold-Bündel kommt danach per PR zurück.
+# soll dann pausiert werden." Er bleibt also auch nach der Probe im Standby. Das Gold-Bündel auch, siehe den Block vom 25.12.2026 09:10 UTC.
   buendel9:
     seit: "2026-12-24"
     grund: "Kirons Wort vom 25.12.2026 07:28 UTC: soll pausiert bleiben, auch nach der Probe des Bot-Kontos"
     zahlen: "18 Kopien, Gewinnfaktor 0,69, -2,85 R, -19,76 Euro (Stand 23.12.2026)"
   gold-buendel:
     seit: "2026-12-24"
-    grund: "Kirons Wort vom 23.12.2026 22:38 UTC: ruht, solange das Bot-Konto auf diesem Demokonto geprobt wird"
-    zahlen: "14 Kopien, Gewinnfaktor 0,79, -1,79 R, -11,80 Euro (nicht der Grund der Pause)"
+    grund: "Kirons Wort vom 25.12.2026 09:10 UTC: bleibt aus, das Programm für das eine Bot-Konto kopiert dieselben Gold-Bots"
+    zahlen: "15 Kopien, Gewinnfaktor 0,80, -1,69 R, -12,43 Euro (Stand 25.12.2026, nicht der Grund)"
 # Kirons Wort vom 25.12.2026 07:28 UTC (Projekt-Chat): "das V1. Soll sich auf spezifische Bots beziehen, die besonders viel
 # Profit machen und halt regelmäßig Profit machen. Das ist ganz wichtig. Ansonsten soll er andere Bots eventuell nicht komplett
 # kopieren". Der neue Kopierer v1-regelmaessig (suche/VORAB_v1_regelmaessig_bot.yaml) übernimmt mit drei Bots auf demselben
@@ -51,3 +51,22 @@ standby:
     seit: "2026-12-25"
     grund: "Kirons Wort vom 25.12.2026 07:28 UTC: V1 soll nur noch Bots kopieren, die regelmäßig verdienen (v1-regelmaessig)"
     zahlen: "26 Kopien, -2,00 R, -43,63 Euro (Stand 25.12.2026)"
+# Kirons Wort vom 25.12.2026 09:10 UTC (Projekt-Chat): "wenn es schlechter ist als von den Sachen davor, dann verwerfe es. Ansonsten
+# ist es so okay. [...] Bewerte jetzt einfach anhand dieser Sachen, ob es jetzt noch weiter benutzt werden soll, beziehungsweise
+# verworfen werden soll. [...] Und ansonsten entscheidest dann selber mit den anderen Strategien". Der Maßstab stand vor der Rechnung
+# (Projektordner bot-rat/2026-12-25-auslese/VORHER.md). Ein Bot geht, wenn sein Rückblick 11/2024 bis 10/2026 nach Spread, Gebühr und
+# Verzug höchstens einen halben Standardfehler über null liegt, wenn er nach 15 Demo-Trades klar schlechter ist als dieser Rückblick
+# oder wenn etwas anderes ihn ersetzt. Von 24 geprüften Bots traf das auf diese drei zu, dazu auf krypto-ausbruch4h und gold-staffel,
+# die schon nichts Neues mehr öffnen. Sie kommen nicht von selbst zurück und auch nicht nach der Probe.
+  krypto-bollinger:
+    seit: "2026-12-25"
+    grund: "Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil"
+    zahlen: "35 Demo-Trades, Gewinnfaktor 0,82, -4,41 R, -21,41 Euro. Rückblick -0,027 R je Trade bei einem Fehler von 0,05 R"
+  r6-london-gbpusd:
+    seit: "2026-12-25"
+    grund: "Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, im Rückblick kein Vorteil nach Kosten"
+    zahlen: "kein Demo-Trade. Rückblick +0,030 R je Trade bei einem Fehler von 0,12 R, zwei Trades im Monat"
+  scalp-j225:
+    seit: "2026-12-25"
+    grund: "Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, im Rückblick kein Vorteil nach Kosten"
+    zahlen: "10 Demo-Trades, Gewinnfaktor 0,40, -0,49 Prozent, -0,15 Euro. Rückblick +0,006 Prozent je Trade bei einem Fehler von 0,02"

@@ -13,7 +13,9 @@ Der Bot erfindet kein Signal. Er schaut nach jedem Lauf der Groß-Box in journal
 
 Order, Schluss, Buchen und Abgleich sind die geprüften Teile aus suche/uebung_bots.py und suche/krypto4h_bot.py. Regeln
 suche/VORAB_gold_praezise.yaml, ohne passende Prüfsumme öffnet er nichts. Er schreibt nur journal/gold-praezise/ und
-journal/gold-praezise.json. Auf Account 1 handeln sonst die Scalper (DAX, Nasdaq, Nikkei) und Short nach Spätmeldung, kein Gold.
+journal/gold-praezise.json. Auf Account 1 handeln sonst die Scalper (DAX, Nasdaq, Nikkei), Short nach Spätmeldung und
+Nachlegen beim Comeback, das auch Gold kopiert. Fehlt einer eigenen Order die Bestätigung, nimmt der Bot darum nie eine Position, die im Buch
+eines anderen Bots steht.
 
     python -m suche.gold_praezise_bot [--dry-run]
 """
@@ -32,6 +34,7 @@ import pandas as pd
 
 from gold import grossbox_bot
 from gold.v2 import termine as us_termine
+from suche import abgleich
 from suche import gold_staffel_bot as alt
 from suche import krypto4h_bot as kb
 from suche import uebung_bots as ub
@@ -186,8 +189,16 @@ class Lauf(ub.Lauf):
         return tagestrend(st, self.now, spanne)
 
 
-def run(client, state: dict, now: datetime, send_orders: bool = True, quelle: dict[str, dict] | None = None) -> Lauf:
-    """Ein Lauf auf Account 1. Danach ist wieder das Konto von vorher aktiv."""
+def buecher(journal: Path) -> dict[str, str]:
+    """Nummer der Position -> Bot, für alle offenen Trades aller Bots. Ist ein Buch nicht lesbar, ist die Liste leer."""
+    with contextlib.suppress(Exception):
+        return {d: x["bot"] for d, x in abgleich.buch(journal).items()}
+    return {}
+
+
+def run(client, state: dict, now: datetime, send_orders: bool = True, quelle: dict[str, dict] | None = None,
+        deals: dict[str, str] | None = None) -> Lauf:
+    """Ein Lauf auf Account 1. Danach ist wieder das Konto von vorher aktiv. deals sind die offenen Trades aller Bots (buecher)."""
     if not KONTO or KONTO.endswith(grossbox_bot.HAUPT_ENDUNG):
         raise RuntimeError(f"{KONTO_NAME} ist falsch eingetragen, nichts gehandelt")
     da = next((a for a in client.accounts() if str(a.get("accountId")) == KONTO), None)
@@ -197,6 +208,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, quelle: di
     client.switch_account(KONTO)
     try:
         konto = ub.Konto(client, now, send_orders, kb._num((da.get("balance") or {}).get("available")), ub.Tageswerte())
+        konto.deals = dict(deals or {})
         lauf = Lauf(konto, state, ub.regeln(BOT), quelle)
         try:
             lauf.laufen()
@@ -228,7 +240,7 @@ def main(argv: list[str]) -> int:
     client = CapitalClient(*creds, environment="demo")
     client.login()
     try:
-        lauf = run(client, st, now, send_orders=not args.dry_run, quelle=quelle)
+        lauf = run(client, st, now, send_orders=not args.dry_run, quelle=quelle, deals=buecher(journal))
     finally:
         with contextlib.suppress(Exception):
             client.logout()

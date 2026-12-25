@@ -644,7 +644,7 @@ def test_ablauf_im_workflow():
     wf = (ROOT / ".github" / "workflows" / "demo-bots.yml").read_text(encoding="utf-8")
     assert "python -m pytest -q tests/test_krypto4h_bot.py" in wf and "python -m suche.krypto4h_bot" in wf
     assert "touch .tests-ok/krypto4h" in wf and "python -m suche.krypto4h_bot --dry-run" in wf
-    assert '[ "$n" -ge 24 ]' in wf and "von 24 Testgruppen" in wf and wf.count("touch .tests-ok/") == 24
+    assert '[ "$n" -ge 25 ]' in wf and "von 25 Testgruppen" in wf and wf.count("touch .tests-ok/") == 25
 
 
 # --------------------------------------------------------------------------------------------------------------------

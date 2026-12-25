@@ -108,7 +108,8 @@ def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import gold_praezise_bot, gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
-    from suche import band2h_bot, buendel_bot, krypto4h_bot, oel_schock_bot, spaetmelder_bot, tokio_bot, uebung_bots, us100_vorboerse_bot, welt4h_bot, williams_bot
+    from suche import band2h_bot, buendel_bot, krypto4h_bot, nachlegen_bot, oel_schock_bot, spaetmelder_bot, tokio_bot, uebung_bots
+    from suche import us100_vorboerse_bot, welt4h_bot, williams_bot
     alle = {b["bot"]: b for b in mn.bots()}
     erwartet = ({b.bot_id for b in scalper_bot.BOTS} | {b.bot_id for b in pine5m_bot.BOTS}
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
@@ -116,7 +117,7 @@ def test_liste_kommt_aus_dem_code_der_bots():
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
                    buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.V1_REGEL_ID, buendel_bot.VERBUND_ID, buendel_bot.KARTE_ID, buendel_bot.WOCHE_ID,
                    spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID, gold_praezise_bot.BOT_ID, oel_schock_bot.BOT_ID, us100_vorboerse_bot.BOT_ID,
-                   band2h_bot.BOT_ID}
+                   band2h_bot.BOT_ID, nachlegen_bot.BOT_ID}
                 | {b.bot_id for b in uebung_bots.BOTS})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
     assert alle["gold-staffel"]["konto"] == gold_staffel_bot.KONTO == scalper_bot.KONTO
@@ -151,6 +152,8 @@ def test_liste_kommt_aus_dem_code_der_bots():
     assert {alle[b.bot_id]["konto"] for b in uebung_bots.BOTS} == {uebung_bots.KONTO} and uebung_bots.KONTO not in gold
     assert {b for b, e in alle.items() if e["konto"] == uebung_bots.KONTO and e["neu"]} == {b.bot_id for b in uebung_bots.BOTS} | {"oel-schock"}
     assert oel_schock_bot.EPIC not in {m for b in uebung_bots.BOTS for m in b.maerkte}            # Öl handelt dort sonst niemand
+    # Nachlegen beim Comeback teilt Account 1 mit den Scalpern, der Gold-Staffel und Short nach Spätmeldung
+    assert alle["nachlegen"]["konto"] == nachlegen_bot.KONTO == scalper_bot.KONTO == spaetmelder_bot.KONTO and alle["nachlegen"]["neu"]
     k = alle["krypto-bollinger"]
     assert k["konto"] == krypto_bollinger_bot.KONTO and k["konto_name"] == "Account 3"
     assert krypto_bollinger_bot.KONTO not in gold + [gold_staffel_bot.KONTO, welt4h_bot.KONTO]

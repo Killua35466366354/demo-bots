@@ -70,7 +70,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
     Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
-    `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert"). Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
+    `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert")
+    und `nachlegen` auf Kirons Worte vom 25.12.2026 18:03 UTC ("Da kannst du auch früher damit starten", auf Demo dann "direkt im vollen Ausmaß").
+    Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
     weiter, auch die schlechten. Beginnt die Zählung neu, schreibt der Bot den Zeitpunkt als `fassung_ab` in seine Karte
@@ -101,7 +103,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Nachlegen beim Comeback, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, die alte Gold-Staffel (öffnet seit dem 25.12.2026 nichts Neues), Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -131,7 +133,7 @@ Welcher Bot auf welchem Konto handelt, steht an zwei Stellen. Beide sind die Que
 - `python -m suche.mitnutzer`: Bots mit festem Konto im Code (Scalper, beide Gold-Staffeln, Groß-Box, Gold-Zonen, Gold
   4-Std.-Ausbruch und sein Zwilling, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
   Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold,
-  Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte, Wochenplan, Pine-Bots, Gold-Hand).
+  Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte, Wochenplan, Nachlegen beim Comeback, Pine-Bots, Gold-Hand).
 
 Mehrere Bots teilen sich ein Konto. Ein Bot darf darum nie fremde Positionen als eigene zählen oder schließen. Die
 Prüfung vergibt kein Konto, auf dem ein Mitnutzer handelt. Ein neuer Bot mit festem Konto wird in `suche/mitnutzer.py`
@@ -158,7 +160,7 @@ auswerten.
   Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
   fragt, etwas Neues.
 - Den Standby kennen nur `suche/r6_bots.py` (dort handelt kein Bot mehr, London GBP/USD ruht seit dem 25.12.2026), `suche/krypto4h_bot.py`,
-  `suche/krypto_bollinger_bot.py`, `suche/scalper_bot.py` und die sieben Kopierer in `suche/buendel_bot.py`. Ein anderer Bot braucht erst Code
+  `suche/krypto_bollinger_bot.py`, `suche/scalper_bot.py`, `suche/nachlegen_bot.py` und die sieben Kopierer in `suche/buendel_bot.py`. Ein anderer Bot braucht erst Code
   dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
 - Was am 25.12.2026 verworfen wurde und wofür jeder bleibende Bot da ist, steht in [docs/bots/README.md](docs/bots/README.md).
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
@@ -198,6 +200,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Verbund-Bot, 19 Bots verbunden mit eigenem Einsatz je Trade (`verbund`) | [docs/bots/verbund.md](docs/bots/verbund.md) |
 | Gold-Karte, kopiert die vier Gold-Bots und halbiert den Einsatz in klar schlechten Lagen (`gold-karte`) | [docs/bots/gold-karte.md](docs/bots/gold-karte.md) |
 | Wochenplan, kopiert 15 Bots, der News-Checker sagt je Woche, welche Märkte stärker und welche schwächer laufen (`wochenplan`) | [docs/bots/wochenplan.md](docs/bots/wochenplan.md) |
+| Nachlegen beim Comeback, setzt ein zweites Mal auf Trades von sieben Bots, die aus dem Minus zurückkommen (`nachlegen`) | [docs/bots/nachlegen.md](docs/bots/nachlegen.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 

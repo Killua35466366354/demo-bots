@@ -114,7 +114,7 @@ def test_liste_kommt_aus_dem_code_der_bots():
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
                    ausbruch4h_bot.BOT_ID, ausbruch4h_vier.BOT_ID, welt4h_bot.BOT_ID, krypto_bollinger_bot.BOT_ID, modell_indizes_bot.BOT_ID,
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
-                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.V1_REGEL_ID, buendel_bot.VERBUND_ID, buendel_bot.KARTE_ID,
+                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.V1_REGEL_ID, buendel_bot.VERBUND_ID, buendel_bot.KARTE_ID, buendel_bot.WOCHE_ID,
                    spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID, gold_praezise_bot.BOT_ID, oel_schock_bot.BOT_ID}
                 | {b.bot_id for b in uebung_bots.BOTS})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
@@ -198,7 +198,7 @@ def test_liste_kommt_aus_dem_code_der_bots():
     assert v1["konto"] not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
                                str(konten.load()["haupt"]), *us]
     assert {b["bot"] for b in mn.bots() if b["konto"] == v1["konto"]} == {"krypto-bollinger", "v1-wachsend", "v1-regelmaessig", "verbund",
-                                                                              "gold-karte"}
+                                                                              "gold-karte", "wochenplan"}
     assert v1["konto"] not in [vix_sprung_bot.KONTO, modell_indizes_bot.KONTO]
     assert alle["gold-hand"]["neu"] is bool(hand_bot.NEUE_EINSTIEGE)
     assert {b["bot"] for b in mn.aktive()} == {k for k, b in alle.items() if b["neu"]}
@@ -232,7 +232,7 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             # Account 3 ist frei, seit Vortag GBP/JPY beendet ist (Kirons Wort vom 22.11.2026). Dort handeln der
             # Bollinger-Krypto-Bot, seit dem 26.11.2026 V1 mit wachsendem Einsatz, der Verbund-Bot und seit dem 25.12.2026 V1
             # mit regelmäßigen Bots, und die Prüfung vergibt das Konto darum nie.
-            assert mit[str(aid)] == ["gold-karte", krypto_bollinger_bot.BOT_ID, "v1-regelmaessig", "v1-wachsend", "verbund"]
+            assert mit[str(aid)] == ["gold-karte", krypto_bollinger_bot.BOT_ID, "v1-regelmaessig", "v1-wachsend", "verbund", "wochenplan"]
         elif str(aid) == welt4h_bot.konto_id(kont):
             # Account 7 ist frei, seit die Prüfung Noise USD/JPY am 30.11.2026 nach 15 Trades abgelöst hat. Dort handeln
             # der 4-Std.-Ausbruch DAX, FTSE, Nikkei, Williams %R und seit Dezember 2026 der Zwilling des Gold

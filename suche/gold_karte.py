@@ -245,28 +245,28 @@ def bilanz(zeilen: list[dict], buch: list[dict]) -> dict:
     return aus
 
 
-def je_trade(kopien: list[dict], offen: set[str] = frozenset()) -> list[dict]:
+def je_trade(kopien: list[dict], offen: set[str] = frozenset(), feld: str = "karte") -> list[dict]:
     """Die Groß-Box hält einen Trade in zwei Stücken, jedes hat seine eigene Kopie. Gezählt wird ein Trade, sobald alle Stücke zu sind,
     mit R nach dem Risiko gewichtet. Ein Trade mit halbem Einsatz zählt halb, denn R meint hier den vollen Einsatz. Sonst sähe man der Zählung
-    nicht an, was die Karte bringt. `offen`: Trades, von denen noch eine Kopie läuft."""
+    nicht an, was die Karte bringt. `offen`: Trades, von denen noch eine Kopie läuft. `feld`: wo Trade und Einsatz stehen, beim Wochenplan "plan"."""
     gruppen: dict[str, list[dict]] = {}
     for k in kopien:
-        gruppen.setdefault(str((k.get("karte") or {}).get("trade") or k.get("quelle_deal")), []).append(k)
+        gruppen.setdefault(str((k.get(feld) or {}).get("trade") or k.get("quelle_deal")), []).append(k)
     out = []
     for trade, g in gruppen.items():
         if trade in offen:
             continue
         letzte = max(g, key=lambda k: str(k["closed_utc"]))
         risiko = sum(float(k["risiko_eur"]) for k in g)
-        teil = float((letzte.get("karte") or {}).get("einsatz") or 1.0)
+        teil = float((letzte.get(feld) or {}).get("einsatz") or 1.0)
         w = {f: round(teil * sum(float(k.get(f) or 0) * float(k["risiko_eur"]) for k in g) / risiko, 4) for f in ("r", "gebuehr_r")}
         out.append({**letzte, **w, "opened_utc": min(str(k["opened_utc"]) for k in g), "eur": round(sum(float(k["eur"]) for k in g), 2),
                     "risiko_eur": round(risiko, 2), "stuecke": len(g)})
     return sorted(out, key=lambda k: str(k["closed_utc"]))
 
 
-def offene_trades(st: dict) -> set[str]:
-    return {str((k.get("karte") or {}).get("trade")) for k in (st.get("kopien") or {}).values()}
+def offene_trades(st: dict, feld: str = "karte") -> set[str]:
+    return {str((k.get(feld) or {}).get("trade")) for k in (st.get("kopien") or {}).values()}
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -539,3 +539,15 @@ Zöllen, Abkommen, Gerichten, Rohstoff-Ausfällen und Trump über Iran. Ergebnis
 Nachricht zu folgen kostete 336 € bei 10 € je Trade. In 74 von 100 Fällen lief der Kurs vor dem Einstieg richtig, danach nur noch in 47. Übrig blieb eine schwache Spur, Öl nach
 einem neuen Kriegsschock (36 Trades, 1,25, aber kaum besser als Öl an anderen Tagen), sie läuft als Übungs-Bot `oel-schock`. Nicht mit anderen Haltezeiten,
 Themen oder Märkten neu rechnen, entscheiden können nur neue Nachrichten.
+
+**Neue Strategie je Woche (25.12.2026, Kirons Wunsch "immer neue Strategien für neue News oder neuen Market"):** Der Baukasten, aus dem ein
+News-Checker wählen könnte, ohne Nachrichten gerechnet. Ausbruch über 24 Stunden oder Rücksetzer, mit oder ohne Tagestrend, Ausstieg am Freitag, mit
+festem Ziel oder laufen lassen, auf zehn Märkten seit 2015, vorher aufgeschrieben (Projektordner `wochen-system/rueckblick/`). 0 von 12 im Plus,
+2024 bis 10/2026 Gewinnfaktor 0,85 bis 0,95. War die Richtung der Woche richtig, brachte ein Trade im Mittel +0,47 R, sonst −0,65 R. Ein
+News-Checker müsste also in rund 58 von 100 Wochen richtig liegen, nur um bei null zu landen. Er wählt darum ab dem 04.01.2027 nur auf dem Papier
+(`suche/wochen_regeln.py`). Nicht mit anderen Einstiegen, Stops oder Märkten neu rechnen, entscheiden kann nur die Zählung nach vorn.
+
+**Verlierer nach der Zeit schließen (25.12.2026, einfacher Rückblick, 0 von 2).** Neun Bots, 5.774 Trades seit 2022. Wer nach der halben üblichen
+Haltezeit nie +0,25 R hatte und unter null steht, wird geschlossen: 2024 bis 10/2026 −73 R gegen den Bot (p 0,65). Eine 2022/23 gelernte
+Tabelle aus Stand, bestem Stand und Zeit: −14 R (p 0,46). An jeder Marke von −0,75 bis +3 R bringt der Rest eines Trades im Schnitt noch
+Gewinn, 2015 bis 2018 auch. Die besten 5 von 100 Trades machen den ganzen Gewinn. Frühere Ausstiege nicht wieder prüfen.

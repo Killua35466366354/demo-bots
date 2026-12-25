@@ -132,6 +132,10 @@ def bots() -> list[dict]:
     # auf "Account 3".
     out.append({"bot": buendel_bot.VERBUND_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
                 "neu": True, "quelle": "suche/buendel_bot.py"})
+    # Die Gold-Karte (Kirons Auftrag vom 25.12.2026, Übung nach Regel 14): kopiert die vier Gold-Bots nur, wenn ihre Lern-Karte Ja sagt,
+    # derselbe Code, eigene Regeldatei, auch auf "Account 3".
+    out.append({"bot": buendel_bot.KARTE_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
+                "neu": True, "quelle": "suche/buendel_bot.py"})
     # Short nach Spätmeldung (Kirons Wahl vom 06.12.2026 11:42 UTC "Ja, Demo-Bot bauen"): Aktie gegen US500 auf
     # "Account 1" neben der Gold-Staffel und den Scalpern (andere Märkte).
     out.append({"bot": spaetmelder_bot.BOT_ID, "konto": spaetmelder_bot.KONTO,

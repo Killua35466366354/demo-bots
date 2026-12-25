@@ -405,3 +405,5 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-25 10:03 UTC: VORAB_oel_schock_rueckblick sha256 c8f4a3dc7b844c29c0f7e95d268d2f0609c60a4ad7e3ad82a6d07baecee5f1cf
 - 2026-12-25 10:27 UTC: VORAB_nachrichten_muster sha256 34e453bc629da4e1a7a7e9213ef9d9206b6de3288afb6d94b94037c9a0e08fd4
 - 2026-12-25 10:33 UTC: VORAB_oel_schock sha256 97bdd6369288fb9ec66b1ea74928746647a93caa06d7599cfd49327b3d3f90e1
+- 2026-12-25 11:05 UTC: VORAB_gold_karte_bot sha256 13022d0fbe8ddc96c537c93d848eef381806b67d8a84b5e7ed75222fc15ce71f
+- 2026-12-25 11:05 UTC: Gold-Karte (Kirons Auftrag vom 25.12.2026 10:03, 10:05 und 11:00 UTC, Übung nach Regel 14), kein bestandener Test: kopiert die vier Gold-Bots auf Account 3, klar schlechte Trades nach einer monatlich lernenden Karte mit halbem Einsatz. Siebzehn Fassungen gerechnet, die Auswahl der letzten fünf vorher aufgeschrieben, Einschränkung auf Gold nach dem Ergebnis, 2026 schwächer als ohne Karte (Projektordner bot-rat/2026-12-25-profil und bot-rat/gold-karte)

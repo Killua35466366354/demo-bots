@@ -69,7 +69,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
-    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `oel-schock` ist der neue der Woche ab dem 04.01.2027. Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
+    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027. Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
     weiter, auch die schlechten.
@@ -91,7 +91,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, die alte Gold-Staffel (öffnet seit dem 25.12.2026 nichts Neues), Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -121,7 +121,7 @@ Welcher Bot auf welchem Konto handelt, steht an zwei Stellen. Beide sind die Que
 - `python -m suche.mitnutzer`: Bots mit festem Konto im Code (Scalper, beide Gold-Staffeln, Groß-Box, Gold-Zonen, Gold
   4-Std.-Ausbruch und sein Zwilling, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
   Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots, Öl nach einem Kriegsschock, Bündel ohne Gold,
-  Gold-Bündel, beide V1, Verbund-Bot, Pine-Bots, Gold-Hand).
+  Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte, Pine-Bots, Gold-Hand).
 
 Mehrere Bots teilen sich ein Konto. Ein Bot darf darum nie fremde Positionen als eigene zählen oder schließen. Die
 Prüfung vergibt kein Konto, auf dem ein Mitnutzer handelt. Ein neuer Bot mit festem Konto wird in `suche/mitnutzer.py`
@@ -183,6 +183,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | V1 mit wachsendem Einsatz (`v1-wachsend`) | [docs/bots/v1-wachsend.md](docs/bots/v1-wachsend.md) |
 | V1 mit regelmäßigen Bots (`v1-regelmaessig`, löst `v1-wachsend` ab) | [docs/bots/v1-regelmaessig.md](docs/bots/v1-regelmaessig.md) |
 | Verbund-Bot, 19 Bots verbunden mit eigenem Einsatz je Trade (`verbund`) | [docs/bots/verbund.md](docs/bots/verbund.md) |
+| Gold-Karte, kopiert die vier Gold-Bots und halbiert den Einsatz in klar schlechten Lagen (`gold-karte`) | [docs/bots/gold-karte.md](docs/bots/gold-karte.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 

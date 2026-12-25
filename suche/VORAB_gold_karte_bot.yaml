@@ -1,0 +1,148 @@
+# Gold-Karte (gold-karte) auf dem Demokonto "Account 3" (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Auftrag vom 25.12.2026 im Projekt-Chat. 10:03 UTC: "versuche aus diesen verschiedenen
+# Sachen einfach irgendwie ein Muster rauszusehen, [...] so spezifischer generell. Und ja, es muss ja profitabel sein". 10:05 UTC: "die
+# Strategie muss ja kein direkter Algorithmus sein oder Indikator oder sowas sein, der so immer gleich läuft, sondern es soll sich immer mit
+# der Zeit und mit den News und allem drum und dran anpassen".
+#
+# 11:00 UTC, bevor es ihn gab: "also den Goldfilter ganz vorsichtig machen [...] also soll die Profite am besten nicht so krass affecten."
+#
+# Der Bot erfindet kein Signal. Er ist derselbe Code wie die anderen Kopierer (suche/buendel_bot.py, aufgerufen mit
+# --regel suche/VORAB_gold_karte_bot.yaml) und kopiert die vier Gold-Bots fürs echte Konto. Neu ist eine Frage vor jeder Kopie: War diese
+# Lage bisher klar schlecht? Dann setzt er nur die Hälfte ein. Die Antwort gibt eine Karte, die jeden Monat neu lernt (suche/gold_karte.py).
+#
+# So entstand die Karte (Projektordner bot-rat/2026-12-25-profil/, VORHER.md fest um 10:21 UTC, danach einmal gerechnet). Fünf Fassungen
+# wurden geprüft, Holm über alle fünf. Die Karte für neun Bots kam auf Holm 0,020 (01/2024 bis 10/2026, Gewinnfaktor 1,54 statt 1,31,
+# Rückgang 22 statt 66 R). Danach als Auskunft fünf andere Einstellungen (Gewinnfaktor 1,47 bis 1,57) und eine strenge Fassung ohne jede Zahl
+# aus der Zukunft. Für diesen Bot wurde noch eine Fassung gerechnet, nur mit den vier Gold-Bots, vorher aufgeschrieben in
+# bot-rat/gold-karte/VORHER.md (sha256 0dfd92126f19bce99866aa594b0da2441484c606e52c26d82c154d390560c287 vor der Rechnung). Zusammen zwölf. Die ließ alle Trades mit
+# erwartetem Verlust weg. Nach Kirons Wort von 11:00 UTC kamen fünf milde Fassungen dazu, vorher aufgeschrieben in bot-rat/gold-karte/VORHER_mild.md
+# (sha256 5139407ce617b4a04deccb946629c462bdb34c4e06ac7b112496197e304fd2ee). Gewählt wurde nach der festen Regel, in den 14 besten Wochen
+# mindestens 90 % des Gewinns zu behalten und davon den kleinsten Rückgang zu nehmen. Nur diese eine schaffte es. Zusammen siebzehn.
+#
+# Ehrlich dazu:
+# - KEIN Beweis. In den Jahren 2024 bis 2026 wurden im Projekt schon über zehn Lern-Versuche gerechnet, fast alle fielen durch.
+# - Nur Gold zu nehmen wurde NACH dem Ergebnis entschieden, weil die Karte bei den Index-Bots nichts nützte.
+# - 2026 half sie im Rückblick nicht: Januar bis Oktober +57 R mit Karte gegen +68 R ohne. Die klar schlechten verdienten 2026 sogar.
+# - Auf den echten Demo-Trades vom 02.11. bis 24.12.2026 waren 12 von 81 klar schlecht und brachten -1,9 R, die anderen +17,4 R. Das ist zu wenig für ein Urteil.
+# - Die Wirkung ist absichtlich klein: neun von zehn Euro Einsatz bleiben. Er verliert in schlechten Zeiten fast so viel wie die vier Bots selbst.
+# - Dieselben Trades kopiert zum Teil auch der Verbund-Bot. Beide stehen nicht in der festen Gruppe aller Bots.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel
+# VORAB_gold_karte_bot). Ohne passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
+
+gold_karte_bot:
+  bot_id: gold-karte
+  name: "Gold-Karte"
+  konto_name: "Account 3"         # geteilt mit v1-regelmaessig, verbund und krypto-bollinger. Nummer nach dem Namen aus journal/konten.json
+  waehrung: EUR
+  wahl: "Kirons Auftrag vom 25.12.2026 10:03 und 10:05 UTC: Muster finden, spezifischer werden, die Strategie soll sich mit der Zeit anpassen"
+  text: >-
+    Kopiert Groß-Box, Gold-Bot C/B, Gold-Zonen und den Gold 4-Std.-Ausbruch, klar schlechte Trades nur mit halbem Einsatz. Welche das sind, sagt
+    eine Karte aus 22 Lagen (Uhrzeit, Trends, Unruhe, Stop, andere offene Gold-Trades, Dollar und mehr), die jeden Monat neu lernt. 1 % Risiko vom
+    eigenen gedachten Kontostand, Start 500 €. Stop, Ziel und Ausstieg wie die Quelle.
+  backtest_text: >-
+    Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt
+    60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.
+
+  mitglieder:
+    gold-grossbox:   {datei: gold-grossbox/state.json,   feld: offen,      konto: gold.grossbox_bot, stuecke: true}
+    gold-cb:         {datei: gold-state.json,            feld: open_trade, konto: haupt}
+    gold-zonen:      {datei: gold-zonen/state.json,      feld: trade,      konto: gold.zonen_bot}
+    gold-ausbruch4h: {datei: gold-ausbruch4h/state.json, feld: trade,      konto: gold.ausbruch4h_bot}
+
+  sperr_maerkte: [BTCUSD, ETHUSD]     # Märkte des Bollinger-Bots auf diesem Konto, hier nie eine Kopie
+  buendel_auf_konto: [gold-karte]     # was v1-regelmaessig und der Verbund-Bot dort kopieren, kopiert er trotzdem
+
+  karte:
+    dateien:                          # feste Tabellen bis zum Start, danach führt der Bot sie im Journal weiter
+      trades: {pfad: suche/gold_karte_trades.csv.gz, sha256: 9b38e4d2e930097ee5a21b3de26c73971706eacf55103ca5d557c36355c8c570}
+      tage: {pfad: suche/gold_karte_tage.csv.gz, sha256: 05f6cbbdd1d8502c0270837a4531cf3c98c363c4d60cae9be30a77272aa9ace8}
+    lernen:
+      wann: "Am Monatsersten neu, nur aus Trades, die davor geschlossen waren. Jeder Trade der vier Bots zählt, mit dem Ergebnis der Quelle."
+      halbwert_tage: 730              # ein zwei Jahre alter Trade zählt halb
+      zug_alle: 1000                  # Schrumpfung (Ridge) der Werte für alle vier Bots zusammen
+      zug_bot: 500                    # Schrumpfung der Abweichung je Bot
+      zug_grund: 100                  # Schrumpfung des Grundwerts je Bot
+      r_grenzen: [-3, 6]              # ein Ausreißer zählt höchstens so viel, geteilt durch die Streuung des Bots
+    einsatz:
+      klar_schlecht_unter: -0.15      # erwartete R nach Kosten. Im Rückblick rund jeder fünfte Trade
+      anteil: 0.5                     # so viel vom normalen Einsatz bekommt ein klar schlechter Trade, alle anderen den vollen
+    lagen: [Uhr, Tag, Tagestrend, 4-Std.-Trend, Zone, Vortag, Unruhe, 24 Std., Seite, Jahrestrend, 200 Tage, 3 Monate, Monatsunruhe, Vortagskerze,
+            Vortag gross, Stop, Andere Bots, Letzter Trade, Richtung, Schon offen, Dollar, US-Aktien]
+    lagen_text: "Berechnet in suche/gold_karte.py (Blick.kurse, lage_im_buch, stop_lage) nur aus Kerzen und Trades, die vor dem Einstieg fertig waren."
+    nachtragen_tage: 3                # auch Trades, die vor dem nächsten Lauf schon wieder zu waren, bekommen so lange noch eine Antwort
+    stunden_je_tag: 9                 # ein Goldtag mit weniger Stundenkerzen zählt nicht (Feiertag)
+    kurs_abweichung: 0.02             # so weit dürfen Tabelle und Broker-Kurse höchstens auseinander liegen
+    ohne_antwort: "Fehlen Kerzen oder passt eine Prüfsumme nicht, gibt es keine Kopie. Der nächste Lauf fragt wieder, bis die Frist von 30 Minuten um ist."
+    nachrichten: "Nicht enthalten. Zwei Nachrichten-Fassungen für Gold sind am 25.12.2026 durchgefallen (Projektordner komitee-wechsler-2026-12-04/gold-nachrichten-2026-12-25/)."
+
+  geld:
+    kapital_eur: 500              # gedachtes Konto, so viel wie Kirons geplanter Start auf dem echten Bot-Konto
+    risiko_anteil: 0.01           # 1 % des gedachten Kontostands je Trade. Gewinne gehen zurück ins Konto
+    risiko_eur: 5                 # nur der Start: 1 % von 500 €
+    max_risiko_faktor: 2.0        # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln, sonst keine Kopie
+
+  nachtgebuehr:                   # der Bot zieht sie beim Buchen von R und Euro ab, Sätze wie suche/VORAB_aufstieg_nachtgebuehr.yaml
+    saetze_pct_jahr:
+      metall: {long: 6.5, short: 2.0}
+      index: {long: 6.5, short: 2.0}
+      fx: {long: 2.0, short: 2.0}
+      krypto: {long: 20.0, short: 20.0}
+    metall: [GOLD, SILVER]
+    krypto: [BTCUSD, ETHUSD]
+    ohne_epic: metall
+
+  kopieren:
+    frist_minuten: 30             # nur Trades, die die Quelle vor höchstens 30 Minuten eröffnet hat
+    richtung: "Kauf oder Verkauf wie die Quelle. Keine eigene Richtungsregel."
+    stop: "Stop-Kurs der Quelle beim Broker. Ohne Stop der Quelle keine Kopie."
+    ziel: "Ziel-Kurs der Quelle, wenn sie eins hat"
+    folgen: "Ändert die Quelle Stop oder Ziel, gleicht der Bot die Kopie im nächsten Lauf an."
+    schliessen: "Ist der Trade der Quelle zu (nicht mehr in ihrer Datei oder nicht mehr beim Broker), schließt der Bot die Kopie zum Markt."
+    einmal: "Jeder Trade einer Quelle bekommt von diesem Bot höchstens eine Kopie. Eine gescheiterte Order wird nie wiederholt."
+    groesse: "1 % des gedachten Kontostands (klar schlechte Trades 0,5 %) geteilt durch den Abstand vom aktuellen Kurs zum Stop der Quelle, abgerundet auf die Schrittweite des Brokers, mindestens die kleinste Größe."
+    stuecke: "Hält die Quelle einen Trade in zwei Stücken (Groß-Box), bekommt jedes Stück eine Kopie mit seinem Anteil am Einsatz. Die Antwort der Karte gilt für den ganzen Trade."
+
+  waechter:
+    margin_anteil: 1.0            # Margin aller offenen Kopien plus der neuen höchstens 100 % des gedachten Kontostands
+    frei_danach_eur: 250          # nach jeder Kopie bleiben beim Broker mindestens 250 € frei, wie bei v1-regelmaessig
+    hebel_hinweis: "Margin = Größe mal Kurs mal Margin-Faktor des Brokers, in Euro"
+    bremse_rueckgang: null        # keine Bremse, damit der Vergleich nicht mittendrin aufhört
+    leer: "Fällt der gedachte Kontostand auf 0 € oder darunter, kopiert der Bot nichts Neues mehr."
+    hedging: "Das Konto braucht den Hedging-Modus, damit jede Kopie eine eigene Position ist. Ist er aus, höchstens eine Kopie je Markt."
+    mitglied_raus:
+      trades: 40
+      gewinnfaktor_unter: 0       # kein Mitglied fliegt nach seinem Gewinnfaktor heraus, dafür ist die Karte da
+      text: "Öffnet eine Quelle nach ihrem eigenen Urteil nichts mehr, gibt es dort auch nichts zu kopieren."
+    nachbar: "v1-regelmaessig, verbund, krypto-bollinger und die letzten Kopien von v1-wachsend liegen auf demselben Konto. Ihre Positionen fasst der Bot nie an, auch nicht beim Wiederfinden einer Kopie nach Markt, Richtung, Größe und Zeit."
+    nie: "Nie auf dem Hauptkonto, nie auf einem Konto eines Mitglieds. Nie eine fremde Position anfassen, nur die eigenen Kopien an ihrer Deal-ID. Nie auf BTCUSD oder ETHUSD."
+
+  urteil:
+    zaehlen: "Ein Trade der Groß-Box zählt einmal, sobald alle Stücke zu sind, mit R nach dem Risiko gewichtet. Ein Trade mit halbem Einsatz zählt mit der Hälfte seiner R (gold_karte.je_trade)."
+    zwischencheck: "Nach 15 Trades Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen"
+    nach_40: "Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn zu stoppen oder neu zu bauen"
+    vergleich: "Der eigentliche Vergleich: Sind seit dem Start 40 klar schlechte Trades zu und brachten sie der Quelle je Trade mindestens so viel R wie die anderen, bringt die Karte nichts. Dann Vorschlag an Kiron, den Bot zu stoppen, auch wenn er im Plus ist. Die Zahlen stehen in journal/gold-karte.json unter karte."
+    regel: "Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und steigt nur allein auf (suche/VORAB_aufstieg_alle.yaml, einzeln): 100 Demo-Trades, mindestens 61 Tage, Gewinnfaktor 1,3, an den festen Prüftagen, mit allen anderen Hürden. Die Karte für Kiron muss sagen, dass er nie einen versiegelten Test bestanden hat."
+    echtes_geld: "Den Schritt zu echtem Geld entscheidet nur Kiron, auf einer Karte und über einen PR."
+    eine_woche: "suche/VORAB_eine_woche.yaml: 7 Tage ab Start keine Regeländerung und keine Abschaltung. Das monatliche Lernen ist keine Regeländerung."
+
+  dateien: "Schreibt nur journal/gold-karte/ und journal/gold-karte.json. Jede Antwort der Karte steht mit allen Lagen in journal/gold-karte/log.jsonl."
+
+rueckblick:                         # Auskunft, 01/2024 bis 10/2026, Projektordner bot-rat/gold-karte/ (mild.py, mild_auskunft.py, auskunft.py)
+  alle: {trades: 1917, davon_halb: 395, r: "+229 statt +209", gewinnfaktor: "1,27 statt 1,22", rueckgang_r: "74 statt 87", zufall_p: 0.0045}
+  je_jahr_r: {2024: "+30 statt +21", 2025: "+142 statt +119", 2026_bis_10: "+57 statt +68"}
+  beste_14_wochen_ab_11_2024: "1.236 statt 1.323 € bei 5 € je R"
+  schlechteste_14_wochen_ab_11_2024: "-559 statt -645 €"
+  klar_schlechte_je_trade_r: "-0,10, die anderen +0,16"
+  je_bot_r:
+    gold-grossbox: "278 von 1.378 Trades halb, +79 statt +75"
+    gold-cb: "51 von 204 halb, +53 statt +41"
+    gold-zonen: "66 von 182 halb, +73 statt +69"
+    gold-ausbruch4h: "0 von 153 halb, +23"
+  monate_im_plus: "18 von 34"
+  mit_1_5_fachem_spread_pf: "1,22 statt 1,17"
+  demo_ab_02_11_2026: "81 Trades, 12 davon halb, +16,4 statt +15,5 R"
+  strenge_fassung: "Trades mit erwartetem Verlust ganz weg: +258 R, Rückgang 37 R, aber nur 76 % der besten Wochen und 2026 nur +29 R. Verworfen nach Kirons Wort von 11:00 UTC."
+  kostenzahl: 0.38                    # Sieb aus suche/beweiskraft.py (VK-37), Grenze 1
+  plan: "Der ganze Rückblick gibt 6,7 R im Monat, also 34 € bei 5 € je R. 2026 allein 5,7 R. Geplant wird mit rund der Hälfte, 15 €"

@@ -86,7 +86,7 @@ STUMM = (
 )
 # Dasselbe für Bots ohne Status: Diese Ereignisse schreiben sie bei jedem Lauf als letzte Zeile in ihr log.jsonl, solange
 # der Grund da ist. Ist die Zeile älter als EREIGNIS_ALT, ist er vorbei. "Fehler" fehlt hier, damit scheitert der Schritt.
-STUMM_EREIGNIS = re.compile(r"^(kein Konto|anderes Konto aktiv|Regeln nicht versiegelt|zu wenig Kerzen)")
+STUMM_EREIGNIS = re.compile(r"^(kein Konto|anderes Konto aktiv|Regeln nicht versiegelt|zu wenig Kerzen|Karte nicht lesbar)")
 EREIGNIS_FRIST = timedelta(hours=3)
 EREIGNIS_ALT = timedelta(hours=1)
 # Was bekannt ist und so bleiben soll, je Bot mit dem ganzen Grund. Sonst kommt jede Woche derselbe Alarm.

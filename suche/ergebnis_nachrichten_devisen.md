@@ -18,7 +18,8 @@ Ein zweites Programm ohne eine gemeinsame Zeile kommt auf dieselben 188 Trades u
 
 **Was dagegen spricht.** Die Lernjahre 2015 bis 2023 brachten nur Gewinnfaktor 1,07 und zwischendurch 293 € Rückstand, das Plus kam fast ganz aus März 2020 und 2022. Die Trades eines Tages hängen
 zusammen, es sind nur 114 verschiedene Tage. Über die Tage gerechnet liegt t bei 1,2. Die Renditen für Großbritannien und Australien kommen frei erst mit einer Woche Verspätung, ein Bot könnte nur
-EUR/USD, USD/JPY, USD/CAD und EUR/JPY handeln. Diese vier brachten ab 2024 in 101 Trades +133 € (1,60) und 2015 bis 2023 in 388 Trades +267 € (1,23), das wurde erst nach dem Ergebnis angesehen.
+EUR/USD, USD/JPY, USD/CAD und EUR/JPY handeln. Diese vier brachten ab 2024 in 101 Trades +133 € (1,60) und 2015 bis 2023 in 388 Trades +267 € (1,23), das wurde erst nach dem Ergebnis angesehen. Ohne 2019 bis 2021 blieben ohne USD/JPY in den
+Lernjahren nur 1,04, die Trades verdienten vor Kosten das 1,4-fache der Kosten (gerechnet vom Thread Bot-Rat). Bei drei Trades im Monat dauern 100 Demo-Trades rund 33 Monate.
 
 **Wie Nachrichten in die Währung kommen (bis 2023 gemessen, Auskunft)**
 - Geplante Zahlen: Die 207 größten Überraschungen bewegten die Währung in fünf Minuten um 42 Prozent einer üblichen Tagesbewegung. Nach einer Stunde waren es 39, nach einem Tag 45, nach fünf Tagen 38.
@@ -33,12 +34,14 @@ einem Fall. Sie verloren 2,13 € je Trade, die übrigen Trump-Nachrichten 0,65 
 weiß man vorher), macht das Nachrichten-Folgen nicht besser (0,63) und den Zinssprung mit Kurs auch nicht (1,11 statt 1,21).
 
 **Spuren von Insidern und Eingriffe**
-- 73 Beiträge des US-Präsidenten mit sekundengenauer Uhrzeit: In den 5 bis 60 Minuten davor bewegten sich die Kurse wie sonst auch (Rang 0,46 bis 0,52). Eine Ausnahme ist der 23.03.2026. Um 10:50 UTC, eine
-  Viertelstunde vor dem Beitrag, hatte der S&P 500 die größte Fünf-Minuten-Spanne zu dieser Uhrzeit im ganzen Halbjahr (siebenmal so groß wie üblich). Dazu ermittelt die US-Aufsicht CFTC, ein Ergebnis gibt es nicht. Ein
-  Medienbericht war 33 Minuten vor dem Beitrag erschienen.
+- 73 Beiträge des US-Präsidenten mit sekundengenauer Uhrzeit: In den 5 bis 60 Minuten davor bewegten sich die Kurse im Schnitt wie sonst auch (Rang 0,46 bis 0,52). Bei 12 Beiträgen (16 Prozent) waren sie
+  vorher mindestens viermal so stark unterwegs wie üblich, zur selben Uhrzeit an anderen Tagen in 6 Prozent. Meist meldete der Beitrag etwas, das andere schon gemeldet hatten (Chinas Gegenzölle, Öffnung der Straße von
+  Hormus). Wirklich auffällig ist der 23.03.2026. Um 10:50 UTC, eine Viertelstunde vor dem ersten Beitrag, hatte der S&P 500 die größte Fünf-Minuten-Spanne zu dieser Uhrzeit im ganzen Halbjahr (fast siebenmal so
+  groß wie üblich). Dazu ermittelt die US-Aufsicht CFTC, ein Ergebnis gibt es nicht. Ein Medienbericht war 33 Minuten vor dem Beitrag erschienen.
 - Britische und kanadische Zahlen: Bis 2018 lief der Kurs in der halben Stunde vorher messbar in die richtige Richtung (Pfund 11 bis 12 Prozent einer Tagesbewegung), seit 2019 nicht mehr. Ohne die Zahl zu kennen, brachte Mitgehen nichts.
 - Auffälligen Fünf-Minuten-Kerzen folgen (14-mal so groß wie üblich): Währungen 0,86 und Indizes 0,95 ab 2024, in den Lernjahren 0,86 und 0,67.
 - Japan kaufte seit 2022 an 13 Tagen Yen. In der stärksten halben Stunde fiel der Dollar um 1,5 Prozent, fünf Tage später stand er im Schnitt wieder dort, wo er nach dem Eingriff war. Zu wenige Fälle für eine Regel.
 
 **Nicht noch einmal testen:** andere Schwellen, Haltezeiten, Stops oder Paare für den Zinssprung auf denselben Jahren, Einstieg nach geplanten Zahlen, Wirtschaftsdaten als Rangliste. Entscheiden kann beim Zinssprung nur die
-Zählung nach vorn. Er ist im Plus und damit nach Regel 14 ein Kandidat für einen Übungs-Bot (gerechnete Fassungen: vier Regeln und fünf Auskünfte, dazu die Auswahl in den Lernjahren).
+Zählung nach vorn. Er ist im Plus und wäre nach Regel 14 ein Kandidat für einen Übungs-Bot (gerechnete Fassungen: vier Regeln und fünf Auskünfte, dazu die Auswahl in den Lernjahren). Empfohlen wird er nicht, denn er handelt selten,
+und die Währungen verdienten ihre Kosten in den Lernjahren nicht dreifach. Kiron kann das anders entscheiden.

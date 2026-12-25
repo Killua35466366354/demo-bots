@@ -1,0 +1,42 @@
+# Fehler-Suche in den Nachrichten-Trades: Ließ sich vorher erkennen, welche Vorhersage schiefgeht?
+#
+# Kirons Auftrag vom 25.12.2026, 15:41 UTC: "Nehmen wir vielleicht die News von 2023 bis 2026 [...] Und gucke auch und könnte genauer sagen, was bei den
+# einzelnen schlechten Predictions mehr oder weniger so in der Hinsicht falsch gelaufen ist." Und: "nicht die Verlusttrade, aber die Verlusttrade von den News."
+#
+# Das ist eine Fehler-Suche und kein neuer Versuch mit den 22 Regeln vom selben Tag. Stop, Haltezeit, Märkte und Einstieg bleiben, wie sie waren. Es werden nur
+# Trades aus der Liste gestrichen, keiner kommt dazu. Aus einem guten Ergebnis wird kein Bot, sondern höchstens eine Regel, die der Nachrichten-Leser ab jetzt vorwärts zählt.
+#
+# Vor dem Festlegen angesehen: alle Merkmale der Trades mit Einstieg bis zum 30.06.2025. Von den Trades danach waren die Jahressummen von T01 (alle im Minus), eine Liste der
+# 25 größten Verluste und die durchgefallenen Regeln T03 und T04 bekannt. NICHT angesehen: wie sich die vier Regeln unten ab dem 01.07.2025 verhalten.
+
+format: 1
+programm: suche/nachrichten_fehler.py
+
+dateien:                         # im Projektordner strategie-suche/nachrichten-fehler/
+  ergebnis_trades.csv: 5d37ac64ac259c39e47e4d554da2d2eff73e635eeaa8046d32701b2f242bf060
+  kennzeichen_posts.csv: bb07469b44dad65dc258e8f4b38a2d8958c5bc06107a216b8f1be04fa0244e85
+  dezember.csv: e484e3a50447309daf2176dc095f840ed4ee71d0f74967fb040afe9f47448f6c   # Nachrichten vom 03. bis 23.12.2026, eingeordnet vor dem Blick auf die Kurse
+
+trades: >-
+  T01 (jeder großen Schlagzeile zwei Tage folgen) und T07 (großen Beiträgen des US-Präsidenten zwei Tage folgen) aus VORAB_nachrichten_ereignisse.yaml, Einstieg ab 01.01.2023. Derselbe
+  Trade (Markt, Richtung, Tag) in beiden Listen zählt einmal. Zusammen 543 Trades, 249 davon bis zum 30.06.2025. Stop zwei übliche Tagesspannen, 10 € Risiko je Trade, nach Kosten.
+
+weglassen:                       # vor dem Einstieg bekannt. In Klammern Euro je Trade bis zum 30.06.2025, weggelassen gegen übrig
+  zoll_leerverkauf: Nachricht über neue Zölle oder Sanktionen und der Trade setzt auf fallende Kurse (48 Trades, -2,62 gegen -1,27)
+  schon_gelaufen: Der Kurs lief von der Nachricht bis zum Einstieg schon mindestens drei übliche Tagesspannen in die erwartete Richtung (17 Trades, -7,96 gegen -1,06)
+  einzelne_firma: Der Trade ist eine einzelne Aktie und kein Fonds (41 Trades, -2,53 gegen -1,34)
+  gegen_trend: Der Kurs stand vor der Nachricht auf der falschen Seite des Schnitts der letzten 50 Tage (113 Trades, -1,77 gegen -1,34)
+  bemerkung: Ohne alle vier Gruppen bleiben bis zum 30.06.2025 noch 89 Trades mit Gewinnfaktor 0,88. Schon in den Daten, aus denen die Regeln stammen, wird daraus also kein Plus.
+
+urteil:
+  pruefung_ab: 2025-07-01        # bis zum letzten fertigen Trade im Dezember 2026, einmal gerechnet
+  frage_1: Sind die weggelassenen Trades je Regel im Schnitt schlechter als der Rest? Vier Tests, Holm über alle vier.
+  laeufe: 10000                  # Kalenderwochen mit Zurücklegen gezogen, weil Trades derselben Woche zusammenhängen
+  saat: 20261225
+  p: 0.05
+  weg_mindestens: 15
+  frage_2: Verdienen die Trades Geld, die nach allen vier Regeln übrig bleiben?
+  rest_bestanden: {trades: 100, gewinnfaktor: 1.2, mit_eineinhalb_kosten: 1.0, haelften_und_2026: 1.0}
+  auskunft: >-
+    Fehler-Arten je Trade (nur Kosten, zu spät, anders verstanden, keine Wirkung, drehte danach), auch bei den Gewinnern gezählt. Ein Vergleich mit Zufallsläufen je Wochentag kommt nur dazu, wenn Frage 2
+    besteht. Streng gelesen ist hier dasselbe, denn berührt die Einstiegskerze den Stop, gilt er. Die Kosten-Zahl entfällt, weil keine neue Handelsregel entsteht.

@@ -183,7 +183,7 @@ Ergebnis in `suche/ergebnis_youtube_runde2.md`: keine besteht, kein Kandidat.
 | Bollinger + RSI auf Stunden, Devisen/Gold/Indizes (TradingLab) | 4.085 | 0,86 | durchgefallen |
 | Bollinger + RSI auf Stunden, Bitcoin/Ether | 1.727 | 0,69 | durchgefallen |
 
-Nicht gerechnet: Öl-Lagerbericht (Öl-Kurse 2024 und 2025 fehlen), Optionsverfall und Feiertage (unter 100 Trades),
+Nicht gerechnet: Öl-Lagerbericht (seit 24.12.2026 mit Brent von 2024 bis 10/2026 rechenbar, rund 50 Wetten im Jahr, es fehlt ein Grund für die Richtung), Optionsverfall und Feiertage (unter 100 Trades),
 Gold zu Silber und Paare (zwei Beine), Carry (Zinsdaten je Tag), Gitter und Martingale (kein fester Stop). Ichimoku,
 Heikin Ashi und MACD sind dieselbe Familie wie Supertrend.
 
@@ -533,6 +533,19 @@ weg vom 20-Tage-Schnitt, mit Dollar, US-Terminen und Tagestrend als Bedingung, d
 Zufallslauf). Mit der Bewegung gehen kam auf 1,48 und 7 € im Monat bei 10 € je Trade, scheiterte knapp an der Zufallsprobe und verlor vor
 2024. Es wird ab 04.01.2027 nur nach vorn mitgezählt. Nicht mit anderen Schwellen, Haltezeiten oder Bedingungen neu rechnen.
 
+**Riesenkomitee (24.12.2026, Kirons Auftrag "Verbesserung von Strategien, Verbesserung von Backtest-Analysen"):** 32 gerechnete Fassungen an
+fast allen Bots, die wichtigen von zwei Programmen. Genau eine macht die Trades auf beiden Zeiträumen klar besser, die Groß-Box nur mit dem Tagestrend
+(Gewinnfaktor 1,34 statt 1,12 ab 2024, 1,18 statt 1,06 von 2015 bis 2023, tiefster Rückgang 47 statt 67 R). Auf zwölf anderen Märkten half der
+Filter nicht, es ist also vor allem eine Wette auf steigendes Gold. Die übrigen stehen in `suche/VERWORFEN.md` (Einträge vom 24.12.2026).
+Vier Dinge gelten bis auf Weiteres, Kirons eigene Ideen sind immer ausgenommen:
+
+- Keine neue Regel auf Bitcoin oder Ether per CFD, bis einer der drei Übungs-Bots sein Urteil nach 40 Trades hat (wohl Ende April 2027).
+- Keine neue Regel aus denselben Devisen-Kerzen ohne neuen Grund oder neue Daten.
+- Von den Index-Regeln tragen nur Williams %R und der Rücksetzer auf S&P und Nasdaq auch vor 2024 (527 Trades von 2015 bis 2023,
+  Gewinnfaktor 1,32). Vorhersage-Modell, VIX-Sprung und der 4-Std.-Ausbruch auf DAX, FTSE und Nikkei verloren von 2018 bis 2023.
+- Nachrichten sagen, wann es wackelt, aber nicht wohin. Von den 20 schlechtesten Tagen lagen 3 auf einem angekündigten Termin, so viele
+  wie bei Zufall.
+
 **Große Nachrichten als Startschuss (25.12.2026, Kirons Wunsch "wenn bestimmte News kommen, das dann gekauft wird" und "so spezifischer generell"):**
 Alle Tagesnachrichten seit 2018, alle Trump-Beiträge seit November 2024 und 262 Berichte von Leerverkäufern, erst 17 Regeln, dann fünf genauere Muster zu
 Zöllen, Abkommen, Gerichten, Rohstoff-Ausfällen und Trump über Iran. Ergebnis `suche/ergebnis_nachrichten_ereignisse.md`, 0 von 22 bestanden. Jeder großen
@@ -551,3 +564,22 @@ News-Checker müsste also in rund 58 von 100 Wochen richtig liegen, nur um bei n
 Haltezeit nie +0,25 R hatte und unter null steht, wird geschlossen: 2024 bis 10/2026 −73 R gegen den Bot (p 0,65). Eine 2022/23 gelernte
 Tabelle aus Stand, bestem Stand und Zeit: −14 R (p 0,46). An jeder Marke von −0,75 bis +3 R bringt der Rest eines Trades im Schnitt noch
 Gewinn, 2015 bis 2018 auch. Die besten 5 von 100 Trades machen den ganzen Gewinn. Frühere Ausstiege nicht wieder prüfen.
+
+**Verkettete Nachrichten (25.12.2026, Kirons Wunsch "andere Schlagzeilen verbunden über die Zeit mit bestimmten anderen Schlagzeilen"):** Weltweite
+Nachrichten-Zählung seit 2014 (GDELT), 264 Signale, 32 Geschichten, 88 Märkte, fünf lernende Verfahren und ihr Mittel, dazu die Frage nach der Schwankung.
+Ergebnis `suche/ergebnis_nachrichten_ketten.md`, 0 von 13 bestanden. Eine Geschichte kündigt die nächste ein wenig an (Blockade vor Öl und Gas), der Kurs weiß es
+dann schon. Das beste Verfahren brachte 91 € in drei Jahren, und das nur wegen eines Öl-Trades (+100 €) elf Tage vor dem Iran-Krieg. Nicht mit anderen Schwellen,
+Fenstern, Paaren oder Märkten auf denselben Jahren neu rechnen.
+
+**Fehler-Suche in den Nachrichten-Trades** (Kirons Auftrag vom 25.12.2026, 15:41 UTC). Ergebnis `suche/ergebnis_nachrichten_fehler.md`. Bei den 72 größten von 325 Verlusten
+wurden Zölle, Angriffe oder Drohungen meist binnen zwei Tagen zurückgenommen, oder der Kurs war schon gelaufen. Das zweite gilt für Gewinner fast genauso oft. Vier Weglass-Regeln
+aus den Jahren bis Juni 2025 halfen danach in der erwarteten Richtung, aber keine ist belegt, und der Rest bleibt im Minus.
+
+**Nachrichten und Währungen** (Kirons Auftrag vom 25.12.2026, 16:03 und 16:04 UTC). Ergebnis `suche/ergebnis_nachrichten_devisen.md`, 0 von 4 bestanden, eine Regel ist knapp dran. Statt Schlagzeilen zu
+lesen, misst sie, ob eine Nachricht den zweijährigen Zins einer Währung springen ließ, und folgt ihm fünf Tage. 188 Trades ab 2024, Gewinnfaktor 1,30, p 0,029, nach Holm 0,10. Geplante Zahlen stecken nach fünf Minuten
+im Kurs, Kriege und Zölle nach einem Tag. Vor 12 von 73 Trump-Beiträgen liefen die Kurse ungewöhnlich stark (üblich sind rund 4), meist war die Nachricht schon bekannt.
+Wirklich auffällig ist der 23.03.2026.
+
+**Gold-Bots an Nachrichten anpassen** (25.12.2026, 0 von 2 bestanden). Vier von fünf Verlusten in den 14 schlechtesten Gold-Wochen kamen ohne Nachricht, Gold lief dort nur hin und her. Nach einem Verlust
+auf den nächsten Ruck warten (+56 R gegen gleich viel weniger Einsatz, p 0,25) und ein monatlich lernender Einsatz (p 0,29) schlugen den Zufall nicht, auf 80 echten Demo-Trades lag die erste Regel falsch herum.
+Bei der ersten Nachricht gegen den Trade schließen hätte 109 R gekostet. Nicht mit anderen Ruck-Grenzen neu rechnen.

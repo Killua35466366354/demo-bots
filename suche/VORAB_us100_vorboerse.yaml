@@ -1,0 +1,111 @@
+# Übungs-Bot "US100 vor dem Börsenstart" (us100-vorboerse), live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/us100_vorboerse_bot.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 25.12.2026. 14:33 UTC, gekürzt: für jeden Markt eine eigene Strategie suchen.
+# 16:13 UTC: Märkte herausnehmen, "wo die Gebühren so hoch sind und die Profitabilität nicht irgendwie deutlich höher ist". 16:38 UTC, nachdem
+# ihm der US100 als billigster Markt gezeigt war: "arbeite dann mit den anderen Sachen dann weiter".
+#
+# Kiron am 25.12.2026 um 18:03 UTC zum Start der neuen Bots: "Da kannst du auch früher damit starten. Aber mache am besten erstmal ganz viel
+# Demo-Research, bis es einigermaßen profitabel ist [...] Und wenn es dann in einem Demo-Account getestet wird, kannst du es direkt im vollen Ausmaß,
+# sag ich mal, testen." Darum beginnt er in derselben Woche wie andere neue Bots und gleich mit dem vollen geplanten Einsatz.
+#
+# Ehrlich vorab:
+# - KEIN versiegelter Test bestanden. Die Spur fiel am 25.12.2026 in einer Rechnung über 1.100 Fassungen auf 21 Märkten auf, NACH dem Blick auf
+#   die Zahlen. Der US100 war der beste der 21 Märkte, auf dem US500 macht dieselbe Regel zwei Euro Minus.
+# - Der Zufallsvergleich ist nicht geschlagen. Verschiebt man alle Trades um ganze Wochen, ist seit 2024 jeder sechste Lauf mindestens so gut
+#   (p 0,17), 2022/23 jeder vierte (0,25), 2015 bis 2018 jeder zehnte (0,10). Es kann Glück sein.
+# - Nach suche/VORAB_bewertung_2024_26.yaml wäre er durchgefallen (Gewinnfaktor 1,18 statt 1,2, Zufall nicht geschlagen).
+# - Der Gewinn hängt an wenigen Tagen. Ohne die zehn besten von 760 Trades sind es minus 63 Euro. 30 % Treffer.
+# - Der Vorteil lebt von den ersten fünf Minuten nach dem Börsenstart. Wer dann erst zum Markt kauft, behält fast nichts. Führt der Broker drei
+#   Punkte schlechter aus statt einen, bleibt gut die Hälfte, bei rund sechs Punkten nichts. Genau das misst dieser Bot, im Rückblick ist es
+#   nur geschätzt.
+# - Warum er trotzdem läuft: Es ist der billigste Markt, den wir haben (rund 0,28 Euro Kosten je Trade bei 5 Euro Risiko), die Richtung stimmt in allen
+#   drei Zeiträumen, und die offene Frage lässt sich nur mit echten Ausführungen klären.
+
+format: 1
+bot:
+  id: us100-vorboerse
+  name: "US100 vor dem Börsenstart"
+  markt: US100                           # US Tech 100, Epic bei Capital.com
+  ab: 2026-12-28                         # erster Handelstag, Ausnahme von "höchstens einer pro Woche", Kirons Wort oben
+
+regel:                                   # alle Uhrzeiten New York, in Berlin meist sechs Stunden später
+  spanne_ab: "8:30"
+  orders_ab: "9:15"
+  orders_spaetestens: "9:29"             # danach nichts mehr an diesem Tag, der Bot läuft einem Ausbruch nie zum Markt nach
+  orders_gelten_bis: "15:00"
+  schluss: "16:00"
+  mindestens_kerzen: 7                   # 5-Minuten-Kerzen der Spanne, üblich sind 10
+  mindestabstand_punkte: 1.0             # einer Order vom Kurs, verlangt der Broker mehr, gilt seiner
+  risiko_eur: 5.0
+  text: >-
+    Nur an ganzen New Yorker Börsentagen. Spanne ist das höchste Hoch und das tiefste Tief von 8:30 Uhr bis zu dem Augenblick, in dem der Bot
+    die Orders legt, rund 9:17 Uhr, mit der laufenden Kerze und dem Kurs jetzt. Dann liegen zwei Stop-Orders beim Broker, Kauf am Hoch (plus Spread)
+    und Verkauf am Tief. Der Stop liegt am anderen Ende, es gibt kein Ziel. Der erste Ausbruch zählt, danach wird die andere Order gelöscht.
+    Um 16 Uhr ist jeder Trade zu, nie bleibt einer über Nacht offen.
+
+rueckblick:                              # suche/us100_vorboerse_probe.py: der ganze Bot im 15-Minuten-Takt gegen einen nachgestellten Broker
+  annahmen: >-
+    5-Minuten-Kerzen (Bid), Spread 1,8 Punkte und 1 Punkt Rutschen je Ausführung beim Kurs von Ende 2025, beides wächst mit dem Kurs mit. Berührt
+    eine Kerze beide Enden, gilt das als voller Verlust (streng gelesen). Freundlich gelesen wären es 1,21 statt 1,18.
+  hauptzahl:                             # Januar 2024 bis Oktober 2026, streng, Spanne bis 9:15 Uhr
+    trades: 760
+    tage: 701
+    gewinnfaktor: 1.18
+    euro: 475
+    je_jahr_euro: {2024: 170, 2025: 142, 2026: 163}
+    haelften: [1.17, 1.20]
+    treffer: 0.30
+    groesster_rueckgang_r: 38.8          # 194 Euro bei 5 Euro Risiko
+    ohne_die_10_besten_euro: -63
+    zufall_gleicher_wochentag_p: 0.17
+  spanne_bis_9_20: {trades: 765, gewinnfaktor: 1.18, euro: 456, zufall_gleicher_wochentag_p: 0.18}
+  drei_punkte_rutschen: {gewinnfaktor: 1.10, euro: 269}
+  kosten_1_5: {gewinnfaktor: 1.14, euro: 361}
+  jahre_2022_23: {trades: 445, gewinnfaktor: 1.18, euro: 264, drei_punkte_rutschen: 1.12, zufall_gleicher_wochentag_p: 0.25}
+  jahre_2015_bis_2018: {trades: 1034, gewinnfaktor: 1.12, euro: 471, drei_punkte_rutschen: 1.01, zufall_gleicher_wochentag_p: 0.10}
+  kosten_je_trade_r: 0.057               # die Kosten verdient er 3,2-fach, 2015 bis 2018 2,0-fach (Regel 15)
+  kosten_zahl: 0.42                      # Sieb aus suche/beweiskraft.py, über 1 wäre er nicht gerechnet worden
+  nachrichten: Kein Zusammenhang mit lauten Nachrichtentagen erkennbar, nur Auskunft
+  gerechnete_fassungen: 1100             # je Markt, auf 21 Märkten zusammen rund 23.000
+  erwartung: Die Hälfte des Rückblicks (VK-36), rund 7 Euro im Monat bei 5 Euro Risiko
+
+konto:
+  name: "Account 2"
+  geteilt_mit: [gold-zonen]
+  warum_es_geht: >-
+    Gold-Zonen handelt dort nur Gold. Jeder Bot kennt seine Orders und Positionen und fasst fremde nie an. Liegt auf dem Konto schon eine
+    Position im US100, die nicht von ihm ist, legt er nichts. Der Scalper auf dem US100 handelt auf einem anderen Konto.
+  kein_hedging: >-
+    Löst die zweite Order aus, kann der Broker damit die erste Position schließen statt eine neue zu öffnen. Beide Fälle kosten dasselbe, weil der
+    Stop am Kurs der zweiten Order liegt. Im Journal steht dann der Grund "Gegenorder", er zählt nie als Schluss von Hand.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml. In das Fenster zum Legen fällt genau ein Lauf, der von 9:16 Uhr. Fällt er aus, gibt es keinen Trade
+  abgelehnte_order: Derselbe Lauf versucht es einmal neu, mit frischem Kurs und dreimal so viel Abstand. Danach nichts mehr an diesem Tag
+  zweite_order: >-
+    Die andere Order löscht erst der nächste Lauf, bis zu 15 Minuten später. Löst sie vorher aus oder lässt sie sich nicht löschen, schließt der
+    Bot diese zweite Position im nächsten Lauf. Sie zählt mit, im Rückblick waren es 59 mit zusammen minus 12 Euro.
+  schluss: Der erste Lauf ab 16 Uhr schließt zum Markt, gebucht wird nur ein belegter Schluss (suche/schluss.py)
+  margin_anteil: 0.4                     # höchstens so viel vom freien Geld bindet ein Trade, sonst fällt er aus
+  pause_r: -25.0                         # Summe seit Start, dann nichts Neues mehr, zurück nur mit Kirons Entscheidung
+  rutschen:
+    messung: Punkte, die der Broker schlechter ausführt als bestellt, bei jedem Einstieg und jedem Stop, im Journal je Trade
+    nach_trades: 30
+    hoechstens_punkte: 4.0               # im Mittel je Ausführung, darüber macht der Bot von selbst Pause
+
+urteil:
+  zuerst: Das gemessene Rutschen nach 30 Trades. Bis zu einem Punkt ist es wie im Rückblick, bei drei Punkten ist gut die Hälfte des Vorteils weg
+  nach_40_gewinnfaktor: 0.6
+  nach_40: Darunter Vorschlag an Kiron, den Bot zu stoppen. Sonst läuft er weiter
+  nach_100_gewinnfaktor: 1.0
+  nach_100: Ab diesem Gewinnfaktor und mit einer Summe über 0 übt er weiter, sonst Vorschlag an Kiron, ihn zu stoppen
+  warum_nicht_1_2_nach_40: >-
+    Er gewinnt nur drei von zehn Trades, dafür manchmal viel. Nach 40 Trades läge ein Bot, der genau so gut ist wie im Rückblick, in 54 von 100
+    Fällen unter 1,2 und einer ohne jeden Vorteil in 67 von 100. Das trennt nichts.
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach 100 gezählten
+    Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden und Kirons Wahl. Die Karte
+    muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks (rund 23 Trades im Monat) sind 100 Trades nach
+    gut vier Monaten erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu mit einer neuen Regeldatei

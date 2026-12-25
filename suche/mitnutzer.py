@@ -13,9 +13,8 @@ das Bündel aus 9 Bots auf "Vortag USDJPY" (Kirons Wahl vom 20.11.2026 16:20 UTC
 des Gold 4-Std.-Ausbruchs mit vier Startzeiten auf Account 7 (Kirons Wahl vom 22.12.2026 02:43 UTC, ebenso nach dem Namen),
 der Tokio-Ausbruch USD/JPY auf Account 7 (Kirons Wahl vom 22.12.2026 18:11 UTC, ebenso nach dem Namen), die fünf
 Übungs-Bots auf "US500" (Kirons Auftrag vom 23.12.2026 22:39 UTC, ebenso nach dem Namen), die Gold-Staffel mit
-genaueren Einstiegen auf Account 1 (Kirons Wort vom 25.12.2026 07:28 UTC, sie löst dort die alte Gold-Staffel ab), Öl
-nach einem Kriegsschock auf "US500" (Kirons Worte vom 25.12.2026 07:24 UTC) und Nachlegen beim Comeback auf Account 1
-(Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC, ebenso nach dem Namen).
+genaueren Einstiegen auf Account 1 (Kirons Wort vom 25.12.2026 07:28 UTC, sie löst dort die alte Gold-Staffel ab) und Öl
+nach einem Kriegsschock auf "US500" (Kirons Worte vom 25.12.2026 07:24 UTC).
 Ihr Konto steht als feste Konstante in ihrem Code,
 nicht in der Zuordnung, denn dort stehen nur Bots unter der Prüfung nach 15/40 Trades (suche/VORAB_wechsel.yaml).
 Account 1 steht deshalb in journal/konten.json weiter unter "frei". Das soll auch so bleiben: "frei" schützt das Konto
@@ -86,8 +85,8 @@ def bots() -> list[dict]:
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import buendel_bot, gold_praezise_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot
-    from suche import nachlegen_bot, oel_schock_bot, scalper_bot
-    from suche import spaetmelder_bot, tokio_bot, uebung_bots, vix_sprung_bot, welt4h_bot, williams_bot
+    from suche import band2h_bot, nachlegen_bot, oel_schock_bot, scalper_bot
+    from suche import spaetmelder_bot, tokio_bot, uebung_bots, us100_vorboerse_bot, vix_sprung_bot, welt4h_bot, williams_bot
 
     out = [{"bot": b.bot_id, "konto": scalper_bot.KONTO, "konto_name": scalper_bot.KONTO_NAME, "neu": True,
             "quelle": "suche/scalper_bot.py"} for b in scalper_bot.BOTS]
@@ -156,6 +155,12 @@ def bots() -> list[dict]:
     # Öl nach einem Kriegsschock (Kirons Worte vom 25.12.2026 07:24 UTC, Übungs-Bot nach Regel 14), dasselbe Konto, Öl handelt dort sonst niemand.
     out.append({"bot": oel_schock_bot.BOT_ID, "konto": uebung_bots.KONTO, "konto_name": oel_schock_bot.KONTO_NAME, "neu": True,
                 "quelle": "suche/oel_schock_bot.py"})
+    # US100 vor dem Börsenstart (Kirons Worte vom 25.12.2026, Übungs-Bot nach Regel 14) auf "Account 2" neben Gold-Zonen, das nur Gold handelt.
+    out.append({"bot": us100_vorboerse_bot.BOT_ID, "konto": us100_vorboerse_bot.KONTO, "konto_name": us100_vorboerse_bot.KONTO_NAME, "neu": True,
+                "quelle": "suche/us100_vorboerse_bot.py"})
+    # Ausbruch aus dem 2-Std.-Band (Kirons Worte vom 25.12.2026, Übungs-Bot nach Regel 14) auf "Account 4" neben dem Gold 4-Std.-Ausbruch.
+    out.append({"bot": band2h_bot.BOT_ID, "konto": band2h_bot.KONTO, "konto_name": band2h_bot.KONTO_NAME, "neu": True,
+                "quelle": "suche/band2h_bot.py"})
     # Nachlegen beim Comeback (Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC, Übungs-Bot nach Regel 14) auf "Account 1". Auf den Märkten der
     # Scalper kopiert er nur deren eigenen Trade, denn ein Scalper öffnet nichts, solange dort eine fremde Position liegt.
     out.append({"bot": nachlegen_bot.BOT_ID, "konto": nachlegen_bot.KONTO, "konto_name": nachlegen_bot.KONTO_NAME, "neu": True,

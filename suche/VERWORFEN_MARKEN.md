@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 506 Einträgen in `suche/VERWORFEN.md` lassen sich 228 mit Trades und Gewinnfaktor einordnen. 137 davon sind klar
-schlecht, 82 hatten zu wenig Daten für ein sicheres Nein.
+Von 514 Einträgen in `suche/VERWORFEN.md` lassen sich 230 mit Trades und Gewinnfaktor einordnen. 137 davon sind klar
+schlecht, 84 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 82 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (194) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (200) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -21,6 +21,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bitcoin short nach einem Schocktag | 6 | 4,16 |
 | Gold-Zonen nur bei Ruhe, 200-Tage-Linie und 4-Std.-Trend | 99 | 3,63 |
 | Chancenfenster auf Coins durchgesiebt: nur wenn viele Coins mitziehen und die Bewegung zwei Tage alt ist | 166 | 2,92 |
+| Gold im ruhigen Aufwärtstrend eine Woche kaufen | 48 | 2,17 |
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
 | Binance wirft einen Coin raus oder gibt ihm ein Warnschild | 110 | 1,77 |
 | Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |
@@ -47,6 +48,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung mit Geduld-Ausstieg | 124 | 1,33 |
 | Ruhiger Termin-Bot: Tag vor einem Börsenfeiertag und Tag vor dem EZB-Entscheid | 140 | 1,33 |
 | Scalping-Runde 2: Tokio-Fix, Londoner Fix, Eröffnungskerze, letzte halbe Stunde, US-Zahlen | 143 | 1,33 |
+| Gold-Ausbruch nach dreimal hoch und runter im Handelstag | 206 | 1,31 |
 | 4-Std.-Ausbruch mit Ziel 1 R | 393 | 1,30 |
 | Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |
 | Krypto gegen den US100 | 360 | 1,30 |
@@ -70,7 +72,6 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Dienstag-Regel DAX, FTSE, Nikkei | 188 | 1,13 |
 | Mittel aus vier Nachrichten-Verfahren | 168 | 1,12 |
 | Umschichtung zum Monatsende | 274 | 1,11 |
-| Gold-Ausbruch nach dreimal hoch und runter im Handelstag | 494 | 1,11 |
 | Aus dem S&P 500, 400 oder 600 geworfen, dann kaufen | 79 | 1,11 |
 | Trend-Rücksetzer des US500-Bots auf Einzelaktien | 411 | 1,10 |
 | Rechenmodell für die Gold-Richtung in der Nacht (21 bis 9 Uhr) | 500 | 1,08 |
@@ -95,6 +96,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gegen eine übertriebene Bewegung nach einer Nachricht | 84 | 0,84 |
 | Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
 | Nasdaq-Scalper nur in ruhigen Zeiten mit weitem Stop | 39 | 0,78 |
+| Gold läuft ohne Dollar, Yen und Silber davon, dagegen wetten | 55 | 0,74 |
 | Gegen den Schreck beim Ausfall eines Rohstoffs | 16 | 0,68 |
 | Trump schreibt über Iran, mit Öl folgen | 23 | 0,68 |
 | Dollar kaufen, wenn Aktien und Gold zugleich fallen | 9 | 0,65 |

@@ -4,8 +4,8 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 04.01.2027). Es handeln 30 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), sieben Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027) und fünf, die nur andere
-Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027, `nachlegen` ab Anfang Januar). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
+Gruppen (Stand 28.12.2026). Es handeln 32 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), neun Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` ab dem 28.12.2026) und fünf, die nur andere
+Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027, `nachlegen` ab Kirons Merge). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
 ## Wofür jeder Bot da ist (25.12.2026)
@@ -41,6 +41,8 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `nachlegen` | misst, ob ein zweiter Einsatz auf Trades, die aus dem Minus zurückkommen, mehr bringt als überall mehr Einsatz | 9 €, davon rund 3 € eigener Anteil |
 | `gold-ausbruch4h-vier` | misst, ob vier Startzeiten ruhiger sind als eine | wie das Original |
 | `oel-schock` | der erste Bot, den der Welt-Checker startet. Misst, ob Öl nach einem Kriegsschock mehr bringt als Öl an anderen Tagen | 1 € |
+| `us100-vorboerse` | misst, wie gut der Broker Orders zum Börsenstart am billigsten Markt ausführt. Daran hängt, ob der Vorteil echt ist | 7 € |
+| `band-ausbruch2h` | geht auf US100, US500 und Dollar/Yen mit einem kräftigen Ausbruch mit. Misst, ob die beste Fassung der Suche auf den billigen Märkten hält | 5 € |
 | **Kirons Hand** | | |
 | `pine-k5` | liefert Kiron Einstiege, er macht den Ausstieg. Zählt nie in der Bot-Summe | |
 
@@ -105,6 +107,10 @@ Wer als Nächstes geht, entscheiden die festen Regeln nach 15 und 40 Trades, nic
   18.11.2026 keinen achten Gold-Bot gewollt, sein Auftrag vom 23.12.2026 geht vor. Beschreibung in [uebung.md](uebung.md).
   Dazu `oel-schock` auf demselben Konto, der ab dem 04.01.2027 Öl kauft, wenn der Welt-Checker einen neuen Kriegsschock meldet (Kirons
   Worte vom 25.12.2026). Beschreibung in [oel-schock.md](oel-schock.md).
+  Dazu `us100-vorboerse` auf Account 2, der ab dem 28.12.2026 den Ausbruch aus der letzten Stunde vor dem New Yorker Börsenstart handelt (Kirons
+  Worte vom 25.12.2026, nur noch billige Märkte). Beschreibung in [us100-vorboerse.md](us100-vorboerse.md).
+  Dazu `band-ausbruch2h` auf Account 4, der ab dem 28.12.2026 Ausbrüche aus dem Bollinger-Band auf US100, US500 und Dollar/Yen handelt.
+  Beschreibung in [band-ausbruch2h.md](band-ausbruch2h.md).
   Dazu `nachlegen` auf Account 1. Er setzt mit 5 € ein zweites Mal auf einen Trade von sieben anderen Bots, wenn er aus dem Minus zurückkommt (Kirons Worte vom
   25.12.2026). Beschreibung in [nachlegen.md](nachlegen.md).
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der

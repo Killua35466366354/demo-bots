@@ -2075,6 +2075,84 @@
    }
   },
   {
+   "id": "us100-vorboerse",
+   "name": "US100 vor dem Börsenstart",
+   "konto": "Account 2",
+   "standby": null,
+   "seit": null,
+   "start": null,
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "übt (0 von 100 Trades)",
+   "vorab": "suche/VORAB_us100_vorboerse.yaml",
+   "test": "Übungs-Bot, kein versiegelter Test bestanden. Rückblick Januar 2024 bis Oktober 2026 760 Trades, Gewinnfaktor 1,18 bei einem Punkt Rutschen und 1,10 bei drei Punkten. Jeder sechste Lauf mit verschobenen Wochen war so gut, es kann Glück sein.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
+   "id": "band-ausbruch2h",
+   "name": "Ausbruch aus dem 2-Std.-Band",
+   "konto": "Account 4",
+   "standby": null,
+   "seit": "2026-12-25",
+   "start": "2026-12-25",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_band_ausbruch2h.yaml",
+   "test": "Kein versiegelter Test. 01/2024 bis 10/2026 nach Kosten 343 Trades, Gewinnfaktor 1,52, plus 317 Euro bei 5 Euro Risiko. 2022/23 plus 127 Euro, 06/2015 bis 2018 plus 295 Euro. Erwartet wird höchstens die Hälfte.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
+   }
+  },
+  {
    "id": "pine-k5",
    "name": "Pine-Gold Hand auf Account 5",
    "konto": "Account 5",

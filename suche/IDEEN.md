@@ -564,3 +564,9 @@ News-Checker müsste also in rund 58 von 100 Wochen richtig liegen, nur um bei n
 Haltezeit nie +0,25 R hatte und unter null steht, wird geschlossen: 2024 bis 10/2026 −73 R gegen den Bot (p 0,65). Eine 2022/23 gelernte
 Tabelle aus Stand, bestem Stand und Zeit: −14 R (p 0,46). An jeder Marke von −0,75 bis +3 R bringt der Rest eines Trades im Schnitt noch
 Gewinn, 2015 bis 2018 auch. Die besten 5 von 100 Trades machen den ganzen Gewinn. Frühere Ausstiege nicht wieder prüfen.
+
+**Verkettete Nachrichten (25.12.2026, Kirons Wunsch "andere Schlagzeilen verbunden über die Zeit mit bestimmten anderen Schlagzeilen"):** Weltweite
+Nachrichten-Zählung seit 2014 (GDELT), 264 Signale, 32 Geschichten, 88 Märkte, fünf lernende Verfahren und ihr Mittel, dazu die Frage nach der Schwankung.
+Ergebnis `suche/ergebnis_nachrichten_ketten.md`, 0 von 13 bestanden. Eine Geschichte kündigt die nächste ein wenig an (Blockade vor Öl und Gas), der Kurs weiß es
+dann schon. Das beste Verfahren brachte 91 € in drei Jahren, und das nur wegen eines Öl-Trades (+100 €) elf Tage vor dem Iran-Krieg. Nicht mit anderen Schwellen,
+Fenstern, Paaren oder Märkten auf denselben Jahren neu rechnen.

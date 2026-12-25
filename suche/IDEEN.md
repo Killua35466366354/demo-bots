@@ -570,3 +570,7 @@ Nachrichten-Zählung seit 2014 (GDELT), 264 Signale, 32 Geschichten, 88 Märkte,
 Ergebnis `suche/ergebnis_nachrichten_ketten.md`, 0 von 13 bestanden. Eine Geschichte kündigt die nächste ein wenig an (Blockade vor Öl und Gas), der Kurs weiß es
 dann schon. Das beste Verfahren brachte 91 € in drei Jahren, und das nur wegen eines Öl-Trades (+100 €) elf Tage vor dem Iran-Krieg. Nicht mit anderen Schwellen,
 Fenstern, Paaren oder Märkten auf denselben Jahren neu rechnen.
+
+**Fehler-Suche in den Nachrichten-Trades** (Kirons Auftrag vom 25.12.2026, 15:41 UTC). Ergebnis `suche/ergebnis_nachrichten_fehler.md`. Bei den 72 größten von 325 Verlusten
+wurden Zölle, Angriffe oder Drohungen meist binnen zwei Tagen zurückgenommen, oder der Kurs war schon gelaufen. Das zweite gilt für Gewinner fast genauso oft. Vier Weglass-Regeln
+aus den Jahren bis Juni 2025 halfen danach in der erwarteten Richtung, aber keine ist belegt, und der Rest bleibt im Minus.

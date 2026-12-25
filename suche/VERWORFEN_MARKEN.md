@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 467 Einträgen in `suche/VERWORFEN.md` lassen sich 204 mit Trades und Gewinnfaktor einordnen. 126 davon sind klar
-schlecht, 69 hatten zu wenig Daten für ein sicheres Nein.
+Von 474 Einträgen in `suche/VERWORFEN.md` lassen sich 205 mit Trades und Gewinnfaktor einordnen. 126 davon sind klar
+schlecht, 70 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 69 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (179) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (185) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -78,6 +78,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Die Börse im Schreck nach Krieg oder Zöllen kaufen | 47 | 0,98 |
 | Supertrend des S&P 500, USD/JPY in Gegenrichtung | 67 | 0,97 |
 | Die nächste Schlagzeile vorhersagen und danach handeln | 136 | 0,93 |
+| Schlechte Nachrichten-Trades vorher weglassen (vier Regeln) | 130 | 0,93 |
 | US100 Kanal, nur Käufe | 163 | 0,92 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
 | Gegen eine übertriebene Bewegung nach einer Nachricht | 84 | 0,84 |

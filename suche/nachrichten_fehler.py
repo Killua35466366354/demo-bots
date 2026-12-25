@@ -107,7 +107,7 @@ def rechnen(ordner: pathlib.Path) -> tuple[pd.DataFrame, dict]:
     kurse = Kurse(ordner)
     t = merkmale(trades_laden(ordner, kurse, regel_trades), kurse, ordner)
     regeln, u = weglassen(t), regel["urteil"]
-    spaet = (t["ein"] >= u["pruefung_ab"]).to_numpy()
+    spaet = (t["ein"] >= pd.Timestamp(u["pruefung_ab"])).to_numpy()
     r, woche = t["r"].to_numpy(), t["ein"].dt.to_period("W").astype(str).to_numpy()
     aus: dict = {"regeln": {}}
     for name in regeln:

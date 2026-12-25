@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-25, 551 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-25, 553 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -162,6 +162,7 @@ Stand 2026-12-25, 551 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 150. **Phasen beurteilen.** Ein Blick auf den einzelnen Trade beim Einstieg trennte gute und schlechte Gold-Trades besser als ein Urteil für eine ganze Woche, zwei Wochen oder einen Monat. Und der faire Gegner für jede Bremse ist ein fester Einsatz mit demselben Durchschnitt, weil weniger Gold den Rückgang immer senkt.
 151. **Der Rückblick erkennt Verlierer, kaum Gewinner.** Zehn Arten, aus 9.864 mechanischen Regeln die besten auszusuchen, je Jahr nur mit dem Wissen von damals: keine bestand. Wer im Rückblick klar verlor, war im Jahr danach nur in 26 bis 39 von 100 Fällen im Plus, wer bestand in 53, wer knapp durchfiel in 46 bis 48. Vom Gewinn durch Anpassen kam ein Zehntel an. Darum schließt der Rückblick nur aus, und erst neue Trades auf Demo entscheiden.
 152. **Auch Demo braucht viele Trades.** Eine Strategie ohne jeden Vorteil schafft nach 100 Demo-Trades in 23 von 100 Fällen einen Gewinnfaktor von 1,2, nach 400 noch in 7. Rückblick und Demo zählen darum zusammen, und erst rund 570 neue Trades wiegen so viel wie das Vorwissen. Eine Idee mit 30 Trades im Jahr braucht über drei Jahre bis zum ersten Urteil.
+153. **Was ein lernendes Programm wirklich lernt.** Vor dem Start nachsehen, welche Warnungen es gibt. Der Gold-Aufpasser hatte aus steigenden Goldjahren gelernt, dass Verkäufe verlieren, und lag 2026 falsch, als Gold auch fiel. Ein Programm, das aus wenigen Jahren lernt, lernt deren Richtung mit.
 
 ## Einträge
 
@@ -270,6 +271,8 @@ Stand 2026-12-25, 551 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Trades der Bots nur in Richtung der ersten Stunde nach Fed, Inflation und Arbeitsmarkt | Gold, US100, US500, DAX, Nikkei, USD/JPY | 5 Min. | 2024 bis 10/2026 218 Trades +73 R, Gewinnfaktor 2,0, 2022/23 141 Trades +57 R, 2,2, 2015 bis 2018 229 Trades +7 R, 1,1. Vorher festgelegte Hürde (eigener Anteil in allen drei Zeiträumen über null) an 2015 bis 2018 mit -2 R verfehlt. Zehn Termine brachten 571 von 773 €. Läuft ab 11.01.2027 als Übungs-Bot mit-nachricht (Regel 14) mit Spielgeld. | Kandidat, nicht bestanden | nicht stabil über die Jahre |
+| – | Fünf Umbauten des Gold-Aufpassers | Gold | je Trade | In den Lernjahren schlug nur die Fassung ohne Kauf oder Verkauf die heutige (+15 gegen +14 %), ab 2024 106 statt 104 € im Monat, im Rauschen. Die anderen vier +3 bis +9 %. Fassung 2 zählt ab 04.01.2027 auf Papier mit. Ergebnis im Projektordner komitee-wechsler-2026-12-04/gold-aufpasser-2026-12-25/ERGEBNIS.md. | im Test durchgefallen | nicht besser als die Basis |
 | – | Ausbruch bei Aktien, wenn der Yen mitmacht | US100, US500, DAX, Nikkei | 2 Std. | 369 Trades von 2024 bis 2026, Gewinnfaktor 0,91, -15,0 R, 2022 und 2023 0,91, 2015 bis 2019 0,76. Ohne die Bedingung war es besser. Von 10 etwas anderen Fassungen war keine im Plus, zufällige Einstiege waren meist genauso gut. Gerechnet mit der Strategie-Werkstatt (demo-bots werkstatt/, Regeln suche/VORAB_werkstatt.yaml). | im Test durchgefallen | Gewinnfaktor zu klein, Zufall nicht geschlagen |
 | – | Schub auf mehreren Börsen am selben Tag | US100, US500, DAX, Nikkei | 4 Std. | 406 Trades von 2024 bis 2026, Gewinnfaktor 0,71, -55,0 R, 2022 und 2023 1,01, 2015 bis 2019 0,87. Ohne die Bedingung war es besser. Von 9 etwas anderen Fassungen war keine im Plus, zufällige Einstiege waren meist genauso gut. Gerechnet mit der Strategie-Werkstatt (demo-bots werkstatt/, Regeln suche/VORAB_werkstatt.yaml). | im Test durchgefallen | Gewinnfaktor zu klein, Zufall nicht geschlagen |
 | – | Brent gegen WTI, wenn der Abstand weit ist | Öl | Tag | Spur, nicht gebaut. 27, 13 und 16 Trades je Zeitraum, Gewinnfaktor 1,61, 3,10 und 3,46 im Rückblick, aber nur rund fünf Trades im Jahr und ohne Bezug zu Gold. Ergebnis im Projektordner komitee-wechsler-2026-12-04/gold-ruhe-2026-12-25/runde3/ERGEBNIS.md. | Kandidat, nicht bestanden | zu wenige Trades |

@@ -860,9 +860,9 @@ def test_die_kopierer_laufen_in_einem_schritt_des_15_minuten_laufs():
     assert ("--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml "
             "--regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_v1_regelmaessig_bot.yaml "
             "--regel suche/VORAB_verbund_bot.yaml --regel suche/VORAB_gold_karte_bot.yaml "
-            "--regel suche/VORAB_wochenplan_bot.yaml") in b["run"]
+            "--regel suche/VORAB_wochenplan_bot.yaml --regel suche/VORAB_mit_nachricht_bot.yaml") in b["run"]
     assert b["run"].count("python -m suche.buendel_bot $REGELN") == 2 and "--dry-run" in b["run"]
-    assert "tests/test_buendel_bot.py tests/test_verbund.py tests/test_gold_karte.py tests/test_wochenplan.py" in b["run"] and "touch .tests-ok/buendel" in b["run"]
+    assert "tests/test_buendel_bot.py tests/test_verbund.py tests/test_gold_karte.py tests/test_wochenplan.py tests/test_mit_nachricht.py" in b["run"] and "touch .tests-ok/buendel" in b["run"]
     assert b["continue-on-error"] is True and "!cancelled()" in b["if"]
     assert pos["krypto4h"] < pos["buendel"] < pos["vergleich"]
     # nie die erste Regel von buendel9 mit 9 Mitgliedern
@@ -870,7 +870,7 @@ def test_die_kopierer_laufen_in_einem_schritt_des_15_minuten_laufs():
     assert {x.name for x in bb.LAUFENDE_REGELN} == {"VORAB_buendel9_ohne_gold.yaml", "VORAB_gold_buendel_bot.yaml",
                                                     "VORAB_v1_wachsend_bot.yaml", "VORAB_v1_regelmaessig_bot.yaml",
                                                     "VORAB_verbund_bot.yaml", "VORAB_gold_karte_bot.yaml",
-                                                    "VORAB_wochenplan_bot.yaml"}
+                                                    "VORAB_wochenplan_bot.yaml", "VORAB_mit_nachricht_bot.yaml"}
 
 
 # ---------- V1 mit wachsendem Einsatz auf "Account 3" (Kirons Wahl vom 26.11.2026 13:36 UTC) ----------
@@ -906,7 +906,7 @@ def test_v1_regel_kopiert_die_9_bots_mit_2_prozent_und_ohne_bremse():
     assert V1["kopieren"]["frist_minuten"] == 30
     assert V1["sperr_maerkte"] == ["BTCUSD", "ETHUSD"] and V1["buendel_auf_konto"] == ["v1-wachsend"]
     assert "auslaufend" not in V1 and bb.ALLE_KOPIERER == ("buendel9", "gold-buendel", "v1-wachsend", "verbund",
-                                                                      "v1-regelmaessig", "gold-karte", "wochenplan")
+                                                                      "v1-regelmaessig", "gold-karte", "wochenplan", "mit-nachricht")
 
 
 def test_v1_echtes_konto_ist_account_3_wie_krypto_bollinger_und_keins_der_mitglieder():
@@ -924,7 +924,7 @@ def test_v1_echtes_konto_ist_account_3_wie_krypto_bollinger_und_keins_der_mitgli
     assert echt not in mitglieder
     andere = {b for b, aid in k["zuordnung"].items() if str(aid) == echt}
     andere |= {b["bot"] for b in mitnutzer.bots() if b["konto"] == echt}
-    assert andere == {"krypto-bollinger", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan"}
+    assert andere == {"krypto-bollinger", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan", "mit-nachricht"}
     assert set(krypto_bollinger_bot.MAERKTE.values()) == set(V1["sperr_maerkte"])   # jeder Markt des Nachbarn gesperrt
 
 

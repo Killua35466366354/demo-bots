@@ -43,7 +43,7 @@ EINZELN = ("krypto-bollinger", "krypto-ausbruch4h", "welt-ausbruch4h", "modell-i
            "gold-ausbruch4h", "tokio-usdjpy", "uebung-gold-hoch15", "uebung-gold-schub", "uebung-krypto-us100",
            "uebung-krypto-band4h", "uebung-coinbase", "gold-praezise", "oel-schock", "us100-vorboerse",
            "band-ausbruch2h")      # Stop-Abstand steht in `dist`
-KOPIEN = ("buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan", "nachlegen")      # Stop-Abstand ist Einstieg minus `stop_start`
+KOPIEN = ("buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan", "nachlegen", "mit-nachricht")      # Stop-Abstand ist Einstieg minus `stop_start`
 TEILE = ("gold-grossbox",)                                 # ein Trade aus mehreren `teile`, jeder mit eigenem Schluss
 RUNDEN = ("gold-ausbruch4h-vier",)                         # Stücke in stuecke.jsonl (wie EINZELN), Runden in trades.jsonl
 # Nur Bots aus demselben Workflow (demo-bots.yml). Die Dateien der Pine-Bots, Scalper, Gold-Staffel und Gold-Zonen schreibt

@@ -24,7 +24,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ZIEL = pathlib.Path("/mnt/project-files/strategie-ki/live")
 GENAU = 5                                   # so viele Monate stehen genau in lage.md
-KOPIERER = {"buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan", "nachlegen",
+KOPIERER = {"buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig", "verbund", "gold-karte", "wochenplan", "nachlegen", "mit-nachricht",
             "gold-grossbox-weiter125"}      # ihre Trades gibt es schon bei der Quelle, in Summen zählen sie nicht doppelt
 MAERKTE = ("US100", "US500", "US30", "DE40", "UK100", "J225", "GOLD", "USDJPY", "BTCUSD", "ETHUSD", "OIL_BRENT")
 SPALTEN = ["bot", "markt", "richtung", "ein", "aus", "r", "euro", "spaet_min", "gebuehr_r", "grund"]

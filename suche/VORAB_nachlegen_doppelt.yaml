@@ -1,0 +1,32 @@
+# Doppelter Einsatz beim Nachlegen auf Gold: ein einziger Blick nach 50 fertigen Gold-Trades (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Kirons Worte vom 25.12.2026 18:58 UTC: der Einsatz soll dort höher sein, wo es besonders gut aussieht. Fünf Muster vor dem Kauf sind dafür durchgefallen
+# (suche/ergebnis_hoher_einsatz.md). Übrig blieb das Nachlegen auf Gold (suche/nachlegen_bot.py). Im Rückblick war es in allen vier Zeiträumen 0,2 bis 0,3 R je
+# Trade besser als die übrigen Gold-Trades. Diese Jahre waren aber schon gesehen. Darum entscheiden hier nur neue Trades auf Demo.
+#
+# Aufgeschrieben am 25.12.2026, vor dem ersten fertigen Trade des Bots. Versiegelt über das Protokoll (Schlüssel VORAB_nachlegen_doppelt). Kein Programm
+# ändert danach etwas von selbst. Eine neue Regel bekommt eine neue Datei.
+
+nachlegen_doppelt:
+  frage: "Verdient der Bot nachlegen auf Gold genug, dass er dort 10 € statt 5 € Spielgeld je Trade einsetzen soll?"
+  gezaehlt:
+    trades: "journal/nachlegen/trades.jsonl, nur epic GOLD, eröffnet ab dem 25.12.2026 18:51 UTC (Kirons Merge). Die zwei Stücke der Groß-Box zählen als ein Trade (gold_karte.je_trade)"
+    r: "R wie im Journal des Bots, mit Spread, Rutschen und Gebühr über Nacht"
+    fassung: "Ändert sich vorher, welche Trades der Bot macht oder wie viel R sie bringen, beginnen die 50 neu"
+  blick: "Einmal, in der ersten Mittwochsrunde des Verbesserungs-Komitees, in der 50 Gold-Trades fertig sind. Gerechnet wird mit genau den ersten 50. Kein Blick davor, keiner danach"
+  huerden:                      # alle drei müssen gelten, verglichen wird der genaue Wert
+    besser_als_die_quellen: "Das mittlere R der 50 Trades liegt über dem mittleren R aller Gold-Trades der Quellen gold-grossbox, gold-cb, gold-zonen und gold-ausbruch4h, die in derselben Zeit eröffnet wurden und fertig sind"
+    gewinnfaktor_ab: 1.3
+    ohne_die_drei_besten: "Die Summe der übrigen 47 Trades ist über null"
+  folge:
+    bestanden: "Karte an Kiron mit dem Ergebnis, dem größten Rückgang und dem möglichen Verlust in Euro (vier Trades zugleich wären 40 € statt 20 €). Nur sein Ja und ein eigener PR ändern den Einsatz, nur auf Gold und nur mit Spielgeld"
+    nicht_bestanden: "Es bleibt bei 5 €. Dieselbe Frage kommt mit diesen Trades nicht noch einmal"
+    pause: "Steht der Bot vorher in seiner Pause (-25 R), gilt die Prüfung als nicht bestanden"
+  auskunft:                     # vorher gemessen, damit niemand mehr hineinliest, als 50 Trades sagen können
+    dauer: "Rund neun Gold-Trades im Monat, also etwa Mitte Juni 2027"
+    chance_zu_bestehen:         # gezogen aus den Gold-Trades des Rückblicks ab 2022, je Fall 50 Trades
+      so_gut_wie_im_rueckblick: 0.51
+      halber_vorteil: 0.33
+      nur_so_gut_wie_die_quellen: 0.19
+      ohne_jeden_gewinn: 0.07
+    ehrlich: "Auch ein guter Bot fällt hier in der Hälfte der Fälle durch, und einer ohne eigenen Vorteil besteht in einem von fünf. Bestehen ist ein Hinweis und kein Beweis. Für echtes Geld zählt es nicht, dort gilt Regel 14"

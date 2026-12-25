@@ -583,3 +583,7 @@ Wirklich auffällig ist der 23.03.2026.
 **Gold-Bots an Nachrichten anpassen** (25.12.2026, 0 von 2 bestanden). Vier von fünf Verlusten in den 14 schlechtesten Gold-Wochen kamen ohne Nachricht, Gold lief dort nur hin und her. Nach einem Verlust
 auf den nächsten Ruck warten (+56 R gegen gleich viel weniger Einsatz, p 0,25) und ein monatlich lernender Einsatz (p 0,29) schlugen den Zufall nicht, auf 80 echten Demo-Trades lag die erste Regel falsch herum.
 Bei der ersten Nachricht gegen den Trade schließen hätte 109 R gekostet. Nicht mit anderen Ruck-Grenzen neu rechnen.
+
+**Aus Minus-Trades noch Gewinn holen** (Kirons Auftrag vom 25.12.2026, 16:52 UTC). Ergebnis `suche/ergebnis_gegeneinander.md`, durchgefallen. In den Lernjahren verlor noch einmal einsteigen immer, Umdrehen am
+Stop brachte rund null. Die einzige Spur, eine Position schließen, wenn der Stop eines gegenläufigen Bots fällt (+50 R), kostete ab 2024 15 R (137 Positionen, p 0,85). Seit dem 26.12.2026 zählt der
+Minus-Prüfer im Projektordner `verbesserung/minus-pruefer/` acht andere Ausgänge an den echten Demo-Trades nach vorn, mit festen Blicken bei 100, 200 und 400 Trades.

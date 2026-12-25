@@ -17,7 +17,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | Bot | Aufgabe | Plan im Monat |
 |---|---|---|
 | **Weg zu echtem Geld** | *stehen auf der Liste für das eine Bot-Konto* | |
-| `gold-grossbox` | Hauptverdiener, handelt am häufigsten. Geplant ist, auf dem echten Konto ab Februar nur seine Trades mit dem Tagestrend zu kopieren | 11 € |
+| `gold-grossbox` | Hauptverdiener, handelt am häufigsten. Verdient seine Kosten aber nur 1,6-fach (ab 2022) und 1,9-fach (ab 2024), zu wenig für Regel 15 in `CLAUDE.md`. Auf Demo läuft er unverändert weiter, weil `gold-praezise`, `gold-karte`, `verbund` und `wochenplan` seine Trades nachmachen. Echtes Geld höchstens ab Februar und nur für Trades mit dem Tagestrend (2,6-fach und 3,5-fach). Den Trend schreibt er zu jedem neuen Trade ins Journal | 11 € |
 | `gold-zonen` | Gold an Zonen, wenige Trades mit weitem Ziel | 5 € |
 | `gold-cb` | seltene große Gewinne in Gold, Urteil nach eigenem Plan Ende Januar | 2 € |
 | `gold-ausbruch4h` | ruhiger Gold-Bot mit weitem Stop, die Kosten sind fast null | 2 € |

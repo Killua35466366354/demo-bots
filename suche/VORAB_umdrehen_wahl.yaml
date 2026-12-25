@@ -1,0 +1,76 @@
+# Umdrehen nach einem Verlust, aber nur im passenden Moment. Dazu Nachlegen, wenn ein Trade aus dem Minus zurückkommt.
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Versiegelt, sobald die Prüfsumme im
+# Protokoll steht (Schlüssel VORAB_umdrehen_wahl). Danach wird 01/2024 bis 10/2026 einmal gerechnet.
+umdrehen_wahl:
+  anlass: >-
+    Kiron, 25.12.2026 17:28 UTC: "Kannst du das nach dem Verlust umdrehen, nochmal ein bisschen spezifischer machen, sodass du dann
+    nicht immer direkt umdrehst, sondern eventuell abschätzt, wann du immer umdrehen solltest". Und gleich danach: länger drinbleiben
+    als eine Stunde, wenn es im Minus ist, so früh wie möglich im Plus raus, schlechte Einstiege lassen oder umdrehen.
+  neu_daran: >-
+    Umdrehen nach jedem Verlust ist verworfen (Archiv nach-dem-stop-14-bots, Lernjahre rund null). Hier wird ausgewählt, wann. Das
+    wurde noch nie gerechnet, weder in den Lernjahren noch danach.
+  programm: suche/umdrehen_wahl.py
+  programm_sha256: ed4130f7075c9ba6dba82246218ac8b1c1a6ab66d496d4719977a4a152ec1dcf
+  trades: Projektordner verbesserung/minus-2026-12-25/trades_14_bots.csv.gz, 14 Bots auf Gold, US500, US100, DAX, FTSE, Nikkei und USD/JPY
+  trades_sha256: 5b209f900a98ffa6d16b4018ebd8beebe9c8adc9560945bd50ddfac50ad113a3
+  gefunden_an: >-
+    2015 bis 2018 und 2022 bis 2023, 2.773 Verluste am Stop. Angesehen wurden 32 Merkmale, 11 Ausstiege, 74 einfache Regeln, 18
+    gelernte Schätzungen (dazu 10 ohne oder nur mit einer Gruppe von Merkmalen) und 9 Fassungen fürs Nachlegen. Drei davon kommen
+    ins Urteil. Nach so viel Suchen sehen die Zahlen der Lernjahre besser aus, als sie sind.
+  bekannt_ab_2024: >-
+    Die Summen der Bots sind bekannt, daran wurden sie ausgesucht. Bekannt ist auch, dass der zweite Ausbruch des Tages beim Tokio-Bot
+    ohne Auswahl −0,9 R in 250 Trades brachte und dass Umdrehen nach jedem Verlust im November 2026 auf Demo gut aussah (+55 R,
+    davon 39 R aus einer Woche). Von den drei Regeln wurde ab 2024 nur die Zahl der Fälle gezählt (197 und 450 Verluste).
+  gemeinsam:
+    einstieg: >-
+      Eröffnung der dritten 5-Minuten-Kerze nach der Kerze, in der der Stop fiel, also rund zehn Minuten später. Die Kerze wird gesucht, die
+      Zeiten der Listen liegen daneben. Höchstens ein umgedrehter Trade je Markt zur selben Zeit.
+    ausstieg: >-
+      Stop ein alter Stop-Abstand entfernt. Danach folgt er zwei Abstände hinter dem besten Kurs. Spätestens nach 1.380 Kerzen (rund fünf
+      Handelstage) ist Schluss. Stop vor allem anderen, auch in der Einstiegskerze (das ist schon die strenge Lesart).
+    kosten: Spanne und Gebühr über Nacht wie bei Capital.com, 6,5 und 2,0 Prozent im Jahr, bei USD/JPY je 2,0
+  regeln:
+    U1_in_den_trend: >-
+      Umdrehen nur, wenn der Kurs mindestens eine halbe übliche Tagesspanne auf der neuen Seite seines 20-Tage-Schnitts liegt und kein anderer
+      Bot im selben Markt (alle Aktienindizes zählen als einer) noch in der alten Richtung offen ist. Warum: Der Verlierer stand gegen den
+      Trend, und kein zweiter Bot sieht es anders. Lernjahre 355 Trades, +90,9 R, Gewinnfaktor 1,44, jedes Jahr im Plus.
+    U2_gelernte_schaetzung: >-
+      Eine lineare Schätzung aus 31 Merkmalen (Trend, Tempo, Verlauf des Trades, Uhrzeit, US-Termine, andere Bots) sagt das Ergebnis nach
+      dem Umdrehen an. Umgedreht wird bei den besten 30 von 100, Grenze aus den Lernjahren. Lernjahre blind, je Jahr ohne dieses Jahr gelernt,
+      631 Trades, +110,0 R, Gewinnfaktor 1,30.
+    Z1_nachlegen_nach_dem_comeback: >-
+      War ein Trade ein halbes R im Minus und schließt danach eine Kerze mindestens ein Viertel R im Plus, wird rund zehn Minuten später noch
+      einmal gekauft. Stop und Ausstieg wie beim ersten Einsatz. Warum: In den Lernjahren kostete es am meisten, gerade dann auszusteigen. 1.385 Trades,
+      +224,0 R, Gewinnfaktor 1,45, 2018 im Minus.
+  kosten_zahl: U1 0,26, U2 0,35, Z1 0,48, alle unter 1, keine Fassung fällt weg
+  aussicht: >-
+    Ist der Vorteil von U1 oder U2 echt und so groß wie in den Lernjahren, fällt er ab 2024 nur in etwa 30 von 100 Fällen mit dieser Hürde auf
+    (nötig wären rund 500 Trades). Ein Nein heißt hier also eher "nicht belegt" als "falsch".
+  urteil:
+    zeit: 01.01.2024 bis 30.10.2026, ein Blick
+    bestanden:
+      - mindestens 100 Trades und Gewinnfaktor ab 1,2
+      - mit 1,5-fachen Kosten ab 1,0
+      - Gewinnfaktor über 1,0 bis 31.05.2025, danach und in 2026
+      - p höchstens 0,05 nach Holm über drei Regeln (ganze Wochen gezogen, 20.000 Ziehungen, einseitig)
+      - >-
+        Vergleich mit gleichem Wochentag, p höchstens 0,05. U1 und U2 um ganze Wochen verschoben, Z1 gegen Nachlegen nach gleich langer Zeit in
+        zufälligen Trades desselben Bots am selben Wochentag
+    reicht_zum_ueben_auf_demo: >-
+      Regel 14 verlangt ein Plus nach Kosten. Hier strenger: mindestens 60 Trades, dieselben Hürden für Gewinnfaktor, Kosten, Hälften und 2026,
+      Wochentag-Vergleich p höchstens 0,10 und, bei U1 und U2, besser als zufällig gewählte Verluste desselben Bots (p höchstens 0,10). Höchstens
+      die beste davon wird ein Übungs-Bot, und nur nach Absprache mit dem Bot-Rat über Konto und Woche.
+    auskunft: >-
+      je Jahr, Bot und Markt, 0 bis 60 Minuten Verspätung, Umdrehen nach jedem Verlust, Nachrichten-Tabelle, U1 ohne die Groß-Box (sie handelt seit
+      dem 25.12.2026 nur noch mit dem Tagestrend), echte Demo-Trades seit dem 02.11.2026.
+  zweite_frage_nur_auskunft: >-
+    Im Minus nach 1 bis 120 Stunden raus (13 Zeiten), zurück am Einstieg oder knapp darüber raus (12 und 15 Fassungen), Trades gegen den Trend
+    weglassen oder gleich umdrehen. In den Lernjahren machte jeder frühe Ausstieg bis 24 Stunden Minus, ab 36 Stunden rund null. Darum gibt es
+    hier nichts zu bestehen, die Tabelle ab 2024 zeigt nur, ob es so geblieben ist. Programm erkunden/lang24.py im Projektordner
+    verbesserung/umdrehen-2026-12-25, sha256 05c359ad96f2f6743a9b482a8c23f51d52158133606ffcdd214ca39992e2a017.
+  folge_durchgefallen: Eintrag ins Archiv, keine andere Auswahl, kein anderer Ausstieg und keine andere Marke auf denselben Jahren.
+  probe: >-
+    Kurse nach sechs Stichtagen durch andere ersetzt, Merkmale und fertige Trades davor bleiben gleich, 0 Unterschiede
+    (python3 -m suche.umdrehen_wahl probe, 25.12.2026). Die Probe fand vorher einen echten Fehler beim Zuordnen der nachgelegten Trades,
+    er ist behoben.

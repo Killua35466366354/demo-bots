@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 499 Einträgen in `suche/VERWORFEN.md` lassen sich 224 mit Trades und Gewinnfaktor einordnen. 134 davon sind klar
-schlecht, 81 hatten zu wenig Daten für ein sicheres Nein.
+Von 506 Einträgen in `suche/VERWORFEN.md` lassen sich 228 mit Trades und Gewinnfaktor einordnen. 137 davon sind klar
+schlecht, 82 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 81 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (191) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (194) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -90,6 +90,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Die nächste Schlagzeile vorhersagen und danach handeln | 136 | 0,93 |
 | Schlechte Nachrichten-Trades vorher weglassen (vier Regeln) | 130 | 0,93 |
 | US100 Kanal, nur Käufe | 163 | 0,92 |
+| Nach einem Verlust umdrehen, nur in den Trend | 155 | 0,91 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
 | Gegen eine übertriebene Bewegung nach einer Nachricht | 84 | 0,84 |
 | Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
@@ -155,6 +156,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
 | Bündel aus allem, was im Rückblick ab 1,15 lag | 2.285 | 0,94 |
 | Kirons Pine A und B auf 21 Märkten | 2.390 | 0,94 |
+| Nach einem Verlust umdrehen, wenn eine gelernte Schätzung ja sagt | 372 | 0,94 |
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
 | Ausbruch über das Hoch oder Tief der Vorwoche | 295 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
@@ -169,6 +171,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
+| Nach einer Stunde im Minus umdrehen | 2.091 | 0,89 |
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Mehrere Zeitebenen mit früherem Gewinnziel | 2.884 | 0,88 |
@@ -204,6 +207,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bild-Modell, gewichtete Bildpunkte | 2.185 | 0,82 |
 | Tage mit ähnlicher Nachrichtenlage | 160 | 0,82 |
 | Spiegel: Vorhersage-Modell, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 2.741 | 0,81 |
+| Alle Signale umdrehen und nach 1 oder 4 Stunden raus | 4.474 | 0,81 |
 | Währungen mit steigender gegen solche mit fallender Inflation | 102 | 0,80 |
 | 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |

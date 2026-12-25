@@ -1,0 +1,45 @@
+# Trades andersherum handeln und nach einer oder vier Stunden raus.
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Versiegelt, sobald die Prüfsumme im Protokoll steht
+# (Schlüssel VORAB_umdrehen_stunde). Danach wird einmal gerechnet.
+umdrehen_stunde:
+  anlass: >-
+    Kiron, 25.12.2026 17:56 UTC: "kann man versuchen, die im Minus raus nach einer Stunde irgendwie zu reversen, also da, wo der Kauf oder
+    Verkauf wäre, einen neuen anderen Trade platzieren, der sozusagen das Gegenteil macht, also statt verkaufen kauft und statt kauft verkauft und
+    dann im Minus beziehungsweise dann im Plus nach einer Stunde oder nach 4 Stunden rausgeht."
+  neu_daran: >-
+    Umgedreht wurde bisher mit dem alten Ausstieg oder erst nach dem Stop. Mit Ausstieg nach einer oder vier Stunden und nach einer Stunde im
+    Minus wurde es noch nie gerechnet.
+  programm: suche/umdrehen_stunde.py
+  programm_sha256: 2b7fa2801780ce7404dfb8ccc3f2548199118950e20d718c7d59ea58ccd4901b
+  trades: Projektordner verbesserung/minus-2026-12-25/trades_14_bots.csv.gz, dieselben 14 Bots wie in VORAB_umdrehen_wahl.yaml
+  trades_sha256: 5b209f900a98ffa6d16b4018ebd8beebe9c8adc9560945bd50ddfac50ad113a3
+  bekannt: >-
+    Die Bots sind ab 2024 zusammen im Plus (+521 R), daran wurden sie ausgesucht. Wer nach einer Stunde im Minus aussteigt, verliert ab 2024 175 R. Das heißt,
+    die Trades erholen sich danach im Schnitt eher. Beides spricht schon vorher gegen das Umdrehen. Gerechnet wird trotzdem, weil es Kirons Idee ist.
+  fassungen:
+    E: >-
+      Bei jedem Signal das Gegenteil handeln, Einstieg zur ersten 5-Minuten-Kerze danach. Alle Trades, denn beim Einstieg weiß niemand, welcher nach
+      einer Stunde im Minus steht.
+    H: >-
+      Steht ein Trade eine Stunde nach dem Einstieg im Minus (nach Spread) und ist noch offen, wird er geschlossen und rund zehn Minuten später das
+      Gegenteil gehandelt.
+    ausstiege: >-
+      Je Fassung drei: nach 1 Stunde, nach 4 Stunden, oder nach 1 Stunde, wenn der Trade dann im Plus ist, sonst nach 4 Stunden. Zusammen sechs.
+    stop: ein alter Stop-Abstand, er gilt schon in der Einstiegskerze (strenge Lesart)
+    kosten: Spanne und Gebühr über Nacht wie in VORAB_umdrehen_wahl.yaml
+  urteil:
+    zeit: 01.01.2024 bis 30.10.2026, ein Blick. 2015 bis 2018 und 2022 bis 2023 sind Auskunft, 2019 bis 2021 und vor 2015 wird nicht gerechnet
+    bestanden:
+      - mindestens 100 Trades, Gewinnfaktor ab 1,2 und mit 1,5-fachen Kosten ab 1,0
+      - Gewinnfaktor über 1,0 bis 31.05.2025, danach und in 2026
+      - p höchstens 0,05 nach Holm über sechs Fassungen (ganze Wochen gezogen, 20.000 Ziehungen, einseitig)
+      - Vergleich mit gleichem Wochentag (um ganze Wochen verschoben), p höchstens 0,05
+    auskunft: >-
+      dasselbe ohne Kosten, je Jahr und Bot, 0 bis 60 Minuten Verspätung, und wie E aussähe, wenn man vorher wüsste, welche Trades nach einer Stunde
+      im Minus stehen (das geht nicht, es zeigt nur, warum die Idee gut klingt)
+  kosten_zahl: >-
+    Sieb wäre 1 (beweiskraft.kosten_zahl). Mit Streuung 1 R sind es 0,9 (E) und 0,5 (H), mit 0,5 R (kurze Trades) 1,8 und 1,0. Kein Ausschluss, weil Kiron die Idee
+    selbst bringt.
+  folge_durchgefallen: Eintrag ins Archiv, keine anderen Stunden und keine Auswahl auf denselben Jahren.
+  probe: Kurse nach sechs Stichtagen durch andere ersetzt, 0 Unterschiede (python3 -m suche.umdrehen_stunde probe, 25.12.2026)

@@ -1,0 +1,52 @@
+# Gegeneinander: Was tun, wenn zwei Bots auf demselben Markt in verschiedene Richtungen stehen?
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Versiegelt, sobald die Prüfsumme im
+# Protokoll steht (Schlüssel VORAB_gegeneinander). Danach wird 01/2024 bis 10/2026 einmal gerechnet.
+gegeneinander:
+  anlass: >-
+    Kiron, 25.12.2026 16:52 UTC: "Du kannst auch versuchen, mal irgendwie so eine Art von Bot oder Strategie rüberlaufen zu
+    lassen, die guckt, ob eventuell Minusse auf irgendeine Art und Weise noch anders in Profite verwandelt können werden".
+  programm: suche/gegeneinander.py
+  trades: >-
+    Projektordner verbesserung/minus-2026-12-25/trades_14_bots.csv.gz, Prüfsumme unten. 13 Bots auf Gold, US500, US100, DAX,
+    FTSE und Nikkei (Tokio-Ausbruch steht in der Liste, hat auf USD/JPY aber keinen Gegner und zählt nicht mit).
+  trades_sha256: 5b209f900a98ffa6d16b4018ebd8beebe9c8adc9560945bd50ddfac50ad113a3
+  programm_sha256: 9da26642d837e879fda3a6f24ba97bef6128aa801e2df564f0ecd32f6dd27ac7
+  gefunden_an: >-
+    2015 bis 2018 und 2022 bis 2023, ohne die Corona-Jahre. Dort wurden rund 3.900 Minus-Trades angesehen. Schon dort
+    gescheitert und hier nicht mehr gerechnet: nach dem Stop wieder einsteigen (vier Haltezeiten, zwei Stops, alle im Minus),
+    am Stop umdrehen (alle Bots, je Bot), Gebühr über Nacht sparen (zu selten), eine Position in derselben Richtung schließen,
+    wenn ein anderer Bot ausgestoppt wird (kein Unterschied). Der Trade nach dem Stop beim Tokio-Bot ist der zweite Ausbruch
+    des Tages, der am 22.12.2026 schon geurteilt wurde (ab 2024 250 Trades, −0,9 R).
+  bekannt_ab_2024: >-
+    Die Summen der Bots selbst sind bekannt, daran wurden sie ausgesucht. Wie sich gegenläufige Positionen ab 2024 verhalten,
+    wurde nicht angesehen.
+  regel_b:
+    satz: >-
+      Fällt der Stop eines Bots und steht ein anderer Bot in derselben Gruppe (Gold oder Indizes) in der Gegenrichtung, wird
+      dessen Position zur Eröffnung der nächsten 5-Minuten-Kerze geschlossen.
+    warum: >-
+      Der Kurs ist gerade weit für die Position gelaufen, ein anderer wurde dabei aus dem Markt geworfen. In den Lernjahren kam
+      danach öfter ein Rücklauf als ein Weiterlauf.
+    kosten: wie im Trade gebucht, die Spanne zwischen Kauf- und Verkaufskurs wird beim früheren Schluss voll abgezogen. Eine gesparte Gebühr über Nacht zählt nicht
+    lernjahre: 298 Positionen, +50,0 R (vorher +83,2 R, danach +133,2 R), p 0,032, Gold +24,7, Indizes +25,3, 2017 und 2023 im Minus
+  regel_a_nur_auskunft: >-
+    Ein Trade fällt weg, wenn beim Einstieg ein anderer Bot dagegen steht und keiner in derselben Richtung. In den Lernjahren
+    +28,3 R mit p 0,24, zu schwach für ein Urteil. Sie wird mitgerechnet, kann aber nicht bestehen.
+  urteil:
+    zeit: 01.01.2024 bis 30.10.2026, ein Blick, eine Regel
+    gewinn: Summe R aller Bots mit der Regel minus Summe R ohne sie
+    huerden:
+      - mindestens 60 geschlossene Positionen
+      - Gewinn über 0 in beiden Hälften (bis 31.05.2025 und danach) und in 2026
+      - p höchstens 0,05 (ganze Wochen gezogen, 20.000 Ziehungen, einseitig)
+      - besser als frühes Schließen zufälliger Trades desselben Bots am selben Wochentag nach ähnlicher Haltedauer, p höchstens 0,05
+      - Gewinn über 0 auch bei 15 Minuten Verspätung
+    auskunft: je Jahr, je Bot, je Gruppe, 60 Minuten Verspätung, Nachrichten-Tabelle, Regel A
+  folge_bestanden: >-
+    Zweites Programm rechnet nach. Danach Absprache mit Bot-Rat, Verbund-Bot und Echtgeld-Konto und eine Karte an Kiron. Die
+    laufenden Bots bleiben unverändert.
+  folge_durchgefallen: Eintrag ins Archiv, keine andere Fassung auf denselben Jahren.
+  probe: >-
+    Die Entscheidungen bis zu 29 Stichtagen bleiben gleich, wenn alles danach gelöscht wird (python3 -m suche.gegeneinander probe,
+    25.12.2026, 0 Unterschiede).

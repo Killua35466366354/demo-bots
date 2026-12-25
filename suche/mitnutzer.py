@@ -85,7 +85,7 @@ def bots() -> list[dict]:
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import buendel_bot, gold_praezise_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot
-    from suche import oel_schock_bot, scalper_bot
+    from suche import band2h_bot, oel_schock_bot, scalper_bot
     from suche import spaetmelder_bot, tokio_bot, uebung_bots, us100_vorboerse_bot, vix_sprung_bot, welt4h_bot, williams_bot
 
     out = [{"bot": b.bot_id, "konto": scalper_bot.KONTO, "konto_name": scalper_bot.KONTO_NAME, "neu": True,
@@ -158,6 +158,9 @@ def bots() -> list[dict]:
     # US100 vor dem Börsenstart (Kirons Worte vom 25.12.2026, Übungs-Bot nach Regel 14) auf "Account 2" neben Gold-Zonen, das nur Gold handelt.
     out.append({"bot": us100_vorboerse_bot.BOT_ID, "konto": us100_vorboerse_bot.KONTO, "konto_name": us100_vorboerse_bot.KONTO_NAME, "neu": True,
                 "quelle": "suche/us100_vorboerse_bot.py"})
+    # Ausbruch aus dem 2-Std.-Band (Kirons Worte vom 25.12.2026, Übungs-Bot nach Regel 14) auf "Account 4" neben dem Gold 4-Std.-Ausbruch.
+    out.append({"bot": band2h_bot.BOT_ID, "konto": band2h_bot.KONTO, "konto_name": band2h_bot.KONTO_NAME, "neu": True,
+                "quelle": "suche/band2h_bot.py"})
     out += [{"bot": b.bot_id, "konto": b.konto, "konto_name": b.konto_name, "neu": bool(b.neu),
              "quelle": "gold/pine5m_bot.py"} for b in pine5m_bot.BOTS]
     # Der Gold-Hand-Bot öffnet seit dem 10.11.2026 nichts mehr (NEUE_EINSTIEGE), betreut aber offene Trades weiter.

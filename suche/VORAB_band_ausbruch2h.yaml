@@ -1,0 +1,108 @@
+# Übungs-Bot "Ausbruch aus dem 2-Std.-Band" (band-ausbruch2h), live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/band2h_bot.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 25.12.2026. 14:33 UTC, gekürzt: für jeden Markt eine eigene Strategie suchen.
+# 16:13 UTC: Märkte herausnehmen, "wo die Gebühren so hoch sind und die Profitabilität nicht irgendwie deutlich höher ist". 12:33 UTC, gekürzt: es
+# reicht, wenn eine Strategie nach Corona gut läuft, zum Vergleich 2015 bis 2018.
+#
+# Ehrlich vorab:
+# - KEIN versiegelter Test bestanden. Die Einstellungen je Markt stammen aus 06/2015 bis 2018 und 2022/23. Dass es der Ausbruch aus dem Band ist und
+#   dass es diese drei Märkte sind, wurde nach dem Blick auf 2024 bis 2026 entschieden. Gold und Nikkei fielen dabei weg.
+# - Er ist der beste Rest einer großen Suche (rund 1.100 Fassungen je Markt). Darum ist auch der gute Zufallsvergleich (p 0,007) nur eine Auskunft.
+#   Erwartet wird höchstens die Hälfte des Rückblicks.
+# - Eine einzige Einstellung für alle drei Märkte verdient seit 2024 auch, aber weniger (plus 240 Euro, Gewinnfaktor 1,27). Der Unterschied kann
+#   Anpassung sein.
+# - Der US100 war 2022/23 fast bei null (plus 6 Euro), Dollar/Yen 2015 bis 2018 (minus 4 Euro). 2022/23 hing der ganze Gewinn an den zehn besten
+#   Trades.
+# - Er kauft fast immer. Von plus 317 Euro seit 2024 kommen rund 20 Euro aus Verkäufen. Fallen die Indizes lange, findet er weniger Trades.
+# - Der Stop schützt nicht vor einer Kurslücke am Wochenende. Am Sonntag, dem 19.04.2026, verloren zwei Trades zusammen 25 Euro statt 10.
+
+format: 1
+bot:
+  id: band-ausbruch2h
+  name: "Ausbruch aus dem 2-Std.-Band"
+  regel: band2h
+  maerkte: [US100, US500, USDJPY]        # Epics bei Capital.com
+  risiko_eur: 5.0
+  werte:
+    ab_utc: "2027-01-18 00:00"           # der eine neue Übungs-Bot der Woche ab dem 18.01.2027
+    band_n: 20                           # Kerzen für Mitte und Streuung
+    band_breite: 2.0                     # Streuungen
+    rsi: 70                              # Kauf nur darüber, Verkauf nur unter 100 minus diesem Wert, RSI 14
+    vorlauf_kerzen: 40
+    maerkte:
+      US100: {seite: Kauf, trend: false, stop_atr: 1.0, ziel_stops: 1.0, halte_std: 8, nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}}
+      US500: {seite: Kauf, trend: true, stop_atr: 1.0, ziel_stops: 3.0, halte_std: 24, nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}}
+      USDJPY: {seite: beide, trend: true, stop_atr: 2.0, ziel_stops: 0.0, halte_std: 8, nacht_pro_jahr: {kauf: 0.02, verkauf: 0.02}}
+  nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}       # je Markt gilt der Satz oben
+  text: >-
+    Schließt eine 2-Stunden-Kerze (Beginn 18 Uhr New York) über dem Bollinger-Band aus 20 Kerzen und 2 Streuungen und steht der RSI 14 über 70,
+    kauft der Bot zum Markt, bei Dollar/Yen auch gespiegelt nach unten. US100 mit Stop 1 ATR und Ziel im selben Abstand, höchstens 8 Stunden. US500
+    nur mit dem Tagestrend, Stop 1 ATR, Ziel dreimal so weit, höchstens 24 Stunden. Dollar/Yen nur mit dem Tagestrend, Stop 2 ATR, kein Ziel, 8
+    Stunden. ATR 14 aus denselben Kerzen, 5 Euro Risiko, je Markt höchstens ein Trade.
+  rueckblick: >-
+    Kein versiegelter Test. 01/2024 bis 10/2026 nach Kosten 343 Trades, Gewinnfaktor 1,52, plus 317 Euro bei 5 Euro Risiko. 2022/23 plus 127 Euro,
+    06/2015 bis 2018 plus 295 Euro. Erwartet wird höchstens die Hälfte.
+
+rueckblick:                              # suche/band2h_rueckblick.py: dieselben Funktionen wie im Bot, 5-Minuten-Kerzen (Bid)
+  annahmen: >-
+    Kauf zu Beginn der nächsten Kerze, Spread von Capital.com je Viertelstunde als Anteil am Kurs, ein halber Spread Rutschen am Stop, Gebühr
+    über Nacht. Berührt eine Kerze Stop und Ziel, gilt der Stop.
+  hauptzahl:                             # Januar 2024 bis Oktober 2026
+    trades: 343
+    gewinnfaktor: 1.52
+    euro: 317
+    je_jahr_euro: {2024: 149, 2025: 85, 2026: 83}
+    haelften: [1.45, 1.59]
+    treffer: 0.54
+    groesster_rueckgang_r: 8.1           # 40 Euro bei 5 Euro Risiko
+    ohne_die_10_besten_euro: 169
+    zufall_gleicher_wochentag_p: 0.007
+    je_markt: {US100: [146, 1.64, 138], US500: [94, 1.50, 127], USDJPY: [103, 1.38, 52]}       # Trades, Gewinnfaktor, Euro
+  kosten_1_5: {gewinnfaktor: 1.47}
+  spaeter_gekauft_euro: {5_min: 317, 15_min: 214}
+  kerzen_verschoben_euro: {30_min: 157, 60_min: 249, 90_min: 268}                             # Auskunft, Rechnung vom 25.12.2026 vor dem Bau
+  jahre_2022_23: {trades: 223, gewinnfaktor: 1.31, euro: 127, ohne_die_10_besten_euro: -7, zufall_gleicher_wochentag_p: 0.04}
+  jahre_2015_bis_2018: {trades: 433, gewinnfaktor: 1.43, euro: 295, ohne_die_10_besten_euro: 142, zufall_gleicher_wochentag_p: 0.01}
+  kosten_je_trade_r: 0.060               # die Kosten verdient er 4,1-fach, 2022/23 3,5-fach, 2015 bis 2018 3,0-fach (Regel 15)
+  kosten_zahl: 0.60                      # Sieb aus suche/beweiskraft.py, über 1 wäre er nicht gerechnet worden
+  schlimmster_trade_r: -2.7              # US500 über das Wochenende vom 18.04.2026
+  zukunfts_probe: 90 Einstiege seit 2024, danach andere Kurse, kein Trade davor und kein Einstieg änderte sich
+  nachrichten: >-
+    Kein Zusammenhang mit lauten Nachrichtentagen erkennbar. In den 24 Stunden vor Fed, US-Inflation und US-Arbeitsmarkt waren es seit 2024 42 Trades
+    mit minus 9 Euro, 2015 bis 2018 und 2022/23 58 Trades mit plus 63 Euro. Das ist nur Auskunft und keine Regel.
+  gerechnete_fassungen: 1100             # je Markt, danach noch 12 für die gemeinsame Kerzenlänge
+  zusammenhang_mit_laufenden_bots: Tageswerte höchstens 0,08 (Tokio-Ausbruch USD/JPY)
+  erwartung: Die Hälfte des Rückblicks (VK-36), rund 5 Euro im Monat bei 5 Euro Risiko und zehn Trades
+
+konto:
+  name: "Account 4"
+  geteilt_mit: [gold-ausbruch4h]
+  warum_es_geht: >-
+    Der Gold 4-Std.-Ausbruch handelt dort nur Gold. Jeder Bot kennt seine Positionen und fasst fremde nie an. Liegt auf dem Konto schon eine Position
+    in einem dieser drei Märkte, die nicht im Journal steht, öffnet der Bot dort nichts. Eine Order bindet höchstens 40 % des freien Gelds, 200 Euro
+    bleiben frei.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml. Er meldet sich nur bei Capital.com an, wenn etwas offen ist oder eine Kerze zu Ende ging
+  frist_min: 25                          # so lange nach dem Ende der Kerze darf er einsteigen, sonst verfällt das Signal
+  order: Zum Markt, Stop und Ziel liegen sofort beim Broker, beides am Bid gemessen wie im Rückblick
+  schluss: Nach der Haltezeit schließt der erste Lauf zum Markt, gebucht wird nur ein belegter Schluss (suche/schluss.py)
+  nach_einem_schluss: Geht ein Trade nach der Haltezeit zu, zählt erst die nächste Kerze wieder, wie im Rückblick
+  wochenende: Fällt der Ausstieg auf das Wochenende, schließt der erste Lauf am Sonntag
+  pause_r: -25.0                         # Summe seit Start, dann nichts Neues mehr, zurück nur mit Kirons Entscheidung
+
+urteil:
+  nach_40_gewinnfaktor: 0.8
+  nach_40: Darunter Vorschlag an Kiron, den Bot zu stoppen. Sonst läuft er weiter
+  nach_100_gewinnfaktor: 1.0
+  nach_100: Ab diesem Gewinnfaktor und mit einer Summe über 0 übt er weiter, sonst Vorschlag an Kiron, ihn zu stoppen
+  warum_nicht_1_2_nach_40: >-
+    Ein Bot mit dem halben Vorteil des Rückblicks läge nach 40 Trades in 48 von 100 Fällen unter 1,2, einer ohne jeden Vorteil in 68. Unter 0,8 sind es
+    14 und 30, nach 100 Trades unter 1,0 sind es 20 und 51.
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach 100 gezählten
+    Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden und Kirons Wahl. Die Karte
+    muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks (rund zehn Trades im Monat) sind 100 Trades nach zehn
+    Monaten erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu mit einer neuen Regeldatei

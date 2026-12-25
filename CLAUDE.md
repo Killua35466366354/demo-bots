@@ -69,7 +69,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
-    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` der der Woche ab dem 11.01.2027. Dazu kommt
+    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` der der Woche ab dem 11.01.2027, `band-ausbruch2h` der der Woche ab dem 18.01.2027. Dazu kommt
     `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert"). Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
@@ -101,7 +101,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, die alte Gold-Staffel (öffnet seit dem 25.12.2026 nichts Neues), Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -130,7 +130,7 @@ Welcher Bot auf welchem Konto handelt, steht an zwei Stellen. Beide sind die Que
 - `journal/konten.json` unter `zuordnung`: Bots unter der Prüfung nach 15/40 Trades.
 - `python -m suche.mitnutzer`: Bots mit festem Konto im Code (Scalper, beide Gold-Staffeln, Groß-Box, Gold-Zonen, Gold
   4-Std.-Ausbruch und sein Zwilling, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung,
-  Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Bündel ohne Gold,
+  Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold,
   Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte, Wochenplan, Pine-Bots, Gold-Hand).
 
 Mehrere Bots teilen sich ein Konto. Ein Bot darf darum nie fremde Positionen als eigene zählen oder schließen. Die
@@ -191,6 +191,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Fünf Übungs-Bots auf Gold und Krypto (`uebung-*`) | [docs/bots/uebung.md](docs/bots/uebung.md) |
 | Öl nach einem Kriegsschock, startet auf Meldung des Welt-Checkers (`oel-schock`) | [docs/bots/oel-schock.md](docs/bots/oel-schock.md) |
 | US100 vor dem Börsenstart, Orders um 9:16 Uhr New York (`us100-vorboerse`) | [docs/bots/us100-vorboerse.md](docs/bots/us100-vorboerse.md) |
+| Ausbruch aus dem 2-Std.-Band auf US100, US500 und Dollar/Yen (`band-ausbruch2h`) | [docs/bots/band-ausbruch2h.md](docs/bots/band-ausbruch2h.md) |
 | Bündel ohne Gold und Gold-Bündel (`buendel9`, `gold-buendel`) | [docs/bots/buendel.md](docs/bots/buendel.md) |
 | V1 mit wachsendem Einsatz (`v1-wachsend`) | [docs/bots/v1-wachsend.md](docs/bots/v1-wachsend.md) |
 | V1 mit regelmäßigen Bots (`v1-regelmaessig`, löst `v1-wachsend` ab) | [docs/bots/v1-regelmaessig.md](docs/bots/v1-regelmaessig.md) |

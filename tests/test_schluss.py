@@ -74,7 +74,7 @@ def test_ohne_kurs_des_laufs_zaehlt_nur_die_liste():
 
 @pytest.mark.parametrize("name", ["suche.modell_indizes_bot", "suche.vix_sprung_bot", "suche.williams_bot",
                                   "suche.krypto4h_bot", "suche.welt4h_bot", "suche.krypto_bollinger_bot", "suche.tokio_bot", "suche.uebung_bots",
-                                  "suche.oel_schock_bot", "suche.us100_vorboerse_bot", "suche.buendel_bot", "suche.spaetmelder_bot", "gold.ausbruch4h_bot"])
+                                  "suche.oel_schock_bot", "suche.us100_vorboerse_bot", "suche.band2h_bot", "suche.buendel_bot", "suche.spaetmelder_bot", "gold.ausbruch4h_bot"])
 def test_jeder_bot_bucht_den_schluss_nur_mit_beleg(name):
     modul = __import__(name, fromlist=["x"])
     quelle = inspect.getsource(modul.Lauf.schliesse)

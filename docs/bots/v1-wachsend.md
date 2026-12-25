@@ -1,5 +1,8 @@
 # V1 mit wachsendem Einsatz
 
+- **Standby seit dem 25.12.2026** (Kirons Wort 07:28 UTC, V1 soll nur noch Bots kopieren, die regelmäßig verdienen). Er kopiert nichts Neues mehr und
+  führt nur seine offenen Kopien zu Ende. Nachfolger ist [v1-regelmaessig](v1-regelmaessig.md). Stand am 25.12.2026: 26 Kopien, -2,00 R, -43,63 €.
+  Umgedreht verlor er im Rückblick auch (Gewinnfaktor 0,67 bis 0,86 in drei Fassungen).
 - Kirons Wunsch vom 26.11.2026 13:07 UTC ("alles mal nach den echten Regeln") und seine Wahl 13:36 UTC "Eigener
   Demo-Bot auf Account 3". Derselbe Code `suche/buendel_bot.py`, Regeln `suche/VORAB_v1_wachsend_bot.yaml`, im
   Schritt `buendel` des 15-Minuten-Laufs nach `gold-buendel`, mit derselben Anmeldung. Er kopiert jeden neuen Trade der 9 Bots von V1 (die Mitglieder

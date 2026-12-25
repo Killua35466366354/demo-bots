@@ -7,6 +7,8 @@
 - Schließt der Gold-Bot, schließt die Staffel auch. Schluss durch den Broker wird richtig benannt (TP3, Wächter-Stop).
 - Abfänger wie Account 5 (Kirons Wort vom 10.11.2026 17:02 UTC): erst nach 4 Std., dann Stop 0,5 R hinter dem besten
   Kurs seit der Übernahme, nur nach vorn, nie hinter den Stop, den er schon hat; zu nah: sofort raus.
+- Seit Kirons Wort vom 25.12.2026 07:28 UTC öffnet der Bot nichts Neues mehr und führt nur offene Trades zu Ende. Die Tests
+  der Einstiege laufen mit dem alten Schalter, die beiden am Ende mit dem heutigen.
 """
 import json
 
@@ -16,6 +18,12 @@ import pytest
 from suche import gold_staffel_bot as gs
 
 HAUPT = "111111113150"
+HEUTE = gs.NEUE_EINSTIEGE
+
+
+@pytest.fixture(autouse=True)
+def _mit_einstiegen(monkeypatch):
+    monkeypatch.setattr(gs, "NEUE_EINSTIEGE", True)
 
 
 def _t(s: str) -> pd.Timestamp:
@@ -578,3 +586,28 @@ def test_fuenf_minuten_lauf_teilt_die_anmeldung_und_behaelt_beide_schritte():
     # Der Zonen-Schritt meldet sich nur selbst an, wenn der Zonen-Bot im Staffel-Schritt nicht gelaufen ist
     assert zonen.index('[ -f "$RUNNER_TEMP/zonen-ergebnis" ]') < zonen.index("python -m gold.zonen_bot")
     assert steps["staffel"]["continue-on-error"] is True and steps["zonen"]["continue-on-error"] is True
+
+
+# ---------- beendet seit dem 25.12.2026 ----------
+
+def test_oeffnet_heute_nichts_neues_mehr(monkeypatch):
+    assert HEUTE is False
+    br = Broker()
+    monkeypatch.setattr(gs, "NEUE_EINSTIEGE", HEUTE)
+    lf = gs.run(br, {"start": START}, _utc("2026-11-11 10:03"), gold=gold())
+    assert not br.posts and not lf.log and lf.st["offen"] is None
+    assert gs.status(lf.st).startswith("beendet")
+
+
+def test_ein_offener_trade_laeuft_heute_noch_zu_ende(monkeypatch):
+    br = Broker()
+    st = offen(br)
+    monkeypatch.setattr(gs, "NEUE_EINSTIEGE", HEUTE)
+    br.bid, br.kerzen = 4093.0, [kerze("2026-11-11T10:05:00", 4093.0, 4051.0)]
+    lf = gs.run(br, st, _utc("2026-11-11 10:13"), gold=gold(stand="2026-11-11T10:11:00+00:00"))
+    assert br.puts and lf.st["offen"]["stufe"] == 1                         # der Wächter arbeitet weiter
+    zu = {"stand": "2026-11-11T11:11:00+00:00", "position": None}
+    lf = gs.run(br, lf.st, _utc("2026-11-11 11:13"), gold=zu)
+    assert br.closed and lf.fertige[0]["quelle"] == "Gold-Bot zu" and len(br.posts) == 1
+    lf = gs.run(br, lf.st, _utc("2026-11-11 12:03"), gold=gold("G2", "2026-11-11T12:00:05"))
+    assert len(br.posts) == 1 and lf.st["offen"] is None                    # der nächste Trade des Gold-Bots bleibt ohne Kopie

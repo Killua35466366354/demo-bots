@@ -22,6 +22,10 @@ auch auf "Account 3". Er kopiert fast alle Bots, und wie viel Einsatz ein Trade 
 Einspringen, Verstärken, Gegenstrategie, Weltcheck). Trades, die V1 dort auch kopiert, kopiert er trotzdem, aber beide fassen die
 Kopien des anderen nie an.
 
+Seit Kirons Wort vom 25.12.2026 07:28 UTC ("Soll sich auf spezifische Bots beziehen, die besonders viel Profit machen und halt
+regelmäßig Profit machen") löst v1-regelmaessig (suche/VORAB_v1_regelmaessig_bot.yaml, "Account 3") den alten V1 ab. Er kopiert nur
+drei Bots und bucht die Gebühr über Nacht selbst. v1-wachsend steht im Standby, seine offenen Kopien laufen zu Ende.
+
 Kirons Wahl vom 20.11.2026 16:20 UTC auf der Karte "Wie soll das Bündel aller Strategien jetzt auf Demo laufen?": "Ein
 Konto mit 9 Bots". Davor sein Wunsch 15:57 UTC: ein Bot, der alle Strategien gleichzeitig mit demselben Geld handelt.
 Seit 16:27 UTC ist die Zahl der Demokonten voll, darum teilt das Bündel das Konto "Vortag USDJPY" mit dem Kern-Bot
@@ -85,10 +89,13 @@ VORAB_V1 = ROOT / "suche" / "VORAB_v1_wachsend_bot.yaml"             # V1 mit wa
 KEY_V1 = "VORAB_v1_wachsend_bot sha256 "
 V1_ID = "v1-wachsend"
 V1_KONTO_NAME = "Account 3"            # geteilt mit krypto-bollinger (BTCUSD, ETHUSD) und dem Verbund-Bot
+VORAB_V1_REGEL = ROOT / "suche" / "VORAB_v1_regelmaessig_bot.yaml"   # V1 nur mit regelmäßigen Bots seit Kirons Wort vom 25.12.2026
+KEY_V1_REGEL = "VORAB_v1_regelmaessig_bot sha256 "
+V1_REGEL_ID = "v1-regelmaessig"        # auch auf "Account 3", löst V1 mit wachsendem Einsatz ab
 VORAB_VERBUND = ROOT / "suche" / "VORAB_verbund_bot.yaml"            # der Verbund-Bot seit Kirons Auftrag vom 23.12.2026
 KEY_VERBUND = "VORAB_verbund_bot sha256 "
 VERBUND_ID = verbund.BOT_ID            # auch auf "Account 3"
-ALLE_KOPIERER = (*BUENDEL, V1_ID, VERBUND_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
+ALLE_KOPIERER = (*BUENDEL, V1_ID, VERBUND_ID, V1_REGEL_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
 JDIR = J / "buendel9"
 COCKPIT = J / "buendel9.json"
 FREMDE_DATEIEN = ("gold-trades.jsonl", "gold-state.json", "konten.json", "r6-bots.json", "vergleich.json")
@@ -151,9 +158,10 @@ def nachbar_kopien(eigen: str, konto_name: str, jdir: Path = J) -> list[dict]:
     """Die offenen Kopien aller anderen Kopierer, die auf demselben Konto liegen können. Anders als fremde_kopien fragt das nicht die
     Regeldatei: Die von V1 nennt nur ihn selbst, denn sie ist älter als der Verbund-Bot. Eine Kopie eines anderen Kopierers fasst
     trotzdem keiner an, auch nicht beim Wiederfinden nach Markt, Größe und Zeit."""
-    auf = {V1_ID: V1_KONTO_NAME, VERBUND_ID: V1_KONTO_NAME}
-    andere = tuple(b for b in ALLE_KOPIERER if _norm(auf.get(b, KONTO_NAME)) == _norm(konto_name))
-    return list(fremde_kopien(eigen, jdir, andere).values())
+    auf = {b: V1_KONTO_NAME for b in (V1_ID, VERBUND_ID, V1_REGEL_ID)}
+    andere = [b for b in ALLE_KOPIERER if _norm(auf.get(b, KONTO_NAME)) == _norm(konto_name)]
+    # je Kopierer einzeln: Zwei können denselben Trade kopiert haben, und fremde_kopien nennt je Trade nur eine Kopie
+    return [k for b in andere for k in fremde_kopien(eigen, jdir, (b,)).values()]
 
 
 def konto_id(konten_daten: dict | None = None) -> str:
@@ -504,6 +512,11 @@ class Lauf:
                "geschaetzt": geschaetzt, "opened_utc": k["opened_utc"], "closed_utc": wann.strftime(FMT),
                "risiko_eur": k.get("risiko_eur"), "r": round(r, 4), "eur": round(eur, 2),
                **({"verbund": k["verbund"]} if k.get("verbund") else {})}
+        if self.regel.get("nachtgebuehr"):  # V1 mit regelmäßigen Bots bucht die Gebühr über Nacht selbst, in R und in Euro
+            from suche.vergleich import nachtgebuehr
+            g = nachtgebuehr(rec, self.regel["nachtgebuehr"]) or 0.0
+            r, eur = r - g, eur - g * dist * float(k["size"]) * float(k["lot"]) / float(k["eur_rate"] or 1)
+            rec.update(r_roh=rec["r"], gebuehr_r=round(g, 4), r=round(r, 4), eur=round(eur, 2))
         self.fertige.append(rec)
         del self.st["kopien"][k["quelle_deal"]]
         self.ev("Kopie zu", quelle=k["quelle"], dealId=k["dealId"], kurs=rec["exit"], grund=grund, r=rec["r"],
@@ -1024,8 +1037,8 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], regel: dict, jdir:
     return True
 
 
-# buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, Verbund-Bot
-LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1, VORAB_VERBUND)
+# buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz (Standby), V1 mit regelmäßigen Bots, Verbund-Bot
+LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1, VORAB_V1_REGEL, VORAB_VERBUND)
 
 
 def ein_kopierer(client, vorab: Path, dry_run: bool = False, now: datetime | None = None) -> dict:

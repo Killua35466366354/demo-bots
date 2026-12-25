@@ -4,8 +4,8 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 24.12.2026). Es handeln 31 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), fünf Übungs-Bots und vier, die nur andere Bots kopieren (`buendel9`, `gold-buendel`,
-`v1-wachsend`, `verbund`). Ein weiterer steht im Standby. Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
+Gruppen (Stand 25.12.2026). Es handeln 29 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), sechs Übungs-Bots mit eigenem Einstieg und zwei, die nur andere
+Bots kopieren (`v1-regelmaessig`, `verbund`). Vier stehen im Standby (`krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
 - **Kern und Kombi** (Test bestanden): US500- und US100-Rücksetzer, Nasdaq Noise-Band, Vortag EUR/USD, GBP/USD, GBP/JPY. Vortag
@@ -16,8 +16,9 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
   30.11.2026 abgelöst (Gewinnfaktor 0,42 nach 15 Demo-Trades).
 - **Mess-Bot:** Vortag EUR/USD mit 1-ATR-Stop. Misst nur, wird nie verbessert. Seit dem 12.12.2026 beendet, zusammen mit
   Vortag EUR/USD und GBP/USD.
-- **Gold:** `gold-cb`, Gold-Staffel, Groß-Box, `pine-k5`, `gold-zonen`, `gold-ausbruch4h`. Sechs Bots auf einem Markt,
-  sie verlieren oft gemeinsam. Vor einem weiteren Gold-Bot erst diese auswerten. `pine-tp3` ist seit dem 22.11.2026
+- **Gold:** `gold-cb`, Groß-Box, `gold-praezise`, `pine-k5`, `gold-zonen`, `gold-ausbruch4h`. Sechs Bots auf einem Markt,
+  sie verlieren oft gemeinsam. `gold-praezise` (Übungs-Bot, Kirons Wort vom 25.12.2026) macht die Trades der Groß-Box mit dem Tagestrend nach und löst die
+  Gold-Staffel ab, die nichts Neues mehr öffnet (13 Demo-Trades, Gewinnfaktor 0,62). Vor einem weiteren Gold-Bot erst diese auswerten. `pine-tp3` ist seit dem 22.11.2026
   abgeschaltet (Kirons Wort, der Bot mit dem größten Minus, 48 Demo-Trades, Gewinnfaktor 0,52). Er öffnet nichts Neues,
   ein offener Trade läuft nach seinen Regeln zu Ende. In der festen Gruppe aller Bots zählen seine Trades weiter.
   `pine-k5` ist ein Hand-Bot (`suche/VORAB_aufstieg_regel.yaml`, Kirons Wort vom 10.12.2026): Kiron macht den Ausstieg
@@ -43,7 +44,8 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 - **Seit 26.11.2026:** `gold-buendel`, das Gold-Bündel auf "Vortag USDJPY". Es kopiert die drei Gold-Bots aus
   `buendel9`, der seitdem nur noch die sechs anderen kopiert (Kirons Wahl "Zwei Bündel auf einem Konto"). Dazu
   `v1-wachsend`, V1 mit wachsendem Einsatz auf Account 3 neben dem Bollinger-Bot Krypto. Er kopiert alle 9 Bots von V1
-  mit 2 % des eigenen gedachten Kontostands (Kirons Wahl "Eigener Demo-Bot auf Account 3").
+  mit 2 % des eigenen gedachten Kontostands (Kirons Wahl "Eigener Demo-Bot auf Account 3"). Seit dem 25.12.2026 ruht er, und
+  `v1-regelmaessig` kopiert auf demselben Konto nur noch drei Bots, die regelmäßig verdienten (Kirons Wort vom 25.12.2026, Übungs-Bot).
 - **Seit Dezember 2026:** `spaetmelder-short`, Short nach Spätmeldung auf Account 1 (Test H2 im Repo portfolio-manager
   bestanden, aber knapp, unter 100 Fälle). Er verkauft eine Aktie nach einer NT 10-Q oder NT 10-K und kauft US500 im
   gleichen Dollarwert, 60 Handelstage lang (Kirons Wahl "Ja, Demo-Bot bauen"). Erster Bot mit Aktien.
@@ -59,4 +61,5 @@ Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge
-  in `suche/standby.yaml` bleiben als Beleg). Im Standby bleibt `krypto-ausbruch4h`.
+  in `suche/standby.yaml` bleiben als Beleg). Im Standby bleibt `krypto-ausbruch4h`. Seit dem 24.12.2026 ruhen dort auch `buendel9` und
+  `gold-buendel` für die Probe des Bot-Kontos. `buendel9` bleibt auch danach pausiert, dazu ruht `v1-wachsend` (beides Kirons Wort vom 25.12.2026).

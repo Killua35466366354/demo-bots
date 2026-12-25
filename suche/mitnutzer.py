@@ -11,8 +11,9 @@ danach aber weiter aus", ebenso nach dem Namen), Williams %R auf US500 und US100
 nach dem Namen), der 4-Std.-Ausbruch auf Bitcoin und Ether auf Account 5 (derselbe Wunsch, ebenso nach dem Namen),
 das Bündel aus 9 Bots auf "Vortag USDJPY" (Kirons Wahl vom 20.11.2026 16:20 UTC, ebenso nach dem Namen), der Zwilling
 des Gold 4-Std.-Ausbruchs mit vier Startzeiten auf Account 7 (Kirons Wahl vom 22.12.2026 02:43 UTC, ebenso nach dem Namen),
-der Tokio-Ausbruch USD/JPY auf Account 7 (Kirons Wahl vom 22.12.2026 18:11 UTC, ebenso nach dem Namen) und die fünf
-Übungs-Bots auf "US500" (Kirons Auftrag vom 23.12.2026 22:39 UTC, ebenso nach dem Namen).
+der Tokio-Ausbruch USD/JPY auf Account 7 (Kirons Wahl vom 22.12.2026 18:11 UTC, ebenso nach dem Namen), die fünf
+Übungs-Bots auf "US500" (Kirons Auftrag vom 23.12.2026 22:39 UTC, ebenso nach dem Namen) und die Gold-Staffel mit
+genaueren Einstiegen auf Account 1 (Kirons Wort vom 25.12.2026 07:28 UTC, sie löst dort die alte Gold-Staffel ab).
 Ihr Konto steht als feste Konstante in ihrem Code,
 nicht in der Zuordnung, denn dort stehen nur Bots unter der Prüfung nach 15/40 Trades (suche/VORAB_wechsel.yaml).
 Account 1 steht deshalb in journal/konten.json weiter unter "frei". Das soll auch so bleiben: "frei" schützt das Konto
@@ -82,13 +83,17 @@ def bots() -> list[dict]:
     Ein Fehler beim Lesen eines Bots wird nicht geschluckt: Wer die Liste braucht, muss wissen, dass sie unvollständig
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
-    from suche import buendel_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot
+    from suche import buendel_bot, gold_praezise_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot
+    from suche import scalper_bot
     from suche import spaetmelder_bot, tokio_bot, uebung_bots, vix_sprung_bot, welt4h_bot, williams_bot
 
     out = [{"bot": b.bot_id, "konto": scalper_bot.KONTO, "konto_name": scalper_bot.KONTO_NAME, "neu": True,
             "quelle": "suche/scalper_bot.py"} for b in scalper_bot.BOTS]
-    out.append({"bot": gold_staffel_bot.BOT_ID, "konto": gold_staffel_bot.KONTO,
-                "konto_name": gold_staffel_bot.KONTO_NAME, "neu": True, "quelle": "suche/gold_staffel_bot.py"})
+    # Die alte Gold-Staffel öffnet seit Kirons Wort vom 25.12.2026 nichts mehr (NEUE_EINSTIEGE), die mit genaueren Einstiegen löst sie ab.
+    out.append({"bot": gold_staffel_bot.BOT_ID, "konto": gold_staffel_bot.KONTO, "konto_name": gold_staffel_bot.KONTO_NAME,
+                "neu": bool(gold_staffel_bot.NEUE_EINSTIEGE), "quelle": "suche/gold_staffel_bot.py"})
+    out.append({"bot": gold_praezise_bot.BOT_ID, "konto": gold_praezise_bot.KONTO, "konto_name": gold_praezise_bot.KONTO_NAME,
+                "neu": True, "quelle": "suche/gold_praezise_bot.py"})
     out.append({"bot": grossbox_bot.BOT_ID, "konto": grossbox_bot.KONTO, "konto_name": grossbox_bot.KONTO_NAME,
                 "neu": True, "quelle": "gold/grossbox_bot.py"})
     out.append({"bot": zonen_bot.BOT_ID, "konto": zonen_bot.KONTO, "konto_name": zonen_bot.KONTO_NAME,
@@ -118,6 +123,9 @@ def bots() -> list[dict]:
     # V1 mit wachsendem Einsatz (Kirons Wahl vom 26.11.2026 13:36 UTC "Eigener Demo-Bot auf Account 3"): derselbe Code,
     # eigene Regeldatei, auf "Account 3" neben dem Bollinger-Bot Krypto.
     out.append({"bot": buendel_bot.V1_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
+                "neu": True, "quelle": "suche/buendel_bot.py"})
+    # V1 nur mit regelmäßigen Bots (Kirons Wort vom 25.12.2026 07:28 UTC) löst V1 mit wachsendem Einsatz ab: derselbe Code, eigene Regeldatei.
+    out.append({"bot": buendel_bot.V1_REGEL_ID, "konto": buendel_bot.V1_KONTO, "konto_name": buendel_bot.V1_KONTO_NAME,
                 "neu": True, "quelle": "suche/buendel_bot.py"})
     # Der Verbund-Bot (Kirons Auftrag vom 23.12.2026 22:44 UTC, alle Strategien verbunden): derselbe Code, eigene Regeldatei, auch
     # auf "Account 3".

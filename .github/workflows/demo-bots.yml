@@ -75,8 +75,8 @@ jobs:
 
       # Tests nur nach einer Code-Änderung und einmal am Tag (Minuten sparen, 05.11.2026): Die Tests brauchten gut die
       # Hälfte jedes 15-Minuten-Laufs, obwohl sich der Code zwischen zwei Läufen fast nie ändert. Der Schlüssel ist der
-      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle zwanzig Testgruppen mit genau diesem Stand
-      # heute schon grün, springt jede Gruppe darüber. Sonst gilt wie immer: ohne grüne Tests kein Lauf.
+      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle einundzwanzig Testgruppen mit genau diesem
+      # Stand heute schon grün, springt jede Gruppe darüber. Sonst gilt wie immer: ohne grüne Tests kein Lauf.
       - name: Code-Stand für die Tests
         id: code
         run: |
@@ -287,6 +287,33 @@ jobs:
             python -m gold.grossbox_bot --dry-run
           else
             python -m gold.grossbox_bot
+          fi
+
+      # Gold-Staffel, genauere Einstiege (Kirons Auftrag vom 25.12.2026 07:28 UTC, Übung nach Regel 14, kein Test bestanden): kopiert
+      # neue Trades der Groß-Box nur in Richtung des Tagestrends (EMA 50) und nie von 60 Minuten vor bis 30 Minuten nach US-Zinsen,
+      # Inflation und Arbeitsmarkt. Stop der Groß-Box, alles raus bei 1,5 R oder wenn die Groß-Box schließt, 5 € Risiko, höchstens ein
+      # Trade. Nur Demo, Account 1, auf dem die alte Gold-Staffel (pine5m.yml) seitdem nichts Neues mehr öffnet. Steht direkt hinter
+      # der Groß-Box, damit er ihre neuen Trades im selben Lauf sieht. Meldet sich nur an, wenn es etwas zu tun gibt. Regeln
+      # suche/VORAB_gold_praezise.yaml, Code suche/gold_praezise_bot.py. Schreibt nur journal/gold-praezise/ und journal/gold-praezise.json.
+      - name: Gold-Staffel, genauere Einstiege (Account 1)
+        id: gold_praezise
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_gold_praezise_bot.py
+            touch .tests-ok/gold_praezise
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m suche.gold_praezise_bot --dry-run
+          else
+            python -m suche.gold_praezise_bot
           fi
 
       # Gold 4-Std.-Ausbruch mit Tagestrend (Kirons Wahl vom 11.11.2026 19:59 UTC auf der Karte zur Gold-Matrix): der
@@ -622,7 +649,7 @@ jobs:
             python -m suche.uebung_bots
           fi
 
-      # Die vier Kopierer in einem Schritt mit EINER Anmeldung bei Capital.com (seit 26.11.2026: im ersten Lauf mit V1 um
+      # Die fünf Kopierer in einem Schritt mit EINER Anmeldung bei Capital.com (seit 26.11.2026: im ersten Lauf mit V1 um
       # 14:19 UTC antwortete Capital.com den beiden letzten von drei Anmeldungen kurz hintereinander mit "Rate-Limit
       # erreicht für /session"). Keiner erfindet ein Signal, jeder kopiert neue Trades seiner Mitglieder mit Stop und
       # Ziel der Quelle und schließt die Kopie, wenn die Quelle schließt. Nur Demo, nie das Hauptkonto, nie ein Konto
@@ -640,13 +667,15 @@ jobs:
       # 3. V1 mit wachsendem Einsatz (Kirons Wahl vom 26.11.2026 13:36 UTC "Eigener Demo-Bot auf Account 3"): alle 9 Bots
       #    von V1 auf Account 3 neben dem Bollinger-Bot Krypto (Bitcoin und Ether nie), 2 % Risiko vom eigenen gedachten
       #    Kontostand (Start 1.000 €), ohne Bremse, nur mit der Grenze des Brokers. Regeln
-      #    suche/VORAB_v1_wachsend_bot.yaml.
-      # 4. Verbund-Bot (Kirons Auftrag vom 23.12.2026 22:42 bis 22:46 UTC): 19 Bots auf Account 3, 1 % vom eigenen gedachten Kontostand
+      #    suche/VORAB_v1_wachsend_bot.yaml. Seit dem 25.12.2026 im Standby, seine offenen Kopien laufen zu Ende.
+      # 4. V1 nur mit regelmäßigen Bots (Kirons Auftrag vom 25.12.2026 07:28 UTC, Übung nach Regel 14): Gold 4-Std.-Ausbruch,
+      #    Vorhersage-Modell Indizes und VIX-Sprung auf Account 3, sonst wie V1. Regeln suche/VORAB_v1_regelmaessig_bot.yaml.
+      # 5. Verbund-Bot (Kirons Auftrag vom 23.12.2026 22:42 bis 22:46 UTC): 19 Bots auf Account 3, 1 % vom eigenen gedachten Kontostand
       #    (Start 500 €), mal so viel, wie Zeitplan, Einspringen, Verstärken, Gegenstrategie und Weltcheck sagen. Er läuft als letzter,
       #    damit V1 auf dem gemeinsamen Konto Vorrang hat. Rechnung suche/verbund.py, Regeln suche/VORAB_verbund_bot.yaml.
       # Der Weltcheck kommt aus einer kleinen Datei auf dem Zweig welt/kompass (nur Markt, Richtung, Zeiten und Zahlen, nie main). Gibt es
       # den Zweig nicht oder klappt das Holen nicht, rechnet der Bot ohne ihn. Es wird nur eine Datei gelesen, nie Code ausgeführt.
-      - name: Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz und Verbund-Bot (eine Anmeldung)
+      - name: Bündel ohne Gold, Gold-Bündel, beide V1 und Verbund-Bot (eine Anmeldung)
         id: buendel
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -661,7 +690,7 @@ jobs:
             python -m pytest -q tests/test_buendel_bot.py tests/test_verbund.py
             touch .tests-ok/buendel
           fi
-          REGELN="--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml --regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_verbund_bot.yaml"
+          REGELN="--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml --regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_v1_regelmaessig_bot.yaml --regel suche/VORAB_verbund_bot.yaml"
           mkdir -p .welt
           timeout 30 git fetch -q --depth 1 origin welt/kompass && git show FETCH_HEAD:kompass.json | head -c 60000 > .welt/verbund.json || rm -f .welt/verbund.json
           if [ "$DRY_RUN" = "true" ]; then
@@ -674,7 +703,7 @@ jobs:
       # Schließen manchmal einen falschen Kurs. Dieser Schritt liest den Kurs jedes Trades, den ein Bot selbst geschlossen
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
       # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
-      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den zwanzig Testgruppen.
+      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den einundzwanzig Testgruppen.
       # Einmal in der Stunde vergleicht er mit derselben Anmeldung, was auf den Demokonten liegt, mit dem Buch der Bots
       # (suche/abgleich.py, journal/abgleich/). Auch das liest nur. Den Alarm schickt die Wache am Ende des Laufs.
       - name: Schlusskurse nachprüfen und Konten abgleichen (nur lesen)
@@ -695,7 +724,7 @@ jobs:
       # Demo-Vergleich aller Bots und Aufstiegs-Check (Kirons Wunsch vom 05.11.2026: Profite abgleichen und bewerten;
       # suche/vergleich.py, suche/VORAB_aufstieg.yaml). Liest nur das Journal, spricht mit keinem Broker, ein paar
       # Sekunden. Schreibt journal/vergleich.json und journal/vergleich.md; ohne neuen Trade ändern sie sich höchstens
-      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den zwanzig Testgruppen.
+      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den einundzwanzig Testgruppen.
       - name: Demo-Vergleich aller Bots
         id: vergleich
         if: ${{ !cancelled() && inputs.dry_run != true }}
@@ -756,13 +785,13 @@ jobs:
         continue-on-error: true
         run: python -c "from gold.bot.capital import sitzung_schliessen; print(sitzung_schliessen())"
 
-      # Nur wenn alle zwanzig Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
+      # Nur wenn alle einundzwanzig Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}
         run: |
           n=$(ls .tests-ok | wc -l)
-          if [ "$n" -ge 20 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 20 Testgruppen grün"; fi
+          if [ "$n" -ge 21 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 21 Testgruppen grün"; fi
 
       - name: Grünen Stand merken
         if: ${{ !cancelled() && steps.alle.outputs.gruen == 'true' }}
@@ -776,7 +805,7 @@ jobs:
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
       # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Ebenso, wenn ein Bot
       # grün läuft und laut seinem Status nicht handeln kann (Check "bot-stumm", seit 22.12.2026). Liest nur, ändert
-      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den zwanzig
+      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den einundzwanzig
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)
         if: ${{ !cancelled() }}

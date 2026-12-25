@@ -97,7 +97,8 @@ def test_wunsch_bots_stehen_in_eigener_gruppe_und_nie_in_rangliste_oder_kombi():
     zwillinge = set(zw.eintraege())             # sie stehen mit ihrem eigenen Stand in der Rangliste, nie doppelt
     assert set(w) == {b["bot"] for b in mn.aktive()} - zwillinge and v["wunsch_fehler"] is None
     assert zwillinge <= {b["id"] for b in v["rangliste"] if b["gruppe"] == "zwilling"}
-    assert {"pine-k5", "scalp-us100", "scalp-de40", "scalp-j225", "gold-staffel", "gold-grossbox"} <= set(w)
+    assert {"pine-k5", "scalp-us100", "scalp-de40", "scalp-j225", "gold-praezise", "gold-grossbox"} <= set(w)
+    assert "gold-staffel" not in w              # öffnet seit 25.12.2026 nichts Neues (Kirons Wort), zählt nur noch in der Gruppe
     assert "pine-tp3" not in w                  # seit 22.11.2026 abgeschaltet (Kirons Wort), zählt nur noch in der Gruppe
     assert not set(w) & {b["id"] for b in v["rangliste"]}
     assert not set(w) & (set(v["kombi"]["mitglieder"]) | {d["id"] for d in v["kombi"]["draussen"]})
@@ -975,7 +976,9 @@ def test_euro_der_kopierer_stehen_in_kennzahlen_und_monaten():
     assert vg.euro({"pnl_eur": 0.0, "eur": 3.0}) == 0.0 and vg.euro({"pnl_eur": None, "eur": 3.0}) == 3.0
     assert vg.euro({"r": 1.0}) is None and vg.kennzahlen([{"r": 1.0}])["eur"] == 0      # ein Schatten ohne Order
     for b in vg.vergleich()["wunsch"]:
-        if b["id"] in ("buendel9", "gold-buendel", "v1-wachsend"):
+        if b["id"] in ("buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig"):
+            if not Path(f"journal/{b['id']}/trades.jsonl").exists():
+                continue                        # noch kein Trade
             trades = [json.loads(z) for z in open(f"journal/{b['id']}/trades.jsonl", encoding="utf-8") if z.strip()]
             assert b["ist"]["eur"] == pytest.approx(sum(t.get("eur") or 0 for t in trades if t.get("r") is not None), abs=0.01)
 

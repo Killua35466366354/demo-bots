@@ -1,0 +1,78 @@
+# Gold-Aufpasser (gold-aufpasser), NUR PAPIER. Keine Order, kein Konto, kein Bot liest sein Ergebnis.
+#
+# Kirons Auftrag vom 25.12.2026 19:14 UTC: "versuche, einfach zu erkennen, wann der Goldmarkt sozusagen, nicht so viel sich bewegt [...] und wann
+# es halt unprofitabel wäre, [...] und versuche dann einfach 'n Aufpasser einzurichten, 'nen richtig guten, der verschiedene Strategien auch
+# überprüft [...] um halt den Goldmarkt zu checken, ob der jetzt grade er sich bewegt in eine Richtung oder halt nicht, sodass du dann das mehr
+# oder weniger so gut wie möglich ausgrenzen kannst." 19:15 UTC dazu: die Phasen, wenn es etwas bringt, auch in Wochen ansehen.
+#
+# So entstand er (Projektordner komitee-wechsler-2026-12-04/gold-aufpasser-2026-12-25/, Plan und Nachträge mit Prüfsumme vor jeder Rechnung):
+# 22 Fassungen auf 2015 bis 2018 und 2022 bis 2023, je Trade, je Woche, je zwei Wochen und je vier Wochen, halb oder aus, dazu dasselbe für die
+# anderen Märkte. Drei kamen ins Urteil auf 01/2024 bis 10/2026. Diese hier (Gold-Karte und Zustand, halb) kam auf p 0,031, nach Holm über drei
+# 0,093. KNAPP NICHT BESTANDEN. Einfache Ampeln aus Bewegung und Richtung fielen klar durch, Wochen, zwei Wochen und Monate auch, und auf den
+# anderen Märkten kam keine Fassung ins Urteil.
+#
+# Ehrlich dazu:
+# - Die Jahre 2024 bis 2026 waren für die Gold-Karte schon gesehen. Der Rückblick unten ist Auskunft, kein Beweis. Der kommt nur nach vorn.
+# - Er hebt den Gewinn nicht, er senkt den Rückgang. 2026 allein lag er falsch, da verdienten die gewarnten Trades mehr als die erlaubten.
+# - Ein fester halber Gold-Einsatz senkt den Rückgang auch, kostet aber Gewinn. Darum zählt er vor allem gegen einen festen Einsatz mit
+#   gleichem Durchschnitt.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel VORAB_gold_aufpasser).
+# Ohne passende Prüfsumme bewertet er nichts. Eine neue Regel bekommt eine neue Datei.
+
+gold_aufpasser:
+  id: gold-aufpasser
+  name: "Gold-Aufpasser"
+  art: "Papier. Er liest die Journale der Gold-Bots und Stundenkerzen, schreibt journal/gold-aufpasser/ und sonst nichts."
+  bots: [gold-ausbruch4h, gold-cb, gold-grossbox, gold-zonen]
+  eur_je_r: 5                       # gezählt wird mit 5 € Risiko je Trade, gleich für alle vier
+
+  dateien:                          # feste Tabellen bis zum Start, danach führt er sie im eigenen Journal weiter
+    trades: {pfad: suche/gold_aufpasser_trades.csv.gz, sha256: f405edd90945be5ed789db1d86e31d60eacec69dd8a733731c67ad09f2f66a74}
+    tage: {pfad: suche/gold_aufpasser_tage.csv.gz, sha256: 5bf65b5df790af7d777e68f8b74d666b54c2f2be886e4bef8ed9fe104b2ae981}
+    text: >-
+      4.514 Trades der vier Bots seit Dezember 2015 aus der Tabelle der Gold-Karte, Groß-Box nur mit Tagestrend (so handelt sie seit dem 25.12.2026),
+      ohne 2020 und 2021. Tageswerte ab Januar 2024 aus Stundenkerzen, vom 14.11. bis 24.12.2026 aus dem Gold-Future, weil die Kassakurse dort fehlten.
+
+  lagen: [Uhr, Tag, Tagestrend, 4-Std.-Trend, Zone, Vortag, Unruhe, 24 Std., Seite, Jahrestrend, 200 Tage, 3 Monate, Monatsunruhe, Vortagskerze,
+          Vortag gross, Stop, Andere Bots, Letzter Trade, Richtung, Schon offen, Dollar, US-Aktien]     # aus journal/gold-karte/log.jsonl
+  zustand:
+    Richtung 5 Tage: "Weg der letzten 115 Stunden geteilt durch die Summe aller Stundenschritte, Drittel gegen die letzten 250 Tageswerte"
+    Richtung 24 Std.: "dasselbe über 23 Stunden"
+    Mitlauf: "Papier-Strategie, alle vier Stunden in Richtung der letzten vier Stunden, Summe von 60 Schritten in mittleren Tagesspannen, Drittel gegen 250 Tageswerte"
+    Gold-VIX: "Gold-VIX vom Tag davor gegen die echte Schwankung über 20 Tage, Rang über 500 Tage in Dritteln. Quelle Cboe, fehlt er, zählt dieser Punkt nicht"
+    Papier: "Summe R der vier Gold-Bots aus den letzten sieben Tagen, plus oder minus"
+  abschneiden: "Alles wird auf die Einstiegszeit abgeschnitten. Letzte fertige Stundenkerze, Tageswerte bis zum Vortag, nur Trades mit Schluss davor."
+  bewegung_still_unter: 0.8         # nur für den Satz zur Anzeige, Spanne der letzten 24 Stunden gegen die mittlere Tagesspanne
+
+  lernen:                           # wie die Gold-Karte, aber jede Woche statt jeden Monat
+    wann: "Jeden Sonntag 22 Uhr UTC neu, nur aus Trades, die davor geschlossen waren"
+    halbwert_tage: 730
+    zug_alle: 1000
+    zug_bot: 500
+    zug_grund: 100
+    r_grenzen: [-3, 6]
+  warnung_unter_r: 0.0              # erwartet er weniger als 0 R nach Kosten, warnt er
+  bei_warnung: 0.5                  # gezählt wird der halbe Einsatz, als Auskunft daneben auch ganz aus
+  frist_stunden: 72                 # so lange nach dem Einstieg darf ein Trade noch bewertet werden (Wochenende, Ausfall)
+  ohne_antwort: "Hat die Gold-Karte zu einem Trade keine Lagen oder fehlen Kerzen, wird er nicht bewertet und zählt nirgends mit."
+
+  urteil:
+    blicke:                         # frühestens an dem Tag und erst mit so vielen gewarnten und so vielen erlaubten fertigen Trades
+      - {ab: "2027-07-17", gewarnt: 80, p: 0.01}
+      - {ab: "2028-01-15", gewarnt: 160, p: 0.04}
+    bestanden: >-
+      Erlaubte Trades bringen je Trade mehr R als gewarnte, besser als Zufall (10.000 im Kreis verschobene Warnungen je Bot, p höchstens wie beim
+      Blick), und der halbe Einsatz bei Warnung hat mehr verdient als ein fester Einsatz mit gleichem Durchschnitt, bei höchstens gleich tiefem Rückgang.
+    danach: "Bestanden heißt ein Vorschlag an Kiron auf einer Karte. Nicht bestanden beim zweiten Blick heißt, er wird abgeschaltet und verworfen."
+    vorzeitig: "Bringen beim ersten Blick die gewarnten Trades je Trade mindestens so viel wie die erlaubten, Vorschlag an Kiron, ihn abzuschalten."
+    kraft: "Ist der Unterschied so groß wie im Rückblick (0,37 R je Trade), findet ihn der zweite Blick in rund sechs von zehn Fällen, ist er nur halb so groß, in einem von vier."
+  echtes_geld: "Er ändert nichts am echten Konto. Ob er je einen Einsatz ändert, entscheidet nur Kiron, auf einer Karte und über einen PR."
+
+rueckblick:                         # Auskunft, ganzes Konto mit 16 Bots, 1.000 €, 5 € je Trade, nach Kosten, €/Monat, üblicher und tiefster Rückgang in €
+  2015_bis_2018: {ohne: [21.2, 527, 585], aufpasser_halb: [24.8, 445, 585], aufpasser_aus: [25.1, 417, 585], vier_bots_fest_halb: [26.0, 364, 405]}
+  2022_bis_2023: {ohne: [47.8, 357, 332], aufpasser_halb: [49.3, 276, 220], aufpasser_aus: [49.7, 216, 215], vier_bots_fest_halb: [43.4, 242, 210]}
+  2024_bis_10_2026: {ohne: [102.8, 298, 326], aufpasser_halb: [104.3, 245, 271], aufpasser_aus: [104.0, 222, 272], vier_bots_fest_halb: [88.8, 195, 233]}
+  trades_ab_2024: {erlaubt: 907, erlaubt_eur: 1377, gewarnt: 508, gewarnt_eur: -159}
+  gewarnt_je_jahr_eur: {2024: -135, 2025: -189, 2026: 165}
+  erlaubt_je_jahr_eur: {2024: 370, 2025: 860, 2026: 148}

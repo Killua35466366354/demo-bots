@@ -205,6 +205,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Wochenplan, kopiert 15 Bots, der News-Checker sagt je Woche, welche Märkte stärker und welche schwächer laufen (`wochenplan`) | [docs/bots/wochenplan.md](docs/bots/wochenplan.md) |
 | Nachlegen beim Comeback, setzt ein zweites Mal auf Trades von sieben Bots, die aus dem Minus zurückkommen (`nachlegen`) | [docs/bots/nachlegen.md](docs/bots/nachlegen.md) |
 | Mit der Nachricht, kopiert 15 Bots nur nach großen US-Zahlen und nur in deren Richtung (`mit-nachricht`) | [docs/bots/mit-nachricht.md](docs/bots/mit-nachricht.md) |
+| Gold-Aufpasser, nur Papier, bewertet jeden Trade der vier Gold-Bots und zählt mit, was weniger Einsatz bei Warnung gebracht hätte (`gold-aufpasser`) | [docs/bots/gold-aufpasser.md](docs/bots/gold-aufpasser.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 

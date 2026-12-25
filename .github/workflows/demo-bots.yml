@@ -824,6 +824,26 @@ jobs:
             python -m suche.nachlegen_bot
           fi
 
+      # Gold-Aufpasser (Kirons Worte vom 25.12.2026 19:14 UTC, suche/gold_aufpasser.py, Regeln suche/VORAB_gold_aufpasser.yaml): nur Papier. Er
+      # bewertet jeden neuen Trade der vier Gold-Bots kurz nach dem Einstieg und zählt in Euro mit, was der halbe Einsatz bei Warnung gebracht
+      # hätte. Er steht nach den Kopierern, weil er die Lagen aus journal/gold-karte/log.jsonl liest. Beim Broker liest er nur Stundenkerzen, und
+      # nur bei einem neuen Trade oder einmal in vier Stunden. Keine Order, kein Konto, kein Bot liest sein Ergebnis. Schreibt nur
+      # journal/gold-aufpasser/. Ein Fehler hier hält nichts auf und zählt nicht zu den fünfundzwanzig Testgruppen.
+      - name: Gold-Aufpasser (nur Papier)
+        id: gold_aufpasser
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_gold_aufpasser.py
+          fi
+          python -m suche.gold_aufpasser
+
       # Schlusskurse nachprüfen (22.12.2026, suche/schluss_pruefen.py): Capital.com nennt in der Bestätigung nach dem
       # Schließen manchmal einen falschen Kurs. Dieser Schritt liest den Kurs jedes Trades, den ein Bot selbst geschlossen
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt

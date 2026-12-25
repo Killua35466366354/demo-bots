@@ -4,7 +4,7 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 04.01.2027). Es handeln 31 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), neun Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` ab dem 28.12.2026) und vier, die nur andere
+Gruppen (Stand 28.12.2026). Es handeln 31 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), neun Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` ab dem 28.12.2026) und vier, die nur andere
 Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 

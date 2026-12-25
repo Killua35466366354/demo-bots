@@ -616,8 +616,8 @@ Angst, Zinsen, Dollar und Nachrichten. Der tiefste Rückgang sank von 33 auf 23 
 Nicht mit anderen Merkmalen, Stufen oder nur für Gold neu rechnen.
 
 **Gold steht still, erkennen oder handeln** (25.12.2026, durchgefallen). Acht Melder für die nächsten 1 oder 5 Tage, der beste mit 53 von 100 richtigen Warnungen,
-verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold danach öfter ausbricht. Der Ausbruch selbst fiel auf 2009 bis 2014 durch (Gewinnfaktor
-1,11, p 0,08).
+verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold danach öfter ausbricht. Zum Ausbruch selbst
+siehe Ruhige Goldwochen, zweite Runde, das Urteil auf 2009 bis 2014 zählt nicht.
 
 **Kurze Chancenfenster mit einem Tor** (25.12.2026, durchgefallen). Ausbruch aus 10 Tagen nach einem Ruck, nur solange die Bewegung höchstens 3 Tage alt ist. 21 Märkte
 01/2022 bis 10/2026: Gewinnfaktor 0,86 (853 Trades), nur mit vielen Nachrichten 1,02 (325). Auf zehn Coins 1,60 und formal bestanden, aber der ganze Gewinn kam aus einer
@@ -655,4 +655,5 @@ Rückgang 236 statt 298 € (Holm 0,036). Das ist eine Frage der Aufteilung auf 
 
 **Ruhige Goldwochen, zweite Runde** (Kirons Auftrag vom 25.12.2026, 18:01 UTC). Der Gold-VIX gegen die echte Schwankung ist als Melder nur 47 bis 63 von 100 Mal richtig. Halber Einsatz an gewarnten Tagen verfehlte die Glücks-Hürde (p 0,09)
 und zählt ab dem 04.01.2027 auf Papier. Gold gegen Dollar, Yen und Silber zurückwetten fiel durch (Gewinnfaktor 0,74). Ein Kauf im ruhigen Aufwärtstrend verdient nur, weil Gold steigt. Der Ausbruch nach drei Schwüngen im Handelstag ist ab 2024
-im Plus (206 Trades, 1,31), brachte dem ganzen Konto aber nur 2 € im Monat und kleinere Rückgänge gar nicht, darum kein weiterer Gold-Bot.
+im Plus (206 Trades, Gewinnfaktor 1,31), brachte dem ganzen Konto aber nur 2 € im Monat und keinen kleineren Rückgang, darum kein weiterer Gold-Bot. Neu ansehen, wenn ein Gold-Bot sein Urteil nicht besteht. Das frühere
+Urteil auf 2009 bis 2014 zählt nicht.

@@ -1,0 +1,49 @@
+# Rückblick zur Lesevorschrift, Fassung 2, des geplanten Übungs-Bots "Öl nach einem Kriegsschock" (oel-schock).
+# Festgelegt am 25.12.2026, bevor ein Leser die alten Tage nach dieser Vorschrift gelesen hat. Programm suche/oel_schock_rueckblick.py.
+#
+# Warum noch eine Rechnung: Der Bot sollte auf 16 Trades beruhen (Krieg, Stärke 3, Öl kaufen, 2024 bis 2026 plus 52 Euro bei 10 Euro je
+# Trade). Diese Spur ist ein Ausschnitt aus T06 und wurde nach dem Blick auf die Ergebnisse gefunden. Am 25.12.2026 lasen zwei frische Leser
+# 135 alte Tage nach der ersten Lesevorschrift. 25 der 30 alten Ja fanden sie wieder, dazu aber 21 von 55 Tagen, die im Rückblick als
+# Stärke 2 galten. Live kämen also viel mehr Käufe als im Rückblick. Die erste Vorschrift ist damit verworfen, ihre Trades wurden nicht
+# gerechnet.
+#
+# Ehrlich vorab: Wer Fassung 2 schrieb, kannte die 16 Trades und ihre Ergebnisse. Die Stufen kommen aus Logik (Ölland, Seeweg, Anlage,
+# Tanker, 30 Tage Ruhe), sind aber keine blinde Erfindung. Es ist die 19. gerechnete Fassung zu großen Nachrichten. Ein Plus hier ist KEIN
+# bestandener Test, sondern nur die Erlaubnis zum Üben mit Spielgeld nach Regel 14 in CLAUDE.md.
+
+format: 1
+lesen:
+  leser: 2                             # beide lesen alles, getrennt, ohne Datum, ohne Kurse, ohne die alten Einstufungen
+  aufgabe: Je Tag alle Ereignisse nach der Lesevorschrift nennen, mit Stufe und Ort
+  stoff: >-
+    1.314 Tage vom 01.01.2018 bis zum Ende der Sammlung (Tageschronik der englischen Wikipedia), nur Zeilen mit einem Ölland oder Öl und einem
+    Wort für Angriff, Sperre oder Schaden (Wortlisten im Programm)
+dateien:                               # im Projektordner strategie-suche/nachrichten-ereignisse
+  oel_lesestoff.txt: ed1bf9d8e0a8bc7622e80808cd0e784f8eb17a7182c32740a1b7cb52c814bb15
+  oel_tage.csv: 10ebc2123b433ff72462a729d040e3ec9152debc859a99b7f6422308b0dcf79f
+  oel_lesevorschrift.md: c4386e59eb56e9a6e7149fa0289426751bd3c03f90d5fa26be4566f807861221
+  kurse_stand.txt: 0121a480dc93eabcd7199e78a50e44a83a44325d44d842768e32e7b324fa4b25
+
+neu: >-
+  Ein Ereignis löst nur dann einen Kauf aus, wenn beide Leser es am selben Tag mit gleicher Stufe und gleichem Ort nennen und keiner der beiden
+  in den 30 Kalendertagen davor eines mit gleicher Stufe und gleichem Ort genannt hat. Beim ANGRIFF zählt das Paar, egal wer angriff.
+ab: "2018-02-01"                       # davor fehlen die 30 Tage Vorgeschichte
+
+reihe: USO                             # Fonds auf US-Öl, Kosten wie in VORAB_nachrichten_ereignisse.yaml
+einstieg: Eröffnung am Börsentag nach dem Tag der Nachricht
+stop_atr: 2.0
+halten: 5                              # Ausstieg zum Schluss des fünften Handelstags, der Einstiegstag ist Tag 1
+euro_je_r: 10
+fenster: {von: "2024-01-01", bis: "2026-12-24", wissen_bis: "2026-11-01"}
+nachbartage: 20                        # derselbe Trade an den 20 Handelstagen davor und danach, im Mittel
+laeufe: 10000
+saat: 20261225
+
+bauen:                                 # Alles muss gelten, sonst wird der Bot NICHT gebaut
+  trades: 8
+  summe: Nach Kosten über 0, auch mit 1,5-fachen Kosten
+  ueberschuss: Summe über dem Mittel derselben Trades an den Nachbartagen
+  jeder_leser: Auch die Tage jedes Lesers allein im Plus, denn live liest nur einer
+folge: >-
+  Einmal rechnen. Fällt eine Bedingung, gibt es keinen Bot, keine dritte Lesevorschrift und keine anderen Zahlen auf denselben Jahren. Gelten
+  alle, kommt der Bot nur mit genau dieser Lesevorschrift und eigener Regeldatei, und Kiron entscheidet mit dem Merge.

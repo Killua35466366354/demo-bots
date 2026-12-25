@@ -51,9 +51,13 @@ def schreibe_npz(df: pd.DataFrame, ordner: Path) -> None:
              tag=tag.values.astype("datetime64[D]"), prof=np.full(96, 0.0005))
 
 
+_ECHTER_STANDBY = kb.standby_liste.grund
+
+
 @pytest.fixture(autouse=True)
 def _welt(monkeypatch):
     from gold.bot import konten
+    monkeypatch.setattr(kb.standby_liste, "grund", lambda bot_id, datei=None: None)      # die Liste gilt nur im echten Lauf
     monkeypatch.setattr(kb, "vorab_ok", lambda: True)
     monkeypatch.setattr(kb, "KONTO", KONTO3)
     monkeypatch.setattr(konten, "load", lambda *a: {})
@@ -430,6 +434,27 @@ def test_sperren(w, monkeypatch):
     k = Konto(w.std, bid=kurs_um(w, t_g))
     st, log, _, _ = kb.run(k, {}, jetzt)
     assert not k.posts() and any("nicht festgelegt" in g for g in log[-1]["gruende"])
+
+
+def test_im_standby_kein_einstieg_aber_der_offene_trade_endet_nach_seiner_regel(w, monkeypatch, tmp_path):
+    datei = tmp_path / "standby.yaml"
+    datei.write_text('standby:\n  krypto-bollinger:\n    seit: "2026-12-30"\n    grund: "Kirons Wort vom 30.12.2026: Test"\n',
+                     encoding="utf-8")
+    t_g = w.lang[0]
+    k = Konto(w.std, bid=kurs_um(w, t_g))
+    st, _, _, _ = kb.run(k, {}, utc(t_g + MIN))                              # vor dem Standby: Kauf offen
+    assert len(k.posts()) == 1 and btc(st)["trade"]
+    monkeypatch.setattr(kb.standby_liste, "grund", lambda bot_id, datei_=None: _ECHTER_STANDBY(bot_id, datei))
+    st, log, fertig, _ = kb.run(k, st, utc(t_g + pd.Timedelta(hours=24, minutes=1)))
+    assert fertig and fertig[0]["grund"] == "zeit" and btc(st)["trade"] is None        # Ausstieg nach 24 Stunden wie immer
+    assert log[0]["event"] == "Standby" and kb.status(st).startswith("Standby seit 2026-12-30")
+    assert kb.cockpit(st, [], {})["standby"] == st["standby"]
+    t2 = next(t for t in w.lang if t > t_g + pd.Timedelta(hours=26))
+    k2 = Konto(w.std, bid=kurs_um(w, t2))
+    st2, log2, _, _ = kb.run(k2, st, utc(t2 + MIN))                          # ein neues Signal im Standby: keine Order
+    aus = [e for e in log2 if e["event"] == "Einstieg ausgelassen"]
+    assert not k2.posts() and btc(st2)["trade"] is None and aus[-1]["gruende"][0].startswith("Standby seit 2026-12-30")
+    assert not [e for e in log2 if e["event"] == "Standby"]                   # nur einmal ins Log
 
 
 def test_nie_auf_dem_hauptkonto_und_nie_ohne_konto(w, monkeypatch):

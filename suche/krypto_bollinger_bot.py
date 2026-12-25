@@ -51,6 +51,7 @@ from gold import short_bot as sb
 from suche import notizen_runde as nr
 from suche import rueckblick as rb
 from suche import schluss as belegt_pruefung
+from suche import standby as standby_liste
 from suche import youtube_runde as yr
 from suche import youtube_runde2 as y2
 
@@ -361,6 +362,14 @@ class Lauf:
     def mst(self) -> dict:
         return self.st["maerkte"][self.sym]
 
+    def standby(self) -> None:
+        """Standby (suche/VORAB_standby.yaml, Liste suche/standby.yaml): nichts Neues, offene Trades laufen nach den Regeln zu
+        Ende. Einmal ins Log, wenn er beginnt oder endet."""
+        g = standby_liste.grund(BOT_ID)
+        if g != self.st.get("standby"):
+            self.ev("Standby" if g else "Standby beendet", grund=g or self.st.get("standby"))
+        self.st["standby"] = g
+
     def ev(self, event: str, **kw) -> None:
         self.log.append({"time": self.stamp, "event": event, "markt": self.sym or None, **kw})
 
@@ -582,6 +591,8 @@ class Lauf:
         dist, zd = float(sig["dist"]), float(sig["ziel_abstand"])
         stop, ziel = _rund(q.bid - d * dist, q), _rund(q.bid + d * zd, q)   # beide am Bid gemessen wie im Test
         gruende = []
+        if self.st.get("standby"):
+            gruende.append(self.st["standby"])
         if self.st.get("pausiert"):
             gruende.append(f"Pause ab {PAUSE_R:.0f} R")
         if not vorab_ok():
@@ -648,6 +659,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
     from suche.demo_bots import eur_rate, quote_from_market
 
     lauf = Lauf(client, state, now, send_orders, cfg=lade_cfg(pruefen=False))
+    lauf.standby()
     if not KONTO or KONTO.endswith(HAUPT_ENDUNG):
         lauf.ev("kein Konto", konto=KONTO_NAME)
         return lauf.st, lauf.log, [], {"status": f"{KONTO_NAME} steht nicht in journal/konten.json, nichts gehandelt"}
@@ -704,6 +716,11 @@ def blick_auf(lauf: Lauf) -> dict:
 # Journal und Cockpit
 
 def status(st: dict) -> str:
+    lage = _lage(st)
+    return f"{st['standby']}. {lage}" if st.get("standby") else lage
+
+
+def _lage(st: dict) -> str:
     if st.get("pausiert"):
         return "Pause: " + st["pausiert"]["grund"]
     teile = []
@@ -731,7 +748,7 @@ def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
                                               "opened_utc", "bis_utc")}
              for m in (st.get("maerkte") or {}).values() if m.get("trade")]
     return {"bot": BOT_ID, "name": NAME, "konto": KONTO_NAME, "stand": st.get("stand"), "start": st.get("start"),
-            "pausiert": st.get("pausiert"), "status": status(st), "regel": REGEL, "backtest": TEST,
+            "pausiert": st.get("pausiert"), "standby": st.get("standby"), "status": status(st), "regel": REGEL, "backtest": TEST,
             "vorab": "suche/VORAB_krypto_bollinger_bot.yaml", "vorab_ok": vorab_ok(),
             "maerkte": {sym: NAMEN.get(sym, sym) for sym in MAERKTE}, "offen": offen,
             "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick}

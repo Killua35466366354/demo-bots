@@ -65,6 +65,6 @@
 - Seit dem 24.12.2026 stehen `buendel9` und `gold-buendel` im Standby (`suche/standby.yaml`, Kirons Karte vom 23.12.2026, "Ja, ab 4.
   Januar"). Ihr Konto ist für die Probe des Bot-Kontos aus dem privaten Repo frei, sobald ihre letzten Kopien zu Ende sind. Im Standby
   kopieren sie nichts Neues, führen offene Kopien zu Ende und rühren auch den Hedging-Modus des Kontos nicht an. Trades aus dieser Zeit
-  holen sie danach nicht nach. `buendel9` bleibt auch nach der Probe im Standby (Kirons Wort vom 25.12.2026 07:28 UTC), nur
-  `gold-buendel` kommt dann per PR zurück. Der stündliche Abgleich meldet fremde
+  holen sie danach nicht nach. Beide bleiben auch nach der Probe im Standby (Kirons Worte vom 25.12.2026, `buendel9` 07:28 UTC,
+  `gold-buendel` 09:10 UTC). Das Programm für das eine Bot-Konto kopiert dieselben Bots, zwei Bündel daneben zeigen nichts Neues. Der stündliche Abgleich meldet fremde
   Positionen auf diesem Konto so lange nicht (`RUHEN_ZUR_PROBE` in `suche/abgleich.py`).

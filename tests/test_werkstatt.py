@@ -1,5 +1,6 @@
 """Strategie-Werkstatt (werkstatt/): kein Blick in die Zukunft, ehrliche Kosten, feste Grenzen. Nur erfundene Kurse, kein Netz."""
 import datetime as dt
+import hashlib
 import json
 import pathlib
 
@@ -10,7 +11,7 @@ import yaml
 
 from werkstatt import auswahl as aw
 from werkstatt import baukasten as bk
-from werkstatt import buch, ideen, monat, speicher, vertrauen
+from werkstatt import bots, buch, ideen, monat, speicher, vertrauen
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VORAB = yaml.safe_load((ROOT / "suche" / "VORAB_werkstatt.yaml").read_text(encoding="utf-8"))
@@ -232,3 +233,21 @@ def test_pruefstand_schliesst_nur_aus_was_verliert_oder_zu_teuer_ist(monkeypatch
         t = ps.als_tabelle(ps.sammle(idee(), m, ["NSXUSD"], {}))
         assert len(t) == e["trades"] and (t.aus > t.ein).all()
     assert "seit 2022 im Minus" in e["nein_weil"] and "Kosten zu hoch" in e["nein_weil"]
+
+
+def test_laufende_bots_nur_auskunft_und_nur_die_heutige_regel():
+    v = {"ab": {"b": "2026-12-01"}, "bots": {n: {"vorteil": 0.02, "gewicht": 600, "streuung": 1.5} for n in "ab"}}
+    t = pd.DataFrame({"bot": ["a"] * 40 + ["b"] * 40, "ein": pd.to_datetime(["2026-11-20"] * 80), "r": [1.0, -0.5] * 40})
+    d = bots.tabelle(t, v).set_index("bot")
+    assert d.demo_trades.to_dict() == {"a": 40, "b": 0}                      # b hat eine neue Regel, die alten Trades zählen nicht
+    assert d.sicher_jetzt["a"] > d.sicher_vorher["a"] and d.sicher_jetzt["b"] == d.sicher_vorher["b"]
+    assert d.gewicht_demo["a"] == pytest.approx(40 / 640)
+    echt = json.loads(bots.VORWISSEN.read_text(encoding="utf-8"))
+    assert all(x["gewicht"] >= 1 / vertrauen.BREITE ** 2 - 1 and x["streuung"] > 0 for x in echt["bots"].values())
+
+
+def test_jahrgang_2027_ist_unveraendert_und_kennt_nur_echte_fassungen():
+    roh = (ROOT / "werkstatt" / "jahrgang_2027.json").read_bytes()
+    assert hashlib.sha256(roh).hexdigest() in (ROOT / "journal" / "strategie-suche-protokoll.md").read_text(encoding="utf-8")
+    j, namen = json.loads(roh), {x.id for x in bk.alle_fassungen()}
+    assert j["jahr"] == 2027 and len(j["zufall"]) == 200 and all(set(w) <= namen for w in j["arten"].values())

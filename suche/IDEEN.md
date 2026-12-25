@@ -658,3 +658,7 @@ Rückgang 236 statt 298 € (Holm 0,036). Das ist eine Frage der Aufteilung auf 
 und zählt ab dem 04.01.2027 auf Papier. Gold gegen Dollar, Yen und Silber zurückwetten fiel durch (Gewinnfaktor 0,74). Ein Kauf im ruhigen Aufwärtstrend verdient nur, weil Gold steigt. Der Ausbruch nach drei Schwüngen im Handelstag ist ab 2024
 im Plus (206 Trades, Gewinnfaktor 1,31), brachte dem ganzen Konto aber nur 2 € im Monat und keinen kleineren Rückgang, darum kein weiterer Gold-Bot. Neu ansehen, wenn ein Gold-Bot sein Urteil nicht besteht. Das frühere
 Urteil auf 2009 bis 2014 zählt nicht.
+
+**Wie sucht man Regeln für das nächste Jahr aus?** (Kirons Auftrag vom 25.12.2026, 19:02 UTC). Zehn Arten auf 9.864 mechanischen Fassungen, sechs Märkte, je Jahr nur mit dem Wissen von damals (2018, 2019, 2022 bis 2026), 0 von 10
+bestanden. Der beste Rückblick versprach bei 20 € üblicher Woche 544 € im Jahr und brachte im Mittel −36 €. Am nächsten kam, wer mehrere Belege zugleich verlangt (p 0,0055, nötig 0,005). Der Rückblick erkennt Verlierer gut und Gewinner kaum,
+vom Anpassen kommt ein Zehntel an. Daraus entstand die Strategie-Werkstatt (`docs/bots/strategie-werkstatt.md`). Mit denselben Kerzen nicht noch einmal nach einer besseren Art auszusuchen suchen.

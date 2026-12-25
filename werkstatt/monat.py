@@ -15,7 +15,7 @@ import pathlib
 import numpy as np
 
 from werkstatt import baukasten as bk
-from werkstatt import buch, ideen, jahrgang, pruefstand, vertrauen
+from werkstatt import bots, buch, ideen, jahrgang, pruefstand, speicher, vertrauen
 from werkstatt.rechnen import lade_markt
 
 BERICHTE = buch.BUCH.parent / "berichte"
@@ -47,12 +47,15 @@ def zaehle_idee(z: dict, maerkte: dict, anpassungen: int = 0) -> dict:
             "gewicht_neu": round(v["gewicht_neu"], 3), "letzter_pruefpunkt": punkt, "urteil": am_punkt}
 
 
-def bericht(bis: str, gezaehlt: dict, jg: dict | None) -> str:
+def bericht(bis: str, gezaehlt: dict, jg: dict | None, laufende: str = "") -> str:
     z = [f"# Werkstatt, Stand {bis}", "", "| Idee | neue Trades | R | Gewinnfaktor | sicher über null | Urteil |", "|---|---|---|---|---|---|"]
     z += [f"| {n} | {e['trades']} | {e['summe_r']:+.1f} | {e['gewinnfaktor']} | {e['sicher']:.0%} | {e['urteil']} |" for n, e in gezaehlt.items()]
     if jg:
         z += ["", "## Jahrgang, ohne Geld gezählt", "", "| Art auszusuchen | Trades | R je Trade | besser als Zufallswahlen |", "|---|---|---|---|"]
         z += [f"| {a} | {e['trades']} | {e['r_je_trade']:+.3f} | {e['besser_als_zufall']:.0%} |" for a, e in jg["arten"].items()]
+    if laufende:
+        z += ["", "## Laufende Bots, nur Auskunft", "", "Vorwissen aus allen Jahren und die Demo-Trades zusammen. Das Urteil steht in der Regeldatei jedes Bots.", "",
+              laufende.strip()]
     return "\n".join(z) + "\n"
 
 
@@ -72,7 +75,8 @@ def main() -> None:
     jg = jahrgang.zaehlen(json.loads(datei.read_text(encoding="utf-8")), a.bis) if datei.exists() and not a.ohne_jahrgang else None
     BERICHTE.mkdir(parents=True, exist_ok=True)
     ziel = BERICHTE / f"{a.bis}.md"
-    ziel.write_text(bericht(a.bis, gezaehlt, jg), encoding="utf-8")
+    laufende = bots.als_text(bots.tabelle(speicher.lies_trades(speicher.ROOT / "journal")))
+    ziel.write_text(bericht(a.bis, gezaehlt, jg, laufende), encoding="utf-8")
     print(ziel.read_text(encoding="utf-8"))
 
 

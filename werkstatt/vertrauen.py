@@ -29,9 +29,12 @@ def vorwissen(rueckblick: float, weg: str = "gesucht", angepasst: float | None =
     return e if angepasst is None else e + REST["angepasst"] * (min(angepasst, HOECHSTENS) - min(rueckblick, HOECHSTENS))
 
 
-def vertrauen(vorher: float, trades: int = 0, neu: float = 0.0) -> dict:
-    """Vorwissen und neue Trades zusammen: erwarteter Vorteil, wie sicher er über null liegt und wie viel die neuen Trades wiegen."""
-    alt = 1 / BREITE ** 2
+def vertrauen(vorher: float, trades: int = 0, neu: float = 0.0, gewicht: float = 1 / BREITE ** 2) -> dict:
+    """Vorwissen und neue Trades zusammen: erwarteter Vorteil, wie sicher er über null liegt und wie viel die neuen Trades wiegen.
+
+    `gewicht` sagt, wie viele neue Trades so viel wiegen wie das Vorwissen, ohne Angabe rund 570.
+    """
+    alt = gewicht
     m = (vorher * alt + neu * trades) / (alt + trades)
     return {"erwartet": m, "sicher": 0.5 * (1 + math.erf(m * math.sqrt((alt + trades) / 2))), "gewicht_neu": trades / (alt + trades)}
 

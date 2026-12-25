@@ -23,7 +23,7 @@ from suche.beweiskraft import kosten_zahl
 from werkstatt import baukasten as bk
 from werkstatt import ideen
 from werkstatt.rechnen import DAX_LOCH, lade_markt
-from werkstatt.vertrauen import vertrauen, vorwissen
+from werkstatt.vertrauen import PRUEFPUNKTE, vertrauen, vorwissen
 
 VORAB = pathlib.Path(__file__).resolve().parents[1] / "suche" / "VORAB_werkstatt.yaml"
 BOT_TRADES = pathlib.Path("/mnt/project-files/bot-rat/2026-12-25-alles-zusammen/daten/alle_bausteine.csv.gz")
@@ -148,6 +148,7 @@ def pruefe(alle: list[dict], maerkte: dict, bis: str, welten: int | None = None,
         streuung = float(x["r"].std()) if len(x["r"]) > 1 else 1.0
         kz = kosten_zahl(float(x["kosten"].mean()) if len(x["r"]) else 1.0, len(x["r"]) / jahre, streuung=streuung)
         ab22 = b["2022-23"]["trades"] + b["ab 2024"]["trades"]
+        jahre22 = max((maerkte[i["maerkte"][0]].t[-1] - int(np.datetime64("2022-01-01", "m").astype(np.int64))) / 525960, 0.1)
         andere = {s: sammle(i, maerkte, [s], t)["r"] for s in bk.MAERKTE if s not in i["maerkte"]} if len(i["maerkte"]) < 5 else \
             {s: x["r"][x["sym"] == s] for s in i["maerkte"]}
         anders = {s: round(float(r.mean()), 3) if len(r) >= 20 else None for s, r in andere.items()}
@@ -187,7 +188,9 @@ def pruefe(alle: list[dict], maerkte: dict, bis: str, welten: int | None = None,
                     "ohne_bedingung": round(float(ohne.mean()), 4) if ohne is not None else None,
                     "woher": {"kaeufe": _kurz(x["r"][x["d"] > 0]), "verkaeufe": _kurz(x["r"][x["d"] < 0]),
                               **{s: _kurz(x["r"][x["sym"] == s]) for s in i["maerkte"]}},
-                    "auskunft": {"fuenf_minuten_spaeter": round(float(spaet.mean()), 4) if len(spaet) else 0.0, "kerzen_verschoben": versetzt,
+                    "auskunft": {"trades_je_jahr_ab_2022": round(ab22 / jahre22, 1),
+                                 "jahre_bis_zum_ersten_urteil": round(PRUEFPUNKTE[0] / max(ab22 / jahre22, 0.1), 1),
+                                 "fuenf_minuten_spaeter": round(float(spaet.mean()), 4) if len(spaet) else 0.0, "kerzen_verschoben": versetzt,
                                  "ohne_die_fuenf_besten": round(float(bester.mean()), 4) if len(bester) else 0.0}})
     return aus
 

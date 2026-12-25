@@ -65,6 +65,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Übung: Krypto-Ausbruch aus dem 4-Std.-Band | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_krypto_band4h.yaml | 0 von 100 Demo-Trades, 2 von 61 Tagen |
 | Übung: Gold läuft auf einmal weit | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_schub.yaml | 0 von 100 Demo-Trades, 2 von 61 Tagen |
 | Übung: Coinbase-Aufschlag | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_coinbase.yaml | 0 von 100 Demo-Trades, 2 von 61 Tagen |
+| Öl nach einem Kriegsschock | US500 | 2026-12-25 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_oel_schock.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 114 | +26,20 R | 1,35 | +133,59 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 114 von 100 Demo-Trades, 45 von 61 Tagen. Hand-Bot, Regel-Ausstiege 99 Trades -1,22 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

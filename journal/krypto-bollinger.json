@@ -2,11 +2,11 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-25T10:02:09",
+ "stand": "2026-12-25T11:03:22",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
- "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2026-12-25 10:00 UTC): Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
+ "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2026-12-25 11:00 UTC): Schluss im Band oder RSI nicht extrem",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -292,58 +292,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-25 11:00:00",
+  "naechste_stunde_endet_utc": "2026-12-25 12:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-25 10:00:00",
-     "ergebnis": "Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
-     "richtung": 1,
-     "schluss": 50321.1,
-     "mitte": 49296.29,
-     "oben": 50308.127243,
-     "unten": 48284.452757,
-     "rsi": 74.983554,
-     "atr": 453.923757,
-     "dist": 680.885635
-    },
-    "signal": {
-     "markt": "BTCUSD",
-     "grenze": "2026-12-25 10:00:00",
-     "richtung": 1,
-     "dist": 680.885635,
-     "ziel_abstand": 1361.77127,
-     "ok": true,
-     "warten": false,
-     "ergebnis": "Kauf: Schluss über dem oberen Band, umgedreht",
-     "tage": 40,
-     "schluss": 50321.1,
-     "mitte": 49296.29,
-     "oben": 50308.127243,
-     "unten": 48284.452757,
-     "rsi": 74.983554,
-     "atr": 453.923757
-    },
-    "kurs": 50382.8
-   },
-   "ETHUSD": {
-    "epic": "ETHUSD",
-    "letzte_pruefung": {
-     "grenze": "2026-12-25 10:00:00",
+     "grenze": "2026-12-25 11:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 1595.25,
-     "mitte": 1565.11,
-     "oben": 1595.984768,
-     "unten": 1534.235232,
-     "rsi": 70.137994,
-     "atr": 14.409051,
+     "schluss": 50368.5,
+     "mitte": 49365.7225,
+     "oben": 50467.734805,
+     "unten": 48263.710195,
+     "rsi": 75.422826,
+     "atr": 452.461345,
      "dist": null
     },
     "signal": {
-     "markt": "ETHUSD",
-     "grenze": "2026-12-25 10:00:00",
+     "markt": "BTCUSD",
+     "grenze": "2026-12-25 11:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -351,14 +318,47 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 1595.25,
-     "mitte": 1565.11,
-     "oben": 1595.984768,
-     "unten": 1534.235232,
-     "rsi": 70.137994,
-     "atr": 14.409051
+     "schluss": 50368.5,
+     "mitte": 49365.7225,
+     "oben": 50467.734805,
+     "unten": 48263.710195,
+     "rsi": 75.422826,
+     "atr": 452.461345
     },
-    "kurs": 1597.03
+    "kurs": 50272.55
+   },
+   "ETHUSD": {
+    "epic": "ETHUSD",
+    "letzte_pruefung": {
+     "grenze": "2026-12-25 11:00:00",
+     "ergebnis": "Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
+     "richtung": 1,
+     "schluss": 1609.89,
+     "mitte": 1566.973,
+     "oben": 1603.429931,
+     "unten": 1530.516069,
+     "rsi": 74.577145,
+     "atr": 15.58269,
+     "dist": 23.374035
+    },
+    "signal": {
+     "markt": "ETHUSD",
+     "grenze": "2026-12-25 11:00:00",
+     "richtung": 1,
+     "dist": 23.374035,
+     "ziel_abstand": 46.748071,
+     "ok": true,
+     "warten": false,
+     "ergebnis": "Kauf: Schluss über dem oberen Band, umgedreht",
+     "tage": 40,
+     "schluss": 1609.89,
+     "mitte": 1566.973,
+     "oben": 1603.429931,
+     "unten": 1530.516069,
+     "rsi": 74.577145,
+     "atr": 15.58269
+    },
+    "kurs": 1606.42
    }
   }
  }

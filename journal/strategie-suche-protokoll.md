@@ -403,3 +403,4 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-25 09:21 UTC: VORAB_nachrichten_ereignisse sha256 e3b867429462cda919a2e076015a0882e4ef89c9d57898c76e4e637c9d976de9
 - 2026-12-25 09:37 UTC: VORAB_nachrichten_sofort sha256 85cb0fa375a168482bc2cf4407e1542b42b8c6226f18e7f455ca857696aa2a15
 - 2026-12-25 10:03 UTC: VORAB_oel_schock_rueckblick sha256 c8f4a3dc7b844c29c0f7e95d268d2f0609c60a4ad7e3ad82a6d07baecee5f1cf
+- 2026-12-25 10:27 UTC: VORAB_nachrichten_muster sha256 34e453bc629da4e1a7a7e9213ef9d9206b6de3288afb6d94b94037c9a0e08fd4

@@ -2,8 +2,8 @@
  "bot": "wochenplan",
  "name": "Wochenplan",
  "konto": "Account 3",
- "stand": null,
- "start": null,
+ "stand": "2026-12-25T13:50:31",
+ "start": "2026-12-25T13:50:31",
  "status": "0 Kopien offen, gedachter Kontostand 500.00 € nach 0 fertigen Kopien",
  "regel": "Kopiert 15 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Jeden Sonntag sagt der News-Checker, welche Gruppe (Gold, US-Aktien, Europa und Asien, Yen) in welche Richtung diese Woche den 1,5-fachen und welche nur den halben Einsatz bekommt. Dienstag und Donnerstag prüft er die Gründe. Jede Entscheidung braucht mindestens drei Gründe, die zusammenpassen. Ohne Plan gilt der volle Einsatz. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Kein bestandener Test. Der Plan selbst lässt sich nicht zurückrechnen. Die 15 Bots zusammen mit gleichem Einsatz, November 2024 bis Oktober 2026: 4.106 Trades, +487 R, Gewinnfaktor 1,39, also rund 101 € im Monat bei 5 € je R, an denselben Monaten ausgesucht. Geplant wird mit der Hälfte.",
@@ -32,7 +32,7 @@
  "kapital_eur": 500,
  "kontostand_gedacht_eur": 500.0,
  "risiko_naechste_kopie_eur": 5.0,
- "hedging": null,
+ "hedging": true,
  "standby": null,
  "offen": [],
  "zusammenfassung": {
@@ -43,7 +43,13 @@
   "summe_eur": 0,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
- "plan": null,
+ "plan": {
+  "trades": 0,
+  "jetzt": {
+   "stufen": {},
+   "letzter_plan": null
+  }
+ },
  "regel_seit": null,
  "regeln_vorher": [],
  "seit_regel": null,

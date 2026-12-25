@@ -2,13 +2,14 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-25T17:16:52",
+ "stand": "2026-12-25T17:33:04",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
  "status": "1 offen (Verkauf ab 3632.02), große Box: Verkauf",
- "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
- "backtest": "Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.",
- "vorab": "suche/VORAB_gold_grossbox.yaml",
+ "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch) und nur mit dem Tagestrend, höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
+ "fassung_ab": "2026-12-25T17:33:04",
+ "backtest": "Nur mit dem Tagestrend: 01/2024 bis 10/2026 876 Trades (5,9 je Woche), GF 1,34, +142 R, 1,5-fache Kosten 1,26, größter Rückgang 54 R. 2022 und 2023 GF 1,05. Kein Beweis: Es ist die beste von 32 Fassungen, und 2015 bis 2018 half der Trend nicht. Ohne den Tagestrend, Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.",
+ "vorab": "suche/VORAB_gold_grossbox_trend.yaml",
  "vorab_ok": true,
  "offen": [
   {
@@ -38,12 +39,19 @@
   }
  ],
  "zusammenfassung": {
+  "trades": 0,
+  "pf_r": null,
+  "summe_r": 0.0,
+  "trefferquote": null,
+  "summe_eur": 0.0,
+  "urteil": "läuft (0 von 40 Trades)"
+ },
+ "alle_seit_start": {
   "trades": 50,
   "pf_r": 1.591,
   "summe_r": 10.49,
   "trefferquote": 0.6,
-  "summe_eur": 49.58,
-  "urteil": "bestanden nach 40 Trades, Kiron entscheidet über den nächsten Schritt"
+  "summe_eur": 49.58
  },
  "letzte_trades": [
   {

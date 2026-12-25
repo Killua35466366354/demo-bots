@@ -631,3 +631,6 @@ Minus-Prüfer im Projektordner `verbesserung/minus-pruefer/` acht andere Ausgän
 einer gelernten Schätzung (372 Trades, -14,1 R) fielen ab 2024 durch. Früher aus dem Minus raus kostet umso mehr, je früher (nach 1 Stunde -175 R, nach 1 Tag -7 R), beim Comeback raus auch, länger drinbleiben als
 der Bot bringt nichts. Bestanden hat Nachlegen: War ein Trade ein halbes R im Minus und schließt wieder ein Viertel R im Plus, ein zweiter Einsatz (695 Trades, Gewinnfaktor 1,61, ohne einen Ausreißer 1,49 und
 +118 R). Kandidat für einen Übungs-Bot.
+
+**Trades andersherum und nach 1 oder 4 Stunden raus** (Kirons Auftrag vom 25.12.2026, 17:56 UTC). Ergebnis `suche/ergebnis_umdrehen_stunde.md`, 0 von 6. Beim Einstieg alles umdrehen kostete ab 2024 -173 bis -246 R,
+nach einer Stunde im Minus umdrehen -45 bis -52 R, ohne Kosten rund null. Nur mit Wissen von danach sähe es gut aus.

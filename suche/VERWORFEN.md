@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-25, 503 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-25, 505 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -150,6 +150,7 @@ Stand 2026-12-25, 503 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 138. **Vor jeder Gegenprobe nachsehen, welche Jahre Kiron zählt.** Zwei gute Kandidaten wurden am 25.12.2026 verworfen, weil sie 2010 bis 2014 nichts verdienten. Kiron hatte am selben Tag gesagt, dass diese Jahre nicht zählen und dafür kein Limit verbraucht wird. Geurteilt wird ab 2022, verglichen mit 2015 bis 2018, Corona fällt heraus. Eine eigene Hürde darf seine Regel nie ersetzen, auch wenn sie vorher feststand. Ob ein Fund Glück war, zeigt das Üben auf Demo.
 139. **Beim Comeback nicht aussteigen.** Kommt ein Trade nach einem halben R Minus zurück ins Plus, will man erleichtert raus. In 14 Bots kostete genau das am meisten, weil diese Trades danach am meisten verdienen (0,17 R je zweitem Einsatz statt 0,12 R im Schnitt aller Trades). Wer einen Ausstieg sucht, prüft zuerst, was die Trades danach noch bringen.
 140. **Zweiter Einsatz: gegen mehr Einsatz überall vergleichen.** Nachlegen brachte +118 R. Gleich viel zusätzliches Risiko auf alle Trades verteilt hätte schon +81 R gebracht, nur 37 R kamen von der Regel. Und ein einziger Trade mit winzigem Restabstand zum Stop machte 31 R aus. Jede Regel, die Einsatz dazulegt, wird mit demselben Risiko auf alle Trades verglichen, und der Einsatz braucht eine Grenze, wenn der Stop nah ist.
+141. **Verlierer erkennt man erst danach.** Nur die Trades umdrehen, die nach einer Stunde im Minus standen, sähe nach +462 R aus. Beim Einstieg weiß das aber niemand, und die anderen verlieren umgedreht 631 R. Wartet man die Stunde ab, ist die Richtung ein Münzwurf (ohne Kosten -4 R in 2.091 Trades). Klingt eine Idee zu gut, zuerst fragen, was man in dem Moment schon wissen kann.
 
 ## Einträge
 
@@ -258,6 +259,8 @@ Stand 2026-12-25, 503 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Nach einer Stunde im Minus umdrehen | 14 Bots, 7 Märkte | 1 bis 4 Stunden | 2.091 Trades 01/2024 bis 10/2026, -45 bis -52 R, ohne Kosten -4 bis -7 R, ein Münzwurf. suche/ergebnis_umdrehen_stunde.md. | im Test durchgefallen | Umdrehen, Kosten |
+| – | Alle Signale umdrehen und nach 1 oder 4 Stunden raus | 14 Bots, 7 Märkte | 1 bis 4 Stunden | 4.474 Trades 01/2024 bis 10/2026, -173 bis -246 R, auch ohne Kosten im Minus. Nur die späteren Verlierer umdrehen brächte +462 R, das weiß man aber erst danach. suche/ergebnis_umdrehen_stunde.md. | im Test durchgefallen | Umdrehen, Kosten |
 | – | Im Minus länger drinbleiben, als der Bot es tut | 14 Bots, 7 Märkte | 5 Minuten bis Tage | 765 Trades 01/2024 bis 10/2026, -9 bis +25 R, Lernjahre 1.284 Trades, -49 bis +4 R, nie mehr als Zufall. suche/ergebnis_umdrehen_wahl.md. | im Test durchgefallen | kein Vorteil |
 | – | Aus dem Minus zurück und dann schnell raus | 14 Bots, 7 Märkte | 5 Minuten bis Tage | 4.477 Trades 01/2024 bis 10/2026, alle 40 Fassungen im Minus, nach 1 Stunde -175 R, beim Comeback -124 bis -362 R. Lernjahre genauso. Trades, die zurückkommen, verdienen danach am meisten. suche/ergebnis_umdrehen_wahl.md. | im Test durchgefallen | Gewinner abgeschnitten |
 | – | Nach einem Verlust umdrehen, wenn eine gelernte Schätzung ja sagt | 14 Bots, 7 Märkte | 5 Minuten bis Tage | 372 Trades 01/2024 bis 10/2026, -14,1 R, p 0,65, in den Lernjahren blind +110 R. Nach jedem Verlust umdrehen hätte in 950 Trades -21,5 R gebracht. suche/ergebnis_umdrehen_wahl.md. | im Test durchgefallen | Zufall |

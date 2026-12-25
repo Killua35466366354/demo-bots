@@ -1,6 +1,6 @@
 # Marken zum Verworfen-Archiv
 
-Von 503 Einträgen in `suche/VERWORFEN.md` lassen sich 226 mit Trades und Gewinnfaktor einordnen. 135 davon sind klar
+Von 505 Einträgen in `suche/VERWORFEN.md` lassen sich 228 mit Trades und Gewinnfaktor einordnen. 137 davon sind klar
 schlecht, 82 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
@@ -171,6 +171,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
+| Nach einer Stunde im Minus umdrehen | 2.091 | 0,89 |
 | Doppeltop und Doppelboden, 4 Std. | 1.307 | 0,88 |
 | Kopf-Schulter und umgekehrte Kopf-Schulter, 4 Std. | 224 | 0,88 |
 | Mehrere Zeitebenen mit früherem Gewinnziel | 2.884 | 0,88 |
@@ -206,6 +207,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bild-Modell, gewichtete Bildpunkte | 2.185 | 0,82 |
 | Tage mit ähnlicher Nachrichtenlage | 160 | 0,82 |
 | Spiegel: Vorhersage-Modell, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 2.741 | 0,81 |
+| Alle Signale umdrehen und nach 1 oder 4 Stunden raus | 4.474 | 0,81 |
 | Währungen mit steigender gegen solche mit fallender Inflation | 102 | 0,80 |
 | 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |

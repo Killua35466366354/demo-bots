@@ -1,0 +1,63 @@
+# Groß-Box nur noch mit dem Tagestrend (gold-grossbox) auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade mit dieser Regel hatte (Prüfsumme im Protokoll). Code: gold/grossbox_bot.py.
+#
+# Kirons Wort vom 25.12.2026 16:38 UTC im Thread der Demo-Bots: "Ich schmeiße dann sozusagen alles raus, was extra kostet und was zu viel
+# kostet." Es war die Antwort auf die Frage, ob die Groß-Box auch auf Demo gehen soll, weil sie ihre Kosten nicht zweifach verdient
+# (Regel 15 in CLAUDE.md, 1,6-fach ab 2022 und 1,9-fach ab 2024). Umgesetzt ist es so: Die Trades gegen den Tagestrend fallen weg, die
+# anderen bleiben. Allein verdienen sie ihre Kosten 2,6-fach (ab 2022) und 3,5-fach (ab 2024). Ganz aus wäre schlechter, weil
+# gold-praezise, gold-karte, verbund und wochenplan die Trades der Groß-Box nachmachen.
+#
+# Ausnahme beim Namen: suche/VORAB_aufstieg_alle.yaml sagt unter "messung", dass sich Regeln laufender Bots nach suche/VORAB_zwilling.yaml
+# nur über einen Zwilling mit eigenem Start ändern. VORAB_zwilling.yaml lässt daneben Kirons eigenes datiertes Wort zu, und das ist der
+# Satz oben. Dafür beginnen die 100 Trades und die 61 Tage für den Bot allein bei null. In der Gruppe zählen alle Trades weiter, auch
+# die von vorher, dort fällt nichts nach dem Ergebnis weg.
+#
+# Ehrlich vorab:
+# - KEIN versiegelter Test bestanden. "Nur mit dem Tagestrend" war am 24.12.2026 die beste von 32 gerechneten Fassungen, und die Jahre
+#   2024 bis 2026 waren schon angeschaut. Der Rückblick unten ist darum kein Beweis.
+# - 2015 bis 2018 half der Tagestrend nicht (Gewinnfaktor 1,12 mit und 1,16 gegen ihn), 2022 und 2023 kaum (1,05).
+# - Verschiebt man den Trend zufällig, sind 4,5 von 100 Läufen ab 2024 in der Summe so gut, ab 2022 sind es 7 und 2015 bis 2018 sind es
+#   40. Bleibt dabei der Wochentag gleich und zählt der Gewinn je Trade, sind es 10 (ab 2024) und 22 von 100 (ab 2022). Es kann Glück sein.
+# - Auf Demo waren die 18 Trades gegen den Trend bis zum 25.12.2026 zusammen 13,52 Euro im Minus und die 32 mit ihm 63,10 Euro im Plus.
+#   Der Trend zeigte die ganze Zeit abwärts, das ist also nur eine einzige Marktphase.
+# - Erwartet wird die Hälfte des Rückblicks (VK-36), bei 5 Euro Risiko rund 7 Euro im Monat (ab 2022) bis 10 Euro (ab 2024).
+
+format: 1
+gold_grossbox_trend:
+  bot: gold-grossbox                        # gleiche Kennung, gleiches Konto, gleiche Größe wie suche/VORAB_gold_grossbox.yaml
+  gilt_weiter: >-
+    suche/VORAB_gold_grossbox.yaml mit Signal, Stop, Ziel, Größe, Konto, Grenzen und Ausstieg. Neu ist nur die Bedingung unten und was
+    seit wann zählt.
+  tagestrend:
+    ema: 50
+    aufwaerts: Der letzte fertige Tagesschluss (22 Uhr UTC) liegt über dem EMA 50 der Tagesschlüsse, und dieser EMA ist gestiegen
+    abwaerts: Gespiegelt
+    rechnung: tagestrend() in suche/gold_praezise_bot.py aus Stundenkerzen der letzten 300 Tage, einmal je Handelstag gelesen
+  einstieg: >-
+    Nur, wenn die Richtung des Signals gleich dem Tagestrend ist. Ist der Trend unklar oder nicht lesbar, öffnet der Bot nichts. Jeder
+    ausgelassene Trade steht mit Seite, Kurs, Stopabstand und Grund in journal/gold-grossbox/log.jsonl, damit man ihn später nachrechnen kann.
+  plaetze: >-
+    Die drei Plätze zählt das Modell wie bisher über alle Signale. Ein ausgelassener Trade belegt seinen Platz im Modell also weiter, und
+    es kommen keine neuen Trades dazu. So wurde auch gerechnet.
+  offene_trades: Ein Trade, der beim Wechsel schon offen ist, läuft nach der alten Regel zu Ende und zählt zur alten Fassung.
+  zaehlung:
+    ab: Der erste Lauf mit dieser Regel, Feld fassung_ab in journal/gold-grossbox.json und journal/vergleich.json
+    allein: Nur Trades mit Einstieg ab diesem Zeitpunkt, 100 Trades und 61 Tage beginnen bei null (Regel 14 in CLAUDE.md)
+    gruppe: Alle Trades seit dem Start am 11.11.2026 wie bisher (suche/VORAB_aufstieg_alle.yaml)
+    sicherung: Pause ab -25 R, gezählt ab diesem Zeitpunkt
+    urteil: >-
+      Wie bisher, gezählt ab diesem Zeitpunkt. Zwischencheck nach 15 Trades (Gewinnfaktor unter 0,6), Urteil nach 40 Trades (mindestens
+      1,2 und Summe über 0). Schafft er das nicht, schlage ich Kiron das Abschalten vor.
+  woran_man_merkt_dass_es_falsch_war: >-
+    Die ausgelassenen Trades gegen den Trend hätten nach 40 Stück mehr R je Trade gebracht als die gemachten.
+
+rueckblick:                                 # nach Spread und Rutschen am Stop, ohne Gebühr über Nacht, 5-Minuten-Kerzen
+  gerechnet: "Projektordner bot-rat/2026-12-25-grossbox-trend/ (zahlen.py, streng.py)"
+  ab_2024: {trades: 876, je_woche: 5.9, gewinnfaktor: 1.34, summe_r: 141.9, kosten_1_5: 1.26, groesster_rueckgang_r: 53.8}
+  jahr_2026: {trades: 240, gewinnfaktor: 1.40, summe_r: 46.1, kosten_1_5: 1.36, groesster_rueckgang_r: 16.6}
+  haelften: {2024_bis_05_2025: 1.30, ab_06_2025: 1.37}
+  jahre_2022_23: {trades: 669, gewinnfaktor: 1.05, summe_r: 15.3, kosten_1_5: 0.98, groesster_rueckgang_r: 64.0}
+  jahre_2015_18: {trades: 1115, gewinnfaktor: 1.12, summe_r: 63.8, kosten_1_5: 1.04, groesster_rueckgang_r: 45.0}
+  streng_gelesen: Dieselben Zahlen. Nur 3 von 876 Trades berührten den Stop schon in der Einstiegskerze, alle drei waren schon als Verlust gezählt.
+  gegen_den_trend_ab_2024: {trades: 502, gewinnfaktor: 0.73, summe_r: -66.8}
+  kosten_verdient: {ab_2022: 2.6, ab_2024: 3.5}

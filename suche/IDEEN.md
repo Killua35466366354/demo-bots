@@ -583,3 +583,42 @@ Wirklich auffällig ist der 23.03.2026.
 **Gold-Bots an Nachrichten anpassen** (25.12.2026, 0 von 2 bestanden). Vier von fünf Verlusten in den 14 schlechtesten Gold-Wochen kamen ohne Nachricht, Gold lief dort nur hin und her. Nach einem Verlust
 auf den nächsten Ruck warten (+56 R gegen gleich viel weniger Einsatz, p 0,25) und ein monatlich lernender Einsatz (p 0,29) schlugen den Zufall nicht, auf 80 echten Demo-Trades lag die erste Regel falsch herum.
 Bei der ersten Nachricht gegen den Trade schließen hätte 109 R gekostet. Nicht mit anderen Ruck-Grenzen neu rechnen.
+
+**Gewinne in Stufen sichern** (Kirons Idee vom 25.12.2026, einfacher Rückblick, 0 von 5). 16 Strategien, 5.947 Trades von 2024 bis 10/2026. Ist +1, +2 oder +3 R erreicht,
+liegt der Stop auf dieser Stufe: −408 R, Gewinnfaktor 1,08 statt 1,24, denn 296 der 298 besten Trades wären früher zu. Mit 0,5 R Luft −343 R, Stufen nach Größe je Bot
+−372 R, spät und locker (+3/+5/+8 R) −54 R, je Bot die beste aus 35 bis 2023 gelernt −154 R. Stufen, Nachziehen und Stop auf Einstand nicht wieder prüfen.
+
+**Bei +1 R nach den letzten 30 Kerzen entscheiden** (Kirons Idee vom 25.12.2026, 0 von 5). Dieselben Trades, gelernt bis 2023, Kerzen in 5 Minuten und 1 Stunde. Beim
+Rückfall auf +1, +2, +3 R bringt die feste Regel −182 €, die gelernte −657 €, ähnliche Bilder −1.230 €. Direkt bei +1 R −539 und −509 €. Mit 20 Kerzen dasselbe. Nicht
+wieder prüfen.
+
+**Trade laufend führen** (Kirons Wunsch vom 25.12.2026, 0 von 7). Alle 15 Minuten Markt und Trade neu bewertet. Kürzer −484 und −776 €, länger +117 bis +186 €, immer
+länger ohne Hinsehen +184 €. Früher aussteigen lohnt erst ab etwa 10 % Wissen über den Rest, gemessen wurde unter 1 %.
+
+**Schwache Bots weglassen** (25.12.2026, Auskunft). Die fünf Bots der Echtgeld-Liste mit Minus in 2022 und 2023 weggelassen: 34 statt 54 € im Monat ab 2024 bei gleichem
+Rückgang. Fünf weitere Bots dazu: 70 € und kleinerer Rückgang (285 statt 370 €). Ein Bot geht nur über seine Abschalt-Linie, nicht über einen Rückblick.
+
+**Chance vor dem Einstieg** (Kirons Wunsch vom 25.12.2026, 0 von 11). Rund 1.100 Fassungen auf 21 Märkten, eine für alle, je Gruppe oder je Markt, angesagte Gewinnchance
+für 5.947 Trades, 24 Kerzenmuster und 6 Nachrichten-Gründe als Zusatzgrund. Beste Fassung +371 € (p 0,089, Holm 0,98). Die Ansage trifft grob, aber das Fünftel mit der
+kleinsten Chance verdient am meisten. Eine Spur blieb, der US100 und sein Ausbruch aus der Stunde vor dem US-Börsenstart, nur mit Orders, die vorher liegen. Sie wird ein
+Übungs-Bot.
+
+**Gewinn gegen Verlust je Markt** (Kirons Wunsch vom 25.12.2026). Sieben Strategie-Arten, 53.244 Fassungen, 21 Märkte. Die Kosten je Trade erklären das Ergebnis fast
+allein (Rang −0,94). Währungen sind nicht besser als erfundene Zufallswelten, Gold, Indizes und Krypto etwas. Ein weiter Stop und längeres Halten verbessern den
+Gewinnfaktor auch in Zufallswelten, sie sparen nur Kosten. Drei daraus gebaute Regeln 0 von 3 (bestes Ergebnis +391 €, p 0,30).
+
+**Rote Märkte umdrehen** (Kirons Wunsch vom 25.12.2026, 0 von 6). Dieselben Trades auf 21 Märkten umgedreht, dreimal anders (ganz, nur die Seite, nur Stop und Ziel). Die
+sieben teuersten Währungen verlieren umgedreht 13.470 statt 16.446 €, davon 14.321 € Kosten. Auf billigen Märkten wird aus Plus ein Minus. Nicht wiederholen. Seitdem gilt
+die Kostenregel (`CLAUDE.md` Regel 15).
+
+**Wöchentlicher Marktprüfer je Bot** (Kirons Wunsch vom 25.12.2026, 0 von 3). Drei Fassungen sagen vor jeder Woche voll, halb oder Pause, gelernt aus Trend, Unruhe,
+Angst, Zinsen, Dollar und Nachrichten. Der tiefste Rückgang sank von 33 auf 23 R, der Gewinn aber auch von 661 auf 573 R. Es wird ab 04.01.2027 nur nach vorn mitgezählt.
+Nicht mit anderen Merkmalen, Stufen oder nur für Gold neu rechnen.
+
+**Gold steht still, erkennen oder handeln** (25.12.2026, durchgefallen). Acht Melder für die nächsten 1 oder 5 Tage, der beste mit 53 von 100 richtigen Warnungen,
+verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold danach öfter ausbricht. Der Ausbruch selbst fiel auf 2009 bis 2014 durch (Gewinnfaktor
+1,11, p 0,08).
+
+**Kurze Chancenfenster mit einem Tor** (25.12.2026, durchgefallen). Ausbruch aus 10 Tagen nach einem Ruck, nur solange die Bewegung höchstens 3 Tage alt ist. 21 Märkte
+01/2022 bis 10/2026: Gewinnfaktor 0,86 (853 Trades), nur mit vielen Nachrichten 1,02 (325). Auf zehn Coins 1,60 und formal bestanden, aber der ganze Gewinn kam aus einer
+Woche im November 2024. Sechs Siebe halbierten Verluste und Gewinne zugleich.

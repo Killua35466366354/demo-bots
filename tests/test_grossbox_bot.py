@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
 from gold import grossbox_bot as gb
 from gold import tiktok_schatten as ts
@@ -180,8 +181,14 @@ def _bars_fuer(now, n=1300, kurs=4000.0):
 @pytest.fixture
 def welt(monkeypatch):
     """Kerzen und Modell zum Einstellen: modell["trades"] gibt gb.modell zurück (j0 "jetzt" = Kerze jetzt),
-    modell["box"] ist die Richtung der großen Box in der Kerze "jetzt"."""
-    welt = {"trades": [], "box": 1, "kerzen": None}
+    modell["box"] ist die Richtung der großen Box in der Kerze "jetzt", modell["trend"] der Tagestrend (None: nicht lesbar)."""
+    welt = {"trades": [], "box": 1, "kerzen": None, "trend": 1, "gelesen": 0}
+
+    def stunden(*a):
+        welt["gelesen"] += 1
+        if welt["trend"] is None:
+            raise RuntimeError("503")
+        return _stunden(welt["trend"])
 
     def modell(b, n=None):
         n = len(b) - 1 if n is None else n
@@ -191,6 +198,8 @@ def welt(monkeypatch):
         return trades, gd
 
     from gold.bot import konten, rules
+    from suche import krypto4h_bot
+    monkeypatch.setattr(krypto4h_bot, "stundenkerzen", stunden)
     monkeypatch.setattr(konten, "load", lambda *a: {})
     monkeypatch.setattr(rules, "bars_from_prices", lambda prices, now, tf: welt["kerzen"])
     monkeypatch.setattr(gb, "modell", modell)
@@ -224,7 +233,7 @@ def test_kauf_zwei_teile_auf_account_6(welt):
 
 def test_verkauf(welt):
     welt["trades"] = [_signal(d=-1)]
-    welt["box"] = -1
+    welt["box"] = welt["trend"] = -1
     k = Konto()
     st, _, _, _ = gb.run(k, {}, NOW)
     teile = st["offen"][0]["teile"]
@@ -260,7 +269,7 @@ def _teil2(k: Konto, fall: str):
 def test_teil_2_ohne_bestaetigung_liegt_trotzdem_beim_broker(welt):
     """Der Bot findet die Position in der Liste, führt sie und nimmt den nächsten Einstieg nicht als fremd."""
     welt["trades"] = [_signal(d=-1)]
-    welt["box"] = -1
+    welt["box"] = welt["trend"] = -1
     k = Konto()
     _teil2(k, "404")
     st, log, _, _ = gb.run(k, {}, NOW)
@@ -340,7 +349,8 @@ def test_ohne_siegel_nichts(welt, monkeypatch):
     welt["trades"] = [_signal()]
     k = Konto()
     st, log, _, _ = gb.run(k, {}, NOW)
-    assert not st["offen"] and "VORAB_gold_grossbox.yaml nicht festgelegt" in log[-1]["gruende"]
+    assert not st["offen"] and "VORAB_gold_grossbox.yaml oder VORAB_gold_grossbox_trend.yaml nicht festgelegt" in log[-1]["gruende"]
+    assert "fassung_ab" not in st                     # die neue Zählung beginnt erst mit gültigem Siegel
 
 
 def test_signal_zu_alt(welt):
@@ -411,7 +421,7 @@ def test_neue_box_schliesst_im_plus_und_im_minus(welt):
 
 
 def test_box_dreht_alter_trade_zu_neuer_in_gegenrichtung(welt):
-    welt["box"] = -1
+    welt["box"] = welt["trend"] = -1
     welt["trades"] = [_signal(d=-1, art="a")]
     tr = _offener()
     k = Konto(bid=4010.0, offer=4010.3)
@@ -573,7 +583,7 @@ def test_pause_ab_minus_25_r(welt):
     k = Konto(bid=3980.0, offer=3980.3)
     k.acts = {f"aP{i}": [{"dateUTC": "2026-03-04T15:00:00", "source": "SL", "type": "POSITION", "status": "ACCEPTED",
                           "details": {"level": 3980.0, "actions": []}}] for i in range(2)}
-    st, log, fertig, _ = gb.run(k, {"offen": [tr], "summe_r": -24.5, "trades": 60}, NOW)
+    st, log, fertig, _ = gb.run(k, {"offen": [tr], "summe_r": -24.5, "trades": 60, "fassung_ab": "2026-03-01T00:00:00"}, NOW)
     assert fertig[0]["r"] == -1.0 and st["summe_r"] == -25.5 and st["pausiert"]
 
 
@@ -584,53 +594,82 @@ def test_trockenlauf_aendert_nichts(welt):
     assert not [c for c in k.calls if c[0] in ("POST", "PUT", "DELETE")] and log[-1]["event"] == "würde kaufen"
 
 
-def _stunden(steigend: bool, tage=400):
-    """Stundenkerzen, die jeden Tag gleich weit steigen oder fallen, bis kurz vor NOW."""
+def _stunden(trend: int, tage=400):
+    """Stundenkerzen bis kurz vor NOW, die jeden Tag gleich weit steigen (1) oder fallen (-1). Bei 0 fallen sie erst am letzten Tag."""
     idx = pd.date_range(end=pd.Timestamp("2026-03-04 14:00"), periods=24 * tage, freq="h")
-    x = 3000 + np.arange(len(idx)) * (0.1 if steigend else -0.1)
+    x = 3000 + np.arange(len(idx)) * (0.1 if trend >= 0 else -0.1)
+    if trend == 0:
+        x[idx >= pd.Timestamp("2026-03-02 22:00")] = 3000.0
     return pd.DataFrame({"open": x, "high": x + 1, "low": x - 1, "close": x}, index=idx)
 
 
-@pytest.mark.parametrize("steigend, trend", [(True, 1), (False, -1)])
-def test_tagestrend_wird_notiert_und_steht_im_buch(welt, monkeypatch, steigend, trend):
-    from suche import krypto4h_bot as kb
-    welt["trades"] = [_signal(d=1)]
-    ohne = Konto()
-    vorher, _, _, _ = gb.run(ohne, {}, NOW)                       # ohne lesbare Kerzen: derselbe Trade, nur ohne Notiz
-    assert vorher["offen"][0].get("tagestrend") is None
-    monkeypatch.setattr(kb, "stundenkerzen", lambda *a: _stunden(steigend))
+@pytest.mark.parametrize("d", [1, -1])
+@pytest.mark.parametrize("trend", [1, -1])
+def test_oeffnet_nur_mit_dem_tagestrend(welt, d, trend):
+    welt["trades"], welt["trend"], welt["box"] = [_signal(d=d)], trend, d
     k = Konto()
-    st, log, _, _ = gb.run(k, {}, NOW)
+    st, log, _, blick = gb.run(k, {}, NOW)
+    assert blick["tagestrend"] == {1: "aufwärts", -1: "abwärts"}[trend]
+    if d != trend:                                                # ausgelassen, aber mit Kurs und Stop zum Nachrechnen notiert
+        assert not st["offen"] and not [c for c in k.calls if c[0] == "POST"]
+        assert log[-1]["event"] == "Einstieg ausgelassen" and log[-1]["gruende"] == [gb.TREND_AUS]
+        assert log[-1]["kurs"] == (k.offer if d > 0 else k.bid) and log[-1]["dist"] == 20.0
+        return
     tr = st["offen"][0]
     assert (tr["tagestrend"], tr["tagestrend_tag"]) == (trend, "2026-03-03")      # der letzte fertige Handelstag
-    assert k.calls == ohne.calls and tr["teile"] == vorher["offen"][0]["teile"]    # die Notiz ändert keine Order
-    assert not any(e["event"] == "Tagestrend nicht notiert" for e in log)
-    welt["trades"], welt["box"] = [], -1                          # die große Box dreht, der Trade geht raus
+    welt["trades"], welt["box"] = [], -d                          # die große Box dreht, der Trade geht raus
     _, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
     assert fertig[0]["tagestrend"] == trend and fertig[0]["tagestrend_tag"] == "2026-03-03"
 
 
-def test_tagestrend_nicht_lesbar_haelt_nichts_auf(welt, monkeypatch):
-    from suche import krypto4h_bot as kb
-    rufe = []
+@pytest.mark.parametrize("trend, grund", [(0, gb.TREND_AUS), (None, "Tagestrend nicht lesbar")])
+def test_ohne_klaren_tagestrend_kein_einstieg(welt, trend, grund):
+    welt["trades"], welt["trend"] = [_signal(d=1)], trend
+    st, log, _, _ = gb.run(Konto(), {}, NOW)
+    assert not st["offen"] and st["stand"] and log[-1]["gruende"] == [grund]
 
-    def kaputt(*a):
-        rufe.append(a)
-        raise RuntimeError("503")
-    monkeypatch.setattr(kb, "stundenkerzen", kaputt)
+
+def test_tagestrend_nur_einmal_je_handelstag_gelesen(welt):
+    st, _, _, _ = gb.run(Konto(), {}, NOW)                        # 04.03. 15:17 UTC, gilt bis zum Ende des Handelstags
+    assert st["trend"]["gilt_bis"].startswith("2026-03-04 22:01") and welt["gelesen"] == 1
+    st, _, _, _ = gb.run(Konto(), st, NOW + timedelta(hours=6))
+    assert welt["gelesen"] == 1
+    welt["trend"] = None                                          # nach 22 Uhr UTC gilt der alte nicht mehr, auch wenn nichts lesbar ist
     welt["trades"] = [_signal(d=1)]
-    k = Konto()
-    st, log, _, _ = gb.run(k, {}, NOW)
-    assert len(st["offen"]) == 1 and st["stand"] and any(e["event"] == "Tagestrend nicht notiert" for e in log)
-    welt["trades"] = []
-    gb.run(k, st, NOW + timedelta(hours=1))                       # der nächste Lauf versucht es wieder
-    assert len(rufe) == 2
-    gb.run(k, st, NOW + timedelta(hours=3))                       # nach zwei Stunden bleibt die Notiz leer
-    assert len(rufe) == 2
+    spaet = pd.Timestamp("2026-03-04 23:02", tz="UTC").to_pydatetime()
+    welt["kerzen"] = _bars_fuer(spaet)
+    st, log, _, _ = gb.run(Konto(), st, spaet)
+    assert welt["gelesen"] == 2 and not st["offen"] and "Tagestrend nicht lesbar" in log[-1]["gruende"]
+
+
+def test_offener_trade_gegen_den_trend_laeuft_zu_ende_und_zaehlt_zur_alten_fassung(welt):
+    welt["trend"] = -1
+    tr = _offener()                                               # ein Kauf von vor der Regel
+    k = Konto(bid=4010.0, offer=4010.3)
+    _pos_aus(k, tr)
+    st, log, fertig, _ = gb.run(k, {"offen": [tr], "summe_r": 10.49, "trades": 50}, NOW)
+    assert len(st["offen"]) == 1 and not fertig and not [c for c in k.calls if c[0] == "DELETE"]
+    assert (st["summe_r"], st["trades"]) == (0.0, 0) and st["fassung_ab"].startswith("2026-03-04T15:1")
+    assert sum(e["event"] == "ab jetzt nur mit dem Tagestrend" for e in log) == 1
+    ab, welt["box"] = st["fassung_ab"], -1                        # die Box dreht, er geht raus und zählt nicht zur neuen Fassung
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert len(fertig) == 1 and (st["summe_r"], st["trades"]) == (0.0, 0) and st["fassung_ab"] == ab
+    assert not any(e["event"] == "ab jetzt nur mit dem Tagestrend" for e in log)
+
+
+def test_karte_zaehlt_ab_der_neuen_fassung(tmp_path):
+    alt = [{"r": -1.0, "pnl_eur": -5.0, "opened_utc": "2026-12-20T10:00:00", "closed_utc": "2026-12-28T10:00:00"}] * 20
+    neu = [{"r": 2.0, "pnl_eur": 10.0, "opened_utc": "2026-12-28T11:00:00", "closed_utc": "2026-12-28T12:00:00"}]
+    gb.schreiben({"offen": [], "stand": "x", "start": "2026-11-11T00:00:00", "fassung_ab": "2026-12-28T09:01:00"}, [], alt + neu, {},
+                 tmp_path / "gg", tmp_path / "gold-grossbox.json")
+    c = json.loads((tmp_path / "gold-grossbox.json").read_text(encoding="utf-8"))
+    assert c["fassung_ab"] == "2026-12-28T09:01:00" and c["start"].startswith("2026-11-11")
+    assert c["zusammenfassung"]["trades"] == 1 and c["alle_seit_start"]["trades"] == 21 and "urteil" not in c["alle_seit_start"]
 
 
 def test_schreibt_nur_eigene_dateien(tmp_path):
-    gb.schreiben({"offen": [], "stand": "x"}, [{"event": "e"}], [{"r": 1.0, "pnl_eur": 4.0}], {"grosse_box": "Kauf"},
+    gb.schreiben({"offen": [], "stand": "x", "fassung_ab": "2026-03-01T00:00:00"}, [{"event": "e"}],
+                 [{"r": 1.0, "pnl_eur": 4.0, "opened_utc": "2026-03-04T12:16:00"}], {"grosse_box": "Kauf"},
                  tmp_path / "gg", tmp_path / "gold-grossbox.json")
     assert sorted(p.name for p in (tmp_path / "gg").iterdir()) == ["log.jsonl", "state.json", "trades.jsonl"]
     c = json.loads((tmp_path / "gold-grossbox.json").read_text(encoding="utf-8"))
@@ -650,6 +689,8 @@ def test_urteil_nach_40():
 def test_vorab_und_workflow():
     vorab = gb.VORAB.read_text(encoding="utf-8")
     assert gb.KONTO in vorab and "-25 R" in vorab and "5 Euro Risiko" in vorab
+    neu = yaml.safe_load(gb.VORAB_TREND.read_text(encoding="utf-8"))["gold_grossbox_trend"]
+    assert neu["bot"] == "gold-grossbox" and neu["tagestrend"]["ema"] == 50
     wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "demo-bots.yml").read_text(encoding="utf-8")
     assert "tests/test_grossbox_bot.py" in wf and "python -m gold.grossbox_bot" in wf
     assert "touch .tests-ok/gold_grossbox" in wf

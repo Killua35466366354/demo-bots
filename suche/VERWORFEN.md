@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-24, 395 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-25, 396 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -232,6 +232,7 @@ Stand 2026-12-24, 395 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Tage nach Nachrichten-Themen auswählen | sieben Bots für das echte Konto | Tag | 0 von 10 Vergleichen auffällig (11/2024 bis 10/2026, nach Holm überall p 1,0). Von den 20 besten und den 20 schlechtesten Tagen hatten je 8 eine Iran-Meldung, erwartet waren 8,6. 2018 bis 10/2024 fiel nur Iran auf (nach Holm 0,098), seither zeigt es in die andere Richtung. | im Test durchgefallen | Zufall nicht geschlagen |
 | – | Bots nach dem Rückblick aus dem Konto werfen | alle Bots | Konto | In zwei Programmen lag die gewählte Mischung danach immer auf Platz 3 oder 4 von vier. Ein Bot geht nur über seine Abschalt-Linie. | im Test durchgefallen | Auswahl danach |
 | – | Echtes Konto: Größe nach Schwankung, doppelter Einsatz, Gruppengrenze, Abheben oder Puffer | alle Bots | Konto | Schlechtes Zehntel heute 353 €. Alle vier Wochen die Hälfte des Gewinns abheben 359, Gruppengrenze 4 % 353, Verdopplung zurückholen 354. Halbe Einzahlung zu Hause lassen ist nur weniger Einsatz. Größe nach Schwankung gewann nur durch die Auswahl der Bots (Raum T6). Geholfen hat allein der kleinere Einsatz bei einem Gold-Bot. | im Test durchgefallen | kein Vorteil |
 | – | Mehr Einsatz an Tagen mit lauten Nachrichten oder am Tag nach US-Zahlen | fünf Ausbruch-Bots | 15 Min. bis 4 Std. | Laute Lage 1,18 statt 1,19, Tag danach 0,1 bis 0,3 R im Monat mehr (p 0,10). Nachrichten sagen, wann es wackelt, aber nicht wohin. | im Test durchgefallen | Zufall |

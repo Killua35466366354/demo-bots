@@ -1,6 +1,6 @@
 # Marken zum Verworfen-Archiv
 
-Von 395 Einträgen in `suche/VERWORFEN.md` lassen sich 156 mit Trades und Gewinnfaktor einordnen. 103 davon sind klar
+Von 396 Einträgen in `suche/VERWORFEN.md` lassen sich 156 mit Trades und Gewinnfaktor einordnen. 103 davon sind klar
 schlecht, 46 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
@@ -11,7 +11,7 @@ schlecht, 46 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(65), Tests in Prozent (15) und Einträge ohne beide Zahlen (159) bekommen keine Marke. Diese Datei baut
+(66), Tests in Prozent (15) und Einträge ohne beide Zahlen (159) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten

@@ -2,43 +2,33 @@
  "bot": "uebung-krypto-us100",
  "name": "Übung: Krypto gegen den US100",
  "konto": "US500",
- "stand": "2026-12-24T15:17:39",
+ "stand": "2026-12-25T10:32:17",
  "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "Ether: Verkauf offen ab 1566.75, Stop 1608.21, Ausstieg spätestens 2026-12-25 13:25 UTC",
+ "status": "kein Trade offen. Bitcoin (2026-12-24 13:30): Verkauf eröffnet. Ether (2026-12-24 13:30): Verkauf eröffnet",
  "regel": "Jeden Tag um 13:30 UTC. Lief der US100 in den letzten 24 Stunden mehr als eine halbe übliche Tagesbewegung, dann bei Bitcoin und Ether gegen diese Richtung, aber nur, wenn der Tagestrend des Coins auch dorthin zeigt. Stop eine halbe ATR 14, kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 360 Trades, Gewinnfaktor 1,36 und plus 54 R, aber 2024 im Minus (0,77). Die Käufe brachten nichts (1,01), die Verkäufe 1,65.",
  "vorab": "suche/VORAB_uebung_krypto_us100.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "ETHUSD 2026-12-24T13:30",
-   "markt": "ETHUSD",
-   "epic": "ETHUSD",
-   "richtung": -1,
-   "entry": 1566.75,
-   "stop": 1608.21,
-   "ziel": null,
-   "size": 0.129,
-   "dist": 41.426429,
-   "opened_utc": "2026-12-24T13:32:26",
-   "bis_utc": "2026-12-25 13:25:00"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 1,
+  "trades": 2,
   "pf_r": 0.0,
-  "summe_r": -1.01,
+  "summe_r": -2.03,
   "trefferquote": 0.0,
-  "summe_eur": -4.96,
+  "summe_eur": -9.96,
   "je_markt": {
    "BTCUSD": {
     "trades": 1,
     "summe_r": -1.008
+   },
+   "ETHUSD": {
+    "trades": 1,
+    "summe_r": -1.022
    }
   },
-  "urteil": "läuft (1 von 40 Trades)"
+  "urteil": "läuft (2 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -65,14 +55,39 @@
    "r": -1.008,
    "pnl_waehrung": -5.31,
    "pnl_eur": -4.96
+  },
+  {
+   "id": "ETHUSD 2026-12-24T13:30",
+   "markt": "ETHUSD",
+   "epic": "ETHUSD",
+   "richtung": -1,
+   "grenze": "2026-12-24 13:30:00",
+   "dealId": "00000000-7d11-2a9e-049c-a0c30015549e",
+   "size": 0.129,
+   "entry": 1566.75,
+   "stop": 1608.21,
+   "dist": 41.426429,
+   "opened_utc": "2026-12-24T13:32:26",
+   "spaet_min": 2.4,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 1608.21,
+   "grund": "stop",
+   "closed_utc": "2026-12-25T10:29:18",
+   "naechte": 1,
+   "r_roh": -1.001,
+   "gebuehr_r": 0.021,
+   "r": -1.022,
+   "pnl_waehrung": -5.35,
+   "pnl_eur": -5.0
   }
  ],
  "blick": {
   "BTCUSD": {
-   "kurs": 49208.75
+   "kurs": 50440.2
   },
   "ETHUSD": {
-   "kurs": 1578.76
+   "kurs": 1613.91
   }
  }
 }

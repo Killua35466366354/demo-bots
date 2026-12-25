@@ -43,12 +43,13 @@ class Spiel:
 
     def __init__(self, k, start=ZEIT - 60 * MIN, **kw):
         self.b, self.st, self.box, self.log, self.trades, self.nr = Boerse(k, start, **kw), {}, {}, [], [], 0
+        self.deals = {}
         self.lauf(start)                                     # der erste Lauf merkt sich nur den Start
 
     def lauf(self, t, send=True, box=True):
         self.b.lauf_bis(t)
         now = self.b.now.to_pydatetime().replace(tzinfo=timezone.utc)
-        x = gp.run(self.b, self.st, now, send, self.box if box else None)
+        x = gp.run(self.b, self.st, now, send, self.box if box else None, self.deals)
         assert self.b.account_id == HAUPT                    # das Konto wird immer zurückgestellt
         self.st = json.loads(json.dumps(x.st, default=str))
         self.log += x.log
@@ -254,6 +255,34 @@ def test_order_ohne_bestaetigung_wird_im_naechsten_lauf_gefunden(kurse):
     s.b.order_fehler = False
     s.lauf(ZEIT + 15 * MIN)
     assert s.b.nr == 1 and s.markt["trade"]["quelle"] == key and s.markt["trade"]["dealId"] in s.b.pos
+
+
+@pytest.mark.parametrize("bekannt", [True, False])
+def test_ohne_bestaetigung_nimmt_er_nie_die_kopie_eines_anderen_bots(kurse, monkeypatch, bekannt):
+    """Seine Order kam nie an, dafür liegt danach eine gleich große Gold-Position von Nachlegen auf dem Konto. Steht sie dort im Buch,
+    fasst er sie nicht an. Ohne das Buch hielte er sie für seine eigene, das zeigt der zweite Fall."""
+    s = _start(kurse)
+    s.neu(1)
+
+    def weg(art, pfad, **kw):
+        raise RuntimeError("keine Antwort")
+    with monkeypatch.context() as m:
+        m.setattr(s.b, "_request", weg)
+        s.lauf(ZEIT)
+    offen = s.markt["ungeklaert"]
+    assert s.markt["trade"] is None and not s.b.pos
+    s.b.fremd = [{"dealId": "KOPIE", "epic": "GOLD", "direction": "BUY", "size": offen["size"], "level": offen["bid"], "stopLevel": offen["stop"]}]
+    s.deals = {"KOPIE": "nachlegen"} if bekannt else {}
+    s.lauf(ZEIT + 15 * MIN)
+    assert (s.markt["trade"] is None) == bekannt and not any(c[0] == "DELETE" for c in s.b.calls)
+
+
+def test_buecher_liest_die_offenen_trades_aller_bots(tmp_path):
+    (tmp_path / "nachlegen").mkdir()
+    (tmp_path / "nachlegen" / "state.json").write_text(json.dumps({"kopien": {"Q": {"dealId": "KOPIE", "epic": "GOLD"}}}), encoding="utf-8")
+    assert gp.buecher(tmp_path) == {"KOPIE": "nachlegen"}
+    (tmp_path / "nachlegen" / "state.json").write_text("{", encoding="utf-8")
+    assert gp.buecher(tmp_path) == {}
 
 
 # ---- Ausstieg ----

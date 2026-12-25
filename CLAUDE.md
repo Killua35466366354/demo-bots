@@ -201,6 +201,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Gold-Karte, kopiert die vier Gold-Bots und halbiert den Einsatz in klar schlechten Lagen (`gold-karte`) | [docs/bots/gold-karte.md](docs/bots/gold-karte.md) |
 | Wochenplan, kopiert 15 Bots, der News-Checker sagt je Woche, welche Märkte stärker und welche schwächer laufen (`wochenplan`) | [docs/bots/wochenplan.md](docs/bots/wochenplan.md) |
 | Nachlegen beim Comeback, setzt ein zweites Mal auf Trades von sieben Bots, die aus dem Minus zurückkommen (`nachlegen`) | [docs/bots/nachlegen.md](docs/bots/nachlegen.md) |
+| Gold-Aufpasser, nur Papier, bewertet jeden Trade der vier Gold-Bots und zählt mit, was weniger Einsatz bei Warnung gebracht hätte (`gold-aufpasser`) | [docs/bots/gold-aufpasser.md](docs/bots/gold-aufpasser.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 

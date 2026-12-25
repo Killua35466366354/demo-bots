@@ -37,6 +37,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `v1-regelmaessig` | zeigt, wie 1.000 € mit 2 % Einsatz wachsen, wenn nur regelmäßige Bots kopiert werden | eigenes Konto |
 | `verbund` | misst, ob ein kluger Einsatz je Trade mehr bringt als ein fester | eigenes Konto |
 | `gold-ausbruch4h-vier` | misst, ob vier Startzeiten ruhiger sind als eine | wie das Original |
+| `oel-schock` | der erste Bot, den der Welt-Checker startet. Misst, ob Öl nach einem Kriegsschock mehr bringt als Öl an anderen Tagen | 1 € |
 | **Kirons Hand** | | |
 | `pine-k5` | liefert Kiron Einstiege, er macht den Ausstieg. Zählt nie in der Bot-Summe | |
 
@@ -97,6 +98,8 @@ Wer als Nächstes geht, entscheiden die festen Regeln nach 15 und 40 Trades, nic
   `uebung-gold-hoch15`, `uebung-gold-schub`, `uebung-krypto-us100`, `uebung-krypto-band4h` und `uebung-coinbase` auf dem
   Konto "US500". Sie zählen nie in Gruppe oder Kombi, rücken nie als Ersatz nach und steigen nur allein auf. Kiron hatte am
   18.11.2026 keinen achten Gold-Bot gewollt, sein Auftrag vom 23.12.2026 geht vor. Beschreibung in [uebung.md](uebung.md).
+  Dazu `oel-schock` auf demselben Konto, der ab dem 04.01.2027 Öl kauft, wenn der Welt-Checker einen neuen Kriegsschock meldet (Kirons
+  Worte vom 25.12.2026). Beschreibung in [oel-schock.md](oel-schock.md).
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge

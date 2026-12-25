@@ -1,0 +1,127 @@
+# Übungs-Bot "Öl nach einem Kriegsschock" (oel-schock), live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte und bevor eine einzige Meldung gezählt wurde (Prüfsumme im Protokoll).
+# Code: suche/oel_schock_bot.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 25.12.2026 im Projekt-Chat, gekürzt. 07:24 UTC: "manche Bots sozusagen halt
+# direkt direkt in Verbindung mit dem Weltchecker setzen, sodass, wenn bestimmte News kommen, das dann gekauft wird ... dass der Welt-Checker
+# das halt direkt dann an die Strategie weitergibt und die Strategie dann sozusagen im Bot aktiviert wird ... Man muss natürlich auch locker
+# sein mit dem Trade ... ein richtiges Risk-Management haben ... nicht auf News runterrechnen, die irgendwie ganz oft kommen, sondern eher auf
+# so ein bisschen unregelmäßige Sachen oder auf so bestimmte große News". 10:03 UTC: "so spezifischer generell".
+#
+# Ehrlich vorab:
+# - KEIN versiegelter Test bestanden. 17 Regeln auf große Nachrichten fielen am 25.12.2026 durch (VORAB_nachrichten_ereignisse,
+#   VORAB_nachrichten_sofort). Aus ihren Ergebnissen kam eine Spur mit Öl (18. Fassung, 16 Trades, plus 52 Euro), gefunden NACH dem Blick auf
+#   die Zahlen. Danach fielen noch fünf genauere Muster durch (VORAB_nachrichten_muster).
+# - Die erste Lesevorschrift zu dieser Spur war nicht wiederholbar. Zwei frische Leser meldeten auch 21 von 55 Tagen, die im Rückblick zu
+#   schwach waren. Sie wurde verworfen, bevor ihre Trades gerechnet waren. Die zweite Vorschrift fragt nur noch, was geschah und wo. Mit ihr
+#   lasen zwei Leser 1.314 alte Tage, und der Rückblick unten wurde einmal gerechnet (19. Fassung, VORAB_oel_schock_rueckblick).
+# - Nach suche/VORAB_bewertung_2024_26.yaml wäre er durchgefallen: 36 statt 100 Trades, und der Zufallsvergleich ist nicht geschlagen.
+# - Der Rückblick ist im Plus, der Vorteil der Nachricht selbst aber fast null: Wer an den 20 Handelstagen davor und danach Öl gekauft hätte,
+#   hätte fast dasselbe verdient (Überschuss 4 von 33 Euro). Ohne die zwei besten Trades sind es minus 12 Euro.
+# - 23 der 36 Trades liegen im Kriegsjahr 2026. Wer die Vorschrift schrieb, kannte die Trades der ersten Spur.
+# - Die Leser waren Sprachmodelle, die viele Ereignisse kennen. Die vier Trades nach ihrem Wissensstand verloren zusammen 11 Euro.
+# - Bei rund 12 Trades im Jahr dauern 40 Trades für ein Urteil über drei Jahre und 100 Trades acht. Der Bot endet vorher. Er ist zum Lernen
+#   da, kommt nicht zu echtem Geld und baut die Leitung vom Welt-Checker zu einem Bot.
+# - Der Welt-Checker sieht vor der Antwort keine Kurse aus Programmen, aber in den Nachrichten selbst stehen Kurszeilen. Sie zählen nicht,
+#   ganz blind ist er damit nicht.
+# - Das ist eine Ausnahme vom Baustopp der Weltvorhersage (Kirons Wahl vom 10.12.2026), sie gilt mit seinem Merge.
+
+format: 1
+bot:
+  id: oel-schock
+  name: "Öl nach einem Kriegsschock"
+  regel: kriegsschock
+  maerkte: [OIL_CRUDE]                 # US Crude Oil Spot, Epic bei Capital.com
+  quelle: welt/schock                  # Zweig in diesem Repo, eine Datei schock.json, geschrieben vom Welt-Checker
+  werte:
+    ab_utc: "2027-01-04T00:00:00"      # nur Meldungen, die danach geschrieben wurden
+    ende_utc: "2028-12-01T00:00:00"    # danach öffnet er nichts mehr, der Börsenkalender im Code endet mit 2028
+    stufen: [ANGRIFF, SEEWEG, ANLAGE, TANKER]        # was geschah, erklärt in der Lesevorschrift
+    stop_atr: 2.0                      # Stop zwei übliche Tagesspannen unter dem Einstieg
+    atr_tage: 14
+    halte_tage: 5                      # Ausstieg zum Börsenschluss des fünften Handelstags, der Einstiegstag ist Tag 1
+    frist_min: 60                      # so lange nach der Eröffnung (9:30 Uhr New York) darf er kaufen
+    schluss_ab_r: -4.0                 # rund 40 Euro Verlust seit Start, dann öffnet er nie wieder etwas
+  nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}      # Gebühr über Nacht, Anteil am Wert im Jahr. Nennt der Broker beim Kauf mehr, gilt seine
+  risiko_eur: 10.0
+  text: >-
+    Meldet der Welt-Checker am Morgen einen neuen Angriff mit einem großen Ölland, eine Sperre eines Seewegs, eine getroffene Ölanlage oder
+    getroffene Tanker, und gab es dasselbe am selben Ort 30 Tage lang nicht, kauft der Bot Öl zur Eröffnung der New Yorker Börse. Weiter Stop
+    (zwei übliche Tagesspannen), kein Ziel, raus zum Schluss des fünften Tags. 10 Euro Risiko, höchstens ein Trade zur gleichen Zeit.
+  rueckblick: >-
+    Kein versiegelter Test bestanden. Im Rückblick 2024 bis 2026 plus 33 Euro bei 10 Euro Risiko, aber nur 4 Euro davon kamen von der Nachricht, denn
+    Öl an den Tagen daneben zu kaufen brachte fast dasselbe. 36 Trades, Gewinnfaktor 1,25, die 19. gerechnete Fassung.
+
+lesen:
+  wer: >-
+    Der Morgenlauf des Welt-Checkers, Montag bis Freitag 8:17 Uhr Berlin, nicht an US-Feiertagen. Er liest die Nachrichten-Dateien seit dem
+    letzten Lauf, nennt jedes Ereignis der Vorschrift mit Stufe, Ort und Datum und schreibt es mit Uhrzeit in ein Buch, auch "nichts", bevor
+    ein Programm Kurse zeigt. Erst danach geht eine kleine Datei auf den Zweig welt/schock. Ein Eintrag je Tag, nie nachgebessert.
+  vorschrift: welt-schock/LESEVORSCHRIFT.md        # im Projektordner, eingefroren
+  vorschrift_sha256: 5b3cbc78868a24ed6abf19fd708780ec10ace2201ddb79272673994b68176c03
+  vorschrift_hinweis: >-
+    Was gemeldet wird, steht dort Wort für Wort wie im Rückblick (c4386e59, VORAB_oel_schock_rueckblick). Nur der Ablauf wurde vor dem Start
+    berichtigt: Unbestätigtes sperrt nichts, montags zählt das Wochenende mit, Ende am 30.11.2028.
+  neu: >-
+    Ob etwas neu ist, rechnet das Programm welt-schock/schock.py aus dem Buch: Stufe und Ort standen am selben Tag und in den 30 Tagen davor
+    nicht bestätigt darin. Ereignisse, die älter sind als der letzte Handelstag, kommen nur ins Buch.
+  zwei_quellen: Ein neues Ereignis geht nur mit zwei geöffneten Quellen von verschiedenen Seiten an den Bot, sonst steht es als unbestätigt im Buch
+  getrennt: Der Lauf sieht nie Trades, Ergebnis oder Einsatz des Bots, und das Buch geht nie ins Weltblatt oder ins Prognose-Buch
+  auf_dem_zweig: Nur Zeit, Stufe und Ort. Nie die Meldung selbst, nie Code
+  anders_als_im_rueckblick: >-
+    Im Rückblick mussten zwei Leser dasselbe nennen, live liest einer und braucht dafür zwei Quellen. Gekauft wird zur Eröffnung am Morgen
+    danach, wie im Rückblick. Bei Meldungen aus der Nacht vor 8:17 Uhr Berlin ist das eine Eröffnung früher.
+
+rueckblick:                            # USO (Fonds auf US-Öl), nach Kosten, Code suche/oel_schock_rueckblick.py, einmal gerechnet am 25.12.2026
+  trades: 36
+  gewinnfaktor: 1.25
+  euro: 33
+  treffer: 0.53
+  schlimmster_trade_euro: -15
+  groesster_rueckgang_euro: 41
+  haelften: [1.17, 1.34]
+  je_jahr_euro: {2024: -18, 2025: 12, 2026: 39}
+  trades_je_jahr: {2024: 8, 2025: 5, 2026: 23}
+  gewinnfaktor_kosten_1_5: 1.21
+  ohne_die_2_besten_euro: -12
+  ueberschuss_gegen_nachbartage_euro: 4
+  zufall: 0.26                         # so oft gelingt das mit gewürfelter Richtung je Woche
+  jahre_2018_bis_2023: {trades: 29, gewinnfaktor: 2.85, euro: 75}
+  leser_einzeln_euro: [21, 33]
+  nach_dem_wissen_der_leser: {trades: 4, euro: -11}
+  gerechnete_fassungen: 19
+
+konto:
+  name: "US500"
+  geteilt_mit: [us500-ruecksetzer, r5-ruecksetzer-us100, r7-nasdaq-noise-long, uebung-gold-hoch15, uebung-gold-schub, uebung-krypto-us100,
+                uebung-krypto-band4h, uebung-coinbase]
+  warum_es_geht: >-
+    Die anderen handeln dort US-Indizes, Gold und Krypto, niemand Öl. Der Bot kennt seine Position an der Deal-ID und fasst fremde nie an.
+    Mindestens 200 Euro bleiben für die anderen frei, eine Order bindet höchstens 40 % des freien Gelds.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml. Er meldet sich nur bei Capital.com an, wenn eine Meldung da ist oder ein Trade offen ist
+  meldung_gilt_fuer: Genau eine Eröffnung, die des Tages (UTC), an dem sie geschrieben wurde. Kommt sie erst nach der Eröffnung, verfällt sie
+  order: >-
+    Zum Markt, der Stop liegt beim Broker. Die übliche Tagesspanne kommt aus den Stundenkerzen von Capital.com (ganzer Handelstag, im Rückblick
+    die Börsenzeit des Fonds). Über jede Eröffnung wird einmal entschieden, nie eine zweite Order. Fehlen Kurse oder die Datei, wartet er bis
+    zum Ende der Frist. Liegt auf dem Konto schon Öl, das nicht im Journal steht, kauft er nichts.
+  risiko: >-
+    10 Euro. Weil der Broker eine kleinste Größe hat, können es bei sehr weitem Stop bis zu 20 Euro sein, darüber lässt er den Trade aus.
+    Der Stop schützt nicht vor einer Kurslücke. Am 08.04.2026 eröffnete der Fonds 13,8 % tiefer.
+  start: Nur Meldungen, die ab dem 04.01.2027 geschrieben werden
+
+urteil:
+  massstab: >-
+    Je Trade sein R minus das Mittel desselben Trades (Einstieg zur Eröffnung, Stop 2 ATR, raus nach fünf Tagen) an den 20 Handelstagen
+    davor und danach, gerechnet mit dem Fonds USO und suche/nachrichten_ereignisse.py.
+  schluss_fuer_immer: >-
+    Bei minus 4 R seit Start (macht der Bot selbst), wenn der mittlere Überschuss nach 20 Trades null oder kleiner ist, oder am 01.12.2028.
+  gut: >-
+    Bis Ende 2028 sind rund 25 Trades zu erwarten, zu wenig für einen Beweis. Liegt der Überschuss dann über null, entscheidet Kiron, ob mit
+    neuer Regeldatei weiter gezählt wird. Bewiesen wäre er erst ab 40 Trades mit einem t-Wert von mindestens 1,8.
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach 100
+    gezählten Demo-Trades mit allen Hürden und Kirons Wahl. Bei diesem Tempo wird das nicht erreicht. Eine reif-Karte müsste sagen, dass er
+    nie einen versiegelten Test bestanden hat.
+  neuer_zaehler: Ändert jemand die Lesevorschrift, die Quelle der Nachrichten oder eine Zahl hier, beginnt alles neu mit einer neuen Regeldatei

@@ -495,6 +495,47 @@
    "rang": 10
   },
   {
+   "id": "gold-staffel",
+   "name": "Gold-Staffel",
+   "markt": null,
+   "gruppe": "abgeschaltet",
+   "aktiv": false,
+   "standby": null,
+   "konto": null,
+   "seit": "2026-11-10T17:08:37",
+   "ist": {
+    "trades": 13,
+    "gewonnen": 4,
+    "treffer_pct": 30.8,
+    "summe_r": -2.63,
+    "pf_r": 0.62,
+    "pf_genau": 0.622612,
+    "eur": -29.63,
+    "rueckgang_r": 4.43
+   },
+   "einheit": "R",
+   "soll": null,
+   "abweichung_r": null,
+   "bewertung": null,
+   "monate": {
+    "2026-11": {
+     "trades": 5,
+     "summe_r": -0.69,
+     "eur": -15.21
+    },
+    "2026-12": {
+     "trades": 8,
+     "summe_r": -1.93,
+     "eur": -14.42
+    }
+   },
+   "nachtgebuehr_r": 0.01,
+   "hand": null,
+   "neuere_haelfte": null,
+   "aufstieg": null,
+   "rang": 11
+  },
+  {
    "id": "r6-vortag-eurusd-1atr",
    "name": "Vortag EUR/USD 1 x ATR (Mess-Bot)",
    "markt": "EURUSD",
@@ -532,7 +573,7 @@
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
-   "rang": 11
+   "rang": 12
   },
   {
    "id": "r6-vortag-eurusd",
@@ -577,7 +618,7 @@
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
-   "rang": 12
+   "rang": 13
   },
   {
    "id": "r6-vortag-gbpusd",
@@ -622,7 +663,7 @@
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
-   "rang": 13
+   "rang": 14
   },
   {
    "id": "r6-vortag-gbpjpy",
@@ -662,7 +703,7 @@
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
-   "rang": 14
+   "rang": 15
   },
   {
    "id": "gold-grossbox-weiter125",
@@ -706,7 +747,7 @@
     "text": "beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R)",
     "original": "gold-grossbox"
    },
-   "rang": 15
+   "rang": 16
   },
   {
    "id": "pine-tp3",
@@ -742,7 +783,7 @@
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": null,
-   "rang": 16
+   "rang": 17
   }
  ],
  "kombi": {
@@ -1056,42 +1097,42 @@
    }
   },
   {
-   "id": "gold-staffel",
-   "name": "Gold-Staffel",
+   "id": "gold-praezise",
+   "name": "Gold-Staffel, genauere Einstiege",
    "konto": "Account 1",
    "standby": null,
-   "seit": "2026-11-10",
-   "start": "2026-11-10",
+   "seit": "2026-12-25",
+   "start": "2026-12-25",
    "ist": {
-    "trades": 13,
-    "gewonnen": 4,
-    "treffer_pct": 30.8,
-    "summe_r": -2.63,
-    "pf_r": 0.62,
-    "pf_genau": 0.622612,
-    "eur": -29.63,
-    "rueckgang_r": 4.43
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
    },
    "einheit": "R",
-   "nachtgebuehr_r": 0.01,
-   "urteil": "Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades",
-   "vorab": "suche/VORAB_gold_staffel.yaml",
-   "test": "Rechnung nur als Auskunft, 11/2024 bis 10/2026 mit allen 152 Signalen: +1,9 R (GF 1,03) statt +39,6 R beim Gold-Bot (GF 1,34), 2026 -10,0 R statt -1,0 R. Die ältere Rechnung ließ Trades mit großem Stop weg, die der Bot heute macht (berichtigt am 23.12.2026). Geht auf Kirons Wunsch trotzdem live (Vergleich nach 40 Trades).",
+   "nachtgebuehr_r": null,
+   "urteil": "läuft (0 von 40 Trades)",
+   "vorab": "suche/VORAB_gold_praezise.yaml",
+   "test": "Kein versiegelter Test. Rückblick November 2024 bis Oktober 2026 mit 271 Trades, Gewinnfaktor 1,24 und plus 30 R, das sind rund 6 Euro im Monat. Die beste von neun gerechneten Fassungen.",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
-    "trades": 7,
-    "gewonnen": 2,
-    "treffer_pct": 28.6,
-    "summe_r": -0.92,
-    "pf_r": 0.78,
-    "pf_genau": 0.776835,
-    "eur": 5.93,
-    "rueckgang_r": 4.13
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "13 von 100 Demo-Trades, 45 von 61 Tagen"
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
    }
   },
   {
@@ -1449,7 +1490,7 @@
    "id": "buendel9",
    "name": "Bündel ohne Gold",
    "konto": "Vortag USDJPY",
-   "standby": "Standby seit 2026-12-24 (Kirons Wort vom 23.12.2026 22:38 UTC: ruht, solange das Bot-Konto auf diesem Demokonto geprobt wird)",
+   "standby": "Standby seit 2026-12-24 (Kirons Wort vom 25.12.2026 07:28 UTC: soll pausiert bleiben, auch nach der Probe des Bot-Kontos)",
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
@@ -1527,7 +1568,7 @@
    "id": "v1-wachsend",
    "name": "V1 mit wachsendem Einsatz",
    "konto": "Account 3",
-   "standby": null,
+   "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 07:28 UTC: V1 soll nur noch Bots kopieren, die regelmäßig verdienen (v1-regelmaessig))",
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
@@ -1560,6 +1601,45 @@
    "aufstieg": {
     "status": "sammelt",
     "text": "26 von 100 Demo-Trades, 29 von 61 Tagen"
+   }
+  },
+  {
+   "id": "v1-regelmaessig",
+   "name": "V1 mit regelmäßigen Bots",
+   "konto": "Account 3",
+   "standby": null,
+   "seit": "2026-12-25",
+   "start": "2026-12-25",
+   "ist": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "einheit": "R",
+   "nachtgebuehr_r": null,
+   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
+   "vorab": "suche/VORAB_v1_regelmaessig_bot.yaml",
+   "test": "Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant wird mit der Hälfte.",
+   "hand_bot": false,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 0,
+    "gewonnen": 0,
+    "treffer_pct": null,
+    "summe_r": 0,
+    "pf_r": null,
+    "pf_genau": null,
+    "eur": 0,
+    "rueckgang_r": 0.0
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "0 von 100 Demo-Trades, 0 von 61 Tagen"
    }
   },
   {

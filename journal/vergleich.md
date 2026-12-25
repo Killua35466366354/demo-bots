@@ -14,12 +14,13 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 8 | Trend-Rücksetzer Dow | labor | 2 | -1,02 | 0,00 | -2,11 | 1,7 Trades, +0,14 R | 2 von 100 Demo-Trades, 50 von 61 Tagen |
 | 9 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 10 | Gold-Hand-Bot | abgeschaltet | 2 | -2,03 | 0,00 | -9,94 | – | – |
-| 11 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
-| 12 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
-| 13 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
-| 14 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
-| 15 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
-| 16 | Pine-Gold TP 3 € | abgeschaltet | 49 | -14,63 | 0,52 | -71,99 | – | – |
+| 11 | Gold-Staffel | abgeschaltet | 13 | -2,63 | 0,62 | -29,63 | – | – |
+| 12 | Vortag EUR/USD 1 x ATR (Mess-Bot) | messung | 3 | -3,00 | 0,00 | -22,11 | – | – |
+| 13 | Vortag EUR/USD | behalten | 3 | -3,08 | 0,00 | -12,13 | – | – |
+| 14 | Vortag GBP/USD | behalten | 4 | -4,04 | 0,00 | -13,77 | – | – |
+| 15 | Vortag GBP/JPY | behalten | 4 | -4,08 | 0,00 | -18,09 | – | – |
+| 16 | Gold Groß-Box, Stop 1,25-fach (Schatten) | zwilling | 26 | -5,06 | 0,61 | +0,00 | – | beendet am 2026-12-11: früh beendet nach VORAB_zwilling (Gewinnfaktor 0,60 nach 25 Trades, -5,2 R; Original im selben Zeitraum 1,49 und +6,9 R) |
+| 17 | Pine-Gold TP 3 € | abgeschaltet | 49 | -14,63 | 0,52 | -71,99 | – | – |
 
 **Kombi (6 Kern-Strategien auf einem Konto):** 13 Trades, -10,82 R, Gewinnfaktor 0,03, Soll bisher 22,2 Trades und +4,56 R. Aufstieg: 13 von 100 Demo-Trades, 51 von 61 Tagen.
 
@@ -42,7 +43,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Nasdaq Eröffnungskerze | Account 1 | 2026-11-10 | 1 | -1,01 R | 0,00 | -5,05 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 1 von 100 Demo-Trades, 45 von 61 Tagen |
 | DAX Eröffnungskerze | Account 1 | 2026-11-10 | 8 | -2,25 R | 0,63 | -11,46 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 8 von 100 Demo-Trades, 45 von 61 Tagen |
 | Nikkei letzte halbe Stunde | Account 1 | 2026-11-10 | 10 | -0,49 % | 0,40 | -0,15 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 10 von 100 Demo-Trades, 45 von 61 Tagen |
-| Gold-Staffel | Account 1 | 2026-11-10 | 13 | -2,63 R | 0,62 | -29,63 | Demo-Vorwärtstest, Vergleich mit dem Gold-Bot nach 40 Trades | suche/VORAB_gold_staffel.yaml | 13 von 100 Demo-Trades, 45 von 61 Tagen |
+| Gold-Staffel, genauere Einstiege | Account 1 | 2026-12-25 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_gold_praezise.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
 | Gold Groß-Box | Account 6 | 2026-11-10 | 50 | +9,98 R | 1,56 | +49,58 | Bremse nach 40 Trades überstanden, kein Beweis, Kiron entscheidet über den nächsten Schritt | suche/VORAB_gold_grossbox.yaml | 50 von 100 Demo-Trades, 45 von 61 Tagen |
 | Gold-Zonen Bruch | Account 2 | 2026-11-11 | 10 | -1,61 R | 0,73 | -7,27 | läuft (10 von 40 Trades) | suche/VORAB_gold_zonen_bot.yaml | 10 von 100 Demo-Trades, 44 von 61 Tagen |
 | Gold 4-Std.-Ausbruch mit Tagestrend | Account 4 | 2026-11-12 | 7 | +1,77 R | 3,18 | +7,93 | läuft (7 von 40 Trades) | suche/VORAB_gold_ausbruch4h_bot.yaml | 7 von 100 Demo-Trades, 43 von 61 Tagen |
@@ -54,7 +55,8 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | 4-Std.-Ausbruch Bitcoin, Ether (Standby) | Account 5 | 2026-11-20 | 7 | -2,27 R | 0,27 | -11,18 | läuft (7 von 40 Trades) | suche/VORAB_krypto_ausbruch4h_bot.yaml | 7 von 100 Demo-Trades, 35 von 61 Tagen |
 | Bündel ohne Gold (Standby) | Vortag USDJPY | 2026-11-20 | 18 | -2,85 R | 0,69 | -19,76 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_buendel9_ohne_gold.yaml | 18 von 100 Demo-Trades, 35 von 61 Tagen |
 | Gold-Bündel aus 3 Bots (Standby) | Vortag USDJPY | 2026-11-26 | 15 | -1,91 R | 0,77 | -12,43 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_gold_buendel_bot.yaml | 15 von 100 Demo-Trades, 29 von 61 Tagen |
-| V1 mit wachsendem Einsatz | Account 3 | 2026-11-26 | 26 | -2,31 R | 0,82 | -43,63 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 26 von 100 Demo-Trades, 29 von 61 Tagen |
+| V1 mit wachsendem Einsatz (Standby) | Account 3 | 2026-11-26 | 26 | -2,31 R | 0,82 | -43,63 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_wachsend_bot.yaml | 26 von 100 Demo-Trades, 29 von 61 Tagen |
+| V1 mit regelmäßigen Bots | Account 3 | 2026-12-25 | 0 | +0,00 R | – | +0,00 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_v1_regelmaessig_bot.yaml | 0 von 100 Demo-Trades, 0 von 61 Tagen |
 | Verbund-Bot | Account 3 | 2026-12-23 | 3 | -1,90 % | 0,04 | -9,50 | Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf | suche/VORAB_verbund_bot.yaml | Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf |
 | Short nach Spätmeldung | Account 1 | 2026-12-06 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_spaetmelder_short_bot.yaml | 0 von 100 Demo-Trades, 19 von 61 Tagen |
 | Tokio-Ausbruch USD/JPY | Account 7 | 2026-12-22 | 2 | +0,01 R | 4,00 | +0,08 | läuft (2 von 40 Trades) | suche/VORAB_tokio_usdjpy_bot.yaml | 2 von 100 Demo-Trades, 3 von 61 Tagen |

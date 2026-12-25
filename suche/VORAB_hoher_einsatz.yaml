@@ -1,0 +1,84 @@
+# Vorab festgelegt am 25.12.2026, BEVOR ein Ergebnis ab 2024 nach einem dieser Muster gerechnet oder angesehen wurde.
+# Nur Rechnung, kein Bot, kein Konto, keine Order. Programm: suche/hoher_einsatz.py.
+#
+# Anlass: Kirons Auftrag vom 25.12.2026, 18:58 UTC. "Tue vielleicht keine 5% Steigerung nach jeder guten Woche. Sondern versuche
+# irgendwie ein bestimmtes Muster in verschiedenen Strategien und Trades zu sehen, um einen bestimmten Trade oder eine bestimmte
+# Trade-Phase mit besonders hohem Einsatz in Prozenten zu machen, um da halt so ganz viel Profit eventuell rauszuholen. Verwerfe
+# die Regel nicht, aber überlege noch, wie du anders mit höheren Profiten oder mit höherem Einsatz mehr Profit machen kannst."
+# Die Regel mit 5 Prozent nach jeder guten Woche bleibt, wie sie ist. Hier geht es nur um einzelne Trades und Phasen.
+#
+# Ehrlich vorab:
+# - Gesucht wurde nur in den Trades von 2015 bis 2018 und 2022 bis 2023 (9.516 Trades der 16 Bots, dazu 178.000 Trades der
+#   Ideen-Bibliothek). Angesehen habe ich 36 Merkmale in Fünfteln, 56 Zweier- und Dreier-Kombinationen und ein gelerntes
+#   Modell (nutzlos). Aus so vielen Blicken sehen die besten immer zu gut aus. Mit Schrumpfen auf die Hälfte ist zu rechnen.
+# - Ab 2024 kenne ich die Ergebnisse der Bots im Ganzen (das Bot-Rat-Konto mit und ohne Gold halb), aber nicht nach diesen Merkmalen.
+# - Enger Stop allein (unter 0,2 Tagesspannen) ist vor dem Siegel herausgefallen. Seine Kosten-Zahl war 1,3 (Grenze 1), und streng
+#   gelesen blieb in den Lernjahren nur die Hälfte übrig.
+# - Schon durchgefallen und hier nicht wiederholt: Einsatz nach vorhergesagter Chance (0 von 11), doppelter Einsatz, wenn zwei
+#   Index-Bots einig sind oder andere Bots knapp im Plus liegen, mehr Einsatz an lauten Nachrichtentagen, nach Rückgang, nach Uhrzeit,
+#   nach Wochenprognose, Nachkaufen im Plus bei den Gold-Bots.
+# - Chance, dass ein echter Vorteil in 34 Monaten auffällt (geschätzt aus ganzen Wochen der Lernjahre): so groß wie in den
+#   Lernjahren 7 bis 41 von 100, halb so groß 3 bis 10 von 100. Ein Nein heißt also eher "nicht belegt" als "falsch". Für die
+#   weichere Grenze zum Üben sind es 33 bis 79 und 20 bis 41 von 100.
+# - Die 16 Bots sind heute ausgewählt. Bots, die früher schlecht liefen, fehlen. Das trifft beide Seiten des Vergleichs gleich.
+
+format: 1
+hoher_einsatz:
+  zeit: 01.01.2024 bis 30.10.2026, ein Blick
+  trades: Liste des Bot-Rats vom 25.12.2026, 16 Bots, nach Kosten und Kopierkosten, 5.378 Trades im Fenster
+  einsatz:
+    normal: wie im Konto-Programm des Bot-Rats auf 1.000 Euro, die vier Gold-Bots halb (die einzige bestandene Aufteilung), meist 5 Euro je Trade, gold-cb höchstens 10 Euro
+    erhoeht: dreifach, höchstens 3 Prozent des Kontos in einem Trade
+  merkmale:      # alle vor dem Einstieg bekannt, ein Handelstag endet um 17 Uhr in New York
+    wach: übliche Tagesspanne der letzten 5 fertigen Handelstage geteilt durch die der letzten 50
+    weg24: Weg des Kurses in den letzten 24 Stunden in Richtung des Trades, gemessen an der Tagesspanne der letzten 14 Tage
+    stop: Stop-Abstand, gemessen an der Tagesspanne der letzten 14 Tage
+    vix: Änderung des VIX am letzten Tag vor dem Handelstag des Einstiegs
+    stimmen: >-
+      Zahl der verschiedenen Ideen der Bibliothek (31 Familien), die in den 24 Stunden vor dem Einstieg im selben Markt in dieselbe
+      Richtung eingestiegen sind, minus die Zahl in die Gegenrichtung
+  muster:        # Zahlen in Klammern: Lernjahre, streng gelesen, Mittel je Trade gegen das Mittel aller anderen Trades
+    erwacht: "wach ab 1,5. Der Markt bewegt sich plötzlich viel mehr als üblich (474 Trades, +0,36 gegen +0,01 R)"
+    frisch_aus_der_ruhe: "wach ab 1,0 und weg24 höchstens 0,1 und stop unter 0,25. Der Markt ist wach, ist aber noch nicht weggelaufen, und der Stop ist eng (538, +0,29 gegen +0,01 R)"
+    angst_laesst_nach: "vix höchstens minus 5 Prozent. Am Tag davor ist die Angst an der Börse deutlich gefallen (1.824, +0,16 gegen 0,00 R)"
+    strategien_einig: "stimmen ab 2. Mindestens zwei andere Ideen mehr sind gerade dieselbe Richtung eingestiegen (1.201, +0,10 gegen +0,02 R)"
+    drei_von_fuenf: "mindestens drei Punkte aus wach ab 1,1, weg24 höchstens 0,1, stop unter 0,25, stimmen ab 2, vix höchstens minus 5 Prozent (1.174, +0,23 gegen 0,00 R)"
+  messung:
+    mehrgewinn: >-
+      Euro auf 1.000 Euro mit dem erhöhten Einsatz minus dasselbe Gesamtrisiko gleichmäßig auf alle Trades verteilt. Nur was darüber
+      liegt, kommt vom Muster. Mehr Einsatz überall kann jeder.
+    lesart: >-
+      streng gelesen (streng_gelesen aus suche/beweiskraft.py, Einstiegskerze am Stop heißt höchstens -1 R) für jede Hürde, die
+      freundliche Zahl steht daneben
+    kosten_1_5: die halben Kosten noch einmal abgezogen (Spanne, Gebühr über Nacht und Kopierkosten, beim engen Stop entsprechend mehr R)
+    zufall: >-
+      5.000 Läufe. Die Fähnchen jedes Bots werden im Kreis um denselben Anteil der Zeit verschoben, jeder Bot behält Zahl und Klumpen. Damit
+      zählt nur, ob das Muster die richtigen Trades eines Bots trifft, und nicht, dass es gute Bots öfter trifft.
+    wochentag: dasselbe je Bot und Wochentag, jedes Fähnchen bleibt auf seinem Wochentag
+    konto: >-
+      4.000 gezogene Jahre aus Vier-Wochen-Stücken des Fensters auf 1.000 Euro mit den Grenzen des echten Kontos (8 Prozent offenes
+      Risiko, 50 Prozent Margin, kleinste Größen). Gewinn geteilt durch den üblichen tiefsten Rückgang, gezielt gegen gleichmäßig
+    kosten_zahl: höchstens 1, Lernjahre 0,26 bis 0,88, keine der fünf Fassungen fällt weg
+  bestanden:     # alle müssen gelten, streng gelesen
+    - mindestens 100 Trades mit erhöhtem Einsatz
+    - ihr Gewinnfaktor ab 1,2 und mit 1,5-fachen Kosten ab 1,0
+    - Mehrgewinn über 0, auch mit 1,5-fachen Kosten
+    - Mehrgewinn über 0 bis 31.05.2025, danach und in 2026
+    - Zufall, p höchstens 0,05 nach Holm über fünf Muster
+    - Wochentag, p höchstens 0,05
+    - Gewinn je üblichem Rückgang auf dem Konto mindestens so gut wie gleichmäßig verteilt
+  reicht_zum_ueben_auf_demo: >-
+    Dieselben Hürden, aber 60 Trades und beide p höchstens 0,10 ohne Holm. Höchstens das beste davon wird ein Übungs-Bot nach Regel 14 mit
+    eigener Regeldatei, nur nach Absprache mit dem Bot-Rat über Konto und Woche und per PR, den Kiron merged. Kein laufender Bot ändert sich.
+  auskunft: >-
+    echter Ablauf 01/2025 bis 10/2026 aus 1.000 Euro mit wachsendem Einsatz, halber und kein Vorteil der Bots, zweifacher und fünffacher
+    Einsatz, fünffach bei vier Punkten, je Bot, Markt und Jahr, ohne die zehn besten Trades, die Bibliothek ab 2024, die echten Demo-Trades
+    seit dem 02.11.2026, die Nachrichten-Tabelle. Nichts davon ändert das Urteil. Geht ein Muster durch, rechnet der Bot-Rat es mit einem
+    zweiten Programm nach, bevor Kiron es als bestanden liest.
+  pruefsummen:
+    programm: f889aa567284b2250281562945444958bcaf9dcc9e31d9c417a662b50d22a6a7
+    trades: f1f8d04d31967ece1358f08ae57a88aa73ab97e2000e9133f443fc04937010f9
+    liste: 8a44934a87ffe2d080abd71e6652f35723c93ae8df6610137ded65dfafa669f4
+    konto: d18c71ec5516d907cee45ba50b0a1b26fd40c3b6c9779fc24dc238c5503504c7
+    bibliothek: eefc88ecd0adc5e42f3ee2d71cce357e6b6ee9ea4d7f818f87909a6043337fe3
+    vix: 638c383fa413a3dbed079eac295d392540ec6e25177b0e0da621510680a4ba6d

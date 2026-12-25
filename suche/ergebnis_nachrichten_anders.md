@@ -81,6 +81,9 @@ Der Leser mit 23 Merkmalen teilt die Sprünge noch feiner auf. Im schwächsten F
 - "Ohne Meldung" heißt ohne Meldung bei der SEC. Presse, Gerüchte und Analysten sieht das Programm nicht.
 - Die echten Kurse von Capital.com stammen aus den Diagrammen der öffentlichen Seite (Geld und Brief je Stunde). Ob der Leerverkauf damals bei jedem Coin erlaubt war, ist nicht
   bekannt.
+- Zwei Vorgaben für neue Regeldateien, die am selben Nachmittag auf `main` kamen, fehlen in beiden Dateien: der Vergleich mit gleichem Wochentag und die
+  strenge zweite Zahl. Streng gelesen ändert sich nichts, weil der Stop schon in der Einstiegskerze zählt. Der Wochentag-Vergleich ist nicht gerechnet. Er wäre
+  eine Hürde mehr und kann aus einem Nein kein Ja machen. Wer die Coin-Regel mit neuen Ereignissen noch einmal prüft, braucht ihn.
 - Die Nachschau (`suche/nachrichten_anders_nachschau.py`) entstand nach dem Ergebnis und ändert kein Urteil.
 
 ## Nicht wieder rechnen

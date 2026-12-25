@@ -2,11 +2,11 @@
  "bot": "uebung-krypto-us100",
  "name": "Übung: Krypto gegen den US100",
  "konto": "US500",
- "stand": "2026-12-25T10:32:17",
+ "stand": "2026-12-25T13:32:08",
  "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Bitcoin (2026-12-24 13:30): Verkauf eröffnet. Ether (2026-12-24 13:30): Verkauf eröffnet",
+ "status": "kein Trade offen. Bitcoin (2026-12-25 13:30): keine Lage. Ether (2026-12-25 13:30): keine Lage",
  "regel": "Jeden Tag um 13:30 UTC. Lief der US100 in den letzten 24 Stunden mehr als eine halbe übliche Tagesbewegung, dann bei Bitcoin und Ether gegen diese Richtung, aber nur, wenn der Tagestrend des Coins auch dorthin zeigt. Stop eine halbe ATR 14, kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 360 Trades, Gewinnfaktor 1,36 und plus 54 R, aber 2024 im Minus (0,77). Die Käufe brachten nichts (1,01), die Verkäufe 1,65.",
  "vorab": "suche/VORAB_uebung_krypto_us100.yaml",
@@ -84,10 +84,10 @@
  ],
  "blick": {
   "BTCUSD": {
-   "kurs": 50440.2
+   "kurs": 49543.4
   },
   "ETHUSD": {
-   "kurs": 1613.91
+   "kurs": 1584.25
   }
  }
 }

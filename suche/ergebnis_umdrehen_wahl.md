@@ -34,7 +34,7 @@ U1 und U2 wählten nicht besser aus als der Zufall (p 0,51 und 0,47), obwohl bei
   Nachlegen bringt je Einsatz 0,17 R statt 0,12 R, der eigene Beitrag ist also rund 37 R (rund 187 €).
 - Der tiefste Rückgang aller 14 Bots wächst von 47,0 auf 57,3 R (von 235 auf 287 €), mit 16 % mehr Einsatz überall wären es 54,3 R.
 - 44 von 100 zweiten Einsätzen gewinnen. In 260 Fällen verlieren beide Einsätze.
-- Der Vorteil sinkt von Jahr zu Jahr. Am meisten kommt von `gold-grossbox` (323 Trades), `gold-cb` (79) und `gold-zonen` (53). Ohne die Groß-Box, die
+- Der Vorteil ist 2026 deutlich kleiner. Am meisten kommt von `gold-grossbox` (323 Trades), `gold-cb` (79) und `gold-zonen` (53). Ohne die Groß-Box, die
   jetzt nur noch mit dem Tagestrend handelt, +109,0 R in 372 Trades.
 - Die Marken sind nicht herausgepickt: Mit 0, 0,25, 0,5 und 1,0 R als Rückkehr liegt der Gewinnfaktor ab 2024 bei 1,42 bis 1,60, in den Lernjahren bei
   1,38 bis 1,48. Trades, die nie tief im Minus waren, bringen beim Nachlegen viel weniger (Lernjahre 1,01 bis 1,05, ab 2024 1,14 bis 1,26).

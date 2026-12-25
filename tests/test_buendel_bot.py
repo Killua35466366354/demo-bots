@@ -797,9 +797,9 @@ def test_main_nimmt_nur_die_regeln_der_laufenden_buendel(monkeypatch, capsys):
     with pytest.raises(SystemExit):                    # jeder Kopierer höchstens einmal je Lauf
         bb.main(["--regel", "suche/VORAB_gold_buendel_bot.yaml", "--regel", "suche/VORAB_gold_buendel_bot.yaml"])
     for regel in ("suche/VORAB_gold_buendel_bot.yaml", "suche/VORAB_buendel9_ohne_gold.yaml",
-                  "suche/VORAB_v1_wachsend_bot.yaml", None):
+                  "suche/VORAB_v1_wachsend_bot.yaml", "suche/VORAB_v1_regelmaessig_bot.yaml", None):
         assert bb.main(["--regel", regel] if regel else []) == 0
-    assert capsys.readouterr().out.count("Keine Capital.com-Zugangsdaten") == 4
+    assert capsys.readouterr().out.count("Keine Capital.com-Zugangsdaten") == 5
 
 
 class Sitzung:
@@ -858,7 +858,8 @@ def test_die_kopierer_laufen_in_einem_schritt_des_15_minuten_laufs():
     b = steps[pos["buendel"]]
     assert "gold_buendel" not in pos and "v1_wachsend" not in pos
     assert ("--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml "
-            "--regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_verbund_bot.yaml") in b["run"]
+            "--regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_v1_regelmaessig_bot.yaml "
+            "--regel suche/VORAB_verbund_bot.yaml") in b["run"]
     assert b["run"].count("python -m suche.buendel_bot $REGELN") == 2 and "--dry-run" in b["run"]
     assert "tests/test_buendel_bot.py tests/test_verbund.py" in b["run"] and "touch .tests-ok/buendel" in b["run"]
     assert b["continue-on-error"] is True and "!cancelled()" in b["if"]
@@ -866,7 +867,8 @@ def test_die_kopierer_laufen_in_einem_schritt_des_15_minuten_laufs():
     # nie die erste Regel von buendel9 mit 9 Mitgliedern
     assert "VORAB_buendel9_bot.yaml" not in b["run"]
     assert {x.name for x in bb.LAUFENDE_REGELN} == {"VORAB_buendel9_ohne_gold.yaml", "VORAB_gold_buendel_bot.yaml",
-                                                    "VORAB_v1_wachsend_bot.yaml", "VORAB_verbund_bot.yaml"}
+                                                    "VORAB_v1_wachsend_bot.yaml", "VORAB_v1_regelmaessig_bot.yaml",
+                                                    "VORAB_verbund_bot.yaml"}
 
 
 # ---------- V1 mit wachsendem Einsatz auf "Account 3" (Kirons Wahl vom 26.11.2026 13:36 UTC) ----------
@@ -901,11 +903,12 @@ def test_v1_regel_kopiert_die_9_bots_mit_2_prozent_und_ohne_bremse():
     assert ohne_text(w["mitglied_raus"]) == ohne_text(REGEL["waechter"]["mitglied_raus"])
     assert V1["kopieren"]["frist_minuten"] == 30
     assert V1["sperr_maerkte"] == ["BTCUSD", "ETHUSD"] and V1["buendel_auf_konto"] == ["v1-wachsend"]
-    assert "auslaufend" not in V1 and bb.ALLE_KOPIERER == ("buendel9", "gold-buendel", "v1-wachsend", "verbund")
+    assert "auslaufend" not in V1 and bb.ALLE_KOPIERER == ("buendel9", "gold-buendel", "v1-wachsend", "verbund",
+                                                                      "v1-regelmaessig")
 
 
 def test_v1_echtes_konto_ist_account_3_wie_krypto_bollinger_und_keins_der_mitglieder():
-    """Mit dem echten journal/konten.json: "Account 3" teilt V1 nur mit dem Bollinger-Bot Krypto und dem Verbund-Bot."""
+    """Mit dem echten journal/konten.json: "Account 3" teilen beide V1 nur mit dem Bollinger-Bot Krypto und dem Verbund-Bot."""
     from gold import ausbruch4h_bot, zonen_bot
     from gold.bot import konten
     from suche import krypto_bollinger_bot, mitnutzer, scalper_bot, welt4h_bot
@@ -919,7 +922,7 @@ def test_v1_echtes_konto_ist_account_3_wie_krypto_bollinger_und_keins_der_mitgli
     assert echt not in mitglieder
     andere = {b for b, aid in k["zuordnung"].items() if str(aid) == echt}
     andere |= {b["bot"] for b in mitnutzer.bots() if b["konto"] == echt}
-    assert andere == {"krypto-bollinger", "v1-wachsend", "verbund"}
+    assert andere == {"krypto-bollinger", "v1-wachsend", "v1-regelmaessig", "verbund"}
     assert set(krypto_bollinger_bot.MAERKTE.values()) == set(V1["sperr_maerkte"])   # jeder Markt des Nachbarn gesperrt
 
 
@@ -1060,6 +1063,94 @@ def test_startkarte_von_v1_im_journal():
     assert karte["vorab"] == "suche/VORAB_v1_wachsend_bot.yaml" and karte["name"] == V1["name"]
     assert karte["kapital_eur"] == 1000 and karte["mitglieder"] == list(V1["mitglieder"])
     assert karte["start"] is None or pd.Timestamp(karte["start"]) >= pd.Timestamp("2026-11-26")
+
+
+# ---------- V1 nur mit regelmäßigen Bots auf "Account 3" (Kirons Wort vom 25.12.2026 07:28 UTC) ----------
+
+V1R = bb.lade_regel(bb.VORAB_V1_REGEL)
+
+
+def v1r_lauf(broker, tmp_path, gold=None, state=None, now=JETZT):
+    """Ein Lauf mit einem Trade des Gold 4-Std.-Ausbruchs in seiner Datei (oder keinem)."""
+    for m in V1R["mitglieder"].values():
+        p = tmp_path / m["datei"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"trade": None, "maerkte": {}}), encoding="utf-8")
+    (tmp_path / "gold-ausbruch4h/state.json").write_text(json.dumps({"trade": gold}), encoding="utf-8")
+    return bb.run(broker, state or {}, now, send_orders=True, jdir=tmp_path, konten_daten={"haupt": HAUPT}, regel=V1R,
+                  vorab=bb.VORAB_V1_REGEL)
+
+
+def test_v1_regelmaessig_ist_v1_mit_drei_bots_und_ist_versiegelt():
+    from suche.runde1 import journal_lines, last_value, sha256_text
+    assert last_value(journal_lines(), bb.KEY_V1_REGEL) == sha256_text(bb.VORAB_V1_REGEL.read_text(encoding="utf-8"))
+    assert V1R["bot_id"] == bb.V1_REGEL_ID == "v1-regelmaessig" and V1R["konto_name"] == bb.V1_KONTO_NAME == "Account 3"
+    assert set(V1R["mitglieder"]) == {"gold-ausbruch4h", "modell-indizes", "vix-sprung"}
+    assert V1R["mitglieder"]["gold-ausbruch4h"] == V1["mitglieder"]["gold-ausbruch4h"]
+    ohne_text = lambda m: {k: v for k, v in m.items() if k not in ("text", "nachbar", "nie", "hedging", "hebel_hinweis")}   # noqa: E731
+    ohne_raus = lambda w: {k: v for k, v in ohne_text(w).items() if k != "mitglied_raus"}                                 # noqa: E731
+    assert V1R["geld"] == V1["geld"] and V1R["sperr_maerkte"] == V1["sperr_maerkte"]
+    assert ohne_raus(V1R["waechter"]) == ohne_raus(V1["waechter"])
+    assert ohne_text(V1R["waechter"]["mitglied_raus"]) == ohne_text(V1["waechter"]["mitglied_raus"])
+    assert V1R["kopieren"]["frist_minuten"] == V1["kopieren"]["frist_minuten"] == 30
+    assert V1R["buendel_auf_konto"] == ["v1-regelmaessig"]                      # was der Verbund-Bot kopiert, kopiert er trotzdem
+    assert "KEIN versiegelter Test bestanden" in bb.VORAB_V1_REGEL.read_text(encoding="utf-8")
+    from suche import vergleich as vg
+    regel = vg.regel_nacht()
+    assert {k: V1R["nachtgebuehr"][k] for k in ("saetze_pct_jahr", "metall", "krypto", "ohne_epic")} == {
+        k: regel[k] for k in ("saetze_pct_jahr", "metall", "krypto", "ohne_epic")}
+
+
+def test_jedes_mitglied_von_v1_regelmaessig_schreibt_seine_datei_so_wie_die_regel_sie_liest():
+    """Mit dem echten Journal: Das Feld gibt es in der Datei des Bots, und sein Konto steht im Code."""
+    from suche import modell_indizes_bot, vix_sprung_bot
+    from gold import ausbruch4h_bot
+    code = {"gold-ausbruch4h": ausbruch4h_bot, "modell-indizes": modell_indizes_bot, "vix-sprung": vix_sprung_bot}
+    for bot, m in V1R["mitglieder"].items():
+        assert code[bot].BOT_ID == bot and m["konto"] == code[bot].__name__ and code[bot].KONTO
+        st = json.loads((bb.J / m["datei"]).read_text(encoding="utf-8"))
+        assert ("trade" in st) if m["feld"] == "trade" else all("trade" in x for x in st["maerkte"].values()) and st["maerkte"], bot
+
+
+def test_v1_regelmaessig_bucht_die_gebuehr_ueber_nacht_selbst(tmp_path, v1_konto):
+    b = BrokerV1()
+    b.quelle("G1", epic="GOLD", level=4000.3, stop=3960.0, ziel=None)
+    st, _, _ = v1r_lauf(b, tmp_path, {"dealId": "G1"})
+    (post,) = b.posts()
+    assert post[2]["epic"] == "GOLD" and post[2]["stopLevel"] == 3960.0 and post[2]["size"] == 0.53      # 20 € * 1,08 / 40,3
+    b.kurs["GOLD"] = 4040.6                                                     # genau 1 R besser als der Einstieg
+    st, _, (t,) = v1r_lauf(b, tmp_path, None, st, now=JETZT + timedelta(days=2))
+    g = 0.065 / 365 * 2 * 4000.3 / 40.3                                         # 6,5 % im Jahr auf den Wert, zwei Nächte
+    assert t["r_roh"] == pytest.approx(1.0, abs=0.001) and t["gebuehr_r"] == pytest.approx(g, abs=1e-4)
+    assert t["r"] == pytest.approx(1 - g, abs=0.001) and t["eur"] == pytest.approx(0.53 * 40.3 / 1.08 * (1 - g), abs=0.02)
+    assert st["summe_r"] == pytest.approx(t["r"], abs=1e-3) and st["summe_eur"] == pytest.approx(t["eur"], abs=0.01)
+    from suche import vergleich as vg
+    assert vg.nachtgebuehr(t, vg.regel_nacht()) == 0.0                          # der Vergleich zieht sie nie noch einmal ab
+
+
+def test_die_anderen_kopierer_buchen_wie_bisher(tmp_path, v1_konto):
+    b = BrokerV1()
+    b.quelle("S1")
+    st, _, _ = v1_lauf(b, journal(tmp_path, scalp={"dealId": "S1"}))
+    (tmp_path / "scalp-de40/state.json").write_text(json.dumps({"offen": None}), encoding="utf-8")
+    _, _, (t,) = v1_lauf(b, tmp_path, st, now=JETZT + timedelta(days=2))
+    assert "gebuehr_r" not in t and "r_roh" not in t
+
+
+def test_startkarte_von_v1_regelmaessig_im_journal():
+    """Die Karte liegt vor dem ersten Lauf da, sonst fehlt der Bot im Vergleich."""
+    karte = json.loads((bb.J / "v1-regelmaessig.json").read_text(encoding="utf-8"))
+    assert karte["bot"] == "v1-regelmaessig" and karte["vorab"] == "suche/VORAB_v1_regelmaessig_bot.yaml" and karte["vorab_ok"]
+    assert karte["mitglieder"] == list(V1R["mitglieder"]) and karte["konto"] == "Account 3"
+    assert karte["start"] is None or pd.Timestamp(karte["start"]) >= pd.Timestamp("2026-12-25")
+
+
+def test_v1_wachsend_ruht_und_v1_regelmaessig_nicht():
+    """Mit der echten Liste: Kiron will V1 nur noch mit regelmäßigen Bots, und das Bündel ohne Gold bleibt pausiert."""
+    from suche import standby
+    ruht = standby.liste()
+    assert {"v1-wachsend", "buendel9"} <= set(ruht) and "v1-regelmaessig" not in ruht
+    assert all("25.12.2026" in ruht[b]["grund"] for b in ("v1-wachsend", "buendel9"))
 
 
 # ---------- Kontonummern nur mit der Endung (große Prüfung vom 23.12.2026, das Repo ist öffentlich) ----------

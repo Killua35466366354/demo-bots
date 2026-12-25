@@ -107,17 +107,21 @@ def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
 
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
-    from suche import gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
+    from suche import gold_praezise_bot, gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
     from suche import buendel_bot, krypto4h_bot, spaetmelder_bot, tokio_bot, uebung_bots, welt4h_bot, williams_bot
     alle = {b["bot"]: b for b in mn.bots()}
     erwartet = ({b.bot_id for b in scalper_bot.BOTS} | {b.bot_id for b in pine5m_bot.BOTS}
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
                    ausbruch4h_bot.BOT_ID, ausbruch4h_vier.BOT_ID, welt4h_bot.BOT_ID, krypto_bollinger_bot.BOT_ID, modell_indizes_bot.BOT_ID,
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
-                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.VERBUND_ID, spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID}
+                   buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.V1_REGEL_ID, buendel_bot.VERBUND_ID, spaetmelder_bot.BOT_ID,
+                   tokio_bot.BOT_ID, gold_praezise_bot.BOT_ID}
                 | {b.bot_id for b in uebung_bots.BOTS})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
     assert alle["gold-staffel"]["konto"] == gold_staffel_bot.KONTO == scalper_bot.KONTO
+    # Die neue Gold-Staffel handelt auf dem Konto der alten. Darum darf die alte dort nie zugleich neue Trades öffnen.
+    assert alle["gold-praezise"]["konto"] == gold_praezise_bot.KONTO == gold_staffel_bot.KONTO and alle["gold-praezise"]["neu"]
+    assert alle["gold-staffel"]["neu"] is bool(gold_staffel_bot.NEUE_EINSTIEGE) is False
     assert alle["gold-grossbox"]["konto"] == grossbox_bot.KONTO
     assert alle["gold-zonen"]["konto"] == zonen_bot.KONTO and alle["gold-zonen"]["konto_name"] == "Account 2"
     assert alle["gold-ausbruch4h"]["konto"] == ausbruch4h_bot.KONTO and alle["gold-ausbruch4h"]["konto_name"] == "Account 4"
@@ -185,14 +189,15 @@ def test_liste_kommt_aus_dem_code_der_bots():
     gb = alle["gold-buendel"]
     assert gb["konto"] == bu["konto"] and gb["konto_name"] == "Vortag USDJPY" and gb["neu"] is True
     assert gb["konto"] not in [zonen_bot.KONTO, ausbruch4h_bot.KONTO, grossbox_bot.KONTO, gold_staffel_bot.KONTO]
-    # V1 mit wachsendem Einsatz (seit 26.11.2026) teilt "Account 3" nur mit dem Bollinger-Bot Krypto und dem Verbund-Bot, nie mit einem
-    # der 9 Bots, die er kopiert, und nie mit den beiden Bündeln
+    # V1 mit wachsendem Einsatz (seit 26.11.2026) und V1 mit regelmäßigen Bots (seit 25.12.2026) teilen "Account 3" nur mit dem
+    # Bollinger-Bot Krypto und dem Verbund-Bot, nie mit einem Bot, den sie kopieren, und nie mit den beiden Bündeln
     v1 = alle["v1-wachsend"]
     assert v1["konto"] == buendel_bot.V1_KONTO == krypto_bollinger_bot.KONTO and v1["konto_name"] == "Account 3"
     assert v1["neu"] is True and v1["konto"] != bu["konto"]
     assert v1["konto"] not in [scalper_bot.KONTO, zonen_bot.KONTO, ausbruch4h_bot.KONTO, welt4h_bot.KONTO,
                                str(konten.load()["haupt"]), *us]
-    assert {b["bot"] for b in mn.bots() if b["konto"] == v1["konto"]} == {"krypto-bollinger", "v1-wachsend", "verbund"}
+    assert {b["bot"] for b in mn.bots() if b["konto"] == v1["konto"]} == {"krypto-bollinger", "v1-wachsend", "v1-regelmaessig", "verbund"}
+    assert v1["konto"] not in [vix_sprung_bot.KONTO, modell_indizes_bot.KONTO]
     assert alle["gold-hand"]["neu"] is bool(hand_bot.NEUE_EINSTIEGE)
     assert {b["bot"] for b in mn.aktive()} == {k for k, b in alle.items() if b["neu"]}
     haupt = konten.HAUPT_ENDUNG
@@ -223,9 +228,9 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
     for aid in kont.get("frei") or []:
         if str(aid) == str(krypto_bollinger_bot.KONTO):
             # Account 3 ist frei, seit Vortag GBP/JPY beendet ist (Kirons Wort vom 22.11.2026). Dort handeln der
-            # Bollinger-Krypto-Bot, seit dem 26.11.2026 V1 mit wachsendem Einsatz und der Verbund-Bot, und die Prüfung vergibt
-            # das Konto darum nie.
-            assert mit[str(aid)] == [krypto_bollinger_bot.BOT_ID, "v1-wachsend", "verbund"]
+            # Bollinger-Krypto-Bot, seit dem 26.11.2026 V1 mit wachsendem Einsatz, der Verbund-Bot und seit dem 25.12.2026 V1
+            # mit regelmäßigen Bots, und die Prüfung vergibt das Konto darum nie.
+            assert mit[str(aid)] == [krypto_bollinger_bot.BOT_ID, "v1-regelmaessig", "v1-wachsend", "verbund"]
         elif str(aid) == welt4h_bot.konto_id(kont):
             # Account 7 ist frei, seit die Prüfung Noise USD/JPY am 30.11.2026 nach 15 Trades abgelöst hat. Dort handeln
             # der 4-Std.-Ausbruch DAX, FTSE, Nikkei, Williams %R und seit Dezember 2026 der Zwilling des Gold
@@ -257,7 +262,7 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             from suche import uebung_bots
             assert sorted(mit[str(aid)]) == sorted(["pine-tp3 (ruht)", *(b.bot_id for b in uebung_bots.BOTS)])
         elif str(aid) in mit:
-            assert any(b.startswith("scalp-") or b == "gold-staffel" for b in mit[str(aid)])
+            assert any(b.startswith("scalp-") or b == "gold-praezise" for b in mit[str(aid)])
     # kein Mitnutzer steht zugleich in der Zuordnung (dann gälte für ihn die Prüfung nach 15/40 Trades doppelt)
     assert not {b["bot"] for b in mn.bots()} & set(kont.get("zuordnung") or {})
 

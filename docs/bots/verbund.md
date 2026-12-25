@@ -3,8 +3,8 @@
 - Kirons Auftrag vom 23.12.2026, 22:42 bis 22:46 UTC: alle Strategien verbunden auf Demo, sofort und nicht erst nach der Zählung im
   Juli ("wie so einen riesen Strategien und Trading-Monster [...] was da alle möglichen Strategien dann applied und auch schon irgendwie
   logisch verbunden hat"). Der vierte Kopierer in `suche/buendel_bot.py`, Regeln `suche/VORAB_verbund_bot.yaml`, Einsatz
-  `suche/verbund.py`, im Schritt `buendel` des 15-Minuten-Laufs nach `v1-wachsend`, mit derselben Anmeldung.
-- Er erfindet kein Signal. Er kopiert 19 Bots auf Account 3, den er mit `v1-wachsend` und `krypto-bollinger` teilt. Kauf oder Verkauf,
+  `suche/verbund.py`, im Schritt `buendel` des 15-Minuten-Laufs nach `v1-regelmaessig`, mit derselben Anmeldung.
+- Er erfindet kein Signal. Er kopiert 19 Bots auf Account 3, den er mit `v1-wachsend`, `v1-regelmaessig` und `krypto-bollinger` teilt. Kauf oder Verkauf,
   Stop, Ziel und Ausstieg sind die der Quelle. Kein Mitglied ändert sich. Nicht dabei sind `krypto-bollinger`, `krypto-ausbruch4h`,
   `gold-ausbruch4h-vier`, `pine-k5`, `spaetmelder-short` und die drei Übungs-Bots auf Bitcoin und Ether (Gründe in der Regeldatei). Die zwei
   neuen Übungs-Bots auf Gold sind dabei, mit der halben Mitte in der Tabelle und zusammen als eine Wette.

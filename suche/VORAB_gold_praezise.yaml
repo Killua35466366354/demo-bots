@@ -1,0 +1,97 @@
+# Übungs-Bot "Gold-Staffel, genauere Einstiege" (gold-praezise), live auf einem Capital.com-DEMOKONTO. Nie echtes Geld.
+# Festgelegt, BEVOR der Bot einen Trade hatte (Prüfsumme im Protokoll). Code: suche/gold_praezise_bot.py.
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Worte vom 25.12.2026 07:28 UTC im Projekt-Chat zur Gold-Staffel: "die Gewinne können
+# gerne früher mitgenommen werden, aber dann versuche auch eventuell mehr Gewinne zu erzielen, indem du mehr Entries machst. Aber wähle
+# natürlich deine Entries sehr präzise aus. Und mach es auch nicht so oft, also lass dich da auch vom Weltchecker ein bisschen führen.
+# Und dann tu es einfach so mal probieren, ansonsten lass den raus."
+# Er ersetzt die alte Gold-Staffel (gold-staffel). Sie öffnet mit demselben PR nichts Neues mehr, ein offener Trade läuft zu Ende.
+#
+# Ehrlich vorab:
+# - KEIN versiegelter Test bestanden. Neun Fassungen wurden gerechnet, jede einmal, mit vorher aufgeschriebener Auswahl (Projektordner
+#   bot-rat/2026-12-25-staffel/VORHER.md, sha256 86cf561b5ee3096c36b4005cc78907dba09fdd54392c0fca74c1d3b785fa5b38). Dies ist die beste davon
+#   (dort E2X2), und die Jahre 2024 bis 2026 waren schon angeschaut. "Groß-Box nur mit Tagestrend" war am 24.12.2026 schon die beste
+#   von 32 Fassungen. Der Rückblick unten ist darum kein Beweis.
+# - Der Vorteil kommt vom Tagestrend (ohne ihn 1,15). Die Pause um die US-Termine half nicht und schadete nicht (1,24 mit und 1,25 ohne
+#   sie). Sie ist der einzige Teil des Weltcheckers, den man rückwärts prüfen kann. Der Gold-Kompass zählt erst ab dem 04.01.2027.
+# - Er macht dieselben Einstiege wie die Groß-Box. Verliert sie, verliert er meist mit. Die Gold-Bots verlieren oft gemeinsam.
+# - Umgedreht (Kirons Frage vom 25.12.2026 07:55 UTC) verlor die alte Staffel in allen vier Fassungen (Gewinnfaktor 0,77 bis 0,85).
+# - Erwartet wird die Hälfte des Rückblicks (VK-36), etwa 3 Euro im Monat bei 5 Euro Risiko.
+
+format: 1
+bot:
+  id: gold-praezise
+  name: "Gold-Staffel, genauere Einstiege"
+  regel: grossbox
+  maerkte: [GOLD]    # Epic bei Capital.com
+  quelle: gold-grossbox                # journal/gold-grossbox/state.json, der Bot ändert dort nichts
+  werte:
+    trend_ema: 50                      # Tagestrend: letzter fertiger Tagesschluss (22 Uhr UTC) über EMA 50 und EMA 50 gestiegen, gespiegelt
+    termin_vor_min: 60                 # kein Einstieg von 60 Minuten vor bis 30 Minuten nach Fed, US-Inflation und US-Arbeitsmarkt
+    termin_nach_min: 30                # (gold/v2/termine.yaml)
+    ziel_r: 1.5                        # alles raus bei 1,5 R
+    mindest_spreads: 4                 # liegt der Stop der Groß-Box näher als vier Spreads, kein Trade
+    halte_min: 20160                   # Notbremse nach 14 Tagen, im Rückblick dauerte kein Trade länger als 95 Stunden
+    ohne_wochenende: true
+  nacht_pro_jahr: {kauf: 0.065, verkauf: 0.02}      # Gebühr über Nacht, Anteil am Wert im Jahr, der Bot bucht sie selbst
+  risiko_eur: 5.0
+  text: >-
+    Macht neue Trades der Groß-Box nach, aber nur in Richtung des Tagestrends, nie kurz vor oder nach einem großen US-Termin und immer
+    nur einen zur gleichen Zeit. Stop wie die Groß-Box, alles raus bei 1,5 R oder sobald die Groß-Box schließt. 5 Euro Risiko.
+  rueckblick: >-
+    Kein versiegelter Test. Rückblick November 2024 bis Oktober 2026 mit 271 Trades, Gewinnfaktor 1,24 und plus 30 R, das sind rund
+    6 Euro im Monat. Die beste von neun gerechneten Fassungen.
+
+rueckblick:                            # 11/2024 bis 30.10.2026, nach Kosten, Einstieg fünf Minuten nach der Groß-Box
+  trades: 271
+  gewinnfaktor: 1.24                   # freundlich gelesen
+  streng_gelesen: 1.24                 # Einstieg am Anfang einer Kerze, Stop vor Ziel in derselben Kerze, darum dieselbe Zahl
+  summe_r: 30.1
+  groesster_rueckgang_r: 14.3
+  monate_im_plus: {plus: 17, von: 24}
+  haelften: [1.19, 1.29]
+  je_jahr: {2024: 1.08, 2025: 1.24, 2026: 1.27}
+  je_seite: {kauf: 1.26, verkauf: 1.19}
+  gewinnfaktor_kosten_1_5: 1.18
+  gewinnfaktor_kosten_2: 1.17
+  ohne_die_5_besten: 1.17
+  spaeter: {0_min: 1.21, 5_min: 1.24, 10_min: 1.22, 15_min: 1.24, 30_min: 1.08}      # Lehre 88, Auskunft
+  tagesbeginn_verschoben: {6_std: 1.23, 12_std: 1.30, 18_std: 1.26}                  # Lehre 70, Auskunft
+  haltezeit_std: {mitte: 8, laengste: 95}
+  kostenzahl: 0.39                     # Sieb aus suche/beweiskraft.py (VK-37), Grenze 1
+  zufall: Besser als 99 von 100 Läufen mit Zufallszeiten im selben Tagestrend
+  nachrichten: >-
+    Auskunft. In den 24 Stunden vor einem großen US-Termin 31 Trades mit 1,20, in den 24 Stunden danach 30 mit 1,62, alle anderen
+    1,20. An lauten Nachrichtentagen ist kein Zusammenhang erkennbar.
+  alte_staffel: {trades: 147, gewinnfaktor: 0.95, summe_r: -3.3}      # dieselbe Zeit, dieselben Kosten
+  demo_seit_10_11_2026: >-
+    Auskunft. 13 Trades und plus 4,5 R hätte diese Fassung auf Demo gemacht, die alte Staffel machte 13 Trades und minus 2,6 R.
+
+konto:
+  name: "Account 1"
+  geteilt_mit: [scalp-de40, scalp-us100, scalp-j225, spaetmelder-short, gold-staffel]
+  warum_es_geht: >-
+    Die Scalper handeln DAX, Nasdaq und Nikkei, Short nach Spätmeldung Aktien und US500. Gold handelte dort nur die alte Gold-Staffel, die
+    nichts mehr öffnet. Jeder Bot kennt seine Positionen an der Deal-ID und fasst fremde nie an. Mindestens 200 Euro bleiben für die
+    anderen frei, eine Order bindet höchstens 40 % des freien Gelds.
+
+ausfuehrung:
+  lauf: Alle 15 Minuten im Workflow demo-bots.yml, direkt nach der Groß-Box
+  frist_min: 25                        # so alt darf ein Trade der Groß-Box höchstens sein, danach verfällt er
+  order: >-
+    Zum Markt, Stop und Ziel liegen beim Broker. 1 R ist der Abstand vom eigenen Einstieg bis zum Stop der Groß-Box. Über jeden Trade der
+    Groß-Box wird einmal entschieden, nie eine zweite Order. Fehlen Kurse, wartet der Bot bis zum Ende der Frist.
+  schluss: Ist der Trade der Groß-Box ganz zu, schließt der Bot im selben oder nächsten Lauf zum Markt. Ist ihre Datei nicht lesbar, wartet er.
+  start: Nur Trades, die die Groß-Box nach dem ersten Lauf dieses Bots eröffnet
+  sicherung: Ab -25 R seit Start nichts Neues mehr, zurück nur mit Kirons Entscheidung
+
+urteil:
+  zwischencheck: Nach 15 Trades Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen
+  nach_40: Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn rauszunehmen, wie er es gesagt hat
+  aufstieg: >-
+    Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und rückt nie als Ersatz nach. Zu echtem Geld nur allein, nach
+    100 gezählten Demo-Trades und mindestens 61 Tagen mit Gewinnfaktor ab 1,3 an den festen Prüftagen, mit allen anderen Hürden
+    und Kirons Wahl. Die Karte muss sagen, dass er nie einen versiegelten Test bestanden hat. Beim Tempo des Rückblicks (11 Trades im
+    Monat) sind 100 Trades nach etwa neun Monaten erreicht.
+  neuer_zaehler: Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Die Trades der alten
+    Gold-Staffel zählen für diesen Bot nicht.

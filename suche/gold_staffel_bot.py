@@ -18,6 +18,9 @@ als der Gold-Bot, geht trotzdem als Demo-Vorwärtstest live). Läuft im 5-Min.-L
 - Ausstieg wie beim Gold-Bot: Schließt der Gold-Bot seinen Trade (eigenes Ausstiegssignal), schließt dieser Bot seinen
   auch, wenn er dann noch offen ist.
 - Der Gold-Bot selbst bleibt unverändert. Dieser Bot schreibt nur journal/gold-staffel/ und journal/gold-staffel.json.
+- Seit Kirons Wort vom 25.12.2026 07:28 UTC ("probieren, ansonsten lass den raus") öffnet dieser Bot nichts Neues mehr
+  (NEUE_EINSTIEGE = False). Einen offenen Trade führt er zu Ende. Die Gold-Staffel mit genaueren Einstiegen löst ihn ab
+  (suche/gold_praezise_bot.py). Sein Schritt im 5-Min.-Lauf bleibt, weil der Gold-Zonen-Bot seine Anmeldung mitnutzt.
 
 Aufruf: python -m suche.gold_staffel_bot [--dry-run]
 """
@@ -44,6 +47,7 @@ BOT_ID = "gold-staffel"
 NAME = "Gold-Staffel (TP 2/4/6 R mit Wächter)"
 KONTO = "332263725196465310"            # Account 1 (dort handeln sonst nur die Scalper, kein Gold)
 KONTO_NAME = "Account 1"
+NEUE_EINSTIEGE = False                  # Kirons Wort vom 25.12.2026 07:28 UTC, Nachfolger suche/gold_praezise_bot.py
 EPIC = "GOLD"
 TP = (2.0, 4.0, 6.0)
 ABFANG = ROOT / "suche" / "VORAB_gold_staffel_abfang.yaml"
@@ -370,7 +374,8 @@ def lauf(client, st: dict | None, now: pd.Timestamp, available: float, send: boo
     if lf.st["offen"] is None:
         if any(e["event"] == "Trade zu" for e in lf.log):
             positionen = [p for p in client.positions() if (p.get("market") or {}).get("epic") == EPIC]
-        lf.einstieg(gold, q, available, positionen)
+        if NEUE_EINSTIEGE:
+            lf.einstieg(gold, q, available, positionen)
     lf.st["stand"] = lf.stamp
     return lf
 
@@ -429,7 +434,8 @@ def status(st: dict) -> str:
     """Eine Zeile für das Cockpit."""
     o = st.get("offen")
     if not isinstance(o, dict):
-        return "wartet auf den nächsten Trade des Gold-Bots"
+        return ("wartet auf den nächsten Trade des Gold-Bots" if NEUE_EINSTIEGE else
+                "beendet, öffnet seit dem 25.12.2026 nichts Neues (Nachfolger: Gold-Staffel, genauere Einstiege)")
     seite = "Long" if int(o.get("richtung") or 1) > 0 else "Short"
     tp = o.get("tp") or [None]
     if o.get("stop_von") == "Abfänger":

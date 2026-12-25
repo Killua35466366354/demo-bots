@@ -30,6 +30,10 @@ Seit Kirons Auftrag vom 25.12.2026 10:03 UTC (Muster suchen, spezifischer werden
 suche/VORAB_gold_karte_bot.yaml, "Account 3"). Er kopiert die vier Gold-Bots, klar schlechte Trades nach suche/gold_karte.py nur mit halbem
 Einsatz. Hat die Karte noch keine Antwort, weil Kerzen fehlen, fragt der nächste Lauf wieder.
 
+Seit Kirons Auftrag vom 25.12.2026 13:01 UTC (der News-Checker passt die Strategien jede Woche an) läuft er auch als Wochenplan (`wochenplan`,
+suche/VORAB_wochenplan_bot.yaml, "Account 3", ab dem 03.01.2027). Er kopiert 15 Bots, und der Plan der Woche sagt je Gruppe und Richtung, ob ein
+Trade den halben, vollen oder 1,5-fachen Einsatz bekommt (suche/wochenplan.py).
+
 Kirons Wahl vom 20.11.2026 16:20 UTC auf der Karte "Wie soll das Bündel aller Strategien jetzt auf Demo laufen?": "Ein
 Konto mit 9 Bots". Davor sein Wunsch 15:57 UTC: ein Bot, der alle Strategien gleichzeitig mit demselben Geld handelt.
 Seit 16:27 UTC ist die Zahl der Demokonten voll, darum teilt das Bündel das Konto "Vortag USDJPY" mit dem Kern-Bot
@@ -73,7 +77,7 @@ from gold.bot.konten import kurz as _kurz
 from suche import gold_karte
 from suche import schluss as belegt_pruefung
 from suche import standby as standby_liste
-from suche import verbund
+from suche import verbund, wochenplan
 from suche.mitnutzer import volle_nummer, volle_nummern
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,7 +107,10 @@ VERBUND_ID = verbund.BOT_ID            # auch auf "Account 3"
 VORAB_KARTE = ROOT / "suche" / "VORAB_gold_karte_bot.yaml"           # die Gold-Karte seit Kirons Auftrag vom 25.12.2026
 KEY_KARTE = "VORAB_gold_karte_bot sha256 "
 KARTE_ID = gold_karte.BOT_ID           # auch auf "Account 3"
-ALLE_KOPIERER = (*BUENDEL, V1_ID, VERBUND_ID, V1_REGEL_ID, KARTE_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
+VORAB_WOCHE = ROOT / "suche" / "VORAB_wochenplan_bot.yaml"           # der Wochenplan seit Kirons Auftrag vom 25.12.2026
+KEY_WOCHE = "VORAB_wochenplan_bot sha256 "
+WOCHE_ID = wochenplan.BOT_ID           # auch auf "Account 3"
+ALLE_KOPIERER = (*BUENDEL, V1_ID, VERBUND_ID, V1_REGEL_ID, KARTE_ID, WOCHE_ID)      # kein Kopierer schreibt je in die Dateien eines anderen
 JDIR = J / "buendel9"
 COCKPIT = J / "buendel9.json"
 FREMDE_DATEIEN = ("gold-trades.jsonl", "gold-state.json", "konten.json", "r6-bots.json", "vergleich.json")
@@ -166,7 +173,7 @@ def nachbar_kopien(eigen: str, konto_name: str, jdir: Path = J) -> list[dict]:
     """Die offenen Kopien aller anderen Kopierer, die auf demselben Konto liegen können. Anders als fremde_kopien fragt das nicht die
     Regeldatei: Die von V1 nennt nur ihn selbst, denn sie ist älter als der Verbund-Bot. Eine Kopie eines anderen Kopierers fasst
     trotzdem keiner an, auch nicht beim Wiederfinden nach Markt, Größe und Zeit."""
-    auf = {b: V1_KONTO_NAME for b in (V1_ID, VERBUND_ID, V1_REGEL_ID, KARTE_ID)}
+    auf = {b: V1_KONTO_NAME for b in (V1_ID, VERBUND_ID, V1_REGEL_ID, KARTE_ID, WOCHE_ID)}
     andere = [b for b in ALLE_KOPIERER if _norm(auf.get(b, KONTO_NAME)) == _norm(konto_name)]
     # je Kopierer einzeln: Zwei können denselben Trade kopiert haben, und fremde_kopien nennt je Trade nur eine Kopie
     return [k for b in andere for k in fremde_kopien(eigen, jdir, (b,)).values()]
@@ -422,12 +429,14 @@ class Lauf:
                      ("summe_r", 0.0), ("trades", 0)):
             self.st.setdefault(k, v)
         self.st.setdefault("hoechst", self.stand())
-        self.einsatz = None                 # Verbund-Bot: Einsatz je Trade, Gold-Karte: voller oder halber Einsatz
-        self.plan_feld = "karte" if regel.get("karte") else "verbund"
+        self.einsatz = None                 # Verbund-Bot: Einsatz je Trade, Gold-Karte: voller oder halber Einsatz, Wochenplan: Stufe der Woche
+        self.plan_feld = next((f for f in ("karte", "plan") if regel.get(f)), "verbund")
         if regel.get("karte"):
             self.einsatz = gold_karte.Karte(self)
         elif regel.get("verbund"):
             self.einsatz = verbund.Einsatz(self)
+        elif regel.get("plan"):
+            self.einsatz = wochenplan.Plan(self)
 
     @property
     def fremd(self) -> set[str]:
@@ -524,7 +533,7 @@ class Lauf:
                "stop": k.get("stop"), "ziel": k.get("ziel"), "exit": round(float(level), 6), "grund": grund,
                "geschaetzt": geschaetzt, "opened_utc": k["opened_utc"], "closed_utc": wann.strftime(FMT),
                "risiko_eur": k.get("risiko_eur"), "r": round(r, 4), "eur": round(eur, 2),
-               **{f: k[f] for f in ("verbund", "karte") if k.get(f)}}
+               **{f: k[f] for f in ("verbund", "karte", "plan") if k.get(f)}}
         if self.regel.get("nachtgebuehr"):  # V1 mit regelmäßigen Bots bucht die Gebühr über Nacht selbst, in R und in Euro
             from suche.vergleich import nachtgebuehr
             g = nachtgebuehr(rec, self.regel["nachtgebuehr"]) or 0.0
@@ -680,7 +689,7 @@ class Lauf:
                 "risiko_eur": t.get("risiko_eur"), "dealId": did, "entry": t["entry"], "stop_start": t["stop_start"],
                 "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(konto_von.get(qd)), "lot": q.lot,
                 "eur_rate": q.eur_rate, "opened_utc": t["opened_utc"], "wieder_seit": self.stamp,
-                **{f: t[f] for f in ("verbund", "karte") if t.get(f)}}
+                **{f: t[f] for f in ("verbund", "karte", "plan") if t.get(f)}}
             self.st["gesehen"].pop(qd, None)
             vergeben.add(did)
             self.st["summe_eur"] = round(float(self.st["summe_eur"]) - float(t.get("eur") or 0), 2)
@@ -899,7 +908,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
             gebucht = _lies_jsonl(jdir / lauf.bot_id / "trades.jsonl")
         lauf.nachpruefen(gebucht, eigene, deals)
         lauf.fuehren(deals, gelesen, quell_pos, konten_ok, eigene)
-        if regel.get("karte"):
+        if regel.get("karte") or regel.get("plan"):
             lauf.einsatz.vorbereiten(jdir)
         neu = [d for d in deals if d["dealId"] not in lauf.st["kopien"] and d["dealId"] not in lauf.st["gesehen"]]
         ruht = lauf.standby()
@@ -969,8 +978,9 @@ def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dic
     ab = st.get("regel_seit")
     bewerte = bewertung_verbund if regel.get("verbund") else bewertung
     mehr = {"mit_und_ohne": verbund.mit_und_ohne(alle, regel["verbund"])} if regel.get("verbund") else {}
-    if regel.get("karte"):                  # die zwei Stücke eines Groß-Box-Trades zählen als ein Trade
-        mehr, alle = {"karte": st.get("karte")}, gold_karte.je_trade(alle, gold_karte.offene_trades(st))
+    for feld in ("karte", "plan"):          # die zwei Stücke eines Groß-Box-Trades zählen als ein Trade
+        if regel.get(feld):
+            mehr, alle = {feld: st.get(feld)}, gold_karte.je_trade(alle, gold_karte.offene_trades(st, feld), feld)
     return {"bot": bot_id(regel), "name": regel.get("name") or NAME, "konto": regel.get("konto_name") or KONTO_NAME,
             "stand": st.get("stand"), "start": st.get("start"),
             "status": status(st, regel["geld"]["kapital_eur"]), "regel": text, "backtest": test, "test": test,
@@ -1056,8 +1066,8 @@ def schreiben(st: dict, log: list[dict], fertige: list[dict], regel: dict, jdir:
     return True
 
 
-# buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz (Standby), V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte
-LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1, VORAB_V1_REGEL, VORAB_VERBUND, VORAB_KARTE)
+# buendel9 ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz (Standby), V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan
+LAUFENDE_REGELN = (VORAB_OHNE_GOLD, VORAB_GOLD, VORAB_V1, VORAB_V1_REGEL, VORAB_VERBUND, VORAB_KARTE, VORAB_WOCHE)
 
 
 def ein_kopierer(client, vorab: Path, dry_run: bool = False, now: datetime | None = None) -> dict:

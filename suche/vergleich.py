@@ -58,7 +58,7 @@ import yaml
 from suche import beweiskraft as bk
 from suche import demo_pruefung as dp
 from suche import standby
-from suche import gold_karte, verbund
+from suche import gold_karte, verbund, wochenplan
 from suche import wochenbericht as wb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -803,10 +803,12 @@ def _mit_nachtrag(bid: str, text: str | None) -> str | None:
 
 
 def _trades(bid: str) -> list[dict]:
-    """Die fertigen Trades aus journal/<bot>/trades.jsonl. Die Gold-Karte kopiert jedes Stück der Groß-Box einzeln, hier zählt der ganze Trade."""
+    """Die fertigen Trades aus journal/<bot>/trades.jsonl. Gold-Karte und Wochenplan kopieren jedes Stück der Groß-Box einzeln, hier
+    zählt der ganze Trade."""
     alle = wb._lines(J / bid / "trades.jsonl")
-    if bid == gold_karte.BOT_ID:
-        alle = gold_karte.je_trade(alle, gold_karte.offene_trades(wb._read(J / bid / "state.json", {}) or {}))
+    feld = {gold_karte.BOT_ID: "karte", wochenplan.BOT_ID: "plan"}.get(bid)
+    if feld:
+        alle = gold_karte.je_trade(alle, gold_karte.offene_trades(wb._read(J / bid / "state.json", {}) or {}, feld), feld)
     return alle
 
 

@@ -658,3 +658,7 @@ Rückgang 236 statt 298 € (Holm 0,036). Das ist eine Frage der Aufteilung auf 
 und zählt ab dem 04.01.2027 auf Papier. Gold gegen Dollar, Yen und Silber zurückwetten fiel durch (Gewinnfaktor 0,74). Ein Kauf im ruhigen Aufwärtstrend verdient nur, weil Gold steigt. Der Ausbruch nach drei Schwüngen im Handelstag ist ab 2024
 im Plus (206 Trades, Gewinnfaktor 1,31), brachte dem ganzen Konto aber nur 2 € im Monat und keinen kleineren Rückgang, darum kein weiterer Gold-Bot. Neu ansehen, wenn ein Gold-Bot sein Urteil nicht besteht. Das frühere
 Urteil auf 2009 bis 2014 zählt nicht.
+
+**Muster für besonders hohen Einsatz** (Kirons Auftrag vom 25.12.2026, 18:58 UTC). Ergebnis `suche/ergebnis_hoher_einsatz.md`. Fünf Muster vor dem Kauf (Markt wacht auf, früh dabei mit engem Stop, Angst lässt nach,
+mehrere Ideen einig, drei von fünf Punkten) sahen in den Lernjahren gut aus (+10 bis +26 € im Monat auf 1.000 € gegen gleichmäßig verteiltes Mehr-Risiko). Ab 2024 waren es −16 bis +3 €, 0 von 5 bestanden. Mehr Einsatz trägt
+nur beim Nachlegen auf Gold, in allen vier Zeiträumen +0,2 bis +0,3 R besser als andere Gold-Trades. Das ist kein blinder Test, der Übungs-Bot `nachlegen` zählt es. Neu ansehen, wenn er 50 Gold-Trades hat.

@@ -26,7 +26,7 @@ def test_ereignisse_ohne_doppelte_und_ohne_erste_liste():
     beginn = {"AUSDT": (0, 900 * TAG), "BUSDT": (0, 900 * TAG), "CUSDT": (0, 900 * TAG), "DUSDT": (100 * TAG - 3600, 900 * TAG),
               "EUSDT": (0, 100 * TAG + 3600)}
     d = neu.ereignisse(roh, erste, beginn, REGEL)
-    assert list(zip(d.boerse, d.coin)) == [("coinbase", "A"), ("bithumb", "C")]                  # B nah an Liste 1, D zu jung, E zu Ende
+    assert list(zip(d.boerse, d.coin)) == [("bithumb", "C"), ("coinbase", "A")]                  # B nah an Liste 1, D zu jung, E zu Ende
 
 
 def test_andere_coins_ohne_den_eigenen_und_ohne_junge():

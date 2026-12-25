@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-25, 537 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-25, 542 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -157,6 +157,8 @@ Stand 2026-12-25, 537 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 145. **Wie gut eine Vorhersage sein muss, vorher ausrechnen.** Bevor man die Richtung der Woche rät, lohnt eine kurze Rechnung mit der später wirklich eingetretenen Richtung. Trades gegen die Woche wegzulassen bringt den 16 Bots erst etwas, wenn das Raten in 74 von 100 Wochen stimmt. Vier neue Nachrichtenquellen schafften 51 bis 58, immer auf Steigen zu setzen 59.
 146. **Obergrenze zuerst messen.** Bevor man einen Melder baut, erst ausrechnen, was ein Hellseher schaffen würde. Wer die Schwankung der nächsten Goldwoche genau kennt, erkennt nur 61 von 100 ruhigen Wochen richtig und verdient nicht mehr, weil rund die Hälfte der Wochenspanne an der Richtung der kleinen Schritte hängt.
 147. **Große Gewinner vorher erkennen.** Ein Muster kann die besten Trades fast doppelt so oft treffen und trotzdem nichts wert sein, wenn es die Verlustserien genauso oft trifft. Immer den Mehrgewinn gegen dasselbe Risiko gleichmäßig verteilt messen, nie den Anteil der großen Gewinner und nie einen einzelnen Kontoverlauf (Start ein Jahr früher, und das Vorzeichen drehte sich).
+148. **Fallender Markt ist nicht gleich Verlust.** Bots, die kaufen und verkaufen können, verlieren nicht am fallenden Gold, sondern am stillstehenden. Vor jedem Schutz gegen einen Fall erst nachsehen, in welchen Monaten das Minus wirklich entstand. Steigender Realzins und Dollar erklären jeden Goldfall seit 2015, kündigten ihn aber nur in 4 und 6 von 16 Fällen vorher an.
+149. **Ob eine Nachricht hilft.** Erst zwei Gegenproben rechnen, dann glauben. Dieselben Wochentage und Uhrzeiten ohne Nachricht, und 100 erfundene Kalender mit gleich vielen Terminen. Nach Fed, Inflation und Arbeitsmarkt blieb der Vorteil ab 2022 stehen, 2015 bis 2018 machten ihn die falschen Kalender genauso oft. Und immer zählen, wie viele Termine das Plus tragen, hier waren es zehn von 116.
 
 ## Einträge
 
@@ -265,6 +267,11 @@ Stand 2026-12-25, 537 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Trades der Bots nur in Richtung der ersten Stunde nach Fed, Inflation und Arbeitsmarkt | Gold, US100, US500, DAX, Nikkei, USD/JPY | 5 Min. | 2024 bis 10/2026 218 Trades +73 R, Gewinnfaktor 2,0, 2022/23 141 Trades +57 R, 2,2, 2015 bis 2018 229 Trades +7 R, 1,1. Vorher festgelegte Hürde (eigener Anteil in allen drei Zeiträumen über null) an 2015 bis 2018 mit -2 R verfehlt. Zehn Termine brachten 571 von 773 €. Läuft ab 11.01.2027 als Übungs-Bot mit-nachricht (Regel 14) mit Spielgeld. | Kandidat, nicht bestanden | nicht stabil über die Jahre |
+| – | Gold-Käufe halb ab drei von fünf Warnzeichen | Gold | Tag | 2015 bis 2018 nie an, 2022/23 848 €, ab 2024 nie an. Ohne Schutz 281 €, 950 € und 2.007 €. Ergebnis im Projektordner gold-wert-2027/ERGEBNIS.md. | im Test durchgefallen | nicht stabil über die Jahre |
+| – | Keine Gold-Käufe bei roter Megatrend-Ampel | Gold | Tag | 2015 bis 2018 22 €, 2022/23 1.132 €, ab 2024 nie an. Ohne Schutz 281 €, 950 € und 2.007 €. Ergebnis im Projektordner gold-wert-2027/ERGEBNIS.md. | im Test durchgefallen | nicht stabil über die Jahre |
+| – | Gold-Käufe mit halbem Einsatz unter dem 200-Tage-Schnitt | Gold | Tag | 2015 bis 2018 254 €, 2022/23 823 €, ab 2024 2.008 €, p 0,40. Ohne Schutz 281 €, 950 € und 2.007 €. Ergebnis im Projektordner gold-wert-2027/ERGEBNIS.md. | im Test durchgefallen | Zufall nicht geschlagen, nicht stabil über die Jahre |
+| – | Keine Gold-Käufe unter dem 200-Tage-Schnitt | Gold | Tag | 2015 bis 2018 226 €, 2022/23 697 €, ab 2024 2.009 €, p 0,40. Ohne Schutz 281 €, 950 € und 2.007 €. Ergebnis im Projektordner gold-wert-2027/ERGEBNIS.md. | im Test durchgefallen | Zufall nicht geschlagen, nicht stabil über die Jahre |
 | – | Dreifacher Einsatz bei sehr engem Stop | 16 Bots | alle | Freundlich +0,15 R, streng gelesen +0,08 R, Kosten-Zahl 1,3 (Grenze 1). Kam nicht ins Urteil. Ergebnis suche/ergebnis_hoher_einsatz.md. | im Test durchgefallen | Kosten |
 | – | Dreifacher Einsatz bei drei von fünf guten Zeichen | 16 Bots | alle | 782 Trades ab 2024, −13,2 € im Monat statt +25,5 € in den Lernjahren, p 0,79. Trifft 22 % der besten Trades, aber ebenso oft Verlustserien. Ergebnis suche/ergebnis_hoher_einsatz.md. | im Test durchgefallen | Zufall nicht geschlagen, nicht stabil über die Jahre |
 | – | Dreifacher Einsatz, wenn mehrere Strategien sich einig sind | 16 Bots | alle | 868 Trades ab 2024, +3,0 € im Monat statt +10,3 € in den Lernjahren, p 0,31, erste Hälfte −220 €, zweite +316 €. Ergebnis suche/ergebnis_hoher_einsatz.md. | im Test durchgefallen | Zufall nicht geschlagen, nicht stabil über die Jahre |

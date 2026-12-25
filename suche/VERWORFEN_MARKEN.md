@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 537 Einträgen in `suche/VERWORFEN.md` lassen sich 235 mit Trades und Gewinnfaktor einordnen. 139 davon sind klar
-schlecht, 85 hatten zu wenig Daten für ein sicheres Nein.
+Von 542 Einträgen in `suche/VERWORFEN.md` lassen sich 236 mit Trades und Gewinnfaktor einordnen. 139 davon sind klar
+schlecht, 86 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 85 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (218) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (222) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -22,6 +22,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gold-Zonen nur bei Ruhe, 200-Tage-Linie und 4-Std.-Trend | 99 | 3,63 |
 | Chancenfenster auf Coins durchgesiebt: nur wenn viele Coins mitziehen und die Bewegung zwei Tage alt ist | 166 | 2,92 |
 | Gold im ruhigen Aufwärtstrend eine Woche kaufen | 48 | 2,17 |
+| Trades der Bots nur in Richtung der ersten Stunde nach Fed, Inflation und Arbeitsmarkt | 218 | 2,01 |
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
 | Binance wirft einen Coin raus oder gibt ihm ein Warnschild | 110 | 1,77 |
 | Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |

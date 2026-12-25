@@ -662,3 +662,26 @@ Urteil auf 2009 bis 2014 zählt nicht.
 **Muster für besonders hohen Einsatz** (Kirons Auftrag vom 25.12.2026, 18:58 UTC). Ergebnis `suche/ergebnis_hoher_einsatz.md`. Fünf Muster vor dem Kauf (Markt wacht auf, früh dabei mit engem Stop, Angst lässt nach,
 mehrere Ideen einig, drei von fünf Punkten) sahen in den Lernjahren gut aus (+10 bis +26 € im Monat auf 1.000 € gegen gleichmäßig verteiltes Mehr-Risiko). Ab 2024 waren es −16 bis +3 €, 0 von 5 bestanden. Mehr Einsatz trägt
 nur beim Nachlegen auf Gold, in allen vier Zeiträumen +0,2 bis +0,3 R besser als andere Gold-Trades. Das ist kein blinder Test, der Übungs-Bot `nachlegen` zählt es. Neu ansehen, wenn er 50 Gold-Trades hat.
+
+**Schatten-Schalter** (Kirons Auftrag vom 25.12.2026). Bots nur dann handeln lassen, wenn sie auf dem Papier gerade verdienen, mit Blick auf 1 Tag bis 26 Wochen, je Bot oder Gold als Gruppe, weiter oder gedreht. 65 Fassungen auf 2015 bis
+2018 und 2022 bis 2023 gelernt, 0 von 4 im Urteil 01/2024 bis 10/2026 bestanden (Holm ab 0,62). Durchlaufen bringt 103 € im Monat auf 1.000 €, mit Schalter 61 bis 92 €. Eigene Ergebnisse erkennen ruhiges Gold nicht. Nicht erneut
+auf denselben Jahren rechnen.
+
+**Ruhige Goldwochen rückwärts zerlegt** (Kirons Auftrag vom 25.12.2026). 47 neue Zeichen vom Freitag davor auf 2015 bis 2019 und 2022 bis 2023 gesucht, fünf fielen auf (Fed-Woche, Woche ohne Termine, Zins- und Realzins-Schwankung,
+Dezember), 0 von 5 hielten 01/2024 bis 10/2026. Auch wer die Schwankung der Woche schon kennt, hat nur 61 von 100 Warnungen richtig und verdient nicht mehr, weil rund die Hälfte der Wochenspanne aus der Richtung der kleinen Schritte
+kommt. Keine weiteren Melder für ganze ruhige Goldwochen aus Schwankung, Kalender oder Nachbarmärkten rechnen.
+
+**Einsatz, der mitwächst** (Kirons Aufträge vom 25.12.2026, 18:37, 18:41 und 18:55 UTC). 16 Bots zusammen auf 1.000 €, Gold-Bots halb, der Einsatz wächst mit dem Konto. Von 01/2025 bis 10/2026 werden daraus im Rückblick 5.748 € (8,3 % im
+Monat), mit halb so guten Bots 2.170 € (3,6 %). Mit halb so guten Bots und drei gezogenen Jahren fällt das Konto 40 % unter seinen Höchststand in so vielen von 100 Verläufen: fester Einsatz 9, Anteil am Konto 1, dazu ein Zehntel mehr nach je
+10 % Gewinn (alle vier Wochen geprüft) 6, dazu 5 % mehr nach jeder guten Woche 28. Kiron wählte den Schritt nach 10 % Gewinn (19:06 UTC). Schon bei 8 %, mit größerem Schritt, mit Pause nach guten Phasen oder mit Prüfung alle ein oder zwei
+Wochen wurde es nicht besser (0 von 6). US-Termine für alle Bots zu sperren betrifft 20 von 3.503 Trades und bringt nichts. Kein Demo-Bot ändert seinen Einsatz.
+
+**Ausstiege in anderen Jahren und Richtung der Woche aus neuen Nachrichten** (Kirons Auftrag vom 25.12.2026, 18:48 UTC). Die Momente für gezielteres Aussteigen auch für 01/2024 bis 10/2026 gerechnet, Drinbleiben war wieder besser (vor großen US-Terminen über alle Jahre
++138 R, nach einer üblichen Tagesspanne +206 R). Vier neue Quellen für die Richtung der nächsten Woche, 0 von 5: Stimmung in 24 US-Zeitungen 51 % richtig, Überraschungen der Wirtschaftszahlen 53 %, Reden der Notenbanken 55 %, Wetten der Fonds 58 %, immer die übliche
+Richtung 59 %. Weglassen lohnt erst ab 74 %. Die erste Stunde nach einem großen US-Termin zeigte in allen drei Zeiträumen in die richtige Richtung (+4, +36, +19 R), schlug den Zufall aber nicht (p 0,19) und zählt ab 26.12.2026 auf Papier.
+
+**Das Plus nach US-Terminen zerlegt** (Kirons Auftrag vom 25.12.2026, 19:14 UTC, "versuche das Glück mitzunehmen"). Rund 40 Fassungen angesehen, um zu verstehen, woher das Plus kommt. Es entsteht nur in den ersten 24 Stunden nach
+Fed, Inflation und Arbeitsmarkt und nur in der Richtung der ersten Stunde. Seit 2022 bei 5 € je Trade +1,93 € je Trade (400 Trades), dagegen +0,49 €, in denselben Stunden ohne Nachricht −0,22 €. Von 100 erfundenen Kalendern war ab 2022 keiner so gut,
+2015 bis 2018 waren es 38. Zehn Termine brachten 571 von 773 €. Der Kurs selbst läuft nach der ersten Stunde nicht weiter, der Vorteil braucht den Einstieg eines Bots. Als Kopierer gerechnet 2024 bis 10/2026 Gewinnfaktor 2,0, 2022/23 2,2,
+2015 bis 2018 1,1. Die vorher aufgeschriebene Hürde (eigener Anteil in allen drei Zeiträumen über null) ist an 2015 bis 2018 knapp gescheitert. Der Übungs-Bot `mit-nachricht` prüft es ab dem 11.01.2027 mit Spielgeld. Nicht erneut
+auf denselben Jahren rechnen.

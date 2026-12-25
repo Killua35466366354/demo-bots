@@ -4,8 +4,8 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 28.12.2026). Es handeln 32 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), neun Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` ab dem 28.12.2026) und fünf, die nur andere
-Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027, `nachlegen` ab Kirons Merge). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
+Gruppen (Stand 28.12.2026). Es handeln 33 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), neun Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` ab dem 28.12.2026) und sechs, die nur andere
+Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027, `mit-nachricht` ab dem 11.01.2027, `nachlegen`). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
 ## Wofür jeder Bot da ist (25.12.2026)
@@ -39,6 +39,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `gold-karte` | misst, ob eine monatlich lernende Karte die klar schlechten Gold-Trades erkennt | 15 € auf 500 € |
 | `wochenplan` | misst, ob der News-Checker die Woche richtig einschätzt. Kopiert 15 Bots mit halbem, vollem oder 1,5-fachem Einsatz | die 15 Bots zusammen, der Plan selbst zählt mit 0 € |
 | `nachlegen` | misst, ob ein zweiter Einsatz auf Trades, die aus dem Minus zurückkommen, mehr bringt als überall mehr Einsatz | 9 €, davon rund 2 € eigener Anteil |
+| `mit-nachricht` | misst, ob Trades in die Richtung, in die der Markt nach einer großen US-Zahl lief, wirklich mehr bringen | 6 €, davon rund 3 € eigener Anteil |
 | `gold-ausbruch4h-vier` | misst, ob vier Startzeiten ruhiger sind als eine | wie das Original |
 | `oel-schock` | der erste Bot, den der Welt-Checker startet. Misst, ob Öl nach einem Kriegsschock mehr bringt als Öl an anderen Tagen | 1 € |
 | `us100-vorboerse` | misst, wie gut der Broker Orders zum Börsenstart am billigsten Markt ausführt. Daran hängt, ob der Vorteil echt ist | 7 € |
@@ -101,6 +102,8 @@ Wer als Nächstes geht, entscheiden die festen Regeln nach 15 und 40 Trades, nic
   Strategien und zur Probe nach dem Weltcheck (Kirons Auftrag vom 23.12.2026). Übungs-Bot, er misst nur.
   Dazu `gold-karte` auf demselben Konto. Er kopiert die vier Gold-Bots und halbiert den Einsatz, wenn die Lage bisher klar schlecht war (Kirons Auftrag vom 25.12.2026).
   Dazu `wochenplan`, auch dort. Er kopiert 15 Bots, und der News-Checker sagt jede Woche je Markt und Richtung, was stärker und was schwächer läuft.
+  Dazu `mit-nachricht` ab dem 11.01.2027, auch dort. Er kopiert 15 Bots, aber nur in den 24 Stunden nach Fed, Inflation oder Arbeitsmarkt und nur in die Richtung der
+  ersten Stunde (Kirons Worte vom 25.12.2026). Beschreibung in [mit-nachricht.md](mit-nachricht.md).
 - **Übungs-Bots seit Dezember 2026** (Regel 14, kein bestandener Test, Kirons Auftrag vom 23.12.2026 22:39 UTC):
   `uebung-gold-hoch15`, `uebung-gold-schub`, `uebung-krypto-us100`, `uebung-krypto-band4h` und `uebung-coinbase` auf dem
   Konto "US500". Sie zählen nie in Gruppe oder Kombi, rücken nie als Ersatz nach und steigen nur allein auf. Kiron hatte am

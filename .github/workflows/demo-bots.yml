@@ -768,9 +768,12 @@ jobs:
       #    1 % vom eigenen gedachten Kontostand (Start 500 €), mal 0,5, 1 oder 1,5, wie es der Plan des News-Checkers für die Woche je Gruppe und
       #    Richtung sagt (suche/wochenplan.py). Regeln suche/VORAB_wochenplan_bot.yaml. Der Plan ist die Datei woche.json auf dem Zweig welt/woche,
       #    nur Nummern, Stufen und Arten der Gründe, nie main. Fehlt sie, gilt der letzte Plan bis zu seinem Ende, dann der volle Einsatz.
+      # 8. Mit der Nachricht (Kirons Worte vom 25.12.2026 19:14 UTC, Übung nach Regel 14, erste Kopie ab dem 11.01.2027): 15 Bots auf Account 3, 5 € je
+      #    Trade, aber nur in den 24 Stunden nach Fed, Inflation oder Arbeitsmarkt und nur in die Richtung der ersten Stunde danach
+      #    (suche/mit_nachricht.py). Regeln suche/VORAB_mit_nachricht_bot.yaml. Er läuft zuletzt, damit die anderen auf dem Konto Vorrang haben.
       # Der Weltcheck kommt aus einer kleinen Datei auf dem Zweig welt/kompass (nur Markt, Richtung, Zeiten und Zahlen, nie main). Gibt es
       # den Zweig nicht oder klappt das Holen nicht, rechnet der Bot ohne ihn. Es wird nur eine Datei gelesen, nie Code ausgeführt.
-      - name: Bündel ohne Gold, Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte und Wochenplan (eine Anmeldung)
+      - name: Bündel ohne Gold, Gold-Bündel, beide V1, Verbund-Bot, Gold-Karte, Wochenplan und Mit der Nachricht (eine Anmeldung)
         id: buendel
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -782,10 +785,10 @@ jobs:
           TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
         run: |
           if [ "$TESTS_OK" != "true" ]; then
-            python -m pytest -q tests/test_buendel_bot.py tests/test_verbund.py tests/test_gold_karte.py tests/test_wochenplan.py
+            python -m pytest -q tests/test_buendel_bot.py tests/test_verbund.py tests/test_gold_karte.py tests/test_wochenplan.py tests/test_mit_nachricht.py
             touch .tests-ok/buendel
           fi
-          REGELN="--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml --regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_v1_regelmaessig_bot.yaml --regel suche/VORAB_verbund_bot.yaml --regel suche/VORAB_gold_karte_bot.yaml --regel suche/VORAB_wochenplan_bot.yaml"
+          REGELN="--regel suche/VORAB_buendel9_ohne_gold.yaml --regel suche/VORAB_gold_buendel_bot.yaml --regel suche/VORAB_v1_wachsend_bot.yaml --regel suche/VORAB_v1_regelmaessig_bot.yaml --regel suche/VORAB_verbund_bot.yaml --regel suche/VORAB_gold_karte_bot.yaml --regel suche/VORAB_wochenplan_bot.yaml --regel suche/VORAB_mit_nachricht_bot.yaml"
           mkdir -p .welt
           timeout 30 git fetch -q --depth 1 origin welt/kompass && git show FETCH_HEAD:kompass.json | head -c 60000 > .welt/verbund.json || rm -f .welt/verbund.json
           timeout 30 git fetch -q --depth 1 origin welt/woche && git show FETCH_HEAD:woche.json | head -c 60000 > .welt/woche.json || rm -f .welt/woche.json

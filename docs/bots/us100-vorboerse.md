@@ -1,7 +1,7 @@
 # US100 vor dem Börsenstart
 
 - `suche/us100_vorboerse_bot.py`, Regeln `suche/VORAB_us100_vorboerse.yaml`, Journal `journal/us100-vorboerse/`. Eigener Schritt weit vorn im
-  15-Minuten-Lauf, erster Handelstag 11.01.2027. Kirons Worte vom 25.12.2026: nur noch Märkte mit kleinen Handelskosten, und mit denen
+  15-Minuten-Lauf, erster Handelstag 28.12.2026. Kirons Worte vom 25.12.2026: nur noch Märkte mit kleinen Handelskosten, und mit denen
   weiterarbeiten. Der US100 ist der billigste.
 - **Übungs-Bot nach Regel 14 in `CLAUDE.md`**, kein bestandener versiegelter Test. Er zählt nie in Gruppe oder Kombi, rückt nie als Ersatz nach
   und steigt nur allein auf (100 Trades, Gewinnfaktor 1,3).

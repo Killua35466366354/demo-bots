@@ -126,7 +126,7 @@ def test_nur_an_ganzen_boersentagen(tag):
 
 
 def test_vor_dem_ersten_tag_und_nach_dem_kalender_nichts():
-    for tag in ("2027-01-08", f"{ub.boerse.KALENDER_BIS + 1}-01-15"):
+    for tag in ("2026-12-23", f"{ub.boerse.KALENDER_BIS + 1}-01-15"):
         b = pr.Broker(tag_kurse(tag, STEIGT), KONTO_V)
         st, log, _, _ = lauf(b, {}, 556, tag)
         assert not log and not b.calls, tag
@@ -377,7 +377,7 @@ def test_das_aktive_konto_steht_nachher_wieder_auf_dem_alten():
 def test_meldet_sich_nur_an_wenn_etwas_zu_tun_ist():
     um = lambda m, tag=TAG: ub.utc_um(tag, m).tz_localize("UTC").to_pydatetime()      # noqa: E731
     fertig = {"maerkte": {"US100": {"trade": None, "letzter_tag": TAG}}}
-    assert not ub.faellig({}, um(540)) and ub.faellig({}, um(556)) and not ub.faellig(fertig, um(556)) and not ub.faellig({}, um(556, "2027-01-08"))
+    assert not ub.faellig({}, um(540)) and ub.faellig({}, um(556)) and not ub.faellig(fertig, um(556)) and not ub.faellig({}, um(556, "2026-12-23"))
     for feld in ("trade", "orders", "rest", "versuch"):
         assert ub.faellig({"maerkte": {"US100": {"letzter_tag": TAG, feld: {"x": 1}}}}, um(700)), feld
 

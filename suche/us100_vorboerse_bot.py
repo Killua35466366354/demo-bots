@@ -46,7 +46,7 @@ BOT_ID = "us100-vorboerse"
 NAME = "US100 vor dem Börsenstart"
 KONTO_NAME = "Account 2"               # geteilt mit gold-zonen
 SYM = EPIC = "US100"
-AB = "2027-01-11"                      # erster Handelstag, Regel 14 (höchstens ein neuer Übungs-Bot je Woche)
+AB = "2026-12-28"                      # erster Handelstag, Kirons Wort vom 25.12.2026, 18:03 UTC (früher und gleich ganz)
 SPANNE_AB = 8 * 60 + 30                # Minuten New York
 LEGEN_AB, LEGEN_BIS = 9 * 60 + 15, 9 * 60 + 29
 ORDERS_BIS, SCHLUSS = 15 * 60, 16 * 60

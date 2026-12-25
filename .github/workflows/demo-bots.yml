@@ -12,8 +12,8 @@ name: Demo-Bots (Strategie-Suche, nur Demokonto)
 # anderer Bots auf "Vortag USDJPY" kopieren: buendel9 ohne Gold und seit 26.11.2026 das Gold-Bündel. Seit Dezember 2026
 # läuft neben dem Gold 4-Std.-Ausbruch sein Zwilling mit vier Startzeiten (gold/ausbruch4h_vier.py), dazu der
 # Tokio-Ausbruch USD/JPY (suche/tokio_bot.py), fünf Übungs-Bots auf dem Konto "US500" (suche/uebung_bots.py), Öl nach einem
-# Kriegsschock auf demselben Konto (suche/oel_schock_bot.py), ab dem 11.01.2027 der US100 vor dem Börsenstart (suche/us100_vorboerse_bot.py) und ab dem
-# 18.01.2027 der Ausbruch aus dem 2-Std.-Band auf US100, US500 und Dollar/Yen (suche/band2h_bot.py).
+# Kriegsschock auf demselben Konto (suche/oel_schock_bot.py), ab dem 28.12.2026 der US100 vor dem Börsenstart (suche/us100_vorboerse_bot.py) und
+# der Ausbruch aus dem 2-Std.-Band auf US100, US500 und Dollar/Yen (suche/band2h_bot.py).
 # Gold-Short-Bot und Gold-Hand-Bot ruhen. Die alten
 # Runde-3-Bots in suche/demo_bots.py sind alle abgelöst und öffnen nichts mehr. Pine-Bots, Scalper und Gold-Staffel laufen im
 # 5-Minuten-Lauf (pine5m.yml). Welcher Bot auf welchem Konto handelt, steht in CLAUDE.md.
@@ -212,7 +212,7 @@ jobs:
             python -m suche.r7_nasdaq_bot
           fi
 
-      # US100 vor dem Börsenstart (Übungs-Bot nach Regel 14, Kirons Worte vom 25.12.2026, ab dem 11.01.2027): Um 9:16 Uhr New York, in Berlin meist
+      # US100 vor dem Börsenstart (Übungs-Bot nach Regel 14, Kirons Worte vom 25.12.2026, ab dem 28.12.2026): Um 9:16 Uhr New York, in Berlin meist
       # 15:16 Uhr, legt er zwei Stop-Orders an Hoch und Tief der Zeit seit 8:30 Uhr. Der erste Ausbruch zählt, Stop am anderen Ende, kein Ziel,
       # Schluss um 16 Uhr New York, 5 € Risiko. In sein Fenster (9:15 bis 9:29) fällt nur ein Lauf, darum steht der Schritt weit vorn. Er misst,
       # wie viele Punkte schlechter der Broker ausführt, und macht über 4 Punkten im Mittel Pause. KEIN versiegelter Test bestanden. Nur Demo,
@@ -239,7 +239,7 @@ jobs:
             python -m suche.us100_vorboerse_bot
           fi
 
-      # Ausbruch aus dem 2-Std.-Band (Übungs-Bot nach Regel 14, Kirons Worte vom 25.12.2026, ab dem 18.01.2027): Schließt eine 2-Stunden-Kerze über
+      # Ausbruch aus dem 2-Std.-Band (Übungs-Bot nach Regel 14, Kirons Worte vom 25.12.2026, ab dem 28.12.2026): Schließt eine 2-Stunden-Kerze über
       # dem Bollinger-Band und steht der RSI über 70, kauft er US100 oder US500, bei Dollar/Yen auch gespiegelt nach unten. Stop 1 oder 2 ATR,
       # Ausstieg nach 8 oder 24 Stunden, 5 € Risiko. KEIN versiegelter Test bestanden. Je später er kauft, desto weniger bleibt, darum steht der
       # Schritt weit vorn. Nur Demo, Account 4 neben dem Gold 4-Std.-Ausbruch, nie das Hauptkonto. Regeln suche/VORAB_band_ausbruch2h.yaml, Code

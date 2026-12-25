@@ -1,0 +1,26 @@
+{
+ "bot": "band-ausbruch2h",
+ "name": "Ausbruch aus dem 2-Std.-Band",
+ "konto": "Account 4",
+ "stand": null,
+ "start": null,
+ "uebung": true,
+ "pausiert": null,
+ "status": "noch nie gelaufen, startet mit Kirons Merge",
+ "regel": "Schließt eine 2-Stunden-Kerze (Beginn 18 Uhr New York) über dem Bollinger-Band aus 20 Kerzen und 2 Streuungen und steht der RSI 14 über 70, kauft der Bot zum Markt, bei Dollar/Yen auch gespiegelt nach unten. US100 mit Stop 1 ATR und Ziel im selben Abstand, höchstens 8 Stunden. US500 nur mit dem Tagestrend, Stop 1 ATR, Ziel dreimal so weit, höchstens 24 Stunden. Dollar/Yen nur mit dem Tagestrend, Stop 2 ATR, kein Ziel, 8 Stunden. ATR 14 aus denselben Kerzen, 5 Euro Risiko, je Markt höchstens ein Trade.",
+ "backtest": "Kein versiegelter Test. 01/2024 bis 10/2026 nach Kosten 343 Trades, Gewinnfaktor 1,52, plus 317 Euro bei 5 Euro Risiko. 2022/23 plus 127 Euro, 06/2015 bis 2018 plus 295 Euro. Erwartet wird höchstens die Hälfte.",
+ "vorab": "suche/VORAB_band_ausbruch2h.yaml",
+ "vorab_ok": true,
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 0,
+  "pf_r": null,
+  "summe_r": 0.0,
+  "trefferquote": null,
+  "summe_eur": 0.0,
+  "je_markt": {},
+  "urteil": "läuft (0 von 40 Trades)"
+ },
+ "letzte_trades": [],
+ "blick": {}
+}

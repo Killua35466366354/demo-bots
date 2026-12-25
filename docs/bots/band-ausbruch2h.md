@@ -1,7 +1,7 @@
 # Ausbruch aus dem 2-Std.-Band
 
 - `suche/band2h_bot.py`, Regeln `suche/VORAB_band_ausbruch2h.yaml`, Journal `journal/band-ausbruch2h/`. Eigener Schritt weit vorn im
-  15-Minuten-Lauf, erste Kerze am 18.01.2027. Kirons Worte vom 25.12.2026: für jeden Markt eine eigene Strategie, und nur noch Märkte mit
+  15-Minuten-Lauf, erste Kerze am 28.12.2026. Kirons Worte vom 25.12.2026: für jeden Markt eine eigene Strategie, und nur noch Märkte mit
   kleinen Handelskosten.
 - **Übungs-Bot nach Regel 14 in `CLAUDE.md`**, kein bestandener versiegelter Test. Er zählt nie in Gruppe oder Kombi, rückt nie als Ersatz nach
   und steigt nur allein auf (100 Trades, Gewinnfaktor 1,3).

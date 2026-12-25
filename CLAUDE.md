@@ -69,7 +69,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
-    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` der der Woche ab dem 11.01.2027, `band-ausbruch2h` der der Woche ab dem 18.01.2027. Dazu kommt
+    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
     `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert"). Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades

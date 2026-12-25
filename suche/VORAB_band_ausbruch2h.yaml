@@ -5,6 +5,10 @@
 # 16:13 UTC: Märkte herausnehmen, "wo die Gebühren so hoch sind und die Profitabilität nicht irgendwie deutlich höher ist". 12:33 UTC, gekürzt: es
 # reicht, wenn eine Strategie nach Corona gut läuft, zum Vergleich 2015 bis 2018.
 #
+# Kiron am 25.12.2026 um 18:03 UTC zum Start der neuen Bots: "Da kannst du auch früher damit starten. Aber mache am besten erstmal ganz viel
+# Demo-Research, bis es einigermaßen profitabel ist [...] Und wenn es dann in einem Demo-Account getestet wird, kannst du es direkt im vollen Ausmaß,
+# sag ich mal, testen." Darum beginnt er in derselben Woche wie zwei andere neue Bots und gleich mit dem vollen geplanten Einsatz.
+#
 # Ehrlich vorab:
 # - KEIN versiegelter Test bestanden. Die Einstellungen je Markt stammen aus 06/2015 bis 2018 und 2022/23. Dass es der Ausbruch aus dem Band ist und
 #   dass es diese drei Märkte sind, wurde nach dem Blick auf 2024 bis 2026 entschieden. Gold und Nikkei fielen dabei weg.
@@ -25,7 +29,7 @@ bot:
   maerkte: [US100, US500, USDJPY]        # Epics bei Capital.com
   risiko_eur: 5.0
   werte:
-    ab_utc: "2027-01-18 00:00"           # der eine neue Übungs-Bot der Woche ab dem 18.01.2027
+    ab_utc: "2026-12-28 00:00"           # Ausnahme von "höchstens einer pro Woche", Kirons Wort oben
     band_n: 20                           # Kerzen für Mitte und Streuung
     band_breite: 2.0                     # Streuungen
     rsi: 70                              # Kauf nur darüber, Verkauf nur unter 100 minus diesem Wert, RSI 14

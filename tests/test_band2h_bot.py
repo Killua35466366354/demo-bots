@@ -279,9 +279,9 @@ def test_gegen_den_tagestrend_nimmt_er_den_ausbruch_nicht(kurse, monkeypatch):
 # ---- Konto ----
 
 def test_vor_dem_start_meldet_er_sich_nie_an(kurse):
-    s = Spiel(kurse, "2027-01-11 00:00")
-    s.bis("2027-01-14 00:00", "2027-01-17 23:59")
-    assert not s.anmeldungen and s.status() == "wartet auf den Start am 18.01.2027" and wache.stumm_art(s.status()) is None
+    s = Spiel(kurse, "2026-12-21 00:00")
+    s.bis("2026-12-23 00:00", "2026-12-27 23:59")
+    assert not s.anmeldungen and s.status() == "wartet auf den Start am 28.12.2026" and wache.stumm_art(s.status()) is None
 
 
 def test_fremde_position_im_markt_laesst_er_liegen(kurse, monkeypatch):

@@ -19,6 +19,12 @@ from suche import scalping2 as s2
 from suche import scalping_opens as so
 
 US100, DE40, J225 = sb.BOTS
+_ECHTER_STANDBY = sb.standby_liste.grund
+
+
+@pytest.fixture(autouse=True)
+def _ohne_standby(monkeypatch):
+    monkeypatch.setattr(sb.standby_liste, "grund", lambda bot_id, datei=None: None)      # die Liste gilt nur im echten Lauf
 
 
 def _fuenf(von="2025-09-01", bis="2026-02-28", saat=3, kurs=20000.0, schritt=8.0):
@@ -292,6 +298,29 @@ def test_zeit_ausstieg_ohne_beleg_bucht_nichts_und_schliesst_im_naechsten_lauf()
     l = sb.run(br, {"scalp-us100": l.st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
     assert br.closed == ["D1", "D1"] and l.st["offen"] is None and l.st["trades"] == 1
     assert l.fertige[0]["quelle"] == "Zeit" and l.fertige[0]["exit"] == 20004.0
+
+
+def test_im_standby_kein_einstieg_aber_der_offene_trade_endet_nach_seiner_regel(monkeypatch, tmp_path):
+    datei = tmp_path / "standby.yaml"
+    datei.write_text('standby:\n  scalp-us100:\n    seit: "2026-11-10"\n    grund: "Kirons Wort vom 10.11.2026: Test"\n',
+                     encoding="utf-8")
+    br = Broker(_markt_us100())
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    st = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].st          # vor dem Standby: Kauf offen
+    assert len(br.posts) == 1 and st["offen"] and st["standby"] is None
+    monkeypatch.setattr(sb.standby_liste, "grund", lambda bot_id, datei_=None: _ECHTER_STANDBY(bot_id, datei))
+    br.now = pd.Timestamp("2026-11-10 21:03")
+    out = sb.run(br, {"scalp-us100": st}, br.now.tz_localize("UTC").to_pydatetime())
+    st = out["scalp-us100"].st
+    assert br.closed == ["D1"] and st["offen"] is None and out["scalp-us100"].fertige[0]["quelle"] == "Zeit"
+    assert st["standby"].startswith("Standby seit 2026-11-10") and out["scalp-de40"].st["standby"] is None
+    assert [e["event"] for e in out["scalp-us100"].log].count("Standby") == 1
+    br = Broker(_markt_us100())                                                               # dasselbe Signal im Standby: keine Order
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    l = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert not br.posts and l.st["offen"] is None and [e["event"] for e in l.log] == ["Standby"]
+    br.now = pd.Timestamp("2026-11-10 14:53")
+    assert sb.run(br, {"scalp-us100": l.st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].log == []      # nur einmal ins Log
 
 
 def test_ein_eigener_schluss_ohne_beleg_ist_kein_ausstieg_von_hand(monkeypatch):

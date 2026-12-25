@@ -147,8 +147,10 @@ auswerten.
   Ein Bot im Standby öffnet nichts Neues, löscht liegende Stop-Orders, führt eine offene Position nach seinen Regeln zu
   Ende und behält sein Konto. Seine bisherigen Trades zählen weiter. Ist die Liste nicht lesbar, öffnet kein Bot, der
   fragt, etwas Neues.
-- Den Standby kennen nur `suche/r6_bots.py` (dort läuft noch London GBP/USD), `suche/krypto4h_bot.py` und die fünf Kopierer
-  in `suche/buendel_bot.py`. Ein anderer Bot braucht erst Code dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
+- Den Standby kennen nur `suche/r6_bots.py` (dort handelt kein Bot mehr, London GBP/USD ruht seit dem 25.12.2026), `suche/krypto4h_bot.py`,
+  `suche/krypto_bollinger_bot.py`, `suche/scalper_bot.py` und die fünf Kopierer in `suche/buendel_bot.py`. Ein anderer Bot braucht erst Code
+  dafür, `tests/test_standby.py` lässt keinen Eintrag ohne Wirkung zu.
+- Was am 25.12.2026 verworfen wurde und wofür jeder bleibende Bot da ist, steht in [docs/bots/README.md](docs/bots/README.md).
 - Hinein und heraus nur per PR mit Kirons datiertem Wort. Zurück per Weltvorhersage erst, wenn die Quelle ihr eigenes
   versiegeltes Urteil bestanden hat (Prognose-Buch frühestens 15.01.2027) und eine eigene versiegelte Rückkehr-Regel je
   Bot auf Daten geprüft ist. Kein Programm nimmt einen Bot von selbst heraus.

@@ -73,6 +73,7 @@ KEY = "VORAB_gold_grossbox sha256 "
 JDIR = ROOT / "journal" / "gold-grossbox"
 COCKPIT = ROOT / "journal" / "gold-grossbox.json"
 GOLD_BOT_DATEIEN = sb.GOLD_BOT_DATEIEN
+TREND_FRIST = pd.Timedelta(hours=2)   # so lange nach dem Einstieg versucht der Bot, den Tagestrend zu notieren
 SEITE = {1: "Kauf", -1: "Verkauf"}
 REGEL = ("Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in "
          "Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel "
@@ -296,7 +297,8 @@ class Lauf:
                    "pnl_eur": round(pnl_usd / rate, 2) if rate else None,
                    # `selbst` und `closed_utc` je Teil braucht suche/schluss_pruefen.py, um den Schlusskurs nachzuprüfen
                    "teile": [{**{k: t.get(k) for k in ("dealId", "size", "entry", "exit", "grund", "ziel_nr", "closed_utc")},
-                              **{k: bool(t.get(k)) for k in ("selbst", "geschaetzt")}} for t in tr["teile"]], "erstes_ziel": tr.get("tp1")}
+                              **{k: bool(t.get(k)) for k in ("selbst", "geschaetzt")}} for t in tr["teile"]], "erstes_ziel": tr.get("tp1"),
+                   "tagestrend": tr.get("tagestrend"), "tagestrend_tag": tr.get("tagestrend_tag")}
             self.fertige.append(rec)
             self.st["summe_r"] = round(float(self.st["summe_r"]) + rec["r"], 3)
             self.st["trades"] = int(self.st["trades"]) + 1
@@ -446,6 +448,25 @@ class Lauf:
                     teile=[{k: t[k] for k in ("dealId", "size", "entry", "stop", "ziel")} for t in tr["teile"]])
 
 
+    # ---- Tagestrend mitschreiben ----
+
+    def trend_notieren(self) -> None:
+        """Schreibt an jeden neuen Trade den Tagestrend beim Einstieg (1 aufwärts, -1 abwärts, 0 unklar), dieselbe Rechnung wie bei
+        `gold-praezise`. Nur eine Notiz für das echte Konto (Kosten-Regel, CLAUDE.md Regel 15): Der Trade ist schon offen, kein
+        Einstieg und kein Ausstieg hängt davon ab. Klappt es nicht, versucht es der nächste Lauf, nach TREND_FRIST bleibt es leer."""
+        ohne = [tr for tr in self.st["offen"] if tr.get("tagestrend") is None and self.now - pd.Timestamp(tr["opened_utc"]) <= TREND_FRIST]
+        if not ohne:
+            return
+        try:
+            from suche import gold_praezise_bot as gp
+            from suche import krypto4h_bot as kb
+            stunden = kb.stundenkerzen(self.client, EPIC, self.now - pd.Timedelta(days=gp.TAGE), self.now)
+            for tr in ohne:
+                tr["tagestrend"], tr["tagestrend_tag"] = gp.tagestrend(stunden, pd.Timestamp(tr["opened_utc"]))
+        except Exception as err:            # noqa: BLE001 - die Notiz hält den Bot nie auf
+            self.ev("Tagestrend nicht notiert", fehler=f"{type(err).__name__}: {str(err)[:200]}")
+
+
 def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[dict, list[dict], list[dict], dict]:
     """Ein Lauf. Rückgabe: neuer Stand, Ereignisse, fertige Trades, Blick (für das Cockpit)."""
     from gold.bot import konten
@@ -488,6 +509,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
             lauf.buchen()
             lauf.einstieg(b, n, trades, gold, fremde, available)
             blick.update(blick_auf(b, n, trades, gd))
+        lauf.trend_notieren()
         lauf.st["stand"] = lauf.stamp
         return lauf.st, lauf.log, lauf.fertige, blick
     finally:

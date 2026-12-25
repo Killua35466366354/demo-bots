@@ -584,6 +584,51 @@ def test_trockenlauf_aendert_nichts(welt):
     assert not [c for c in k.calls if c[0] in ("POST", "PUT", "DELETE")] and log[-1]["event"] == "würde kaufen"
 
 
+def _stunden(steigend: bool, tage=400):
+    """Stundenkerzen, die jeden Tag gleich weit steigen oder fallen, bis kurz vor NOW."""
+    idx = pd.date_range(end=pd.Timestamp("2026-03-04 14:00"), periods=24 * tage, freq="h")
+    x = 3000 + np.arange(len(idx)) * (0.1 if steigend else -0.1)
+    return pd.DataFrame({"open": x, "high": x + 1, "low": x - 1, "close": x}, index=idx)
+
+
+@pytest.mark.parametrize("steigend, trend", [(True, 1), (False, -1)])
+def test_tagestrend_wird_notiert_und_steht_im_buch(welt, monkeypatch, steigend, trend):
+    from suche import krypto4h_bot as kb
+    welt["trades"] = [_signal(d=1)]
+    ohne = Konto()
+    vorher, _, _, _ = gb.run(ohne, {}, NOW)                       # ohne lesbare Kerzen: derselbe Trade, nur ohne Notiz
+    assert vorher["offen"][0].get("tagestrend") is None
+    monkeypatch.setattr(kb, "stundenkerzen", lambda *a: _stunden(steigend))
+    k = Konto()
+    st, log, _, _ = gb.run(k, {}, NOW)
+    tr = st["offen"][0]
+    assert (tr["tagestrend"], tr["tagestrend_tag"]) == (trend, "2026-03-03")      # der letzte fertige Handelstag
+    assert k.calls == ohne.calls and tr["teile"] == vorher["offen"][0]["teile"]    # die Notiz ändert keine Order
+    assert not any(e["event"] == "Tagestrend nicht notiert" for e in log)
+    welt["trades"], welt["box"] = [], -1                          # die große Box dreht, der Trade geht raus
+    _, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert fertig[0]["tagestrend"] == trend and fertig[0]["tagestrend_tag"] == "2026-03-03"
+
+
+def test_tagestrend_nicht_lesbar_haelt_nichts_auf(welt, monkeypatch):
+    from suche import krypto4h_bot as kb
+    rufe = []
+
+    def kaputt(*a):
+        rufe.append(a)
+        raise RuntimeError("503")
+    monkeypatch.setattr(kb, "stundenkerzen", kaputt)
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, log, _, _ = gb.run(k, {}, NOW)
+    assert len(st["offen"]) == 1 and st["stand"] and any(e["event"] == "Tagestrend nicht notiert" for e in log)
+    welt["trades"] = []
+    gb.run(k, st, NOW + timedelta(hours=1))                       # der nächste Lauf versucht es wieder
+    assert len(rufe) == 2
+    gb.run(k, st, NOW + timedelta(hours=3))                       # nach zwei Stunden bleibt die Notiz leer
+    assert len(rufe) == 2
+
+
 def test_schreibt_nur_eigene_dateien(tmp_path):
     gb.schreiben({"offen": [], "stand": "x"}, [{"event": "e"}], [{"r": 1.0, "pnl_eur": 4.0}], {"grosse_box": "Kauf"},
                  tmp_path / "gg", tmp_path / "gold-grossbox.json")

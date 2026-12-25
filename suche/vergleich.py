@@ -58,7 +58,7 @@ import yaml
 from suche import beweiskraft as bk
 from suche import demo_pruefung as dp
 from suche import standby
-from suche import verbund
+from suche import gold_karte, verbund
 from suche import wochenbericht as wb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -802,6 +802,14 @@ def _mit_nachtrag(bid: str, text: str | None) -> str | None:
     return " ".join(x for x in (text, NACHTRAG.get(bid)) if x) or None
 
 
+def _trades(bid: str) -> list[dict]:
+    """Die fertigen Trades aus journal/<bot>/trades.jsonl. Die Gold-Karte kopiert jedes Stück der Groß-Box einzeln, hier zählt der ganze Trade."""
+    alle = wb._lines(J / bid / "trades.jsonl")
+    if bid == gold_karte.BOT_ID:
+        alle = gold_karte.je_trade(alle, gold_karte.offene_trades(wb._read(J / bid / "state.json", {}) or {}))
+    return alle
+
+
 def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None,
             rp: dict | None = None, rn: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
     """Bots mit festem Konto (suche/mitnutzer.py), die neue Trades öffnen: eine Zeile je Bot aus seinem eigenen Journal
@@ -820,7 +828,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         bid = b["bot"]
         karte = wb._read(J / f"{bid}.json", {})
         karte = karte if isinstance(karte, dict) else {}
-        alle = wb._lines(J / bid / "trades.jsonl")
+        alle = _trades(bid)
         feld = _einheit(alle)
         mess = bid == verbund.BOT_ID                    # nur zum Messen, nie auf dem Weg zu echtem Geld
         if mess:                                        # zählt in Prozent des gedachten Kontos, weil jeder Trade anders viel einsetzt
@@ -870,7 +878,7 @@ def _abgeschaltet(schon: set[str], rh: dict | None = None, rn: dict | None = Non
     for bid in liste:
         karte = wb._read(J / f"{bid}.json", {})
         karte = karte if isinstance(karte, dict) else {}
-        alle = wb._lines(J / bid / "trades.jsonl")
+        alle = _trades(bid)
         feld = _einheit(alle)
         roh = _sortiert([t for t in alle if t.get(feld) is not None])
         if not roh:

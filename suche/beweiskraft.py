@@ -15,6 +15,10 @@ suche/ gehören zu versiegelten Rechnungen und bleiben, neue Rechnungen nehmen h
   Beide ziehen mit tage ganze Handelstage statt einzelner Trades. Trades vom selben Tag gewinnen und verlieren oft
   gemeinsam, einzeln gezogen sieht Glück darum seltener aus, als es ist (VK-28).
 - p_geeicht: wie oft eine Fassung ohne Vorteil so viel verdient wie gezählt, gemessen an ihren eigenen alten Trades.
+- wochen_summen, p_gleicher_wochentag: Zufallsvergleich, bei dem jeder Trade seinen Wochentag behält. Der übliche Vergleich
+  schiebt alle Trades um 1, 2, 3 Handelstage weiter und mischt damit die Wochentage. Eine Regel, die nur gern montags kauft,
+  sieht dort nach Können aus (Komitee vom 24.12.2026: Das Vorhersage-Modell schlug so 97 % der Läufe, mit gleichem
+  Wochentag 69 %).
 - marke: ordnet einen alten Test ein, "klar schlecht" oder "zu wenig Daten".
 - kosten_zahl: wie stark die Kosten eine Fassung schon vor dem Test belasten (VK-37). Braucht kein Ergebnis.
 """
@@ -135,6 +139,19 @@ def kosten_zahl(kosten_r: float, trades_je_jahr: float, ziel_r: float | None = N
     return kosten_r / streuung * math.sqrt(trades_je_jahr)
 
 
+def streng_gelesen(r, hoch, tief, stop_kurs, richtung) -> np.ndarray:
+    """R je Trade, wenn die Einstiegskerze gegen uns gelesen wird: Berührt sie den Stop, zählt der Trade höchstens -1 R.
+    hoch und tief gehören zu der Kerze, auf der gerechnet wird, beim Verkauf mit Spread (dort löst der Briefkurs aus).
+    Die Kerze sagt nicht, ob der Stop vor oder nach dem Kauf berührt wurde. Darum zählt für eine Hürde dieses R, und
+    liegt es weit unter dem freundlichen, braucht es feinere Kerzen (Lehre 10, Vortag: freundlich 1,10 bis 1,25, streng
+    0,31 bis 0,73)."""
+    r, hoch, tief, stop, d = (np.asarray(x, float) for x in (r, hoch, tief, stop_kurs, richtung))
+    if not len(r) or len({len(x) for x in (r, hoch, tief, stop, d)}) != 1 or not np.isfinite([r, hoch, tief, stop]).all() \
+            or not np.isin(d, (1, -1)).all():
+        raise ValueError("Zu jedem Trade gehören R, eine Einstiegskerze, ein Stop-Kurs und die Richtung 1 oder -1.")
+    return np.where(np.where(d > 0, tief <= stop, hoch >= stop), np.minimum(r, -1.0), r)
+
+
 def marke(trades: int | None, gewinnfaktor: float | None) -> str:
     """Einordnung eines alten Tests (Labor 21.12.2026, 1.7). Mittleres R grob als halber Abstand des Gewinnfaktors von 1.
     Klar schlecht heißt: selbst die obere 95-%-Grenze liegt unter dem kleinen Vorteil von 0,15 R. Zu wenig Daten heißt
@@ -181,6 +198,50 @@ def p_geeicht(summe: float, trades: int, alte: list[float], alte_tage: list, wel
         x = ziehe_tage(r, alte_tage, min(block, welten - ab), trades, rng)
         groesser += int((x.sum(axis=1) >= summe - 1e-9).sum())
     return (1 + groesser) / (welten + 1)
+
+
+# ---------------------------------------------------------------- Zufallsvergleich mit gleichem Wochentag
+
+def wochen_summen(handelstage, trade_tage, summe) -> tuple[np.ndarray, np.ndarray]:
+    """Je Verschiebung um 1, 2, 3 ... ganze Kalenderwochen (im Kreis über das Fenster) die Summe in R und die Zahl der Trades.
+    handelstage sind alle Handelstage des Markts im Fenster, trade_tage nennt je Trade seinen Tag. summe(wahl, k) gibt die
+    Summe der Trades wahl (Maske), wenn sie k Handelstage später einsteigen, im Kreis. Mit suche/rueckblick.py ist das
+
+        lambda wahl, k: rueckblick.zwillings_summen(m, tr[wahl], g_a, g_b, [k], cfg)[0]
+
+    Fällt der Zieltag auf einen Feiertag, zählt der Trade in dieser Verschiebung nicht mit. Bei mehreren Märkten mit demselben
+    Fenster werden die Ergebnisse addiert, damit jede Verschiebung alle Märkte gleich weit bewegt."""
+    tage = np.asarray(handelstage, dtype="datetime64[D]").astype(np.int64)
+    trade = np.asarray(trade_tage, dtype="datetime64[D]").astype(np.int64)
+    platz = np.searchsorted(tage, trade)
+    if (np.diff(tage) <= 0).any() or not len(trade) or (tage[np.minimum(platz, len(tage) - 1)] != trade).any():
+        raise ValueError("handelstage müssen aufsteigen und jeden Tag aus trade_tage enthalten.")
+    montag = tage[0] - (tage[0] + 3) % 7                             # Tag 0 (01.01.1970) war ein Donnerstag
+    wochen = int((tage[-1] - montag) // 7 + 1)
+    woche, wochentag = (trade - montag) // 7, (trade - montag) % 7
+    summen, anzahl = np.zeros(wochen - 1), np.zeros(wochen - 1, dtype=int)
+    for w in range(1, wochen):
+        ziel = montag + 7 * ((woche + w) % wochen) + wochentag
+        neu = np.minimum(np.searchsorted(tage, ziel), len(tage) - 1)
+        offen = tage[neu] == ziel
+        schritt = (neu - platz) % len(tage)
+        summen[w - 1] = sum(float(summe(offen & (schritt == k), int(k))) for k in np.unique(schritt[offen]))
+        anzahl[w - 1] = int(offen.sum())
+    return summen, anzahl
+
+
+def p_gleicher_wochentag(summe: float, trades: int, summen: np.ndarray, anzahl: np.ndarray) -> dict:
+    """Vergleicht das Mittel je Trade mit wochen_summen(), denn an Feiertagen fallen dort Trades weg. p ist einseitig. Gehört in
+    neuen Regeldateien neben den üblichen Vergleich, für 2024 bis 2026 als Hürde und für ältere Jahre als Auskunft. Ist der
+    Wochentag selbst die Idee, steht das vorher in der Regeldatei, dann sagt dieser Vergleich nichts."""
+    gut = np.asarray(anzahl) > 0
+    if trades < 1 or gut.sum() < 20:
+        raise ValueError("Für diesen Vergleich braucht es Trades und mindestens 20 Wochen.")
+    zufall, echt = np.asarray(summen)[gut] / np.asarray(anzahl)[gut], summe / trades
+    streuung = float(zufall.std(ddof=1))
+    return {"laeufe": int(gut.sum()), "p": (1 + int((zufall >= echt - 1e-12).sum())) / (int(gut.sum()) + 1),
+            "geschlagen_pct": round(100 * float((zufall < echt - 1e-12).mean()), 1), "mittel_je_trade": float(zufall.mean()),
+            "z": round((float(echt) - float(zufall.mean())) / streuung, 2) if streuung > 0 else 0.0}
 
 
 # ---------------------------------------------------------------- Hürde für echtes Geld

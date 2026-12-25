@@ -1,0 +1,88 @@
+# Nachrichten-Ketten: Verdienen Verbindungen zwischen Schlagzeilen über die Zeit Geld, oder sagen sie wenigstens die Unruhe voraus?
+#
+# Kirons Auftrag vom 25.12.2026, 13:51 UTC: "versuche weiter zu researchen, mal weiter zu gucken, ob du da irgendwelche anderen Verbindungen zwischen
+# den News und den Märkten siehst [...] Es müssen ja nicht direkte News-Schlagzeilen sein, es könnten ja auch andere Schlagzeilen verbunden über die
+# Zeit mit bestimmten anderen Schlagzeilen dann noch sein. Also mach da ein bisschen komplexeres System raus".
+#
+# Was neu ist: Am 25.12.2026 fielen 22 Regeln zu EINZELNEN großen Nachrichten durch (VORAB_nachrichten_ereignisse, _sofort, _muster). Hier zählt keine
+# einzelne Nachricht, sondern was in welcher Reihenfolge und in welcher Mischung geschrieben wurde. Kein Mensch und kein Sprachmodell liest oder
+# bewertet etwas, darum kann auch niemand das Ende einer Geschichte schon kennen. Nur Zählungen, die an dem Tag schon feststanden.
+#
+# Vor dem Festlegen angesehen: Aufbau, Lücken und Häufigkeiten der Nachrichten-Zählungen, die Vollständigkeit der Kurse, Kosten und Streuung von
+# gewürfelten Trades 2018 bis 2023, und das ganze Programm mit erfundenen Kursen. NICHT angesehen: irgendein Zusammenhang zwischen Nachrichten und Kursen.
+# Bekannt aus anderen Rechnungen: die laufenden Bots verdienten seit 2022 an lauten Nachrichtentagen etwas mehr (Projektordner fenster-2026-12-25).
+
+format: 1
+programm: Projektordner strategie-suche/nachrichten-ketten/ (laden.py, signale.py, ketten.py, unruhe.py, bots.py, lauf.py, Prüfsummen unten)
+
+nachrichten:
+  quelle: >-
+    GDELT, eine freie Zählung weltweiter Online-Nachrichten. Ereignis-Datei Version 1 je Tag (wer tut wem was, nur Ereignisse der letzten drei Tage, gewichtet mit der
+    Zahl der Erwähnungen) seit 01.01.2014 und zwei Viertelstunden je Tag (13:00 und 21:00 UTC) der Themen-Datei Version 2 seit 19.02.2015.
+  signale: >-
+    Die 45 Länderpaare mit den meisten Erwähnungen 2014 bis 2019 (also ohne Wissen über später), je Gespräche, Drohungen und Taten, 27 Schritte
+    (droht, Ultimatum, Sanktion, lockert Sanktionen, Waffenruhe, Blockade, Luftangriff und so weiter), die Themen und der Ton aus signale.py.
+  geschichten: >-
+    Für die Ketten sind die Signale zu 32 Geschichten gebündelt (Liste GESCHICHTEN in signale.py), zum Beispiel Zoll und Handel, Notenbank und Zinsen, Öl und Gas, Streit USA und Iran, Seewege und Blockade, Entspannung.
+  luecke: Vom 14.06. bis 01.07.2025 gab es bei GDELT keine Dateien (darin lag der Krieg zwischen Israel und Iran). Dort gibt es keine neuen Trades.
+  mass: Anteil an allen Nachrichten des Tages, logarithmiert, minus Schnitt desselben Wochentags der letzten 52 Wochen, geteilt durch die Streuung des letzten Jahres, höchstens ±4. Nur Vergangenes.
+  fenster: "jetzt (seit dem Vortag), kurz (die 14 Tage davor, Halbwertszeit 4 Tage) und lang (Tag 15 bis 60 davor)"
+  uhr: Es zählen nur Nachrichten bis zum Kalendertag vor dem Einstieg. Fehlt dieser Tag, gibt es keinen neuen Trade.
+
+maerkte: 88 Fonds, Indizes, Rohstoffe, Währungen und zwei Coins (Liste MARKT in ketten.py), Tageskerzen von Yahoo mit Dividenden. Einstieg und Ausstieg zur Eröffnung in New York, Coins um 24 Uhr UTC.
+
+verfahren:                       # alle lernen je Halbjahr neu und nur aus Tagen, deren Ergebnis schon feststand. 2020 und 2021 lernt und zählt niemand (Kiron, 25.12.2026)
+  paare: >-
+    Kette aus zwei Geschichten. A war in den 10 Tagen davor ungewöhnlich laut (ab 1,5), B war dort ruhig und wird jetzt laut. Für jedes geordnete Paar (992) und jeden Markt die mittlere
+    Folge lernen, wenn es mindestens 12 Fälle und in beiden Hälften der Lernzeit dasselbe Vorzeichen gibt, die 300 deutlichsten behalten.
+  alles: Jede Schlagzeile mit jeder, über alle drei Zeitfenster (Kern zweiten Grades mit Glättung).
+  zwei: Erst vorhersagen, welche Nachrichten in den nächsten Tagen kommen, dann einsetzen, was solche Nachrichten früher gleichzeitig mit dem Kurs machten.
+  aehnlich: Die 60 Tage der Vergangenheit mit der ähnlichsten Nachrichtenlage und was danach kam.
+  laender: Eine gemeinsame Regel für 36 Länderfonds aus den eigenen Nachrichten jedes Landes, gemessen am Schnitt der anderen.
+  mittel: Mittel der ersten vier, jedes auf gleiche Stärke gebracht.
+haltezeit_tage: [5, 20]          # laender nur 20, mit 5 läge die Kosten-Zahl bei 1,8
+
+handel: >-
+  Je Tag höchstens ein Trade, im Markt mit der stärksten Vorhersage, wenn sie stärker ist als 98,5 von 100 Vorhersagen der letzten 250 Tage. Kauf oder Leerverkauf. Stop zwei
+  übliche Tagesspannen (Schnitt der wahren Spanne von 20 Tagen), sonst raus nach 5 oder 20 Handelstagen. Je Markt nur ein offener Trade. Gelernt wird auf allen Märkten, gehandelt nur, wo der Spread
+  höchstens 0,20 Prozent ist (29 Märkte). Das Länder-Verfahren handelt alle Länderfonds.
+kosten: Spread und Nachtgebühr wie in VORAB_nachrichten_ereignisse.yaml (Capital.com, 25.12.2026). R ist der Stop-Abstand, Euro mit 10 € je Trade.
+kosten_sieb: >-
+  Kosten-Zahl mit gewürfelten Trades 2018 bis 2023 ohne Corona: 5 Tage 0,94, 20 Tage 1,23, Länder 20 Tage 1,71. Die zwei über 1 bleiben, weil die Idee von Kiron kommt und die
+  Forschung (Calomiris und Mamaysky 2019) Folgen von Nachrichten gerade über Wochen bis Monate fand.
+
+unruhe:                          # keine Richtung, nur wie stark sich ein Markt bewegt
+  frage: Senkt die Nachrichtenlage (Verfahren alles) den Fehler der üblichen Vorhersage der Tagesspanne für den nächsten Tag und die nächsten 5 Tage?
+  uebliche_vorhersage: je Markt aus gestern, den letzten 5 und 22 Tagen, VIX vom Vortag, Wochentag und geplanten Terminen (Fed, Inflation, Arbeitsmarkt)
+  bestanden: Fehler (Quadrat) kleiner, p nach allen Tests höchstens 0,05, beide Hälften und 2026 besser
+  bots: >-
+    Nur wenn Unruhe besteht: Die 15 Bots des Wochenplans mit 1,5-fachem Einsatz, wenn der Nachrichten-Teil der Vorhersage für ihren Markt im oberen Drittel der letzten 250 Tage liegt, und
+    halbem im unteren, gegen gleich viel Einsatz ohne Nachrichten. Ein einziger Test, p höchstens 0,05 gegen verschobene Nachrichten, beide Hälften im Plus.
+
+probe: >-
+  Mit echten Nachrichten und erfundenen Kursen (25.12.2026, vor dem Siegel): ohne versteckten Zusammenhang lagen in zwei Welten 23 von 24 Fassungen unter Gewinnfaktor 1 (das sind die Kosten). Ein versteckter Zusammenhang
+  zwischen allen Signalen und dem Kurs ab einer Stärke von etwa 0,05 bis 0,1 (Korrelation) wurde gefunden, kleinere nicht. Versteckte Ketten fand nur das Verfahren paare, und nur starke. Ändert man alles ab einem Tag, bleibt jede Vorhersage davor gleich.
+
+urteil:
+  fenster: 2024-01-01 bis 2026-12-23. 2018 bis 2019 und 2022 bis 2023 sind Auskunft.
+  tests: 13                      # paare, alles, zwei, aehnlich, mittel mit 5 und 20 Tagen, laender mit 20, unruhe mit 1 und 5 Tagen
+  zufall: >-
+    300 Läufe, in denen alle Nachrichten gemeinsam um 60 Handelstage bis fast das ganze Archiv gegen die Kurse verschoben sind. Alles wird jedes Mal neu gelernt. Saat 20261225.
+    p nach Romano und Wolf über alle 13 (suche/beweiskraft.py). Maß bei den Verfahren die Summe R, bei der Unruhe die Verbesserung in Prozent.
+  bestanden: {trades: 100, gewinnfaktor: 1.2, mit_eineinhalb_spread: 1.0, haelften_und_2026: 1.0, ohne_beste_woche: 1.0, p: 0.05}
+  auskunft: >-
+    Zusammenhang zwischen Vorhersage und Kurs ohne Kosten, mit eigenem p. Ergebnis je Markt-Gruppe und Jahr. Die gelernten Ketten im Klartext. Streng gelesen ist hier dasselbe, denn berührt die Einstiegskerze den Stop, gilt er.
+    Ob eine Schlagzeile die nächste ankündigt (ketten_news.py), rechnet nur mit Nachrichten und ist kein Handelstest.
+folge: >-
+  Besteht etwas, bekommt Kiron eine Karte für einen Übungs-Bot. Besteht nichts, ist aber ein Verfahren nach Kosten im Plus, gilt Regel 14, und die Empfehlung nennt, was dagegen spricht. An laufenden Bots und echtem Geld
+  ändert sich nichts. Nicht mit anderen Schwellen, Haltezeiten, Fenstern oder Märkten auf denselben Jahren neu rechnen.
+programme_sha256:
+  laden.py: c05518334b4c103dc700be59d26f5ea387319f696194ea82d13f115727bead8f
+  signale.py: 58da9b99a9ea130bcf1db178cf4b16606d064fd51b94bce420df448f9c50d638
+  kurse_holen.py: c89c2f943bbffaeb8285276b755b0f727f76f78f31dd8a95b63c47dc0e1d335e
+  ketten.py: 66e1956bdce469e8d8d69db78350d84a98fdef737a5a1c1d6ec19086e9ef727d
+  unruhe.py: c04b359ae559d483aee6098d1c9d6d966a8fa4b0eb6abcd4ee610f35a9464aba
+  bots.py: 61141491fc7bf6525d7916f31a7c708f83a85847bb6005951be4d6e6bca1539d
+  lauf.py: ea76a86e1f35694de4d9375dd27de89dd617d366ffdca1ef3f32a26bd9725c7a
+  urteil.py: f3d0e2960cc18eab3e8b5c73649ef0de0e828d64b013cd852d5b21b4bfc30bf8
+  ketten_news.py: 89884ecc83418e4e0ead770b250e629249b96b2ca066a478b2f8f824142fb395

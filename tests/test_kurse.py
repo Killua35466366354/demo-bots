@@ -66,6 +66,55 @@ def test_rohe_dateizeit_faellt_bei_der_uhrprobe_auf():
     kurse.pruefe_uhr(woche(18), "XAUUSD")
 
 
+def mit_feiertagen(z: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """Wie an der Börse: Karfreitag zu, Heiligabend ab 13:15 bis Weihnachten 18 Uhr zu, Silvester 17 bis Neujahr 18 Uhr."""
+    ny = z.tz_localize("UTC").tz_convert(NY).tz_localize(None)
+    zu = [("2024-03-28 17:00", "2024-03-31 18:00"), ("2024-12-24 13:15", "2024-12-25 18:00"), ("2024-12-31 17:00", "2025-01-01 18:00")]
+    return z[~sum((ny >= a) & (ny < b) for a, b in zu).astype(bool)]
+
+
+def ohne(z: pd.DatetimeIndex, von: str, stunden: int) -> pd.DatetimeIndex:
+    a = pd.Timestamp(von)
+    return z[(z < a) | (z >= a + pd.Timedelta(hours=stunden))]
+
+
+def test_wochenenden_und_feiertage_sind_keine_loecher():
+    z = mit_feiertagen(woche(18, bis="2025-02-01"))
+    assert (z.to_series().diff() > pd.Timedelta(hours=70)).any()             # Ostern ist wirklich lang
+    assert kurse.loecher(z) == []
+    kurse.pruefe_luecken(z, "XAUUSD")
+
+
+@pytest.mark.parametrize("von,stunden", [
+    ("2024-06-12 00:00", 24), ("2024-06-12 14:00", 24), ("2024-06-10 00:00", 24), ("2024-06-14 04:00", 24),   # auch am Wochenrand
+    ("2024-11-28 09:55", 33), ("2024-12-26 01:00", 24), ("2024-04-01 00:00", 24)])                            # nach Feiertagen
+def test_ein_fehlender_handelstag_faellt_auf(tmp_path, von, stunden):
+    z = ohne(mit_feiertagen(woche(18, bis="2025-02-01")), von, stunden)
+    (a, b, h), = kurse.loecher(z)
+    assert a < pd.Timestamp(von) <= b and h >= 24
+    datei(tmp_path, "XAUUSD", dateizeit(z))
+    with pytest.raises(kurse.FalscheDaten, match="Stunden Kerzen"):
+        kurse.lade("XAUUSD", "2024-07-01", ordner=tmp_path)                  # auch wenn das Loch vor dem Ausschnitt liegt
+
+
+def test_vor_2024_und_bekannte_loecher_halten_nichts_auf(tmp_path, monkeypatch):
+    kurse.pruefe_luecken(ohne(woche(18, "2023-06-01", "2023-08-01"), "2023-07-12", 24), "XAUUSD")
+    z = ohne(woche(18, "2024-06-01", "2024-08-01"), "2024-07-10", 24)
+    monkeypatch.setitem(kurse.BEKANNTE_LOECHER, "2024-07-09", {"XAUUSD"})
+    kurse.pruefe_luecken(z, "XAUUSD")
+    with pytest.raises(kurse.FalscheDaten):
+        kurse.pruefe_luecken(z, "XAGUSD")
+    monkeypatch.setitem(kurse.BEKANNTE_LOECHER, "2024-07-09", None)
+    kurse.pruefe_luecken(z, "XAGUSD")
+
+
+def test_krypto_hat_kein_wochenende():
+    z = pd.date_range("2024-06-01", "2024-07-01", freq="5min")
+    kurse.pruefe_luecken(z, "BTCUSD")
+    with pytest.raises(kurse.FalscheDaten):
+        kurse.pruefe_luecken(ohne(z, "2024-06-08", 24), "BTCUSD")             # ein fehlender Samstag
+
+
 def test_doppelte_kerzen_die_letzte_gilt(tmp_path):
     z = dateizeit(woche(17))
     datei(tmp_path, "EURUSD", z.append(z[:1]))

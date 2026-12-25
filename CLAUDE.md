@@ -226,8 +226,10 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Kursdaten liegen nicht im Repo, sondern im Projektordner `strategie-suche/daten/` (5-Minuten-Kerzen, Bid). Die Spalte
   `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
   Kerzen darum nur mit `suche/kurse.py` laden (`kurse.lade`), es rechnet um und prüft die Uhr. Trade-Listen lädt
-  `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Ein neues Programm, das
-  daran vorbei lädt, macht `tests/test_kurse.py` rot. Hintergrund in `strategie-suche/daten/LIESMICH_zeit.md`.
+  `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Fehlt seit 2024 ein ganzer
+  Handelstag, bricht `kurse.lade` ab, `kurse.loecher` prüft jede andere Kursreihe darauf. Ein neues Programm, das Kerzen daran
+  vorbei lädt, macht `tests/test_kurse.py` rot, bei Trade-Listen merkt der Test es nicht. Hintergrund in
+  `strategie-suche/daten/LIESMICH_zeit.md`.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort
   nachsehen, dann eine Idee neu testen. Die Trendfolge über viele Märkte ist zweimal durchgefallen (Runde 5 und
   `suche/ergebnis_nachpruefung_runde5.md`), Zonen und News auf Gold einmal (`suche/ergebnis_gold_zonen.md`), die
@@ -240,6 +242,17 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   rechnet, sie zählen dann auch bei Holm nicht mit. Müssen die Trades erst in echten Kursen gezählt werden, dann nach dem
   Versiegeln. Nie nach dem Ergebnis anwenden. Eine Idee, die Kiron selbst bringt, wird trotzdem gerechnet. Für laufende
   Bots ist die Zahl nur Auskunft.
+- Jede neue Regeldatei vergleicht zusätzlich mit Zufallsläufen, in denen jeder Trade seinen Wochentag behält (`wochen_summen` und
+  `p_gleicher_wochentag` in `suche/beweiskraft.py`, Komitee vom 24.12.2026). 2024 bis 2026 ist das eine Hürde, p höchstens 0,05
+  ohne Holm (mit 147 Wochen ist der kleinste mögliche p schon 0,7 %), ältere Jahre sind Auskunft. Der übliche Vergleich mischt
+  die Wochentage und hält eine Regel, die nur gern montags kauft, für gut. Ist der Wochentag selbst die Idee, steht das vorher
+  in der Regeldatei. Für versiegelte Dateien und laufende Bots ändert sich nichts.
+- Neue Regeldateien nennen ihr Ergebnis zweimal, freundlich und streng gelesen (`streng_gelesen` in `suche/beweiskraft.py`). Streng heißt,
+  berührt schon die Einstiegskerze den Stop, zählt der Trade höchstens −1 R. Für jede Hürde und für Regel 14 zählt die strenge Zahl.
+  Liegen beide weit auseinander, braucht es feinere Kerzen. Für laufende Bots ändert sich nichts.
+- Jeder Rückblick druckt die Nachrichten-Tabelle der damaligen Zeit (Kirons Auftrag vom 24.12.2026), das Programm liegt im Projektordner
+  `strategie-suche/nachrichten/` mit eigener `LIESMICH.md`. Sie ist Auskunft und nie eine Regel. Gerechnet wird mit dem Termin, den man
+  vorher kannte, nicht mit dem, an dem die Zahl am Ende kam.
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.

@@ -1,0 +1,82 @@
+# Nachrichten und Währungen: Verdient, wer großen Bewegungen der Zinsen in der Währung folgt, statt einzelnen Schlagzeilen?
+#
+# Kirons Auftrag vom 25.12.2026, 16:03 UTC: Trumps Nachrichten, die gleich wieder zurückgenommen wurden, "ein bisschen zu ignorieren, versucht da eher generelle Nachrichten
+# zu nehmen, die jetzt auch kommen könnten. [...] wie zum Beispiel Währungen oder sowas und wie das Währungen beeinflussen kann oder wie Geopolitik Währungen beeinflussen kann",
+# und 16:04 UTC: "versuchen, auch solche Marktmanipulationen zu erkennen und gucken, ob du die auch nutzen könntest."
+#
+# Was neu ist: Keine Schlagzeile wird gelesen oder bewertet. Die Kette Nachricht, erwarteter Leitzins, Währung wird in der Mitte gemessen, an der Rendite zweijähriger Staatsanleihen.
+# Springt sie, war eine Nachricht wichtig, egal ob Preise, Notenbank, Krieg oder Bankenkrise. Bisher getestet waren einzelne Nachrichten (22 Regeln), Ketten aus Schlagzeilen (13)
+# und die Zinsdifferenz als Dauergeschäft (Carry), nie der Zinssprung als Auslöser.
+#
+# Vor dem Festlegen angesehen: alles bis 31.12.2023 (Lernjahre, siehe unten), die ZAHL der Trades ab 2024 (ohne Ergebnis) und je Jahr der Gleichlauf von Zinsabstand und Kurs am selben
+# Tag, auch 2024 bis 2026 (er war 2025 viel schwächer als sonst). NICHT angesehen: irgendein Gewinn oder Verlust einer dieser Regeln ab 2024.
+
+format: 1
+programm: Projektordner strategie-suche/nachrichten-devisen/ (devisen.py, basis.py, zins.py, inflation.py, trump/episoden.py, Prüfsummen unten)
+
+daten:
+  zinsen: >-
+    Renditen zweijähriger Staatsanleihen je Tag von den Notenbanken und Finanzministerien (USA, Euroraum über die Bundesbank, Großbritannien, Japan, Kanada, Australien). Schweiz und Neuseeland
+    gibt es nicht frei.
+  kurse: 5-Minuten-Kerzen aus dem Projekt mit geprüfter Uhr (suche/kurse.py), bis 30.10.2026
+  termine: Freie Kalender-Listen von mql5.com. Als Termin zählen nur Inflation, Arbeitsmarkt, Bruttoinlandsprodukt und Zinsentscheid der beiden Währungen.
+  wilde_zeit: >-
+    Liste von 27 Ankündigungen aus dem Weißen Haus von Januar 2025 bis August 2026, die binnen etwa einer Woche zurückgenommen oder umgedreht wurden (trump/hin_und_her.csv). Wild ist ein Tag, wenn in
+    den 30 Tagen davor mindestens zwei solche Fälle zu Ende gegangen sind. Das wusste man an dem Tag schon.
+
+lernjahre:
+  zeit: 06/2015 bis 12/2023, dazu Zinsen und Tageskurse der EZB 2010 bis 2014
+  gefunden: >-
+    Wirtschaftszahlen wirken sofort. Eine große Überraschung bewegt die Währung in fünf Minuten um 38 Prozent einer üblichen Tagesbewegung, danach kommt nichts mehr. Kriege, Zölle und Entspannung
+    bewegten nur Franken und Yen, und nur am ersten Tag. Nach einem Zinssprung lief die Währung dagegen fünf Tage lang im Schnitt noch ein wenig weiter (t 2,5 ab 2015, 1,2 davor).
+  ausgesucht: >-
+    Schwelle 2 statt 2,5 Streuungen, weil es sonst ab 2024 nur 56 bis 64 Trades wären. Die Zusätze Kurs und ohne Termin wurden aus fünf Fassungen gewählt. Die Lernjahre sagen darum nichts über die
+    Güte. Gewinnfaktor dort 1,07 / 1,20 / 1,12 / 1,02.
+  schon_durchgefallen: >-
+    Spuren von Insidern (5-Minuten-Kerze ab dem 14-fachen des Üblichen, mitgehen, 1 Stunde bei Währungen, 4 Stunden bei Indizes) verloren schon in den Lernjahren, Gewinnfaktor 0,86 und 0,67. Sie
+    werden nur als Auskunft weitergerechnet.
+
+regeln:                          # vier Tests
+  zins: >-
+    Der Abstand der zweijährigen Renditen zweier Währungen bewegt sich an einem Tag um mindestens zwei übliche Tagesbewegungen (Streuung der letzten 250 Tage). Am übernächsten Handelstag um 0 Uhr UTC
+    die Währung kaufen, deren Zins gestiegen ist. Acht Paare: EUR/USD, GBP/USD, USD/JPY, USD/CAD, AUD/USD, EUR/GBP, EUR/JPY, GBP/JPY.
+  zins_und_kurs: Wie zins, aber nur, wenn der Kurs seit Beginn des Zinstags schon um mindestens eine halbe übliche Bewegung von zwei Tagen in dieselbe Richtung ging.
+  zins_ohne_termin: Wie zins, aber nur, wenn an dem Tag keine der geplanten großen Zahlen und kein Zinsentscheid der beiden Währungen kam. Das sind die ungeplanten Nachrichten.
+  inflation: >-
+    Am ersten Handelstag des Monats die drei Währungen, deren Inflation am stärksten über ihrem Schnitt der drei Monate davor liegt (geteilt durch ihre Streuung), gegen die drei mit der schwächsten.
+    Stop sieben übliche Tagesbewegungen, raus nach einem Monat. Acht Währungen.
+ausstieg: Zins-Regeln mit Stop drei übliche Tagesbewegungen (60 Tage), sonst nach fünf Handelstagen um 0 Uhr UTC. Je Paar nur ein Trade gleichzeitig.
+kosten: >-
+  Spread hin und zurück in Prozent des Kurses (EUR 0,006, GBP, AUD und JPY 0,010, CHF und CAD 0,015, NZD 0,020, Kreuzpaare die Summe, Indizes 0,03, bei den Spuren doppelt). Nachtgebühr ist der
+  Zinsabstand plus 2 Prozent im Jahr. R ist der Stop-Abstand, Euro mit 10 € je Trade. Berührt die Einstiegskerze den Stop, zählt mindestens der volle Verlust (streng gelesen).
+kosten_sieb: Kosten-Zahl in den Lernjahren 0,37 / 0,29 / 0,31 / 0,47, alle unter 1. Keine Fassung fällt weg.
+
+probe: Das Programm wurde mit veränderten Zinsen, Kursen und Inflationszahlen ab dem 14.08.2019 noch einmal gerechnet (voraus.py). Kein Signal davor änderte sich.
+
+urteil:
+  fenster: 2024-01-01 bis 2026-10-30
+  tests: 4
+  zufall: >-
+    Zins-Regeln: alle Trades gemeinsam um 5, 6, 7 ... Handelstage im Kreis über das ganze Fenster verschoben, Paar und Richtung bleiben, Mittel je Trade. Inflation: 2.000-mal gewürfelt, welche drei
+    Währungen gegen welche drei stehen, Saat 20261225. Holm über die vier.
+  wochentag: Zins-Regeln zusätzlich nur um ganze Wochen verschoben, p höchstens 0,05. Die Inflations-Regel handelt einmal im Monat, dort sagt der Vergleich nichts.
+  bestanden: {trades: 100, gewinnfaktor: 1.2, mit_eineinhalb_kosten: 1.0, haelften_und_2026: 1.0, ohne_beste_woche: 1.0, p: 0.05}
+  auskunft:
+    - zins_nur_termine (nur Tage mit geplanter Zahl)
+    - zins_und_kurs_ohne_wilde_zeit (Kirons Gedanke, Pause in den wilden Wochen, rund 78 Trades)
+    - zins_und_kurs_ohne_termin (rund 43 Trades)
+    - spur_waehrung und spur_index
+    - Zins-Regeln mit 6, 12 und 18 Stunden späterem Kauf
+folge: >-
+  Besteht eine Regel, bekommt Kiron eine Karte für einen Übungs-Bot. Besteht keine, ist aber eine nach Kosten im Plus, gilt Regel 14 des Repos, und die Empfehlung nennt, was dagegen spricht. An laufenden Bots und
+  echtem Geld ändert sich nichts. Nicht mit anderen Schwellen, Haltezeiten, Stops oder Paaren auf denselben Jahren neu rechnen.
+programme_sha256:
+  devisen.py: c45d9a38a42ac921008f5d191937169a758e2a2e21518c41ccccf6977678f838
+  basis.py: bdd60686f5528d2e7bbbddb3a3301bcdd8e20e739820242f045f35f040f46ea6
+  zins.py: 848157764dd861c903ca9e9db2cad0d935dcf4d01573d055ba7de05c9acccf19
+  inflation.py: 7fbf40c530dd1bea1c07d10327afd7aa9692adae5a9a54b32ad4243bf24102af
+  trump/episoden.py: eb92e20d14bf072b7ba78832fc29cb0c3928bdd2fd0fa1a398ca15a25056069c
+daten_sha256:
+  zins2j.pkl: ebbca21e4c4c2aa5af7bc7b3ca369d8558f9a9dd3deab45078ed7de40add9631
+  mql.pkl: e32d19bcf739e84ba9b8ad85310b279471b4e0c8297b4d1be792487fa88c02f0
+  trump/hin_und_her.csv: 3044c5ea99361bc24e1fc023b3c6d94c7cda97acedbc6680744d93585c086f68

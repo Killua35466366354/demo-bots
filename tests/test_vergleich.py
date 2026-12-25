@@ -1136,3 +1136,35 @@ def test_bestanden_nach_40_trades_klingt_nicht_nach_beweis(monkeypatch):
     assert neu in vg.text(v) and vg.BESTANDEN_40 not in vg.text(v)
     rg = {"frueh": {"ab_trades": 15}, "urteil": {"ab_trades": 40}}
     assert vg.dp.stand_text({"trades": 44}, rg) == "Bremse nach 40 Trades überstanden (44 Trades), kein Beweis"
+
+
+def test_neue_fassung_zaehlt_allein_neu_und_in_der_gruppe_alles(monkeypatch, tmp_path):
+    """Groß-Box seit dem Tagestrend (suche/VORAB_gold_grossbox_trend.yaml): allein ab `fassung_ab`, die Gruppe behält jeden Trade."""
+    import shutil
+    jetzt = datetime(2027, 1, 20, 8, 0, tzinfo=timezone.utc)
+    shutil.copytree(vg.J, tmp_path / "journal")
+    monkeypatch.setattr(vg, "J", tmp_path / "journal")
+    j = tmp_path / "journal"
+    karte = json.loads((j / "gold-grossbox.json").read_text(encoding="utf-8"))
+    karte.pop("fassung_ab", None)
+    zeile = {"richtung": 1, "pnl_eur": 5.0}
+    alt = [{**zeile, "id": f"a{i}", "r": 1.0 if i % 2 else -0.5, "opened_utc": f"2026-12-{i + 1:02d}T10:00:00",
+            "closed_utc": f"2026-12-{i + 1:02d}T15:00:00"} for i in range(20)]
+    ueber = [{**zeile, "id": "u", "r": 3.0, "opened_utc": "2026-12-28T08:00:00", "closed_utc": "2026-12-29T15:00:00"}]
+    neu = [{**zeile, "id": f"n{i}", "r": 2.0, "opened_utc": f"2027-01-{i + 4:02d}T10:00:00", "closed_utc": f"2027-01-{i + 4:02d}T15:00:00"}
+           for i in range(3)]
+    (j / "gold-grossbox" / "trades.jsonl").write_text("".join(json.dumps(t) + "\n" for t in alt + ueber + neu), encoding="utf-8")
+
+    def lauf(**mehr):
+        (j / "gold-grossbox.json").write_text(json.dumps({**karte, **mehr}), encoding="utf-8")
+        v = vg.vergleich(jetzt)
+        return v, next(b for b in v["wunsch"] if b["id"] == "gold-grossbox")
+    v0, b0 = lauf()
+    v1, b1 = lauf(fassung_ab="2026-12-28T09:01:00")
+    assert b0["ist"]["trades"] == 24 and "fassung_ab" not in b0
+    assert b1["fassung_ab"] == "2026-12-28T09:01:00" and b1["ist"]["trades"] == 3 and b1["ist"]["summe_r"] < 6.01
+    assert b1["vor_der_fassung"]["trades"] == 21                  # auch der Trade, der beim Wechsel schon offen war
+    assert (b1["seit"], b1["start"]) == (b0["seit"], b0["start"])      # danach zählen Gruppe und Tor weiter
+    assert "3 " in b1["aufstieg"]["text"] and b1["aufstieg"]["status"] == "sammelt"
+    assert v1["gruppe"] == v0["gruppe"] and v1["kombi"] == v0["kombi"] and v1["rangliste"] == v0["rangliste"]
+    assert "Regel geändert am 28.12.2026, vorher 21 Trades" in vg.text(v1)

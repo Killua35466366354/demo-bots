@@ -1,0 +1,80 @@
+# Regeldatei der Strategie-Werkstatt, geschrieben am 25.12.2026, bevor eine ihrer Ideen auf echten Kursen gerechnet war.
+# Aufträge: Kiron, 25.12.2026 19:02 UTC, ein KI-System, das versteht, wie Regeln ausgesucht wurden, selbst Strategien für das nächste Jahr
+# aussucht, weiterführt, anpasst und neue entwickelt. Und 19:23 UTC, den Rückblick zum Finden, Verstehen und Anpassen nutzen, aber nicht als
+# Urteil über profitabel oder unprofitabel.
+# Vorwissen (Projektordner strategie-ki): Zehn Arten auszusuchen auf 9.864 mechanischen Fassungen, keine bestand. Wer im Rückblick bestand,
+# war im Jahr danach in 53 von 100 Fällen im Plus, knapp durchgefallene in 48, klar durchgefallene in 26 bis 39. Vom Gewinn durch Anpassen kam
+# ein Zehntel an. Eine Strategie ohne Vorteil schafft auf Demo nach 100 Trades in 23 von 100 Fällen einen Gewinnfaktor von 1,2.
+# Und 19:28 UTC, seine drei Stufen: Der Rückblick klärt, ob es die Strategie überhaupt gibt oder alles Glück war. Dann News, andere Strategien und
+# Verständnis, ob und wie sie live gehen kann. Dann Demo, und erst Demo zeigt, ob sie etwas bringt.
+# Diese Datei wird nie geändert. Eine neue Regel bekommt eine neue Datei.
+
+name: Strategie-Werkstatt
+programm: werkstatt/
+
+ideen:
+  hoechstens_je_monat: 3          # von der KI. Ideen von Kiron zählen nicht mit und werden immer gerechnet
+  form: werkstatt/ideen.py        # nur was dort steht, damit keine Idee in die Zukunft schauen kann
+  vorher:
+    - Grund, Gegenzeichen und Herkunft stehen in der Datei, und sie ist mit Prüfsumme im Buch eingetragen
+    - das Verworfen-Archiv und das Buch wurden nach derselben Idee durchsucht
+
+kurse: 5-Minuten-Kerzen ab 2015, ohne 2020 und 2021, ohne das Loch der DAX-Datei, nach allen Kosten, streng gelesen. Sind die echten Spannen der
+  letzten fünf Monate größer als die angenommenen, gelten die echten (werkstatt/speicher.py). Jeder Einstieg liegt am Anfang einer Kerze, und berührt
+  eine Kerze Stop und Ziel, zählt der Stop. Darum gibt es keine freundlichere zweite Lesart.
+
+stufe_1_rueckblick:
+  frage: Gibt es die Strategie überhaupt, oder war es Glück? Er sagt nicht, dass sie Geld verdienen wird
+  schliesst_nur_aus:              # dann kommt die Idee ins Verworfen-Archiv
+    - unter 100 Trades seit 2022 oder Kostenzahl über 1
+    - seit 2022 oder seit 2024 nach Kosten im Minus
+  glueck: "zwei Proben, erfundene Märkte und zufällige Einstiege. Beide geschafft heißt wohl kein Glück, eine heißt unklar, keine heißt wohl Glück"
+  folge: >-
+    Alles, was nicht ausgeschlossen ist, wird eingefroren und ohne Geld vorwärts gezählt, auch knapp durchgefallene. Einen Platz auf Demo kann
+    bekommen, wer mindestens eine der zwei Glücksproben geschafft hat.
+
+stufe_2_verstaendnis:             # schreibt die KI auf, bevor ein Übungs-Bot vorgeschlagen wird
+  - Woher der Gewinn kommt (Käufe, Verkäufe, Märkte, Zeiträume) und ob das zum Grund der Idee passt
+  - Welche Nachrichten und Marktlagen ihr halfen und schadeten, aus dem Live-Speicher und der Nachrichten-Tabelle
+  - Mit welchen laufenden Bots sie gleich schwankt. Ab 0,5 braucht sie einen eigenen Grund
+  - Echte Spanne, Verspätung und Gebühr der letzten fünf Monate gegen das, was sie je Trade verdient
+  - Wie sie live laufen muss (Lauf, Konto, Uhrzeit) und woran man merkt, dass sie nicht mehr funktioniert
+
+belege:                           # sieben Fragen, sie bestimmen nur die Reihenfolge für einen Platz auf Demo
+  genug_trades: {ab_2022: 100, kostenzahl_hoechstens: 1.0}
+  drei_zeitraeume: {bloecke: "2015-19, 2022-23, ab 2024, jeder im Mittel über 0", gewinnfaktor_ab_2024: 1.1}
+  andere_maerkte: {mindestens: 3, was: "Märkte außerhalb der Idee mit Mittel über 0, bei fünf oder sechs eigenen Märkten zählen diese"}
+  nachbarn: {anteil: 0.6667, was: "dieselbe Idee mit je einer etwas anderen Zahl, so viele davon über 0"}
+  erfundene_maerkte: {welten: 20, hoechstens: 1, was: "so viele Märkte ohne Vorteil dürfen im schwächsten Zeitraum gleich gut sein"}
+  zufaellige_einstiege: {zuege: 200, p_hoechstens: 0.05, was: "gleicher Wochentag, gleiche Stunde, gleiche Richtung"}
+  bedingung_hilft: {was: "mit der Bedingung je Trade besser als ohne sie"}
+auskunft: [woher der Gewinn kommt, fünf Minuten später, verschobene Kerzen, ohne die fünf besten Trades, Nachrichten der damaligen Zeit]
+
+anpassen:
+  hoechstens: 2                   # Runden je Idee über ihr ganzes Leben
+  je_runde: nur Nachbarn der Fassung, eine Änderung auf einmal, mit einem Satz warum
+  glauben: ein Zehntel der Verbesserung im Rückblick
+  danach: Die Zählung der neuen Fassung beginnt bei null, die alten Trades bleiben im Buch sichtbar
+
+stufe_3_demo:
+  weg: >-
+    Regel 14 der CLAUDE.md. Eigene Regeldatei, Pull Request, Kiron merged. Höchstens ein neuer Übungs-Bot je Woche im ganzen Projekt.
+    Zuerst kommt, wer nach Stufe 1 und 2 in Frage kommt, das höchste Vertrauen und die meisten Belege hat und auf einem Konto Platz findet. Ohne Platz wird ohne Geld gezählt.
+  pruefpunkte: [100, 200, 400]    # neue Trades, dazwischen gibt es kein Urteil
+  rechnung: werkstatt/vertrauen.py, Rückblick und neue Trades zusammen
+  hielt: zu mindestens 90 Prozent über null und die neuen Trades allein mindestens 1,65 Fehlerbreiten im Plus
+  irrtum: >-
+    Nachgerechnet vor dem Start. Eine Strategie ohne jeden Vorteil heißt nach 400 Trades in 1 bis 11 von 100 Fällen trotzdem "hielt", eine mit 0,1
+    Vorteil je Trade in 34 bis 69. Bis zu drei Viertel bleiben offen und werden weiter gezählt.
+  aus: unter 20 Prozent oder die neuen Trades allein anderthalb Fehlerbreiten im Minus, dann höchstens noch eine Anpassung oder Schluss
+
+jahrgang:                         # jedes Jahr zum 1. Januar, der erste ist 2027
+  menge: alle Fassungen aus werkstatt/baukasten.py
+  arten: [mehrere Belege, bester Rückblick, überall gut, gelernt]
+  zufall: 200 Wahlen mit denselben Grenzen
+  urteil: am Jahresende, welche Art mehr brachte als die Zufallswahlen
+  nur_auskunft: true              # aus dem Jahrgang wird allein kein Bot
+
+grenzen:
+  - Die Werkstatt sendet nie eine Order, ändert nie einen laufenden Bot und öffnet kein Konto. Für die Bots, die am 25.12.2026 schon laufen, ändert sich nichts.
+  - Echtes Geld entscheidet nur Kiron. Alle Hürden davor gelten unverändert, ein Urteil der Werkstatt ersetzt keine.

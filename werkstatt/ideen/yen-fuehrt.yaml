@@ -1,0 +1,11 @@
+name: yen-fuehrt
+herkunft: Werkstatt, 25.12.2026, das Archiv kennt den Yen nur zu festen Uhrzeiten und auf Yen-Paaren
+grund: >-
+  Viele Anleger leihen billig Yen und kaufen davon Aktien. Steigt der Yen kräftig, wird der Kredit teurer und sie müssen Aktien verkaufen. Fällt er,
+  geht es andersherum. Ein Ausbruch bei Aktien, den der Yen mitmacht, hat darum mehr Käufer oder Verkäufer hinter sich.
+falsch_wenn: Ausbrüche ohne Hilfe vom Yen sind genauso gut, oder es klappt nur beim Nikkei.
+maerkte: [NSXUSD, SPXUSD, GRXEUR, JPXJPY]
+regel: ausbruch20.k120.ohne.s3.lauf
+seite: beide
+wenn:
+  - {was: andere, maerkte: [USDJPY], stunden: 24, ueber: 0.5, mindestens: 1, art: mit}

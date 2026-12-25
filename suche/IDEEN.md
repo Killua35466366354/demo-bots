@@ -574,3 +574,7 @@ Fenstern, Paaren oder Märkten auf denselben Jahren neu rechnen.
 **Fehler-Suche in den Nachrichten-Trades** (Kirons Auftrag vom 25.12.2026, 15:41 UTC). Ergebnis `suche/ergebnis_nachrichten_fehler.md`. Bei den 72 größten von 325 Verlusten
 wurden Zölle, Angriffe oder Drohungen meist binnen zwei Tagen zurückgenommen, oder der Kurs war schon gelaufen. Das zweite gilt für Gewinner fast genauso oft. Vier Weglass-Regeln
 aus den Jahren bis Juni 2025 halfen danach in der erwarteten Richtung, aber keine ist belegt, und der Rest bleibt im Minus.
+
+**Nachrichten und Währungen** (Kirons Auftrag vom 25.12.2026, 16:03 und 16:04 UTC). Ergebnis `suche/ergebnis_nachrichten_devisen.md`, 0 von 4 bestanden, eine Regel ist knapp dran. Statt Schlagzeilen zu
+lesen, misst sie, ob eine Nachricht den zweijährigen Zins einer Währung springen ließ, und folgt ihm fünf Tage. 188 Trades ab 2024, Gewinnfaktor 1,30, p 0,029, nach Holm 0,10. Geplante Zahlen stecken nach fünf Minuten
+im Kurs, Kriege und Zölle nach einem Tag. Vor Trumps Beiträgen liefen die Kurse nur einmal auffällig, am 23.03.2026.

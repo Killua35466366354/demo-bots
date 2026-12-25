@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 474 Einträgen in `suche/VERWORFEN.md` lassen sich 205 mit Trades und Gewinnfaktor einordnen. 126 davon sind klar
-schlecht, 70 hatten zu wenig Daten für ein sicheres Nein.
+Von 482 Einträgen in `suche/VERWORFEN.md` lassen sich 210 mit Trades und Gewinnfaktor einordnen. 128 davon sind klar
+schlecht, 73 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 70 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (185) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (188) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -34,6 +34,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
 | Geduld praktisch ohne Stop | 337 | 1,40 |
 | Krypto-Band 4 Stunden, mit dem Ausbruch | 156 | 1,40 |
+| Zinssprung nur an Tagen ohne geplante große Zahl | 118 | 1,40 |
 | VIX-Sprung ab 7,5 % | 190 | 1,36 |
 | US-Indizes nach starken und schwachen Anleihe-Auktionen | 323 | 1,36 |
 | Einem Gerichtsurteil fünf Tage folgen | 21 | 1,35 |
@@ -47,6 +48,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |
 | Krypto gegen den US100 | 360 | 1,30 |
 | Aussteigen nach gelernter Tabelle aus Stand, bestem Stand und Zeit | 87 | 1,30 |
+| Einem Sprung der zweijährigen Zinsen in der Währung folgen | 188 | 1,30 |
 | Dark-Pool-Käufe (DIX) | 133 | 1,29 |
 | Coinbase-Aufschlag über 1,5 Streuungen kaufen | 217 | 1,28 |
 | Gegen Zölle und Sanktionen vom Amt | 19 | 1,28 |
@@ -56,6 +58,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Schwung nach der Fed | 89 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
 | Gold-Ausbruch aus der Spanne von 3 bis 6 Uhr Broker-Zeit | 554 | 1,21 |
+| Zinssprung nur, wenn der Kurs schon mitging | 101 | 1,21 |
 | Schwung nach der Fed, mit richtiger Uhr nachgerechnet | 105 | 1,20 |
 | VIX-Sprung auf Yen-Paaren | 204 | 1,16 |
 | Fed-Zyklus, Wochen 2, 4, 6 | 552 | 1,14 |
@@ -169,6 +172,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bild-Modell, kleines neuronales Netz (nach Jiang, Kelly und Xiu 2023) | 2.325 | 0,86 |
 | Mehrere Zeitebenen, Kauf in der Mitte der Spanne | 637 | 0,86 |
 | Chancenfenster: Ausbruch nach einem Ruck, nur solange die Bewegung jung ist | 853 | 0,86 |
+| Einer auffälligen 5-Minuten-Kerze ohne Termin folgen (Spur von Insidern) | 220 | 0,86 |
 | Tagestrend, 3 Stufen, Ziel 0,2 ATR | 5.996 | 0,85 |
 | Am letzten Swing-Tief kaufen, am letzten Swing-Hoch verkaufen, 4 Std., raus nach 2 Kerzen | 4.576 | 0,85 |
 | Gold-Staffel andersherum | 147 | 0,85 |
@@ -188,6 +192,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Bild-Modell, gewichtete Bildpunkte | 2.185 | 0,82 |
 | Tage mit ähnlicher Nachrichtenlage | 160 | 0,82 |
 | Spiegel: Vorhersage-Modell, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 2.741 | 0,81 |
+| Währungen mit steigender gegen solche mit fallender Inflation | 102 | 0,80 |
 | 4-Std.-Ausbruch auf Devisen | 955 | 0,79 |
 | Hammer, Sternschnuppe und Engulfing an alter Marke, Tag | 447 | 0,79 |
 | Gold oben in seiner Monatsspanne verkaufen, unten kaufen | 269 | 0,78 |

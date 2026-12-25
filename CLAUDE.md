@@ -73,7 +73,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert"). Was in `suche/VERWORFEN.md` steht, kommt nur mit einem neuen Gedanken zurück. Für laufende Bots ändert sich
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
-    weiter, auch die schlechten.
+    weiter, auch die schlechten. Beginnt die Zählung neu, schreibt der Bot den Zeitpunkt als `fassung_ab` in seine Karte
+    `journal/<bot>.json`. `suche/vergleich.py` zählt ihn dann allein ab da, in der Gruppe bleiben alle Trades.
 15. **Nur billige Märkte** (Kirons Wort vom 25.12.2026, 16:13 UTC: herausnehmen, "wo die Gebühren so hoch sind und die Profitabilität nicht
     irgendwie deutlich höher ist und diese Kosten easy decken kann"). Kosten sind Spread, Rutschen am Stop und Gebühr über Nacht, gemessen am
     Risiko des Trades. Neue Strategien werden nur auf US100, DAX, Gold, Nikkei, US500 und USD/JPY gesucht, dort kostet ein Trade im Mittel
@@ -174,6 +175,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Bot | Beschreibung |
 |---|---|
 | Gold-Bot C/B (`gold-cb`) | [docs/bots/gold-cb.md](docs/bots/gold-cb.md) |
+| Groß-Box, nur mit dem Tagestrend (`gold-grossbox`) | [docs/bots/gold-grossbox.md](docs/bots/gold-grossbox.md) |
 | Gold-Zonen-Bot (`gold-zonen`) | [docs/bots/gold-zonen.md](docs/bots/gold-zonen.md) |
 | Gold-Staffel, genauere Einstiege (`gold-praezise`, löst `gold-staffel` ab) | [docs/bots/gold-praezise.md](docs/bots/gold-praezise.md) |
 | Gold 4-Std.-Ausbruch (`gold-ausbruch4h`) | [docs/bots/gold-ausbruch4h.md](docs/bots/gold-ausbruch4h.md) |

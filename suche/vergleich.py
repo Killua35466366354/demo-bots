@@ -812,12 +812,19 @@ def _trades(bid: str) -> list[dict]:
     return alle
 
 
+def seit_fassung(trades: list[dict], ab: str | None) -> list[dict]:
+    """Nur die Trades, die mit der jetzigen Regel aufgingen (Feld `fassung_ab` in der Karte des Bots), ohne `ab` alle."""
+    return [t for t in trades if ab is None or (wb._ts(t.get("opened_utc")) or wb._ts(t.get("closed_utc"))) >= wb._ts(ab)]
+
+
 def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: dict | None = None,
             rp: dict | None = None, rn: dict | None = None) -> tuple[list[dict], str | None, dict[str, list[dict]]]:
     """Bots mit festem Konto (suche/mitnutzer.py), die neue Trades öffnen: eine Zeile je Bot aus seinem eigenen Journal
     (journal/<bot>.json und journal/<bot>/trades.jsonl), mit dem Aufstieg nach VORAB_aufstieg_alle.yaml (einzeln). Dazu
     die Trades je Bot für die Gruppe. Mit rh (VORAB_aufstieg_regel.yaml) steigt ein Hand-Bot mit allen Trades auf, jeder
-    andere muss zusätzlich ohne seine Hand-Ausstiege bestehen. Ein Fehler hier hält den Vergleich nie auf."""
+    andere muss zusätzlich ohne seine Hand-Ausstiege bestehen. Hat Kirons Wort die Regel eines Bots geändert (`fassung_ab` in seiner
+    Karte, Regel 14), zählt er allein erst ab da. `seit` und die Trades für die Gruppe bleiben, dort fällt nichts nach dem Ergebnis
+    weg. Ein Fehler hier hält den Vergleich nie auf."""
     try:
         from suche import mitnutzer
         from suche import zwilling as zw
@@ -839,6 +846,11 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
         alle_trades[bid] = trades
         z = karte.get("zusammenfassung") if isinstance(karte.get("zusammenfassung"), dict) else {}
         seit = str(karte.get("start") or "")[:10] or None
+        fassung, vorher = karte.get("fassung_ab"), None
+        if fassung:
+            trades = seit_fassung(alle_trades[bid], fassung)
+            vorher = kennzahlen([t for t in alle_trades[bid] if t not in trades], feld)
+        beginn = fassung or _start(trades, seit)        # ab hier zählt der Bot allein
         hand_bot = rh is not None and bid in set(rh["hand_bots"])
         ohne, hand = ohne_hand(trades, rh, J / bid / "log.jsonl")
         if mess:
@@ -847,10 +859,11 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
             auf = {"status": "keine_regel", "text": "Prüfsumme von VORAB_aufstieg_alle.yaml fehlt"}
         else:
             auf = aufstieg_bot(trades, ohne if hand and not hand_bot else None, rg_alle["einzeln"], None, feld,
-                               rg_alle["zeit"], _start(trades, seit), tag, rp)
+                               rg_alle["zeit"], beginn, tag, rp)
         out.append({"id": bid, "name": str(karte.get("name") or bid).split(" (")[0], "konto": b["konto_name"],
                     "standby": standby.grund(bid),
-                    "seit": seit, "start": _start(trades, seit), "ist": kennzahlen(trades, feld),
+                    "seit": seit, "start": _start(alle_trades[bid], seit), "ist": kennzahlen(trades, feld),
+                    **({"fassung_ab": fassung, "vor_der_fassung": vorher} if fassung else {}),
                     "einheit": "%" if feld == "pct" else "R", "nachtgebuehr_r": _gebuehr_summe(trades),
                     "urteil": urteil_text(z.get("urteil")), "vorab": karte.get("vorab"),
                     "test": _mit_nachtrag(bid, karte.get("test") or karte.get("backtest")),
@@ -858,7 +871,7 @@ def _wunsch(rg_alle: dict | None = None, tag: pd.Timestamp | None = None, rh: di
                     "neuere_haelfte": None if rg_alle is None or mess else neuere_haelfte(trades if hand_bot else ohne, feld),
                     "gezaehlt": trades if hand_bot else ohne, **({"gruppe": "messung"} if mess else {}),
                     "erster_blick": None if rg_alle is None or mess else erster_blick(
-                        trades if hand_bot else ohne, feld, _start(trades, seit), rg_alle["zeit"],
+                        trades if hand_bot else ohne, feld, beginn, rg_alle["zeit"],
                         rg_alle["einzeln"]["ab_trades"]),
                     "aufstieg": auf})
     return out, None, alle_trades
@@ -1234,7 +1247,10 @@ def text(v: dict) -> str:
             summe = f"{de(i['summe_r'])} {b.get('einheit') or 'R'}"
             auf = _auf_text(b)
             name = b["name"] + (" (Standby)" if b.get("standby") else "")
-            z.append(f"| {name} | {b['konto']} | {b['seit'] or '–'} | {i['trades']} | {summe} | "
+            if b.get("fassung_ab"):
+                name += (f" (Regel geändert am {_datum(b['fassung_ab'])}, vorher {b['vor_der_fassung']['trades']} Trades und "
+                         f"{de(b['vor_der_fassung']['summe_r'])} {b.get('einheit') or 'R'})")
+            z.append(f"| {name} | {b['konto']} | {str(b.get('fassung_ab') or b['seit'] or '–')[:10]} | {i['trades']} | {summe} | "
                      f"{de(i['pf_r'], 2, False)} | {de(i['eur'])} | {b['urteil'] or '–'} | {b['vorab'] or '–'} | {auf} |")
     z += ["", f"Der Gold-Bot zählt hier ab {GOLD_START[:10]} {GOLD_START[11:16]} UTC (seit dem Stop 1 x ATR). Der "
           "Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen."]

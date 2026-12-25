@@ -11,6 +11,11 @@ Rückgang 67,7 R (berichtigt am 23.12.2026). Ab 01/2024 sind es nur 1,13, unter 
 suche/VORAB_gold_grossbox.yaml, Prüfsumme im Protokoll vor dem ersten Trade, ohne passende Prüfsumme öffnet der Bot
 nichts.
 
+Nur mit dem Tagestrend (Kirons Wort vom 25.12.2026 16:38 UTC, alles soll raus, was zu viel kostet): Seit
+suche/VORAB_gold_grossbox_trend.yaml öffnet der Bot nur noch Trades in Richtung des Tagestrends, dieselbe Rechnung wie bei
+gold-praezise. Alles andere bleibt. Der erste Lauf mit dieser Regel setzt `fassung_ab` in state.json, ab da zählen Urteil,
+Sicherung und die 100 Demo-Trades neu. Jeder ausgelassene Trade steht mit Kurs und Stopabstand in log.jsonl.
+
 Regeln (gold/tiktok_schatten.gross_box, kerze=False, auf 15-Min.-Bid-Kerzen):
 - Große Box = SuperTrend 20/2 auf fertigen 1-Std.-Kerzen und letzter 4-Std.-Strukturbruch zeigen gleich, sie endet,
   sobald eine der beiden dreht. Einstiege nur in Boxrichtung (Kauf und Verkauf): bei Beginn der Box, bei jedem
@@ -73,23 +78,34 @@ KEY = "VORAB_gold_grossbox sha256 "
 JDIR = ROOT / "journal" / "gold-grossbox"
 COCKPIT = ROOT / "journal" / "gold-grossbox.json"
 GOLD_BOT_DATEIEN = sb.GOLD_BOT_DATEIEN
-TREND_FRIST = pd.Timedelta(hours=2)   # so lange nach dem Einstieg versucht der Bot, den Tagestrend zu notieren
+VORAB_TREND = ROOT / "suche" / "VORAB_gold_grossbox_trend.yaml"
+KEY_TREND = "VORAB_gold_grossbox_trend sha256 "
+TREND_LESBAR_AB = pd.Timedelta(hours=22, minutes=1)     # der Handelstag endet um 22 Uhr UTC, ab dann gilt der neue Tagestrend
+TREND_AUS = "gegen den Tagestrend"
 SEITE = {1: "Kauf", -1: "Verkauf"}
 REGEL = ("Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in "
-         "Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch), höchstens 3 offen. Ein Drittel "
-         "bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.")
-TEST = ("Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter "
+         "Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch) und nur mit dem Tagestrend, höchstens "
+         "3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.")
+TEST_TREND = ("Nur mit dem Tagestrend: 01/2024 bis 10/2026 876 Trades (5,9 je Woche), GF 1,34, +142 R, 1,5-fache Kosten 1,26, "
+              "größter Rückgang 54 R. 2022 und 2023 GF 1,05. Kein Beweis: Es ist die beste von 32 Fassungen, und 2015 bis 2018 half "
+              "der Trend nicht. ")
+TEST = ("Ohne den Tagestrend, Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter "
         "Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt "
         "am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und "
         "dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.")
 
 
 def vorab_ok() -> bool:
-    """Ist suche/VORAB_gold_grossbox.yaml mit seiner Prüfsumme im Protokoll festgelegt?"""
+    """Sind beide Regeldateien (Groß-Box und Tagestrend) mit ihren Prüfsummen im Protokoll festgelegt?"""
     from suche.runde1 import journal_lines, last_value, sha256_text
-    if not VORAB.exists():
-        return False
-    return last_value(journal_lines(), KEY) == sha256_text(VORAB.read_text(encoding="utf-8"))
+    zeilen = journal_lines()
+    return all(p.exists() and last_value(zeilen, key) == sha256_text(p.read_text(encoding="utf-8"))
+               for p, key in ((VORAB, KEY), (VORAB_TREND, KEY_TREND)))
+
+
+def seit_regel(trades: list[dict], ab: str | None) -> list[dict]:
+    """Die Trades, die nach der jetzigen Regel (mit Tagestrend) aufgingen. Ohne `ab` gibt es noch keine."""
+    return [t for t in trades if ab and pd.Timestamp(t["opened_utc"]) >= pd.Timestamp(ab)]
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -173,6 +189,7 @@ class Lauf:
         self.st.setdefault("trades", 0)
         self.andere_gold: list[str] = []
         self.versucht: set[str] = set()       # Teile, die dieser Lauf schon schließen wollte: je Lauf ein Versuch
+        self.trend: dict | None = None        # der Tagestrend für diesen Lauf (trend_holen), ohne ihn kein Einstieg
 
     def ev(self, event: str, **kw) -> None:
         self.log.append({"time": self.stamp, "event": event, **kw})
@@ -300,8 +317,9 @@ class Lauf:
                               **{k: bool(t.get(k)) for k in ("selbst", "geschaetzt")}} for t in tr["teile"]], "erstes_ziel": tr.get("tp1"),
                    "tagestrend": tr.get("tagestrend"), "tagestrend_tag": tr.get("tagestrend_tag")}
             self.fertige.append(rec)
-            self.st["summe_r"] = round(float(self.st["summe_r"]) + rec["r"], 3)
-            self.st["trades"] = int(self.st["trades"]) + 1
+            if seit_regel([rec], self.st.get("fassung_ab")):          # ein Trade von vor der Regel zählt nicht mit
+                self.st["summe_r"] = round(float(self.st["summe_r"]) + rec["r"], 3)
+                self.st["trades"] = int(self.st["trades"]) + 1
             self.ev("Trade fertig", trade=tr["id"], seite=rec["seite"], r=rec["r"], pnl_eur=rec["pnl_eur"])
         self.st["offen"] = rest
         if self.st.get("pausiert") is None and self.st["summe_r"] <= PAUSE_R:
@@ -375,7 +393,11 @@ class Lauf:
         if self.st.get("pausiert"):
             gruende.append(f"Pause ab {PAUSE_R:.0f} R")
         if not vorab_ok():
-            gruende.append("VORAB_gold_grossbox.yaml nicht festgelegt")
+            gruende.append("VORAB_gold_grossbox.yaml oder VORAB_gold_grossbox_trend.yaml nicht festgelegt")
+        if self.trend is None:
+            gruende.append("Tagestrend nicht lesbar")
+        elif self.trend["wert"] != d:
+            gruende.append(TREND_AUS)
         offen = [tr for tr in self.st["offen"] if any(t["offen"] for t in tr["teile"])]
         if len(offen) >= MAX_OFFEN:
             gruende.append(f"schon {MAX_OFFEN} Trades offen")
@@ -401,13 +423,13 @@ class Lauf:
         info = {"seite": SEITE[d], "art": sig.get("art"), "kerze": str(t_ph), "signal": sig["signal"],
                 "dist": round(dist, 2)}
         if gruende:
-            self.ev("Einstieg ausgelassen", **info, gruende=gruende)
+            self.ev("Einstieg ausgelassen", **info, kurs=q.offer if d > 0 else q.bid, gruende=gruende)
             return
         abst = [ZIEL_R * dist, None]
         tr = {"id": f"{t_ph:%Y-%m-%dT%H:%M}", "art": sig.get("art"), "richtung": d, "signal": sig["signal"],
               "einstieg_zeit": str(t_ph), "opened_utc": self.stamp, "dist": round(dist, 2),
               "sim_einstieg": sig["einstieg"], "size_geplant": round(sum(sizes), 8), "teile": [], "tp1": False,
-              "einstand": None, "box_ende": None}
+              "einstand": None, "box_ende": None, "tagestrend": self.trend["wert"], "tagestrend_tag": self.trend["tag"]}
         if not self.send:
             self.ev("würde " + ("kaufen" if d > 0 else "verkaufen"), **info, groessen=sizes,
                     ziele=[None if a is None else round(a, 2) for a in abst])
@@ -448,23 +470,32 @@ class Lauf:
                     teile=[{k: t[k] for k in ("dealId", "size", "entry", "stop", "ziel")} for t in tr["teile"]])
 
 
-    # ---- Tagestrend mitschreiben ----
+    # ---- Tagestrend ----
 
-    def trend_notieren(self) -> None:
-        """Schreibt an jeden neuen Trade den Tagestrend beim Einstieg (1 aufwärts, -1 abwärts, 0 unklar), dieselbe Rechnung wie bei
-        `gold-praezise`. Nur eine Notiz für das echte Konto (Kosten-Regel, CLAUDE.md Regel 15): Der Trade ist schon offen, kein
-        Einstieg und kein Ausstieg hängt davon ab. Klappt es nicht, versucht es der nächste Lauf, nach TREND_FRIST bleibt es leer."""
-        ohne = [tr for tr in self.st["offen"] if tr.get("tagestrend") is None and self.now - pd.Timestamp(tr["opened_utc"]) <= TREND_FRIST]
-        if not ohne:
+    def neue_fassung(self) -> None:
+        """Der erste Lauf mit dem Tagestrend: Zählung und Sicherung beginnen bei null, die alten Trades bleiben im Buch."""
+        if not self.st.get("fassung_ab") and self.send and vorab_ok():
+            self.st.update(fassung_ab=self.stamp, summe_r=0.0, trades=0)
+            self.ev("ab jetzt nur mit dem Tagestrend")
+
+    def trend_holen(self) -> None:
+        """Der Tagestrend (1 aufwärts, -1 abwärts, 0 unklar), dieselbe Rechnung wie bei `gold-praezise`. Er steht mit dem Tag, aus dem
+        er kommt, in state.json und gilt bis zum nächsten Ende des Handelstags. Klappt das Lesen nicht, versucht es jeder Lauf wieder,
+        bis dahin öffnet der Bot nichts Neues."""
+        alt = self.st.get("trend") or {}
+        if alt and self.now < pd.Timestamp(alt["gilt_bis"]):
+            self.trend = alt
             return
         try:
             from suche import gold_praezise_bot as gp
             from suche import krypto4h_bot as kb
             stunden = kb.stundenkerzen(self.client, EPIC, self.now - pd.Timedelta(days=gp.TAGE), self.now)
-            for tr in ohne:
-                tr["tagestrend"], tr["tagestrend_tag"] = gp.tagestrend(stunden, pd.Timestamp(tr["opened_utc"]))
-        except Exception as err:            # noqa: BLE001 - die Notiz hält den Bot nie auf
-            self.ev("Tagestrend nicht notiert", fehler=f"{type(err).__name__}: {str(err)[:200]}")
+            wert, tag = gp.tagestrend(stunden, self.now)
+        except Exception as err:            # noqa: BLE001 - offene Trades führt der Bot trotzdem weiter
+            self.ev("Tagestrend nicht lesbar", fehler=f"{type(err).__name__}: {str(err)[:200]}")
+            return
+        ende = self.now.normalize() + TREND_LESBAR_AB
+        self.trend = self.st["trend"] = {"wert": wert, "tag": tag, "gilt_bis": str(ende if self.now < ende else ende + pd.Timedelta(days=1))}
 
 
 def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[dict, list[dict], list[dict], dict]:
@@ -489,6 +520,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
         lauf.q = q = quote_from_market(client.market(EPIC), None)
         q.eur_rate = eur_rate(client, q.currency, {})
         gold = [p for p in client.positions() if p.get("market", {}).get("epic") == EPIC]
+        lauf.neue_fassung()
         lauf.abgleich(gold)
         lauf.buchen()
         meine = {t["dealId"] for tr in lauf.st["offen"] for t in tr["teile"]}
@@ -507,9 +539,11 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
             trades, gd = modell(b, n)
             lauf.fuehren(int(gd[n]))
             lauf.buchen()
+            if q.tradeable:                 # vor dem Einstieg, bei geschlossenem Markt fehlt noch der letzte Tagesschluss
+                lauf.trend_holen()
+                blick["tagestrend"] = {1: "aufwärts", -1: "abwärts", 0: "unklar"}[lauf.trend["wert"]] if lauf.trend else "nicht lesbar"
             lauf.einstieg(b, n, trades, gold, fremde, available)
             blick.update(blick_auf(b, n, trades, gd))
-        lauf.trend_notieren()
         lauf.st["stand"] = lauf.stamp
         return lauf.st, lauf.log, lauf.fertige, blick
     finally:
@@ -537,6 +571,8 @@ def status(st: dict, blick: dict) -> str:
     offen = [tr for tr in st.get("offen", []) if any(t["offen"] for t in tr["teile"])]
     box = (blick or {}).get("grosse_box")
     teil = f"große Box: {box}" if box else "wartet auf Kerzen"
+    if (blick or {}).get("tagestrend"):
+        teil += f", Tagestrend {blick['tagestrend']}"
     if not offen:
         return f"kein Trade offen, {teil}"
     seiten = ", ".join(f"{SEITE[tr['richtung']]} ab {tr['teile'][0]['entry']:.2f}" for tr in offen)
@@ -546,11 +582,13 @@ def status(st: dict, blick: dict) -> str:
 def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
     return {"bot": BOT_ID, "name": NAME, "konto": f"{KONTO_NAME} …" + KONTO[-4:], "stand": st.get("stand"),
             "start": st.get("start"), "pausiert": st.get("pausiert"), "status": status(st, blick), "regel": REGEL,
-            "backtest": TEST, "vorab": "suche/VORAB_gold_grossbox.yaml", "vorab_ok": vorab_ok(),
+            "fassung_ab": st.get("fassung_ab"), "backtest": TEST_TREND + TEST, "vorab": "suche/VORAB_gold_grossbox_trend.yaml",
+            "vorab_ok": vorab_ok(),
             "offen": [{k: tr.get(k) for k in ("id", "art", "richtung", "einstieg_zeit", "dist", "tp1", "einstand")} |
                       {"teile": [{k: t.get(k) for k in ("size", "entry", "stop", "ziel", "offen")} for t in tr["teile"]]}
                       for tr in st.get("offen", [])],
-            "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick}
+            "zusammenfassung": bewertung(seit_regel(alle_trades, st.get("fassung_ab"))),
+            "alle_seit_start": {k: v for k, v in bewertung(alle_trades).items() if k != "urteil"}, "letzte_trades": alle_trades[-10:], "blick": blick}
 
 
 def schreiben(st: dict, log: list[dict], fertige: list[dict], blick: dict, jdir: Path = JDIR,

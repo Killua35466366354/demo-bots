@@ -17,7 +17,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | Bot | Aufgabe | Plan im Monat |
 |---|---|---|
 | **Weg zu echtem Geld** | *stehen auf der Liste für das eine Bot-Konto* | |
-| `gold-grossbox` | Hauptverdiener, handelt am häufigsten. Verdient seine Kosten aber nur 1,6-fach (ab 2022) und 1,9-fach (ab 2024), zu wenig für Regel 15 in `CLAUDE.md`. Auf Demo läuft er unverändert weiter, weil `gold-praezise`, `gold-karte`, `verbund` und `wochenplan` seine Trades nachmachen. Echtes Geld höchstens ab Februar und nur für Trades mit dem Tagestrend (2,6-fach und 3,5-fach). Den Trend schreibt er zu jedem neuen Trade ins Journal | 11 € |
+| `gold-grossbox` | Hauptverdiener, handelt am häufigsten. Öffnet seit dem PR vom 25.12.2026 nur noch Trades mit dem Tagestrend, weil er mit allen Trades seine Kosten nur 1,6-fach (ab 2022) und 1,9-fach (ab 2024) verdiente, zu wenig für Regel 15 in `CLAUDE.md`. Mit dem Trend sind es 2,6-fach und 3,5-fach. Seine 100 Trades zählen neu, echtes Geld höchstens ab Februar | 13 € |
 | `gold-zonen` | Gold an Zonen, wenige Trades mit weitem Ziel | 5 € |
 | `gold-cb` | seltene große Gewinne in Gold, Urteil nach eigenem Plan Ende Januar | 2 € |
 | `gold-ausbruch4h` | ruhiger Gold-Bot mit weitem Stop, die Kosten sind fast null | 2 € |
@@ -32,7 +32,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `r7-nasdaq-noise-long`, `williams-us` | dasselbe mit anderem Signal, sehr selten | zusammen 1 € |
 | `spaetmelder-short` | der einzige Bot, der an fallenden Aktien verdient | noch keine Zahl |
 | fünf `uebung-*` | neue Ideen auf Gold und Krypto, erstes Urteil nach 15 Trades | zusammen 16 € |
-| `gold-praezise` | probt die Groß-Box nur mit dem Tagestrend, also den Plan für das echte Konto, mit früherem Gewinn | 3 € |
+| `gold-praezise` | macht die Trades der Groß-Box einzeln nach, nimmt den Gewinn früher (alles bei 1,5 R) und meidet die US-Termine | 3 € |
 | **Messen** | *beantworten eine Frage* | |
 | `v1-regelmaessig` | zeigt, wie 1.000 € mit 2 % Einsatz wachsen, wenn nur regelmäßige Bots kopiert werden | eigenes Konto |
 | `verbund` | misst, ob ein kluger Einsatz je Trade mehr bringt als ein fester | eigenes Konto |

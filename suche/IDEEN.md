@@ -626,3 +626,8 @@ Woche im November 2024. Sechs Siebe halbierten Verluste und Gewinne zugleich.
 **Aus Minus-Trades noch Gewinn holen** (Kirons Auftrag vom 25.12.2026, 16:52 UTC). Ergebnis `suche/ergebnis_gegeneinander.md`, durchgefallen. In den Lernjahren verlor noch einmal einsteigen immer, Umdrehen am
 Stop brachte rund null. Die einzige Spur, eine Position schließen, wenn der Stop eines gegenläufigen Bots fällt (+50 R), kostete ab 2024 15 R (137 Positionen, p 0,85). Seit dem 26.12.2026 zählt der
 Minus-Prüfer im Projektordner `verbesserung/minus-pruefer/` acht andere Ausgänge an den echten Demo-Trades nach vorn, mit festen Blicken bei 100, 200 und 400 Trades.
+
+**Umdrehen nur im passenden Moment, länger drinbleiben, nachlegen** (Kirons Aufträge vom 25.12.2026, 17:28 UTC). Ergebnis `suche/ergebnis_umdrehen_wahl.md`. Umdrehen in den Trend (155 Trades, -9,3 R) und nach
+einer gelernten Schätzung (372 Trades, -14,1 R) fielen ab 2024 durch. Früher aus dem Minus raus kostet umso mehr, je früher (nach 1 Stunde -175 R, nach 1 Tag -7 R), beim Comeback raus auch, länger drinbleiben als
+der Bot bringt nichts. Bestanden hat Nachlegen: War ein Trade ein halbes R im Minus und schließt wieder ein Viertel R im Plus, ein zweiter Einsatz (695 Trades, Gewinnfaktor 1,61, ohne einen Ausreißer 1,49 und
++118 R). Kandidat für einen Übungs-Bot.

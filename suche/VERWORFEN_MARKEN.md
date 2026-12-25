@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 485 Einträgen in `suche/VERWORFEN.md` lassen sich 210 mit Trades und Gewinnfaktor einordnen. 128 davon sind klar
-schlecht, 73 hatten zu wenig Daten für ein sicheres Nein.
+Von 503 Einträgen in `suche/VERWORFEN.md` lassen sich 226 mit Trades und Gewinnfaktor einordnen. 135 davon sind klar
+schlecht, 82 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 73 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (191) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (193) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -22,6 +22,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gold-Zonen nur bei Ruhe, 200-Tage-Linie und 4-Std.-Trend | 99 | 3,63 |
 | Chancenfenster auf Coins durchgesiebt: nur wenn viele Coins mitziehen und die Bewegung zwei Tage alt ist | 166 | 2,92 |
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
+| Binance wirft einen Coin raus oder gibt ihm ein Warnschild | 110 | 1,77 |
 | Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |
 | Gold-Zonen nur auf Märkten, die gerade gleichmäßig wachsen | 162 | 1,65 |
 | Andere Ausstiege für US100-Rücksetzer, Nasdaq Noise Long und DAX-Scalper | 423 | 1,64 |
@@ -30,6 +31,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
 | Gold nach einem plötzlichen Sprung mit der Bewegung gehen | 212 | 1,48 |
 | Gold-Sprung mit sichtbarem Grund, mit der Bewegung gehen | 140 | 1,44 |
+| Firma legt ihre Aktien zusammen | 16 | 1,44 |
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
 | VIX-Sprung auf DAX, FTSE, Nikkei | 204 | 1,41 |
 | Geduld praktisch ohne Stop | 337 | 1,40 |
@@ -38,6 +40,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung ab 7,5 % | 190 | 1,36 |
 | US-Indizes nach starken und schwachen Anleihe-Auktionen | 323 | 1,36 |
 | Einem Gerichtsurteil fünf Tage folgen | 21 | 1,35 |
+| Coin fällt nach einer neuen Aufnahme an einer großen Börse | 144 | 1,35 |
 | Geduld mit Notstop | 419 | 1,34 |
 | Dem Zwei-Stunden-Stoß bei Bitcoin und Ether 21 Stunden folgen | 570 | 1,34 |
 | 4-Std.-Ausbruch auf Silber | 139 | 1,33 |
@@ -54,8 +57,10 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gegen Zölle und Sanktionen vom Amt | 19 | 1,28 |
 | Ausbruch aus einem Dreieck, Tag | 191 | 1,27 |
 | Bruch des 20-Tage-Hochs nur in der Heimatzeit | 337 | 1,27 |
+| Quartalszahlen bleiben zwei Wochen länger aus als im Vorjahr | 318 | 1,27 |
 | Acht Chart-Muster mit berichtigten Wendepunkten | 195 | 1,26 |
 | Schwung nach der Fed | 89 | 1,25 |
+| Firma verkauft in den Kurssprung neue Aktien | 41 | 1,25 |
 | 4-Std.-Ausbruch auf Krypto | 319 | 1,23 |
 | Gold-Ausbruch aus der Spanne von 3 bis 6 Uhr Broker-Zeit | 554 | 1,21 |
 | Zinssprung nur, wenn der Kurs schon mitging | 101 | 1,21 |
@@ -66,6 +71,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Mittel aus vier Nachrichten-Verfahren | 168 | 1,12 |
 | Umschichtung zum Monatsende | 274 | 1,11 |
 | Gold-Ausbruch nach dreimal hoch und runter im Handelstag | 494 | 1,11 |
+| Aus dem S&P 500, 400 oder 600 geworfen, dann kaufen | 79 | 1,11 |
 | Trend-Rücksetzer des US500-Bots auf Einzelaktien | 411 | 1,10 |
 | Rechenmodell für die Gold-Richtung in der Nacht (21 bis 9 Uhr) | 500 | 1,08 |
 | Bollinger Krypto mit einem Trade je Signal, auf Tageskerzen oder mit Ausstieg im Band | 50 | 1,08 |
@@ -76,6 +82,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gold-Staffel andersherum mit neuem Stop oder nach Lage | 94 | 1,00 |
 | Leerverkauf nur bei Betrugsvorwurf | 70 | 1,00 |
 | Nachrichten-Ketten, erst Geschichte A, dann B | 160 | 1,00 |
+| Der Index springt allein, Gold und Dollar nicht | 145 | 1,00 |
 | Dienstag-Regel US-Indizes | 87 | 0,99 |
 | Gold plötzlich gegen den Tagestrend, auf die Rückkehr in den Trend wetten | 133 | 0,99 |
 | Die Börse im Schreck nach Krieg oder Zöllen kaufen | 47 | 0,98 |
@@ -83,6 +90,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Die nächste Schlagzeile vorhersagen und danach handeln | 136 | 0,93 |
 | Schlechte Nachrichten-Trades vorher weglassen (vier Regeln) | 130 | 0,93 |
 | US100 Kanal, nur Käufe | 163 | 0,92 |
+| Nach einem Verlust umdrehen, nur in den Trend | 155 | 0,91 |
 | Krypto short nach eigenem Schocktag | 29 | 0,84 |
 | Gegen eine übertriebene Bewegung nach einer Nachricht | 84 | 0,84 |
 | Williams %R (Tag bis 16 Uhr New York) auf EUR/GBP | 60 | 0,83 |
@@ -90,6 +98,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gegen den Schreck beim Ausfall eines Rohstoffs | 16 | 0,68 |
 | Trump schreibt über Iran, mit Öl folgen | 23 | 0,68 |
 | Dollar kaufen, wenn Aktien und Gold zugleich fallen | 9 | 0,65 |
+| US-Zahl wird bis zum Abend umgedreht | 23 | 0,58 |
 | Gold/Silber-Paar täglich (Verhältnis kehrt zum Schnitt zurück) | 18 | 0,53 |
 
 ## Genug Daten, andere Hürde
@@ -113,6 +122,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Alle 15 Minuten den Markt prüfen und früher aussteigen | 5.947 | 1,21 |
 | Erste Kerze und EMA 12 (TikTok) | 2.807 | 1,18 |
 | Zwei-Stunden-Stoß bei Bitcoin und Ether, nur in Richtung des 20-Tage-Trends | 1.741 | 1,18 |
+| Sprung-Leser mit 23 Merkmalen | 2.468 | 1,16 |
 | 4-Std.-Ausbruch DAX, FTSE, Nikkei mit vier Startzeiten | 1.589 | 1,08 |
 | Gewinne in Stufen sichern, 5, 10 und 15 € | 5.947 | 1,08 |
 | Bollinger + RSI Krypto umgedreht, Stop 1,5 ATR, Ziel 2 R | 1.150 | 1,07 |
@@ -120,6 +130,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,5 ATR | 1.805 | 1,06 |
 | Vorhersage-Modell, 3 Stufen, Ziel 0,5 ATR | 2.438 | 1,05 |
 | Gemeinsamer Fehlausbruch verwandter Märkte | 705 | 1,05 |
+| Gute Zahlen und der Kurs fällt, und umgekehrt | 732 | 1,04 |
 | Chancenfenster, nur wenn die Zeitungen gerade viel über Politik oder Krieg schreiben | 325 | 1,02 |
 | ICT Silver Bullet | 1.298 | 1,01 |
 | Vorhersage-Modell, Bollinger-Band, Ziel 0,2 ATR | 2.659 | 1,01 |
@@ -145,6 +156,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Hebel-Fonds, letzte halbe Stunde | 278 | 0,94 |
 | Bündel aus allem, was im Rückblick ab 1,15 lag | 2.285 | 0,94 |
 | Kirons Pine A und B auf 21 Märkten | 2.390 | 0,94 |
+| Nach einem Verlust umdrehen, wenn eine gelernte Schätzung ja sagt | 372 | 0,94 |
 | Bollinger + RSI Krypto umgedreht (gespiegelt) | 1.667 | 0,93 |
 | Ausbruch über das Hoch oder Tief der Vorwoche | 295 | 0,93 |
 | Bild-Modell, die 100 ähnlichsten alten Charts | 2.390 | 0,92 |
@@ -155,6 +167,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Ausbruch aus einem Dreieck, 4 Std. | 1.202 | 0,91 |
 | Mehrere Zeitebenen, Ausbruch über das alte Hoch | 1.245 | 0,91 |
 | Rechenmodell für die Gold-Richtung am Tag (9 bis 21 Uhr) | 439 | 0,91 |
+| Aktie springt stark mit Meldung, mitgehen | 566 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
@@ -164,6 +177,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Tracker, früher raus wenn der Trade schon weiter oben war | 3.072 | 0,88 |
 | Den schwächeren Index kaufen und den stärkeren verkaufen | 449 | 0,88 |
 | Ausbruch aus einer ruhigen Zone mit Platz | 734 | 0,87 |
+| Coin steigt an einem Tag um mindestens 30 %, dagegen wetten | 481 | 0,87 |
 | Bollinger-Band mit RSI | 4.085 | 0,86 |
 | Bollinger + RSI umgedreht (gespiegelt) | 4.001 | 0,86 |
 | Spiegel: ohne Vorhersage, Bollinger, Stop 0,2 ATR, Ziel am alten Stop | 5.329 | 0,86 |
@@ -203,9 +217,11 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | KI liest Charts mit bloßem Auge, nur sichere Antworten | 254 | 0,76 |
 | Verfallstag-Morgen in New York | 134 | 0,75 |
 | Nach einem Bericht von Leerverkäufern leerverkaufen | 158 | 0,75 |
+| Aktie springt stark ohne Meldung, dagegen wetten | 207 | 0,75 |
 | Fahne nach steilem Mast, 4 Std. | 162 | 0,74 |
 | Gold oben in seiner Drei-Monats-Spanne verkaufen, unten kaufen | 282 | 0,73 |
 | Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |
+| Firma meldet, ihre interne Kontrolle sei nicht wirksam | 94 | 0,72 |
 | Doppeltop und Doppelboden, Tag | 206 | 0,70 |
 | Bollinger Krypto andersherum | 1.155 | 0,70 |
 | Einem Sprung mit klarer Nachricht folgen | 107 | 0,70 |

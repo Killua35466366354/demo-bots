@@ -685,3 +685,7 @@ Fed, Inflation und Arbeitsmarkt und nur in der Richtung der ersten Stunde. Seit 
 2015 bis 2018 waren es 38. Zehn Termine brachten 571 von 773 €. Der Kurs selbst läuft nach der ersten Stunde nicht weiter, der Vorteil braucht den Einstieg eines Bots. Als Kopierer gerechnet 2024 bis 10/2026 Gewinnfaktor 2,0, 2022/23 2,2,
 2015 bis 2018 1,1. Die vorher aufgeschriebene Hürde (eigener Anteil in allen drei Zeiträumen über null) ist an 2015 bis 2018 knapp gescheitert. Der Übungs-Bot `mit-nachricht` prüft es ab dem 11.01.2027 mit Spielgeld. Nicht erneut
 auf denselben Jahren rechnen.
+
+**Wie sucht man Regeln für das nächste Jahr aus?** (Kirons Auftrag vom 25.12.2026, 19:02 UTC). Zehn Arten auf 9.864 mechanischen Fassungen, sechs Märkte, je Jahr nur mit dem Wissen von damals (2018, 2019, 2022 bis 2026), 0 von 10
+bestanden. Der beste Rückblick versprach bei 20 € üblicher Woche 544 € im Jahr und brachte im Mittel −36 €. Am nächsten kam, wer mehrere Belege zugleich verlangt (p 0,0055, nötig 0,005). Der Rückblick erkennt Verlierer gut und Gewinner kaum,
+vom Anpassen kommt ein Zehntel an. Daraus entstand die Strategie-Werkstatt (`docs/bots/strategie-werkstatt.md`). Mit denselben Kerzen nicht noch einmal nach einer besseren Art auszusuchen suchen.

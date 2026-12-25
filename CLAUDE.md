@@ -207,6 +207,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Mit der Nachricht, kopiert 15 Bots nur nach großen US-Zahlen und nur in deren Richtung (`mit-nachricht`) | [docs/bots/mit-nachricht.md](docs/bots/mit-nachricht.md) |
 | Gold-Aufpasser, nur Papier, bewertet jeden Trade der vier Gold-Bots und zählt mit, was weniger Einsatz bei Warnung gebracht hätte (`gold-aufpasser`) | [docs/bots/gold-aufpasser.md](docs/bots/gold-aufpasser.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
+| Strategie-Werkstatt, sucht und prüft jeden Monat neue Ideen, kein Bot und keine Order (`werkstatt/`) | [docs/bots/strategie-werkstatt.md](docs/bots/strategie-werkstatt.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
 
 ## Arbeiten im Repo

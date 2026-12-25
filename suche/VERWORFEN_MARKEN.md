@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 542 Einträgen in `suche/VERWORFEN.md` lassen sich 236 mit Trades und Gewinnfaktor einordnen. 139 davon sind klar
-schlecht, 86 hatten zu wenig Daten für ein sicheres Nein.
+Von 553 Einträgen in `suche/VERWORFEN.md` lassen sich 239 mit Trades und Gewinnfaktor einordnen. 141 davon sind klar
+schlecht, 87 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 86 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (222) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (230) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -22,7 +22,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gold-Zonen nur bei Ruhe, 200-Tage-Linie und 4-Std.-Trend | 99 | 3,63 |
 | Chancenfenster auf Coins durchgesiebt: nur wenn viele Coins mitziehen und die Bewegung zwei Tage alt ist | 166 | 2,92 |
 | Gold im ruhigen Aufwärtstrend eine Woche kaufen | 48 | 2,17 |
-| Trades der Bots nur in Richtung der ersten Stunde nach Fed, Inflation und Arbeitsmarkt | 218 | 2,01 |
+| Trades der Bots nur in Richtung der ersten Stunde nach Fed, Inflation und Arbeitsmarkt | 218 | 2,00 |
 | Coinbase-Aufschlag über 2,0 Streuungen kaufen | 93 | 1,96 |
 | Binance wirft einen Coin raus oder gibt ihm ein Warnschild | 110 | 1,77 |
 | Gold über dem Hoch der letzten 15 Tage kaufen, kurzer Stop | 128 | 1,73 |
@@ -32,6 +32,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Nach einer Zolldrohung von Trump kaufen | 35 | 1,58 |
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
 | Gold nach einem plötzlichen Sprung mit der Bewegung gehen | 212 | 1,48 |
+| Kupfer gegen seine letzten vier Wochen, nur wenn Gold still ist | 103 | 1,45 |
 | Gold-Sprung mit sichtbarem Grund, mit der Bewegung gehen | 140 | 1,44 |
 | Firma legt ihre Aktien zusammen | 16 | 1,44 |
 | VIX-Sprung, zwei Tage halten | 124 | 1,42 |
@@ -176,6 +177,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Mehrere Zeitebenen, Ausbruch über das alte Hoch | 1.245 | 0,91 |
 | Rechenmodell für die Gold-Richtung am Tag (9 bis 21 Uhr) | 439 | 0,91 |
 | Aktie springt stark mit Meldung, mitgehen | 566 | 0,91 |
+| Ausbruch bei Aktien, wenn der Yen mitmacht | 369 | 0,91 |
 | 4-Std.-Ausbruch auf US-Indizes | 332 | 0,90 |
 | Montagsbereich mit Ziel 1 R | 286 | 0,90 |
 | KI liest Charts mit bloßem Auge, echt und gespiegelt einig | 485 | 0,90 |
@@ -232,6 +234,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Gold oben in seiner Drei-Monats-Spanne verkaufen, unten kaufen | 282 | 0,73 |
 | Tokio-Eröffnung nach einem US-Schreck | 115 | 0,72 |
 | Firma meldet, ihre interne Kontrolle sei nicht wirksam | 94 | 0,72 |
+| Schub auf mehreren Börsen am selben Tag | 406 | 0,71 |
 | Doppeltop und Doppelboden, Tag | 206 | 0,70 |
 | Bollinger Krypto andersherum | 1.155 | 0,70 |
 | Einem Sprung mit klarer Nachricht folgen | 107 | 0,70 |

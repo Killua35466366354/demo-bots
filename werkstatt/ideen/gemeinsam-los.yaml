@@ -1,0 +1,14 @@
+name: gemeinsam-los
+herkunft: >-
+  Werkstatt, 25.12.2026, aus der Untersuchung (was auf mehreren Märkten zugleich gilt, hielt am ehesten). Verwandt und durchgefallen sind im Archiv
+  chancen-sieb-maerkte (mehrere der 21 Märkte mit Ruck in 3 Tagen als Sieb vor kurzen Fenstern) und schwarm-nachbarn (gemeinsamer Fehlausbruch). Neu
+  ist hier der Schub selbst als Einstieg, nur auf vier Börsen und am selben Tag.
+grund: >-
+  Laufen mehrere Börsen an einem Tag in dieselbe Richtung, schichten große Fonds ganze Aktienmärkte um. Das dauert mehrere Tage, weil sie nicht
+  alles auf einmal handeln können. Wer am ersten Tag dagegenhält, muss später teurer zurück.
+falsch_wenn: Der Schub ist ohne die anderen Börsen genauso gut, oder nur eine einzelne Börse verdient.
+maerkte: [NSXUSD, SPXUSD, GRXEUR, JPXJPY]
+regel: schub1.k240.ohne.s3.lauf
+seite: beide
+wenn:
+  - {was: andere, maerkte: [NSXUSD, SPXUSD, GRXEUR, JPXJPY], stunden: 24, ueber: 0.5, mindestens: 2, art: mit}

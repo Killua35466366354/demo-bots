@@ -1,0 +1,11 @@
+name: gold-gegen-dollar
+herkunft: Werkstatt, 25.12.2026, Gegenstück zur verworfenen Wette gegen Gold, das ohne den Dollar läuft
+grund: >-
+  Gold wird in Dollar gehandelt. Bricht Gold aus und der Dollar bewegt sich zugleich andersherum, kaufen Anleger aus aller Welt Gold statt Dollar.
+  Solche Umschichtungen laufen weiter. Bricht Gold ohne den Dollar aus, war es oft nur eine Meldung vom Tag.
+falsch_wenn: Goldausbrüche ohne den Dollar sind genauso gut, oder nur Käufe seit 2024 verdienen.
+maerkte: [XAUUSD]
+regel: ausbruch20.k240.ohne.s3.lauf
+seite: beide
+wenn:
+  - {was: andere, maerkte: [USDJPY], stunden: 24, ueber: 0.25, mindestens: 1, art: gegen}

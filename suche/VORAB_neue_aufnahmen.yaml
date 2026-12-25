@@ -1,0 +1,62 @@
+# Vorab festgelegt am 25.12.2026, BEVOR ein Kurs nach einer dieser Aufnahmen angesehen wurde. Nur Rechnung, kein Bot, keine Order.
+# Programm: suche/neue_aufnahmen.py.
+#
+# Anlass: In suche/VORAB_nachrichten_anders.yaml hat am selben Tag eine von 18 Fassungen alle Hürden genommen, coin_aufnahme.
+# Eine Börse (Binance Spot oder Upbit) nimmt einen Coin auf, der schon einen Kontrakt hat, und 24 Stunden später wird er für
+# 7 Tage leer verkauft (144 Trades seit 2024, Gewinnfaktor 1,94, nach Holm p 0,02). Vor einem Übungs-Bot soll dieselbe
+# Regel an Aufnahmen bestehen, die in der ersten Rechnung nicht vorkamen. Hier sind es Bithumb (Südkorea, gegen Won) und
+# Coinbase (USA, gegen Dollar).
+#
+# Ehrlich vorab:
+# - Regel, Haltezeit, Stop und Kosten sind Zeichen für Zeichen die der ersten Rechnung. Nichts wird neu gewählt.
+# - Andere Ereignisse, aber dieselben Jahre. 2025 und 2026 fielen die meisten Coins. Darum gibt es eine Hürde mehr, der Trade
+#   muss auch besser sein als derselbe Leerverkauf anderer Coins zur selben Stunde.
+# - Vor dem Siegel gezählt, nicht gerechnet: 130 Aufnahmen seit 2024, 81 bei Bithumb und 49 bei Coinbase. Bekannt sind mir aus der Nachschau der ersten Rechnung
+#   die Ergebnisse für Binance und Upbit, auch mit echten Kursen von Capital.com (69 Trades, Gewinnfaktor 3,34).
+# - Es fehlen Coins, die Bithumb heute nicht mehr führt. Bei Coinbase sind entfernte Coins dabei.
+# - Meme-Coins bleiben draußen (Kirons Wort vom 10.12.2026).
+
+format: 1
+neue_aufnahmen:
+  boersen: {bithumb: "erster Handel gegen Won, Kerze von einer Stunde", coinbase: "erster Handel gegen Dollar, Kerze von einer Stunde"}
+  ereignis:
+    kontrakt_mindestens_tage: 1
+    nicht_in_erster_liste_tage: 14      # derselbe Coin wurde nicht innerhalb von 14 Tagen davor oder danach von Binance oder Upbit aufgenommen
+    abstand_tage: 7                     # nehmen beide Börsen denselben Coin binnen 7 Tagen auf, zählt die erste
+  trade: {richtung: short, stunden_danach: 24, tage: 7, stop: 0.25, kosten: "wie coins.kosten in VORAB_nachrichten_anders.yaml, unbekannt 1,2 %"}
+  fassung: "beide Börsen zusammen, ein einziger Test"
+  andere_coins:
+    zahl: 60
+    kontrakt_mindestens_tage: 30
+    saat: 20261225
+    text: "Derselbe Leerverkauf (Stunde, Stop, Haltezeit, Kosten) an 60 zufällig gezogenen anderen Kontrakten. Der Vorsprung ist der Trade minus deren Mittel"
+  zufall: {laeufe: 200, saat: 20261225, text: "derselbe Coin, 10 bis 120 Tage später"}
+  statistik: "Einseitiger t-Test, Trades derselben Kalenderwoche zählen als abhängig. Ein Test, darum kein Holm"
+  bestanden_wenn:
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_gewinnfaktor_kosten15: 1.0
+    haelften_und_2026: "Gewinnfaktor über 1,0"
+    zufall: "Mittel je Trade über dem 95-%-Wert der Zufallsläufe"
+    holm_p_unter: 0.05
+    p_vorsprung_unter: 0.05
+  zeitraum: {urteil_ab: "2024-01-01", auskunft: "2022 und 2023"}
+  auskunft:
+    text: >-
+      Je Börse einzeln. Mit echten Geld- und Briefkursen von Capital.com, wo es den Coin zu dieser Stunde schon gab. Beides
+      zusammen mit der ersten Liste. Kein Urteil daraus.
+  folgen_wenn_bestanden: >-
+    Vorschlag für einen Bot auf dem Demokonto mit eigener versiegelter Regeldatei, die alle vier Börsen nutzt, wenn Kiron es
+    auf einer Karte will. Kein echtes Geld.
+  folgen_wenn_durchgefallen: "Kein Bot. Die erste Rechnung gilt dann als Glück oder als fallender Coin-Markt und kommt ins Archiv."
+  protokoll_text: >-
+    Gegenprobe "Neue Aufnahmen" festgelegt, bevor ein Kurs danach angesehen wurde. Dieselbe Regel wie die bestandene Fassung
+    coin_aufnahme (Leerverkauf 24 Stunden nach der Aufnahme, 7 Tage, Stop 25 %), aber an Aufnahmen bei Bithumb und Coinbase, die in
+    der ersten Rechnung fehlten. Ein Test, dazu die Hürde, besser zu sein als andere Coins zur selben Stunde. Nur Rechnung,
+    kein Bot, keine Order.
+  pruefsummen:
+    boersen2.csv: 3670995a7c138fb1086d1ec0cf8bfbb57e5a12a8914b8cadd6a9db4dbd012b39
+    capital_spreads.json: 74a1785dc436ad13625496637594ce631af7000a30f86bbf87cca6fcd4071247
+    coin_meldungen.csv: a6082687feddcc1e12cf4ef5b71f58ea366193fa7793df3449f3dfd2cdeb95a2
+    coins_1h.npz: db70babf01415aae647d5aee948ff1993a579a1e5e51e2b52779a563995f2225
+    ereignisse/neue_aufnahmen.csv: c2b90b047b384877b9775fd7bc1f9b55a6c275dadce2729b5c73ee86d1b52fb7

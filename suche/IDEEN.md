@@ -622,3 +622,8 @@ verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold 
 **Kurze Chancenfenster mit einem Tor** (25.12.2026, durchgefallen). Ausbruch aus 10 Tagen nach einem Ruck, nur solange die Bewegung höchstens 3 Tage alt ist. 21 Märkte
 01/2022 bis 10/2026: Gewinnfaktor 0,86 (853 Trades), nur mit vielen Nachrichten 1,02 (325). Auf zehn Coins 1,60 und formal bestanden, aber der ganze Gewinn kam aus einer
 Woche im November 2024. Sechs Siebe halbierten Verluste und Gewinne zugleich.
+
+**Nachrichten anders lesen** (Kirons Auftrag vom 25.12.2026, 15:28 und 15:31 UTC). Ergebnis `suche/ergebnis_nachrichten_anders.md`. Nicht gefragt, ob eine Meldung gut oder schlecht ist, sondern
+was für ein Sprung das ist. 18 Fassungen auf 2.989 US-Aktien, 569 Coins und zwei Indizes, 1 bestanden (Coin 24 Stunden nach einer neuen Aufnahme bei Binance oder Upbit 7 Tage leer verkaufen, 144 Trades,
+Gewinnfaktor 1,94). Die versiegelte Gegenprobe an Bithumb und Coinbase ist durchgefallen (1,35, mit echten Kursen von Capital.com 0,86), darum kein Bot. Als Lesehilfe bleibt: Nach einem Absturz mit
+schlechten Quartalszahlen steht nach 20 Handelstagen nur jede zwölfte Aktie wieder auf dem alten Kurs. Nicht mit anderer Schwelle, Haltezeit oder Börse auf denselben Jahren neu rechnen.

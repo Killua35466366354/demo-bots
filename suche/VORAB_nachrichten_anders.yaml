@@ -1,0 +1,165 @@
+# Vorab festgelegt am 25.12.2026, BEVOR ein Gewinn oder ein Kurs nach einem dieser Ereignisse gerechnet oder angesehen wurde.
+# Nur Rechnung, kein Bot, kein Konto, keine Order. Programm: suche/nachrichten_anders.py.
+#
+# Anlass: Kirons Auftrag vom 25.12.2026, 15:28 UTC. "kann man die News vielleicht versuchen anders zu interpretieren oder
+# anders auszuwerten? ... sodass man da eventuell Langzeit-Trades oder Kurzzeit-Trades macht, die dann halt ganz schnell
+# gemacht werden müssen ... so ein bisschen im Stil von so Meme-Coins, die gerugpult werden oder so mit News geflasht
+# werden." Und um 15:31 UTC, wenn nichts herauskommt, eine einfachere Lesart oder mehrere nebeneinander, "so dass sie
+# Interpretation auch Sinn macht und was bringt egal in welcher Hinsicht".
+#
+# Der andere Gedanke: Bisher hat ein Leser gesagt, ob eine Nachricht gut oder schlecht ist (0 von 22, dann 0 von 13). Hier
+# wird der Text nicht bewertet. Gefragt wird, was für ein Sprung das ist. Gibt es überhaupt eine Meldung? Verkauft die Firma
+# in den Sprung hinein neue Aktien? Machen Gold und Dollar mit? Widerspricht der Kurs der Zahl? Fehlt eine Nachricht, die
+# längst da sein müsste? Und als mehrere Lesarten nebeneinander: Wie gingen die ähnlichsten früheren Sprünge aus?
+#
+# Ehrlich vorab:
+# - Recherche von neun Helfern in /mnt/project-files/strategie-suche/nachrichten-anders/recherche/ (R1 bis R9), alle ohne
+#   eigene Kursrechnung. Fremde Zahlen, die ich vorher kannte: Coins nach dem Rauswurf bei Binance im Mittelfeld -15 % in
+#   einer Stunde und -41 % in sieben Tagen (private Seite), Aufnahme -30 % in 30 Tagen, Sprünge ab 20 % seit 2022 im Schnitt
+#   nur -0,9 % in 21 Tagen und nicht gesichert (Bachelorarbeit), Schwäche der internen Kontrolle 10 bis 16 % im Jahr
+#   schlechter (Studie bis 2023). Die Richtungen unten folgen diesen Quellen. Die Coin-Zahlen decken 2024 bis 2026 ab, das
+#   Urteil ist dort also keine unabhängige Bestätigung, sondern die Frage, ob nach echten Kosten und mit Stop etwas bleibt.
+# - Vor dem Siegel angesehen: die Zahl der Ereignisse je Jahr und die heutigen Spreads bei Capital.com. Kein Kurs danach.
+# - Aktien: nur Firmen, die heute noch gelistet sind (Kürzelliste der SEC). Übernommene und pleitegegangene fehlen. Kurse von
+#   Yahoo, mit dem damaligen Preis (Splits herausgerechnet) für die 5-Dollar-Grenze.
+# - Coins: Auswahl der Kontrakte nach der heutigen Liste von Capital.com, Binance Spot und Upbit. Ob Capital.com einen Coin
+#   zum damaligen Zeitpunkt führte und leer verkaufen ließ, ist nicht bekannt. Der Spread ist der von heute (Weihnachten).
+# - Meme-Coins bleiben draußen (Kirons Wort vom 10.12.2026).
+# - Zahl der Ereignisse seit 2024: Sprünge ab 10 Prozent 12.241, Kurs gegen Zahl 911, ausbleibende Zahlen 318, Kontrolle 101,
+#   Index-Rauswurf 82, neue Aktien 42, Zusammenlegung 17, Coin-Tagessprung 481, Rauswurf und Warnschild 258, Aufnahme 144,
+#   einsamer Sprung 149 und 150, ignorierte Nachricht 24. Die Schwellen der beiden Index-Regeln habe ich nach dieser Zahl
+#   gewählt, ohne einen Gewinn zu kennen. Wer unter 100 Trades bleibt, kann nicht bestehen und ist nur Auskunft, zählt
+#   aber bei Holm mit.
+# - "Keine Meldung" heißt keine Meldung bei der SEC. Presse, Gerüchte und Analysten sieht dieses Programm nicht.
+# - Schon durchgefallen und hier nicht wiederholt: Aktien nach Abstürzen mit und ohne eigenes 8-K, Drift nach guten Zahlen,
+#   8-K 1.01, 1.05 und 5.02 einzeln, Spätmeldung (läuft als Bot), Kerzen- und Schwungregeln nach US-Terminen, dem ersten
+#   großen 5-Minuten-Sprung folgen, Bitcoin nach eigenem Schocktag (12 große Coins, 29 Trades, 0,84).
+
+format: 1
+nachrichten_anders:
+  fassungen: [sprung_ohne_meldung, sprung_mit_meldung, neue_aktien_nach_sprung, leser_5_tage, leser_20_tage,
+              gute_zahlen_kurs_faellt, schlechte_zahlen_kurs_steigt, kontrolle_nicht_wirksam, zahlen_bleiben_aus,
+              zusammenlegung, index_rauswurf, coin_rauswurf, coin_warnschild, coin_aufnahme, coin_tagessprung,
+              einsamer_sprung_us500, einsamer_sprung_us100, ignorierte_nachricht_us500]
+  listen: [spruenge, ausgabe, widerspruch, kontrolle, ausbleiben, zusammenlegung, index_rauswurf, coin_tagessprung,
+           coin_meldungen, coin_aufnahme]
+  aktien:
+    messung: >-
+      Einstieg zur Eröffnung des ersten Handelstags, der frühestens 30 Minuten nach der Meldung beginnt (bei Sprüngen am Tag
+      nach dem Sprung), Ausstieg am Schluss des n-ten Handelstags. Immer gegen den US500 (SPY) im gleichen Dollarwert, beim
+      Index-Rauswurf gegen den Index, aus dem die Aktie fiel. Ein Stop gilt für die Aktie, bei einer Kurslücke zählt die Eröffnung.
+    handelbar: {preis_min_usd: 5, umsatz_median_min_usd: 20000000, tage_vorher: 60}
+    r_ohne_stop: 0.10
+    kosten:       # Anteile des Einsatzes, beide Seiten zusammen (Aktie und US500), je_5_tage ist Leihe oder Zins über Nacht
+      normal: {hin_zurueck: 0.0040, je_5_tage_short: 0.0010, je_5_tage_long: 0.0007}
+      sprung: {hin_zurueck: 0.0100, je_5_tage_short: 0.0050, je_5_tage_long: 0.0007}
+      echt: {hin_zurueck: 0.0050, je_5_tage_short: 0.0, je_5_tage_long: 0.0}
+    sprung_ohne: {richtung: short, sprung_min: 0.20, volumen_mal: 3, tage: 5, stop: 0.25, text: "Tag ab +20 % mit dreifachem Umsatz, keine Meldung bei der SEC von Börsenschluss am Vortag bis 9 Uhr am Folgetag"}
+    sprung_mit: {richtung: long, sprung_min: 0.20, tage: 20, text: "Tag ab +20 % mit 8-K, 6-K, 10-Q oder 10-K, kein Übernahme-Formular"}
+    ausgabe: {richtung: short, sprung_min: 0.30, tage: 5, noch_ueber: 0.15, halten: 20, stop: 0.30, text: "Tag ab +30 %, in den 5 Handelstagen danach ein Prospekt 424B5, Kurs noch 15 % über dem Stand vor dem Sprung"}
+    leser:
+      text: >-
+        Alle Tage ab 10 Prozent Bewegung nach oben oder unten, höchstens einer je Aktie in 5 Handelstagen. Der Leser lernt an
+        2015 bis 2023 (ohne Corona), nach oben und nach unten getrennt, aus 23 Merkmalen. Er mittelt eine Gerade und die 200
+        ähnlichsten früheren Sprünge. Ab 2024 kauft er die Sprünge, die er so gut findet wie das beste Zehntel von früher, und
+        verkauft die wie das schlechteste Zehntel leer. Zwei Haltezeiten, 5 und 20 Tage.
+      sprung_min: 0.10
+      pause_tage: 5
+      ohne: ["2020-02-20", "2020-12-31"]
+      zaehmung: 20
+      nachbarn: 200
+      anteil: 0.10
+      kappen: 0.30
+    widerspruch: {ueberraschung_min: 10, bewegung_min: 0.08, tage: 20, text: "Gewinn je Aktie mindestens 10 % über der Schätzung und der Kurs fällt gegen den US500 mindestens 8 % (short), gespiegelt unter der Schätzung und Kurs steigt (long). Nur Meldungen vor oder nach dem Handel"}
+    kontrolle: {richtung: short, neu_nach_tagen: 365, tage: 120, text: "10-Q oder 10-K sagt, die Kontrolle der Berichte sei nicht wirksam, zum ersten Mal seit einem Jahr"}
+    ausbleiben: {richtung: short, tage_zu_spaet: 14, tage_max: 60, text: "14 Tage nach dem Vorjahres-Termin (plus 364 Tage) gibt es bis zur Eröffnung des Einstiegstags weder Quartalszahlen noch Bericht. Ausstieg am Schluss des ersten Handelstags nach der Meldung, spätestens nach 60 Handelstagen"}
+    zusammenlegung: {richtung: short, tage: 60, text: "Aktien wurden zusammengelegt, Einstieg am Handelstag danach"}
+    index_rauswurf: {richtung: long, tage: 20, text: "Aus S&P 500, 400 oder 600 gefallen, ohne Übernahme und ohne Aufstieg, Kauf zur Eröffnung am Stichtag"}
+  coins:
+    messung: "Leerverkauf, Einstieg zur ersten Kerze nach der genannten Zeit, Stop 25 % darüber, 1 R ist der Stop. In einer Kerze zählt der Stop, bei einer Lücke der schlechtere Kurs"
+    kosten: {klein: 0.05, mittel: 0.012, mindestens: 0.005, hoechstens: 0.10, text: "Spread von Capital.com je Coin am 25.12.2026, einmal hin und zurück. Unbekannt gilt 5 % (Rauswurf und Warnschild) oder 1,2 %"}
+    meldung: {minuten_danach: 5, tage: 7, stop: 0.25, text: "Binance kündigt an, einen Coin aus dem Handel zu nehmen (Rauswurf), oder gibt ihm das Warnschild Monitoring Tag. Minutenkerzen"}
+    aufnahme: {stunden_danach: 24, tage: 7, stop: 0.25, text: "Binance (Spot) oder Upbit (Won) nimmt einen Coin auf, der seit mindestens einem Tag einen Kontrakt bei Binance hat. Einstieg 24 Stunden nach der Meldung, bei Upbit nach dem ersten Handel"}
+    tagessprung: {sprung_min: 0.30, umsatz_mal: 3, umsatz_median_min_usd: 5000000, tage_vorher: 30, pause_tage: 7, tage: 5, stop: 0.25, text: "Tag (UTC) ab +30 % mit dreifachem Umsatz, Einstieg eine Stunde nach Tagesende"}
+  index:
+    kosten_punkte: {SPXUSD: 0.6, NSXUSD: 2.0}
+    einsam:
+      z_min: 3
+      z_andere_max: 1.5
+      text: >-
+        Der Index bewegt sich in 15 Minuten mindestens dreimal so stark wie an den 60 Tagen davor zur selben Uhrzeit üblich,
+        Gold, Dollar gegen Yen und Euro je weniger als anderthalbmal. Zwischen 9:45 und 15:00 New York, einmal am Tag, nicht um die
+        Fed. Einstieg 5 Minuten später dagegen, Ziel halber Sprung, Stop eine Sprunghöhe hinter dem Extrem, Ende nach 60 Minuten.
+    ignoriert:
+      z_min: 0.5
+      tage: 3
+      stop_min: 0.002
+      nacht_prozent: 0.02
+      text: >-
+        Inflation, Jobs oder Fed. Der US500 geht in den ersten 15 Minuten mindestens halb so weit wie üblich in eine Richtung und
+        steht um 15:55 auf der anderen Seite des Kurses vor der Zahl. Einstieg 15:55 in diese Richtung, Ausstieg drei Handelstage
+        später, Stop am Extrem seit der Zahl.
+  zufall:
+    laeufe: 200
+    saat: 20261225
+    text: >-
+      Aktien: dieselben Firmen, Einstieg 60 bis 250 Handelstage früher. Leser: ebenso viele beliebige Sprünge mit denselben
+      Richtungen. Coins: derselbe Coin, Rauswurf und Warnschild 10 bis 120 Tage früher, Aufnahme 10 bis 120 Tage später,
+      Tagessprung 7 bis 60 Tage daneben. Index: dieselbe Uhrzeit, Richtung, Stop und Ziel an beliebigen Tagen seit 2024.
+  statistik: >-
+    Einseitiger t-Test auf den mittleren Gewinn in R. Trades derselben Ankündigung (Rauswurf, Warnschild), derselben
+    Kalenderwoche (Aufnahme, Tagessprung), desselben Monats (Aktien) oder desselben Tages (Index) zählen als abhängig. Holm über alle 18 Fassungen, auch über die ohne Trades.
+  bestanden_wenn:   # wie suche/VORAB_bewertung_2024_26.yaml
+    min_trades: 100
+    min_gewinnfaktor: 1.2
+    min_gewinnfaktor_kosten15: 1.0
+    haelften_und_2026: "Gewinnfaktor über 1,0"
+    zufall: "Mittel je Trade über dem 95-%-Wert der Zufallsläufe"
+    holm_p_unter: 0.05
+  kosten_sieb: >-
+    kosten_zahl aus suche/beweiskraft.py wird je Fassung nur als Auskunft genannt und wirft nichts hinaus, weil die Idee von
+    Kiron selbst kommt.
+  zeitraum: {urteil_ab: "2024-01-01", auskunft: "davor, soweit Daten da sind"}
+  auskunft:
+    tempo_minuten: [1, 2, 5, 15, 30, 60, 240, 1440, 10080]
+    gold_1min: /mnt/project-files/strategie-suche/daten/XAUUSD_1min_utc.csv.gz
+    halten_tage: [5, 20]
+    text: >-
+      Zwei Auskünfte ohne Urteil. Tempo: wie weit der Kurs 1, 2, 5, 15 Minuten nach der Meldung schon gelaufen ist (Coins, Gold
+      und US500 an US-Terminen). Haltetafel: welcher Anteil der Sprünge ab 10 Prozent nach 5 und 20 Tagen noch mindestens zur
+      Hälfte steht, je Art der Meldung, 2015 bis 2023 gegen 2024 bis 2026, und wie gut der Leser das vorhersagt. Falls kein
+      Handel besteht, ist das die einfachere Lesart, nach der Kiron gefragt hat. Sie löst nie von selbst einen Trade aus.
+  folgen_wenn_bestanden: >-
+    Nichts handelt automatisch. Bestanden erlaubt einen Vorschlag für einen Übungs-Bot mit eigener versiegelter Regeldatei
+    und PR. Vorher wird geprüft, ob Capital.com die Aktien oder Coins führt und leer verkaufen lässt.
+  folgen_wenn_durchgefallen: "Eintrag ins Verworfen-Archiv mit Grund. Keine andere Schwelle, Haltezeit oder Stop auf denselben Jahren."
+  protokoll_text: >-
+    Prüfung "Nachrichten anders lesen" festgelegt, bevor ein Gewinn gerechnet wurde. Anlass Kirons Auftrag vom 25.12.2026, 15:28
+    und 15:31 UTC. 18 Fassungen (Sprung mit und ohne Meldung, neue Aktien in den Sprung, Sprung-Leser, Kurs gegen Zahl,
+    interne Kontrolle, ausbleibende Zahlen, Zusammenlegung, Index-Rauswurf, vier Coin-Regeln, einsamer Sprung im Index,
+    ignorierte Nachricht), Holm über alle, Urteil 2024 bis 2026. Listen der Ereignisse mit Prüfsumme in der Regeldatei. Nur
+    Rechnung, kein Bot, keine Order.
+  pruefsummen:
+    aktien_cik.json: af2133178feb6957e0fdbe317b1be41dce690792c93cd89f797db82073f05285
+    aktien_splits.csv: f0f084006afb9bf21b93c52f38c5697ee412782fb62a582a3bbb765228527018
+    aktien_tage.npz: 1c5b627a5b3e88889b4aaf9717307e2d391553fa165d5630f36174d8a959acdc
+    capital_spreads.json: 74a1785dc436ad13625496637594ce631af7000a30f86bbf87cca6fcd4071247
+    coin_meldungen.csv: a6082687feddcc1e12cf4ef5b71f58ea366193fa7793df3449f3dfd2cdeb95a2
+    coins_1h.npz: db70babf01415aae647d5aee948ff1993a579a1e5e51e2b52779a563995f2225
+    coins_minuten.npz: c071e8d5146c99c883c40b9e926129af5463f0798dc9ed82a7c088d0f6f4e65b
+    ereignisse/ausbleiben.csv: 350027953094eca2686cd0c920c0364112831a5e9a7aa03fcd2787b7f3c7058e
+    ereignisse/ausgabe.csv: ec0d7a81d208b5428239113271f58c6b103e9bee14abfe92d669c15d05152692
+    ereignisse/coin_aufnahme.csv: cb8da00d03f58559053dc27b6e386f52187c064dcfe95049a16e2106fbd1ecb0
+    ereignisse/coin_meldungen.csv: 0052c97bab67987f4c172ad128a88d81743570e3f6c703414d0eb5a4394bda5b
+    ereignisse/coin_tagessprung.csv: 611d39ec740ea2e9d820e6cad4e16525205770f6932d811ce1f211c992d43da5
+    ereignisse/index_rauswurf.csv: dd7a6845434ddcac67490dbb9db674b47dc9a44cd0c9aec8204e3b22ed9537fc
+    ereignisse/kontrolle.csv: e7472150b43937653c8f9490fb7948b6572493bc89bd72f9818cba4ce8cd616f
+    ereignisse/spruenge.csv: aa4f42cbf9cdff7031f3938a995ddcb4f0d819e5538f783f116be5d3373bc2cc
+    ereignisse/widerspruch.csv: 13abe021e0dee3eec48720abc324028dde1adf3aab3010bb2ae3f068ce3d0e19
+    ereignisse/zusammenlegung.csv: 7b96db09d4058c3443f814273def9f2d09a7112c910a76a0be3027d12d1d5c0b
+    index_rauswurf.csv: 971be5017289215ded4082486b45e44d67f7e70388412b4ac3e64e9e3af05736
+    kontrolle_nicht_wirksam.csv: d4b8a3984637df503757ced1ed86c7207ca021d3269c5577aafa208070d1578f
+    meme_coins.json: aa27843a67f6a8c6d76042eb3c01236dcc79bfadc629c9747a1e90445f9e33e5
+    quartalszahlen.csv.gz: 6b13ef9a8314b0a7235de47c7d4b47245beac31420711ec0a6b1310632440a9d
+    sec_meldungen.csv.gz: 8b7569270a22cc25aa3fd3cc1307a9fcc04ab64a77279b169fb7aeeb4120c91a
+    termine.csv: 8b880a7ee0a34190b9f59e3792c10260f98905ed57ddbcdd6839442119681c55

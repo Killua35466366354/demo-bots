@@ -623,6 +623,11 @@ verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold 
 01/2022 bis 10/2026: Gewinnfaktor 0,86 (853 Trades), nur mit vielen Nachrichten 1,02 (325). Auf zehn Coins 1,60 und formal bestanden, aber der ganze Gewinn kam aus einer
 Woche im November 2024. Sechs Siebe halbierten Verluste und Gewinne zugleich.
 
+**Nachrichten anders lesen** (Kirons Auftrag vom 25.12.2026, 15:28 und 15:31 UTC). Ergebnis `suche/ergebnis_nachrichten_anders.md`. Nicht gefragt, ob eine Meldung gut oder schlecht ist, sondern
+was für ein Sprung das ist. 18 Fassungen auf 2.989 US-Aktien, 569 Coins und zwei Indizes, 1 bestanden (Coin 24 Stunden nach einer neuen Aufnahme bei Binance oder Upbit 7 Tage leer verkaufen, 144 Trades,
+Gewinnfaktor 1,94). Die versiegelte Gegenprobe an Bithumb und Coinbase ist durchgefallen (1,35, mit echten Kursen von Capital.com 0,86), darum kein Bot. Als Lesehilfe bleibt: Nach einem Absturz mit
+schlechten Quartalszahlen steht nach 20 Handelstagen nur jede zwölfte Aktie wieder auf dem alten Kurs. Nicht mit anderer Schwelle, Haltezeit oder Börse auf denselben Jahren neu rechnen.
+
 **Aus Minus-Trades noch Gewinn holen** (Kirons Auftrag vom 25.12.2026, 16:52 UTC). Ergebnis `suche/ergebnis_gegeneinander.md`, durchgefallen. In den Lernjahren verlor noch einmal einsteigen immer, Umdrehen am
 Stop brachte rund null. Die einzige Spur, eine Position schließen, wenn der Stop eines gegenläufigen Bots fällt (+50 R), kostete ab 2024 15 R (137 Positionen, p 0,85). Seit dem 26.12.2026 zählt der
 Minus-Prüfer im Projektordner `verbesserung/minus-pruefer/` acht andere Ausgänge an den echten Demo-Trades nach vorn, mit festen Blicken bei 100, 200 und 400 Trades.
@@ -634,3 +639,7 @@ der Bot bringt nichts. Bestanden hat Nachlegen: War ein Trade ein halbes R im Mi
 
 **Trades andersherum und nach 1 oder 4 Stunden raus** (Kirons Auftrag vom 25.12.2026, 17:56 UTC). Ergebnis `suche/ergebnis_umdrehen_stunde.md`, 0 von 6. Beim Einstieg alles umdrehen kostete ab 2024 -173 bis -246 R,
 nach einer Stunde im Minus umdrehen -45 bis -52 R, ohne Kosten rund null. Nur mit Wissen von danach sähe es gut aus.
+
+**Gezielter aussteigen an auffälligen Stellen** (Kirons Auftrag vom 25.12.2026, 18:01 UTC). Nur an 2015 bis 2018 und 2022 bis 2023 angesehen, dort half nichts, darum keine Regel und kein Urteil ab 2024. Was die Trades
+nach dem Moment noch verdienten: 15 Minuten vor einem großen US-Termin +65,5 R (461 Trades), 60 Minuten davor +79,5 R, 30 Minuten danach +1,8 R, Tag schon eine übliche Spanne gelaufen +111,0 R (1.083), zwei Spannen -7,6 R (105),
+drei Spannen vom 20-Tage-Schnitt weg +7,6 R (791), vier -4,9 R (213), Stop eines anderen Bots in derselben Richtung +17,8 R (662). Programm `erkunden/gezielt.py` im Projektordner `verbesserung/umdrehen-2026-12-25/`.

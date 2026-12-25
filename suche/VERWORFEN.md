@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-25, 505 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2026-12-25, 506 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -259,6 +259,7 @@ Stand 2026-12-25, 505 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | Gezielt aussteigen, vor US-Terminen, nach einem weiten Tag oder wenn ein anderer Bot rausfliegt | 14 Bots, 7 Märkte | 5 Minuten bis Tage | Nur 2015 bis 2018 und 2022 bis 2023 gerechnet, dort verdiente der Rest der Trades an fast jeder Stelle noch Geld (vor Terminen +65 bis +80 R, nach einem weiten Tag +111 R), sonst rund null. Darum keine Regel und kein Urteil ab 2024. suche/IDEEN.md. | im Test durchgefallen | Gewinner abgeschnitten |
 | – | Nach einer Stunde im Minus umdrehen | 14 Bots, 7 Märkte | 1 bis 4 Stunden | 2.091 Trades 01/2024 bis 10/2026, -45 bis -52 R, ohne Kosten -4 bis -7 R, ein Münzwurf. suche/ergebnis_umdrehen_stunde.md. | im Test durchgefallen | Umdrehen, Kosten |
 | – | Alle Signale umdrehen und nach 1 oder 4 Stunden raus | 14 Bots, 7 Märkte | 1 bis 4 Stunden | 4.474 Trades 01/2024 bis 10/2026, -173 bis -246 R, auch ohne Kosten im Minus. Nur die späteren Verlierer umdrehen brächte +462 R, das weiß man aber erst danach. suche/ergebnis_umdrehen_stunde.md. | im Test durchgefallen | Umdrehen, Kosten |
 | – | Im Minus länger drinbleiben, als der Bot es tut | 14 Bots, 7 Märkte | 5 Minuten bis Tage | 765 Trades 01/2024 bis 10/2026, -9 bis +25 R, Lernjahre 1.284 Trades, -49 bis +4 R, nie mehr als Zufall. suche/ergebnis_umdrehen_wahl.md. | im Test durchgefallen | kein Vorteil |

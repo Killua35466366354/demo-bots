@@ -532,3 +532,10 @@ weg vom 20-Tage-Schnitt, mit Dollar, US-Terminen und Tagestrend als Bedingung, d
 `suche/ergebnis_gold_extrem.md`, 0 von 8 bestanden. Auf die Umkehr zu wetten verlor klar (Gewinnfaktor 0,59, schlechter als fast jeder
 Zufallslauf). Mit der Bewegung gehen kam auf 1,48 und 7 € im Monat bei 10 € je Trade, scheiterte knapp an der Zufallsprobe und verlor vor
 2024. Es wird ab 04.01.2027 nur nach vorn mitgezählt. Nicht mit anderen Schwellen, Haltezeiten oder Bedingungen neu rechnen.
+
+**Große Nachrichten als Startschuss (25.12.2026, Kirons Wunsch "wenn bestimmte News kommen, das dann gekauft wird" und "so spezifischer generell"):**
+Alle Tagesnachrichten seit 2018, alle Trump-Beiträge seit November 2024 und 262 Berichte von Leerverkäufern, erst 17 Regeln, dann fünf genauere Muster zu
+Zöllen, Abkommen, Gerichten, Rohstoff-Ausfällen und Trump über Iran. Ergebnis `suche/ergebnis_nachrichten_ereignisse.md`, 0 von 22 bestanden. Jeder großen
+Nachricht zu folgen kostete 336 € bei 10 € je Trade. In 74 von 100 Fällen lief der Kurs vor dem Einstieg richtig, danach nur noch in 47. Übrig blieb eine schwache Spur, Öl nach
+einem neuen Kriegsschock (36 Trades, 1,25, aber kaum besser als Öl an anderen Tagen), sie läuft als Übungs-Bot `oel-schock`. Nicht mit anderen Haltezeiten,
+Themen oder Märkten neu rechnen, entscheiden können nur neue Nachrichten.

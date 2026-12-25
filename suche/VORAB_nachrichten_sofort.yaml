@@ -1,0 +1,84 @@
+# Zweite Runde zu den Nachrichten-Ereignissen vom 25.12.2026, die schnelle Fassung. Festgelegt, BEVOR ein Gewinn dieser
+# Regeln gerechnet wurde (Prüfsumme im Protokoll journal/strategie-suche-protokoll.md). Code: suche/nachrichten_sofort.py.
+#
+# Warum eine zweite Runde: In der ersten (suche/VORAB_nachrichten_ereignisse.yaml, 0 von 13) wurde erst zur nächsten Eröffnung
+# oder zur nächsten vollen Stunde gekauft, und die Richtung kam aus dem Text. Beides war der schwache Punkt. Hier weckt die
+# Nachricht den Bot nur, und der Kurs selbst zeigt in den ersten 15 Minuten Markt und Richtung. Kirons Worte vom 25.12.2026
+# 07:34 UTC: "wenn bestimmte News kommen ... einen schnellen, starken Profit".
+#
+# Ehrlich vorab:
+# - Die erste Runde ist bekannt, auch dass Folgen nach Trumps Beiträgen dort verlor (201 Trades, Gewinnfaktor 0,43). Die Regel hier
+#   ist vor ihrem Ergebnis von zwei Stellen unabhängig aufgeschrieben worden, die Zahl der Auslöser wurde vorab gezählt.
+# - Holm zählt darum über beide Runden, 13 + 4 = 17.
+# - Es gibt nur für Trumps Beiträge eine Uhrzeit auf die Sekunde. Andere Nachrichten lassen sich so nicht ehrlich zurückrechnen.
+# - Öl fehlt, die 5-Minuten-Datei hat von Dezember 2023 bis Juni 2026 eine Lücke. Die Kurse enden am 30.10.2026.
+# - Die Stärke eines Beitrags kommt von Lesern, die den Ausgang kennen können. Nur ein schlechtes Ergebnis ist glaubwürdig.
+# - Vorab gezählt: 206 Weckrufe, davon 43 mit einem Ruck, der groß genug war. Für S4 gibt es 75 Beiträge mit passendem Markt.
+# - Unter 100 Trades kann nichts bestehen. Dann ist das Ergebnis eine Spur und nur Zählen nach vorn hilft.
+
+format: 1
+fenster: {von: "2024-11-06", bis: "2026-10-28"}
+maerkte: [XAUUSD, XAGUSD, SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY, EURUSD, GBPUSD, USDJPY, USDCAD]
+dateien:                         # Kennzeichen im Projektordner strategie-suche/nachrichten-ereignisse, Kerzen in strategie-suche/daten
+  kennzeichen_posts.csv: bb07469b44dad65dc258e8f4b38a2d8958c5bc06107a216b8f1be04fa0244e85
+  XAUUSD_5min.csv.gz: e31b9986249c7a13854f5aee35e18e45e0adf0add713415c938f4e0b231eacb7
+  XAGUSD_5min.csv.gz: 5aaf825aa6970f72707a6807ee8bd2809b54307fb639b4efcc794f764a80c90c
+  SPXUSD_5min.csv.gz: c6249ed4b308f87af8f1b712feb578e99d905590abfe338cc6854e765ac64d30
+  NSXUSD_5min.csv.gz: a07ed2ab8384a5c05c6180bf407aa8b9a81d52012d6791ee3caacc0462d86bbc
+  GRXEUR_5min.csv.gz: 5ae665ab99aac201bed67cb1ab291dc37141e87f68dbc54992425c84cc8f40c0
+  UKXGBP_5min.csv.gz: f61f1ef472d8d168b6d9fc6605d788686422b5192a3cd6908051dfd7da66f2dc
+  JPXJPY_5min.csv.gz: 79d1b531d17dd842bcfc09a3ca6c9a6cf4cd8ed1de8f09a328a9fd65f397f2c0
+  EURUSD_5min.csv.gz: 792158e0ec1f04ab0554ceb070c49bb11c4a357f87d2e2ef9a75a20e2a466c7b
+  GBPUSD_5min.csv.gz: c22c781aac5595b630bda41d5be523d1607ddb66f0b8c71af114f65846326e5a
+  USDJPY_5min.csv.gz: fbdb20c0d675b28e7a17bb7eb39debc6bae6ba078f5e84fd2036e4b1016cae33
+  USDCAD_5min.csv.gz: 7c042519fe17ea5d0c6903b05c4447e02fe146e4ae63cf04a77333dda9f26bcb
+
+euro_je_r: 10
+
+ausloeser:
+  minuten: 15                    # Ruck von der letzten fertigen Kerze vor dem Beitrag bis zur dritten Kerze danach
+  spannen: 3.0                   # mindestens das Dreifache der üblichen 15-Minuten-Bewegung zu dieser Uhrzeit
+  tage: 28                       # üblich heißt Streuung der letzten 28 Kalendertage zur selben Uhrzeit, mindestens zehn Werte
+  ruhe_minuten: 30               # davor war es ruhig
+  ruhe_spannen: 2.0
+  abstand_minuten: 60            # Beiträge ab Stärke 2, ein neuer Weckruf frühestens nach einer Stunde
+  # Es zählt der Markt mit dem stärksten Ruck. Einstieg zur ersten Kerze ab 25 Minuten nach dem Beitrag, denn die Kerze muss
+  # fertig sein und der Bot braucht rund fünf Minuten.
+
+tests:                           # ausstieg: am selben Tag um 20:45 UTC oder nach so vielen Stunden. stop_atr: Tagesspannen (ATR 14)
+  S1_folgen_selber_tag: {quelle: ruck, gegen: false, stop_atr: 1.0, ausstieg: tag}
+  S2_folgen_zwei_tage:  {quelle: ruck, gegen: false, stop_atr: 2.0, ausstieg: 48}
+  S3_dagegen_zwei_tage: {quelle: ruck, gegen: true, stop_atr: 2.0, ausstieg: 48}
+  S4_text_sofort:       {quelle: text, minuten: 5, stop_atr: 2.0, ausstieg: 48}
+
+zuordnung:                       # nur für S4, Markt aus dem Text zu Markt mit 5-Minuten-Kerzen und Vorzeichen
+  SPY: [SPXUSD, 1]
+  IWM: [SPXUSD, 1]
+  QQQ: [NSXUSD, 1]
+  SMH: [NSXUSD, 1]
+  GLD: [XAUUSD, 1]
+  SLV: [XAGUSD, 1]
+  EWG: [GRXEUR, 1]
+  EWU: [UKXGBP, 1]
+  EWJ: [JPXJPY, 1]
+  EWC: [USDCAD, -1]
+  USDCAD: [USDCAD, 1]
+  EURUSD: [EURUSD, 1]
+  GBPUSD: [GBPUSD, 1]
+  USDJPY: [USDJPY, 1]
+
+kosten:                          # Capital.com, Spread hin und zurück in Prozent, doppelt gerechnet, weil er nach Nachrichten weiter ist
+  mal: 2
+  spread_prozent: {XAUUSD: 0.015, XAGUSD: 0.12, SPXUSD: 0.01, NSXUSD: 0.01, GRXEUR: 0.01, UKXGBP: 0.015, JPXJPY: 0.02,
+                   EURUSD: 0.006, GBPUSD: 0.01, USDJPY: 0.01, USDCAD: 0.015}
+  nacht_prozent: 0.015
+
+zufall:
+  laeufe: 10000                  # Vorzeichen je Kalenderwoche würfeln
+  saat: 20261225
+  tage: 20                       # dazu derselbe Ruck zur selben Uhrzeit bis 20 Tage davor und danach, an denen von zwei Stunden davor
+                                 # bis eine Stunde danach kein großer Beitrag kam. Es zählt der schlechtere p-Wert.
+  holm_anzahl: 17
+
+bestanden: {alpha: 0.05, trades: 100, pf: 1.2, pf_15: 1.0}   # dazu beide Hälften und 2026 über 1,0
+folge: Wie in suche/VORAB_nachrichten_ereignisse.yaml. Es gibt keine dritte Runde mit denselben Beiträgen.

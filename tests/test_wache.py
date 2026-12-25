@@ -372,6 +372,7 @@ def test_was_kein_ausfall_ist_zaehlt_nicht_und_wie_lange_der_rest_dastehen_darf(
     grenzen = {"Fehler: Rate-Limit erreicht für /session": 0.75, "wartet auf ein eigenes Demokonto": 3,
                "fremde Position auf diesem Markt, Bot wartet": 3, "keine Order: kein Plan": 3,
                "keine Order: fremde Gold-Order auf dem Konto; Plan nicht aus dieser Stunde": 3, "SEC nicht lesbar seit x": 26,
+               "kein Trade offen. Öl (2027-01-07 14:30): Kriegsschock verpasst, in der Frist kam kein Lauf zum Zug (Stundenkerzen nicht lesbar)": 3,
                "kein Trade offen. 2026-12-28: verpasst, kein Lauf konnte bis 6:45 Uhr Broker-Zeit Orders legen": 26,
                "kein Trade offen. Letzte Kerze (bis 2026-11-28 03:00 UTC): verfallen: In der Frist kam kein Lauf zum Zug": 72}
     for text, stunden in grenzen.items():
@@ -390,6 +391,7 @@ def test_die_bots_schreiben_ihre_gruende_noch_so():
                "suche/spaetmelder_bot": ("SEC nicht lesbar seit",), "suche/williams_bot": (konto,),
                "suche/welt4h_bot": (konto, kerzen), "suche/krypto_bollinger_bot": (konto, kerzen),
                "suche/krypto4h_bot": (kerzen,), "suche/tokio_bot": (konto, "verpasst, kein Lauf"),
+               "suche/oel_schock_bot": (konto, "Kriegsschock verpasst", "nicht lesbar"),
                "suche/uebung_bots": (konto, kerzen, "nicht lesbar"), "gold/ausbruch4h_bot": (kerzen,), "gold/ausbruch4h_vier": (kerzen,),
                "suche/r6_bots": ("wartet auf ein eigenes", "Fehler: "), "suche/demo_bots": (", Bot wartet", "Fehler: "),
                "gold/zonen_bot": ("keine Order: ", "kein Plan", "Plan älter", "fremde Gold", "nicht festgelegt", "vergeben",

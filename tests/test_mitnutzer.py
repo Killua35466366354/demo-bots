@@ -108,14 +108,14 @@ def test_abgeloeste_bots_haben_kein_konto_und_ein_fehlender_faellt_auf():
 def test_liste_kommt_aus_dem_code_der_bots():
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import gold_praezise_bot, gold_staffel_bot, krypto_bollinger_bot, modell_indizes_bot, scalper_bot, vix_sprung_bot
-    from suche import buendel_bot, krypto4h_bot, oel_schock_bot, spaetmelder_bot, tokio_bot, uebung_bots, welt4h_bot, williams_bot
+    from suche import buendel_bot, krypto4h_bot, oel_schock_bot, spaetmelder_bot, tokio_bot, uebung_bots, us100_vorboerse_bot, welt4h_bot, williams_bot
     alle = {b["bot"]: b for b in mn.bots()}
     erwartet = ({b.bot_id for b in scalper_bot.BOTS} | {b.bot_id for b in pine5m_bot.BOTS}
                 | {gold_staffel_bot.BOT_ID, grossbox_bot.BOT_ID, hand_bot.BOT_ID, zonen_bot.BOT_ID,
                    ausbruch4h_bot.BOT_ID, ausbruch4h_vier.BOT_ID, welt4h_bot.BOT_ID, krypto_bollinger_bot.BOT_ID, modell_indizes_bot.BOT_ID,
                    vix_sprung_bot.BOT_ID, williams_bot.BOT_ID, krypto4h_bot.BOT_ID, buendel_bot.BOT_ID,
                    buendel_bot.GOLD_ID, buendel_bot.V1_ID, buendel_bot.V1_REGEL_ID, buendel_bot.VERBUND_ID, buendel_bot.KARTE_ID, buendel_bot.WOCHE_ID,
-                   spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID, gold_praezise_bot.BOT_ID, oel_schock_bot.BOT_ID}
+                   spaetmelder_bot.BOT_ID, tokio_bot.BOT_ID, gold_praezise_bot.BOT_ID, oel_schock_bot.BOT_ID, us100_vorboerse_bot.BOT_ID}
                 | {b.bot_id for b in uebung_bots.BOTS})
     assert set(alle) == erwartet and len(mn.bots()) == len(erwartet)
     assert alle["gold-staffel"]["konto"] == gold_staffel_bot.KONTO == scalper_bot.KONTO
@@ -124,6 +124,9 @@ def test_liste_kommt_aus_dem_code_der_bots():
     assert alle["gold-staffel"]["neu"] is bool(gold_staffel_bot.NEUE_EINSTIEGE) is False
     assert alle["gold-grossbox"]["konto"] == grossbox_bot.KONTO
     assert alle["gold-zonen"]["konto"] == zonen_bot.KONTO and alle["gold-zonen"]["konto_name"] == "Account 2"
+    # Daneben handelt ab dem 11.01.2027 der US100 vor dem Börsenstart (Übungs-Bot), und die beiden Märkte sind verschieden
+    u = alle["us100-vorboerse"]
+    assert u["konto"] == us100_vorboerse_bot.KONTO == zonen_bot.KONTO and u["neu"] and us100_vorboerse_bot.EPIC != "GOLD"
     assert alle["gold-ausbruch4h"]["konto"] == ausbruch4h_bot.KONTO and alle["gold-ausbruch4h"]["konto_name"] == "Account 4"
     assert alle["welt-ausbruch4h"]["konto"] == welt4h_bot.KONTO and alle["welt-ausbruch4h"]["konto_name"] == "Account 7"
     # jeder Gold-Mitnutzer hat sein eigenes Konto: Zwei Gold-Bots auf einem Konto könnten sich Positionen schließen
@@ -244,8 +247,8 @@ def test_heute_ist_account_1_frei_gemeldet_und_bleibt_bei_scalpern_und_staffel()
             assert mit[str(aid)] == [ausbruch4h_bot.BOT_ID]
         elif str(aid) == str(zonen_bot.KONTO):
             # Account 2 ist frei, seit der Mess-Bot Vortag EUR/USD 1-ATR beendet ist (Kirons Wort vom 12.12.2026). Dort
-            # handelt Gold-Zonen.
-            assert mit[str(aid)] == [zonen_bot.BOT_ID]
+            # handeln Gold-Zonen und ab dem 11.01.2027 der US100 vor dem Börsenstart.
+            assert sorted(mit[str(aid)]) == [zonen_bot.BOT_ID, "us100-vorboerse"]
         elif str(aid) == str(buendel_bot.KONTO):
             # "Vortag USDJPY" ist frei, seit Vortag GBP/USD beendet ist (Kirons Wort vom 12.12.2026). Dort handeln die
             # beiden Bündel, pine-hand ruht dort.

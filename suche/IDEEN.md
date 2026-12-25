@@ -577,4 +577,9 @@ aus den Jahren bis Juni 2025 halfen danach in der erwarteten Richtung, aber kein
 
 **Nachrichten und Währungen** (Kirons Auftrag vom 25.12.2026, 16:03 und 16:04 UTC). Ergebnis `suche/ergebnis_nachrichten_devisen.md`, 0 von 4 bestanden, eine Regel ist knapp dran. Statt Schlagzeilen zu
 lesen, misst sie, ob eine Nachricht den zweijährigen Zins einer Währung springen ließ, und folgt ihm fünf Tage. 188 Trades ab 2024, Gewinnfaktor 1,30, p 0,029, nach Holm 0,10. Geplante Zahlen stecken nach fünf Minuten
-im Kurs, Kriege und Zölle nach einem Tag. Vor Trumps Beiträgen liefen die Kurse nur einmal auffällig, am 23.03.2026.
+im Kurs, Kriege und Zölle nach einem Tag. Vor 12 von 73 Trump-Beiträgen liefen die Kurse ungewöhnlich stark (üblich sind rund 4), meist war die Nachricht schon bekannt.
+Wirklich auffällig ist der 23.03.2026.
+
+**Gold-Bots an Nachrichten anpassen** (25.12.2026, 0 von 2 bestanden). Vier von fünf Verlusten in den 14 schlechtesten Gold-Wochen kamen ohne Nachricht, Gold lief dort nur hin und her. Nach einem Verlust
+auf den nächsten Ruck warten (+56 R gegen gleich viel weniger Einsatz, p 0,25) und ein monatlich lernender Einsatz (p 0,29) schlugen den Zufall nicht, auf 80 echten Demo-Trades lag die erste Regel falsch herum.
+Bei der ersten Nachricht gegen den Trade schließen hätte 109 R gekostet. Nicht mit anderen Ruck-Grenzen neu rechnen.

@@ -74,6 +74,14 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     nichts. Ändert etwas, welche Trades entstehen oder wie viel R sie bringen, beginnen die 100 Trades neu. Eine
     Fehlerbehebung liegt nur vor, wenn der Bot danach tut, was seine Regeldatei schon sagte, dann zählen alle Trades
     weiter, auch die schlechten.
+15. **Nur billige Märkte** (Kirons Wort vom 25.12.2026, 16:13 UTC: herausnehmen, "wo die Gebühren so hoch sind und die Profitabilität nicht
+    irgendwie deutlich höher ist und diese Kosten easy decken kann"). Kosten sind Spread, Rutschen am Stop und Gebühr über Nacht, gemessen am
+    Risiko des Trades. Neue Strategien werden nur auf US100, DAX, Gold, Nikkei, US500 und USD/JPY gesucht, dort kostet ein Trade im Mittel
+    höchstens 6 % des Risikos. Auf anderen Märkten nur, wenn eine Idee ihre Kosten in den Lernjahren dreifach verdient. Ein laufender Bot mit
+    Kosten über 5 % des Risikos muss sie im Rückblick ab 2022 oder ab 2024 mindestens doppelt verdienen. Sonst bekommt er so kein echtes Geld,
+    und auf Demo bleibt er nur, solange andere Bots seine Trades nachmachen. Bei `pine-k5` macht Kiron den
+    Ausstieg, darum entscheidet er selbst. Mehr Einsatz ändert nichts, die Kosten wachsen mit. Messung aller Bots und Märkte im Projektordner
+    `bot-rat/2026-12-25-rote-maerkte-umdrehen/`.
 
 ## Siegel und Protokoll
 

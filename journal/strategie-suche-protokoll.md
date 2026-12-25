@@ -435,3 +435,4 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-25 18:29 UTC: VORAB_nachlegen_bot sha256 55dbdb87f0449b0dbb5fe5f64dd43449afba27cf2dfe0ffba05a0103db63a165
 - 2026-12-25 18:38 UTC: Regeldatei des Übungs-Bots Nachlegen vor dem ersten Trade und vor dem PR ergänzt (Gegenlesen durch den Bot-Rat): eigener Anteil je Quelle, Gold und Rest getrennt, was die Demo nicht beweisen kann, Start mit dem Merge. An Signal, Einsatz, Stop, Quellen und Pause ändert sich nichts.
 - 2026-12-25 18:38 UTC: VORAB_nachlegen_bot sha256 ccc0eec2ea44b84b174050128faf87c4f5ee574149ed8993f81b39f36a017855
+- 2026-12-25 18:39 UTC: Zahl zu den schlechten Goldwochen genauer (19 R nur Gold, 13 R alle Märkte), sonst gleich. VORAB_nachlegen_bot sha256 01e558b9fd602d9e4060e2cde2259f820eda5e21c693d4c9ece3b8d5b83955cc

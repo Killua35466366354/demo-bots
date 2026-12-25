@@ -1,0 +1,121 @@
+# Nachrichten-Ereignisse vom 25.12.2026: Verdient ein Bot Geld, der erst bei seltenen, großen Nachrichten startet, auch auf
+# kleinen Märkten? Festgelegt, BEVOR ein einziger Gewinn nach einer Nachricht gerechnet wurde (Prüfsumme im Protokoll
+# journal/strategie-suche-protokoll.md). Code: suche/nachrichten_ereignisse.py.
+#
+# Woher die Idee kommt: Kirons Nachrichten vom 25.12.2026, wörtlich gekürzt. 07:24 UTC: "wenn bestimmte News kommen, das dann
+# gekauft wird ... oder verkauft wird und danach irgendwie ein bisschen getradet wird ... nicht auf News runterrechnen, die
+# irgendwie ganz oft kommen, sondern eher auf so ein bisschen unregelmäßige Sachen". 07:34 UTC: "wo irgendwelche News
+# rausgekommen sind und dann innerhalb von einem Tag oder 2 Tagen ... ist es dann um mehrere Prozente gestiegen ... versuchen,
+# irgendwelche exotischen Märkte nur wegen solchen News zu verwenden ... mal durchrechnen, vor allem mit so alten News ... die
+# Ängste der Menschen ... bei wie vielen verschiedenen News ich wie viel wahrscheinlich plus machen würde".
+#
+# Gelesen wird das so (eigene Festlegung, Kiron hat keine Zahlen genannt):
+# - Rückwärts: Von 2.220 großen Bewegungen seit 2018 auf 145 Märkten wurden 650 ausgesucht und die Nachricht dazu gesucht.
+# - Vorwärts: Alle Tage im Nachrichten-Archiv 01.01.2018 bis 02.12.2026 (Wikipedia, Aktuelle Ereignisse) und alle Beiträge
+#   von Präsident Trump seit 06.11.2024 wurden von Lesern eingeordnet: Art, betroffener Markt, erwartete Richtung, Stärke 1 bis 3.
+#   Nur so sieht man auch die Nachrichten, nach denen nichts passiert ist.
+# - Menschenmassen und Angst: eigene Tests für Kaufen im Schreck (T05, T09) und gegen eine schon gelaufene Bewegung (T04, T13).
+#
+# Ehrlich vorab:
+# - Die Leser sind Sprachmodelle. Sie bekamen die Meldungen gemischt, ohne Datum und ohne Kurse, kennen aber viele Ereignisse
+#   und ihren Ausgang. Ein gutes Ergebnis ist darum zu schön. Sauber ist nur, was nach ihrem Wissensstand liegt (ab November
+#   2026, wenige Fälle, eigene Auskunft) und was nach vorn gezählt wird. Ein schlechtes Ergebnis ist dagegen glaubwürdig.
+# - Das Archiv nennt nur den Tag einer Meldung. Gekauft wird darum erst zur nächsten Eröffnung. Bei Trumps Beiträgen ist die
+#   Sekunde bekannt, dort geht es mit Stundenkerzen schneller.
+# - Bekannt vor dem Siegel: Von einer großen Bewegung steckt im Mittel fast die Hälfte schon in der Kurslücke zur Eröffnung.
+#   Fünf Regeln auf einzelne Themen (Zölle, Notenbank, Börse, Iran, Öl) und zwei Haltezeiten fielen am 25.12.2026 mit
+#   denselben Meldungen durch (Projektordner strategie-suche/nachrichten/themen, 0 von 10), die Wirkung von Nachrichten im
+#   Welt-Forensik-Bereich war in der Größe schätzbar, in der Richtung ein Münzwurf.
+# - Die Berichte der Leerverkäufer sind von Hand gesammelt. Übernommene und gestrichene Aktien fehlen bei Yahoo zum Teil.
+#   Citron Research ist ausgelassen, weil dort nur bekannt gewordene Berichte gefunden wurden.
+# - Die Liste der großen Bewegungen nennt je Markt nur die größte in zehn Tagen. Eine Bewegung, der gleich eine noch größere
+#   folgte, fehlt dort also (T12, T13). Der Einstieg wartet trotzdem auf den Schluss, an dem die Größe zu sehen war.
+# - Kosten-Sieb VK-37 (Kosten und Streuung an verschobenen Tagen gemessen, ohne Ergebnis): T01 1,7, T02 1,7, T03 1,5, T07 1,5,
+#   alle anderen unter 0,9. Über 1 würde das Sieb weglassen. Die Idee kommt von Kiron und wird darum trotzdem gerechnet.
+# - Zahl der Trades im Hauptfenster, vorab gezählt: T01 336, T02 207, T03 238, T04 84, T05 47, T06 72, T07 201, T08 52, T09 35,
+#   T10 158, T11 70, T12 107, T13 44. Unter 100 kann ein Test nicht bestehen, er ist dann nur eine Spur. Erweitert wird nichts.
+# - Leerverkäufer 2024 bis 2026: 16 von 262 Berichten ohne Kurs bei Yahoo, 88 unter 5 Dollar, zu wenig Umsatz oder nicht fertig.
+
+format: 1
+fenster:
+  von: "2024-01-01"              # Hauptfenster nach suche/VORAB_bewertung_2024_26.yaml, ältere Jahre sind Auskunft
+  bis: "2026-12-24"
+  wissen_bis: "2026-11-01"       # ab hier kennt kein Leser den Ausgang
+
+dateien:                         # im Projektordner strategie-suche/nachrichten-ereignisse, die Kurse selbst in kurse.tar.gz
+  kennzeichen_nachrichten.csv: 913b10cb4f5262b1c3afa6665bb2acf2920311027aebe6ca283004c76d8676ea
+  kennzeichen_posts.csv: bb07469b44dad65dc258e8f4b38a2d8958c5bc06107a216b8f1be04fa0244e85
+  berichte_leerverkaeufer.csv: 0fcb93bf453e7a01c0021e83b5637fa2829c34216c0120d7a279d4c8166e4835
+  zuordnung.csv: 558ab88159fddc1fe81e2106972ca68bea7a9f2afa7d1c86089055ff32b47bca
+  bewegungen.csv: e95f8f7cc09e65ba144baa4c8a39e6c04b0dbe2e129065b1b126c57419190e1c
+  kurse_stand.txt: 0121a480dc93eabcd7199e78a50e44a83a44325d44d842768e32e7b324fa4b25
+
+euro_je_r: 10                    # 10 € Risiko je Trade, 1 % von 1.000 €
+stop_atr: 2.0                    # weiter Stop, zwei normale Tagesspannen (ATR 14 vor dem Einstieg). 1 R ist dieser Abstand
+post_minuten: 5                  # Einstieg frühestens fünf Minuten nach dem Beitrag, nächste volle Stundenkerze
+sprung: {spannen: 3.0, prozent: 3.0}   # große Bewegung: zwei Tage zusammen mindestens drei übliche Spannen und 3 %
+
+# Alle Tests einmal, Holm über alle 13. halten: Handelstage mit dem Einstiegstag als Tag 1, Ausstieg zum Schluss.
+# weg_vor_ab_atr: So weit war der Kurs vom letzten Schluss vor der Nachricht bis zum Einstieg schon in die erwartete Richtung
+# gelaufen, in normalen Tagesspannen.
+tests:
+  T01_alle_grossen:     {quelle: nachrichten, gegen: false, staerke_ab: 2, nur_sichere: true, halten: 2}
+  T02_kleine_maerkte:   {quelle: nachrichten, gegen: false, staerke_ab: 2, nur_sichere: true, halten: 2, nur_kleine: true}
+  T03_mit_bestaetigung: {quelle: nachrichten, gegen: false, staerke_ab: 2, nur_sichere: true, halten: 2, weg_vor_ab_atr: 0.3}
+  T04_gegen_uebertrieben: {quelle: nachrichten, gegen: true, staerke_ab: 2, nur_sichere: true, halten: 5, weg_vor_ab_atr: 1.5}
+  T05_schreck_kaufen:   {quelle: nachrichten, gegen: true, staerke_ab: 2, nur_sichere: true, halten: 3, weg_vor_ab_atr: 0.3,
+                         klassen: [A, C], nur_boerse_runter: true}
+  T06_seltener_schock:  {quelle: nachrichten, gegen: false, staerke_ab: 3, nur_sichere: true, halten: 5}
+  T07_trump_beitrag:    {quelle: posts, gegen: false, staerke_ab: 2, nur_sichere: true, halten: 2}
+  T08_trump_firma:      {quelle: posts, gegen: false, staerke_ab: 1, nur_sichere: true, halten: 2, nur_firmen: true}
+  T09_zolldrohung_kaufen: {quelle: posts, gegen: true, staerke_ab: 2, nur_sichere: true, halten: 5, klassen: [C],
+                           nur_boerse_runter: true}
+  T10_leerverkaeufer:   {quelle: leerverkaeufer, gegen: false, halten: 20}
+  T11_betrugsvorwurf:   {quelle: leerverkaeufer, gegen: false, halten: 40, vorwurf: BETRUG}
+  T12_sprung_mit_nachricht: {quelle: bewegungen, gegen: false, nur_sichere: true, halten: 5,
+                             klassen: [A, B, C, D, F, G, H, I, J, K, L, M, N]}
+  T13_sprung_ohne_nachricht: {quelle: bewegungen, gegen: true, nur_sichere: false, halten: 5, klassen: [O, X]}
+
+# Arten: A Krieg und Angriff, B Waffenruhe, C neue Zölle und Sanktionen, D Zölle weg oder Handelsvertrag, E Termin mit
+# Zahlen, F Überraschung der Notenbank, G Wahl, H plötzliche Politik, I Pleite, J Ausfall eines Rohstoffs, K Krankheit,
+# L Gericht und Behörde, M Firma und Technik, N Krypto, O Zwangsverkäufe, P Fondsmechanik, Q Wetter, S Staat steigt ein,
+# X kein Grund gefunden.
+
+leer:                            # Aktie leerverkaufen und US500 im gleichen Wert kaufen, wie der Bot spaetmelder-short
+  ohne: [Citron Research]
+  abstand_tage: 90               # je Aktie nur der erste Bericht in 90 Tagen
+  preis_ab: 5                    # US-Dollar, Kurs von damals
+  umsatz_ab: 20000000            # mittlerer Tagesumsatz in US-Dollar über 20 Tage
+  spread: 0.23                   # Prozent, Aktie 0,20 und US500 0,03
+  leihe_je_5_tage: 0.10          # Prozent je fünf Handelstage
+
+kosten:                          # Capital.com, gemessen am 25.12.2026 (Feiertag), Spread hin und zurück in Prozent des Kurses
+  spread_prozent: {SPY: 0.03, QQQ: 0.03, IWM: 0.04, GLD: 0.03, USO: 0.10, BNO: 0.10, UNG: 0.16, SLV: 0.12, PPLT: 0.50,
+                   PALL: 0.67, CPER: 0.05, WEAT: 0.16, CORN: 0.16, SOYB: 0.16, CANE: 0.12, FXY: 0.02, FXE: 0.02, FXB: 0.02,
+                   FXF: 0.02, EWG: 0.05, EWU: 0.05, EWJ: 0.05, EWA: 0.05, EWH: 0.05, EZA: 1.0, ARGT: 1.0, MJ: 2.5, "BTC-USD": 0.2}
+  spread_coin: 0.50
+  spread_fonds: 0.35
+  spread_firma: 0.20
+  rohstoffe: [GLD, SLV, PPLT, PALL, CPER, USO, BNO, UNG, WEAT, CORN, SOYB, CANE]
+  nacht_coin: 0.062              # Prozent je Nacht
+  nacht_rohstoff: 0.011
+  nacht_fonds: 0.023
+
+zufall:
+  laeufe: 10000                  # Vorzeichen je Kalenderwoche würfeln, bei 20 und 40 Tagen Haltezeit je Monat
+  saat: 20261225
+  tage: 250                      # dieselben Trades (Markt, Richtung, Haltezeit) auf einen anderen Handelstag geschoben,
+  abstand: 11                    # um 11 bis 250 Tage vor und zurück. Leerverkäufe nur mit gewürfelten Vorzeichen
+  # Es zählt der schlechtere der beiden p-Werte.
+
+bestanden: {alpha: 0.05, trades: 100, pf: 1.2, pf_15: 1.0}   # dazu beide Hälften und 2026 über 1,0
+
+auskunft_je_klasse: [T01_alle_grossen, T02_kleine_maerkte, T03_mit_bestaetigung, T06_seltener_schock, T07_trump_beitrag,
+                     T10_leerverkaeufer, T12_sprung_mit_nachricht, T13_sprung_ohne_nachricht]
+auskunft: >-
+  Ohne Urteil: je Art von Nachricht Zahl, Euro je Trade, Treffer, schlimmster Trade, wie weit der Kurs vor dem Einstieg schon war
+  und wie oft danach weniger als eine normale Tagesspanne passierte. Beiträge mit einer Stunde mehr Verspätung. Fälle ab dem
+  01.11.2026 getrennt. Jahre 2018 bis 2023. Nichts davon ändert ein Urteil.
+folge: >-
+  Besteht ein Test, entscheidet Kiron über einen Übungs-Bot. Besteht keiner, sind aber Trades nach Kosten im Plus, gilt Regel 14
+  der CLAUDE.md (Üben auf Demo mit eigener Regeldatei). Nichts davon ändert einen laufenden Bot oder echtes Geld.

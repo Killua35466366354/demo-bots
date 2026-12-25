@@ -1,0 +1,38 @@
+{
+ "bot": "v1-regelmaessig",
+ "name": "V1 mit regelmäßigen Bots",
+ "konto": "Account 3",
+ "stand": "2026-12-25T09:19:13",
+ "start": "2026-12-25T09:19:13",
+ "status": "0 Kopien offen, gedachter Kontostand 1000.00 € nach 0 fertigen Kopien",
+ "regel": "Kopiert jeden neuen Trade von drei Bots, die im Rückblick viel und regelmäßig verdient haben (Gold 4-Std.-Ausbruch, Vorhersage-Modell Indizes, Tag nach einem VIX-Sprung), mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
+ "backtest": "Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant wird mit der Hälfte.",
+ "test": "Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant wird mit der Hälfte.",
+ "vorab": "suche/VORAB_v1_regelmaessig_bot.yaml",
+ "vorab_ok": true,
+ "mitglieder": [
+  "gold-ausbruch4h",
+  "modell-indizes",
+  "vix-sprung"
+ ],
+ "auslaufend": [],
+ "raus": {},
+ "kapital_eur": 1000,
+ "kontostand_gedacht_eur": 1000.0,
+ "risiko_naechste_kopie_eur": 20.0,
+ "hedging": null,
+ "standby": null,
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 0,
+  "summe_r": 0,
+  "gewinnfaktor": null,
+  "pf_r": null,
+  "summe_eur": 0,
+  "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
+ },
+ "regel_seit": null,
+ "regeln_vorher": [],
+ "seit_regel": null,
+ "letzte_trades": []
+}

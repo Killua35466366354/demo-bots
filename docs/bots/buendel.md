@@ -47,8 +47,8 @@
   Trades, 11/2024 bis 10/2026), für 2026 bleiben grob 20 € statt 38 € im Monat (knapp 3 % Rendite pro Monat). Bei den
   Gold-Kopien war gegen ihre Quelle kein Unterschied messbar. Der Satz steht auch im Vergleich (`NACHTRAG` in `suche/vergleich.py`). Neue
   Rückblicke mit Kopien rechnen die Verspätung mit.
-- Beide laufen im 15-Minuten-Lauf nach den anderen Bots, erst `buendel9`, dann `gold-buendel`, danach `v1-wachsend`,
-  alle drei im Schritt `buendel` mit einer Anmeldung (`main` mit mehreren `--regel`). Drei Anmeldungen kurz
+- Beide laufen im 15-Minuten-Lauf nach den anderen Bots, erst `buendel9`, dann `gold-buendel`, danach `v1-wachsend`, `v1-regelmaessig`
+  und `verbund`, alle im Schritt `buendel` mit einer Anmeldung (`main` mit mehreren `--regel`). Drei Anmeldungen kurz
   hintereinander rissen am 26.11.2026 14:19 UTC das Limit von Capital.com für `/session`. Ein Fehler in einem Kopierer
   hält die anderen nicht auf. Kopien der Scalper und der Gold-Zonen (5-Minuten-Lauf) kommen bis zu 15 Minuten später
   als die Quelle. Jedes schreibt nur `journal/<bot>/` und `journal/<bot>.json`.
@@ -65,5 +65,6 @@
 - Seit dem 24.12.2026 stehen `buendel9` und `gold-buendel` im Standby (`suche/standby.yaml`, Kirons Karte vom 23.12.2026, "Ja, ab 4.
   Januar"). Ihr Konto ist für die Probe des Bot-Kontos aus dem privaten Repo frei, sobald ihre letzten Kopien zu Ende sind. Im Standby
   kopieren sie nichts Neues, führen offene Kopien zu Ende und rühren auch den Hedging-Modus des Kontos nicht an. Trades aus dieser Zeit
-  holen sie danach nicht nach. `v1-wachsend` kopiert dieselben Trades auf Account 3 weiter. Der stündliche Abgleich meldet fremde
+  holen sie danach nicht nach. Beide bleiben auch nach der Probe im Standby (Kirons Worte vom 25.12.2026, `buendel9` 07:28 UTC,
+  `gold-buendel` 09:10 UTC). Das Programm für das eine Bot-Konto kopiert dieselben Bots, zwei Bündel daneben zeigen nichts Neues. Der stündliche Abgleich meldet fremde
   Positionen auf diesem Konto so lange nicht (`RUHEN_ZUR_PROBE` in `suche/abgleich.py`).

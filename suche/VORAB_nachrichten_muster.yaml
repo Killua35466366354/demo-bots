@@ -1,0 +1,79 @@
+# Zweite Runde zu großen Nachrichten: genauere Muster nach der Denkweise "wenn das, dann das". Festgelegt am 25.12.2026, bevor ein Gewinn
+# eines dieser Muster im Urteils-Zeitraum gerechnet wurde. Programm suche/nachrichten_muster.py.
+#
+# Woher die Idee kommt: Kirons Nachrichten vom 25.12.2026. 10:03 UTC: "aus diesen verschiedenen Sachen einfach irgendwie ein Muster
+# rauszusehen ... müssen ja nicht immer so regelmäßig bei Trumps Post ... Es wäre eher, wenn Trump zum Beispiel etwas über Iran postet". 10:04
+# UTC: "bei Zölle wegen Handelsverträgen oder Gerichten und Behörden ... musst du auch spezifischer in die News reingucken. Also auch bei
+# Ausfall bei Rohstoffen ... und wirklich den Hintergrund zu verstehen ... so richtig, wenn das, dann das so ein bisschen".
+#
+# Was gemacht wurde:
+# - 1.297 Fälle der ersten Runde (983 Meldungen, 314 Beiträge von Präsident Trump) wurden feiner eingeordnet: Absender, Schritt (Drohung, Termin,
+#   in Kraft, Pause, Ende, Ausfall, Urteil), Thema, Überraschung, umkehrbar oder nicht, Dauer, neu oder schon bekannt, indirekter Gewinner. Die
+#   Leser sahen kein Datum und keinen Kurs. Ein zweiter Leser stimmte je nach Feld in 75 bis 98 von 100 Fällen überein, beim indirekten
+#   Gewinner nur in 58.
+# - Vier Hintergrund-Rechercheure schrieben 14 Karten "wenn das, dann das" zu Zöllen, Gerichten, Rohstoffen und zur Denkweise des
+#   Geschichts-Kanals, den Kiron genannt hat.
+# - Daraus wurden 12 Muster gebaut und nur auf frühen Jahren ausprobiert (Meldungen 2018 bis 2023, Beiträge zu Iran bis 30.06.2026). Danach
+#   wurden auf denselben frühen Jahren Tabellen über Schritt, Thema und Absender angesehen (vier Haltezeiten) und sechs weitere Muster gebaut.
+#   Zusammen 18 Muster, dazu rund 70 Zellen in den Tabellen. Die besten vier davon und Kirons eigenes Beispiel kommen hier ins Urteil.
+#
+# Ehrlich vorab:
+# - Die besten vier von 18 auf den frühen Jahren sehen dort immer gut aus. Diese Zahlen beweisen nichts. Es zählt nur der Urteils-Zeitraum.
+# - Der Urteils-Zeitraum ist nicht ganz unbekannt. Aus der ersten Runde ist bekannt: Der Richtung von Zöllen und Sanktionen zwei Tage zu
+#   FOLGEN verlor 2024 bis 2026 rund 90 Euro in 53 Trades, bei Gerichten und Behörden plus 2 Euro in 12, bei Rohstoff-Ausfällen minus 26 Euro
+#   in 19. "Dagegen" bei Zöllen ist also nicht blind gewählt. Einzelne Trades oder die Zahlen dieser Muster hat niemand gesehen.
+# - Die Leser sind Sprachmodelle und kennen viele Ereignisse. Ein gutes Ergebnis ist zu schön, ein schlechtes ist glaubwürdig.
+# - Mögliche Fälle im Urteils-Zeitraum, vorab gezählt: ministerium 19, zoll_einigung 28, gericht 23, ausfall 19, iran_worte 6. Mit unter 100
+#   Trades kann kein Muster bestehen. Das Beste, was hier herauskommen kann, ist eine Spur.
+# - Kosten-Sieb VK-37 (nur Kosten, Streuung und Zahl der Trades, frühe Jahre): höchstens 0,40, keines fällt weg.
+#
+# Warum es Geld bringen könnte, je Muster ein Satz:
+# - ministerium_dagegen: Zölle und Sanktionen vom Amt sind Wochen vorher angekündigt. Am Tag selbst ist alles bezahlt, danach dreht der Kurs.
+# - zoll_einigung_dagegen: Ein Abkommen wird vor der Unterschrift gefeiert. Wer nach der Meldung kauft, zahlt den vollen Preis.
+# - gericht_folgen: Ein Urteil kommt an einem Tag, den der Markt nicht kennt, und niemand nimmt es mit einem Satz zurück.
+# - ausfall_dagegen: Beim Ausfall eines Rohstoffs ist der Schreck meist größer als die Lücke, Lager und andere Lieferer springen ein.
+# - iran_worte_folgen: Im laufenden Krieg kündigt der Beitrag des Präsidenten den nächsten Schritt an. Drohung heißt Öl kaufen, Frieden Öl
+#   verkaufen. Auf den frühen Fällen lag es bei minus 15 Euro. Es kommt nur ins Urteil, weil es Kirons eigenes Beispiel ist.
+
+format: 1
+dateien:                               # im Projektordner strategie-suche/nachrichten-ereignisse
+  muster_faelle.json: fcec2e5a6b1572f1d14d5826f8394d75daeba8913710705a12820555c093c8f8
+  muster_kennzeichen.csv: 9a6fe46265b4ebe865a82f186c389c15c2111b3a3024c99ba7017eccc860083b
+  oel_tage.csv: 10ebc2123b433ff72462a729d040e3ec9152debc859a99b7f6422308b0dcf79f
+  oel_leser_A.csv: 403034e80a3d61037a0f0de3cd983af16b90b25769b87ec0d5aabf1e9cf19116
+  oel_leser_B.csv: 8a4e3d61353e1a04de3484ea7313b242f9b10807bde24f813d9872af373f2505
+  muster_kurse_stand.txt: 1149ad6c8dbbec076f1c8f77a3ae6d70c59a53fa0f92f173dd22756b907b5543
+
+euro_je_r: 10                          # 10 Euro Risiko je Trade, 1 % von 1.000 Euro
+stop_atr: 2.0                          # Kosten, ATR und Lücken wie in VORAB_nachrichten_ereignisse.yaml
+einstieg: Eröffnung am Börsentag nach dem Tag der Nachricht, je Markt nur ein Trade zur gleichen Zeit
+fonds: [SMH, SPY, EEM, JETS, XLE, ITA, XOP, LNG, SLX, REMX, CIBR, TLT, KRE, XLF, XBI, IBB, URA, LIT, COPX, GDX, XME, MOO, KARS, OIH, CRAK]
+zufall: {laeufe: 10000, saat: 20261225, tage: 250, abstand: 25}   # dieselben Trades an anderen Tagen, bis 250 Handelstage davor und danach
+
+bestanden: {trades: 100, pf: 1.2, pf_15: 1.0}                     # dazu beide Hälften über 1 und Holm über alle festgelegten Muster unter 0,05
+spur: {trades: 15, pf: 1.2, pf_15: 1.0, p_schub: 0.10}            # dazu beide Hälften über 1. Eine Spur ist kein bestandener Test
+folge: >-
+  Einmal rechnen. Ohne Spur ist ein Muster verworfen und wird nicht mit anderer Haltezeit oder anderen Kennzeichen noch einmal auf denselben
+  Jahren gerechnet. Mit Spur darf es als Übungs-Bot nach Regel 14 in CLAUDE.md vorgeschlagen werden, mit eigener Regeldatei, der Zahl aller
+  gerechneten Fassungen und dem Satz, dass es keinen Test bestanden hat. Bestehen kann hier keines.
+
+# halten: Handelstage, der Einstiegstag ist Tag 1, Ausstieg zum Schluss. Hinter jedem Muster Trades, Gewinnfaktor und Euro der Probe.
+muster:
+  ministerium_dagegen:       {halten: 5, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: true}   # 29, 3,77, +129
+  zoll_einigung_dagegen:     {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: true}   # 16, 2,43, +68
+  gericht_folgen:            {halten: 5, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: true}   # 21, 1,94, +55
+  ausfall_dagegen:           {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: true}   # 22, 1,43, +35
+  iran_worte_folgen:         {halten: 5, probe: ["2018-01-01", "2026-07-01"], urteil: ["2026-07-01", "2026-12-24"], festgelegt: true}   # 19, 0,77, -15
+  china_schritt:             {halten: 20, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 7, 2,15, +17
+  kleiner_partner:           {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 1, kein Verlust, +13
+  zoll_entspannung:          {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 12, 0,00, -122
+  ersatz_lieferant:          {halten: 20, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 66, 0,78, -78
+  urteil_folgen:             {halten: 20, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 32, 0,29, -176
+  ware_schreck:              {halten: 10, luecke: 3.0, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 5, 0,19, -33
+  ware_fehlt:                {halten: 20, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 33, 0,51, -131
+  macht_entschieden:         {halten: 20, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 5, 8,15, +29
+  unruhe:                    {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 7, 0,60, -21
+  zweite_runde:              {halten: 10, probe: ["2018-01-01", "2024-01-01"], urteil: ["2024-01-01", "2026-12-24"], festgelegt: false}   # 17, 0,47, -53
+  trump_iran_worte_frieden:  {halten: 5, probe: ["2018-01-01", "2026-07-01"], urteil: ["2026-07-01", "2026-12-24"], festgelegt: false}   # 12, 0,30, -38
+  trump_iran_drohung:        {halten: 5, probe: ["2018-01-01", "2026-07-01"], urteil: ["2026-07-01", "2026-12-24"], festgelegt: false}   # 11, 0,32, -52
+  iran_drohung_dagegen:      {halten: 10, probe: ["2018-01-01", "2026-07-01"], urteil: ["2026-07-01", "2026-12-24"], festgelegt: false}   # 14, 0,93, -6

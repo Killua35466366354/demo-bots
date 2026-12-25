@@ -953,15 +953,15 @@ def test_konto_wird_nach_dem_namen_gefunden():
 
 def test_echtes_konto_ist_account_1_der_mitnutzer_und_nie_das_hauptkonto(monkeypatch):
     monkeypatch.undo()
-    from suche import gold_staffel_bot, mitnutzer, scalper_bot
+    from suche import gold_praezise_bot, gold_staffel_bot, mitnutzer, scalper_bot
     assert sb.KONTO and not sb.KONTO.endswith(sb.HAUPT_ENDUNG)
     assert sb.KONTO == scalper_bot.KONTO == gold_staffel_bot.KONTO
     b = {x["bot"]: x for x in mitnutzer.bots()}["spaetmelder-short"]
     assert b["konto_name"] == "Account 1" and b["neu"] and b["konto"] == sb.KONTO
     andere = {x["bot"] for x in mitnutzer.bots() if x["konto"] == sb.KONTO} - {"spaetmelder-short"}
-    assert andere == {"gold-staffel", "scalp-de40", "scalp-j225", "scalp-us100"}
+    assert andere == {"gold-staffel", "gold-praezise", "scalp-de40", "scalp-j225", "scalp-us100"}
     assert scalper_bot.BOTS and all(x.epic not in ("US500",) for x in scalper_bot.BOTS)
-    assert gold_staffel_bot.EPIC != "US500"
+    assert gold_staffel_bot.EPIC != "US500" and gold_praezise_bot.BOT.maerkte == ("GOLD",)
 
 
 def test_regeln_sind_versiegelt_und_passen_zum_code(monkeypatch):

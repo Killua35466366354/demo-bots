@@ -25,8 +25,8 @@
    "id": "…3150",
    "name": "Account",
    "waehrung": "EUR",
-   "balance": 1120.43,
-   "frei": 950.78,
+   "balance": 1117.26,
+   "frei": 947.35,
    "bevorzugt": false,
    "fuer": "gold"
   },
@@ -52,8 +52,8 @@
    "id": "…4494",
    "name": "Account 3",
    "waehrung": "EUR",
-   "balance": 901.62,
-   "frei": 361.31,
+   "balance": 893.03,
+   "frei": 736.21,
    "bevorzugt": false,
    "fuer": null
   },
@@ -70,8 +70,8 @@
    "id": "…9086",
    "name": "Account 5",
    "waehrung": "EUR",
-   "balance": 1130.0,
-   "frei": 1059.78,
+   "balance": 1128.74,
+   "frei": 1058.42,
    "bevorzugt": true,
    "fuer": "r5-ruecksetzer-us30"
   },
@@ -79,8 +79,8 @@
    "id": "…3678",
    "name": "Account 6",
    "waehrung": "EUR",
-   "balance": 1073.44,
-   "frei": 1073.44,
+   "balance": 1072.45,
+   "frei": 1035.07,
    "bevorzugt": false,
    "fuer": "r6-london-gbpusd"
   },
@@ -88,8 +88,8 @@
    "id": "…6542",
    "name": "Account 7",
    "waehrung": "EUR",
-   "balance": 999.95,
-   "frei": 796.64,
+   "balance": 999.97,
+   "frei": 970.99,
    "bevorzugt": false,
    "fuer": null
   },
@@ -97,8 +97,8 @@
    "id": "…8878",
    "name": "US500",
    "waehrung": "EUR",
-   "balance": 929.19,
-   "frei": 829.17,
+   "balance": 926.04,
+   "frei": 921.26,
    "bevorzugt": false,
    "fuer": "r5-ruecksetzer-us100"
   },
@@ -106,13 +106,13 @@
    "id": "…4094",
    "name": "Vortag USDJPY",
    "waehrung": "EUR",
-   "balance": 950.37,
-   "frei": 942.97,
+   "balance": 950.58,
+   "frei": 943.19,
    "bevorzugt": false,
    "fuer": null
   }
  ],
- "stand_utc": "2026-12-24T17:16:40.977667",
+ "stand_utc": "2026-12-25T14:16:32.473530",
  "uebergaben": [
   {
    "zeit": "2026-11-04T11:46:39.499621",
@@ -387,21 +387,25 @@
  "mitnutzer": {
   "…5310": {
    "bots": [
-    "gold-staffel",
+    "gold-praezise",
+    "gold-staffel (ruht)",
     "scalp-de40",
     "scalp-j225",
     "scalp-us100",
     "spaetmelder-short"
    ],
-   "seit": "2026-12-06T13:31:32"
+   "seit": "2026-12-25T09:16:49"
   },
   "…4494": {
    "bots": [
+    "gold-karte",
     "krypto-bollinger",
+    "v1-regelmaessig",
     "v1-wachsend",
-    "verbund"
+    "verbund",
+    "wochenplan"
    ],
-   "seit": "2026-12-23T23:46:38"
+   "seit": "2026-12-25T13:46:40"
   },
   "…6542": {
    "bots": [

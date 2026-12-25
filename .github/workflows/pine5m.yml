@@ -13,7 +13,8 @@ name: Pine-Gold-Bots (5 Min., nur Demokonto)
 # halbe Stunde (5 Min.). Eigener Schritt: Ein Fehler dort hält die Pine-Bots nie auf.
 # Dazu die Gold-Staffel auf "Account 1" (Kirons Wahl vom 10.11.2026 16:37 UTC, suche/gold_staffel_bot.py, Regeln
 # suche/VORAB_gold_staffel.yaml): kopiert neue Trades des Gold-Bots C/B mit Take-Profits bei 2/4/6 R, der Wächter zieht
-# den Stop nach TP1 bzw. TP2 nach. Der Gold-Bot selbst bleibt unverändert. Auch ein eigener Schritt.
+# den Stop nach TP1 bzw. TP2 nach. Der Gold-Bot selbst bleibt unverändert. Auch ein eigener Schritt. Seit Kirons Wort vom
+# 25.12.2026 07:28 UTC öffnet sie nichts Neues mehr, ihr Nachfolger gold-praezise läuft in demo-bots.yml.
 # Dazu der Gold-Zonen-Bot auf "Account 2" (…2606, Kirons Wahl vom 11.11.2026 10:20 UTC, gold/zonen_bot.py, Regeln
 # suche/VORAB_gold_zonen_bot.yaml): Bruch mit Rollenwechsel an Zonen des 4-Std.-Charts, höchstens eine Limit-Order
 # und ein Trade. Der Test ist durchgefallen, der Bot läuft als Vorwärtstest auf Kirons Wunsch. Auch ein eigener Schritt.

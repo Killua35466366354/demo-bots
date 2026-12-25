@@ -30,6 +30,7 @@ import pandas as pd
 from suche import scalping as sc
 from suche import scalping2 as s2
 from suche import schluss as belegt_pruefung
+from suche import standby as standby_liste
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VORAB = ROOT / "suche" / "VORAB_scalping_opens.yaml"
@@ -246,6 +247,15 @@ class Lauf:
     def ev(self, event: str, **kw) -> None:
         self.log.append({"time": self.stamp, "bot": self.bot.bot_id, "event": event, **kw})
 
+    def standby(self) -> str | None:
+        """Standby (suche/VORAB_standby.yaml, Liste suche/standby.yaml): kein neuer Trade, ein offener läuft nach den Regeln zu
+        Ende. Einmal ins Log, wenn er beginnt oder endet."""
+        g = standby_liste.grund(self.bot.bot_id)
+        if g != self.st.get("standby"):
+            self.ev("Standby" if g else "Standby beendet", grund=g or self.st.get("standby"))
+        self.st["standby"] = g
+        return g
+
     def eur(self, d: int, entry: float, exit_: float, size: float, q) -> float | None:
         if not q or not q.eur_rate:
             return None
@@ -416,8 +426,9 @@ def lauf_bot(bot: Scalper, client, st: dict, now: pd.Timestamp, available: float
     lauf.zeit_aus(q)
     if lauf.st["offen"] is None and any(e["event"] == "Trade zu" for e in lauf.log):
         positionen = [p for p in client.positions() if (p.get("market") or {}).get("epic") == bot.epic]
+    ruht = lauf.standby()
     z = zeiten(bot, now)
-    if z is not None:
+    if z is not None and not ruht:
         lauf.einstieg(z, q, available, positionen)
     lauf.st["stand"] = lauf.stamp
     return lauf
@@ -507,7 +518,7 @@ def schreiben(bot: Scalper, st: dict, log: list[dict], fertige: list[dict]) -> b
         alle = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     karte = {"bot": bot.bot_id, "name": bot.name, "epic": bot.epic, "konto": "…" + KONTO[-4:], "konto_name": KONTO_NAME,
              "stand": st.get("stand"), "start": st.get("start"), "regel": bot.regel(),
-             "vorab": "suche/VORAB_scalping_opens.yaml", "test": bot.test, "offen": st.get("offen"),
+             "vorab": "suche/VORAB_scalping_opens.yaml", "test": bot.test, "standby": st.get("standby"), "offen": st.get("offen"),
              "letzte_entscheidung": st.get("letzte_entscheidung"), "zusammenfassung": zusammenfassung(st, alle),
              "letzte_trades": alle[-5:]}
     (JOURNAL / f"{bot.bot_id}.json").write_text(json.dumps(karte, ensure_ascii=False, indent=1, default=str) + "\n",

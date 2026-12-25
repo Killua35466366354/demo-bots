@@ -4,8 +4,8 @@ Ein Bot im Standby öffnet nichts Neues und legt keine neuen Orders. Eine offene
 Ende, sein Konto behält er. Zurück kommt er nur per PR, der ihn aus suche/standby.yaml nimmt (Kirons Karte, oder nach den
 Bedingungen der Regeldatei für ein Signal der Weltvorhersage). Kein Programm nimmt einen Bot von selbst aus dem Standby.
 
-Den Standby kennen die Bots in suche/r6_bots.py (Vortag, London, Noise), suche/krypto4h_bot.py und die vier Kopierer in
-suche/buendel_bot.py. Ein Eintrag für einen anderen Bot hätte keine Wirkung, darum prüft tests/test_standby.py jeden Eintrag.
+Den Standby kennen die Bots in suche/r6_bots.py (Vortag, London, Noise), suche/krypto4h_bot.py,
+suche/krypto_bollinger_bot.py, suche/scalper_bot.py und die fünf Kopierer in suche/buendel_bot.py. Ein Eintrag für einen anderen Bot hätte keine Wirkung, darum prüft tests/test_standby.py jeden Eintrag.
 
 Ist die Liste nicht lesbar, gilt jeder Bot, der fragt, als im Standby: lieber nichts Neues als ein Trade gegen Kirons Wort.
 """

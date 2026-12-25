@@ -1,54 +1,44 @@
 {
  "format": 1,
  "start": "2026-11-20T12:33:05",
- "summe_r": -4.273,
- "trades": 34,
+ "summe_r": -5.366,
+ "trades": 35,
  "maerkte": {
   "BTCUSD": {
    "trade": null,
-   "letzte_grenze": "2026-12-24 17:00:00",
+   "letzte_grenze": "2026-12-25 14:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-24 17:00:00",
-    "ergebnis": "Signal, aber kein Einstieg: Margin 181 € wäre mehr als 40% des freien Gelds (360 €)",
-    "richtung": 1,
-    "schluss": 49735.4,
-    "mitte": 47830.9225,
-    "oben": 49497.80532,
-    "unten": 46164.03968,
-    "rsi": 85.199827,
-    "atr": 454.494512,
-    "dist": 681.741768
+    "grenze": "2026-12-25 14:00:00",
+    "ergebnis": "Schluss im Band oder RSI nicht extrem",
+    "richtung": 0,
+    "schluss": 49720.75,
+    "mitte": 49447.095,
+    "oben": 50669.76576,
+    "unten": 48224.42424,
+    "rsi": 58.360772,
+    "atr": 460.642247,
+    "dist": null
    },
    "letzter_schluss": "2026-12-23T00:08:23"
   },
   "ETHUSD": {
-   "trade": {
-    "id": "ETHUSD 2026-12-24T09:00",
-    "markt": "ETHUSD",
-    "epic": "ETHUSD",
-    "richtung": 1,
-    "grenze": "2026-12-24 09:00:00",
-    "dealId": "00000000-7cce-91df-049c-701d0015549e",
-    "size": 0.254,
-    "entry": 1566.31,
-    "stop": 1543.55,
-    "ziel": 1606.5,
-    "dist": 20.982891,
-    "bid_ein": 1564.53,
-    "opened_utc": "2026-12-24T09:02:09",
-    "spaet_min": 2.2,
-    "bis_utc": "2026-12-25 09:00:00",
-    "satz_nacht": 0.2,
-    "lot": 1.0,
-    "eur_rate": 1.067665
-   },
-   "letzte_grenze": "2026-12-24 17:00:00",
+   "trade": null,
+   "letzte_grenze": "2026-12-25 14:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-24 17:00:00",
-    "ergebnis": "ein Trade ist offen, höchstens einer je Markt"
+    "grenze": "2026-12-25 14:00:00",
+    "ergebnis": "Schluss im Band oder RSI nicht extrem",
+    "richtung": 0,
+    "schluss": 1587.58,
+    "mitte": 1570.729,
+    "oben": 1615.005674,
+    "unten": 1526.452326,
+    "rsi": 58.318852,
+    "atr": 15.572726,
+    "dist": null
    },
-   "letzter_schluss": "2026-12-23T00:23:52"
+   "letzter_schluss": "2026-12-24T18:38:11"
   }
  },
- "stand": "2026-12-24T17:02:03"
+ "stand": "2026-12-25T14:01:55",
+ "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)"
 }

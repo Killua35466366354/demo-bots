@@ -38,7 +38,7 @@ SAAT = 20270101
 LAEUFE = 2000
 PLAETZE = 3
 # Bilden nur Trades anderer Bots nach (VORAB, kandidaten): Kopierer und die Mess-Zeile mit einem Teil von gold-cb
-NACHBILDER = frozenset({"buendel9", "gold-buendel", "v1-wachsend", "gold-cb-long"})
+NACHBILDER = frozenset({"buendel9", "gold-buendel", "v1-wachsend", "v1-regelmaessig", "gold-karte", "wochenplan", "gold-cb-long"})
 # Bot-Gruppen für den Gruppen-Tipp des Samstags-Komitees (portfolio-manager welt/VORAB_gruppen_tipp.yaml, Absprache vom
 # 04.12.2026). Nur Auskunft für das Komitee, nicht Teil von VORAB_wechsler_vorwaerts.
 GRUPPEN = ("Gold", "US-Kauf", "Indizes und Scalper", "Devisen", "Krypto")

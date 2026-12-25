@@ -53,7 +53,7 @@ TAGE = {"GOLD": 300, "BTCUSD": 200, "ETHUSD": 200}         # Kalendertage Stunde
 GEMERKTE_TAGE = 12
 VERFALLEN = "verfallen: In der Frist kam kein Lauf zum Zug"       # Wortlaut, den suche/wache.py kennt
 STUNDE = pd.Timedelta(hours=1)
-NAMEN = {"GOLD": "Gold", **kb.NAMEN}
+NAMEN = {"GOLD": "Gold", "OIL_CRUDE": "Öl", **kb.NAMEN}
 SEITE = kb.SEITE
 COINBASE = "https://api.exchange.coinbase.com/products/{}/candles?granularity=3600&start={}&end={}"
 BINANCE = "https://data-api.binance.vision/api/v3/klines?symbol={}&interval=1h&limit=1000"      # api.binance.com sperrt US-Rechner
@@ -66,6 +66,7 @@ class Bot:
     name: str
     regel: str                         # hoch15, schub, vorbild, band, aufschlag
     maerkte: tuple[str, ...]
+    konto_name: str = KONTO_NAME
 
     @property
     def vorab(self) -> Path:
@@ -242,6 +243,8 @@ class Konto:
 # Ein Lauf eines Bots
 
 class Lauf(kb.Lauf):
+    risiko: float | None = None              # Euro je Trade, None heißt wie bei allen Übungs-Bots kb.RISIKO_EUR
+
     def __init__(self, bot: Bot, konto: Konto, state: dict, r: dict | None):
         self.bot, self.konto, self.r = bot, konto, r
         self.client, self.now, self.send = konto.client, konto.now, konto.send
@@ -436,11 +439,17 @@ class Lauf(kb.Lauf):
 
     # ---- Order ----
 
-    def einstieg(self, d: int, dist: float, zd: float, info: dict) -> None:
-        q = self.q
+    def bis(self) -> pd.Timestamp:
+        """Spätester Ausstieg des Trades, der jetzt aufgeht."""
+        return ur.ausstieg(self.t_g, self.r["werte"])
+
+    def einstieg(self, d: int, dist: float, zd: float, info: dict, mass: float | None = None, **mehr) -> None:
+        """dist und zd sind Stop und Ziel am Bid gemessen. mass ist der Abstand für Größe und R, wenn er nicht dist ist, mehr kommt
+        in den Plan (suche/gold_praezise_bot.py misst ab dem eigenen Einstieg und merkt sich die Quelle)."""
+        q, mass = self.q, dist if mass is None else mass
         stop, ziel = kb._rund(q.bid - d * dist, q), kb._rund(q.bid + d * zd, q) if zd else None    # am Bid gemessen wie im Rückblick
         gruende = [f"Pause ab {kb.PAUSE_R:.0f} R"] if self.st.get("pausiert") else []
-        size, warum = kb.groesse(dist, q)
+        size, warum = kb.groesse(mass, q, self.risiko)
         marge = None
         if size is None:
             gruende.append(warum)
@@ -454,10 +463,10 @@ class Lauf(kb.Lauf):
         gegen = [x for x in self.konto.positionen(self.epic) if x["position"].get("direction") == ("SELL" if d > 0 else "BUY")]
         if gegen and not self.konto.hedging():
             gruende.append("ohne Hedging würde die Order eine andere Position schließen")
-        plan = {"grenze": str(self.t_g), "richtung": d, "size": size, "dist": round(dist, 6), "stop": stop, "ziel": ziel,
+        plan = {"grenze": str(self.t_g), "richtung": d, "size": size, "dist": round(mass, 6), "stop": stop, "ziel": ziel,
                 "bid": q.bid, "spaet_min": round((self.now - self.t_g).total_seconds() / 60, 1), "margin_eur": marge,
                 "lot": q.lot or 1.0, "eur_rate": q.eur_rate, "satz_nacht": float(self.r["nacht_pro_jahr"][str(SEITE[d]).lower()]),
-                "bis_utc": str(ur.ausstieg(self.t_g, self.r["werte"]))}
+                "bis_utc": str(self.bis()), **mehr}
         zeigen = {**{k: plan[k] for k in ("grenze", "size", "dist", "stop", "ziel", "bid", "spaet_min", "margin_eur")}, **info}
         if gruende:
             self.ev("Einstieg ausgelassen", seite=SEITE[d], **zeigen, gruende=gruende)
@@ -559,7 +568,7 @@ def status(bot: Bot, st: dict, r: dict | None) -> str:
 def cockpit(bot: Bot, st: dict, trades: list[dict], blick: dict) -> dict:
     r = regeln(bot)
     felder = ("id", "markt", "epic", "richtung", "entry", "stop", "ziel", "size", "dist", "opened_utc", "bis_utc")
-    return {"bot": bot.bot_id, "name": bot.name, "konto": KONTO_NAME, "stand": st.get("stand"), "start": st.get("start"),
+    return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": st.get("start"),
             "uebung": True, "pausiert": st.get("pausiert"), "status": status(bot, st, r), "regel": (r or {}).get("text"),
             "backtest": (r or {}).get("rueckblick"), "vorab": f"suche/{bot.vorab.name}", "vorab_ok": r is not None,
             "offen": [{k: m["trade"].get(k) for k in felder} for m in (st.get("maerkte") or {}).values() if m.get("trade")],

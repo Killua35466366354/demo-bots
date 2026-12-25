@@ -498,12 +498,13 @@ def test_v1_und_verbund_kopieren_denselben_trade_und_fassen_sich_nie_an(tmp_path
 
 
 def test_nachbar_kopien_kennt_nur_kopierer_auf_demselben_konto(tmp_path):
-    for bot, deal in (("v1-wachsend", "A"), ("verbund", "B"), ("buendel9", "C")):
+    for bot, deal in (("v1-wachsend", "A"), ("verbund", "B"), ("buendel9", "C"), ("v1-regelmaessig", "D")):
         (tmp_path / bot).mkdir()
         (tmp_path / bot / "state.json").write_text(json.dumps({"kopien": {"S1": {"dealId": deal, "epic": "DE40"}}}), encoding="utf-8")
     deals = lambda bot, konto: {k["dealId"] for k in bb.nachbar_kopien(bot, konto, tmp_path)}     # noqa: E731
-    assert deals("v1-wachsend", "Account 3") == {"B"}
-    assert deals("verbund", "Account 3") == {"A"}
+    assert deals("v1-wachsend", "Account 3") == {"B", "D"}
+    assert deals("v1-regelmaessig", "Account 3") == {"A", "B"}
+    assert deals("verbund", "Account 3") == {"A", "D"}
     assert deals("gold-buendel", "Vortag USDJPY") == {"C"} and deals("buendel9", "Vortag USDJPY") == set()
 
 

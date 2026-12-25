@@ -306,18 +306,19 @@ def kerzen_seit(stunden: pd.DataFrame, t_g: pd.Timestamp, now: pd.Timestamp) -> 
     return int(len(np.unique(b[b < _block([pd.Timestamp(now)])[0]])))
 
 
-def groesse(dist: float, q) -> tuple[float | None, str]:
-    """Größe für RISIKO_EUR bis zum Stop, auf die Schrittweite des Brokers abgerundet, mindestens die kleinste Größe.
-    None, wenn das Runden das Risiko mehr als verdoppeln würde."""
+def groesse(dist: float, q, risiko_eur: float | None = None) -> tuple[float | None, str]:
+    """Größe für das Risiko bis zum Stop (RISIKO_EUR, wenn der Bot keins nennt), auf die Schrittweite des Brokers abgerundet,
+    mindestens die kleinste Größe. None, wenn das Runden das Risiko mehr als verdoppeln würde."""
+    soll = RISIKO_EUR if risiko_eur is None else risiko_eur
     if not q.eur_rate or not dist > 0:
         return None, "kein Kurs EUR zur Währung des Markts oder kein Stopabstand"
     lot = q.lot or 1.0
-    roh = RISIKO_EUR * q.eur_rate / (dist * lot)
+    roh = soll * q.eur_rate / (dist * lot)
     step = q.size_step or q.min_size
     size = round(max(math.floor(round(roh / step, 9)) * step, q.min_size), 8)
     risiko = size * lot * dist / q.eur_rate
-    if risiko > MAX_RISIKO_FAKTOR * RISIKO_EUR:
-        return None, f"kleinste Größe zu grob ({risiko:.2f} € Risiko statt {RISIKO_EUR:.0f} €)"
+    if risiko > MAX_RISIKO_FAKTOR * soll:
+        return None, f"kleinste Größe zu grob ({risiko:.2f} € Risiko statt {soll:.0f} €)"
     return size, ""
 
 

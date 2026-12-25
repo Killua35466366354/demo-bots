@@ -1,0 +1,119 @@
+# V1 mit regelmäßigen Bots (v1-regelmaessig) auf dem Demokonto "Account 3" (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Wort vom 25.12.2026 07:28 UTC im Projekt-Chat: "Und dann das V1. Soll sich auf
+# spezifische Bots beziehen, die besonders viel Profit machen und halt regelmäßig Profit machen. Das ist ganz wichtig. Ansonsten soll er
+# andere Bots eventuell nicht komplett kopieren, da die manchmal über längere Zeit oder manchmal über ein bisschen länger Minus machen und
+# dann erst mit einem großen Trade wieder das Geld reinholen, mehr oder weniger."
+#
+# Der Bot erfindet kein Signal. Er ist derselbe Code wie V1 mit wachsendem Einsatz (suche/buendel_bot.py, aufgerufen mit
+# --regel suche/VORAB_v1_regelmaessig_bot.yaml) und löst ihn ab. V1 mit wachsendem Einsatz geht mit demselben PR in den Standby
+# (suche/standby.yaml), seine offenen Kopien laufen zu Ende. Was gleich bleibt: Kauf oder Verkauf, Stop und Ziel der Quelle, 2 % des
+# eigenen gedachten Kontostands je Kopie, Start 1.000 €, keine Bremse, nur die Grenze des Brokers. Was neu ist:
+# - Drei Mitglieder statt neun.
+# - Die Gebühr über Nacht bucht der Bot selbst, in R und in Euro.
+#
+# So wurden die drei gewählt (Projektordner bot-rat/2026-12-25-v1-regelmaessig/, VORHER.md mit sha256
+# ff2e43d9c7072c683126c776ab1553984cf80621c57b133e215a9c59749bcdca vor der Rechnung). Nur mit den 14 Monaten von November 2024 bis
+# Dezember 2025 und fünf Bedingungen: mindestens 0,5 R im Monat und Gewinnfaktor ab 1,2, mindestens 60 von 100 Monaten im Plus, höchstens
+# 120 Tage zwischen zwei Höchstständen, höchstens die Hälfte des Gewinns aus den drei besten Trades, auf Demo nach 15 Trades nicht im
+# Minus. Drei Bots schafften alle fünf. Knapp draußen blieb der Tokio-Ausbruch USD/JPY mit 128 Tagen, keine Schwelle wurde geändert.
+# Geurteilt wurde nur mit Januar bis Oktober 2026.
+#
+# Ehrlich dazu:
+# - KEIN versiegelter Test bestanden. Eine Auswahl wurde gerechnet, aber die Monate waren schon angeschaut. Geplant wird mit der Hälfte.
+# - Im Rückblick verdienen die drei weniger als die alten neun (2026 aus 1.000 € 1.891 € statt 2.408 €), dafür gleichmäßiger. Genau das
+#   hat Kiron gewollt.
+# - Der Rückgang zählt nur geschlossene Trades, unterwegs kann er größer sein.
+# - modell-indizes und vix-sprung kaufen vor allem US-Indizes. Fällt der Markt, verlieren beide zusammen. modell-indizes kauft vor allem
+#   montags.
+# - Umgedreht (Kirons Frage vom 25.12.2026 07:56 UTC) verlor V1 in allen drei Fassungen (Gewinnfaktor 0,67 bis 0,86).
+# - Dieselben Trades kopiert zum Teil auch der Verbund-Bot auf demselben Konto. Beide stehen nicht in der festen Gruppe aller Bots, damit
+#   kein Trade doppelt zählt.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel
+# VORAB_v1_regelmaessig_bot). Ohne passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
+
+v1_regelmaessig_bot:
+  bot_id: v1-regelmaessig
+  name: "V1 mit regelmäßigen Bots"
+  konto_name: "Account 3"         # geteilt mit krypto-bollinger (BTCUSD, ETHUSD) und verbund. Nummer nach dem Namen aus journal/konten.json
+  waehrung: EUR
+  wahl: "Kirons Wort vom 25.12.2026 07:28 UTC: V1 soll nur noch Bots kopieren, die viel und regelmäßig Profit machen"
+  text: >-
+    Kopiert jeden neuen Trade von drei Bots, die im Rückblick viel und regelmäßig verdient haben (Gold 4-Std.-Ausbruch, Vorhersage-Modell
+    Indizes, Tag nach einem VIX-Sprung), mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto.
+    Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.
+  backtest_text: >-
+    Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die
+    alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant
+    wird mit der Hälfte.
+
+  mitglieder:
+    gold-ausbruch4h: {datei: gold-ausbruch4h/state.json, feld: trade,           konto: gold.ausbruch4h_bot}
+    modell-indizes:  {datei: modell-indizes/state.json,  feld: maerkte.*.trade, konto: suche.modell_indizes_bot}
+    vix-sprung:      {datei: vix-sprung/state.json,      feld: maerkte.*.trade, konto: suche.vix_sprung_bot}
+
+  sperr_maerkte: [BTCUSD, ETHUSD]     # Märkte des Bollinger-Bots auf diesem Konto, hier nie eine Kopie
+  buendel_auf_konto: [v1-regelmaessig] # wie bei V1 mit wachsendem Einsatz: die Trades, die der Verbund-Bot kopiert, kopiert er trotzdem
+
+  geld:
+    kapital_eur: 1000             # gedachtes Konto, Start 1.000 €, unabhängig vom Stand von V1 mit wachsendem Einsatz
+    risiko_anteil: 0.02           # 2 % des gedachten Kontostands bei der Eröffnung (Zinseszins, "zurück ins Konto")
+    risiko_eur: 20                # nur der Start: 2 % von 1.000 €
+    max_risiko_faktor: 2.0        # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln, sonst keine Kopie
+
+  nachtgebuehr:                   # der Bot zieht sie beim Buchen von R und Euro ab, Sätze wie suche/VORAB_aufstieg_nachtgebuehr.yaml
+    saetze_pct_jahr:
+      metall: {long: 6.5, short: 2.0}
+      index: {long: 6.5, short: 2.0}
+      fx: {long: 2.0, short: 2.0}
+      krypto: {long: 20.0, short: 20.0}
+    metall: [GOLD, SILVER]
+    krypto: [BTCUSD, ETHUSD]
+    ohne_epic: metall
+
+  kopieren:
+    frist_minuten: 30             # nur Trades, die die Quelle vor höchstens 30 Minuten eröffnet hat
+    richtung: "Kauf oder Verkauf wie die Quelle. Keine eigene Richtungsregel."
+    stop: "Stop-Kurs der Quelle beim Broker. Ohne Stop der Quelle keine Kopie."
+    ziel: "Ziel-Kurs der Quelle, wenn sie eins hat"
+    folgen: "Ändert die Quelle Stop oder Ziel, gleicht der Bot die Kopie im nächsten Lauf an."
+    schliessen: "Ist der Trade der Quelle zu (nicht mehr in ihrer Datei oder nicht mehr beim Broker), schließt der Bot die Kopie zum Markt."
+    einmal: "Jeder Trade einer Quelle bekommt von diesem Bot höchstens eine Kopie. Eine gescheiterte Order wird nie wiederholt."
+    groesse: "2 % des gedachten Kontostands geteilt durch den Abstand vom aktuellen Kurs zum Stop der Quelle, abgerundet auf die Schrittweite des Brokers, mindestens die kleinste Größe."
+
+  waechter:
+    margin_anteil: 1.0            # Margin aller offenen Kopien plus der neuen höchstens 100 % des gedachten Kontostands
+    frei_danach_eur: 250          # nach jeder Kopie bleiben beim Broker mindestens 250 € frei (für den Bollinger-Bot Krypto)
+    hebel_hinweis: "Margin = Größe mal Kurs mal Margin-Faktor des Brokers, in Euro"
+    bremse_rueckgang: null        # keine Bremse, wie bei V1 mit wachsendem Einsatz
+    leer: "Fällt der gedachte Kontostand auf 0 € oder darunter, kopiert der Bot nichts Neues mehr."
+    hedging: "Das Konto braucht den Hedging-Modus, damit jede Kopie eine eigene Position ist. Der Bot schaltet ihn ein (PUT /accounts/preferences). Ist er aus, höchstens eine Kopie je Markt."
+    mitglied_raus:
+      trades: 40                  # Urteil nach suche/VORAB_wechsel.yaml, wie in den Bündeln
+      gewinnfaktor_unter: 1.2
+      quelle: "journal/vergleich.json (Rangliste und Bots mit festem Konto, Feld ist)"
+      text: "Hat ein Mitglied 40 eigene Demo-Trades und einen Gewinnfaktor unter 1,2, kopiert der Bot von ihm nichts Neues mehr. Offene Kopien laufen zu Ende."
+    nachbar: "krypto-bollinger, verbund und die letzten Kopien von v1-wachsend liegen auf demselben Konto. Ihre Positionen fasst der Bot nie an, auch nicht beim Wiederfinden einer Kopie nach Markt, Richtung, Größe und Zeit."
+    nie: "Nie auf dem Hauptkonto, nie auf einem Konto eines Mitglieds. Nie eine fremde Position anfassen, nur die eigenen Kopien an ihrer Deal-ID. Nie auf BTCUSD oder ETHUSD."
+
+  urteil:
+    zwischencheck: "Nach 15 Kopien Gewinnfaktor unter 0,6, Vorschlag an Kiron, den Bot zu stoppen"
+    nach_40: "Gewinnfaktor ab 1,2 und Summe über 0, sonst Vorschlag an Kiron, ihn zu stoppen oder neu zu bauen"
+    regel: "Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und steigt nur allein auf (suche/VORAB_aufstieg_alle.yaml, einzeln): 100 Demo-Trades, mindestens 61 Tage, Gewinnfaktor 1,3, an den festen Prüftagen, mit allen anderen Hürden. Die Karte muss sagen, dass er nie einen versiegelten Test bestanden hat. Gezählt in R nach Gebühr in journal/v1-regelmaessig/trades.jsonl. Die Kopien von v1-wachsend zählen nicht mit."
+    echtes_geld: "Den Schritt zu echtem Geld entscheidet nur Kiron, auf einer Karte und über einen PR."
+    eine_woche: "suche/VORAB_eine_woche.yaml: 7 Tage ab Start keine Regeländerung und keine Abschaltung."
+
+  dateien: "Schreibt nur journal/v1-regelmaessig/ und journal/v1-regelmaessig.json."
+
+rueckblick:                         # Auskunft, Konto mit 1.000 €, 2 % je Trade, Trades der gemeinsamen Liste vom 23.12.2026
+  fenster_2026: {ende_eur: 1891, monate_im_plus: "9 von 11", rueckgang_pct: 5.8, trades: 324}
+  ab_11_2024: {ende_eur: 3777, monate_im_plus: "21 von 25", rueckgang_pct: 10.9}
+  alte_neun_2026: {ende_eur: 2408, monate_im_plus: "6 von 11", rueckgang_pct: 23.1}
+  alte_neun_ab_11_2024: {ende_eur: 9080, monate_im_plus: "15 von 25", rueckgang_pct: 47.5}
+  je_bot_ab_11_2024:
+    gold-ausbruch4h: {trades: 107, gewinnfaktor: 2.28, r_je_monat: 0.63}
+    modell-indizes: {trades: 420, gewinnfaktor: 2.11, r_je_monat: 1.59}
+    vix-sprung: {trades: 260, gewinnfaktor: 1.87, r_je_monat: 0.66}
+  kosten_der_kopie_r: {gold-ausbruch4h: 0.004, modell-indizes: 0.001, vix-sprung: 0.002}      # zusätzlich zu den Kosten der Quelle
+  kostenzahl: 0.11                    # nur die Kosten der Kopie, Sieb aus suche/beweiskraft.py (VK-37), Grenze 1

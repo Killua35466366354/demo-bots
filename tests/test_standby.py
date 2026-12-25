@@ -10,7 +10,9 @@ import yaml
 from suche import buendel_bot as bb
 from suche import demo_pruefung as dp
 from suche import krypto4h_bot as kb
+from suche import krypto_bollinger_bot as bo
 from suche import r6_bots as rb
+from suche import scalper_bot as sb
 from suche import standby
 from suche.runde1 import journal_lines, last_value
 from suche.runde3 import sha256_text
@@ -38,7 +40,7 @@ def test_jeder_eintrag_hat_kirons_wort_ein_datum_und_zahlen():
 
 def test_nur_bots_deren_code_den_standby_kennt():
     """Ein Eintrag für einen Bot, dessen Code den Standby nicht liest, hätte keine Wirkung."""
-    kennt = {b.bot_id for b in rb.BOTS} | {kb.BOT_ID, bb.BOT_ID, bb.GOLD_ID, bb.V1_ID, bb.VERBUND_ID}
+    kennt = {b.bot_id for b in rb.BOTS + sb.BOTS} | {kb.BOT_ID, bo.BOT_ID, bb.BOT_ID, bb.GOLD_ID, bb.V1_ID, bb.V1_REGEL_ID, bb.VERBUND_ID, bb.KARTE_ID, bb.WOCHE_ID}
     assert set(standby.liste()) <= kennt, f"ohne Wirkung: {sorted(set(standby.liste()) - kennt)}"
 
 

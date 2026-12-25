@@ -1,0 +1,170 @@
+# Wochenplan (wochenplan) auf dem Demokonto "Account 3" (nur Capital.com-DEMO, nie echtes Geld)
+#
+# Regel 14 in CLAUDE.md ("Üben auf Demo"). Kirons Auftrag vom 25.12.2026 im Projekt-Chat.
+# 13:01 UTC: "Versuch diese auch einzuschränken und auf mehrere Conferences runterzurechnen, sodass sozusagen der News-Checker die dann immer für
+# andere Zeiten anpassen kann, was sich auch nicht so einfach erstmal backtesten lässt. [...] Und das am besten immer in Wochen Abständen und die
+# Überprüfungen sollten in Tages- oder halt ein, 2 Tage Abständen kommen. Und baue dieses System auch ausführlich rein. Sodass es funktioniert."
+# 13:05 UTC: "eher die Strategien so anzuwenden, dass ich maximal Profit bekomme und auch den Live-News und die das ganze Internet nutze, um den Markt
+# zu predikten [...] wenn etwas Starkes kommt, dass man das dann so stark wie möglich mitnehmen kann und alle anderen Verluste einfach nur minimiert werden".
+#
+# Was das heißt: Ein Kopierer (suche/buendel_bot.py mit --regel suche/VORAB_wochenplan_bot.yaml) kopiert 15 laufende Demo-Bots. Am Sonntag schreibt der
+# News-Checker (Claude) einen Plan, welche Gruppe in welche Richtung diese Woche den 1,5-fachen und welche nur den halben Einsatz bekommt. Dienstag und
+# Donnerstag prüft er, ob die Gründe noch gelten. Damit ändert Claude jede Woche den Einsatz von Spielgeld, aber nur in dem Rahmen dieser Datei, den
+# Kiron mit seinem Merge erlaubt. Der Rahmen selbst ändert sich nur mit einer neuen Datei und einem neuen Merge. Code: suche/wochenplan.py.
+#
+# Ehrlich dazu:
+# - KEIN Beweis und kein bestandener Test. Ob der News-Checker die Woche richtig einschätzt, kann kein Rückblick zeigen, denn das Modell kennt alte
+#   Nachrichten schon. Es zählt nur, was ab dem 04.01.2027 vorwärts gezählt wird.
+# - Die Forschung spricht eher dagegen: Kein öffentliches System hat live bewiesen, dass KI aus Nachrichten nach Kosten Geld verdient. Der wöchentliche
+#   Marktprüfer je Bot ist am 25.12.2026 mit 0 von 3 durchgefallen, zwei Nachrichten-Filter für Gold mit 0 von 2, 22 Regeln für große Nachrichten auch.
+# - Was der Plan bringen kann (Rechnung mit den 15 Bots, vier Entscheidungen je Woche, 5 € je R): Liegt er in 50 von 100 Fällen richtig, 0 € im Monat, bei
+#   55 rund 12 €, bei 60 rund 24 €. Selbst mit 60 Treffern braucht der Beweis rund zwei Jahre. Ende Januar 2027 steht nur fest, ob alles läuft.
+# - Neue Strategien je Woche wurden auch geprüft: 12 Fassungen eines Baukastens (Ausbruch oder Rücksetzer, mit oder ohne Trend, drei Ausstiege) auf zehn
+#   Märkten seit 2015, vorher aufgeschrieben (Projektordner wochen-system/rueckblick/VORHER.md, Prüfsumme im Protokoll dort). Alle 12 im Minus
+#   (2024 bis 10/2026: Gewinnfaktor 0,85 bis 0,95). Darum handelt dieser Bot keine neue Strategie. Der News-Checker wählt sie nur auf dem Papier.
+# - Der Rahmen (Stufen 0,5 und 1,5, vier Gruppen, vier Entscheidungen) wurde einmal festgelegt und nicht durchprobiert.
+# - Null Einsatz gibt es nicht. In neun Bots brachten die besten 5 von 100 Trades 7.363 € und alle anderen zusammen -5.156 € (Projektordner
+#   bot-rat/2026-12-25-woher-das-minus/). Niemand erkennt sie vorher, und jeder frühere Ausstieg kostete Geld.
+#
+# Ausnahmen, die mit Kirons Merge gelten: zweiter neuer Übungs-Bot der Woche ab dem 04.01.2027 neben oel-schock (Regel 14) und der Baustopp der
+# Weltvorhersage (Kirons Wahl vom 10.12.2026), beides wegen seiner Worte oben.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel VORAB_wochenplan_bot). Ohne
+# passende Prüfsumme kopiert der Bot nichts Neues. Eine neue Regel bekommt eine neue Datei.
+
+wochenplan_bot:
+  bot_id: wochenplan
+  name: "Wochenplan"
+  konto_name: "Account 3"         # geteilt mit v1-regelmaessig, verbund, gold-karte und krypto-bollinger. Nummer nach dem Namen aus journal/konten.json
+  waehrung: EUR
+  wahl: "Kirons Auftrag vom 25.12.2026 13:01 und 13:05 UTC: Der News-Checker passt die Strategien jede Woche an und prüft alle ein bis zwei Tage"
+  text: >-
+    Kopiert 15 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Jeden Sonntag sagt der News-Checker, welche Gruppe (Gold, US-Aktien,
+    Europa und Asien, Yen) in welche Richtung diese Woche den 1,5-fachen und welche nur den halben Einsatz bekommt. Dienstag und Donnerstag prüft er die Gründe.
+    Jede Entscheidung braucht mindestens drei Gründe, die zusammenpassen. Ohne Plan gilt der volle Einsatz. Stop, Ziel und Ausstieg wie die Quelle.
+  backtest_text: >-
+    Kein bestandener Test. Der Plan selbst lässt sich nicht zurückrechnen. Die 15 Bots zusammen mit gleichem Einsatz, November 2024 bis Oktober 2026:
+    4.106 Trades, +487 R, Gewinnfaktor 1,39, also rund 101 € im Monat bei 5 € je R, an denselben Monaten ausgesucht. Geplant wird mit der Hälfte.
+
+  # Nicht dabei: gold-praezise (folgt der Groß-Box), krypto-bollinger (gleiches Konto), alle Übungs-Bots, gold-ausbruch4h-vier (Zwilling), pine-k5 (Kirons
+  # Hand-Bot), spaetmelder-short (Aktien) und die Bots im Standby. maerkte: Damit weiß die Zählung, zu welcher Gruppe ein Trade gehört.
+  mitglieder:
+    gold-grossbox:        {datei: gold-grossbox/state.json,     feld: offen,           konto: gold.grossbox_bot,        maerkte: [GOLD], stuecke: true}
+    gold-cb:              {datei: gold-state.json,              feld: open_trade,      konto: haupt,                    maerkte: [GOLD]}
+    gold-zonen:           {datei: gold-zonen/state.json,        feld: trade,           konto: gold.zonen_bot,           maerkte: [GOLD]}
+    gold-ausbruch4h:      {datei: gold-ausbruch4h/state.json,   feld: trade,           konto: gold.ausbruch4h_bot,      maerkte: [GOLD]}
+    us500-ruecksetzer:    {datei: us500-bot/state.json,         feld: open,            konto: konto_id,                 maerkte: [US500]}
+    r5-ruecksetzer-us100: {datei: us100-ruecksetzer/state.json, feld: open,            konto: konto_id,                 maerkte: [US100]}
+    r5-ruecksetzer-us30:  {datei: us30-ruecksetzer/state.json,  feld: open,            konto: konto_id,                 maerkte: [US30]}
+    r7-nasdaq-noise-long: {datei: r7-nasdaq-bot/state.json,     feld: open,            konto: konto_id,                 maerkte: [US100]}
+    scalp-de40:           {datei: scalp-de40/state.json,        feld: offen,           konto: suche.scalper_bot,        maerkte: [DE40]}
+    scalp-us100:          {datei: scalp-us100/state.json,       feld: offen,           konto: suche.scalper_bot,        maerkte: [US100]}
+    welt-ausbruch4h:      {datei: welt-ausbruch4h/state.json,   feld: maerkte.*.trade, konto: suche.welt4h_bot,         maerkte: [DE40, UK100, J225]}
+    modell-indizes:       {datei: modell-indizes/state.json,    feld: maerkte.*.trade, konto: suche.modell_indizes_bot, maerkte: [US500, US100, DE40, UK100, J225]}
+    vix-sprung:           {datei: vix-sprung/state.json,        feld: maerkte.*.trade, konto: suche.vix_sprung_bot,     maerkte: [US500, US100, DE40, UK100, J225]}
+    williams-us:          {datei: williams-us/state.json,       feld: maerkte.*.trade, konto: suche.williams_bot,       maerkte: [US500, US100]}
+    tokio-usdjpy:         {datei: tokio-usdjpy/state.json,      feld: maerkte.*.trade, konto: suche.tokio_bot,          maerkte: [USDJPY]}
+
+  sperr_maerkte: [BTCUSD, ETHUSD]     # Märkte des Bollinger-Bots auf diesem Konto, hier nie eine Kopie
+  buendel_auf_konto: [wochenplan]     # was die anderen Kopierer dort kopieren, kopiert er trotzdem
+
+  plan:
+    zweig: welt/woche                 # nur die Datei woche.json: Nummer, Gruppe, Seite, Stufe, Arten der Gründe, Zahl der Leser. Nie ein Text, nie Code
+    vorschrift:                       # so arbeitet der News-Checker, Projektordner wochen-system/LESEVORSCHRIFT.md. Ändert sie sich, braucht es eine neue Regeldatei
+      sha256: bfbca86b2553314d793b1f5e44d23f920f1a9fbfd1761e738a066a54ee6e2baf
+      sonntag: "Plan für die Woche. Drei Leser sehen dasselbe Faktenblatt und einander nicht, das Programm rechnet Trend, Umfeld und Unruhe selbst nach."
+      dienstag_donnerstag: "Kontrolle. Eine Entscheidung endet, wenn ihr Grund nicht mehr gilt, nie weil ein Trade verliert. Neues nur nach einem neuen Ereignis."
+      blind: "Bis der Plan gesendet ist, sieht der News-Checker keine Trades und kein Ergebnis der Bots."
+    ab_utc: "2027-01-03T17:00:00"     # Sonntag vor dem 04.01.2027. Davor keine Kopie und keine Zählung
+    ende_utc: "2028-01-03T00:00:00"   # nach 52 Wochen ist Schluss, dann entscheidet Kiron neu
+    gruppen:
+      gold: {maerkte: [GOLD]}
+      us: {maerkte: [US500, US100, US30]}
+      welt: {maerkte: [DE40, UK100, J225]}
+      yen: {maerkte: [USDJPY]}        # Kauf heißt Dollar steigt gegen den Yen
+    stufen: {schwach: 0.5, stark: 1.5}      # alles andere läuft mit 1. Null gibt es nicht
+    gruende: [NACHRICHT, TREND, UMFELD, UNRUHE]
+    mindestens_gruende: 3
+    pflicht: {schwach: [NACHRICHT], stark: [NACHRICHT, TREND]}
+    gruende_text:
+      NACHRICHT: "datiertes Ereignis mit zwei selbst geöffneten Quellen, das weiter wirkt und noch nicht verbraucht ist"
+      TREND: "Schluss gegen den Durchschnitt aus 50 Tagen und gegen den Schluss vor 10 Tagen, beide gleich"
+      UMFELD: "verwandte Märkte: Dollar und Zinsen für Gold, Angst-Index und Firmenanleihen für Aktien, Zinsen und Nikkei für den Yen"
+      UNRUHE: "Schwankung der letzten 5 durch die der letzten 60 Tage, stark ab 1,0, schwach bis 0,8"
+      nie: "Kunden-Stimmung (suche/VORAB_stimmung.yaml), die letzten Ergebnisse der Bots, Meinungen und Kursziele"
+    leser: {von: 3, mindestens: 2}
+    hoechstens_je_woche: {alle: 4, stark: 2, schwach: 2}      # auch beendete zählen mit
+    gilt_std: 96                      # so lange gilt eine Fassung, nachdem der Bot sie zum ersten Mal gesehen hat. Freitag 22 Uhr UTC ist immer Schluss
+    fassung: "Ein Trade bekommt die Fassung, die der Bot kannte, als die Quelle eröffnete. Offene Kopien ändern sich nie durch einen Plan."
+    unlesbar: "Eine Datei mit einem Fehler zählt nicht. Der letzte gültige Plan läuft bis zu seinem Ende weiter, danach gilt der volle Einsatz."
+    gruppe_seite_hoechstens: 4        # offenes Risiko je Gruppe und Seite höchstens vier volle Einsätze, am Anfang 20 €
+    schluss_ab_r: -12                 # liegt der Plan 12 R (60 € bei 5 € je R) hinter dem vollen Einsatz, gilt für immer der volle Einsatz
+
+  geld:
+    kapital_eur: 500              # gedachtes Konto
+    risiko_anteil: 0.01           # voller Einsatz 1 % des gedachten Kontostands je Trade. Gewinne gehen zurück ins Konto
+    risiko_eur: 5                 # nur der Start: 1 % von 500 €
+    max_risiko_faktor: 2.0        # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln, sonst keine Kopie
+
+  nachtgebuehr:                   # der Bot zieht sie beim Buchen von R und Euro ab, Sätze wie suche/VORAB_aufstieg_nachtgebuehr.yaml
+    saetze_pct_jahr:
+      metall: {long: 6.5, short: 2.0}
+      index: {long: 6.5, short: 2.0}
+      fx: {long: 2.0, short: 2.0}
+      krypto: {long: 20.0, short: 20.0}
+    metall: [GOLD, SILVER]
+    krypto: [BTCUSD, ETHUSD]
+    ohne_epic: metall
+
+  kopieren:
+    frist_minuten: 30             # nur Trades, die die Quelle vor höchstens 30 Minuten eröffnet hat
+    richtung: "Kauf oder Verkauf wie die Quelle. Keine eigene Richtungsregel."
+    stop: "Stop-Kurs der Quelle beim Broker. Ohne Stop der Quelle keine Kopie."
+    ziel: "Ziel-Kurs der Quelle, wenn sie eins hat"
+    folgen: "Ändert die Quelle Stop oder Ziel, gleicht der Bot die Kopie im nächsten Lauf an."
+    schliessen: "Ist der Trade der Quelle zu (nicht mehr in ihrer Datei oder nicht mehr beim Broker), schließt der Bot die Kopie zum Markt. Der Plan schließt nie etwas früher."
+    einmal: "Jeder Trade einer Quelle bekommt von diesem Bot höchstens eine Kopie. Eine gescheiterte Order wird nie wiederholt."
+    groesse: "1 % des gedachten Kontostands mal Stufe, geteilt durch den Abstand vom aktuellen Kurs zum Stop der Quelle, abgerundet auf die Schrittweite des Brokers, mindestens die kleinste Größe."
+    stuecke: "Hält die Quelle einen Trade in zwei Stücken (Groß-Box), bekommt jedes Stück eine Kopie mit seinem Anteil am Einsatz. Die Stufe gilt für den ganzen Trade."
+
+  waechter:
+    margin_anteil: 1.0            # Margin aller offenen Kopien plus der neuen höchstens 100 % des gedachten Kontostands
+    frei_danach_eur: 250          # nach jeder Kopie bleiben beim Broker mindestens 250 € frei, wie bei v1-regelmaessig
+    hebel_hinweis: "Margin = Größe mal Kurs mal Margin-Faktor des Brokers, in Euro"
+    bremse_rueckgang: null        # keine Bremse, damit der Vergleich nicht mittendrin aufhört
+    leer: "Fällt der gedachte Kontostand auf 0 € oder darunter, kopiert der Bot nichts Neues mehr."
+    hedging: "Das Konto braucht den Hedging-Modus, damit jede Kopie eine eigene Position ist. Ist er aus, höchstens eine Kopie je Markt."
+    mitglied_raus:
+      trades: 40
+      gewinnfaktor_unter: 0       # kein Mitglied fliegt nach seinem Gewinnfaktor heraus, sonst ändert sich die Zählung mittendrin
+      text: "Öffnet eine Quelle nach ihrem eigenen Urteil nichts mehr, gibt es dort auch nichts zu kopieren."
+    nachbar: "Die anderen Kopierer und krypto-bollinger liegen auf demselben Konto. Ihre Positionen fasst der Bot nie an, auch nicht beim Wiederfinden einer Kopie."
+    nie: "Nie auf dem Hauptkonto, nie auf einem Konto eines Mitglieds. Nie eine fremde Position anfassen. Nie auf BTCUSD oder ETHUSD."
+
+  urteil:
+    zaehlen: "Gezählt wird jeder Trade der 15 Bots ab dem Start, auch wenn keine Kopie zustande kam, mit dem R der Quelle (suche/wochenplan.py, bilanz)."
+    hauptzahl: >-
+      verteilung_r: Summe aus (Stufe minus mittlere Stufe) mal R. Sie misst nur, ob das Mehr an der richtigen Stelle saß. Wer überall mehr einsetzt, bekommt
+      hier nichts gutgeschrieben, auch in einer Woche, in der alles steigt. Zweite Zahl: mit Plan gegen den vollen Einsatz.
+    glueck: "Je Woche wird die Summe gebildet und ihr Vorzeichen 5.000 Mal gewürfelt, Saat 20270104. Die Chance auf Glück ist der Anteil der Würfe, die mindestens so gut sind."
+    blicke: "Nach 26 Wochen (05.07.2027) und nach 52 Wochen (03.01.2028), sonst nie ein Urteil. Davor sind alle Zahlen Zwischenstände."
+    nach_26: "Verteilung unter 0: Vorschlag an Kiron, den Plan abzuschalten. Sonst weiter bis Woche 52."
+    nach_52: "Bestanden, wenn die Verteilung über 0 liegt und die Chance auf Glück höchstens 5 % beträgt. Sonst endet der Plan, die 15 Bots laufen unverändert weiter."
+    ende_januar: "Am 31.01.2027 lässt sich nur sagen, ob der Ablauf ohne Fehler läuft und wie die ersten vier Wochen ausgingen, nicht ob der Plan etwas kann."
+    regel: "Übungs-Bot nach Regel 14. Er zählt nie in Gruppe oder Kombi und steigt nur allein auf (suche/VORAB_aufstieg_alle.yaml, einzeln, Gewinnfaktor 1,3), mit allen anderen Hürden. Die Karte für Kiron muss sagen, dass er nie einen versiegelten Test bestanden hat."
+    echtes_geld: "Ob der Wochenplan je den Einsatz von echtem Geld lenkt, entscheidet nur Kiron, auf einer eigenen Karte und über einen PR."
+    eine_woche: "suche/VORAB_eine_woche.yaml: 7 Tage ab Start keine Regeländerung und keine Abschaltung. Ein neuer Plan ist keine Regeländerung."
+
+  papier:                             # neue Strategien je Woche, nur gerechnet, nie gehandelt (Projektordner wochen-system, suche/wochen_regeln.py)
+    text: "Höchstens zwei je Woche: Markt, Richtung und Einstieg aus dem Baukasten. Das Programm rechnet sie und jede andere erlaubte Wahl derselben Woche nach."
+    urteil: "Nach 52 Wochen wie oben: gewählte gegen alle erlaubten. Gehandelt wird erst mit eigener Regeldatei und Kirons Merge."
+
+  dateien: "Schreibt nur journal/wochenplan/ und journal/wochenplan.json. Jede Fassung des Plans und jeder gezählte Trade steht in journal/wochenplan/log.jsonl."
+
+rueckblick:                         # Auskunft, 01.11.2024 bis 31.10.2026, Projektordner wochen-system/rueckblick/ (kopierer.py, rechnen.py)
+  alle_15_gleicher_einsatz: {trades: 4106, r: 487, gewinnfaktor: 1.39, 2026_bis_10_r: 156, rueckgang_r: 36.5}
+  wochen: "105 Wochen, 58 von 100 im Plus, im Mittel +4,6 R, Streuung 11,6 R. Die besten 14 Wochen brachten 352 von 487 R."
+  je_gruppe_r: {gold_kauf: 192, gold_verkauf: 16, us_kauf: 69, us_verkauf: 36, welt_kauf: 116, welt_verkauf: -1, yen_kauf: 29, yen_verkauf: 29}
+  nutzen_je_trefferquote_eur_im_monat: {50: 0, 55: 12, 60: 24, 70: 49}
+  gerechnete_fassungen: "Der Plan: keine. Neue Strategien je Woche: 12, alle im Minus, keine wird gehandelt."
+  plan: "Mit der Hälfte des Rückblicks rund 50 € im Monat auf dem gedachten Konto, der Plan selbst zählt dabei mit 0 €."

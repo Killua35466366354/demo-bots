@@ -13,8 +13,9 @@ das Bündel aus 9 Bots auf "Vortag USDJPY" (Kirons Wahl vom 20.11.2026 16:20 UTC
 des Gold 4-Std.-Ausbruchs mit vier Startzeiten auf Account 7 (Kirons Wahl vom 22.12.2026 02:43 UTC, ebenso nach dem Namen),
 der Tokio-Ausbruch USD/JPY auf Account 7 (Kirons Wahl vom 22.12.2026 18:11 UTC, ebenso nach dem Namen), die fünf
 Übungs-Bots auf "US500" (Kirons Auftrag vom 23.12.2026 22:39 UTC, ebenso nach dem Namen), die Gold-Staffel mit
-genaueren Einstiegen auf Account 1 (Kirons Wort vom 25.12.2026 07:28 UTC, sie löst dort die alte Gold-Staffel ab) und Öl
-nach einem Kriegsschock auf "US500" (Kirons Worte vom 25.12.2026 07:24 UTC).
+genaueren Einstiegen auf Account 1 (Kirons Wort vom 25.12.2026 07:28 UTC, sie löst dort die alte Gold-Staffel ab), Öl
+nach einem Kriegsschock auf "US500" (Kirons Worte vom 25.12.2026 07:24 UTC) und Nachlegen beim Comeback auf Account 1
+(Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC, ebenso nach dem Namen).
 Ihr Konto steht als feste Konstante in ihrem Code,
 nicht in der Zuordnung, denn dort stehen nur Bots unter der Prüfung nach 15/40 Trades (suche/VORAB_wechsel.yaml).
 Account 1 steht deshalb in journal/konten.json weiter unter "frei". Das soll auch so bleiben: "frei" schützt das Konto
@@ -85,7 +86,7 @@ def bots() -> list[dict]:
     wäre (suche/demo_pruefung.py vergibt dann gar kein freies Konto)."""
     from gold import ausbruch4h_bot, ausbruch4h_vier, grossbox_bot, hand_bot, pine5m_bot, zonen_bot
     from suche import buendel_bot, gold_praezise_bot, gold_staffel_bot, krypto4h_bot, krypto_bollinger_bot, modell_indizes_bot
-    from suche import oel_schock_bot, scalper_bot
+    from suche import nachlegen_bot, oel_schock_bot, scalper_bot
     from suche import spaetmelder_bot, tokio_bot, uebung_bots, vix_sprung_bot, welt4h_bot, williams_bot
 
     out = [{"bot": b.bot_id, "konto": scalper_bot.KONTO, "konto_name": scalper_bot.KONTO_NAME, "neu": True,
@@ -155,6 +156,10 @@ def bots() -> list[dict]:
     # Öl nach einem Kriegsschock (Kirons Worte vom 25.12.2026 07:24 UTC, Übungs-Bot nach Regel 14), dasselbe Konto, Öl handelt dort sonst niemand.
     out.append({"bot": oel_schock_bot.BOT_ID, "konto": uebung_bots.KONTO, "konto_name": oel_schock_bot.KONTO_NAME, "neu": True,
                 "quelle": "suche/oel_schock_bot.py"})
+    # Nachlegen beim Comeback (Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC, Übungs-Bot nach Regel 14) auf "Account 1". Auf den Märkten der
+    # Scalper kopiert er nur deren eigenen Trade, denn ein Scalper öffnet nichts, solange dort eine fremde Position liegt.
+    out.append({"bot": nachlegen_bot.BOT_ID, "konto": nachlegen_bot.KONTO, "konto_name": nachlegen_bot.KONTO_NAME, "neu": True,
+                "quelle": "suche/nachlegen_bot.py"})
     out += [{"bot": b.bot_id, "konto": b.konto, "konto_name": b.konto_name, "neu": bool(b.neu),
              "quelle": "gold/pine5m_bot.py"} for b in pine5m_bot.BOTS]
     # Der Gold-Hand-Bot öffnet seit dem 10.11.2026 nichts mehr (NEUE_EINSTIEGE), betreut aber offene Trades weiter.

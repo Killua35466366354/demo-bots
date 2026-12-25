@@ -4,8 +4,8 @@ Die Beschreibung jedes Bots steht in seiner eigenen Datei in diesem Ordner. Die 
 `CLAUDE.md` unter "Die Bots einzeln". Welcher Bot auf welchem Konto handelt, steht nur in
 `journal/konten.json` und `python -m suche.mitnutzer`.
 
-Gruppen (Stand 04.01.2027). Es handeln 29 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), sieben Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027) und vier, die nur andere
-Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
+Gruppen (Stand 04.01.2027). Es handeln 30 Bots, darunter ein Zwilling (`gold-ausbruch4h-vier`), sieben Übungs-Bots mit eigenem Einstieg (`oel-schock` ab dem 04.01.2027) und fünf, die nur andere
+Bots kopieren (`v1-regelmaessig`, `verbund`, `gold-karte`, `wochenplan` ab dem 03.01.2027, `nachlegen` ab Anfang Januar). Sieben ruhen und kommen nicht zurück (`krypto-bollinger`, `r6-london-gbpusd`, `scalp-j225`, `krypto-ausbruch4h`, `buendel9`, `gold-buendel`, `v1-wachsend`). Die laufenden Zahlen stehen in `journal/vergleich.md`, wie gut die alten
 Tests waren, in `suche/VERWORFEN.md` und `suche/VERWORFEN_MARKEN.md`.
 
 ## Wofür jeder Bot da ist (25.12.2026)
@@ -38,6 +38,7 @@ Zahlen liegen im Projektordner `bot-rat/2026-12-25-auslese/`. „Plan“ ist die
 | `verbund` | misst, ob ein kluger Einsatz je Trade mehr bringt als ein fester | eigenes Konto |
 | `gold-karte` | misst, ob eine monatlich lernende Karte die klar schlechten Gold-Trades erkennt | 15 € auf 500 € |
 | `wochenplan` | misst, ob der News-Checker die Woche richtig einschätzt. Kopiert 15 Bots mit halbem, vollem oder 1,5-fachem Einsatz | die 15 Bots zusammen, der Plan selbst zählt mit 0 € |
+| `nachlegen` | misst, ob ein zweiter Einsatz auf Trades, die aus dem Minus zurückkommen, mehr bringt als überall mehr Einsatz | 9 €, davon rund 3 € eigener Anteil |
 | `gold-ausbruch4h-vier` | misst, ob vier Startzeiten ruhiger sind als eine | wie das Original |
 | `oel-schock` | der erste Bot, den der Welt-Checker startet. Misst, ob Öl nach einem Kriegsschock mehr bringt als Öl an anderen Tagen | 1 € |
 | **Kirons Hand** | | |
@@ -104,6 +105,8 @@ Wer als Nächstes geht, entscheiden die festen Regeln nach 15 und 40 Trades, nic
   18.11.2026 keinen achten Gold-Bot gewollt, sein Auftrag vom 23.12.2026 geht vor. Beschreibung in [uebung.md](uebung.md).
   Dazu `oel-schock` auf demselben Konto, der ab dem 04.01.2027 Öl kauft, wenn der Welt-Checker einen neuen Kriegsschock meldet (Kirons
   Worte vom 25.12.2026). Beschreibung in [oel-schock.md](oel-schock.md).
+  Dazu `nachlegen` auf Account 1. Er setzt mit 5 € ein zweites Mal auf einen Trade von sieben anderen Bots, wenn er aus dem Minus zurückkommt (Kirons Worte vom
+  25.12.2026). Beschreibung in [nachlegen.md](nachlegen.md).
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge

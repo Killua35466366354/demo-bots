@@ -12,7 +12,8 @@ name: Demo-Bots (Strategie-Suche, nur Demokonto)
 # anderer Bots auf "Vortag USDJPY" kopieren: buendel9 ohne Gold und seit 26.11.2026 das Gold-Bündel. Seit Dezember 2026
 # läuft neben dem Gold 4-Std.-Ausbruch sein Zwilling mit vier Startzeiten (gold/ausbruch4h_vier.py), dazu der
 # Tokio-Ausbruch USD/JPY (suche/tokio_bot.py), fünf Übungs-Bots auf dem Konto "US500" (suche/uebung_bots.py) und Öl nach einem
-# Kriegsschock auf demselben Konto (suche/oel_schock_bot.py).
+# Kriegsschock auf demselben Konto (suche/oel_schock_bot.py). Nachlegen beim Comeback (suche/nachlegen_bot.py) setzt auf "Account 1" ein
+# zweites Mal auf Trades anderer Bots, die aus dem Minus zurückkommen.
 # Gold-Short-Bot und Gold-Hand-Bot ruhen. Die alten
 # Runde-3-Bots in suche/demo_bots.py sind alle abgelöst und öffnen nichts mehr. Pine-Bots, Scalper und Gold-Staffel laufen im
 # 5-Minuten-Lauf (pine5m.yml). Welcher Bot auf welchem Konto handelt, steht in CLAUDE.md.
@@ -76,7 +77,7 @@ jobs:
 
       # Tests nur nach einer Code-Änderung und einmal am Tag (Minuten sparen, 05.11.2026): Die Tests brauchten gut die
       # Hälfte jedes 15-Minuten-Laufs, obwohl sich der Code zwischen zwei Läufen fast nie ändert. Der Schlüssel ist der
-      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle zweiundzwanzig Testgruppen mit genau diesem
+      # Stand aller Dateien außer journal/ und inbox/ plus das Datum. Waren alle dreiundzwanzig Testgruppen mit genau diesem
       # Stand heute schon grün, springt jede Gruppe darüber. Sonst gilt wie immer: ohne grüne Tests kein Lauf.
       - name: Code-Stand für die Tests
         id: code
@@ -739,11 +740,37 @@ jobs:
             python -m suche.buendel_bot $REGELN
           fi
 
+      # Nachlegen beim Comeback (Kirons Worte vom 25.12.2026 17:28 und 18:03 UTC, Übungs-Bot nach Regel 14): schaut den Trades von sieben
+      # Demo-Bots zu. War einer mindestens einen halben Stop-Abstand im Minus und schließt danach eine 5-Minuten-Kerze einen viertel
+      # Stop-Abstand im Plus, setzt er auf "Account 1" mit 5 € Risiko ein zweites Mal auf denselben Trade, höchstens vier zugleich. Er läuft
+      # nach den Quellen und nach den Kopierern. Regeln suche/VORAB_nachlegen_bot.yaml, Code suche/nachlegen_bot.py, Order und Schluss wie
+      # die Kopierer. Schreibt nur journal/nachlegen/ und journal/nachlegen.json. Meldung über den Check "demo-bots".
+      - name: Nachlegen beim Comeback
+        id: nachlegen
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
+          CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_nachlegen_bot.py
+            touch .tests-ok/nachlegen
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m suche.nachlegen_bot --dry-run
+          else
+            python -m suche.nachlegen_bot
+          fi
+
       # Schlusskurse nachprüfen (22.12.2026, suche/schluss_pruefen.py): Capital.com nennt in der Bestätigung nach dem
       # Schließen manchmal einen falschen Kurs. Dieser Schritt liest den Kurs jedes Trades, den ein Bot selbst geschlossen
       # hat, einmal in der Kontoaktivität nach und berichtigt die Zeile in journal/<bot>/trades.jsonl, der alte Kurs bleibt
       # stehen. Liest beim Broker nur, keine Order. Ohne neuen Schluss meldet er sich gar nicht an. Er steht vor dem
-      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den zweiundzwanzig Testgruppen.
+      # Vergleich, damit dieser schon mit dem berichtigten Kurs rechnet. Zählt nicht zu den dreiundzwanzig Testgruppen.
       # Einmal in der Stunde vergleicht er mit derselben Anmeldung, was auf den Demokonten liegt, mit dem Buch der Bots
       # (suche/abgleich.py, journal/abgleich/). Auch das liest nur. Den Alarm schickt die Wache am Ende des Laufs.
       - name: Schlusskurse nachprüfen und Konten abgleichen (nur lesen)
@@ -764,7 +791,7 @@ jobs:
       # Demo-Vergleich aller Bots und Aufstiegs-Check (Kirons Wunsch vom 05.11.2026: Profite abgleichen und bewerten;
       # suche/vergleich.py, suche/VORAB_aufstieg.yaml). Liest nur das Journal, spricht mit keinem Broker, ein paar
       # Sekunden. Schreibt journal/vergleich.json und journal/vergleich.md; ohne neuen Trade ändern sie sich höchstens
-      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den zweiundzwanzig Testgruppen.
+      # einmal am Tag. Ein Fehler hier hält die Bots und das Journal nie auf und zählt nicht zu den dreiundzwanzig Testgruppen.
       - name: Demo-Vergleich aller Bots
         id: vergleich
         if: ${{ !cancelled() && inputs.dry_run != true }}
@@ -825,13 +852,13 @@ jobs:
         continue-on-error: true
         run: python -c "from gold.bot.capital import sitzung_schliessen; print(sitzung_schliessen())"
 
-      # Nur wenn alle zweiundzwanzig Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
+      # Nur wenn alle dreiundzwanzig Testgruppen in diesem Lauf grün waren, merkt sich GitHub den Stand (Cache, kostet nichts).
       - name: Alle Testgruppen grün?
         id: alle
         if: ${{ !cancelled() && steps.tests_ok.outputs.cache-hit != 'true' }}
         run: |
           n=$(ls .tests-ok | wc -l)
-          if [ "$n" -ge 22 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 22 Testgruppen grün"; fi
+          if [ "$n" -ge 23 ]; then echo "gruen=true" >> "$GITHUB_OUTPUT"; else echo "Nur $n von 23 Testgruppen grün"; fi
 
       - name: Grünen Stand merken
         if: ${{ !cancelled() && steps.alle.outputs.gruen == 'true' }}
@@ -845,7 +872,7 @@ jobs:
       # Lauf und das Lebenszeichen bisher grün. Fehlt ein Siegel oder scheitert ein Schritt dreimal in Folge, geht eine
       # Meldung an healthchecks.io (Checks "siegel" und "bot-schritte"), Kiron bekommt eine E-Mail. Ebenso, wenn ein Bot
       # grün läuft und laut seinem Status nicht handeln kann (Check "bot-stumm", seit 22.12.2026). Liest nur, ändert
-      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den zweiundzwanzig
+      # keinen Bot, schreibt nur journal/wache.json und nur, wenn sich die Zählung ändert. Zählt nicht zu den dreiundzwanzig
       # Testgruppen. Ein Fehler hier hält nichts auf.
       - name: Wache (Siegel und stille Fehler der Bot-Schritte)
         if: ${{ !cancelled() }}

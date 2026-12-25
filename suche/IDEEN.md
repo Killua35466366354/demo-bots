@@ -616,8 +616,8 @@ Angst, Zinsen, Dollar und Nachrichten. Der tiefste Rückgang sank von 33 auf 23 
 Nicht mit anderen Merkmalen, Stufen oder nur für Gold neu rechnen.
 
 **Gold steht still, erkennen oder handeln** (25.12.2026, durchgefallen). Acht Melder für die nächsten 1 oder 5 Tage, der beste mit 53 von 100 richtigen Warnungen,
-verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold danach öfter ausbricht. Der Ausbruch selbst fiel auf 2009 bis 2014 durch (Gewinnfaktor
-1,11, p 0,08).
+verlangt waren 60. Umkehr am Rand 0 von 24, auch vor Kosten im Minus, weil Gold danach öfter ausbricht. Zum Ausbruch selbst
+siehe Ruhige Goldwochen, zweite Runde, das Urteil auf 2009 bis 2014 zählt nicht.
 
 **Kurze Chancenfenster mit einem Tor** (25.12.2026, durchgefallen). Ausbruch aus 10 Tagen nach einem Ruck, nur solange die Bewegung höchstens 3 Tage alt ist. 21 Märkte
 01/2022 bis 10/2026: Gewinnfaktor 0,86 (853 Trades), nur mit vielen Nachrichten 1,02 (325). Auf zehn Coins 1,60 und formal bestanden, aber der ganze Gewinn kam aus einer
@@ -643,3 +643,17 @@ nach einer Stunde im Minus umdrehen -45 bis -52 R, ohne Kosten rund null. Nur mi
 **Gezielter aussteigen an auffälligen Stellen** (Kirons Auftrag vom 25.12.2026, 18:01 UTC). Nur an 2015 bis 2018 und 2022 bis 2023 angesehen, dort half nichts, darum keine Regel und kein Urteil ab 2024. Was die Trades
 nach dem Moment noch verdienten: 15 Minuten vor einem großen US-Termin +65,5 R (461 Trades), 60 Minuten davor +79,5 R, 30 Minuten danach +1,8 R, Tag schon eine übliche Spanne gelaufen +111,0 R (1.083), zwei Spannen -7,6 R (105),
 drei Spannen vom 20-Tage-Schnitt weg +7,6 R (791), vier -4,9 R (213), Stop eines anderen Bots in derselben Richtung +17,8 R (662). Programm `erkunden/gezielt.py` im Projektordner `verbesserung/umdrehen-2026-12-25/`.
+
+**Alle Strategien auf den billigen Märkten** (Kirons Worte vom 25.12.2026, 14:33 und 16:13 UTC). Vier Arten mit rund 1.100 Fassungen je Markt, ausgesucht mit 2015 bis 2018 und 2022/23, auf US100, US500, Gold, Nikkei und Dollar/Yen.
+Übrig blieb der Ausbruch aus dem 2-Std.-Band auf US100, US500 und Dollar/Yen (ab 2024 343 Trades, Gewinnfaktor 1,52). Dazu der US100 vor dem Börsenstart (760 Trades, 1,18, Zufall nicht geschlagen, p 0,17). Beide üben seit dem
+28.12.2026 auf Demo (`band-ausbruch2h`, `us100-vorboerse`). Mit denselben Kerzen nicht noch einmal nach anderen Einstellungen suchen.
+
+**Rückgänge des ganzen Kontos zerlegen** (Kirons Auftrag vom 25.12.2026, 18:03 UTC). 16 Bots zusammen auf 1.000 €, gelernt an 2015 bis 2018 und 2022/23, Urteil 01/2024 bis 10/2026, 1 von 6 bestanden. Der tiefste Rückgang (326 €) ist so
+tief wie bei zufällig gemischten Wochen (293 €), eine schlechte Woche sagt nichts über die nächste. Gold-Trades auslassen, wenn andere Gold-Trades schon weit vorn liegen, sparte in den Lernjahren 447 € und hätte danach 1.420 € gekostet.
+Auch Einsatz teilen, früh dabei verdoppeln und nicht in Verlierer einsteigen fielen durch. Bestanden hat eine feste Aufteilung, vier Gold-Bots mit halbem und alle unabhängigen Bots mit 1,5-fachem Einsatz: gleicher Gewinn (103 € im Monat), üblicher
+Rückgang 236 statt 298 € (Holm 0,036). Das ist eine Frage der Aufteilung auf einem gemeinsamen Konto, kein Demo-Bot ändert seinen Einsatz.
+
+**Ruhige Goldwochen, zweite Runde** (Kirons Auftrag vom 25.12.2026, 18:01 UTC). Der Gold-VIX gegen die echte Schwankung ist als Melder nur 47 bis 63 von 100 Mal richtig. Halber Einsatz an gewarnten Tagen verfehlte die Glücks-Hürde (p 0,09)
+und zählt ab dem 04.01.2027 auf Papier. Gold gegen Dollar, Yen und Silber zurückwetten fiel durch (Gewinnfaktor 0,74). Ein Kauf im ruhigen Aufwärtstrend verdient nur, weil Gold steigt. Der Ausbruch nach drei Schwüngen im Handelstag ist ab 2024
+im Plus (206 Trades, Gewinnfaktor 1,31), brachte dem ganzen Konto aber nur 2 € im Monat und keinen kleineren Rückgang, darum kein weiterer Gold-Bot. Neu ansehen, wenn ein Gold-Bot sein Urteil nicht besteht. Das frühere
+Urteil auf 2009 bis 2014 zählt nicht.

@@ -53,7 +53,7 @@ TAGE = {"GOLD": 300, "BTCUSD": 200, "ETHUSD": 200}         # Kalendertage Stunde
 GEMERKTE_TAGE = 12
 VERFALLEN = "verfallen: In der Frist kam kein Lauf zum Zug"       # Wortlaut, den suche/wache.py kennt
 STUNDE = pd.Timedelta(hours=1)
-NAMEN = {"GOLD": "Gold", "OIL_CRUDE": "Öl", **kb.NAMEN}
+NAMEN = {"GOLD": "Gold", "OIL_CRUDE": "Öl", "US100": "US100", "US500": "US500", "USDJPY": "Dollar/Yen", **kb.NAMEN}
 SEITE = kb.SEITE
 COINBASE = "https://api.exchange.coinbase.com/products/{}/candles?granularity=3600&start={}&end={}"
 BINANCE = "https://data-api.binance.vision/api/v3/klines?symbol={}&interval=1h&limit=1000"      # api.binance.com sperrt US-Rechner
@@ -314,9 +314,12 @@ class Lauf(kb.Lauf):
         self.mst["letzte_pruefung"] = {"grenze": str(self.t_g), "ergebnis": ergebnis, **kw}
         self.mst.pop("wartet", None)
 
+    def zeitpunkt(self) -> pd.Timestamp | None:
+        return signalzeit(self.bot.regel, self.now, self.r["werte"])
+
     def pruefen(self) -> None:
         """Einmal je Signalzeit und Markt: Ist die Lage da, und darf der Bot sie nehmen?"""
-        self.t_g = signalzeit(self.bot.regel, self.now, self.r["werte"])
+        self.t_g = self.zeitpunkt()
         viertel = self.bot.regel == "hoch15"
         if self.t_g is None or self.mst.get("letzte_grenze") == str(self.t_g):
             return

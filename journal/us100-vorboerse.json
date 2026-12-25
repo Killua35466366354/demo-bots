@@ -1,0 +1,27 @@
+{
+ "bot": "us100-vorboerse",
+ "name": "US100 vor dem Börsenstart",
+ "konto": "Account 2",
+ "stand": null,
+ "start": null,
+ "pausiert": null,
+ "status": "noch nie gelaufen, startet mit Kirons Merge",
+ "regel": "Spanne von 8:30 New York bis kurz vor dem Börsenstart. Dann liegen zwei Stop-Orders an beiden Enden, der Stop liegt am anderen Ende, kein Ziel, um 16 Uhr New York zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
+ "backtest": "Übungs-Bot, kein versiegelter Test bestanden. Rückblick Januar 2024 bis Oktober 2026 760 Trades, Gewinnfaktor 1,18 bei einem Punkt Rutschen und 1,10 bei drei Punkten. Jeder sechste Lauf mit verschobenen Wochen war so gut, es kann Glück sein.",
+ "vorab": "suche/VORAB_us100_vorboerse.yaml",
+ "vorab_ok": true,
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 0,
+  "pf_r": null,
+  "summe_r": 0.0,
+  "trefferquote": null,
+  "summe_eur": 0.0,
+  "je_markt": {},
+  "urteil": "übt (0 von 100 Trades)"
+ },
+ "rutschen_punkte": null,
+ "letzte_trades": [],
+ "blick": {},
+ "uebung": true
+}

@@ -2,11 +2,11 @@
  "bot": "uebung-coinbase",
  "name": "Übung: Coinbase-Aufschlag",
  "konto": "US500",
- "stand": "2026-12-26T13:02:11",
+ "stand": "2026-12-26T14:02:10",
  "start": "2026-12-23T23:49:18",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Bitcoin (2026-12-26 13:00): keine Lage. Ether (2026-12-26 13:00): keine Lage",
+ "status": "kein Trade offen. Bitcoin (2026-12-26 14:00): keine Lage. Ether (2026-12-26 14:00): keine Lage",
  "regel": "Jede volle Stunde. Ist Bitcoin oder Ether auf Coinbase im Mittel der letzten 24 Stunden ungewöhnlich viel teurer als auf Binance (zwei Streuungen über dem Mittel der letzten 30 Tage), dann Kauf, weil große US-Käufer da sind. Stop zwei ATR 14, kein Ziel, Ausstieg nach einem Tag, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit nur 95 Trades, Gewinnfaktor 1,81 und plus 8 R. Ohne die fünf besten Trades bleiben 1,21.",
  "vorab": "suche/VORAB_uebung_coinbase.yaml",
@@ -24,10 +24,10 @@
  "letzte_trades": [],
  "blick": {
   "BTCUSD": {
-   "kurs": 49230.9
+   "kurs": 49456.65
   },
   "ETHUSD": {
-   "kurs": 1574.51
+   "kurs": 1578.58
   }
  }
 }

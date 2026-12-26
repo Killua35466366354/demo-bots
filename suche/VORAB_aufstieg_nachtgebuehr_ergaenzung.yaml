@@ -1,0 +1,44 @@
+# Aufstieg zu echtem Geld: Die Gebühr über Nacht für zwei Bots, die in suche/VORAB_aufstieg_nachtgebuehr.yaml fehlen.
+#
+# Es sind r7-nasdaq-noise-long und spaetmelder-short. Beide halten über Nacht und buchen ihr R ohne die Gebühr des Brokers. Diese Datei ergänzt die
+# erste, ersetzt nichts und lockert nichts. Sie zieht nur etwas ab. Gefunden vom großen Komitee am 24.12.2026.
+#
+# Nasdaq rechnet mit derselben Formel wie die anderen Bots, das sind rund 0,015 R je Trade. Der Short nach Spätmeldung hält zwei Teile ohne Stop,
+# darum rechnet er anders. Er bucht schon die Leihgebühr des Tests (0,10 % je 5 Handelstage, nach 60 Handelstagen 0,12 R). Der Broker nimmt in
+# derselben Zeit, rund 85 Nächten, (6,5 % + 2,0 %) mal 85 durch 365, also rund 2,0 % des Aktienwerts oder 0,20 R. Abgezogen wird nur, was über die
+# schon gebuchte Leihe hinausgeht, also rund 0,08 R oder rund 1 Dollar je Trade. Sonst zählte dieselbe Gebühr zweimal.
+#
+# Bekannt war beim Schreiben am 26.12.2026: Beide Bots haben noch keinen einzigen Trade. Die Sätze sind die der ersten Datei und nicht nach einem
+# Ergebnis gewählt.
+
+format: 1
+aufstieg_nachtgebuehr:
+  bots:
+    - r7-nasdaq-noise-long
+    - spaetmelder-short
+  paare:                           # zwei Teile ohne Stop, die Aktie verkauft und US500 gekauft
+    - spaetmelder-short
+  saetze_pct_jahr:                 # genau die Sätze aus suche/VORAB_aufstieg_nachtgebuehr.yaml, immer Kosten
+    metall: {long: 6.5, short: 2.0}
+    index: {long: 6.5, short: 2.0}
+    fx: {long: 2.0, short: 2.0}
+    krypto: {long: 20.0, short: 20.0}
+  metall: [GOLD, SILVER]
+  krypto: [BTCUSD, ETHUSD]
+  ohne_epic: index                 # beide Bots handeln nur Aktien-Indizes und Aktien
+  regel: >-
+    Für jeden Bot, der nicht unter paare steht, gilt die Regel aus suche/VORAB_aufstieg_nachtgebuehr.yaml unverändert.
+  regel_paare: >-
+    Je Teil zählen die Kalendernächte über 17:00 Uhr New York zwischen dem Einstieg des Paars und dem Schluss dieses Teils, ein Wochenende also
+    dreifach. Gebühr in Dollar ist Satz (index) durch 365 mal Nächte mal Dollarwert des Teils beim Einstieg (Aktie wert_usd, US500 Größe mal
+    Einstiegskurs). Beide Teile zusammen, geteilt durch 1 R in Dollar (r_usd), minus die schon gebuchte Leihgebühr (leihe_r), aber nie unter 0,
+    werden vom gebuchten R abgezogen. Fehlt Größe oder Kurs von US500, zählt dafür der Dollarwert der Aktie.
+  kein_gewinn: >-
+    Zahlt der Broker auf eine Seite Geld aus, zählt es nicht. So wird durch diese Datei nie ein Bot besser.
+  gilt_fuer: >-
+    Rangliste, Aufstieg jedes Bots, Kombi und Gruppe in suche/vergleich.py, für alle Trades seit dem Start. Die Trade-Dateien, das Euro-Ergebnis und
+    die Prüfung nach 15 und 40 Trades bleiben, wie ihre Regeldateien sie festlegen.
+  gilt: Solange die Prüfsumme dieser Datei im Protokoll steht. Fehlt sie, wird für diese zwei Bots nichts abgezogen, wie bisher.
+  nie_von_selbst: >-
+    Diese Datei ändert sich nie. Eine neue Regel bekommt eine neue Datei. Echtes Geld gibt es weiter nur nach Kirons Ja auf einer Karte und einem
+    PR im privaten Repo, den Kiron selbst merged.

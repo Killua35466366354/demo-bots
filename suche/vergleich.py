@@ -36,7 +36,8 @@ Repo. Dieses Modul liest nur Dateien (journal/, suche/*.yaml), spricht mit keine
    den letzten Prüftag bestanden hat und die Hürden auch heute hält. Ist die Gruppe am 10.03.2027 nicht reif, endet sie als
    Weg zu echtem Geld.
 10. Gebühr über Nacht nach suche/VORAB_aufstieg_nachtgebuehr.yaml (nur wenn versiegelt): Die Groß-Box, Pine-K5, die Bündel
-   und einige andere buchen ihr R ohne diese Gebühr. Hier wird sie abgezogen, bevor irgendetwas gezählt wird.
+   und einige andere buchen ihr R ohne diese Gebühr. Hier wird sie abgezogen, bevor irgendetwas gezählt wird. Zwei Bots, die
+   dort fehlen, stehen in suche/VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml.
 
     python -m suche.vergleich                # Text
     python -m suche.vergleich --schreiben    # dazu journal/vergleich.json und journal/vergleich.md
@@ -81,6 +82,8 @@ VORAB_PRUEFTAGE = ROOT / "suche" / "VORAB_prueftage.yaml"
 KEY_PRUEFTAGE = "VORAB_prueftage sha256 "
 VORAB_NACHT = ROOT / "suche" / "VORAB_aufstieg_nachtgebuehr.yaml"
 KEY_NACHT = "VORAB_aufstieg_nachtgebuehr sha256 "
+VORAB_NACHT_2 = ROOT / "suche" / "VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml"
+KEY_NACHT_2 = "VORAB_aufstieg_nachtgebuehr_ergaenzung sha256 "
 AUSWAHL = ROOT / "suche" / "auswahl.yaml"
 WOCHEN_BEWERTUNG = (pd.Timestamp("2026-10-30") - pd.Timestamp("2025-01-01")).days / 7   # Fenster der Bewertung
 EUR_JE_R = 10.0                     # 1 % Risiko auf 1.000 €
@@ -172,6 +175,11 @@ def regel_nacht() -> dict | None:
     return _versiegelt(VORAB_NACHT, KEY_NACHT, "aufstieg_nachtgebuehr")
 
 
+def regel_nacht_2() -> dict | None:
+    """Dieselbe Gebühr für die zwei Bots, die dort fehlen (VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml), nur wenn versiegelt."""
+    return _versiegelt(VORAB_NACHT_2, KEY_NACHT_2, "aufstieg_nachtgebuehr")
+
+
 def _naechte(auf: str, zu: str) -> int:
     """Kalendernächte über 17:00 New York zwischen Einstieg und Schluss."""
     def tag(x: str):
@@ -205,13 +213,29 @@ def nachtgebuehr(t: dict, rn: dict) -> float | None:
     return satz / 100 / 365 * n * float(ein) / float(dist)
 
 
+def nachtgebuehr_paar(t: dict, rn: dict) -> float | None:
+    """Gebühr eines Paars (Aktie verkauft, US500 gekauft) in R über der schon gebuchten Leihe. None, wenn Zeiten oder
+    Dollarwerte fehlen."""
+    auf, zu, wert, r_usd = t.get("opened_utc"), t.get("closed_utc"), t.get("wert_usd"), t.get("r_usd")
+    if not auf or not zu or not wert or not r_usd:
+        return None
+    us500 = float(t.get("us500_size") or 0) * float(t.get("us500_entry") or 0) or float(wert)
+    satz = rn["saetze_pct_jahr"]["index"]
+    usd = sum(float(satz[seite]) / 100 / 365 * _naechte(str(auf), str(t.get(f"{teil}_closed_utc") or zu)) * w
+              for teil, seite, w in (("aktie", "short", float(wert)), ("us500", "long", us500)))
+    return max(usd / float(r_usd) - float(t.get("leihe_r") or 0), 0.0)
+
+
 def mit_gebuehr(bid: str, trades: list[dict], rn: dict | None) -> list[dict]:
     """Die Trades mit dem R nach Gebühr. Der gebuchte Wert steht daneben als r_gebucht. Die Trade-Datei bleibt."""
     if rn is None or bid not in rn["bots"]:
+        rn = regel_nacht_2()
+    if rn is None or bid not in rn["bots"]:
         return trades
+    rechne = nachtgebuehr_paar if bid in (rn.get("paare") or []) else nachtgebuehr
     out = []
     for t in trades:
-        g = nachtgebuehr(t, rn) if t.get("r") is not None else 0.0
+        g = rechne(t, rn) if t.get("r") is not None else 0.0
         out.append(t if not g else {**t, "r": round(float(t["r"]) - g, 4), "r_gebucht": t["r"], "nachtgebuehr_r": round(g, 4)})
     return out
 

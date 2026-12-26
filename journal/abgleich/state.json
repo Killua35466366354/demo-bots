@@ -1,7 +1,7 @@
 {
  "format": 1,
  "start": "2026-12-23T00:17:20+00:00",
- "stand": "2026-12-25T23:17:27+00:00",
+ "stand": "2026-12-26T00:17:44+00:00",
  "konten": 10,
  "nicht_lesbar": {},
  "beim_broker": 15,
@@ -10,7 +10,7 @@
  "alarm": [],
  "geld": {
   "Account": {
-   "bar": 1108.38,
+   "bar": 1108.65,
    "gebucht": 110.27,
    "bots": [
     "gold-cb"
@@ -21,7 +21,9 @@
    "bar": 953.94,
    "gebucht": -46.29,
    "bots": [
+    "gold-praezise",
     "gold-staffel",
+    "nachlegen",
     "scalp-de40",
     "scalp-j225",
     "scalp-us100",
@@ -33,17 +35,22 @@
    "bar": 970.67,
    "gebucht": -29.38,
    "bots": [
-    "gold-zonen"
+    "gold-zonen",
+    "us100-vorboerse"
    ],
    "offen": 0
   },
   "Account 3": {
-   "bar": 903.97,
+   "bar": 903.45,
    "gebucht": -92.84,
    "bots": [
+    "gold-karte",
     "krypto-bollinger",
+    "mit-nachricht",
+    "v1-regelmaessig",
     "v1-wachsend",
-    "verbund"
+    "verbund",
+    "wochenplan"
    ],
    "offen": 4
   },
@@ -51,12 +58,13 @@
    "bar": 995.7,
    "gebucht": -4.2,
    "bots": [
+    "band-ausbruch2h",
     "gold-ausbruch4h"
    ],
    "offen": 0
   },
   "Account 5": {
-   "bar": 1128.72,
+   "bar": 1128.83,
    "gebucht": 119.91,
    "bots": [
     "gold-hand",
@@ -68,7 +76,7 @@
    "offen": 2
   },
   "Account 6": {
-   "bar": 1073.5,
+   "bar": 1073.56,
    "gebucht": 63.32,
    "bots": [
     "gold-grossbox",
@@ -78,7 +86,7 @@
    "offen": 2
   },
   "Account 7": {
-   "bar": 999.7,
+   "bar": 999.58,
    "gebucht": 0.45,
    "bots": [
     "gold-ausbruch4h-vier",
@@ -89,9 +97,10 @@
    "offen": 2
   },
   "US500": {
-   "bar": 932.82,
-   "gebucht": -75.83,
+   "bar": 927.82,
+   "gebucht": -80.83,
    "bots": [
+    "oel-schock",
     "pine-tp3",
     "r5-ruecksetzer-us100",
     "r7-nasdaq-noise-long",
@@ -102,7 +111,7 @@
     "uebung-krypto-us100",
     "us500-ruecksetzer"
    ],
-   "offen": 3
+   "offen": 2
   },
   "Vortag USDJPY": {
    "bar": 953.54,
@@ -115,5 +124,5 @@
    "offen": 2
   }
  },
- "geld_tag": "2026-12-25"
+ "geld_tag": "2026-12-26"
 }

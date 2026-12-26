@@ -923,6 +923,54 @@ def test_abzug_macht_nie_einen_bot_besser(monkeypatch):
             assert b["ist"]["summe_r"] <= alt[b["id"]]["summe_r"] + 0.005
 
 
+NACHT_2 = yaml.safe_load(open("suche/VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml", encoding="utf-8"))["aufstieg_nachtgebuehr"]
+
+
+def _paar(**mehr):
+    """So bucht suche/spaetmelder_bot.py ein Paar: 135 Dollar Aktie verkauft, 136 Dollar US500 gekauft, 1 R = 13,50 Dollar."""
+    return {"opened_utc": "2026-12-15T14:35:00", "closed_utc": "2026-12-25T20:45:00", "aktie_closed_utc": "2026-12-25T20:45:00",
+            "us500_closed_utc": "2026-12-25T20:45:00", "wert_usd": 135.0, "r_usd": 13.5, "us500_size": 0.02,
+            "us500_entry": 6800.0, "leihe_r": 0.016, "r": 0.5, **mehr}
+
+
+def test_ergaenzung_der_nachtgebuehr_nimmt_dieselben_saetze_und_nur_neue_bots():
+    assert vg.regel_nacht_2() == NACHT_2, "Prüfsumme von VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml fehlt im Protokoll"
+    assert not set(NACHT_2["bots"]) & set(NACHT["bots"]) and set(NACHT_2["paare"]) <= set(NACHT_2["bots"])
+    for feld in ("saetze_pct_jahr", "metall", "krypto"):
+        assert NACHT_2[feld] == NACHT[feld]
+
+
+def test_gebuehr_fuer_den_nasdaq_bot_wie_bei_den_anderen():
+    t = {"opened_utc": "2026-12-15T20:00:00", "closed_utc": "2026-12-16T20:00:00", "entry": 25000.0, "stop_dist": 290.0,
+         "side": "long", "epic": "US100", "r": 1.0}
+    neu = vg.mit_gebuehr("r7-nasdaq-noise-long", [t], NACHT)
+    assert neu[0]["nachtgebuehr_r"] == round(0.065 / 365 * 25000 / 290, 4) and neu[0]["r_gebucht"] == 1.0
+
+
+def test_gebuehr_fuer_das_paar_des_shorts_nach_spaetmeldung(monkeypatch):
+    voll = 10 / 365 * (0.065 * 136 + 0.02 * 135) / 13.5
+    g = vg.nachtgebuehr_paar(_paar(), NACHT_2)
+    assert g == pytest.approx(voll - 0.016)                                   # die gebuchte Leihe zählt nicht zweimal
+    assert vg.nachtgebuehr_paar(_paar(leihe_r=0.12), NACHT_2) == 0.0          # nie ein Gewinn
+    frueher = vg.nachtgebuehr_paar(_paar(aktie_closed_utc="2026-12-20T20:45:00"), NACHT_2)      # ein Teil war eher zu
+    assert frueher == pytest.approx((10 * 0.065 * 136 + 5 * 0.02 * 135) / 365 / 13.5 - 0.016)
+    ohne = vg.nachtgebuehr_paar(_paar(us500_size=None), NACHT_2)
+    assert ohne == pytest.approx(10 / 365 * 0.085 * 135 / 13.5 - 0.016)
+    assert vg.nachtgebuehr_paar(_paar(r_usd=None), NACHT_2) is None
+    neu = vg.mit_gebuehr("spaetmelder-short", [_paar()], NACHT)
+    assert neu[0]["r"] == round(0.5 - g, 4) and neu[0]["r_gebucht"] == 0.5
+    lang = _paar(closed_utc="2027-03-10T20:45:00", aktie_closed_utc=None, us500_closed_utc=None, leihe_r=0.12)
+    assert vg.nachtgebuehr_paar(lang, NACHT_2) == pytest.approx(0.08, abs=0.01)      # 85 Nächte, so steht es in der Regeldatei
+    monkeypatch.setattr(vg, "KEY_NACHT_2", "gibt es nicht sha256 ")
+    assert vg.mit_gebuehr("spaetmelder-short", [_paar()], NACHT)[0]["r"] == 0.5      # ohne Siegel wie bisher
+
+
+def test_das_paar_hat_im_journal_alle_felder_fuer_die_gebuehr():
+    quelle = (vg.ROOT / "suche" / "spaetmelder_bot.py").read_text(encoding="utf-8")
+    for feld in ('"wert_usd": round(', '"r_usd": round(', '"leihe_r": round(', '"size", "entry", "exit", "grund", "closed_utc"', '("us500", u)'):
+        assert feld in quelle, feld
+
+
 # ---- Hürden ohne Runden, Euro der Kopierer, Soll beendeter Bots (Funde der großen Prüfung vom 23.12.2026) ----
 
 def _reif(rs, k=ALLE["einzeln"], rueck=None):

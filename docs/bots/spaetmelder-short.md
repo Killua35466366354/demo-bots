@@ -25,7 +25,8 @@
   meist 0,02. Margin etwa 30 € je Paar. Nach dem Paar müssen 300 € frei bleiben, für die Mitnutzer.
 - 1 R ist 10 % des Dollarwerts der Aktie bei Einstieg. R ist das Ergebnis beider Teile in Dollar geteilt durch R, minus
   die Leihgebühr des Tests (0,10 % je 5 Handelstage, nach 60 Tagen 0,12 R). Spreads stecken in den Kursen. Echte
-  Übernachtgebühren und Dividenden stehen nur im Kontostand.
+  Übernachtgebühren und Dividenden stehen nur im Kontostand. Für den Aufstieg zieht `suche/vergleich.py` ab, was die Gebühr
+  über Nacht über die gebuchte Leihe hinaus kostet, rund 0,08 R je Trade (`suche/VORAB_aufstieg_nachtgebuehr_ergaenzung.yaml`).
 - Quellen: Meldungen aus dem Tagesverzeichnis der SEC (abgerufen ab 20:00 New York am Tag selbst), beim allerersten
   Lauf die Quartalsverzeichnisse der laufenden und der zwei vorigen Quartale nur für die 90-Tage-Regel. Kürzel aus
   `company_tickers_exchange.json` der SEC. Kurse und Stückzahlen von Tiingo (nicht bereinigt, Secret `TIINGO_TOKEN`,

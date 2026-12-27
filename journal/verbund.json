@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-27T11:17:19",
+ "stand": "2026-12-27T23:03:23",
  "start": "2026-12-23T23:49:27",
- "status": "0 Kopien offen, gedachter Kontostand 490.50 € nach 3 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 490.50 € nach 3 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -38,7 +38,44 @@
  "risiko_naechste_kopie_eur": 4.91,
  "hedging": true,
  "standby": null,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "modell-indizes",
+   "epic": "US500",
+   "richtung": 1,
+   "entry": 7421.9,
+   "stop": 7144.7,
+   "ziel": null,
+   "size": 0.02,
+   "risiko_eur": 5.2,
+   "margin_eur": 6.94,
+   "opened_utc": "2026-12-27T23:03:23"
+  },
+  {
+   "quelle": "modell-indizes",
+   "epic": "US100",
+   "richtung": 1,
+   "entry": 27931.4,
+   "stop": 26490.6,
+   "ziel": null,
+   "size": 0.005,
+   "risiko_eur": 6.73,
+   "margin_eur": 6.53,
+   "opened_utc": "2026-12-27T23:03:23"
+  },
+  {
+   "quelle": "modell-indizes",
+   "epic": "DE40",
+   "richtung": 1,
+   "entry": 26458.9,
+   "stop": 25731.4,
+   "ziel": null,
+   "size": 0.01,
+   "risiko_eur": 7.28,
+   "margin_eur": 13.23,
+   "opened_utc": "2026-12-27T23:03:23"
+  }
+ ],
  "zusammenfassung": {
   "trades": 3,
   "summe_pct": -1.9,

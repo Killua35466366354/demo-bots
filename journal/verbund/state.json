@@ -1,7 +1,143 @@
 {
  "format": 1,
  "start": "2026-12-23T23:49:27",
- "kopien": {},
+ "kopien": {
+  "00000000-7d6d-ae5a-049c-70210015549e": {
+   "quelle": "modell-indizes",
+   "quelle_deal": "00000000-7d6d-ae5a-049c-70210015549e",
+   "epic": "US500",
+   "richtung": 1,
+   "size": 0.02,
+   "stop": 7144.7,
+   "ziel": null,
+   "margin_eur": 6.94,
+   "risiko_eur": 5.2,
+   "verbund": {
+    "zeit": 1.5,
+    "vorhersage": 0.29117,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mo",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "unruhig"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.5,
+    "konto_eur": 490.5,
+    "basis_eur": 4.905,
+    "platz_eur": 19.62,
+    "ziel_eur": 7.3575,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7d29-4c35-049c-701d0015549e",
+   "entry": 7421.9,
+   "stop_start": 7144.7,
+   "stop_quelle": 7144.7,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.06988,
+   "opened_utc": "2026-12-27T23:03:23",
+   "quelle_opened_utc": "2026-12-27T23:02:28"
+  },
+  "00000000-7d6d-aeaf-049c-70210015549e": {
+   "quelle": "modell-indizes",
+   "quelle_deal": "00000000-7d6d-aeaf-049c-70210015549e",
+   "epic": "US100",
+   "richtung": 1,
+   "size": 0.005,
+   "stop": 26490.6,
+   "ziel": null,
+   "margin_eur": 6.53,
+   "risiko_eur": 6.73,
+   "verbund": {
+    "zeit": 1.5,
+    "vorhersage": 0.29117,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mo",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "unruhig"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.5,
+    "konto_eur": 490.5,
+    "basis_eur": 4.905,
+    "platz_eur": 14.42,
+    "ziel_eur": 7.3575,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7d29-4c44-049c-701d0015549e",
+   "entry": 27931.4,
+   "stop_start": 26490.6,
+   "stop_quelle": 26490.6,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.06988,
+   "opened_utc": "2026-12-27T23:03:23",
+   "quelle_opened_utc": "2026-12-27T23:02:33"
+  },
+  "00000000-7d6d-af21-049c-70210015549e": {
+   "quelle": "modell-indizes",
+   "quelle_deal": "00000000-7d6d-af21-049c-70210015549e",
+   "epic": "DE40",
+   "richtung": 1,
+   "size": 0.01,
+   "stop": 25731.4,
+   "ziel": null,
+   "margin_eur": 13.23,
+   "risiko_eur": 7.28,
+   "verbund": {
+    "zeit": 1.5,
+    "vorhersage": 0.28113,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mo",
+     "termin": "sonst",
+     "marktlage": "trend",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.5,
+    "konto_eur": 490.5,
+    "basis_eur": 4.905,
+    "platz_eur": 7.69,
+    "ziel_eur": 7.3575,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7d29-4c60-049c-701d0015549e",
+   "entry": 26458.9,
+   "stop_start": 25731.4,
+   "stop_quelle": 25731.4,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.0,
+   "opened_utc": "2026-12-27T23:03:23",
+   "quelle_opened_utc": "2026-12-27T23:02:38"
+  }
+ },
  "gesehen": {
   "00000000-7c20-065b-049c-a0c30015549e": {
    "bot": "us500-ruecksetzer",
@@ -42,6 +178,16 @@
    "bot": "gold-grossbox",
    "zeit": "2026-12-24T18:02:24",
    "grund": "Zeitplan: Pause"
+  },
+  "00000000-7d6d-af51-049c-70210015549e": {
+   "bot": "modell-indizes",
+   "zeit": "2026-12-27T23:03:23",
+   "grund": "Grenze Gruppe: nur noch 0.41 € Risiko frei"
+  },
+  "00000000-7d6d-af7f-049c-70210015549e": {
+   "bot": "modell-indizes",
+   "zeit": "2026-12-27T23:03:23",
+   "grund": "Grenze Gruppe: nur noch 0.41 € Risiko frei"
   }
  },
  "summe_eur": -9.5,
@@ -53,55 +199,61 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-27T11:17:19",
+ "stand": "2026-12-27T23:03:23",
  "lage": {
   "GOLD": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "seitwaerts",
    "unruhe": "normal",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "US500": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "seitwaerts",
    "unruhe": "unruhig",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "US100": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "seitwaerts",
    "unruhe": "unruhig",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "US30": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "seitwaerts",
    "unruhe": "unruhig",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "DE40": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "GBPUSD": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "USDJPY": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
   },
   "UK100": {
-   "tag": "2026-12-24",
+   "tag": "2026-12-28",
    "marktlage": "seitwaerts",
    "unruhe": "normal",
-   "bis": "2026-12-24T00:00"
+   "bis": "2026-12-25T00:00"
+  },
+  "J225": {
+   "tag": "2026-12-28",
+   "marktlage": "seitwaerts",
+   "unruhe": "normal",
+   "bis": "2026-12-25T00:00"
   }
  },
  "halb": false

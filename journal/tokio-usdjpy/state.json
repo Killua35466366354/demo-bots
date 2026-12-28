@@ -6,13 +6,43 @@
  "maerkte": {
   "USDJPY": {
    "trade": null,
-   "letzter_tag": "2026-12-25",
+   "letzter_tag": "2026-12-28",
    "letzte_pruefung": {
-    "tag": "2026-12-25",
-    "ergebnis": "verpasst, kein Lauf konnte bis 6:45 Uhr Broker-Zeit Orders legen"
+    "tag": "2026-12-28",
+    "ergebnis": "Stop-Orders liegen",
+    "hoch": 162.282,
+    "tief": 161.856,
+    "spanne_pct": 0.263,
+    "spread": 0.012,
+    "margin_eur": 59.31
    },
    "versuch": null,
-   "orders": null,
+   "orders": {
+    "tag": "2026-12-28",
+    "gelegt_utc": "2026-12-28T04:02:16",
+    "long": {
+     "tag": "2026-12-28",
+     "size": 1900.0,
+     "dist": 0.438,
+     "lot": 1.0,
+     "eur_rate": 173.248,
+     "dealId": "00000000-7d6f-33d7-049c-70750015549e",
+     "level": 162.294,
+     "stop": 161.856,
+     "ziel": null
+    },
+    "short": {
+     "tag": "2026-12-28",
+     "size": 1900.0,
+     "dist": 0.438,
+     "lot": 1.0,
+     "eur_rate": 173.248,
+     "dealId": "00000000-7d6f-33dd-049c-70750015549e",
+     "level": 161.856,
+     "stop": 162.294,
+     "ziel": null
+    }
+   },
    "letzter_schluss": "2026-12-24T18:02:10",
    "gebucht": [
     "00000000-7c9c-551e-049c-70750015549e",
@@ -20,5 +50,5 @@
    ]
   }
  },
- "stand": "2026-12-25T04:47:23"
+ "stand": "2026-12-28T04:02:16"
 }

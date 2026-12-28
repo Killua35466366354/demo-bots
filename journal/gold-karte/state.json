@@ -1,7 +1,74 @@
 {
  "format": 1,
  "start": "2026-12-25T12:34:59",
- "kopien": {},
+ "kopien": {
+  "00000000-7d6d-f828-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7d6d-f828-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.11,
+   "stop": 3635.0,
+   "ziel": 3599.02,
+   "margin_eur": 18.61,
+   "risiko_eur": 1.56,
+   "karte": {
+    "trade": "00000000-7d6d-f828-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.2845,
+    "gruende": {
+     "Andere Bots: einig": 0.067,
+     "Zone: oben": 0.066,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 1.6071
+   },
+   "dealId": "00000000-7d29-9559-049c-701d0015549e",
+   "entry": 3619.85,
+   "stop_start": 3635.0,
+   "stop_quelle": 3635.0,
+   "ziel_quelle": 3599.02,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.070025,
+   "opened_utc": "2026-12-28T00:05:15",
+   "quelle_opened_utc": "2026-12-28T00:03:13"
+  },
+  "00000000-7d6d-f846-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7d6d-f846-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.23,
+   "stop": 3635.0,
+   "ziel": null,
+   "margin_eur": 38.9,
+   "risiko_eur": 3.26,
+   "karte": {
+    "trade": "00000000-7d6d-f828-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.2845,
+    "gruende": {
+     "Andere Bots: einig": 0.067,
+     "Zone: oben": 0.066,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 3.3929
+   },
+   "dealId": "00000000-7d29-9568-049c-701d0015549e",
+   "entry": 3619.84,
+   "stop_start": 3635.0,
+   "stop_quelle": 3635.0,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.070025,
+   "opened_utc": "2026-12-28T00:05:15",
+   "quelle_opened_utc": "2026-12-28T00:03:13"
+  }
+ },
  "gesehen": {
   "00000000-7cf5-c63d-049c-70210015549e": {
    "bot": "gold-grossbox",
@@ -38,7 +105,13 @@
    "faktor": 0.997574
   },
   "EURUSD": {
-   "tage": {},
+   "tage": {
+    "2026-12-27": [
+     1.07014,
+     1.06845,
+     1.06979
+    ]
+   },
    "faktor": 0.999982
   },
   "US500": {
@@ -47,6 +120,11 @@
      7437.0,
      7377.0,
      7427.3
+    ],
+    "2026-12-27": [
+     7429.5,
+     7405.5,
+     7407.0
     ]
    },
    "faktor": 1.000138
@@ -67,5 +145,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-25T12:34:59"
+ "stand": "2026-12-28T00:05:15"
 }

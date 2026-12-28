@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-28T20:16:41.789251",
+ "stand_utc": "2026-12-28T20:31:41.900728",
  "status": "wartet auf das nächste Signal (15 Uhr New York)",
  "regel": "Trend-Rücksetzer US500 (Runde 5b): einmal am Tag um 15 Uhr New York; über dem 200-Tage-Schnitt kaufen, wenn RSI(2) unter 10 schließt, darunter verkaufen bei RSI(2) über 90; raus über/unter dem 5-Tage-Schnitt, beim Gegensignal oder nach 5 Handelstagen; Notstop 3 x ATR(20), kein Ziel, kleinste Größe. Siegel 2022-2026 (S&P 500 + Nasdaq 100): 131 Trades, Gewinnfaktor 1,73, Zufall 99,8 %. Vorwärtstest seit Kirons Merge (suche/VORAB_us500.yaml).",
  "bot": "us500-ruecksetzer",
@@ -12,10 +12,10 @@
  "offen": null,
  "position": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-28T20:16:41.789251",
+  "zeit": "2026-12-28T20:31:41.900728",
   "action": "none",
-  "why": "kein Signal: {'schluss': 7415.4, 'sma200': 7417.02, 'sma5': 7368.88, 'rsi2': 77.3, 'atr20': 126.67}",
-  "bar": "2026-12-28 19:00:00"
+  "why": "heute schon entschieden",
+  "bar": null
  },
  "zusammenfassung": {
   "trades": 2,
@@ -74,7 +74,8 @@
    "waehrung": "USD",
    "pnl_eur": -1.09,
    "geschaetzt": false,
-   "konto": "…8878"
+   "konto": "…8878",
+   "exit_geprueft": true
   }
  ]
 }

@@ -136,6 +136,51 @@
    "eur_rate": 1.0,
    "opened_utc": "2026-12-27T23:03:23",
    "quelle_opened_utc": "2026-12-27T23:02:38"
+  },
+  "00000000-7d6f-8ab7-049c-70750015549e": {
+   "quelle": "tokio-usdjpy",
+   "quelle_deal": "00000000-7d6f-8ab7-049c-70750015549e",
+   "epic": "USDJPY",
+   "richtung": 1,
+   "size": 900.0,
+   "stop": 161.856,
+   "ziel": null,
+   "margin_eur": 28.08,
+   "risiko_eur": 2.29,
+   "verbund": {
+    "zeit": 0.5,
+    "vorhersage": 0.0409,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mo",
+     "termin": "sonst",
+     "marktlage": "trend",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 0.5,
+    "konto_eur": 485.47,
+    "basis_eur": 4.8547,
+    "platz_eur": 3.2142,
+    "ziel_eur": 2.4274,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7d2a-ac20-049c-701d0015549e",
+   "entry": 162.297,
+   "stop_start": 161.856,
+   "stop_quelle": 161.856,
+   "ziel_quelle": null,
+   "quelle_konto": "…6542",
+   "lot": 1.0,
+   "eur_rate": 173.379,
+   "opened_utc": "2026-12-28T05:32:18",
+   "quelle_opened_utc": "2026-12-28T05:24:05"
   }
  },
  "gesehen": {
@@ -199,7 +244,7 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-28T04:47:22",
+ "stand": "2026-12-28T05:32:18",
  "lage": {
   "GOLD": {
    "tag": "2026-12-28",

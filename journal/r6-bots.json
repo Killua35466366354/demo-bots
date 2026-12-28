@@ -1,5 +1,5 @@
 {
- "stand_utc": "2026-12-28T21:47:00.040605",
+ "stand_utc": "2026-12-28T22:01:47.335200",
  "titel": "Runde-6-Bots (Demo)",
  "bots": [
   {
@@ -35,7 +35,7 @@
    },
    "letzte_trades": [],
    "zwilling": {
-    "tage": 39,
+    "tage": 40,
     "abweichungen": 0,
     "zusammenfassung": {
      "trades": 8,
@@ -45,38 +45,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-21",
-      "strategie": "vortag_stop_oco",
-      "markt": "USDJPY",
-      "schatten": true,
-      "schwankung": null,
-      "tag_gezaehlt": true,
-      "trades": [
-       {
-        "einstieg_kerze": "2026-12-21 06:00:00",
-        "side": "long",
-        "einstieg": 161.882,
-        "pct": -0.0316,
-        "grund": "stop",
-        "ausstieg_kerze": "2026-12-21 07:00:00",
-        "uhrzeit": 420,
-        "bedingung": false,
-        "zaehlt": false,
-        "stop_abst": 0.039096
-       }
-      ],
-      "berechnet_utc": "2026-12-21T22:01:44.944976",
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-22",
       "strategie": "vortag_stop_oco",
@@ -196,6 +164,38 @@
        "zwilling_pct": 0.0,
        "bot_pct": 0.0
       }
+     },
+     {
+      "tag": "2026-12-28",
+      "strategie": "vortag_stop_oco",
+      "markt": "USDJPY",
+      "schatten": true,
+      "schwankung": null,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-28 01:00:00",
+        "side": "long",
+        "einstieg": 162.041,
+        "pct": -0.0351,
+        "grund": "stop",
+        "ausstieg_kerze": "2026-12-28 01:15:00",
+        "uhrzeit": 120,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.04485
+       }
+      ],
+      "berechnet_utc": "2026-12-28T22:01:47.335200",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
      }
     ]
    }
@@ -209,7 +209,7 @@
    "konto_vorschlag": "Konto folgt",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1081.66,
+   "kontostand": 1081.42,
    "start_kontostand": 1000.0,
    "start_utc": "2026-11-04T11:47:05.194282",
    "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, im Rückblick kein Vorteil nach Kosten)",
@@ -961,7 +961,7 @@
     }
    ],
    "zwilling": {
-    "tage": 39,
+    "tage": 40,
     "abweichungen": 2,
     "zusammenfassung": {
      "trades": 7,
@@ -971,25 +971,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-21",
-      "strategie": "vortag_stop_oco",
-      "markt": "EURUSD",
-      "schatten": true,
-      "schwankung": null,
-      "tag_gezaehlt": true,
-      "trades": [],
-      "berechnet_utc": "2026-12-21T22:01:44.944976",
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-22",
       "strategie": "vortag_stop_oco",
@@ -1105,6 +1086,38 @@
       "tag_gezaehlt": false,
       "trades": [],
       "berechnet_utc": "2026-12-25T22:01:40.011745",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-28",
+      "strategie": "vortag_stop_oco",
+      "markt": "EURUSD",
+      "schatten": true,
+      "schwankung": null,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-28 08:45:00",
+        "side": "short",
+        "einstieg": 1.0672,
+        "pct": -0.0344,
+        "grund": "stop",
+        "ausstieg_kerze": "2026-12-28 09:00:00",
+        "uhrzeit": 585,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.000367
+       }
+      ],
+      "berechnet_utc": "2026-12-28T22:01:47.335200",
       "bot_trades": [],
       "konto": false,
       "vergleich": {
@@ -1270,7 +1283,7 @@
     }
    ],
    "zwilling": {
-    "tage": 39,
+    "tage": 40,
     "abweichungen": 2,
     "zusammenfassung": {
      "trades": 8,
@@ -1280,38 +1293,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-21",
-      "strategie": "vortag_stop_oco",
-      "markt": "GBPUSD",
-      "schatten": true,
-      "schwankung": null,
-      "tag_gezaehlt": true,
-      "trades": [
-       {
-        "einstieg_kerze": "2026-12-21 07:45:00",
-        "side": "short",
-        "einstieg": 1.27629,
-        "pct": -0.0289,
-        "grund": "stop",
-        "ausstieg_kerze": "2026-12-21 08:15:00",
-        "uhrzeit": 525,
-        "bedingung": false,
-        "zaehlt": false,
-        "stop_abst": 0.000369
-       }
-      ],
-      "berechnet_utc": "2026-12-21T22:01:44.944976",
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-22",
       "strategie": "vortag_stop_oco",
@@ -1427,6 +1408,25 @@
       "tag_gezaehlt": false,
       "trades": [],
       "berechnet_utc": "2026-12-25T22:01:40.011745",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-28",
+      "strategie": "vortag_stop_oco",
+      "markt": "GBPUSD",
+      "schatten": true,
+      "schwankung": null,
+      "tag_gezaehlt": true,
+      "trades": [],
+      "berechnet_utc": "2026-12-28T22:01:47.335200",
       "bot_trades": [],
       "konto": false,
       "vergleich": {
@@ -1595,7 +1595,7 @@
     }
    ],
    "zwilling": {
-    "tage": 38,
+    "tage": 39,
     "abweichungen": 3,
     "zusammenfassung": {
      "trades": 10,
@@ -1605,25 +1605,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-21",
-      "strategie": "vortag_stop_oco",
-      "markt": "GBPJPY",
-      "schatten": true,
-      "schwankung": null,
-      "tag_gezaehlt": true,
-      "trades": [],
-      "berechnet_utc": "2026-12-21T22:01:44.944976",
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-22",
       "strategie": "vortag_stop_oco",
@@ -1721,6 +1702,38 @@
       "tag_gezaehlt": false,
       "trades": [],
       "berechnet_utc": "2026-12-25T22:01:40.011745",
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
+     },
+     {
+      "tag": "2026-12-28",
+      "strategie": "vortag_stop_oco",
+      "markt": "GBPJPY",
+      "schatten": true,
+      "schwankung": null,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-28 06:30:00",
+        "side": "long",
+        "einstieg": 207.601,
+        "pct": -0.0475,
+        "grund": "stop",
+        "ausstieg_kerze": "2026-12-28 07:00:00",
+        "uhrzeit": 450,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.073686
+       }
+      ],
+      "berechnet_utc": "2026-12-28T22:01:47.335200",
       "bot_trades": [],
       "konto": false,
       "vergleich": {
@@ -1857,7 +1870,7 @@
     }
    ],
    "zwilling": {
-    "tage": 38,
+    "tage": 39,
     "abweichungen": 2,
     "zusammenfassung": {
      "trades": 7,
@@ -1867,27 +1880,6 @@
      "pnl_eur": 0.0
     },
     "letzte": [
-     {
-      "tag": "2026-12-21",
-      "strategie": "vortag_stop_oco",
-      "markt": "EURUSD",
-      "schatten": true,
-      "schwankung": null,
-      "tag_gezaehlt": true,
-      "trades": [],
-      "berechnet_utc": "2026-12-21T22:01:44.944976",
-      "bot": "r6-vortag-eurusd-1atr",
-      "stop_atr": 1.0,
-      "bot_trades": [],
-      "konto": false,
-      "vergleich": {
-       "gleich": true,
-       "nur_zwilling": [],
-       "nur_bot": [],
-       "zwilling_pct": 0.0,
-       "bot_pct": 0.0
-      }
-     },
      {
       "tag": "2026-12-22",
       "strategie": "vortag_stop_oco",
@@ -2020,6 +2012,40 @@
        "zwilling_pct": 0.0,
        "bot_pct": 0.0
       }
+     },
+     {
+      "tag": "2026-12-28",
+      "strategie": "vortag_stop_oco",
+      "markt": "EURUSD",
+      "schatten": true,
+      "schwankung": null,
+      "tag_gezaehlt": true,
+      "trades": [
+       {
+        "einstieg_kerze": "2026-12-28 08:45:00",
+        "side": "short",
+        "einstieg": 1.0672,
+        "pct": -0.0687,
+        "grund": "stop",
+        "ausstieg_kerze": "2026-12-28 09:00:00",
+        "uhrzeit": 585,
+        "bedingung": false,
+        "zaehlt": false,
+        "stop_abst": 0.000733
+       }
+      ],
+      "berechnet_utc": "2026-12-28T22:01:47.335200",
+      "bot": "r6-vortag-eurusd-1atr",
+      "stop_atr": 1.0,
+      "bot_trades": [],
+      "konto": false,
+      "vergleich": {
+       "gleich": true,
+       "nur_zwilling": [],
+       "nur_bot": [],
+       "zwilling_pct": 0.0,
+       "bot_pct": 0.0
+      }
      }
     ]
    }
@@ -2029,7 +2055,7 @@
   {
    "markt": "EURUSD",
    "strategie": "vortag_stop_oco",
-   "tage": 39,
+   "tage": 40,
    "zusammenfassung": {
     "trades": 7,
     "treffer_pct": 14.3,
@@ -2038,25 +2064,6 @@
     "pnl_eur": 0.0
    },
    "letzte": [
-    {
-     "tag": "2026-12-21",
-     "strategie": "vortag_stop_oco",
-     "markt": "EURUSD",
-     "schatten": true,
-     "schwankung": null,
-     "tag_gezaehlt": true,
-     "trades": [],
-     "berechnet_utc": "2026-12-21T22:01:44.944976",
-     "bot_trades": [],
-     "konto": false,
-     "vergleich": {
-      "gleich": true,
-      "nur_zwilling": [],
-      "nur_bot": [],
-      "zwilling_pct": 0.0,
-      "bot_pct": 0.0
-     }
-    },
     {
      "tag": "2026-12-22",
      "strategie": "vortag_stop_oco",
@@ -2181,43 +2188,29 @@
       "zwilling_pct": 0.0,
       "bot_pct": 0.0
      }
-    }
-   ]
-  },
-  {
-   "markt": "GBPUSD",
-   "strategie": "vortag_stop_oco",
-   "tage": 39,
-   "zusammenfassung": {
-    "trades": 8,
-    "treffer_pct": 25.0,
-    "pf": 1.958,
-    "summe_pct": 0.147,
-    "pnl_eur": 0.0
-   },
-   "letzte": [
+    },
     {
-     "tag": "2026-12-21",
+     "tag": "2026-12-28",
      "strategie": "vortag_stop_oco",
-     "markt": "GBPUSD",
+     "markt": "EURUSD",
      "schatten": true,
      "schwankung": null,
      "tag_gezaehlt": true,
      "trades": [
       {
-       "einstieg_kerze": "2026-12-21 07:45:00",
+       "einstieg_kerze": "2026-12-28 08:45:00",
        "side": "short",
-       "einstieg": 1.27629,
-       "pct": -0.0289,
+       "einstieg": 1.0672,
+       "pct": -0.0344,
        "grund": "stop",
-       "ausstieg_kerze": "2026-12-21 08:15:00",
-       "uhrzeit": 525,
+       "ausstieg_kerze": "2026-12-28 09:00:00",
+       "uhrzeit": 585,
        "bedingung": false,
        "zaehlt": false,
-       "stop_abst": 0.000369
+       "stop_abst": 0.000367
       }
      ],
-     "berechnet_utc": "2026-12-21T22:01:44.944976",
+     "berechnet_utc": "2026-12-28T22:01:47.335200",
      "bot_trades": [],
      "konto": false,
      "vergleich": {
@@ -2227,7 +2220,21 @@
       "zwilling_pct": 0.0,
       "bot_pct": 0.0
      }
-    },
+    }
+   ]
+  },
+  {
+   "markt": "GBPUSD",
+   "strategie": "vortag_stop_oco",
+   "tage": 40,
+   "zusammenfassung": {
+    "trades": 8,
+    "treffer_pct": 25.0,
+    "pf": 1.958,
+    "summe_pct": 0.147,
+    "pnl_eur": 0.0
+   },
+   "letzte": [
     {
      "tag": "2026-12-22",
      "strategie": "vortag_stop_oco",
@@ -2343,6 +2350,25 @@
      "tag_gezaehlt": false,
      "trades": [],
      "berechnet_utc": "2026-12-25T22:01:40.011745",
+     "bot_trades": [],
+     "konto": false,
+     "vergleich": {
+      "gleich": true,
+      "nur_zwilling": [],
+      "nur_bot": [],
+      "zwilling_pct": 0.0,
+      "bot_pct": 0.0
+     }
+    },
+    {
+     "tag": "2026-12-28",
+     "strategie": "vortag_stop_oco",
+     "markt": "GBPUSD",
+     "schatten": true,
+     "schwankung": null,
+     "tag_gezaehlt": true,
+     "trades": [],
+     "berechnet_utc": "2026-12-28T22:01:47.335200",
      "bot_trades": [],
      "konto": false,
      "vergleich": {

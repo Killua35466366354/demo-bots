@@ -2,49 +2,66 @@
  "bot": "band-ausbruch2h",
  "name": "Ausbruch aus dem 2-Std.-Band",
  "konto": "Account 4",
- "stand": "2026-12-28T13:01:49",
+ "stand": "2026-12-28T15:01:54",
  "start": "2026-12-25T18:47:05",
  "uebung": true,
  "pausiert": null,
- "status": "Dollar/Yen: Kauf offen ab 162.545, Stop 162.194, Ausstieg spätestens 2026-12-28 15:00 UTC",
+ "status": "kein Trade offen. US100 (2026-12-28 15:00): keine Lage. US500 (2026-12-28 15:00): keine Lage. Dollar/Yen (2026-12-28 15:00): Trade ging eben zu, die nächste Kerze zählt wieder",
  "regel": "Schließt eine 2-Stunden-Kerze (Beginn 18 Uhr New York) über dem Bollinger-Band aus 20 Kerzen und 2 Streuungen und steht der RSI 14 über 70, kauft der Bot zum Markt, bei Dollar/Yen auch gespiegelt nach unten. US100 mit Stop 1 ATR und Ziel im selben Abstand, höchstens 8 Stunden. US500 nur mit dem Tagestrend, Stop 1 ATR, Ziel dreimal so weit, höchstens 24 Stunden. Dollar/Yen nur mit dem Tagestrend, Stop 2 ATR, kein Ziel, 8 Stunden. ATR 14 aus denselben Kerzen, 5 Euro Risiko, je Markt höchstens ein Trade.",
  "backtest": "Kein versiegelter Test. 01/2024 bis 10/2026 nach Kosten 343 Trades, Gewinnfaktor 1,52, plus 317 Euro bei 5 Euro Risiko. 2022/23 plus 127 Euro, 06/2015 bis 2018 plus 295 Euro. Erwartet wird höchstens die Hälfte.",
  "vorab": "suche/VORAB_band_ausbruch2h.yaml",
  "vorab_ok": true,
- "offen": [
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 1,
+  "pf_r": 999.0,
+  "summe_r": 0.23,
+  "trefferquote": 1.0,
+  "summe_eur": 1.11,
+  "je_markt": {
+   "USDJPY": {
+    "trades": 1,
+    "summe_r": 0.227
+   }
+  },
+  "urteil": "läuft (1 von 40 Trades)"
+ },
+ "letzte_trades": [
   {
    "id": "USDJPY 2026-12-28T07:00",
    "markt": "USDJPY",
    "epic": "USDJPY",
    "richtung": 1,
+   "grenze": "2026-12-28 07:00:00",
+   "dealId": "00000000-7d65-0e7c-049c-701e0015549e",
+   "size": 2500.0,
    "entry": 162.545,
    "stop": 162.194,
-   "ziel": null,
-   "size": 2500.0,
    "dist": 0.33856,
    "opened_utc": "2026-12-28T07:01:45",
-   "bis_utc": "2026-12-28 15:00:00"
+   "spaet_min": 1.8,
+   "kerzen": null,
+   "seite": "Kauf",
+   "exit": 162.622,
+   "grund": "zeit",
+   "closed_utc": "2026-12-28T15:01:54",
+   "naechte": 0,
+   "r_roh": 0.227,
+   "gebuehr_r": 0.0,
+   "r": 0.227,
+   "pnl_waehrung": 192.5,
+   "pnl_eur": 1.11
   }
  ],
- "zusammenfassung": {
-  "trades": 0,
-  "pf_r": null,
-  "summe_r": 0.0,
-  "trefferquote": null,
-  "summe_eur": 0.0,
-  "je_markt": {},
-  "urteil": "läuft (0 von 40 Trades)"
- },
- "letzte_trades": [],
  "blick": {
   "US100": {
-   "kurs": 27741.9
+   "kurs": 27756.7
   },
   "US500": {
-   "kurs": 7391.0
+   "kurs": 7386.8
   },
   "USDJPY": {
-   "kurs": 162.572
+   "kurs": 162.624
   }
  }
 }

@@ -2,40 +2,64 @@
  "bot": "us100-vorboerse",
  "name": "US100 vor dem Börsenstart",
  "konto": "Account 2",
- "stand": "2026-12-28T14:47:01",
+ "stand": "2026-12-28T15:16:50",
  "start": "2026-12-28T14:16:53",
  "pausiert": null,
- "status": "Verkauf offen ab 27753.4, Stop 27847.6, Schluss um 16 Uhr New York",
+ "status": "kein Trade offen. 2026-12-28: Stop-Orders liegen",
  "regel": "Spanne von 8:30 New York bis kurz vor dem Börsenstart. Dann liegen zwei Stop-Orders an beiden Enden, der Stop liegt am anderen Ende, kein Ziel, um 16 Uhr New York zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
  "backtest": "Übungs-Bot, kein versiegelter Test bestanden. Rückblick Januar 2024 bis Oktober 2026 760 Trades, Gewinnfaktor 1,18 bei einem Punkt Rutschen und 1,10 bei drei Punkten. Jeder sechste Lauf mit verschobenen Wochen war so gut, es kann Glück sein.",
  "vorab": "suche/VORAB_us100_vorboerse.yaml",
  "vorab_ok": true,
- "offen": [
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 1,
+  "pf_r": 0.0,
+  "summe_r": -1.01,
+  "trefferquote": 0.0,
+  "summe_eur": -4.99,
+  "je_markt": {
+   "US100": {
+    "trades": 1,
+    "summe_r": -1.015
+   }
+  },
+  "urteil": "übt (1 von 100 Trades)"
+ },
+ "rutschen_punkte": 0.7,
+ "letzte_trades": [
   {
    "id": "US100 2026-12-28 short",
    "markt": "US100",
    "epic": "US100",
    "richtung": -1,
+   "grenze": "2026-12-28 14:15:00",
+   "dealId": "00000000-7d68-40f7-049c-701a0015549e",
+   "size": 0.056,
    "entry": 27753.4,
    "stop": 27847.6,
-   "size": 0.056,
    "dist": 93.8,
-   "opened_utc": "2026-12-28 14:32:49.667000"
+   "opened_utc": "2026-12-28 14:32:49.667000",
+   "spaet_min": null,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 27848.6,
+   "grund": "stop",
+   "closed_utc": "2026-12-28T15:12:07",
+   "naechte": 0,
+   "r_roh": -1.015,
+   "gebuehr_r": 0.0,
+   "r": -1.015,
+   "pnl_waehrung": -5.33,
+   "pnl_eur": -4.99,
+   "tag": "2026-12-28",
+   "order_level": 27753.8,
+   "zweite": false,
+   "rutschen_ein": 0.4,
+   "rutschen_stop": 1.0
   }
  ],
- "zusammenfassung": {
-  "trades": 0,
-  "pf_r": null,
-  "summe_r": 0.0,
-  "trefferquote": null,
-  "summe_eur": 0.0,
-  "je_markt": {},
-  "urteil": "übt (0 von 100 Trades)"
- },
- "rutschen_punkte": null,
- "letzte_trades": [],
  "blick": {
   "markt": "US100",
-  "kurs": 27708.4
+  "kurs": 27842.5
  }
 }

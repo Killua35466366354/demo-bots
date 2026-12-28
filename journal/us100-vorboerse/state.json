@@ -1,31 +1,11 @@
 {
  "format": 1,
  "start": "2026-12-28T14:16:53",
- "summe_r": 0.0,
- "trades": 0,
+ "summe_r": -1.015,
+ "trades": 1,
  "maerkte": {
   "US100": {
-   "trade": {
-    "id": "US100 2026-12-28 short",
-    "markt": "US100",
-    "epic": "US100",
-    "richtung": -1,
-    "grenze": "2026-12-28 14:15:00",
-    "dealId": "00000000-7d68-40f7-049c-701a0015549e",
-    "size": 0.056,
-    "entry": 27753.4,
-    "stop": 27847.6,
-    "stop_plan": 27847.6,
-    "dist": 93.8,
-    "tag": "2026-12-28",
-    "opened_utc": "2026-12-28 14:32:49.667000",
-    "satz_nacht": 0.0,
-    "lot": 1.0,
-    "eur_rate": 1.0674649999999999,
-    "order_level": 27753.8,
-    "rutschen_ein": 0.4,
-    "zweite": false
-   },
+   "trade": null,
    "versuch": null,
    "orders": null,
    "letzter_tag": "2026-12-28",
@@ -39,12 +19,16 @@
     "dist": 93.8,
     "kerzen": 24,
     "margin_eur": 72.99
-   }
+   },
+   "letzter_schluss": "2026-12-28T15:12:07",
+   "gebucht": [
+    "00000000-7d68-40f7-049c-701a0015549e"
+   ]
   }
  },
  "rutschen": {
-  "ausfuehrungen": 0,
-  "punkte": 0.0
+  "ausfuehrungen": 2,
+  "punkte": 1.4
  },
- "stand": "2026-12-28T14:47:01"
+ "stand": "2026-12-28T15:16:50"
 }

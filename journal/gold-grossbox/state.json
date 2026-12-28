@@ -65,17 +65,19 @@
      "stop": 3635.02,
      "ziel": 3594.04,
      "ziel_orig": 3594.04,
-     "offen": true,
-     "exit": null,
-     "grund": null,
-     "closed_utc": null
+     "offen": false,
+     "exit": 3593.98,
+     "grund": "ziel",
+     "closed_utc": "2026-12-28T03:02:00",
+     "selbst": false,
+     "geschaetzt": false
     },
     {
      "dealId": "00000000-7d6e-96b0-049c-70210015549e",
      "size": 0.17,
      "entry": 3614.27,
      "ziel_nr": 2,
-     "stop": 3634.76,
+     "stop": 3614.27,
      "ziel": null,
      "ziel_orig": null,
      "offen": true,
@@ -84,8 +86,8 @@
      "closed_utc": null
     }
    ],
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-28T03:02:00",
    "box_ende": null,
    "tagestrend": -1,
    "tagestrend_tag": "2026-12-24"
@@ -137,7 +139,7 @@
  ],
  "summe_r": -1.003,
  "trades": 1,
- "stand": "2026-12-28T02:46:46",
+ "stand": "2026-12-28T03:02:00",
  "letzte_kerze": "2026-12-28 02:15:00",
  "fassung_ab": "2026-12-25T17:33:04",
  "trend": {

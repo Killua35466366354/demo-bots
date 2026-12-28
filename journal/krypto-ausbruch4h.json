@@ -2,11 +2,11 @@
  "bot": "krypto-ausbruch4h",
  "name": "4-Std.-Ausbruch Bitcoin, Ether",
  "konto": "Account 5",
- "stand": "2026-12-28T07:02:23",
+ "stand": "2026-12-28T11:03:11",
  "start": "2026-11-20T16:34:24",
  "pausiert": null,
  "standby": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
- "status": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby). kein Trade offen. Letzte Kerze (bis 2026-12-28 07:00 UTC): kein Ausbruch",
+ "status": "Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby). kein Trade offen. Letzte Kerze (bis 2026-12-28 11:00 UTC): kein Ausbruch",
  "regel": "4-Std.-Ausbruch mit Tagestrend auf Bitcoin und Ether (Fassung ausbruch4h_krypto): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen, kein Ziel. Ausstieg nach 4 fertigen 4-Std.-Kerzen (16 Stunden). Verkauf spiegelbildlich. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_youtube_runde.md): 2024 bis Oktober 2026 319 Trades (etwa 2,2 je Woche), Gewinnfaktor 1,23, mit 1,5-fachen Kosten 1,19, Hälften 1,32 und 1,13, aber 2026 allein 0,91 und nur 2,35 statt 3 Standardabweichungen über dem Zufall. Bitcoin 1,42, Ether 1,06. Ohne die 5 besten Trades 0,98.",
  "vorab": "suche/VORAB_krypto_ausbruch4h_bot.yaml",
@@ -215,23 +215,23 @@
   }
  ],
  "blick": {
-  "naechste_4h_kerze_endet_utc": "2026-12-28 11:00:00",
+  "naechste_4h_kerze_endet_utc": "2026-12-28 15:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-28 07:00:00",
+     "grenze": "2026-12-28 11:00:00",
      "ergebnis": "kein Ausbruch",
      "richtung": 0,
-     "schluss": 48327.5,
+     "schluss": 48127.0,
      "hoch_davor": 50638.4,
-     "tief_davor": 48149.05,
+     "tief_davor": 48081.1,
      "trend": null,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-12-28 07:00:00",
+     "grenze": "2026-12-28 11:00:00",
      "richtung": 0,
      "trend": null,
      "dist": null,
@@ -239,45 +239,45 @@
      "warten": false,
      "ergebnis": "kein Ausbruch",
      "tage": 400,
-     "schluss": 48327.5,
+     "schluss": 48127.0,
      "hoch_davor": 50638.4,
-     "tief_davor": 48149.05,
+     "tief_davor": 48081.1,
      "tagestrend": -1,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 48362.45
+    "kurs": 48161.15
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-28 07:00:00",
-     "ergebnis": "kein Ausbruch",
-     "richtung": 0,
-     "schluss": 1547.33,
+     "grenze": "2026-12-28 11:00:00",
+     "ergebnis": "Signal, aber kein Einstieg: Standby seit 2026-12-03 (Kirons Wort vom 03.12.2026 13:08 UTC: die Bots, die zu viel Minus machen, auf Standby)",
+     "richtung": -1,
+     "schluss": 1532.28,
      "hoch_davor": 1623.37,
-     "tief_davor": 1524.59,
-     "trend": null,
-     "dist": null
+     "tief_davor": 1541.98,
+     "trend": true,
+     "dist": 82.916492
     },
     "signal": {
      "markt": "ETHUSD",
-     "grenze": "2026-12-28 07:00:00",
-     "richtung": 0,
-     "trend": null,
-     "dist": null,
-     "ok": false,
+     "grenze": "2026-12-28 11:00:00",
+     "richtung": -1,
+     "trend": true,
+     "dist": 82.916492,
+     "ok": true,
      "warten": false,
-     "ergebnis": "kein Ausbruch",
+     "ergebnis": "Verkauf-Ausbruch mit dem Tagestrend",
      "tage": 400,
-     "schluss": 1547.33,
+     "schluss": 1532.28,
      "hoch_davor": 1623.37,
-     "tief_davor": 1524.59,
+     "tief_davor": 1541.98,
      "tagestrend": -1,
      "kerzen_5min": 48,
      "gesperrt": false
     },
-    "kurs": 1547.54
+    "kurs": 1532.86
    }
   }
  }

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "tag": "2026-12-28",
- "letzter_trade_utc": "2026-12-28T03:11:27+00:00",
+ "letzter_trade_utc": "2026-12-28T20:01:44.342015",
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
@@ -122,21 +122,21 @@
    "konto": "US500",
    "seit": "2026-11-04T11:46:39.499621",
    "ist": {
-    "trades": 1,
+    "trades": 2,
     "gewonnen": 1,
-    "treffer_pct": 100.0,
-    "summe_r": 0.25,
-    "pf_r": null,
-    "pf_genau": null,
-    "eur": 0.58,
-    "rueckgang_r": 0.0
+    "treffer_pct": 50.0,
+    "summe_r": 0.02,
+    "pf_r": 1.1,
+    "pf_genau": 1.100045,
+    "eur": 0.1,
+    "rueckgang_r": 0.22
    },
    "soll": {
     "wochen": 7.6,
     "trades": 1.8,
     "summe_r": 0.18
    },
-   "abweichung_r": 0.07,
+   "abweichung_r": -0.16,
    "bewertung": {
     "rang": 3,
     "pf": 1.91,
@@ -145,84 +145,28 @@
    },
    "monate": {
     "2026-12": {
-     "trades": 1,
-     "summe_r": 0.25,
-     "eur": 0.58
+     "trades": 2,
+     "summe_r": 0.02,
+     "eur": 0.1
     }
    },
-   "nachtgebuehr_r": null,
+   "nachtgebuehr_r": 0.01,
    "hand": null,
    "neuere_haelfte": {
     "trades": 1,
-    "gewonnen": 1,
-    "treffer_pct": 100.0,
-    "summe_r": 0.25,
-    "pf_r": null,
-    "pf_genau": null,
-    "eur": 0.58,
-    "rueckgang_r": 0.0
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -0.22,
+    "pf_r": 0.0,
+    "pf_genau": 0.0,
+    "eur": -0.48,
+    "rueckgang_r": 0.22
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "1 von 100 Demo-Trades, 54 von 61 Tagen"
+    "text": "2 von 100 Demo-Trades, 54 von 61 Tagen"
    },
    "rang": 3
-  },
-  {
-   "id": "us500-ruecksetzer",
-   "name": "Trend-Rücksetzer US500",
-   "markt": "US500",
-   "gruppe": "behalten",
-   "aktiv": true,
-   "standby": null,
-   "konto": "US500",
-   "seit": "2026-11-04T00:00:00",
-   "ist": {
-    "trades": 1,
-    "gewonnen": 1,
-    "treffer_pct": 100.0,
-    "summe_r": 0.13,
-    "pf_r": null,
-    "pf_genau": null,
-    "eur": 0.54,
-    "rueckgang_r": 0.0
-   },
-   "soll": {
-    "wochen": 7.7,
-    "trades": 2.0,
-    "summe_r": 0.45
-   },
-   "abweichung_r": -0.32,
-   "bewertung": {
-    "rang": 1,
-    "pf": 5.821,
-    "eur_1000": 55.0,
-    "bestanden": true
-   },
-   "monate": {
-    "2026-12": {
-     "trades": 1,
-     "summe_r": 0.13,
-     "eur": 0.54
-    }
-   },
-   "nachtgebuehr_r": null,
-   "hand": null,
-   "neuere_haelfte": {
-    "trades": 1,
-    "gewonnen": 1,
-    "treffer_pct": 100.0,
-    "summe_r": 0.13,
-    "pf_r": null,
-    "pf_genau": null,
-    "eur": 0.54,
-    "rueckgang_r": 0.0
-   },
-   "aufstieg": {
-    "status": "sammelt",
-    "text": "1 von 100 Demo-Trades, 54 von 61 Tagen"
-   },
-   "rang": 4
   },
   {
    "id": "r7-nasdaq-noise-long",
@@ -272,7 +216,7 @@
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 54 von 61 Tagen"
    },
-   "rang": 5
+   "rang": 4
   },
   {
    "id": "r6-london-gbpusd",
@@ -322,7 +266,7 @@
     "status": "sammelt",
     "text": "0 von 100 Demo-Trades, 53 von 61 Tagen"
    },
-   "rang": 6
+   "rang": 5
   },
   {
    "id": "gold-ausbruch4h-vier",
@@ -354,6 +298,62 @@
     "status": "sammelt",
     "text": "Zwilling: 0 von 40 Trades",
     "original": "gold-ausbruch4h"
+   },
+   "rang": 6
+  },
+  {
+   "id": "us500-ruecksetzer",
+   "name": "Trend-Rücksetzer US500",
+   "markt": "US500",
+   "gruppe": "behalten",
+   "aktiv": true,
+   "standby": null,
+   "konto": "US500",
+   "seit": "2026-11-04T00:00:00",
+   "ist": {
+    "trades": 2,
+    "gewonnen": 1,
+    "treffer_pct": 50.0,
+    "summe_r": -0.15,
+    "pf_r": 0.46,
+    "pf_genau": 0.459774,
+    "eur": -0.55,
+    "rueckgang_r": 0.28
+   },
+   "soll": {
+    "wochen": 7.7,
+    "trades": 2.0,
+    "summe_r": 0.45
+   },
+   "abweichung_r": -0.6,
+   "bewertung": {
+    "rang": 1,
+    "pf": 5.821,
+    "eur_1000": 55.0,
+    "bestanden": true
+   },
+   "monate": {
+    "2026-12": {
+     "trades": 2,
+     "summe_r": -0.15,
+     "eur": -0.55
+    }
+   },
+   "nachtgebuehr_r": 0.01,
+   "hand": null,
+   "neuere_haelfte": {
+    "trades": 1,
+    "gewonnen": 0,
+    "treffer_pct": 0.0,
+    "summe_r": -0.28,
+    "pf_r": 0.0,
+    "pf_genau": 0.0,
+    "eur": -1.09,
+    "rueckgang_r": 0.28
+   },
+   "aufstieg": {
+    "status": "sammelt",
+    "text": "2 von 100 Demo-Trades, 54 von 61 Tagen"
    },
    "rang": 7
   },
@@ -797,24 +797,24 @@
   ],
   "draussen": [],
   "ist": {
-   "trades": 13,
+   "trades": 15,
    "gewonnen": 2,
-   "treffer_pct": 15.4,
-   "summe_r": -10.82,
+   "treffer_pct": 13.3,
+   "summe_r": -11.33,
    "pf_r": 0.03,
-   "pf_genau": 0.033542,
-   "eur": -42.87,
-   "rueckgang_r": 11.2
+   "pf_genau": 0.03209,
+   "eur": -44.44,
+   "rueckgang_r": 11.33
   },
   "neuere_haelfte": {
-   "trades": 7,
+   "trades": 8,
    "gewonnen": 2,
-   "treffer_pct": 28.6,
-   "summe_r": -4.7,
-   "pf_r": 0.07,
-   "pf_genau": 0.073917,
-   "eur": -17.75,
-   "rueckgang_r": 5.08
+   "treffer_pct": 25.0,
+   "summe_r": -4.21,
+   "pf_r": 0.08,
+   "pf_genau": 0.081874,
+   "eur": -14.13,
+   "rueckgang_r": 4.21
   },
   "monate": {
    "2026-11": {
@@ -823,9 +823,9 @@
     "eur": -35.93
    },
    "2026-12": {
-    "trades": 5,
-    "summe_r": -2.7,
-    "eur": -6.94
+    "trades": 7,
+    "summe_r": -3.21,
+    "eur": -8.51
    }
   },
   "soll": {
@@ -835,7 +835,7 @@
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "13 von 100 Demo-Trades, 54 von 61 Tagen"
+   "text": "15 von 100 Demo-Trades, 54 von 61 Tagen"
   }
  },
  "gruppe": {
@@ -867,23 +867,23 @@
    }
   ],
   "ist": {
-   "trades": 252,
+   "trades": 254,
    "gewonnen": 114,
-   "treffer_pct": 45.2,
-   "summe_r": 27.05,
-   "pf_r": 1.2,
-   "pf_genau": 1.195076,
-   "eur": 249.92,
+   "treffer_pct": 44.9,
+   "summe_r": 26.55,
+   "pf_r": 1.19,
+   "pf_genau": 1.190729,
+   "eur": 248.35,
    "rueckgang_r": 34.74
   },
   "neuere_haelfte": {
-   "trades": 126,
-   "gewonnen": 65,
-   "treffer_pct": 51.6,
-   "summe_r": 10.83,
-   "pf_r": 1.17,
-   "pf_genau": 1.168425,
-   "eur": 74.45,
+   "trades": 127,
+   "gewonnen": 64,
+   "treffer_pct": 50.4,
+   "summe_r": 10.21,
+   "pf_r": 1.16,
+   "pf_genau": 1.157435,
+   "eur": 72.29,
    "rueckgang_r": 13.66
   },
   "monate": {
@@ -893,25 +893,25 @@
     "eur": 163.33
    },
    "2026-12": {
-    "trades": 142,
-    "summe_r": 11.66,
-    "eur": 86.59
+    "trades": 144,
+    "summe_r": 11.16,
+    "eur": 85.02
    }
   },
   "bestes": "gold",
   "ohne_bestes": {
-   "trades": 39,
+   "trades": 41,
    "gewonnen": 10,
-   "treffer_pct": 25.6,
-   "summe_r": -15.3,
+   "treffer_pct": 24.4,
+   "summe_r": -15.8,
    "pf_r": 0.22,
-   "pf_genau": 0.221737,
-   "eur": -63.35,
+   "pf_genau": 0.216169,
+   "eur": -64.92,
    "rueckgang_r": 16.21
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "ohne Hand-Bots und Hand-Ausstiege: 136 von 100 Demo-Trades, 55 von 61 Tagen"
+   "text": "ohne Hand-Bots und Hand-Ausstiege: 138 von 100 Demo-Trades, 55 von 61 Tagen"
   },
   "streng": {
    "fest": 18,
@@ -941,39 +941,39 @@
     }
    ],
    "ist": {
-    "trades": 136,
+    "trades": 138,
     "gewonnen": 55,
-    "treffer_pct": 40.4,
-    "summe_r": 1.4,
-    "pf_r": 1.02,
-    "pf_genau": 1.022387,
-    "eur": 118.75,
+    "treffer_pct": 39.9,
+    "summe_r": 0.89,
+    "pf_r": 1.01,
+    "pf_genau": 1.014178,
+    "eur": 117.18,
     "rueckgang_r": 17.76
    },
    "neuere_haelfte": {
-    "trades": 68,
+    "trades": 69,
     "gewonnen": 32,
-    "treffer_pct": 47.1,
-    "summe_r": 2.62,
-    "pf_r": 1.09,
-    "pf_genau": 1.089817,
-    "eur": 34.4,
+    "treffer_pct": 46.4,
+    "summe_r": 3.12,
+    "pf_r": 1.11,
+    "pf_genau": 1.108676,
+    "eur": 37.34,
     "rueckgang_r": 6.92
    },
    "bestes": "gold",
    "ohne_bestes": {
-    "trades": 39,
+    "trades": 41,
     "gewonnen": 10,
-    "treffer_pct": 25.6,
-    "summe_r": -15.3,
+    "treffer_pct": 24.4,
+    "summe_r": -15.8,
     "pf_r": 0.22,
-    "pf_genau": 0.221737,
-    "eur": -63.35,
+    "pf_genau": 0.216169,
+    "eur": -64.92,
     "rueckgang_r": 16.21
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "136 von 100 Demo-Trades, 55 von 61 Tagen"
+    "text": "138 von 100 Demo-Trades, 55 von 61 Tagen"
    }
   },
   "ende": "2027-03-10"
@@ -1505,35 +1505,35 @@
    "seit": "2026-11-20",
    "start": "2026-11-20",
    "ist": {
-    "trades": 18,
+    "trades": 20,
     "gewonnen": 6,
-    "treffer_pct": 33.3,
-    "summe_r": -2.85,
-    "pf_r": 0.69,
-    "pf_genau": 0.692452,
-    "eur": -19.76,
-    "rueckgang_r": 3.58
+    "treffer_pct": 30.0,
+    "summe_r": -3.36,
+    "pf_r": 0.66,
+    "pf_genau": 0.656365,
+    "eur": -22.32,
+    "rueckgang_r": 4.03
    },
    "einheit": "R",
-   "nachtgebuehr_r": 0.12,
+   "nachtgebuehr_r": 0.14,
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_buendel9_ohne_gold.yaml",
    "test": "Backtest (Auskunft, an denselben Monaten ausgesucht): 2026 mit eigenen 700 € +38,2 € im Monat (5,5 % Rendite pro Monat), 2 von 10 Monaten im Minus. November 2024 bis Oktober 2026 6,0 % im Monat, schlimmster Rückgang 5,8 %. 84 % des Gewinns kamen von den Scalpern, deren Test durchgefallen ist. Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Die Kopien der Scalper steigen live rund 17 Minuten nach dem Plan ein. So nachgerechnet bleiben für 2026 grob 20 € im Monat (knapp 3 % Rendite pro Monat).",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
-    "trades": 9,
+    "trades": 10,
     "gewonnen": 3,
-    "treffer_pct": 33.3,
-    "summe_r": -3.52,
-    "pf_r": 0.14,
-    "pf_genau": 0.138049,
-    "eur": -23.97,
-    "rueckgang_r": 3.52
+    "treffer_pct": 30.0,
+    "summe_r": -3.02,
+    "pf_r": 0.16,
+    "pf_genau": 0.157355,
+    "eur": -19.55,
+    "rueckgang_r": 3.39
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "18 von 100 Demo-Trades, 38 von 61 Tagen"
+    "text": "20 von 100 Demo-Trades, 38 von 61 Tagen"
    }
   },
   {
@@ -1583,35 +1583,35 @@
    "seit": "2026-11-26",
    "start": "2026-11-26",
    "ist": {
-    "trades": 28,
+    "trades": 30,
     "gewonnen": 9,
-    "treffer_pct": 32.1,
-    "summe_r": -2.95,
-    "pf_r": 0.78,
-    "pf_genau": 0.776073,
-    "eur": -53.73,
-    "rueckgang_r": 5.51
+    "treffer_pct": 30.0,
+    "summe_r": -3.46,
+    "pf_r": 0.75,
+    "pf_genau": 0.747258,
+    "eur": -63.6,
+    "rueckgang_r": 6.01
    },
    "einheit": "R",
-   "nachtgebuehr_r": 0.41,
+   "nachtgebuehr_r": 0.42,
    "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3",
    "vorab": "suche/VORAB_v1_wachsend_bot.yaml",
    "test": "Rückblick (Auskunft, an denselben Monaten ausgesucht, jeder Trade 0,1 R schlechter): Start 01.01.2026 mit 1.000 € Ende Oktober 2.309 €, schlimmster Rückgang 33 %. Start 01.11.2024 Ende Oktober 2026 11.112 €, Rückgang 50 %. Nachtrag vom 23.12.2026: Diese Zahlen sind zu gut. Mit der heutigen Gold-Regel und Scalper-Kopien, die wie live rund 15 Minuten nach dem Plan kaufen, werden ab 01.2026 aus 1.000 € rund 1.200 € statt 2.309 € und ab 11.2024 rund 2.150 € statt 11.112 €. Der tiefste Rückgang ist dann 60 % statt 50 %.",
    "hand_bot": false,
    "hand": null,
    "neuere_haelfte": {
-    "trades": 14,
+    "trades": 15,
     "gewonnen": 3,
-    "treffer_pct": 21.4,
-    "summe_r": -3.85,
-    "pf_r": 0.47,
-    "pf_genau": 0.473648,
-    "eur": -73.84,
-    "rueckgang_r": 5.51
+    "treffer_pct": 20.0,
+    "summe_r": -4.02,
+    "pf_r": 0.46,
+    "pf_genau": 0.462629,
+    "eur": -77.43,
+    "rueckgang_r": 6.01
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "28 von 100 Demo-Trades, 32 von 61 Tagen"
+    "text": "30 von 100 Demo-Trades, 32 von 61 Tagen"
    }
   },
   {

@@ -2,39 +2,19 @@
  "konto_id": "…8878",
  "konto": "…8878",
  "konto_name": "US500",
- "kontostand": 926.2,
+ "kontostand": 926.24,
  "waehrung": "EUR",
  "start_utc": "2026-11-04T11:47:00.693559",
  "letzte_entscheidung": {
-  "zeit": "2026-12-28T19:46:38.147608",
-  "action": "none",
-  "why": "wartet auf 15 Uhr New York",
-  "bar": null
+  "zeit": "2026-12-28T20:01:44.342015",
+  "action": "close",
+  "why": "6 Handelstage gehalten",
+  "bar": "2026-12-28 19:00:00"
  },
- "status": "Position offen",
- "position": {
-  "upl": -0.5,
-  "stop": 29749.8,
-  "ziel": null
- },
- "stand_utc": "2026-12-28T19:46:38.147608",
+ "status": "wartet auf das nächste Signal (15 Uhr New York)",
+ "position": null,
+ "stand_utc": "2026-12-28T20:01:44.342015",
  "start_kontostand": 1000.0,
  "tag_erledigt": "2026-12-25",
- "open": {
-  "dealId": "00000000-7bcf-dc85-049c-a0c30015549e",
-  "side": -1,
-  "tag": "2026-12-17",
-  "signal_bar": "2026-12-17",
-  "entry": 27362.4,
-  "oben": null,
-  "unten": null,
-  "stop_dist": 2387.4,
-  "tp_dist": null,
-  "size": 0.001,
-  "lot": 1.0,
-  "currency": "USD",
-  "eur_rate": 1.072725,
-  "opened_utc": "2026-12-17T20:01:41.136",
-  "konto_kurz": "…8878"
- }
+ "open": null
 }

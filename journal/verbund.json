@@ -2,7 +2,7 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-28T18:02:27",
+ "stand": "2026-12-28T20:02:41",
  "start": "2026-12-23T23:49:27",
  "status": "3 Kopien offen, gedachter Kontostand 488.31 € nach 9 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
@@ -500,7 +500,8 @@
     "platz_eur": 3.2142,
     "ziel_eur": 2.4274,
     "begrenzt": null
-   }
+   },
+   "exit_geprueft": true
   }
  ]
 }

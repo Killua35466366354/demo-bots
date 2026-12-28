@@ -2,10 +2,10 @@
  "bot": "modell-indizes",
  "name": "Vorhersage-Modell Indizes (US500, US100, DAX, FTSE, Nikkei)",
  "konto": "Account 6",
- "stand": "2026-12-28T20:47:10",
+ "stand": "2026-12-28T23:17:03",
  "start": "2026-11-20T13:18:01",
  "pausiert": null,
- "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-28): Kauf eröffnet",
+ "status": "kein Trade offen. Zuletzt (Handelstag 2026-12-29): noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
  "regel": "Vorhersage-Modell auf US500, US100, DAX, FTSE 100 und Nikkei 225 (Fassung modell_indizes): Eine logistische Regression schätzt aus Kursen des Vortags, VIX und US-Renditen, ob der Index bis 15:55 New York steigt. Ab 54 % Kauf, bis 46 % Verkauf, Einstieg ab 18:00 New York, Stop 2 Tages-ATR, kein Ziel, Ausstieg vor 15:55 New York. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_grosse_runde.md): 2024 bis 2026 1.874 Trades (etwa 12,7 je Woche), Gewinnfaktor 1,21, mit 1,5-fachen Kosten 1,16, Hälften 1,09 und 1,34, 2026 1,27, aber z 1,89 statt 3 und ohne Holm. Vor 2024 Gewinnfaktor 0,94. Fast nur Käufe. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 13 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_modell_indizes_2027.yaml",
@@ -20,23 +20,23 @@
  "offen": [],
  "ausgelassen": {
   "SPXUSD": {
-   "fremd_alt": 16,
+   "fremd_alt": 17,
    "fremd_fehlt": 2
   },
   "NSXUSD": {
-   "fremd_alt": 16,
+   "fremd_alt": 17,
    "fremd_fehlt": 2
   },
   "GRXEUR": {
-   "fremd_alt": 16,
+   "fremd_alt": 17,
    "fremd_fehlt": 2
   },
   "UKXGBP": {
-   "fremd_alt": 16,
+   "fremd_alt": 17,
    "fremd_fehlt": 2
   },
   "JPXJPY": {
-   "fremd_alt": 16,
+   "fremd_alt": 17,
    "fremd_fehlt": 2
   }
  },
@@ -230,7 +230,8 @@
    "gebuehr_r": 0.0,
    "r": -0.044,
    "pnl_waehrung": -0.12,
-   "pnl_eur": -0.11
+   "pnl_eur": -0.11,
+   "exit_geprueft": true
   },
   {
    "id": "US100 2026-12-28",
@@ -256,7 +257,8 @@
    "gebuehr_r": 0.0,
    "r": -0.049,
    "pnl_waehrung": -0.21,
-   "pnl_eur": -0.2
+   "pnl_eur": -0.2,
+   "exit_geprueft": true
   },
   {
    "id": "DE40 2026-12-28",
@@ -282,7 +284,8 @@
    "gebuehr_r": 0.0,
    "r": 0.028,
    "pnl_waehrung": 0.12,
-   "pnl_eur": 0.12
+   "pnl_eur": 0.12,
+   "exit_geprueft": true
   },
   {
    "id": "UK100 2026-12-28",
@@ -308,7 +311,8 @@
    "gebuehr_r": 0.0,
    "r": -0.011,
    "pnl_waehrung": -0.03,
-   "pnl_eur": -0.03
+   "pnl_eur": -0.03,
+   "exit_geprueft": true
   },
   {
    "id": "J225 2026-12-28",
@@ -334,76 +338,162 @@
    "gebuehr_r": 0.0,
    "r": 0.121,
    "pnl_waehrung": 101.58,
-   "pnl_eur": 0.59
+   "pnl_eur": 0.59,
+   "exit_geprueft": true
   }
  ],
  "blick": {
-  "naechster_einstieg_utc": "2026-12-28 23:00:00",
+  "naechster_einstieg_utc": "2026-12-29 23:00:00",
   "maerkte": {
    "SPXUSD": {
     "epic": "US500",
     "letzte_pruefung": {
-     "tag": "2026-12-28",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.543618,
-     "dist": 277.471429,
-     "atr": 138.735714,
-     "nach_18_min": 2.4
+     "tag": "2026-12-29",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-24",
+       "erwartet": "2026-12-28",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 7412.4
+    "kurs": 7419.6
    },
    "NSXUSD": {
     "epic": "US100",
     "letzte_pruefung": {
-     "tag": "2026-12-28",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.556366,
-     "dist": 1443.814286,
-     "atr": 721.907143,
-     "nach_18_min": 2.4
+     "tag": "2026-12-29",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-24",
+       "erwartet": "2026-12-28",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 27866.6
+    "kurs": 27937.5
    },
    "GRXEUR": {
     "epic": "DE40",
     "letzte_pruefung": {
-     "tag": "2026-12-28",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.544207,
-     "dist": 725.042857,
-     "atr": 362.521429,
-     "nach_18_min": 2.4
+     "tag": "2026-12-29",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-24",
+       "erwartet": "2026-12-28",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 26481.4
+    "kurs": 26485.6
    },
    "UKXGBP": {
     "epic": "UK100",
     "letzte_pruefung": {
-     "tag": "2026-12-28",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.550333,
-     "dist": 250.871429,
-     "atr": 125.435714,
-     "nach_18_min": 2.4
+     "tag": "2026-12-29",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-24",
+       "erwartet": "2026-12-28",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 10963.5
+    "kurs": 10968.6
    },
    "JPXJPY": {
     "epic": "J225",
     "letzte_pruefung": {
-     "tag": "2026-12-28",
-     "ergebnis": "Kauf eröffnet",
-     "richtung": 1,
-     "wahrscheinlichkeit": 0.541811,
-     "dist": 3007.928571,
-     "atr": 1503.964286,
-     "nach_18_min": 2.4
+     "tag": "2026-12-29",
+     "ergebnis": "noch nicht veröffentlicht: VIXCLS vom 2026-12-28, kein Einstieg",
+     "fremd": {
+      "VIXCLS": {
+       "datum": "2026-12-24",
+       "erwartet": "2026-12-28",
+       "frisch": false
+      },
+      "VXVCLS": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS10": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      },
+      "DGS2": {
+       "datum": "2026-12-28",
+       "erwartet": "2026-12-28",
+       "frisch": true
+      }
+     }
     },
-    "kurs": 60482.8
+    "kurs": 60552.3
    }
   }
  }

@@ -2,43 +2,63 @@
  "bot": "gold-praezise",
  "name": "Gold-Staffel, genauere Einstiege",
  "konto": "Account 1",
- "stand": "2026-12-28T00:03:16",
+ "stand": "2026-12-28T01:01:53",
  "start": "2026-12-25T09:17:48",
  "uebung": true,
  "pausiert": null,
- "status": "Gold: Verkauf offen ab 3616.94, Stop 3635.0, Ziel 3589.95, Ausstieg spätestens 2027-01-11 00:03 UTC",
+ "status": "kein Trade offen. Gold (2026-12-28 00:03): Verkauf eröffnet",
  "regel": "Macht neue Trades der Groß-Box nach, aber nur in Richtung des Tagestrends, nie kurz vor oder nach einem großen US-Termin und immer nur einen zur gleichen Zeit. Stop wie die Groß-Box, alles raus bei 1,5 R oder sobald die Groß-Box schließt. 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick November 2024 bis Oktober 2026 mit 271 Trades, Gewinnfaktor 1,24 und plus 30 R, das sind rund 6 Euro im Monat. Die beste von neun gerechneten Fassungen.",
  "vorab": "suche/VORAB_gold_praezise.yaml",
  "vorab_ok": true,
- "offen": [
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 1,
+  "pf_r": 0.0,
+  "summe_r": -1.01,
+  "trefferquote": 0.0,
+  "summe_eur": -4.91,
+  "je_markt": {
+   "GOLD": {
+    "trades": 1,
+    "summe_r": -1.006
+   }
+  },
+  "urteil": "läuft (1 von 40 Trades)"
+ },
+ "letzte_trades": [
   {
    "id": "GOLD 2026-12-28T00:03",
    "markt": "GOLD",
    "epic": "GOLD",
    "richtung": -1,
+   "grenze": "2026-12-28 00:03:11",
+   "dealId": "00000000-7d51-4005-049c-70190015549e",
+   "size": 0.29,
    "entry": 3616.94,
    "stop": 3635.0,
-   "ziel": 3589.95,
-   "size": 0.29,
    "dist": 18.02,
    "opened_utc": "2026-12-28T00:03:16",
-   "bis_utc": "2027-01-11 00:03:11"
+   "spaet_min": 0.1,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 3635.06,
+   "grund": "stop",
+   "closed_utc": "2026-12-28T00:58:27",
+   "naechte": 0,
+   "r_roh": -1.006,
+   "gebuehr_r": 0.0,
+   "r": -1.006,
+   "pnl_waehrung": -5.25,
+   "pnl_eur": -4.91,
+   "quelle": "00000000-7d6d-f828-049c-70210015549e",
+   "trend": -1,
+   "ziel": 3589.95
   }
  ],
- "zusammenfassung": {
-  "trades": 0,
-  "pf_r": null,
-  "summe_r": 0.0,
-  "trefferquote": null,
-  "summe_eur": 0.0,
-  "je_markt": {},
-  "urteil": "läuft (0 von 40 Trades)"
- },
- "letzte_trades": [],
  "blick": {
   "GOLD": {
-   "kurs": 3616.98
+   "kurs": 3631.66
   }
  }
 }

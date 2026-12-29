@@ -67,6 +67,72 @@
    "eur_rate": 1.067745,
    "opened_utc": "2026-12-29T12:02:38",
    "quelle_opened_utc": "2026-12-29T12:01:54"
+  },
+  "00000000-7db9-b63d-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7db9-b63d-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.08,
+   "stop": 3598.75,
+   "ziel": 3556.61,
+   "margin_eur": 13.41,
+   "risiko_eur": 1.55,
+   "karte": {
+    "trade": "00000000-7db9-b63d-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.1349,
+    "gruende": {
+     "Zone: oben": 0.066,
+     "Andere Bots: allein": -0.058,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 1.64
+   },
+   "dealId": "00000000-7d8f-a163-049c-701d0015549e",
+   "entry": 3578.05,
+   "stop_start": 3598.75,
+   "stop_quelle": 3598.75,
+   "ziel_quelle": 3556.61,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.067325,
+   "opened_utc": "2026-12-29T14:47:27",
+   "quelle_opened_utc": "2026-12-29T14:46:58"
+  },
+  "00000000-7db9-b663-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7db9-b663-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.16,
+   "stop": 3598.9,
+   "ziel": null,
+   "margin_eur": 26.82,
+   "risiko_eur": 3.13,
+   "karte": {
+    "trade": "00000000-7db9-b63d-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.1349,
+    "gruende": {
+     "Zone: oben": 0.066,
+     "Andere Bots: allein": -0.058,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 3.28
+   },
+   "dealId": "00000000-7d8f-a172-049c-701d0015549e",
+   "entry": 3578.21,
+   "stop_start": 3598.9,
+   "stop_quelle": 3598.9,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.067325,
+   "opened_utc": "2026-12-29T14:47:27",
+   "quelle_opened_utc": "2026-12-29T14:46:58"
   }
  },
  "gesehen": {},
@@ -144,5 +210,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-29T12:02:38"
+ "stand": "2026-12-29T14:47:27"
 }

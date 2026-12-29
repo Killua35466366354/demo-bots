@@ -4,7 +4,19 @@
  "start": "2026-12-22T06:18:05",
  "summe_r": 0.0,
  "trades": 0,
- "runden": [],
+ "runden": [
+  {
+   "id": "2026-12-29T16:00",
+   "stuecke": [
+    {
+     "id": "2026-12-29T16:00",
+     "versatz": 60,
+     "risiko_eur": 0.7736,
+     "r": null
+    }
+   ]
+  }
+ ],
  "stuecke": {
   "0": {
    "format": 1,
@@ -27,19 +39,31 @@
   "60": {
    "format": 1,
    "start": "2026-12-22T06:18:05",
-   "trade": null,
+   "trade": {
+    "id": "2026-12-29T16:00",
+    "richtung": -1,
+    "grenze": "2026-12-29 16:00:00",
+    "dealId": "00000000-7dba-a126-049c-70750015549e",
+    "size": 0.01,
+    "entry": 3563.27,
+    "stop": 3645.72,
+    "dist": 82.45,
+    "opened_utc": "2026-12-29T16:01:59",
+    "spaet_min": 2.0,
+    "kerzen": 0
+   },
    "summe_r": 0.0,
    "trades": 0,
-   "letzte_grenze": "2026-12-29 12:00:00",
+   "letzte_grenze": "2026-12-29 16:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-29 12:00:00",
-    "ergebnis": "kein Ausbruch",
-    "richtung": 0,
-    "schluss": 3589.91,
+    "grenze": "2026-12-29 16:00:00",
+    "ergebnis": "Verkauf eröffnet",
+    "richtung": -1,
+    "schluss": 3563.19,
     "hoch_davor": 3662.3,
     "tief_davor": 3567.93,
-    "trend": null,
-    "dist": null
+    "trend": true,
+    "dist": 82.4534
    }
   },
   "120": {
@@ -93,5 +117,5 @@
    "summe_r": 0
   }
  },
- "stand": "2026-12-29T15:02:28"
+ "stand": "2026-12-29T16:01:59"
 }

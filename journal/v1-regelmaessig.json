@@ -2,9 +2,9 @@
  "bot": "v1-regelmaessig",
  "name": "V1 mit regelmäßigen Bots",
  "konto": "Account 3",
- "stand": "2026-12-28T20:47:32",
+ "stand": "2026-12-29T19:02:55",
  "start": "2026-12-25T09:19:13",
- "status": "0 Kopien offen, gedachter Kontostand 1001.63 € nach 5 fertigen Kopien",
+ "status": "1 Kopie offen, gedachter Kontostand 1001.63 € nach 5 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade von drei Bots, die im Rückblick viel und regelmäßig verdient haben (Gold 4-Std.-Ausbruch, Vorhersage-Modell Indizes, Tag nach einem VIX-Sprung), mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
  "backtest": "Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant wird mit der Hälfte.",
  "test": "Kein versiegelter Test. Rückblick Januar bis Oktober 2026: aus 1.000 € werden 1.891 € mit 324 Trades, schlimmster Rückgang 5,8 %. Die alten neun Bots kamen auf 2.408 € mit 23,1 % Rückgang. Seit November 2024 werden aus 1.000 € 3.777 € mit 10,9 % Rückgang. Geplant wird mit der Hälfte.",
@@ -22,7 +22,20 @@
  "risiko_naechste_kopie_eur": 20.03,
  "hedging": true,
  "standby": null,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "gold-ausbruch4h",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3544.45,
+   "stop": 3626.25,
+   "ziel": null,
+   "size": 0.26,
+   "risiko_eur": 20.0,
+   "margin_eur": 43.34,
+   "opened_utc": "2026-12-29T19:02:55"
+  }
+ ],
  "zusammenfassung": {
   "trades": 5,
   "summe_r": 0.08,
@@ -56,7 +69,8 @@
    "r": -0.0338,
    "eur": -0.61,
    "r_roh": -0.0338,
-   "gebuehr_r": 0.0
+   "gebuehr_r": 0.0,
+   "exit_geprueft": true
   },
   {
    "id": "v1-regelmaessig",
@@ -79,7 +93,8 @@
    "r": -0.0392,
    "eur": -0.74,
    "r_roh": -0.0392,
-   "gebuehr_r": 0.0
+   "gebuehr_r": 0.0,
+   "exit_geprueft": true
   },
   {
    "id": "v1-regelmaessig",
@@ -102,7 +117,8 @@
    "r": 0.0281,
    "eur": 0.55,
    "r_roh": 0.0281,
-   "gebuehr_r": 0.0
+   "gebuehr_r": 0.0,
+   "exit_geprueft": true
   },
   {
    "id": "v1-regelmaessig",
@@ -125,7 +141,8 @@
    "r": -0.0032,
    "eur": -0.06,
    "r_roh": -0.0032,
-   "gebuehr_r": 0.0
+   "gebuehr_r": 0.0,
+   "exit_geprueft": true
   },
   {
    "id": "v1-regelmaessig",
@@ -148,7 +165,8 @@
    "r": 0.125,
    "eur": 2.49,
    "r_roh": 0.125,
-   "gebuehr_r": 0.0
+   "gebuehr_r": 0.0,
+   "exit_geprueft": true
   }
  ]
 }

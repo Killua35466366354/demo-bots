@@ -2,7 +2,7 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-29T16:16:59",
+ "stand": "2026-12-29T16:31:51",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
  "status": "2 offen (Verkauf ab 3590.30, Verkauf ab 3577.68), große Box: Verkauf, Tagestrend abwärts",
@@ -43,20 +43,20 @@
    "richtung": -1,
    "einstieg_zeit": "2026-12-29 14:45:00",
    "dist": 21.07,
-   "tp1": false,
-   "einstand": null,
+   "tp1": true,
+   "einstand": "2026-12-29T16:31:51",
    "teile": [
     {
      "size": 0.08,
      "entry": 3577.68,
      "stop": 3598.75,
      "ziel": 3556.61,
-     "offen": true
+     "offen": false
     },
     {
      "size": 0.16,
      "entry": 3577.83,
-     "stop": 3598.9,
+     "stop": 3577.83,
      "ziel": null,
      "offen": true
     }
@@ -509,10 +509,10 @@
   }
  ],
  "blick": {
-  "kerzen": 2337,
+  "kerzen": 2338,
   "tagestrend": "abwärts",
-  "letzte_kerze": "2026-12-29 16:00:00",
-  "kurs": 3561.6,
+  "letzte_kerze": "2026-12-29 16:15:00",
+  "kurs": 3555.58,
   "grosse_box": "Verkauf",
   "modell_offen": [
    {

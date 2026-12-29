@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-29T08:32:28",
+ "stand": "2026-12-29T09:02:47",
  "start": "2026-12-23T23:49:27",
- "status": "3 Kopien offen, gedachter Kontostand 480.24 € nach 15 fertigen Kopien",
+ "status": "2 Kopien offen, gedachter Kontostand 473.13 € nach 16 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -34,8 +34,8 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 500,
- "kontostand_gedacht_eur": 480.24,
- "risiko_naechste_kopie_eur": 4.8,
+ "kontostand_gedacht_eur": 473.13,
+ "risiko_naechste_kopie_eur": 4.73,
  "hedging": true,
  "standby": null,
  "offen": [
@@ -62,85 +62,28 @@
    "risiko_eur": 3.44,
    "margin_eur": 19.76,
    "opened_utc": "2026-12-29T03:03:11"
-  },
-  {
-   "quelle": "scalp-de40",
-   "epic": "DE40",
-   "richtung": 1,
-   "entry": 26515.6,
-   "stop": 26468.0,
-   "ziel": 26938.8,
-   "size": 0.149,
-   "risiko_eur": 7.11,
-   "margin_eur": 197.54,
-   "opened_utc": "2026-12-29T08:32:28"
   }
  ],
  "zusammenfassung": {
-  "trades": 15,
-  "summe_pct": -3.99,
-  "gewinnfaktor": 0.21,
-  "summe_eur": -19.76,
+  "trades": 16,
+  "summe_pct": -5.47,
+  "gewinnfaktor": 0.16,
+  "summe_eur": -26.87,
   "urteil": "Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf"
  },
  "mit_und_ohne": {
-  "trades": 15,
-  "wie_gehandelt": -19.76,
-  "ohne_zeit": -19.16,
-  "ohne_einspringen": -19.81,
-  "ohne_verstaerken": -19.76,
-  "ohne_gegen": -19.76,
-  "ohne_welt": -19.76
+  "trades": 16,
+  "wie_gehandelt": -26.87,
+  "ohne_zeit": -25.49,
+  "ohne_einspringen": -26.92,
+  "ohne_verstaerken": -25.8,
+  "ohne_gegen": -26.87,
+  "ohne_welt": -26.87
  },
  "regel_seit": null,
  "regeln_vorher": [],
  "seit_regel": null,
  "letzte_trades": [
-  {
-   "id": "verbund",
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7d6e-968a-049c-70210015549e",
-   "dealId": "00000000-7d2a-00c6-049c-701d0015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.09,
-   "entry": 3612.94,
-   "stop_start": 3635.02,
-   "stop": 3635.02,
-   "ziel": 3594.04,
-   "exit": 3593.98,
-   "grund": "Ziel",
-   "geschaetzt": false,
-   "opened_utc": "2026-12-28T01:47:39",
-   "closed_utc": "2026-12-28T03:02:59",
-   "risiko_eur": 1.86,
-   "r": 0.8587,
-   "eur": 1.6,
-   "verbund": {
-    "zeit": 1.3311,
-    "vorhersage": 0.19194,
-    "merkmale": {
-     "tageszeit": "nacht",
-     "wochentag": "mo",
-     "termin": "sonst",
-     "marktlage": "seitwaerts",
-     "unruhe": "normal"
-    },
-    "pausen": 0,
-    "einspringen": 1.0,
-    "verstaerken": 1.0,
-    "mit": [],
-    "gegen": false,
-    "welt_tipp": null,
-    "welt": 1.0,
-    "gesamt": 1.3311,
-    "konto_eur": 484.16,
-    "basis_eur": 1.5493,
-    "platz_eur": 8.7708,
-    "ziel_eur": 2.0623,
-    "begrenzt": null
-   }
-  },
   {
    "id": "verbund",
    "quelle": "gold-grossbox",
@@ -548,6 +491,53 @@
     "platz_eur": 7.8866,
     "ziel_eur": 2.4129,
     "begrenzt": null
+   }
+  },
+  {
+   "id": "verbund",
+   "quelle": "scalp-de40",
+   "quelle_deal": "00000000-7da8-9aac-049c-70190015549e",
+   "dealId": "00000000-7d8d-f905-049c-701d0015549e",
+   "epic": "DE40",
+   "richtung": 1,
+   "size": 0.149,
+   "entry": 26515.6,
+   "stop_start": 26468.0,
+   "stop": 26468.0,
+   "ziel": 26938.8,
+   "exit": 26467.9,
+   "grund": "Stop",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-29T08:32:28",
+   "closed_utc": "2026-12-29T09:02:47",
+   "risiko_eur": 7.11,
+   "r": -1.0021,
+   "eur": -7.11,
+   "verbund": {
+    "zeit": 1.192,
+    "vorhersage": 0.17188,
+    "merkmale": {
+     "tageszeit": "vormittag",
+     "wochentag": "di",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "normal"
+    },
+    "pausen": 1,
+    "einspringen": 1.0556,
+    "verstaerken": 1.25,
+    "mit": [
+     "welt-ausbruch4h"
+    ],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.5728,
+    "konto_eur": 480.24,
+    "basis_eur": 4.8024,
+    "platz_eur": 7.118,
+    "ziel_eur": 7.118,
+    "begrenzt": "Margin"
    }
   }
  ]

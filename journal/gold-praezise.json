@@ -2,43 +2,29 @@
  "bot": "gold-praezise",
  "name": "Gold-Staffel, genauere Einstiege",
  "konto": "Account 1",
- "stand": "2026-12-29T14:46:59",
+ "stand": "2026-12-29T17:46:58",
  "start": "2026-12-25T09:17:48",
  "uebung": true,
  "pausiert": null,
- "status": "Gold: Verkauf offen ab 3590.14, Stop 3617.61, Ziel 3548.98, Ausstieg spätestens 2027-01-12 12:01 UTC",
+ "status": "kein Trade offen. Gold (2026-12-29 14:46): ein Trade ist offen, höchstens einer",
  "regel": "Macht neue Trades der Groß-Box nach, aber nur in Richtung des Tagestrends, nie kurz vor oder nach einem großen US-Termin und immer nur einen zur gleichen Zeit. Stop wie die Groß-Box, alles raus bei 1,5 R oder sobald die Groß-Box schließt. 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick November 2024 bis Oktober 2026 mit 271 Trades, Gewinnfaktor 1,24 und plus 30 R, das sind rund 6 Euro im Monat. Die beste von neun gerechneten Fassungen.",
  "vorab": "suche/VORAB_gold_praezise.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "GOLD 2026-12-29T12:01",
-   "markt": "GOLD",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3590.14,
-   "stop": 3617.61,
-   "ziel": 3548.98,
-   "size": 0.19,
-   "dist": 27.45,
-   "opened_utc": "2026-12-29T12:01:55",
-   "bis_utc": "2027-01-12 12:01:51"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 4,
-  "pf_r": 0.096,
-  "summe_r": -1.83,
-  "trefferquote": 0.5,
-  "summe_eur": -8.94,
+  "trades": 5,
+  "pf_r": 0.837,
+  "summe_r": -0.33,
+  "trefferquote": 0.6,
+  "summe_eur": -1.62,
   "je_markt": {
    "GOLD": {
-    "trades": 4,
-    "summe_r": -1.829
+    "trades": 5,
+    "summe_r": -0.33
    }
   },
-  "urteil": "läuft (4 von 40 Trades)"
+  "urteil": "läuft (5 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -154,11 +140,39 @@
    "quelle": "00000000-7db5-4b28-049c-70210015549e",
    "trend": -1,
    "ziel": 3579.48
+  },
+  {
+   "id": "GOLD 2026-12-29T12:01",
+   "markt": "GOLD",
+   "epic": "GOLD",
+   "richtung": -1,
+   "grenze": "2026-12-29 12:01:51",
+   "dealId": "00000000-7daa-182b-049c-70190015549e",
+   "size": 0.19,
+   "entry": 3590.14,
+   "stop": 3617.61,
+   "dist": 27.45,
+   "opened_utc": "2026-12-29T12:01:55",
+   "spaet_min": 0.1,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 3548.98,
+   "grund": "ziel",
+   "closed_utc": "2026-12-29T17:40:52",
+   "naechte": 0,
+   "r_roh": 1.499,
+   "gebuehr_r": 0.0,
+   "r": 1.499,
+   "pnl_waehrung": 7.82,
+   "pnl_eur": 7.32,
+   "quelle": "00000000-7db8-6f9e-049c-70210015549e",
+   "trend": -1,
+   "ziel": 3548.98
   }
  ],
  "blick": {
   "GOLD": {
-   "kurs": 3577.89
+   "kurs": 3550.43
   }
  }
 }

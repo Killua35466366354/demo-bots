@@ -2,7 +2,7 @@
  "bot": "buendel9",
  "name": "Bündel ohne Gold (6 Bots)",
  "konto": "Vortag USDJPY",
- "stand": "2026-12-28T20:02:35",
+ "stand": "2026-12-29T03:03:06",
  "start": "2026-11-20T18:03:32",
  "status": "Standby seit 2026-12-24 (Kirons Wort vom 25.12.2026 07:28 UTC: soll pausiert bleiben, auch nach der Probe des Bot-Kontos). 0 Kopien noch offen",
  "regel": "Kopiert jeden neuen Trade von 6 Demo-Bots ohne Gold (Rücksetzer US500 und US100, Noise-Band Nasdaq, Scalper DAX und Nasdaq, 4-Std.-Ausbruch DAX/FTSE/Nikkei) mit 7 € Risiko auf gedachte 700 €. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Die Gold-Bots kopiert seit dem 26.11.2026 das Gold-Bündel. Konto-Wächter: Margin höchstens 50 % des Kontostands, Bremse ab 30 % Rückgang.",
@@ -254,7 +254,8 @@
    "closed_utc": "2026-12-28T20:02:35",
    "risiko_eur": 6.71,
    "r": -0.2193,
-   "eur": -1.47
+   "eur": -1.47,
+   "exit_geprueft": true
   },
   {
    "id": "buendel9",
@@ -275,7 +276,8 @@
    "closed_utc": "2026-12-28T20:02:35",
    "risiko_eur": 4.0,
    "r": -0.2735,
-   "eur": -1.09
+   "eur": -1.09,
+   "exit_geprueft": true
   }
  ]
 }

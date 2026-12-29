@@ -2,16 +2,30 @@
  "bot": "uebung-gold-hoch15",
  "name": "Übung: Gold über dem 15-Tage-Hoch",
  "konto": "US500",
- "stand": "2026-12-29T00:04:18",
+ "stand": "2026-12-29T15:32:22",
  "start": "2026-12-24T00:04:31",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Gold (2026-12-29): keine Lage",
+ "status": "Gold: Verkauf offen ab 3562.64, Stop 3583.76, Ziel 3487.58, Ausstieg spätestens 2027-01-05 15:30 UTC",
  "regel": "Gold steigt über das höchste Hoch der letzten 15 Tage plus 0,09 % und war in der Stunde davor noch darunter, dann Kauf. Verkauf gespiegelt am tiefsten Tief. Nur mit dem Tagestrend (Schluss über dem EMA 50 und EMA 50 höher als vor fünf Tagen). Stop 0,6 %, Ziel 2,1 %, höchstens sieben Tage, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 112 Trades, Gewinnfaktor 1,88 und plus 65 R. Vor 2024 nur 1,01. Fast der ganze Gewinn kommt aus Käufen in einem steigenden Goldmarkt.",
  "vorab": "suche/VORAB_uebung_gold_hoch15.yaml",
  "vorab_ok": true,
- "offen": [],
+ "offen": [
+  {
+   "id": "GOLD 2026-12-29T15:30",
+   "markt": "GOLD",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3562.64,
+   "stop": 3583.76,
+   "ziel": 3487.58,
+   "size": 0.24,
+   "dist": 21.37434,
+   "opened_utc": "2026-12-29T15:32:22",
+   "bis_utc": "2027-01-05 15:30:00"
+  }
+ ],
  "zusammenfassung": {
   "trades": 0,
   "pf_r": null,
@@ -24,7 +38,7 @@
  "letzte_trades": [],
  "blick": {
   "GOLD": {
-   "kurs": 3606.17
+   "kurs": 3562.39
   }
  }
 }

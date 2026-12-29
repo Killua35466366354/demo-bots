@@ -69,7 +69,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Übung: Gold läuft auf einmal weit | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_gold_schub.yaml | 0 von 100 Demo-Trades, 6 von 61 Tagen |
 | Übung: Coinbase-Aufschlag | US500 | 2026-12-23 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_uebung_coinbase.yaml | 0 von 100 Demo-Trades, 6 von 61 Tagen |
 | Öl nach einem Kriegsschock | US500 | 2026-12-25 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_oel_schock.yaml | 0 von 100 Demo-Trades, 4 von 61 Tagen |
-| US100 vor dem Börsenstart | Account 2 | 2026-12-28 | 1 | -1,01 R | 0,00 | -4,99 | übt (1 von 100 Trades) | suche/VORAB_us100_vorboerse.yaml | 1 von 100 Demo-Trades, 1 von 61 Tagen |
+| US100 vor dem Börsenstart | Account 2 | 2026-12-28 | 2 | -2,04 R | 0,00 | -10,10 | übt (2 von 100 Trades) | suche/VORAB_us100_vorboerse.yaml | 2 von 100 Demo-Trades, 1 von 61 Tagen |
 | Ausbruch aus dem 2-Std.-Band | Account 4 | 2026-12-25 | 1 | +0,23 R | – | +1,11 | läuft (1 von 40 Trades) | suche/VORAB_band_ausbruch2h.yaml | 1 von 100 Demo-Trades, 4 von 61 Tagen |
 | Nachlegen beim Comeback | Account 1 | 2026-12-25 | 1 | -0,03 R | 0,00 | -0,16 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_nachlegen_bot.yaml | 1 von 100 Demo-Trades, 4 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 117 | +25,32 R | 1,33 | +129,59 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 117 von 100 Demo-Trades, 49 von 61 Tagen. Hand-Bot, Regel-Ausstiege 102 Trades -2,10 R, Hand-Ausstiege 15 Trades +27,41 R |

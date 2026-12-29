@@ -91,10 +91,34 @@ def test_ein_kaputter_zustand_haelt_die_anderen_bots_nicht_auf(repo):
 def test_die_variable_nennt_die_bots(monkeypatch, capsys):
     gefragt = []
     monkeypatch.setattr(anstoss, "weiter", lambda bots, takt, jetzt: gefragt.append((bots, takt)) or bool(bots))
+    monkeypatch.setattr(anstoss, "im_takt", lambda bots, jetzt: True)
     assert anstoss.main(["--takt", "--bots", " gold-cb, gold-zonen ,pine-k5,"]) == 0 and anstoss.main(["--bots", ""]) == 0
     assert gefragt == [(["gold-cb", "gold-zonen"], True), ([], False)]
     aus = capsys.readouterr()
-    assert aus.out == "weiter=ja\nweiter=nein\n" and "pine-k5" in aus.err
+    assert aus.out == "weiter=ja\ntakt=ja\nweiter=nein\ntakt=nein\n" and "pine-k5" in aus.err       # ohne --takt nie takt=ja
+
+
+@pytest.mark.parametrize("st,zeit,weiter,takt", [
+    (BOX, "2026-12-23T14:01", True, True), ({"offen": []}, "2026-12-23T06:01", True, True),       # nur der Takt, nur der Tageslauf
+    (box(stop=3576.6), "2026-12-23T14:01", True, True), (box(stop=3576.6), "2026-12-23T06:01", True, True),       # zugleich eine Änderung
+    (box(stop=3576.6), "2026-12-23T14:16", True, False), (box(stop=3576.6), "2026-12-23T15:01", True, False),     # nur eine Änderung
+    (BOX, "2026-12-23T14:16", False, False)])
+def test_der_takt_wird_auch_gemeldet_wenn_sich_zugleich_etwas_aendert(repo, st, zeit, weiter, takt):
+    jetzt = datetime.fromisoformat(zeit).replace(tzinfo=timezone.utc)
+    setze(repo, "gold-grossbox", st)
+    assert (anstoss.weiter(["gold-grossbox"], True, jetzt, repo), anstoss.im_takt(["gold-grossbox"], jetzt, repo)) == (weiter, takt)
+    assert not anstoss.im_takt([], jetzt, repo)                                    # ohne freigegebenen Bot nie
+
+
+def test_nur_der_15_minuten_lauf_meldet_den_start_und_haelt_damit_nichts_auf():
+    for name in ("demo-bots.yml", "pine5m.yml", "gold-bot.yml"):
+        los = next(s for s in yaml.safe_load((WF / name).read_text(encoding="utf-8"))["jobs"]["run"]["steps"] if s.get("name") == "Bot-Konto anstoßen")
+        text = los["run"]
+        assert ("echtkonto/start" in text) is (name == "demo-bots.yml") is ("TAKT" in los["env"])
+        if "TAKT" in los["env"]:
+            assert los["env"]["TAKT"] == "${{ steps.anstoss.outputs.takt }}"
+            assert text.index("Kein ECHTKONTO_ANSTOSS") < text.index("echtkonto/start") < text.index("dispatches")
+            assert "|| true" in next(z for z in text.splitlines() if "echtkonto/start" in z)
 
 
 @pytest.mark.parametrize("zeit,erwartet", [

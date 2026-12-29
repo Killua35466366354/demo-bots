@@ -998,14 +998,19 @@ jobs:
       # Erst nach dem Sichern, denn das Programm liest den Stand auf main. Ohne das Secret ECHTKONTO_ANSTOSS passiert nichts. Damit
       # ließe sich jeder Workflow im Repo portfolio-manager starten, auch der Wächter für das Depot. Darum steht es nur in diesem
       # Schritt. Kommt der Anstoß dort nicht an, zum Beispiel weil der Schlüssel abgelaufen ist, meldet das healthchecks.io.
+      # Im Takt geht vorher ein Start dorthin (/start). Folgt eine Stunde lang kein guter Lauf, kommt eine E-Mail.
       - name: Bot-Konto anstoßen
         if: ${{ !cancelled() && steps.anstoss.outputs.weiter == 'ja' }}
         continue-on-error: true
         env:
           TOKEN: ${{ secrets.ECHTKONTO_ANSTOSS }}
           HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
+          TAKT: ${{ steps.anstoss.outputs.takt }}
         run: |
           if [ -z "$TOKEN" ]; then echo "Kein ECHTKONTO_ANSTOSS: kein Anstoß"; exit 0; fi
+          if [ "$TAKT" = "ja" ] && [ -n "$HC_PING_KEY" ]; then
+            curl -fsS -m 10 --retry 3 -o /dev/null "https://hc-ping.com/${HC_PING_KEY}/echtkonto/start" || true      # hält den Anstoß nie auf
+          fi
           curl -fsS -m 10 --retry 3 -o /dev/null -X POST -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" -d '{"ref":"main","inputs":{"befehl":"lauf"}}' \
             "https://api.github.com/repos/${GITHUB_REPOSITORY_OWNER}/portfolio-manager/actions/workflows/echtkonto.yml/dispatches" && exit 0

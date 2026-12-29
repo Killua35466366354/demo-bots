@@ -47,6 +47,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
    `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen
    gelten, bei zwei Zahlen für dasselbe die strengere.
+   **Ausnahme:** Bis zur Grenze in `suche/VORAB_echtgeld_start.yaml` (portfolio-manager) entscheidet für das echte Bot-Konto diese Datei statt der
+   Hürden hier (Kirons Wort vom 24.12.2026, 21:36 UTC). Darüber gilt alles wie oben. Ändert ein PR die Handelsregel eines Bots, der auf
+   dem echten Konto läuft, nimmt ihn zuerst ein PR in portfolio-manager dort aus `echtgeld/freigabe.yaml`. Eine Fehlerbehebung braucht das nicht.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
@@ -69,7 +72,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     nicht nötig. Für eine kleine logische Änderung vor dem Start reichen drei Sätze im PR (was, warum, woran man merkt,
     dass es falsch war) oder ein einfacher Rückblick. Ein Übungs-Bot gilt nie als bestanden, rückt nie als Ersatz nach,
     zählt nicht in Gruppe oder Kombi und steigt nur allein auf (Gewinnfaktor 1,3). Alle Hürden vor echtem Geld gelten
-    auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
+    auch für ihn (mit der Ausnahme aus Regel 6), und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
     Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt

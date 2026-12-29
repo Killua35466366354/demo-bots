@@ -12,6 +12,10 @@ Vom 23.11. bis 22.12.2026 wären das mit der Großen Box allein rund 210 Läufe 
 
     python -m suche.anstoss [--takt] --bots gold-grossbox,gold-cb >> "$GITHUB_OUTPUT"      schreibt weiter=ja oder weiter=nein
 
+Dazu schreibt es takt=ja, wenn der Lauf im Zwei-Stunden-Takt oder um 6 Uhr dran ist, auch wenn sich zugleich eine Position geändert hat. Nur
+dann meldet demo-bots.yml vor dem Anstoß einen Start an healthchecks.io. Kommt danach eine Stunde lang kein guter Lauf, geht eine E-Mail
+hinaus. Bei jedem Anstoß wäre das falsch: Der nächste Start schöbe die Frist immer weiter hinaus.
+
 Aufgerufen wird es vor "Journal sichern": Es vergleicht das Journal auf der Platte mit dem letzten Commit. Es liest nur, kein Bot
 liest sein Ergebnis, und ein Fehler hier hält nichts auf. Ein Zustand, der sich nicht lesen lässt, stößt nichts an, zählt aber für den
 Takt als offen.
@@ -84,18 +88,23 @@ def erster_lauf_der_stunde(jetzt: datetime) -> bool:
     return not zu and jetzt.minute < 15
 
 
-def weiter(bots: list[str], takt: bool, jetzt: datetime, repo: Path = ROOT) -> bool:
-    def frage(was, bot, wenn_kaputt, *mehr) -> bool:
-        try:
-            return was(bot, *mehr)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as err:
-            print(f"{bot}: Zustand nicht lesbar ({type(err).__name__})", file=sys.stderr)
-            return wenn_kaputt
-    if any([frage(geaendert, b, False, repo) for b in bots]):
-        return True
-    if not bots or not takt or jetzt.hour % TAKT or not erster_lauf_der_stunde(jetzt):
+def frage(was, bot: str, wenn_kaputt: bool, *mehr) -> bool:
+    try:
+        return was(bot, *mehr)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as err:
+        print(f"{bot}: Zustand nicht lesbar ({type(err).__name__})", file=sys.stderr)
+        return wenn_kaputt
+
+
+def im_takt(bots: list[str], jetzt: datetime, repo: Path = ROOT) -> bool:
+    """Ist der Zwei-Stunden-Takt oder der Tageslauf um 6 Uhr dran, egal ob sich gerade etwas geändert hat?"""
+    if not bots or jetzt.hour % TAKT or not erster_lauf_der_stunde(jetzt):
         return False
     return jetzt.hour == TAGESLAUF and jetzt.weekday() < 5 or any(frage(offen, b, True, jetzt, repo) for b in bots)
+
+
+def weiter(bots: list[str], takt: bool, jetzt: datetime, repo: Path = ROOT) -> bool:
+    return any([frage(geaendert, b, False, repo) for b in bots]) or takt and im_takt(bots, jetzt, repo)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -106,8 +115,9 @@ def main(argv: list[str] | None = None) -> int:
     namen = [b.strip() for b in a.bots.split(",") if b.strip()]
     if fremd := [b for b in namen if b not in BOTS]:
         print(f"Unbekannt in ECHTKONTO_BOTS: {', '.join(fremd)}", file=sys.stderr)
-    ja = weiter([b for b in namen if b in BOTS], a.takt, datetime.now(timezone.utc))
-    print(f"weiter={'ja' if ja else 'nein'}")
+    bots, jetzt = [b for b in namen if b in BOTS], datetime.now(timezone.utc)
+    print(f"weiter={'ja' if weiter(bots, a.takt, jetzt) else 'nein'}")
+    print(f"takt={'ja' if a.takt and im_takt(bots, jetzt) else 'nein'}")
     return 0
 
 

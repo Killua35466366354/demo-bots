@@ -11,7 +11,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 5 | London GBP/USD (Standby) | labor | 0 | +0,00 | – | +0,00 | 4,3 Trades, +0,47 R | 0 von 100 Demo-Trades, 54 von 61 Tagen |
 | 6 | Gold 4-Std.-Ausbruch, vier Startzeiten | zwilling | 0 | +0,00 | – | +0,00 | – | Zwilling: 0 von 40 Trades |
 | 7 | Trend-Rücksetzer US500 | behalten | 2 | -0,15 | 0,46 | -0,55 | 2,1 Trades, +0,45 R | 2 von 100 Demo-Trades, 55 von 61 Tagen |
-| 8 | Trend-Rücksetzer Dow | labor | 2 | -1,02 | 0,00 | -2,11 | 1,8 Trades, +0,15 R | 2 von 100 Demo-Trades, 54 von 61 Tagen |
+| 8 | Trend-Rücksetzer Dow | labor | 3 | -1,30 | 0,00 | -2,75 | 1,8 Trades, +0,15 R | 3 von 100 Demo-Trades, 54 von 61 Tagen |
 | 9 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 10 | Gold-Hand-Bot | abgeschaltet | 2 | -2,03 | 0,00 | -9,94 | – | – |
 | 11 | Gold-Staffel | abgeschaltet | 13 | -2,63 | 0,62 | -29,63 | – | – |
@@ -29,8 +29,8 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 7 | -3,21 | -32 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 259 Trades, +24,81 R, Gewinnfaktor 1,18. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 142 von 100 Demo-Trades, 56 von 61 Tagen.
-Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 142 Trades, -0,51 R, Gewinnfaktor 0,99.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 260 Trades, +24,53 R, Gewinnfaktor 1,17. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 143 von 100 Demo-Trades, 56 von 61 Tagen.
+Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 143 Trades, -0,79 R, Gewinnfaktor 0,99.
 Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld (suche/VORAB_prueftage.yaml).
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 

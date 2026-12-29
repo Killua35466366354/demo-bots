@@ -40,11 +40,11 @@
  "gruppen": {
   "demo_gruppe": {
    "ohne_grenzen": {
-    "trades": 259,
-    "genommen": 259,
+    "trades": 260,
+    "genommen": 260,
     "verpasst": {},
-    "summe_eur": 248.09,
-    "endstand_eur": 1248.09,
+    "summe_eur": 245.28,
+    "endstand_eur": 1245.28,
     "groesster_rueckgang_eur": 347.38,
     "monate": {
      "2026-11": {
@@ -52,22 +52,22 @@
       "eur": 153.87
      },
      "2026-12": {
-      "trades": 149,
-      "eur": 94.22
+      "trades": 150,
+      "eur": 91.4
      }
     },
-    "schnitt_monat_eur": 124.05,
-    "schnitt_monat_pct": 12.4,
-    "schlechtester_monat_eur": 94.22,
+    "schnitt_monat_eur": 122.64,
+    "schnitt_monat_pct": 12.26,
+    "schlechtester_monat_eur": 91.4,
     "monate_im_minus": 0,
     "gesamtbremse_seit": null,
     "groesste_margin_eur": 3039.1
    },
    "konto": {
-    "trades": 259,
+    "trades": 260,
     "genommen": 93,
     "verpasst": {
-     "hoechstens_offen": 54,
+     "hoechstens_offen": 55,
      "je_markt": 110,
      "tagesstopp": 2
     },
@@ -92,10 +92,10 @@
     "groesste_margin_eur": 1869.93
    },
    "konto_weiter": {
-    "trades": 259,
+    "trades": 260,
     "genommen": 105,
     "verpasst": {
-     "gesamtbremse": 69,
+     "gesamtbremse": 70,
      "je_markt": 75,
      "tagesstopp": 10
     },
@@ -120,10 +120,10 @@
     "groesste_margin_eur": 2892.15
    },
    "konto_margin": {
-    "trades": 259,
+    "trades": 260,
     "genommen": 85,
     "verpasst": {
-     "hoechstens_offen": 51,
+     "hoechstens_offen": 52,
      "je_markt": 111,
      "margin": 10,
      "tagesstopp": 2
@@ -149,10 +149,10 @@
     "groesste_margin_eur": 306.84
    },
    "konto_margin_50": {
-    "trades": 259,
+    "trades": 260,
     "genommen": 86,
     "verpasst": {
-     "hoechstens_offen": 51,
+     "hoechstens_offen": 52,
      "je_markt": 112,
      "margin": 8,
      "tagesstopp": 2
@@ -298,11 +298,11 @@
   },
   "demo_mit_draussen": {
    "ohne_grenzen": {
-    "trades": 308,
-    "genommen": 308,
+    "trades": 309,
+    "genommen": 309,
     "verpasst": {},
-    "summe_eur": 101.76,
-    "endstand_eur": 1101.76,
+    "summe_eur": 98.95,
+    "endstand_eur": 1098.95,
     "groesster_rueckgang_eur": 347.38,
     "monate": {
      "2026-11": {
@@ -310,22 +310,22 @@
       "eur": 7.54
      },
      "2026-12": {
-      "trades": 149,
-      "eur": 94.22
+      "trades": 150,
+      "eur": 91.4
      }
     },
-    "schnitt_monat_eur": 50.88,
-    "schnitt_monat_pct": 5.09,
+    "schnitt_monat_eur": 49.47,
+    "schnitt_monat_pct": 4.95,
     "schlechtester_monat_eur": 7.54,
     "monate_im_minus": 0,
     "gesamtbremse_seit": null,
     "groesste_margin_eur": 3242.88
    },
    "konto": {
-    "trades": 308,
+    "trades": 309,
     "genommen": 96,
     "verpasst": {
-     "hoechstens_offen": 59,
+     "hoechstens_offen": 60,
      "je_markt": 145,
      "tagesstopp": 8
     },
@@ -350,10 +350,10 @@
     "groesste_margin_eur": 1869.93
    },
    "konto_weiter": {
-    "trades": 308,
+    "trades": 309,
     "genommen": 93,
     "verpasst": {
-     "gesamtbremse": 107,
+     "gesamtbremse": 108,
      "je_markt": 91,
      "tagesstopp": 17
     },
@@ -378,10 +378,10 @@
     "groesste_margin_eur": 2892.15
    },
    "konto_margin": {
-    "trades": 308,
+    "trades": 309,
     "genommen": 87,
     "verpasst": {
-     "hoechstens_offen": 54,
+     "hoechstens_offen": 55,
      "je_markt": 150,
      "margin": 12,
      "tagesstopp": 5
@@ -407,10 +407,10 @@
     "groesste_margin_eur": 284.29
    },
    "konto_margin_50": {
-    "trades": 308,
+    "trades": 309,
     "genommen": 89,
     "verpasst": {
-     "hoechstens_offen": 54,
+     "hoechstens_offen": 55,
      "je_markt": 152,
      "margin": 8,
      "tagesstopp": 5
@@ -444,7 +444,7 @@
  "margin_geschaetzt": {
   "demo_gruppe": [
    0,
-   259
+   260
   ],
   "demo_kern": [
    0,
@@ -452,10 +452,10 @@
   ],
   "demo_mit_draussen": [
    0,
-   308
+   309
   ]
  },
- "satz": "Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +248 € nach 259 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 93 davon genommen und −16 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 85 Trades und +51 € gewesen. Nicht dabei ist pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +102 € nach 308 Trades und mit den Regeln eines echten Kontos −114 €.",
+ "satz": "Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +245 € nach 260 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 93 davon genommen und −16 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 85 Trades und +51 € gewesen. Nicht dabei ist pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +99 € nach 309 Trades und mit den Regeln eines echten Kontos −114 €.",
  "gold_duo": {
   "format": 1,
   "start_utc": "2026-11-25T08:00:00",

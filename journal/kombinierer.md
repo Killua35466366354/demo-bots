@@ -1,6 +1,6 @@
 # Kombinierer, Stand 2026-12-29
 
-Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +248 € nach 259 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 93 davon genommen und −16 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 85 Trades und +51 € gewesen. Nicht dabei ist pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +102 € nach 308 Trades und mit den Regeln eines echten Kontos −114 €.
+Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +245 € nach 260 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 93 davon genommen und −16 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 85 Trades und +51 € gewesen. Nicht dabei ist pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +99 € nach 309 Trades und mit den Regeln eines echten Kontos −114 €.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Seit dem 22.12.2026 zählt dafür der erste Stop eines Trades, nicht der nachgezogene (suche/VORAB_kombinierer_margin_stop.yaml). Nur Demokonten, nur Auskunft, kein Bot liest diese Datei. Es zählen nur geschlossene Trades mit Stop. Schließt ein Trade, der noch offen ist, kann sich nachträglich ändern, welche anderen das Konto genommen hätte.
 
@@ -8,11 +8,11 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 259 von 259 | – | +248 € | −347 € | +124 € (12,4 %) | 3.039 € |
-| Regeln eines echten Kontos | 93 von 259 | schon genug offen 54, Markt schon belegt 110, Tagesstopp 2 | −16 € | −93 € | −8 € (−0,8 %) | 1.870 € |
-| weitere Kontoregeln (nur Vergleich) | 105 von 259 | Gesamtbremse 69, Markt schon belegt 75, Tagesstopp 10 | −150 € | −214 € | −75 € (−7,5 %) | 2.892 € |
-| Kontoregeln mit Margin-Ampel 30 % | 85 von 259 | schon genug offen 51, Markt schon belegt 111, zu wenig Margin frei 10, Tagesstopp 2 | +51 € | −93 € | +26 € (2,6 %) | 307 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 86 von 259 | schon genug offen 51, Markt schon belegt 112, zu wenig Margin frei 8, Tagesstopp 2 | +55 € | −93 € | +27 € (2,7 %) | 372 € |
+| ohne Grenzen | 260 von 260 | – | +245 € | −347 € | +123 € (12,3 %) | 3.039 € |
+| Regeln eines echten Kontos | 93 von 260 | schon genug offen 55, Markt schon belegt 110, Tagesstopp 2 | −16 € | −93 € | −8 € (−0,8 %) | 1.870 € |
+| weitere Kontoregeln (nur Vergleich) | 105 von 260 | Gesamtbremse 70, Markt schon belegt 75, Tagesstopp 10 | −150 € | −214 € | −75 € (−7,5 %) | 2.892 € |
+| Kontoregeln mit Margin-Ampel 30 % | 85 von 260 | schon genug offen 52, Markt schon belegt 111, zu wenig Margin frei 10, Tagesstopp 2 | +51 € | −93 € | +26 € (2,6 %) | 307 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 86 von 260 | schon genug offen 52, Markt schon belegt 112, zu wenig Margin frei 8, Tagesstopp 2 | +55 € | −93 € | +27 € (2,7 %) | 372 € |
 
 ## Kern-Kombi
 
@@ -28,11 +28,11 @@ Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|
-| ohne Grenzen | 308 von 308 | – | +102 € | −347 € | +51 € (5,1 %) | 3.243 € |
-| Regeln eines echten Kontos | 96 von 308 | schon genug offen 59, Markt schon belegt 145, Tagesstopp 8 | −114 € | −142 € | −57 € (−5,7 %) | 1.870 € |
-| weitere Kontoregeln (nur Vergleich) | 93 von 308 | Gesamtbremse 107, Markt schon belegt 91, Tagesstopp 17 | −202 € | −210 € | −101 € (−10,1 %) | 2.892 € |
-| Kontoregeln mit Margin-Ampel 30 % | 87 von 308 | schon genug offen 54, Markt schon belegt 150, zu wenig Margin frei 12, Tagesstopp 5 | −36 € | −101 € | −18 € (−1,8 %) | 284 € |
-| mit Margin-Ampel 50 % (nur Vergleich) | 89 von 308 | schon genug offen 54, Markt schon belegt 152, zu wenig Margin frei 8, Tagesstopp 5 | −43 € | −112 € | −21 € (−2,1 %) | 372 € |
+| ohne Grenzen | 309 von 309 | – | +99 € | −347 € | +49 € (5,0 %) | 3.243 € |
+| Regeln eines echten Kontos | 96 von 309 | schon genug offen 60, Markt schon belegt 145, Tagesstopp 8 | −114 € | −142 € | −57 € (−5,7 %) | 1.870 € |
+| weitere Kontoregeln (nur Vergleich) | 93 von 309 | Gesamtbremse 108, Markt schon belegt 91, Tagesstopp 17 | −202 € | −210 € | −101 € (−10,1 %) | 2.892 € |
+| Kontoregeln mit Margin-Ampel 30 % | 87 von 309 | schon genug offen 55, Markt schon belegt 150, zu wenig Margin frei 12, Tagesstopp 5 | −36 € | −101 € | −18 € (−1,8 %) | 284 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 89 von 309 | schon genug offen 55, Markt schon belegt 152, zu wenig Margin frei 8, Tagesstopp 5 | −43 € | −112 € | −21 € (−2,1 %) | 372 € |
 
 ## Gold-Duo doppelt (Zählung ohne Order)
 

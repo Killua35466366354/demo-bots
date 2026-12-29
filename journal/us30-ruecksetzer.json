@@ -1,6 +1,6 @@
 {
- "stand_utc": "2026-12-29T19:46:43.027821",
- "status": "Position offen",
+ "stand_utc": "2026-12-29T20:01:42.673985",
+ "status": "wartet auf das nächste Signal (15 Uhr New York)",
  "regel": "Trend-Rücksetzer Dow (US30) (Runde 5b/5c, gleiche Regel wie US500): einmal am Tag um 15 Uhr New York; über dem 200-Tage-Schnitt kaufen, wenn RSI(2) unter 10 schließt, darunter verkaufen bei RSI(2) über 90; raus über/unter dem 5-Tage-Schnitt, beim Gegensignal oder nach 5 Handelstagen; Notstop 3 x ATR(20), kein Ziel, kleinste Größe. Capital.com-Tageskerzen 2025 bis Oktober 2026: 23 Trades, Gewinnfaktor 1,48.",
  "bot": "r5-ruecksetzer-us30",
  "epic": "US30",
@@ -9,40 +9,20 @@
  "kontostand": 1124.52,
  "start_kontostand": 1000.0,
  "start_utc": "2026-11-05T11:17:01.629112",
- "offen": {
-  "dealId": "00000000-7c84-42d3-049c-701f0015549e",
-  "side": -1,
-  "tag": "2026-12-21",
-  "signal_bar": "2026-12-21",
-  "entry": 49767.2,
-  "oben": null,
-  "unten": null,
-  "stop_dist": 2492.1,
-  "tp_dist": null,
-  "size": 0.001,
-  "lot": 1.0,
-  "currency": "USD",
-  "eur_rate": 1.070035,
-  "opened_utc": "2026-12-21T20:01:55.145",
-  "konto_kurz": "…9086"
- },
- "position": {
-  "upl": -0.64,
-  "stop": 52259.3,
-  "ziel": null
- },
+ "offen": null,
+ "position": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-29T19:46:43.027821",
-  "action": "none",
-  "why": "wartet auf 15 Uhr New York",
-  "bar": null
+  "zeit": "2026-12-29T20:01:42.673985",
+  "action": "close",
+  "why": "5 Handelstage gehalten",
+  "bar": "2026-12-29 19:00:00"
  },
  "zusammenfassung": {
-  "trades": 2,
-  "treffer_pct": 50.0,
-  "pf": 0.003,
-  "summe_pct": -4.484,
-  "pnl_eur": -2.11
+  "trades": 3,
+  "treffer_pct": 33.3,
+  "pf": 0.002,
+  "summe_pct": -5.853,
+  "pnl_eur": -2.75
  },
  "letzte_trades": [
   {
@@ -95,6 +75,31 @@
    "geschaetzt": false,
    "konto": "…9086",
    "exit_geprueft": true
+  },
+  {
+   "bot": "r5-ruecksetzer-us30",
+   "epic": "US30",
+   "side": "short",
+   "dealId": "00000000-7c84-42d3-049c-701f0015549e",
+   "tag": "2026-12-21",
+   "signal_bar": "2026-12-21",
+   "size": 0.001,
+   "entry": 49767.2,
+   "exit": 50448.3,
+   "stop_dist": 2492.1,
+   "tp_dist": null,
+   "oben": null,
+   "unten": null,
+   "opened_utc": "2026-12-21T20:01:55.145",
+   "closed_utc": "2026-12-29T20:01:42.673985",
+   "reason": "nach 5 Handelstagen",
+   "pct": -1.3686,
+   "r": -0.273,
+   "pnl": -0.6811,
+   "waehrung": "USD",
+   "pnl_eur": -0.64,
+   "geschaetzt": false,
+   "konto": "…9086"
   }
  ]
 }

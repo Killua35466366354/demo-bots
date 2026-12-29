@@ -1,11 +1,56 @@
 {
  "format": 1,
  "start": "2026-11-10T18:47:49",
- "offen": [],
+ "offen": [
+  {
+   "id": "2026-12-29T12:00",
+   "art": "a",
+   "richtung": -1,
+   "signal": "2026-12-29 12:00:00",
+   "einstieg_zeit": "2026-12-29 12:00:00",
+   "opened_utc": "2026-12-29T12:01:51",
+   "dist": 27.31,
+   "sim_einstieg": 3590.3,
+   "size_geplant": 0.19,
+   "teile": [
+    {
+     "dealId": "00000000-7db8-6f9e-049c-70210015549e",
+     "size": 0.06,
+     "entry": 3590.3,
+     "ziel_nr": 1,
+     "stop": 3617.61,
+     "ziel": 3562.99,
+     "ziel_orig": 3562.99,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    },
+    {
+     "dealId": "00000000-7db8-6fad-049c-70210015549e",
+     "size": 0.13,
+     "entry": 3590.28,
+     "ziel_nr": 2,
+     "stop": 3617.59,
+     "ziel": null,
+     "ziel_orig": null,
+     "offen": true,
+     "exit": null,
+     "grund": null,
+     "closed_utc": null
+    }
+   ],
+   "tp1": false,
+   "einstand": null,
+   "box_ende": null,
+   "tagestrend": -1,
+   "tagestrend_tag": "2026-12-28"
+  }
+ ],
  "summe_r": -1.58,
  "trades": 5,
- "stand": "2026-12-29T11:47:08",
- "letzte_kerze": "2026-12-29 02:15:00",
+ "stand": "2026-12-29T12:01:51",
+ "letzte_kerze": "2026-12-29 12:00:00",
  "fassung_ab": "2026-12-25T17:33:04",
  "trend": {
   "wert": -1,

@@ -2,16 +2,30 @@
  "bot": "gold-praezise",
  "name": "Gold-Staffel, genauere Einstiege",
  "konto": "Account 1",
- "stand": "2026-12-29T03:02:05",
+ "stand": "2026-12-29T12:01:55",
  "start": "2026-12-25T09:17:48",
  "uebung": true,
  "pausiert": null,
- "status": "kein Trade offen. Gold (2026-12-29 02:17): Verkauf eröffnet",
+ "status": "Gold: Verkauf offen ab 3590.14, Stop 3617.61, Ziel 3548.98, Ausstieg spätestens 2027-01-12 12:01 UTC",
  "regel": "Macht neue Trades der Groß-Box nach, aber nur in Richtung des Tagestrends, nie kurz vor oder nach einem großen US-Termin und immer nur einen zur gleichen Zeit. Stop wie die Groß-Box, alles raus bei 1,5 R oder sobald die Groß-Box schließt. 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick November 2024 bis Oktober 2026 mit 271 Trades, Gewinnfaktor 1,24 und plus 30 R, das sind rund 6 Euro im Monat. Die beste von neun gerechneten Fassungen.",
  "vorab": "suche/VORAB_gold_praezise.yaml",
  "vorab_ok": true,
- "offen": [],
+ "offen": [
+  {
+   "id": "GOLD 2026-12-29T12:01",
+   "markt": "GOLD",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3590.14,
+   "stop": 3617.61,
+   "ziel": 3548.98,
+   "size": 0.19,
+   "dist": 27.45,
+   "opened_utc": "2026-12-29T12:01:55",
+   "bis_utc": "2027-01-12 12:01:51"
+  }
+ ],
  "zusammenfassung": {
   "trades": 4,
   "pf_r": 0.096,
@@ -144,7 +158,7 @@
  ],
  "blick": {
   "GOLD": {
-   "kurs": 3611.15
+   "kurs": 3590.16
   }
  }
 }

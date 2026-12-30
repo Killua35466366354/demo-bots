@@ -3,10 +3,10 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-30T02:01:58",
+ "stand": "2026-12-30T03:01:57",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
- "status": "Start 18 Uhr: Verkauf offen ab 3545.63, Stop 3626.41, 1 von 4 Kerzen fertig. Start 19 Uhr: Verkauf offen ab 3563.27, Stop 3645.72, 2 von 4 Kerzen fertig. Start 20 Uhr: Verkauf offen ab 3554.03, Stop 3645.30, 2 von 4 Kerzen fertig. Start 21 Uhr: Verkauf offen ab 3549.43, Stop 3625.86, 2 von 4 Kerzen fertig",
+ "status": "Start 18 Uhr: Verkauf offen ab 3545.63, Stop 3626.41, 2 von 4 Kerzen fertig. Start 19 Uhr: Verkauf offen ab 3563.27, Stop 3645.72, 2 von 4 Kerzen fertig. Start 20 Uhr: Verkauf offen ab 3554.03, Stop 3645.30, 2 von 4 Kerzen fertig. Start 21 Uhr: Verkauf offen ab 3549.43, Stop 3625.86, 2 von 4 Kerzen fertig",
  "regel": "Die Regel des Gold 4-Std.-Ausbruchs viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein Stück mit 1,25 € Risiko, zusammen höchstens 5 €. Stop hinter dem Tief der letzten 10 Kerzen, Ausstieg nach 4 fertigen 4-Std.-Kerzen. Eine Runde aus bis zu vier Stücken zählt als ein Trade.",
  "backtest": "Test bestanden (suche/ergebnis_angehensweisen.md): 2024 bis Oktober 2026 631 Stücke, Gewinnfaktor 2,15, 2026 allein 2,49. In Euro aber nicht mehr als das Original (211 € statt 232 € bei 10 € Risiko), größter Rückgang 12 statt 16 €. Vor 2024 verlor die Regel.",
  "vorab": "suche/VORAB_gold_ausbruch4h_vier.yaml",
@@ -21,7 +21,7 @@
    "size": 0.01,
    "dist": 80.78,
    "opened_utc": "2026-12-29T19:02:08",
-   "kerzen": 1
+   "kerzen": 2
   },
   {
    "start": "Start 19 Uhr",
@@ -82,13 +82,13 @@
  },
  "letzte_trades": [],
  "blick": {
-  "kurs": 3550.3,
+  "kurs": 3552.6,
   "fehler": [],
   "startzeiten": {
    "0": {
-    "naechste_4h_kerze_endet_utc": "2026-12-30 03:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-30 07:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-29 23:00:00",
+     "grenze": "2026-12-30 03:00:00",
      "ergebnis": "ein Stück dieser Startzeit ist offen, höchstens eines gleichzeitig"
     }
    },

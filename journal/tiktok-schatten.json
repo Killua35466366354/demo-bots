@@ -18236,6 +18236,22 @@
   ]
  },
  "offen": {
+  "box_175": {
+   "signal": "2026-12-30 01:45:00",
+   "einstieg_zeit": "2026-12-30 01:45:00",
+   "richtung": 1,
+   "einstieg": 3549.4,
+   "stop": 3535.04,
+   "tp1": 3563.76,
+   "tp2": 3578.12,
+   "tp3": 3592.48,
+   "r_usd": 14.36,
+   "teile": [],
+   "ergebnis_r": 0.115,
+   "grund": "offen",
+   "ende": null,
+   "offen": true
+  },
   "gross_box": [
    {
     "signal": "2026-12-29 12:00:00",
@@ -18256,7 +18272,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.312,
+    "ergebnis_r": 1.247,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -18280,7 +18296,7 @@
       "anteil": 0.333
      }
     ],
-    "ergebnis_r": 1.314,
+    "ergebnis_r": 1.229,
     "grund": "offen",
     "ende": null,
     "offen": true
@@ -18304,7 +18320,7 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 1.312,
+   "ergebnis_r": 1.247,
    "grund": "offen",
    "ende": null,
    "offen": true
@@ -18327,28 +18343,28 @@
      "anteil": 0.333
     }
    ],
-   "ergebnis_r": 3.291,
+   "ergebnis_r": 3.153,
    "grund": "offen",
    "ende": null,
    "offen": true
   }
  },
  "vorhersage": {
-  "richtung": -1,
-  "linie": 3550.34,
-  "gerade_gedreht": false,
-  "kerze": "2026-12-30 01:00:00",
-  "kurs": 3548.35,
+  "richtung": 1,
+  "linie": 3539.58,
+  "gerade_gedreht": true,
+  "kerze": "2026-12-30 02:00:00",
+  "kurs": 3551.05,
   "genauer_175": {
-   "richtung": -1,
-   "linie": 3549.07,
+   "richtung": 1,
+   "linie": 3541.15,
    "gerade_gedreht": false
   },
   "grosse_box": -1,
-  "text": "Verkauf (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
-  "text_175": "Verkauf (SuperTrend 20/1,75, genauerer Nachbau)",
+  "text": "Gerade auf Kauf gedreht, neuer Trade zur nächsten Eröffnung (SuperTrend 20/2 auf 15 Min., die Richtung der Stream-Box)",
+  "text_175": "Kauf (SuperTrend 20/1,75, genauerer Nachbau)",
   "text_gross": "Große Box Verkauf (gross_box_kerze, nur in dieser Richtung neue Trades)",
-  "text_gesamt": "Alle sieben zusammen: 0 Long und 4 Short offen (Gesamt-Strategie, alle Teile zugleich)"
+  "text_gesamt": "Alle sieben zusammen: 1 Long und 4 Short offen (Gesamt-Strategie, alle Teile zugleich)"
  },
  "zusammenfassung": {
   "stream_box": {
@@ -18401,8 +18417,8 @@
    "urteil": "nur Teil der Gesamt-Linie alle_sieben, kein eigenes Urteil"
   }
  },
- "stand": "2026-12-30T01:11:40+00:00",
- "letzte_kerze": "2026-12-30 00:45:00",
+ "stand": "2026-12-30T02:11:29+00:00",
+ "letzte_kerze": "2026-12-30 01:45:00",
  "hinweis": "Nur Schatten, keine Order. Keine der Strategien hat einen Backtest bestanden (portfolio-manager suche/VORAB_runde12b.yaml bis VORAB_runde12e.yaml). Urteil nach 40 fertigen Trades je Strategie, bei der Gesamt-Linie alle_sieben frühestens nach 4 Wochen und 200 Trades. gross_box, box_1h und box_laufen sind nur Teile der Gesamt-Linie.",
  "start_je": {
   "stream_box": "2026-11-06 08:00:00",
@@ -18422,7 +18438,7 @@
   "trefferquote": 0.506,
   "kaeufe": 304,
   "verkaeufe": 376,
-  "offen_long": 0,
+  "offen_long": 1,
   "offen_short": 4,
   "je_teil": {
    "gross_box_kerze": 23.89,

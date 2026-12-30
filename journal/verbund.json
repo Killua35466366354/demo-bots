@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-30T17:02:47",
+ "stand": "2026-12-30T18:02:32",
  "start": "2026-12-23T23:49:27",
- "status": "4 Kopien offen, gedachter Kontostand 474.70 € nach 23 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 482.67 € nach 24 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -34,8 +34,8 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 500,
- "kontostand_gedacht_eur": 474.7,
- "risiko_naechste_kopie_eur": 4.75,
+ "kontostand_gedacht_eur": 482.67,
+ "risiko_naechste_kopie_eur": 4.83,
  "hedging": true,
  "standby": null,
  "offen": [
@@ -50,18 +50,6 @@
    "risiko_eur": 2.78,
    "margin_eur": 23.35,
    "opened_utc": "2026-12-29T15:32:31"
-  },
-  {
-   "quelle": "tokio-usdjpy",
-   "epic": "USDJPY",
-   "richtung": -1,
-   "entry": 162.672,
-   "stop": 162.8,
-   "ziel": null,
-   "size": 4900.0,
-   "risiko_eur": 3.63,
-   "margin_eur": 153.75,
-   "opened_utc": "2026-12-30T04:32:20"
   },
   {
    "quelle": "gold-zonen",
@@ -89,70 +77,25 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 23,
-  "summe_pct": -5.13,
-  "gewinnfaktor": 0.26,
-  "summe_eur": -25.3,
+  "trades": 24,
+  "summe_pct": -3.45,
+  "gewinnfaktor": 0.5,
+  "summe_eur": -17.33,
   "urteil": "Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf"
  },
  "mit_und_ohne": {
-  "trades": 23,
-  "wie_gehandelt": -25.3,
-  "ohne_zeit": -21.05,
-  "ohne_einspringen": -25.43,
-  "ohne_verstaerken": -24.21,
-  "ohne_gegen": -25.3,
-  "ohne_welt": -25.3
+  "trades": 24,
+  "wie_gehandelt": -17.33,
+  "ohne_zeit": -12.23,
+  "ohne_einspringen": -17.46,
+  "ohne_verstaerken": -16.24,
+  "ohne_gegen": -17.33,
+  "ohne_welt": -17.33
  },
  "regel_seit": null,
  "regeln_vorher": [],
  "seit_regel": null,
  "letzte_trades": [
-  {
-   "id": "verbund",
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7db5-4b3e-049c-70210015549e",
-   "dealId": "00000000-7d8c-d3b6-049c-701d0015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.31,
-   "entry": 3599.35,
-   "stop_start": 3612.12,
-   "stop": 3612.12,
-   "ziel": null,
-   "exit": 3612.16,
-   "grund": "Stop",
-   "geschaetzt": false,
-   "opened_utc": "2026-12-29T02:17:38",
-   "closed_utc": "2026-12-29T03:03:11",
-   "risiko_eur": 3.72,
-   "r": -1.0031,
-   "eur": -3.72,
-   "verbund": {
-    "zeit": 1.158,
-    "vorhersage": 0.16699,
-    "merkmale": {
-     "tageszeit": "nacht",
-     "wochentag": "di",
-     "termin": "sonst",
-     "marktlage": "seitwaerts",
-     "unruhe": "normal"
-    },
-    "pausen": 0,
-    "einspringen": 1.0,
-    "verstaerken": 1.0,
-    "mit": [],
-    "gegen": false,
-    "welt_tipp": null,
-    "welt": 1.0,
-    "gesamt": 1.158,
-    "konto_eur": 488.11,
-    "basis_eur": 3.2947,
-    "platz_eur": 15.5718,
-    "ziel_eur": 3.8153,
-    "begrenzt": null
-   }
-  },
   {
    "id": "verbund",
    "quelle": "tokio-usdjpy",
@@ -567,6 +510,51 @@
     "begrenzt": null
    },
    "exit_geprueft": true
+  },
+  {
+   "id": "verbund",
+   "quelle": "tokio-usdjpy",
+   "quelle_deal": "00000000-7dbf-34bd-049c-70750015549e",
+   "dealId": "00000000-7d94-a3df-049c-701d0015549e",
+   "epic": "USDJPY",
+   "richtung": -1,
+   "size": 4900.0,
+   "entry": 162.672,
+   "stop_start": 162.8,
+   "stop": 162.8,
+   "ziel": null,
+   "exit": 162.391,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-30T04:32:20",
+   "closed_utc": "2026-12-30T18:02:32",
+   "risiko_eur": 3.63,
+   "r": 2.1953,
+   "eur": 7.97,
+   "verbund": {
+    "zeit": 0.7715,
+    "vorhersage": 0.11125,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mi",
+     "termin": "sonst",
+     "marktlage": "trend",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 0.7715,
+    "konto_eur": 472.6,
+    "basis_eur": 4.726,
+    "platz_eur": 4.0394,
+    "ziel_eur": 3.6461,
+    "begrenzt": null
+   }
   }
  ]
 }

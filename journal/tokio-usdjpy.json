@@ -2,40 +2,28 @@
  "bot": "tokio-usdjpy",
  "name": "Tokio-Ausbruch USD/JPY",
  "konto": "Account 7",
- "stand": "2026-12-30T04:32:08",
+ "stand": "2026-12-30T18:02:12",
  "start": "2026-12-22T18:48:42",
  "pausiert": null,
- "status": "Verkauf offen ab 162.636, Stop 162.8, Schluss um 20 Uhr Broker-Zeit",
+ "status": "kein Trade offen. 2026-12-30: Stop-Orders liegen",
  "regel": "Erster Ausbruch aus der Spanne von 2 bis 6 Uhr Broker-Zeit (1 bis 5 Uhr in Berlin). Stop am anderen Ende der Spanne, kein Ziel, um 20 Uhr Broker-Zeit zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
  "backtest": "Test bestanden: Januar 2024 bis Oktober 2026 703 Trades, Gewinnfaktor 1,25, mit 1,5-fachen Kosten 1,18, Hälften 1,29 und 1,21, 2026 allein 1,03. 2015 bis 2023 2.243 Trades, 1,11. Auf zehn anderen Währungspaaren verliert dieselbe Regel.",
  "vorab": "suche/VORAB_tokio_usdjpy_bot.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "USDJPY 2026-12-30 short",
-   "markt": "USDJPY",
-   "epic": "USDJPY",
-   "richtung": -1,
-   "entry": 162.636,
-   "stop": 162.8,
-   "size": 5300.0,
-   "dist": 0.163,
-   "opened_utc": "2026-12-30 04:20:41.832000"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 4,
-  "pf_r": 0.881,
-  "summe_r": -0.12,
-  "trefferquote": 0.5,
-  "summe_eur": -0.69,
+  "trades": 5,
+  "pf_r": 2.321,
+  "summe_r": 1.33,
+  "trefferquote": 0.6,
+  "summe_eur": 6.55,
   "je_markt": {
    "USDJPY": {
-    "trades": 4,
-    "summe_r": -0.12
+    "trades": 5,
+    "summe_r": 1.328
    }
   },
-  "urteil": "läuft (4 von 40 Trades)"
+  "urteil": "läuft (5 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -140,10 +128,35 @@
    "r": -1.0,
    "pnl_waehrung": -856.0,
    "pnl_eur": -4.93
+  },
+  {
+   "id": "USDJPY 2026-12-30 short",
+   "markt": "USDJPY",
+   "epic": "USDJPY",
+   "richtung": -1,
+   "grenze": "2026-12-30 04:00:00",
+   "dealId": "00000000-7dbf-34bd-049c-70750015549e",
+   "size": 5300.0,
+   "entry": 162.636,
+   "stop": 162.8,
+   "dist": 0.163,
+   "opened_utc": "2026-12-30 04:20:41.832000",
+   "spaet_min": null,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 162.4,
+   "grund": "zeit",
+   "closed_utc": "2026-12-30T18:02:12",
+   "naechte": 0,
+   "r_roh": 1.448,
+   "gebuehr_r": 0.0,
+   "r": 1.448,
+   "pnl_waehrung": 1250.8,
+   "pnl_eur": 7.24
   }
  ],
  "blick": {
   "markt": "USDJPY",
-  "kurs": 162.672
+  "kurs": 162.388
  }
 }

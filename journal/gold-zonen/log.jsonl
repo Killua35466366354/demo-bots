@@ -181,3 +181,8 @@
 {"time": "2026-12-29T19:03:42", "event": "Order gelöscht", "zone": "U2026122908", "seite": "Verkauf", "linie": 3581.49, "warum": "Zone gilt nicht mehr oder ist nicht mehr die nächste"}
 {"time": "2026-12-29T19:03:42", "event": "Order gelegt", "zone": "U2026122308", "seite": "Verkauf", "linie": 3567.6, "stop": 3594.93, "ziel": 3294.3, "size": 0.19, "risiko_usd": 27.33, "dealId": "00000000-7da1-0d32-049c-701a0015549e", "gilt_bis": "2027-01-01T21:45:00"}
 {"time": "2026-12-29T21:59:09", "event": "keine neue Order", "gruende": ["Markt gerade nicht handelbar"]}
+{"time": "2026-12-30T05:33:50", "event": "Zone verbraucht", "zone": "U2026122308", "grund": "gehandelt"}
+{"time": "2026-12-30T05:33:50", "event": "Verkauf gefüllt", "trade": "2026-12-30T05:32", "zone": "U2026122308", "entry": 3567.71, "linie": 3567.6, "stop": 3594.93, "size": 0.19, "dealId": "00000000-7da5-2311-049c-701a0015549e"}
+{"time": "2026-12-30T05:33:50", "event": "geändert", "dealId": "00000000-7da5-2311-049c-701a0015549e", "stopLevel": 3594.93, "profitLevel": 3295.51, "warum": "ziel aus dem Füllkurs"}
+{"time": "2026-12-30T05:33:50", "event": "Zone verbraucht", "zone": "U2026122412", "grund": "Linie berührt (5-Minuten-Kerzen), ohne dass eine Order lag"}
+{"time": "2026-12-30T05:33:50", "event": "keine neue Order", "gruende": ["ein Trade ist offen"]}

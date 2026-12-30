@@ -3,10 +3,10 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-30T20:02:20",
+ "stand": "2026-12-30T21:02:16",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
- "status": "Start 19 Uhr: Verkauf offen ab 3520.11, Stop 3626.31, 0 von 4 Kerzen fertig. Start 20 Uhr: Verkauf offen ab 3525.57, Stop 3626.00, 1 von 4 Kerzen fertig. Start 21 Uhr: Verkauf offen ab 3517.58, Stop 3625.39, 0 von 4 Kerzen fertig",
+ "status": "Start 19 Uhr: Verkauf offen ab 3520.11, Stop 3626.31, 0 von 4 Kerzen fertig. Start 20 Uhr: Verkauf offen ab 3525.57, Stop 3626.00, 2 von 4 Kerzen fertig. Start 21 Uhr: Verkauf offen ab 3517.58, Stop 3625.39, 0 von 4 Kerzen fertig",
  "regel": "Die Regel des Gold 4-Std.-Ausbruchs viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein Stück mit 1,25 € Risiko, zusammen höchstens 5 €. Stop hinter dem Tief der letzten 10 Kerzen, Ausstieg nach 4 fertigen 4-Std.-Kerzen. Eine Runde aus bis zu vier Stücken zählt als ein Trade.",
  "backtest": "Test bestanden (suche/ergebnis_angehensweisen.md): 2024 bis Oktober 2026 631 Stücke, Gewinnfaktor 2,15, 2026 allein 2,49. In Euro aber nicht mehr als das Original (211 € statt 232 € bei 10 € Risiko), größter Rückgang 12 statt 16 €. Vor 2024 verlor die Regel.",
  "vorab": "suche/VORAB_gold_ausbruch4h_vier.yaml",
@@ -32,7 +32,7 @@
    "size": 0.01,
    "dist": 100.43,
    "opened_utc": "2026-12-30T13:02:06",
-   "kerzen": 1
+   "kerzen": 2
   },
   {
    "start": "Start 21 Uhr",
@@ -130,7 +130,7 @@
   }
  ],
  "blick": {
-  "kurs": 3520.31,
+  "kurs": 3520.64,
   "fehler": [],
   "startzeiten": {
    "0": {
@@ -157,29 +157,12 @@
      "tief_davor": 3521.31,
      "trend": true,
      "dist": 106.2
-    },
-    "signal": {
-     "versatz": 60,
-     "grenze": "2026-12-30 20:00:00",
-     "richtung": -1,
-     "trend": true,
-     "dist": 106.2,
-     "gesperrt": false,
-     "ok": true,
-     "warten": false,
-     "ergebnis": "Verkauf-Ausbruch mit dem Tagestrend",
-     "kerzen_4h": 1745,
-     "tageskerzen": 282,
-     "schluss": 3520.79,
-     "hoch_davor": 3662.3,
-     "tief_davor": 3521.31,
-     "stunden": 4
     }
    },
    "120": {
-    "naechste_4h_kerze_endet_utc": "2026-12-30 21:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-31 01:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-30 17:00:00",
+     "grenze": "2026-12-30 21:00:00",
      "ergebnis": "ein Stück dieser Startzeit ist offen, höchstens eines gleichzeitig"
     }
    },

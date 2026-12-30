@@ -1,7 +1,7 @@
 {
  "format": 1,
  "tag": "2026-12-30",
- "letzter_trade_utc": "2026-12-29T20:01:42.673985",
+ "letzter_trade_utc": "2026-12-30T11:02:03",
  "regel_aufstieg": "festgelegt",
  "regel_aufstieg_alle": "festgelegt",
  "regel_aufstieg_vortag": "festgelegt",
@@ -278,25 +278,31 @@
    "konto": "Account 7",
    "seit": "2026-12-24T00:00:00",
    "ist": {
-    "trades": 0,
+    "trades": 1,
     "gewonnen": 0,
-    "treffer_pct": null,
-    "summe_r": 0,
-    "pf_r": null,
-    "pf_genau": null,
-    "eur": 0,
-    "rueckgang_r": 0.0
+    "treffer_pct": 0.0,
+    "summe_r": -0.01,
+    "pf_r": 0.0,
+    "pf_genau": 0.0,
+    "eur": -0.03,
+    "rueckgang_r": 0.01
    },
    "soll": null,
    "abweichung_r": null,
    "bewertung": null,
-   "monate": {},
+   "monate": {
+    "2026-12": {
+     "trades": 1,
+     "summe_r": -0.01,
+     "eur": -0.03
+    }
+   },
    "nachtgebuehr_r": null,
    "hand": null,
    "neuere_haelfte": null,
    "aufstieg": {
     "status": "sammelt",
-    "text": "Zwilling: 0 von 40 Trades",
+    "text": "Zwilling: 1 von 40 Trades",
     "original": "gold-ausbruch4h"
    },
    "rang": 6
@@ -867,23 +873,23 @@
    }
   ],
   "ist": {
-   "trades": 262,
-   "gewonnen": 117,
-   "treffer_pct": 44.7,
+   "trades": 263,
+   "gewonnen": 118,
+   "treffer_pct": 44.9,
    "summe_r": 26.14,
    "pf_r": 1.18,
-   "pf_genau": 1.184054,
-   "eur": 247.09,
+   "pf_genau": 1.184068,
+   "eur": 247.11,
    "rueckgang_r": 34.74
   },
   "neuere_haelfte": {
-   "trades": 131,
-   "gewonnen": 65,
-   "treffer_pct": 49.6,
+   "trades": 132,
+   "gewonnen": 66,
+   "treffer_pct": 50.0,
    "summe_r": 8.69,
    "pf_r": 1.14,
-   "pf_genau": 1.136276,
-   "eur": 65.32,
+   "pf_genau": 1.136308,
+   "eur": 65.34,
    "rueckgang_r": 13.66
   },
   "monate": {
@@ -893,9 +899,9 @@
     "eur": 163.33
    },
    "2026-12": {
-    "trades": 152,
+    "trades": 153,
     "summe_r": 10.75,
-    "eur": 83.76
+    "eur": 83.78
    }
   },
   "bestes": "gold",
@@ -911,7 +917,7 @@
   },
   "aufstieg": {
    "status": "sammelt",
-   "text": "ohne Hand-Bots und Hand-Ausstiege: 145 von 100 Demo-Trades, 57 von 61 Tagen"
+   "text": "ohne Hand-Bots und Hand-Ausstiege: 146 von 100 Demo-Trades, 57 von 61 Tagen"
   },
   "streng": {
    "fest": 18,
@@ -941,23 +947,23 @@
     }
    ],
    "ist": {
-    "trades": 145,
-    "gewonnen": 58,
-    "treffer_pct": 40.0,
+    "trades": 146,
+    "gewonnen": 59,
+    "treffer_pct": 40.4,
     "summe_r": 0.82,
     "pf_r": 1.01,
-    "pf_genau": 1.012537,
-    "eur": 117.5,
+    "pf_genau": 1.012568,
+    "eur": 117.52,
     "rueckgang_r": 17.76
    },
    "neuere_haelfte": {
     "trades": 73,
-    "gewonnen": 35,
-    "treffer_pct": 47.9,
-    "summe_r": 5.05,
-    "pf_r": 1.17,
-    "pf_genau": 1.172923,
-    "eur": 47.34,
+    "gewonnen": 36,
+    "treffer_pct": 49.3,
+    "summe_r": 6.05,
+    "pf_r": 1.21,
+    "pf_genau": 1.214571,
+    "eur": 52.21,
     "rueckgang_r": 6.92
    },
    "bestes": "gold",
@@ -973,7 +979,7 @@
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "145 von 100 Demo-Trades, 57 von 61 Tagen"
+    "text": "146 von 100 Demo-Trades, 57 von 61 Tagen"
    }
   },
   "ende": "2027-03-10"
@@ -1232,18 +1238,18 @@
    "seit": "2026-11-12",
    "start": "2026-11-12",
    "ist": {
-    "trades": 7,
-    "gewonnen": 4,
-    "treffer_pct": 57.1,
+    "trades": 8,
+    "gewonnen": 5,
+    "treffer_pct": 62.5,
     "summe_r": 1.77,
     "pf_r": 3.18,
-    "pf_genau": 3.181481,
-    "eur": 7.93,
+    "pf_genau": 3.183951,
+    "eur": 7.95,
     "rueckgang_r": 0.72
    },
    "einheit": "R",
    "nachtgebuehr_r": null,
-   "urteil": "läuft (7 von 40 Trades)",
+   "urteil": "läuft (8 von 40 Trades)",
    "vorab": "suche/VORAB_gold_ausbruch4h_bot.yaml",
    "test": "Test NICHT bestanden, Kandidat (suche/ergebnis_gold_matrix.md): 2024 bis 2026 153 Trades (1,04 je Woche), GF 2,35, +22,9 R, Trefferquote 62 %, beide Hälften über 2, alle 306 Zufallsläufe geschlagen, aber nur 2,93 statt 3 Standardabweichungen über dem Zufall. 2016 bis 2023 GF 0,83. Im Schnitt +0,15 R je Trade.",
    "hand_bot": false,
@@ -1252,15 +1258,15 @@
     "trades": 4,
     "gewonnen": 2,
     "treffer_pct": 50.0,
-    "summe_r": 0.23,
-    "pf_r": 1.32,
-    "pf_genau": 1.315716,
-    "eur": 0.96,
+    "summe_r": -0.43,
+    "pf_r": 0.4,
+    "pf_genau": 0.399166,
+    "eur": -2.17,
     "rueckgang_r": 0.72
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "7 von 100 Demo-Trades, 48 von 61 Tagen"
+    "text": "8 von 100 Demo-Trades, 48 von 61 Tagen"
    }
   },
   {
@@ -1622,13 +1628,13 @@
    "seit": "2026-12-25",
    "start": "2026-12-25",
    "ist": {
-    "trades": 5,
+    "trades": 6,
     "gewonnen": 2,
-    "treffer_pct": 40.0,
-    "summe_r": 0.08,
-    "pf_r": 2.01,
-    "pf_genau": 2.009186,
-    "eur": 1.63,
+    "treffer_pct": 33.3,
+    "summe_r": 0.06,
+    "pf_r": 1.68,
+    "pf_genau": 1.684268,
+    "eur": 1.34,
     "rueckgang_r": 0.07
    },
    "einheit": "R",
@@ -1640,17 +1646,17 @@
    "hand": null,
    "neuere_haelfte": {
     "trades": 3,
-    "gewonnen": 2,
-    "treffer_pct": 66.7,
-    "summe_r": 0.15,
-    "pf_r": 47.84,
-    "pf_genau": 47.84375,
-    "eur": 2.98,
-    "rueckgang_r": 0.0
+    "gewonnen": 1,
+    "treffer_pct": 33.3,
+    "summe_r": 0.11,
+    "pf_r": 6.98,
+    "pf_genau": 6.98324,
+    "eur": 2.14,
+    "rueckgang_r": 0.01
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "5 von 100 Demo-Trades, 5 von 61 Tagen"
+    "text": "6 von 100 Demo-Trades, 5 von 61 Tagen"
    }
   },
   {
@@ -1661,13 +1667,13 @@
    "seit": "2026-12-23",
    "start": "2026-12-23",
    "ist": {
-    "trades": 22,
+    "trades": 23,
     "gewonnen": 9,
-    "treffer_pct": 40.9,
-    "summe_r": -5.12,
+    "treffer_pct": 39.1,
+    "summe_r": -5.13,
     "pf_r": 0.26,
-    "pf_genau": 0.257175,
-    "eur": -25.24,
+    "pf_genau": 0.256702,
+    "eur": -25.3,
     "rueckgang_r": 5.58
    },
    "einheit": "%",
@@ -1692,13 +1698,13 @@
    "seit": "2026-12-25",
    "start": "2026-12-25",
    "ist": {
-    "trades": 7,
+    "trades": 8,
     "gewonnen": 4,
-    "treffer_pct": 57.1,
-    "summe_r": -0.05,
-    "pf_r": 0.98,
-    "pf_genau": 0.977328,
-    "eur": -0.68,
+    "treffer_pct": 50.0,
+    "summe_r": -0.06,
+    "pf_r": 0.97,
+    "pf_genau": 0.973817,
+    "eur": -0.72,
     "rueckgang_r": 1.64
    },
    "einheit": "R",
@@ -1712,15 +1718,15 @@
     "trades": 4,
     "gewonnen": 2,
     "treffer_pct": 50.0,
-    "summe_r": 0.38,
-    "pf_r": 1.31,
-    "pf_genau": 1.308826,
-    "eur": 1.38,
-    "rueckgang_r": 1.21
+    "summe_r": 1.37,
+    "pf_r": 7.24,
+    "pf_genau": 7.235776,
+    "eur": 6.19,
+    "rueckgang_r": 0.21
    },
    "aufstieg": {
     "status": "sammelt",
-    "text": "7 von 100 Demo-Trades, 5 von 61 Tagen"
+    "text": "8 von 100 Demo-Trades, 5 von 61 Tagen"
    }
   },
   {

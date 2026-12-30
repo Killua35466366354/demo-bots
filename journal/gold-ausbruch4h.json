@@ -2,33 +2,22 @@
  "bot": "gold-ausbruch4h",
  "name": "Gold 4-Std.-Ausbruch mit Tagestrend",
  "konto": "Account 4 …1790",
- "stand": "2026-12-30T07:02:07",
+ "stand": "2026-12-30T11:02:01",
  "start": "2026-11-12T03:02:46",
  "pausiert": null,
- "status": "Verkauf offen ab 3545.70, Stop 3626.25, Ausstieg nach 4 fertigen 4-Std.-Kerzen (bisher 3)",
+ "status": "kein Trade offen. Letzte Kerze (bis 2026-12-30 11:00 UTC): der letzte Trade endete erst nach dem Schluss dieser Kerze",
  "regel": "4-Std.-Ausbruch mit Tagestrend (Gold-Matrix, ausbruch.4h.trend_hoch.swing_4h.zeit_4h): Schluss einer 4-Std.-Kerze über dem Hoch der 20 Kerzen davor, nur mit dem Trend des Tages (Schluss über EMA 50, EMA 50 steigt). Stop hinter dem Tief der letzten 10 Kerzen. Ausstieg nach 4 fertigen 4-Std.-Kerzen. Verkauf spiegelbildlich. Höchstens ein Trade, 5 € Risiko.",
  "backtest": "Test NICHT bestanden, Kandidat (suche/ergebnis_gold_matrix.md): 2024 bis 2026 153 Trades (1,04 je Woche), GF 2,35, +22,9 R, Trefferquote 62 %, beide Hälften über 2, alle 306 Zufallsläufe geschlagen, aber nur 2,93 statt 3 Standardabweichungen über dem Zufall. 2016 bis 2023 GF 0,83. Im Schnitt +0,15 R je Trade.",
  "vorab": "suche/VORAB_gold_ausbruch4h_bot.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "2026-12-29T19:00",
-   "richtung": -1,
-   "entry": 3545.7,
-   "stop": 3626.25,
-   "size": 0.06,
-   "dist": 80.55,
-   "opened_utc": "2026-12-29T19:02:02",
-   "kerzen": 3
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 7,
-  "pf_r": 3.181,
+  "trades": 8,
+  "pf_r": 3.184,
   "summe_r": 1.77,
-  "trefferquote": 0.571,
-  "summe_eur": 7.93,
-  "urteil": "läuft (7 von 40 Trades)"
+  "trefferquote": 0.625,
+  "summe_eur": 7.95,
+  "urteil": "läuft (8 von 40 Trades)"
  },
  "letzte_trades": [
   {
@@ -194,14 +183,37 @@
    "pnl_usd": 1.35,
    "pnl_eur": 1.26,
    "exit_geprueft": true
+  },
+  {
+   "id": "2026-12-29T19:00",
+   "richtung": -1,
+   "grenze": "2026-12-29 19:00:00",
+   "dealId": "00000000-7da1-07a1-049c-701e0015549e",
+   "size": 0.06,
+   "entry": 3545.7,
+   "stop": 3626.25,
+   "dist": 80.55,
+   "opened_utc": "2026-12-29T19:02:02",
+   "spaet_min": 2.0,
+   "kerzen": 4,
+   "seite": "Verkauf",
+   "exit": 3545.33,
+   "grund": "zeit",
+   "closed_utc": "2026-12-30T11:02:01",
+   "naechte": 1,
+   "r_roh": 0.005,
+   "gebuehr_r": 0.002,
+   "r": 0.002,
+   "pnl_usd": 0.02,
+   "pnl_eur": 0.02
   }
  ],
  "blick": {
-  "kurs": 3566.57,
-  "naechste_4h_kerze_endet_utc": "2026-12-30 11:00:00",
+  "kurs": 3544.8,
+  "naechste_4h_kerze_endet_utc": "2026-12-30 15:00:00",
   "letzte_pruefung": {
-   "grenze": "2026-12-30 07:00:00",
-   "ergebnis": "ein Trade ist offen, höchstens einer gleichzeitig"
+   "grenze": "2026-12-30 11:00:00",
+   "ergebnis": "der letzte Trade endete erst nach dem Schluss dieser Kerze"
   }
  }
 }

@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-30T08:32:43",
+ "stand": "2026-12-30T11:02:54",
  "start": "2026-12-23T23:49:27",
- "status": "4 Kopien offen, gedachter Kontostand 474.76 € nach 22 fertigen Kopien",
+ "status": "4 Kopien offen, gedachter Kontostand 474.70 € nach 23 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -34,7 +34,7 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 500,
- "kontostand_gedacht_eur": 474.76,
+ "kontostand_gedacht_eur": 474.7,
  "risiko_naechste_kopie_eur": 4.75,
  "hedging": true,
  "standby": null,
@@ -50,18 +50,6 @@
    "risiko_eur": 2.78,
    "margin_eur": 23.35,
    "opened_utc": "2026-12-29T15:32:31"
-  },
-  {
-   "quelle": "gold-ausbruch4h",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3544.79,
-   "stop": 3626.25,
-   "ziel": null,
-   "size": 0.11,
-   "risiko_eur": 8.43,
-   "margin_eur": 18.34,
-   "opened_utc": "2026-12-29T19:02:58"
   },
   {
    "quelle": "tokio-usdjpy",
@@ -86,73 +74,40 @@
    "risiko_eur": 2.74,
    "margin_eur": 16.78,
    "opened_utc": "2026-12-30T05:47:32"
+  },
+  {
+   "quelle": "welt-ausbruch4h",
+   "epic": "DE40",
+   "richtung": 1,
+   "entry": 26565.4,
+   "stop": 26423.2,
+   "ziel": 26710.2,
+   "size": 0.032,
+   "risiko_eur": 4.55,
+   "margin_eur": 42.5,
+   "opened_utc": "2026-12-30T11:02:54"
   }
  ],
  "zusammenfassung": {
-  "trades": 22,
-  "summe_pct": -5.12,
+  "trades": 23,
+  "summe_pct": -5.13,
   "gewinnfaktor": 0.26,
-  "summe_eur": -25.24,
+  "summe_eur": -25.3,
   "urteil": "Übungs-Bot, der andere Bots kopiert. Er steigt nie von selbst zu echtem Geld auf"
  },
  "mit_und_ohne": {
-  "trades": 22,
-  "wie_gehandelt": -25.24,
-  "ohne_zeit": -20.99,
-  "ohne_einspringen": -25.38,
-  "ohne_verstaerken": -24.17,
-  "ohne_gegen": -25.24,
-  "ohne_welt": -25.24
+  "trades": 23,
+  "wie_gehandelt": -25.3,
+  "ohne_zeit": -21.05,
+  "ohne_einspringen": -25.43,
+  "ohne_verstaerken": -24.21,
+  "ohne_gegen": -25.3,
+  "ohne_welt": -25.3
  },
  "regel_seit": null,
  "regeln_vorher": [],
  "seit_regel": null,
  "letzte_trades": [
-  {
-   "id": "verbund",
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7db5-4b28-049c-70210015549e",
-   "dealId": "00000000-7d8c-d3a6-049c-701d0015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.15,
-   "entry": 3599.35,
-   "stop_start": 3612.13,
-   "stop": 3612.13,
-   "ziel": 3585.93,
-   "exit": 3612.16,
-   "grund": "Stop",
-   "geschaetzt": false,
-   "opened_utc": "2026-12-29T02:17:38",
-   "closed_utc": "2026-12-29T03:03:11",
-   "risiko_eur": 1.8,
-   "r": -1.0023,
-   "eur": -1.8,
-   "verbund": {
-    "zeit": 1.158,
-    "vorhersage": 0.16699,
-    "merkmale": {
-     "tageszeit": "nacht",
-     "wochentag": "di",
-     "termin": "sonst",
-     "marktlage": "seitwaerts",
-     "unruhe": "normal"
-    },
-    "pausen": 0,
-    "einspringen": 1.0,
-    "verstaerken": 1.0,
-    "mit": [],
-    "gegen": false,
-    "welt_tipp": null,
-    "welt": 1.0,
-    "gesamt": 1.158,
-    "konto_eur": 488.11,
-    "basis_eur": 1.5864,
-    "platz_eur": 17.3855,
-    "ziel_eur": 1.837,
-    "begrenzt": null
-   }
-  },
   {
    "id": "verbund",
    "quelle": "gold-grossbox",
@@ -563,6 +518,54 @@
     "begrenzt": null
    },
    "exit_geprueft": true
+  },
+  {
+   "id": "verbund",
+   "quelle": "gold-ausbruch4h",
+   "quelle_deal": "00000000-7da1-07a1-049c-701e0015549e",
+   "dealId": "00000000-7d91-a6eb-049c-701d0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.11,
+   "entry": 3544.79,
+   "stop_start": 3626.25,
+   "stop": 3626.25,
+   "ziel": null,
+   "exit": 3545.38,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-29T19:02:58",
+   "closed_utc": "2026-12-30T11:02:54",
+   "risiko_eur": 8.43,
+   "r": -0.0072,
+   "eur": -0.06,
+   "verbund": {
+    "zeit": 0.9391,
+    "vorhersage": 0.13542,
+    "merkmale": {
+     "tageszeit": "abend",
+     "wochentag": "di",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "normal"
+    },
+    "pausen": 4,
+    "einspringen": 1.2667,
+    "verstaerken": 1.5,
+    "mit": [
+     "gold-grossbox",
+     "uebung-gold"
+    ],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.7843,
+    "konto_eur": 472.6,
+    "basis_eur": 4.726,
+    "platz_eur": 12.984,
+    "ziel_eur": 8.4326,
+    "begrenzt": null
+   }
   }
  ]
 }

@@ -2,78 +2,22 @@
  "format": 1,
  "bot": "gold-ausbruch4h-vier",
  "start": "2026-12-22T06:18:05",
- "summe_r": 0.0,
- "trades": 0,
- "runden": [
-  {
-   "id": "2026-12-29T16:00",
-   "stuecke": [
-    {
-     "id": "2026-12-29T16:00",
-     "versatz": 60,
-     "risiko_eur": 0.7736,
-     "r": -0.043,
-     "pnl_eur": -0.03,
-     "richtung": -1,
-     "opened_utc": "2026-12-29T16:01:59",
-     "closed_utc": "2026-12-30T08:01:59",
-     "grund": "zeit"
-    },
-    {
-     "id": "2026-12-29T17:00",
-     "versatz": 120,
-     "risiko_eur": 0.8581,
-     "r": -0.019,
-     "pnl_eur": -0.01,
-     "richtung": -1,
-     "opened_utc": "2026-12-29T17:02:07",
-     "closed_utc": "2026-12-30T09:02:20",
-     "grund": "zeit"
-    },
-    {
-     "id": "2026-12-29T18:00",
-     "versatz": 180,
-     "risiko_eur": 0.7188,
-     "r": 0.009,
-     "pnl_eur": 0.01,
-     "richtung": -1,
-     "opened_utc": "2026-12-29T18:01:58",
-     "closed_utc": "2026-12-30T10:01:54",
-     "grund": "zeit"
-    },
-    {
-     "id": "2026-12-29T19:00",
-     "versatz": 0,
-     "risiko_eur": 0.7596,
-     "r": null
-    }
-   ]
-  }
- ],
+ "summe_r": -0.0135,
+ "trades": 1,
+ "runden": [],
  "stuecke": {
   "0": {
    "format": 1,
    "start": "2026-12-22T06:18:05",
-   "trade": {
-    "id": "2026-12-29T19:00",
-    "richtung": -1,
-    "grenze": "2026-12-29 19:00:00",
-    "dealId": "00000000-7dbc-10c3-049c-70750015549e",
-    "size": 0.01,
-    "entry": 3545.63,
-    "stop": 3626.41,
-    "dist": 80.78,
-    "opened_utc": "2026-12-29T19:02:08",
-    "spaet_min": 2.1,
-    "kerzen": 3
-   },
+   "trade": null,
    "summe_r": 0.0,
    "trades": 0,
-   "letzte_grenze": "2026-12-30 07:00:00",
+   "letzte_grenze": "2026-12-30 11:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-30 07:00:00",
-    "ergebnis": "ein Stück dieser Startzeit ist offen, höchstens eines gleichzeitig"
-   }
+    "grenze": "2026-12-30 11:00:00",
+    "ergebnis": "das letzte Stück endete erst nach dem Schluss dieser Kerze"
+   },
+   "letzter_schluss": "2026-12-30T11:02:03"
   },
   "60": {
    "format": 1,
@@ -117,17 +61,17 @@
  },
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 0 von 40 Trades",
+  "text": "Zwilling: 1 von 40 Trades",
   "zwilling": {
-   "trades": 0,
-   "pf": null,
-   "summe_r": 0
+   "trades": 1,
+   "pf": 0.0,
+   "summe_r": -0.01
   },
   "original": {
-   "trades": 0,
+   "trades": 1,
    "pf": null,
-   "summe_r": 0
+   "summe_r": 0.0
   }
  },
- "stand": "2026-12-30T10:01:54"
+ "stand": "2026-12-30T11:02:03"
 }

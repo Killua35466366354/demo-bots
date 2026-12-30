@@ -49,54 +49,6 @@
    "opened_utc": "2026-12-29T15:32:31",
    "quelle_opened_utc": "2026-12-29T15:32:24"
   },
-  "00000000-7da1-07a1-049c-701e0015549e": {
-   "quelle": "gold-ausbruch4h",
-   "quelle_deal": "00000000-7da1-07a1-049c-701e0015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.11,
-   "stop": 3626.25,
-   "ziel": null,
-   "margin_eur": 18.34,
-   "risiko_eur": 8.43,
-   "verbund": {
-    "zeit": 0.9391,
-    "vorhersage": 0.13542,
-    "merkmale": {
-     "tageszeit": "abend",
-     "wochentag": "di",
-     "termin": "sonst",
-     "marktlage": "seitwaerts",
-     "unruhe": "normal"
-    },
-    "pausen": 4,
-    "einspringen": 1.2667,
-    "verstaerken": 1.5,
-    "mit": [
-     "gold-grossbox",
-     "uebung-gold"
-    ],
-    "gegen": false,
-    "welt_tipp": null,
-    "welt": 1.0,
-    "gesamt": 1.7843,
-    "konto_eur": 472.6,
-    "basis_eur": 4.726,
-    "platz_eur": 12.984,
-    "ziel_eur": 8.4326,
-    "begrenzt": null
-   },
-   "dealId": "00000000-7d91-a6eb-049c-701d0015549e",
-   "entry": 3544.79,
-   "stop_start": 3626.25,
-   "stop_quelle": 3626.25,
-   "ziel_quelle": null,
-   "quelle_konto": "…1790",
-   "lot": 1.0,
-   "eur_rate": 1.063225,
-   "opened_utc": "2026-12-29T19:02:58",
-   "quelle_opened_utc": "2026-12-29T19:02:07"
-  },
   "00000000-7dbf-34bd-049c-70750015549e": {
    "quelle": "tokio-usdjpy",
    "quelle_deal": "00000000-7dbf-34bd-049c-70750015549e",
@@ -190,6 +142,51 @@
    "eur_rate": 1.062785,
    "opened_utc": "2026-12-30T05:47:32",
    "quelle_opened_utc": "2026-12-30T05:32:25"
+  },
+  "00000000-7dc1-21a9-049c-70750015549e": {
+   "quelle": "welt-ausbruch4h",
+   "quelle_deal": "00000000-7dc1-21a9-049c-70750015549e",
+   "epic": "DE40",
+   "richtung": 1,
+   "size": 0.032,
+   "stop": 26423.2,
+   "ziel": 26710.2,
+   "margin_eur": 42.5,
+   "risiko_eur": 4.55,
+   "verbund": {
+    "zeit": 0.7988,
+    "vorhersage": 0.11518,
+    "merkmale": {
+     "tageszeit": "vormittag",
+     "wochentag": "mi",
+     "termin": "sonst",
+     "marktlage": "trend",
+     "unruhe": "normal"
+    },
+    "pausen": 6,
+    "einspringen": 1.4615,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.1674,
+    "konto_eur": 474.7,
+    "basis_eur": 4.747,
+    "platz_eur": 4.657,
+    "ziel_eur": 4.657,
+    "begrenzt": "Margin"
+   },
+   "dealId": "00000000-7de2-9779-049c-701d0015549e",
+   "entry": 26565.4,
+   "stop_start": 26423.2,
+   "stop_quelle": 26423.2,
+   "ziel_quelle": 26710.2,
+   "quelle_konto": "…6542",
+   "lot": 1.0,
+   "eur_rate": 1.0,
+   "opened_utc": "2026-12-30T11:02:54",
+   "quelle_opened_utc": "2026-12-30T11:02:10"
   }
  },
  "gesehen": {
@@ -224,16 +221,16 @@
    "grund": "Grenze Margin: nur noch 0.70 € Risiko frei"
   }
  },
- "summe_eur": -25.24,
- "summe_r": -2.4365,
- "trades": 22,
+ "summe_eur": -25.3,
+ "summe_r": -2.4437,
+ "trades": 23,
  "hoechst": 500.0,
  "vorab": "VORAB_verbund_bot.yaml",
  "versuche": {},
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-30T08:32:43",
+ "stand": "2026-12-30T11:02:54",
  "lage": {
   "GOLD": {
    "tag": "2026-12-30",

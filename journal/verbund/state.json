@@ -186,6 +186,51 @@
    "eur_rate": 1.063225,
    "opened_utc": "2026-12-29T19:02:58",
    "quelle_opened_utc": "2026-12-29T19:02:07"
+  },
+  "00000000-7dbf-34bd-049c-70750015549e": {
+   "quelle": "tokio-usdjpy",
+   "quelle_deal": "00000000-7dbf-34bd-049c-70750015549e",
+   "epic": "USDJPY",
+   "richtung": -1,
+   "size": 4900.0,
+   "stop": 162.8,
+   "ziel": null,
+   "margin_eur": 153.75,
+   "risiko_eur": 3.63,
+   "verbund": {
+    "zeit": 0.7715,
+    "vorhersage": 0.11125,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mi",
+     "termin": "sonst",
+     "marktlage": "trend",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.0,
+    "mit": [],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 0.7715,
+    "konto_eur": 472.6,
+    "basis_eur": 4.726,
+    "platz_eur": 4.0394,
+    "ziel_eur": 3.6461,
+    "begrenzt": null
+   },
+   "dealId": "00000000-7d94-a3df-049c-701d0015549e",
+   "entry": 162.672,
+   "stop_start": 162.8,
+   "stop_quelle": 162.8,
+   "ziel_quelle": null,
+   "quelle_konto": "…6542",
+   "lot": 1.0,
+   "eur_rate": 172.80599999999998,
+   "opened_utc": "2026-12-30T04:32:20",
+   "quelle_opened_utc": "2026-12-30T04:20:41"
   }
  },
  "gesehen": {
@@ -224,49 +269,49 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-29T20:02:32",
+ "stand": "2026-12-30T04:32:20",
  "lage": {
   "GOLD": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "seitwaerts",
    "unruhe": "normal",
-   "bis": "2026-12-29T00:00"
+   "bis": "2026-12-30T00:00"
   },
   "US500": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "seitwaerts",
    "unruhe": "unruhig",
-   "bis": "2026-12-29T00:00"
+   "bis": "2026-12-30T00:00"
   },
   "US100": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "seitwaerts",
-   "unruhe": "unruhig",
-   "bis": "2026-12-29T00:00"
+   "unruhe": "normal",
+   "bis": "2026-12-30T00:00"
   },
   "US30": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "seitwaerts",
-   "unruhe": "unruhig",
-   "bis": "2026-12-29T00:00"
+   "unruhe": "normal",
+   "bis": "2026-12-30T00:00"
   },
   "DE40": {
-   "tag": "2026-12-29",
-   "marktlage": "seitwaerts",
+   "tag": "2026-12-30",
+   "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-29T00:00"
+   "bis": "2026-12-30T00:00"
   },
   "GBPUSD": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-29T00:00"
+   "bis": "2026-12-30T00:00"
   },
   "USDJPY": {
-   "tag": "2026-12-29",
+   "tag": "2026-12-30",
    "marktlage": "trend",
    "unruhe": "normal",
-   "bis": "2026-12-29T00:00"
+   "bis": "2026-12-30T00:00"
   },
   "UK100": {
    "tag": "2026-12-29",

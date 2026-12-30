@@ -2,15 +2,27 @@
  "bot": "tokio-usdjpy",
  "name": "Tokio-Ausbruch USD/JPY",
  "konto": "Account 7",
- "stand": "2026-12-30T04:02:21",
+ "stand": "2026-12-30T04:32:08",
  "start": "2026-12-22T18:48:42",
  "pausiert": null,
- "status": "Stop-Orders liegen, Kauf ab 162.8, Verkauf ab 162.637",
+ "status": "Verkauf offen ab 162.636, Stop 162.8, Schluss um 20 Uhr Broker-Zeit",
  "regel": "Erster Ausbruch aus der Spanne von 2 bis 6 Uhr Broker-Zeit (1 bis 5 Uhr in Berlin). Stop am anderen Ende der Spanne, kein Ziel, um 20 Uhr Broker-Zeit zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
  "backtest": "Test bestanden: Januar 2024 bis Oktober 2026 703 Trades, Gewinnfaktor 1,25, mit 1,5-fachen Kosten 1,18, Hälften 1,29 und 1,21, 2026 allein 1,03. 2015 bis 2023 2.243 Trades, 1,11. Auf zehn anderen Währungspaaren verliert dieselbe Regel.",
  "vorab": "suche/VORAB_tokio_usdjpy_bot.yaml",
  "vorab_ok": true,
- "offen": [],
+ "offen": [
+  {
+   "id": "USDJPY 2026-12-30 short",
+   "markt": "USDJPY",
+   "epic": "USDJPY",
+   "richtung": -1,
+   "entry": 162.636,
+   "stop": 162.8,
+   "size": 5300.0,
+   "dist": 0.163,
+   "opened_utc": "2026-12-30 04:20:41.832000"
+  }
+ ],
  "zusammenfassung": {
   "trades": 4,
   "pf_r": 0.881,
@@ -132,6 +144,6 @@
  ],
  "blick": {
   "markt": "USDJPY",
-  "kurs": 162.744
+  "kurs": 162.672
  }
 }

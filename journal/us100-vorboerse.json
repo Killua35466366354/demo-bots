@@ -2,15 +2,27 @@
  "bot": "us100-vorboerse",
  "name": "US100 vor dem Börsenstart",
  "konto": "Account 2",
- "stand": "2026-12-30T14:16:50",
+ "stand": "2026-12-30T14:32:00",
  "start": "2026-12-28T14:16:53",
  "pausiert": null,
- "status": "Stop-Orders liegen, Kauf ab 27908.0, Verkauf ab 27873.1",
+ "status": "Verkauf offen ab 27872.7, Stop 27908.0, Schluss um 16 Uhr New York",
  "regel": "Spanne von 8:30 New York bis kurz vor dem Börsenstart. Dann liegen zwei Stop-Orders an beiden Enden, der Stop liegt am anderen Ende, kein Ziel, um 16 Uhr New York zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
  "backtest": "Übungs-Bot, kein versiegelter Test bestanden. Rückblick Januar 2024 bis Oktober 2026 760 Trades, Gewinnfaktor 1,18 bei einem Punkt Rutschen und 1,10 bei drei Punkten. Jeder sechste Lauf mit verschobenen Wochen war so gut, es kann Glück sein.",
  "vorab": "suche/VORAB_us100_vorboerse.yaml",
  "vorab_ok": true,
- "offen": [],
+ "offen": [
+  {
+   "id": "US100 2026-12-30 short",
+   "markt": "US100",
+   "epic": "US100",
+   "richtung": -1,
+   "entry": 27872.7,
+   "stop": 27908.0,
+   "size": 0.152,
+   "dist": 34.9,
+   "opened_utc": "2026-12-30 14:25:13.480000"
+  }
+ ],
  "zusammenfassung": {
   "trades": 2,
   "pf_r": 0.0,
@@ -91,6 +103,6 @@
  ],
  "blick": {
   "markt": "US100",
-  "kurs": 27896.6
+  "kurs": 27859.2
  }
 }

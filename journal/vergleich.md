@@ -29,8 +29,8 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 7 | -3,21 | -32 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 264 Trades, +25,40 R, Gewinnfaktor 1,18. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 147 von 100 Demo-Trades, 57 von 61 Tagen.
-Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 147 Trades, +0,08 R, Gewinnfaktor 1,00.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 265 Trades, +26,96 R, Gewinnfaktor 1,19. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 148 von 100 Demo-Trades, 57 von 61 Tagen.
+Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 148 Trades, +1,64 R, Gewinnfaktor 1,02.
 Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld (suche/VORAB_prueftage.yaml).
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
 
@@ -41,7 +41,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Bot | Konto | seit | Demo-Trades | Summe | Gewinnfaktor | Demo-€ | Urteil laut Bot | Regeldatei | Aufstieg |
 |---|---|---|---|---|---|---|---|---|---|
 | Nasdaq Eröffnungskerze | Account 1 | 2026-11-10 | 1 | -1,01 R | 0,00 | -5,05 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 1 von 100 Demo-Trades, 50 von 61 Tagen |
-| DAX Eröffnungskerze | Account 1 | 2026-11-10 | 9 | -3,25 R | 0,54 | -16,48 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 9 von 100 Demo-Trades, 50 von 61 Tagen |
+| DAX Eröffnungskerze | Account 1 | 2026-11-10 | 10 | -1,69 R | 0,76 | -8,81 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 10 von 100 Demo-Trades, 50 von 61 Tagen |
 | Nikkei letzte halbe Stunde (Standby) | Account 1 | 2026-11-10 | 10 | -0,49 % | 0,40 | -0,15 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_scalping_opens.yaml | 10 von 100 Demo-Trades, 50 von 61 Tagen |
 | Gold-Staffel, genauere Einstiege | Account 1 | 2026-12-25 | 6 | -1,07 R | 0,61 | -5,30 | läuft (6 von 40 Trades) | suche/VORAB_gold_praezise.yaml | 6 von 100 Demo-Trades, 5 von 61 Tagen |
 | Gold Groß-Box (Regel geändert am 25.12.2026, vorher 51 Trades und +10,80 R) | Account 6 | 2026-12-25 | 8 | -0,72 R | 0,76 | -3,20 | läuft (8 von 40 Trades) | suche/VORAB_gold_grossbox_trend.yaml | 8 von 100 Demo-Trades, 5 von 61 Tagen |
@@ -71,7 +71,7 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | Öl nach einem Kriegsschock | US500 | 2026-12-25 | 0 | +0,00 R | – | +0,00 | läuft (0 von 40 Trades) | suche/VORAB_oel_schock.yaml | 0 von 100 Demo-Trades, 5 von 61 Tagen |
 | US100 vor dem Börsenstart | Account 2 | 2026-12-28 | 2 | -2,04 R | 0,00 | -10,10 | übt (2 von 100 Trades) | suche/VORAB_us100_vorboerse.yaml | 2 von 100 Demo-Trades, 2 von 61 Tagen |
 | Ausbruch aus dem 2-Std.-Band | Account 4 | 2026-12-25 | 1 | +0,23 R | – | +1,11 | läuft (1 von 40 Trades) | suche/VORAB_band_ausbruch2h.yaml | 1 von 100 Demo-Trades, 5 von 61 Tagen |
-| Nachlegen beim Comeback | Account 1 | 2026-12-25 | 1 | -0,03 R | 0,00 | -0,16 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_nachlegen_bot.yaml | 1 von 100 Demo-Trades, 5 von 61 Tagen |
+| Nachlegen beim Comeback | Account 1 | 2026-12-25 | 2 | +0,76 R | 23,65 | +3,76 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_nachlegen_bot.yaml | 2 von 100 Demo-Trades, 5 von 61 Tagen |
 | Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 117 | +25,32 R | 1,33 | +129,59 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 117 von 100 Demo-Trades, 50 von 61 Tagen. Hand-Bot, Regel-Ausstiege 102 Trades -2,10 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

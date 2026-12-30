@@ -1,45 +1,12 @@
 {
  "format": 1,
  "start": "2026-12-25T19:06:06",
- "kopien": {
-  "00000000-7db1-fe61-049c-70190015549e": {
-   "quelle": "scalp-de40",
-   "quelle_deal": "00000000-7db1-fe61-049c-70190015549e",
-   "epic": "DE40",
-   "richtung": 1,
-   "size": 0.074,
-   "stop": 26529.2,
-   "ziel": 27027.5,
-   "margin_eur": 98.41,
-   "risiko_eur": 4.95,
-   "plan": {
-    "trade": "00000000-7db1-fe61-049c-70190015549e",
-    "einsatz": 1.0,
-    "anteil": 1.0,
-    "quelle_entry": 26573.9,
-    "erster_stop": 26529.2,
-    "tief_ab": "2026-12-30T11:00:00",
-    "signal_ab": "2026-12-30T13:15:00",
-    "stand_r": 0.499,
-    "ziel_eur": 5.0
-   },
-   "dealId": "00000000-7db3-b21d-049c-70190015549e",
-   "entry": 26596.1,
-   "stop_start": 26529.2,
-   "stop_quelle": 26529.2,
-   "ziel_quelle": 27027.5,
-   "quelle_konto": "…5310",
-   "lot": 1.0,
-   "eur_rate": 1.0,
-   "opened_utc": "2026-12-30T13:17:31",
-   "quelle_opened_utc": "2026-12-30T08:18:46"
-  }
- },
+ "kopien": {},
  "gesehen": {},
- "summe_eur": -0.16,
- "summe_r": 0.1972,
- "trades": 2,
- "hoechst": 500.71,
+ "summe_eur": 3.76,
+ "summe_r": 0.9894,
+ "trades": 3,
+ "hoechst": 503.76,
  "beobachtet": {
   "00000000-7dbf-34bd-049c-70750015549e": {
    "quelle": "tokio-usdjpy",
@@ -49,7 +16,7 @@
    "stop": 162.8,
    "dist": 0.164,
    "opened_utc": "2026-12-30T04:20:41",
-   "bis": "2026-12-30T16:25:00"
+   "bis": "2026-12-30T16:40:00"
   },
   "00000000-7da5-2311-049c-701a0015549e": {
    "quelle": "gold-zonen",
@@ -59,24 +26,11 @@
    "stop": 3594.93,
    "dist": 27.22,
    "opened_utc": "2026-12-30T05:32:25",
-   "bis": "2026-12-30T16:25:00"
-  },
-  "00000000-7db1-fe61-049c-70190015549e": {
-   "quelle": "scalp-de40",
-   "epic": "DE40",
-   "richtung": 1,
-   "entry": 26573.9,
-   "stop": 26529.2,
-   "dist": 44.7,
-   "opened_utc": "2026-12-30T08:18:46",
-   "bis": "2026-12-30T13:10:00",
-   "tief_ab": "2026-12-30T11:00:00",
-   "signal_ab": "2026-12-30T13:15:00",
-   "erledigt": "2026-12-30T13:17:31"
+   "bis": "2026-12-30T16:40:00"
   }
  },
  "vorab": "VORAB_nachlegen_bot.yaml",
- "stand": "2026-12-30T16:32:25",
+ "stand": "2026-12-30T16:47:25",
  "versuche": {},
  "standby": null,
  "hedging_versuch": "2026-12-25T19:06:06",

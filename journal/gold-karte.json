@@ -2,9 +2,9 @@
  "bot": "gold-karte",
  "name": "Gold-Karte",
  "konto": "Account 3",
- "stand": "2026-12-30T11:02:59",
+ "stand": "2026-12-30T12:02:46",
  "start": "2026-12-25T12:34:59",
- "status": "1 Kopie offen, gedachter Kontostand 499.28 € nach 15 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 499.28 € nach 15 fertigen Kopien",
  "regel": "Kopiert Groß-Box, Gold-Bot C/B, Gold-Zonen und den Gold 4-Std.-Ausbruch, klar schlechte Trades nur mit halbem Einsatz. Welche das sind, sagt eine Karte aus 22 Lagen (Uhrzeit, Trends, Unruhe, Stop, andere offene Gold-Trades, Dollar und mehr), die jeden Monat neu lernt. 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
  "test": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
@@ -35,6 +35,30 @@
    "risiko_eur": 4.92,
    "margin_eur": 30.2,
    "opened_utc": "2026-12-30T05:47:35"
+  },
+  {
+   "quelle": "gold-grossbox",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3534.72,
+   "stop": 3562.78,
+   "ziel": 3507.1,
+   "size": 0.06,
+   "risiko_eur": 1.59,
+   "margin_eur": 10.0,
+   "opened_utc": "2026-12-30T12:02:46"
+  },
+  {
+   "quelle": "gold-grossbox",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3534.75,
+   "stop": 3562.65,
+   "ziel": null,
+   "size": 0.12,
+   "risiko_eur": 3.16,
+   "margin_eur": 20.0,
+   "opened_utc": "2026-12-30T12:02:46"
   }
  ],
  "zusammenfassung": {
@@ -350,6 +374,7 @@
    },
    "r_roh": -0.0056,
    "gebuehr_r": 0.0024,
+   "exit_geprueft": true,
    "stuecke": 1
   }
  ]

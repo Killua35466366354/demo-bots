@@ -7,18 +7,43 @@
   "US100": {
    "trade": null,
    "versuch": null,
-   "orders": null,
-   "letzter_tag": "2026-12-29",
+   "orders": {
+    "tag": "2026-12-30",
+    "gelegt_utc": "2026-12-30T14:16:50",
+    "long": {
+     "tag": "2026-12-30",
+     "size": 0.152,
+     "dist": 34.9,
+     "lot": 1.0,
+     "eur_rate": 1.060985,
+     "dealId": "00000000-7dd6-a089-049c-701a0015549e",
+     "level": 27908.0,
+     "stop": 27873.1,
+     "ziel": null
+    },
+    "short": {
+     "tag": "2026-12-30",
+     "size": 0.152,
+     "dist": 34.9,
+     "lot": 1.0,
+     "eur_rate": 1.060985,
+     "dealId": "00000000-7dd6-a090-049c-701a0015549e",
+     "level": 27873.1,
+     "stop": 27908.0,
+     "ziel": null
+    }
+   },
+   "letzter_tag": "2026-12-30",
    "letzte_pruefung": {
-    "tag": "2026-12-29",
+    "tag": "2026-12-30",
     "ergebnis": "Stop-Orders liegen",
-    "hoch": 27890.3,
-    "tief": 27836.2,
-    "bid": 27873.3,
+    "hoch": 27906.2,
+    "tief": 27873.1,
+    "bid": 27896.6,
     "spread": 1.8,
-    "dist": 55.9,
+    "dist": 34.9,
     "kerzen": 24,
-    "margin_eur": 123.97
+    "margin_eur": 199.83
    },
    "letzter_schluss": "2026-12-29T14:30:26",
    "gebucht": [
@@ -31,5 +56,5 @@
   "ausfuehrungen": 4,
   "punkte": 2.9
  },
- "stand": "2026-12-29T14:31:55"
+ "stand": "2026-12-30T14:16:50"
 }

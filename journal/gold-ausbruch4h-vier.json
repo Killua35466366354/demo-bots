@@ -3,10 +3,10 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-30T16:01:56",
+ "stand": "2026-12-30T17:02:12",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
- "status": "Start 20 Uhr: Verkauf offen ab 3525.57, Stop 3626.00, 0 von 4 Kerzen fertig",
+ "status": "Start 20 Uhr: Verkauf offen ab 3525.57, Stop 3626.00, 1 von 4 Kerzen fertig",
  "regel": "Die Regel des Gold 4-Std.-Ausbruchs viermal nebeneinander, mit 4-Std.-Kerzen ab 18, 19, 20 und 21 Uhr New York. Jede Startzeit handelt ein Stück mit 1,25 € Risiko, zusammen höchstens 5 €. Stop hinter dem Tief der letzten 10 Kerzen, Ausstieg nach 4 fertigen 4-Std.-Kerzen. Eine Runde aus bis zu vier Stücken zählt als ein Trade.",
  "backtest": "Test bestanden (suche/ergebnis_angehensweisen.md): 2024 bis Oktober 2026 631 Stücke, Gewinnfaktor 2,15, 2026 allein 2,49. In Euro aber nicht mehr als das Original (211 € statt 232 € bei 10 € Risiko), größter Rückgang 12 statt 16 €. Vor 2024 verlor die Regel.",
  "vorab": "suche/VORAB_gold_ausbruch4h_vier.yaml",
@@ -21,7 +21,7 @@
    "size": 0.01,
    "dist": 100.43,
    "opened_utc": "2026-12-30T13:02:06",
-   "kerzen": 0
+   "kerzen": 1
   }
  ],
  "zusammenfassung": {
@@ -108,7 +108,7 @@
   }
  ],
  "blick": {
-  "kurs": 3536.97,
+  "kurs": 3516.72,
   "fehler": [],
   "startzeiten": {
    "0": {
@@ -135,36 +135,13 @@
      "tief_davor": 3530.49,
      "trend": null,
      "dist": null
-    },
-    "signal": {
-     "versatz": 60,
-     "grenze": "2026-12-30 16:00:00",
-     "richtung": 0,
-     "trend": null,
-     "dist": null,
-     "gesperrt": false,
-     "ok": false,
-     "warten": false,
-     "ergebnis": "kein Ausbruch",
-     "kerzen_4h": 1745,
-     "tageskerzen": 282,
-     "schluss": 3537.55,
-     "hoch_davor": 3662.3,
-     "tief_davor": 3530.49,
-     "stunden": 4
     }
    },
    "120": {
-    "naechste_4h_kerze_endet_utc": "2026-12-30 17:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-30 21:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-30 13:00:00",
-     "ergebnis": "Verkauf eröffnet",
-     "richtung": -1,
-     "schluss": 3527.48,
-     "hoch_davor": 3662.3,
-     "tief_davor": 3530.49,
-     "trend": true,
-     "dist": 100.4314
+     "grenze": "2026-12-30 17:00:00",
+     "ergebnis": "ein Stück dieser Startzeit ist offen, höchstens eines gleichzeitig"
     }
    },
    "180": {

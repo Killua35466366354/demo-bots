@@ -2,9 +2,9 @@
  "bot": "gold-karte",
  "name": "Gold-Karte",
  "konto": "Account 3",
- "stand": "2026-12-30T15:02:42",
+ "stand": "2026-12-30T17:02:50",
  "start": "2026-12-25T12:34:59",
- "status": "1 Kopie offen, gedachter Kontostand 495.78 € nach 17 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 495.78 € nach 17 fertigen Kopien",
  "regel": "Kopiert Groß-Box, Gold-Bot C/B, Gold-Zonen und den Gold 4-Std.-Ausbruch, klar schlechte Trades nur mit halbem Einsatz. Welche das sind, sagt eine Karte aus 22 Lagen (Uhrzeit, Trends, Unruhe, Stop, andere offene Gold-Trades, Dollar und mehr), die jeden Monat neu lernt. 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
  "test": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
@@ -35,6 +35,30 @@
    "risiko_eur": 4.92,
    "margin_eur": 30.2,
    "opened_utc": "2026-12-30T05:47:35"
+  },
+  {
+   "quelle": "gold-grossbox",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3516.02,
+   "stop": 3555.76,
+   "ziel": 3476.72,
+   "size": 0.04,
+   "risiko_eur": 1.51,
+   "margin_eur": 6.64,
+   "opened_utc": "2026-12-30T17:02:50"
+  },
+  {
+   "quelle": "gold-grossbox",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3515.88,
+   "stop": 3555.79,
+   "ziel": null,
+   "size": 0.08,
+   "risiko_eur": 3.02,
+   "margin_eur": 13.27,
+   "opened_utc": "2026-12-30T17:02:50"
   }
  ],
  "zusammenfassung": {
@@ -387,6 +411,7 @@
    },
    "r_roh": -0.7359,
    "gebuehr_r": 0.0,
+   "exit_geprueft": true,
    "stuecke": 2
   }
  ]

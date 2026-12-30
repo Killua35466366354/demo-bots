@@ -231,6 +231,55 @@
    "eur_rate": 172.80599999999998,
    "opened_utc": "2026-12-30T04:32:20",
    "quelle_opened_utc": "2026-12-30T04:20:41"
+  },
+  "00000000-7da5-2311-049c-701a0015549e": {
+   "quelle": "gold-zonen",
+   "quelle_deal": "00000000-7da5-2311-049c-701a0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.1,
+   "stop": 3594.93,
+   "ziel": 3295.51,
+   "margin_eur": 16.78,
+   "risiko_eur": 2.74,
+   "verbund": {
+    "zeit": 0.9508,
+    "vorhersage": 0.1371,
+    "merkmale": {
+     "tageszeit": "nacht",
+     "wochentag": "mi",
+     "termin": "sonst",
+     "marktlage": "seitwaerts",
+     "unruhe": "normal"
+    },
+    "pausen": 0,
+    "einspringen": 1.0,
+    "verstaerken": 1.5,
+    "mit": [
+     "gold-ausbruch4h",
+     "gold-grossbox",
+     "uebung-gold"
+    ],
+    "gegen": false,
+    "welt_tipp": null,
+    "welt": 1.0,
+    "gesamt": 1.4262,
+    "konto_eur": 472.6,
+    "basis_eur": 4.726,
+    "platz_eur": 2.8331,
+    "ziel_eur": 2.8331,
+    "begrenzt": "Margin"
+   },
+   "dealId": "00000000-7d94-f4d5-049c-701d0015549e",
+   "entry": 3565.86,
+   "stop_start": 3594.93,
+   "stop_quelle": 3594.93,
+   "ziel_quelle": 3295.51,
+   "quelle_konto": "…2606",
+   "lot": 1.0,
+   "eur_rate": 1.062785,
+   "opened_utc": "2026-12-30T05:47:32",
+   "quelle_opened_utc": "2026-12-30T05:32:25"
   }
  },
  "gesehen": {
@@ -269,7 +318,7 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-30T04:32:20",
+ "stand": "2026-12-30T05:47:32",
  "lage": {
   "GOLD": {
    "tag": "2026-12-30",

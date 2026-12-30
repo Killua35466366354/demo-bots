@@ -2,72 +2,6 @@
  "format": 1,
  "start": "2026-12-25T12:34:59",
  "kopien": {
-  "00000000-7db8-6fad-049c-70210015549e": {
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7db8-6fad-049c-70210015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.12,
-   "stop": 3590.28,
-   "ziel": null,
-   "margin_eur": 20.17,
-   "risiko_eur": 3.14,
-   "karte": {
-    "trade": "00000000-7db8-6f9e-049c-70210015549e",
-    "einsatz": 1.0,
-    "erwartet": 0.1688,
-    "gruende": {
-     "Zone: oben": 0.066,
-     "Andere Bots: allein": -0.058,
-     "4-Std.-Trend: mit": 0.055
-    },
-    "karte": "2026-12-01",
-    "ziel_eur": 3.3663
-   },
-   "dealId": "00000000-7d8e-cfa8-049c-701d0015549e",
-   "entry": 3589.67,
-   "stop_start": 3617.59,
-   "stop_quelle": 3590.28,
-   "ziel_quelle": null,
-   "quelle_konto": "…3678",
-   "lot": 1.0,
-   "eur_rate": 1.067745,
-   "opened_utc": "2026-12-29T12:02:38",
-   "quelle_opened_utc": "2026-12-29T12:01:54"
-  },
-  "00000000-7db9-b663-049c-70210015549e": {
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7db9-b663-049c-70210015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.16,
-   "stop": 3577.83,
-   "ziel": null,
-   "margin_eur": 26.82,
-   "risiko_eur": 3.13,
-   "karte": {
-    "trade": "00000000-7db9-b63d-049c-70210015549e",
-    "einsatz": 1.0,
-    "erwartet": 0.1349,
-    "gruende": {
-     "Zone: oben": 0.066,
-     "Andere Bots: allein": -0.058,
-     "4-Std.-Trend: mit": 0.055
-    },
-    "karte": "2026-12-01",
-    "ziel_eur": 3.28
-   },
-   "dealId": "00000000-7d8f-a172-049c-701d0015549e",
-   "entry": 3578.21,
-   "stop_start": 3598.9,
-   "stop_quelle": 3577.83,
-   "ziel_quelle": null,
-   "quelle_konto": "…3678",
-   "lot": 1.0,
-   "eur_rate": 1.067325,
-   "opened_utc": "2026-12-29T14:47:27",
-   "quelle_opened_utc": "2026-12-29T14:46:58"
-  },
   "00000000-7da1-07a1-049c-701e0015549e": {
    "quelle": "gold-ausbruch4h",
    "quelle_deal": "00000000-7da1-07a1-049c-701e0015549e",
@@ -136,9 +70,9 @@
   }
  },
  "gesehen": {},
- "summe_eur": -5.03,
- "summe_r": -0.5157,
- "trades": 12,
+ "summe_eur": -0.68,
+ "summe_r": 0.8788,
+ "trades": 14,
  "hoechst": 500.0,
  "vorab": "VORAB_gold_karte_bot.yaml",
  "versuche": {},
@@ -214,8 +148,8 @@
   "stichtag": "2026-12-01",
   "trades": 7429,
   "voll": {
-   "trades": 7,
-   "summe_r": 3.46
+   "trades": 9,
+   "summe_r": 5.09
   },
   "klar_schlecht": {
    "trades": 0,
@@ -225,5 +159,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-30T05:47:35"
+ "stand": "2026-12-30T06:02:58"
 }

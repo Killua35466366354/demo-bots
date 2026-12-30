@@ -2,9 +2,9 @@
  "bot": "gold-karte",
  "name": "Gold-Karte",
  "konto": "Account 3",
- "stand": "2026-12-30T05:47:35",
+ "stand": "2026-12-30T06:02:58",
  "start": "2026-12-25T12:34:59",
- "status": "4 Kopien offen, gedachter Kontostand 494.97 € nach 12 fertigen Kopien",
+ "status": "2 Kopien offen, gedachter Kontostand 499.32 € nach 14 fertigen Kopien",
  "regel": "Kopiert Groß-Box, Gold-Bot C/B, Gold-Zonen und den Gold 4-Std.-Ausbruch, klar schlechte Trades nur mit halbem Einsatz. Welche das sind, sagt eine Karte aus 22 Lagen (Uhrzeit, Trends, Unruhe, Stop, andere offene Gold-Trades, Dollar und mehr), die jeden Monat neu lernt. 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
  "test": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
@@ -19,35 +19,11 @@
  "auslaufend": [],
  "raus": {},
  "kapital_eur": 500,
- "kontostand_gedacht_eur": 494.97,
- "risiko_naechste_kopie_eur": 4.95,
+ "kontostand_gedacht_eur": 499.32,
+ "risiko_naechste_kopie_eur": 4.99,
  "hedging": true,
  "standby": null,
  "offen": [
-  {
-   "quelle": "gold-grossbox",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3589.67,
-   "stop": 3590.28,
-   "ziel": null,
-   "size": 0.12,
-   "risiko_eur": 3.14,
-   "margin_eur": 20.17,
-   "opened_utc": "2026-12-29T12:02:38"
-  },
-  {
-   "quelle": "gold-grossbox",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3578.21,
-   "stop": 3577.83,
-   "ziel": null,
-   "size": 0.16,
-   "risiko_eur": 3.13,
-   "margin_eur": 26.82,
-   "opened_utc": "2026-12-29T14:47:27"
-  },
   {
    "quelle": "gold-ausbruch4h",
    "epic": "GOLD",
@@ -74,19 +50,19 @@
   }
  ],
  "zusammenfassung": {
-  "trades": 5,
-  "summe_r": -1.64,
-  "gewinnfaktor": 0.26,
-  "pf_r": 0.26,
-  "summe_eur": -7.89,
+  "trades": 7,
+  "summe_r": -0.05,
+  "gewinnfaktor": 0.98,
+  "pf_r": 0.98,
+  "summe_eur": -0.68,
   "urteil": "Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3"
  },
  "karte": {
   "stichtag": "2026-12-01",
   "trades": 7429,
   "voll": {
-   "trades": 7,
-   "summe_r": 3.46
+   "trades": 9,
+   "summe_r": 5.09
   },
   "klar_schlecht": {
    "trades": 0,
@@ -276,6 +252,78 @@
    "r_roh": -0.2061,
    "gebuehr_r": 0.0076,
    "exit_geprueft": true,
+   "stuecke": 2
+  },
+  {
+   "id": "gold-karte",
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7db8-6fad-049c-70210015549e",
+   "dealId": "00000000-7d8e-cfa8-049c-701d0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.12,
+   "entry": 3589.67,
+   "stop_start": 3617.59,
+   "stop": 3590.28,
+   "ziel": null,
+   "exit": 3566.32,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-29T12:02:38",
+   "closed_utc": "2026-12-30T06:02:58",
+   "risiko_eur": 4.45,
+   "r": 0.8674,
+   "eur": 3.85,
+   "karte": {
+    "trade": "00000000-7db8-6f9e-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.1688,
+    "gruende": {
+     "Zone: oben": 0.066,
+     "Andere Bots: allein": -0.058,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 3.3663
+   },
+   "r_roh": 0.8363,
+   "gebuehr_r": 0.0049,
+   "stuecke": 2
+  },
+  {
+   "id": "gold-karte",
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7db9-b663-049c-70210015549e",
+   "dealId": "00000000-7d8f-a172-049c-701d0015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.16,
+   "entry": 3578.21,
+   "stop_start": 3598.9,
+   "stop": 3577.83,
+   "ziel": null,
+   "exit": 3566.32,
+   "grund": "Quelle zu",
+   "geschaetzt": false,
+   "opened_utc": "2026-12-29T14:47:27",
+   "closed_utc": "2026-12-30T06:02:58",
+   "risiko_eur": 4.68,
+   "r": 0.7223,
+   "eur": 3.36,
+   "karte": {
+    "trade": "00000000-7db9-b63d-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.1349,
+    "gruende": {
+     "Zone: oben": 0.066,
+     "Andere Bots: allein": -0.058,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 3.28
+   },
+   "r_roh": 0.5747,
+   "gebuehr_r": 0.0064,
    "stuecke": 2
   }
  ]

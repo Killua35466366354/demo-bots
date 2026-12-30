@@ -2,11 +2,11 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2026-12-30T04:02:08",
+ "stand": "2026-12-30T05:02:04",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
- "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2026-12-30 04:00 UTC): Schluss im Band oder RSI nicht extrem",
+ "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2026-12-30 05:00 UTC): Schluss im Band oder RSI nicht extrem",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -292,25 +292,25 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2026-12-30 05:00:00",
+  "naechste_stunde_endet_utc": "2026-12-30 06:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-30 04:00:00",
+     "grenze": "2026-12-30 05:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 47821.35,
-     "mitte": 48130.815,
-     "oben": 48558.758596,
-     "unten": 47702.871404,
-     "rsi": 37.118825,
-     "atr": 333.862062,
+     "schluss": 47854.55,
+     "mitte": 48093.0625,
+     "oben": 48476.275458,
+     "unten": 47709.849542,
+     "rsi": 38.401573,
+     "atr": 338.879057,
      "dist": null
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2026-12-30 04:00:00",
+     "grenze": "2026-12-30 05:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -318,32 +318,32 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 47821.35,
-     "mitte": 48130.815,
-     "oben": 48558.758596,
-     "unten": 47702.871404,
-     "rsi": 37.118825,
-     "atr": 333.862062
+     "schluss": 47854.55,
+     "mitte": 48093.0625,
+     "oben": 48476.275458,
+     "unten": 47709.849542,
+     "rsi": 38.401573,
+     "atr": 338.879057
     },
-    "kurs": 47836.05
+    "kurs": 47965.2
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2026-12-30 04:00:00",
+     "grenze": "2026-12-30 05:00:00",
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "richtung": 0,
-     "schluss": 1536.49,
-     "mitte": 1540.859,
-     "oben": 1556.489867,
-     "unten": 1525.228133,
-     "rsi": 42.743161,
-     "atr": 11.37403,
+     "schluss": 1541.16,
+     "mitte": 1540.0225,
+     "oben": 1553.569905,
+     "unten": 1526.475095,
+     "rsi": 47.450353,
+     "atr": 11.431599,
      "dist": null
     },
     "signal": {
      "markt": "ETHUSD",
-     "grenze": "2026-12-30 04:00:00",
+     "grenze": "2026-12-30 05:00:00",
      "richtung": 0,
      "dist": null,
      "ziel_abstand": null,
@@ -351,14 +351,14 @@
      "warten": false,
      "ergebnis": "Schluss im Band oder RSI nicht extrem",
      "tage": 40,
-     "schluss": 1536.49,
-     "mitte": 1540.859,
-     "oben": 1556.489867,
-     "unten": 1525.228133,
-     "rsi": 42.743161,
-     "atr": 11.37403
+     "schluss": 1541.16,
+     "mitte": 1540.0225,
+     "oben": 1553.569905,
+     "unten": 1526.475095,
+     "rsi": 47.450353,
+     "atr": 11.431599
     },
-    "kurs": 1537.25
+    "kurs": 1544.67
    }
   }
  }

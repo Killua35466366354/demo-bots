@@ -1,41 +1,7 @@
 {
  "format": 1,
  "start": "2026-12-25T12:34:59",
- "kopien": {
-  "00000000-7da5-2311-049c-701a0015549e": {
-   "quelle": "gold-zonen",
-   "quelle_deal": "00000000-7da5-2311-049c-701a0015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.18,
-   "stop": 3567.71,
-   "ziel": 3295.51,
-   "margin_eur": 30.2,
-   "risiko_eur": 4.92,
-   "karte": {
-    "trade": "00000000-7da5-2311-049c-701a0015549e",
-    "einsatz": 1.0,
-    "erwartet": 0.1263,
-    "gruende": {
-     "Vortagskerze: mit": -0.07,
-     "Tag: Mi": -0.068,
-     "Seite: Verkauf": -0.044
-    },
-    "karte": "2026-12-01",
-    "ziel_eur": 4.95
-   },
-   "dealId": "00000000-7d94-f4fb-049c-701d0015549e",
-   "entry": 3565.84,
-   "stop_start": 3594.93,
-   "stop_quelle": 3567.71,
-   "ziel_quelle": 3295.51,
-   "quelle_konto": "…2606",
-   "lot": 1.0,
-   "eur_rate": 1.062785,
-   "opened_utc": "2026-12-30T05:47:35",
-   "quelle_opened_utc": "2026-12-30T05:32:25"
-  }
- },
+ "kopien": {},
  "gesehen": {
   "00000000-7e12-4c16-049c-70210015549e": {
    "bot": "gold-grossbox",
@@ -53,9 +19,9 @@
    "grund": "Quelle beim Broker schon zu"
   }
  },
- "summe_eur": -11.95,
- "summe_r": -3.5703,
- "trades": 23,
+ "summe_eur": -12.34,
+ "summe_r": -3.6489,
+ "trades": 24,
  "hoechst": 500.0,
  "vorab": "VORAB_gold_karte_bot.yaml",
  "versuche": {},
@@ -146,8 +112,8 @@
   "stichtag": "2026-12-01",
   "trades": 7429,
   "voll": {
-   "trades": 13,
-   "summe_r": 3.68
+   "trades": 15,
+   "summe_r": 2.66
   },
   "klar_schlecht": {
    "trades": 0,
@@ -157,5 +123,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-31T02:47:22"
+ "stand": "2026-12-31T03:02:56"
 }

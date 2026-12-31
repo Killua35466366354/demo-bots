@@ -3,7 +3,7 @@
  "name": "Gold 4-Std.-Ausbruch, vier Startzeiten (Zwilling)",
  "original": "gold-ausbruch4h",
  "konto": "Account 7",
- "stand": "2026-12-31T02:02:08",
+ "stand": "2026-12-31T03:02:07",
  "start": "2026-12-22T06:18:05",
  "pausiert": null,
  "status": "Start 19 Uhr: Verkauf offen ab 3520.11, Stop 3626.31, 1 von 4 Kerzen fertig. Start 20 Uhr: Verkauf offen ab 3525.57, Stop 3626.00, 3 von 4 Kerzen fertig. Start 21 Uhr: Verkauf offen ab 3517.58, Stop 3625.39, 2 von 4 Kerzen fertig",
@@ -130,14 +130,37 @@
   }
  ],
  "blick": {
-  "kurs": 3533.7,
+  "kurs": 3568.13,
   "fehler": [],
   "startzeiten": {
    "0": {
-    "naechste_4h_kerze_endet_utc": "2026-12-31 03:00:00",
+    "naechste_4h_kerze_endet_utc": "2026-12-31 07:00:00",
     "letzte_pruefung": {
-     "grenze": "2026-12-30 23:00:00",
-     "ergebnis": "Sperre zur ersten Minute nach der Kerze (Handelspause oder Termin)"
+     "grenze": "2026-12-31 03:00:00",
+     "ergebnis": "kein Ausbruch",
+     "richtung": 0,
+     "schluss": 3568.48,
+     "hoch_davor": 3649.14,
+     "tief_davor": 3513.45,
+     "trend": null,
+     "dist": null
+    },
+    "signal": {
+     "versatz": 0,
+     "grenze": "2026-12-31 03:00:00",
+     "richtung": 0,
+     "trend": null,
+     "dist": null,
+     "gesperrt": false,
+     "ok": false,
+     "warten": false,
+     "ergebnis": "kein Ausbruch",
+     "kerzen_4h": 1688,
+     "tageskerzen": 282,
+     "schluss": 3568.48,
+     "hoch_davor": 3649.14,
+     "tief_davor": 3513.45,
+     "stunden": 4
     }
    },
    "60": {

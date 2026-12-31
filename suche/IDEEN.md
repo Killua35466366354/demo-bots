@@ -99,11 +99,15 @@ Bots steht nach jedem Lauf in `journal/vergleich.md`.
 | Kombi-Konto je Monat, Woche und Tag ansehen | im Cockpit | Cockpit |
 | Profite aller Demo-Bots abgleichen und bewerten | live ab diesem PR | `suche/vergleich.py`, `journal/vergleich.md` |
 | Profitables zusammenführen und mit echtem Geld auf ein Konto | Regel vorab festgelegt, entscheiden wird Kiron | `VORAB_aufstieg_alle.yaml` (seit 18.11.2026, vorher `VORAB_aufstieg.yaml`) |
-| Viele Strategien, die nicht gleichzeitig verlieren | **offen**, siehe N2 | |
+| Viele Strategien, die nicht gleichzeitig verlieren | gemacht, siehe N2 | `docs/bots/README.md`, `docs/bots/verbund.md` |
 | Gewinnquote 30/70 und ähnliche Verlustserien | teilweise: Pause nach Verlusten kostet mehr; Verlustserien gemeinsam siehe N2 | |
-| Monatsinformationen für Trades | **offen**, siehe N5 | |
+| Monatsinformationen für Trades | durchgefallen, siehe N5 | `suche/VERWORFEN.md` |
 
-## 3. Offene Ideen
+## 3. Offene Ideen vom November (Stand 31.12.2026: alle sechs beantwortet)
+
+N1 Risiko nach Schwankung verteilen war nicht besser als überall 1 % (Sharpe 0,79 statt 0,82, am 22.12.2026 noch einmal mit zwei anderen Arten, nicht
+bestanden). N2 beantwortet der Bot-Rat jede Woche, die Gold-Bots verlieren oft gemeinsam. N3 und N4 haben sich mit dem Ende der Vortag-Regel erledigt. N5
+Monatswechsel fiel dreimal durch (`suche/VERWORFEN.md`). N6 läuft oder ist beendet, siehe `docs/bots/README.md`. Die Tabelle bleibt als Beleg stehen.
 
 | Nr. | Idee | Warum | Kosten |
 |---|---|---|---|
@@ -114,7 +118,7 @@ Bots steht nach jedem Lauf in `journal/vergleich.md`.
 | N5 | Monatswechsel bei Indizes: um den Monatswechsel long US500/US100 | Bekannter Kalender-Effekt bei Aktienindizes; das Monatsende bei Devisen (Runde 9) ist durchgefallen, bei Indizes noch nie gerechnet | mittel: ein Workflow-Lauf |
 | N6 | Vorwärtstest der 4 abgeschalteten, aber bestandenen Strategien auf freien Konten (Brent, Dow-Rücksetzer, London GBP/USD, Noise USD/JPY) | Nur Demo-Geld; echte Trades zeigen, ob sie mehr als Zufall sind | **Kiron hat am 05.11.2026 Ja gesagt**, läuft als Labor |
 
-## 4. Nächste Tests in dieser Reihenfolge
+## 4. Nächste Tests in dieser Reihenfolge (Stand November, erledigt)
 
 1. N3 am Samstag im Wochen-Check-Thread, damit nichts doppelt läuft.
 2. N2 und N1 zusammen, in einer vorab festgelegten Datei, lokal auf den Trades der Bewertung.
@@ -692,3 +696,12 @@ vom Anpassen kommt ein Zehntel an. Daraus entstand die Strategie-Werkstatt (`doc
 
 **Wann verdienen die Rücksetzer und Noise Nasdaq?** (Kirons Frage vom 26.12.2026, 08:23 UTC). 294 Trades nach Monat, Wochentag, Uhrzeit, Ruhe, Trend und VIX zerlegt, dann drei Zeichen und ein Einsatz nach Lage versiegelt geprüft, 0 von 4
 bestanden (`suche/ergebnis_ruecksetzer_lagen.md`). Monate sind Zufall. In den nie angesehenen Jahren 2019 und 2021 waren gerade die Rücksetzer-Käufe die besten, die das Zeichen gestrichen hätte. Kein Bot ändert sich. Nicht noch einmal auf 2015 bis 10/2026 rechnen.
+
+**Merkt man, wenn eine Strategie nachlässt?** (Kirons Worte vom 26.12.2026, 08:36 UTC). Zehn Maße mit gewürfelten Trades von 16 Bots verglichen. "Gewinnfaktor der letzten 20 Trades unter 1,0" trifft im ersten Jahr 77 von 100 Bots,
+die noch halb so gut sind wie im Rückblick, und 78 von 100, die nichts mehr können. Am besten war die laufende Fehlsumme gegen den halben Vorteil. Daraus entstand der Vorteils-Wächter (`docs/bots/vorteil.md`), nur Anzeige.
+
+**Verlierer aus dem Archiv umdrehen** (Kirons Worte vom 26.12.2026, 08:36 UTC). 562 Einträge durchgesehen, fünf genau andersherum gerechnet, 0 von 5 bestanden. Am besten war Gold weit weg vom 20-Tage-Schnitt mit der Bewegung (ab 2024
+Gewinnfaktor 1,32 mit 90 Trades, besser als 83 von 100 Zufallsläufen). Mitgehen war bei Gold immer besser als Dagegenhalten, reicht aber nicht über den Anstieg von Gold selbst hinaus. Nicht mit anderen Grenzen auf denselben Jahren rechnen.
+
+**Veraltet der Stop eines Bots?** (Anlass Gold-Idee 4, deren fester Stop 2026 viel zu eng war). Bei allen 17 Bots mit Trade-Liste ist der Stop so weit wie 2022, gemessen an der üblichen Stundenbewegung. Nur `uebung-gold-hoch15` hat einen
+festen Anteil vom Kurs, ein mitwachsender Stop war dort nicht besser.

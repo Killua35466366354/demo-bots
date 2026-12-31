@@ -8,7 +8,7 @@
    "epic": "GOLD",
    "richtung": -1,
    "size": 0.18,
-   "stop": 3594.93,
+   "stop": 3567.71,
    "ziel": 3295.51,
    "margin_eur": 30.2,
    "risiko_eur": 4.92,
@@ -27,7 +27,7 @@
    "dealId": "00000000-7d94-f4fb-049c-701d0015549e",
    "entry": 3565.84,
    "stop_start": 3594.93,
-   "stop_quelle": 3594.93,
+   "stop_quelle": 3567.71,
    "ziel_quelle": 3295.51,
    "quelle_konto": "…2606",
    "lot": 1.0,
@@ -107,7 +107,7 @@
    "epic": "GOLD",
    "richtung": -1,
    "size": 0.38,
-   "stop": 3531.27,
+   "stop": 3521.93,
    "ziel": null,
    "margin_eur": 63.13,
    "risiko_eur": 3.3,
@@ -126,13 +126,79 @@
    "dealId": "00000000-7de5-d51e-049c-701d0015549e",
    "entry": 3522.31,
    "stop_start": 3531.27,
-   "stop_quelle": 3531.27,
+   "stop_quelle": 3521.93,
    "ziel_quelle": null,
    "quelle_konto": "…3678",
    "lot": 1.0,
    "eur_rate": 1.060005,
    "opened_utc": "2026-12-30T20:17:27",
    "quelle_opened_utc": "2026-12-30T20:16:55"
+  },
+  "00000000-7e14-d367-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7e14-d367-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.1,
+   "stop": 3535.75,
+   "ziel": 3500.29,
+   "margin_eur": 16.61,
+   "risiko_eur": 1.52,
+   "karte": {
+    "trade": "00000000-7e14-d367-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.3144,
+    "gruende": {
+     "Andere Bots: einig": 0.067,
+     "Zone: oben": 0.066,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 1.5975
+   },
+   "dealId": "00000000-7de7-b4af-049c-701d0015549e",
+   "entry": 3519.32,
+   "stop_start": 3535.75,
+   "stop_quelle": 3535.75,
+   "ziel_quelle": 3500.29,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.0598049999999999,
+   "opened_utc": "2026-12-31T01:17:30",
+   "quelle_opened_utc": "2026-12-31T01:16:56"
+  },
+  "00000000-7e14-d381-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7e14-d381-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.21,
+   "stop": 3535.88,
+   "ziel": null,
+   "margin_eur": 34.87,
+   "risiko_eur": 3.22,
+   "karte": {
+    "trade": "00000000-7e14-d367-049c-70210015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.3144,
+    "gruende": {
+     "Andere Bots: einig": 0.067,
+     "Zone: oben": 0.066,
+     "4-Std.-Trend: mit": 0.055
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 3.3725
+   },
+   "dealId": "00000000-7de7-b4be-049c-701d0015549e",
+   "entry": 3519.3,
+   "stop_start": 3535.88,
+   "stop_quelle": 3535.88,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.0598049999999999,
+   "opened_utc": "2026-12-31T01:17:30",
+   "quelle_opened_utc": "2026-12-31T01:16:56"
   }
  },
  "gesehen": {
@@ -166,6 +232,11 @@
      3623.82,
      3537.27,
      3542.01
+    ],
+    "2026-12-30": [
+     3572.62,
+     3513.45,
+     3525.31
     ]
    },
    "faktor": 0.997574
@@ -186,6 +257,11 @@
      1.06908,
      1.06211,
      1.06272
+    ],
+    "2026-12-30": [
+     1.06328,
+     1.05949,
+     1.05967
     ]
    },
    "faktor": 0.999982
@@ -211,6 +287,11 @@
      7425.9,
      7376.5,
      7390.4
+    ],
+    "2026-12-30": [
+     7411.7,
+     7300.4,
+     7327.7
     ]
    },
    "faktor": 1.000138
@@ -231,5 +312,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-31T01:02:20"
+ "stand": "2026-12-31T01:17:30"
 }

@@ -6,29 +6,49 @@
  "maerkte": {
   "US100": {
    "trade": null,
-   "letzte_grenze": "2026-12-31 19:00:00",
+   "letzte_grenze": "2026-12-31 21:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-31 19:00:00",
+    "grenze": "2026-12-31 21:00:00",
     "ergebnis": "keine Lage"
    }
   },
   "US500": {
    "trade": null,
-   "letzte_grenze": "2026-12-31 19:00:00",
+   "letzte_grenze": "2026-12-31 21:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-31 19:00:00",
+    "grenze": "2026-12-31 21:00:00",
     "ergebnis": "keine Lage"
    }
   },
   "USDJPY": {
-   "trade": null,
-   "letzte_grenze": "2026-12-31 19:00:00",
+   "trade": {
+    "id": "USDJPY 2026-12-31T21:00",
+    "markt": "USDJPY",
+    "epic": "USDJPY",
+    "richtung": 1,
+    "grenze": "2026-12-31 21:00:00",
+    "dealId": "00000000-7e26-64f7-049c-701e0015549e",
+    "size": 2600.0,
+    "entry": 162.985,
+    "stop": 162.656,
+    "ziel": null,
+    "dist": 0.32204,
+    "opened_utc": "2026-12-31T21:02:04",
+    "spaet_min": 2.1,
+    "bis_utc": "2027-01-01 05:00:00",
+    "satz_nacht": 0.02,
+    "lot": 1.0,
+    "eur_rate": 171.75349999999997,
+    "margin_eur": 82.24
+   },
+   "letzte_grenze": "2026-12-31 21:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-31 19:00:00",
-    "ergebnis": "keine Lage"
+    "grenze": "2026-12-31 21:00:00",
+    "ergebnis": "Kauf eröffnet",
+    "trend": 1
    },
    "letzter_schluss": "2026-12-28T15:01:54"
   }
  },
- "stand": "2026-12-31T19:01:46"
+ "stand": "2026-12-31T21:02:04"
 }

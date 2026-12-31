@@ -18,7 +18,7 @@ Verglichen wird jeder Demo-Trade mit dem halben Vorteil aus dem Rückblick, denn
 | Nasdaq Eröffnungskerze | in Ordnung | 1 | 0 % | 34 % | 32 % | 0,00 | 5 % | 36 von 98 |
 | Gold Groß-Box | in Ordnung | 11 | 46 % | 50 % | 45 % | 0,51 | 4 % | 0 von 21 |
 | US100 vor dem Börsenstart | in Ordnung | 4 | 25 % | 31 % | 27 % | 3,18 | 2 % | 0 von 80 |
-| Ausbruch aus dem 2-Std.-Band | in Ordnung | 1 | 100 % | 54 % | 45 % | – | 0 % | 3 von 37 |
+| Ausbruch aus dem 2-Std.-Band | in Ordnung | 1 | 100 % | 54 % | 45 % | – | 0 % | 0 von 37 |
 | Nachlegen beim Comeback | in Ordnung | 3 | 67 % | 44 % | 30 % | 25,01 | 0 % | 0 von 26 |
 | Nasdaq Noise Long | noch kein Trade | 0 | – | 62 % | 34 % | – | 0 % | 57 von 237 |
 | Tag nach einem VIX-Sprung | in Ordnung | 15 | 67 % | 54 % | 50 % | 4,93 | 0 % | 20 von 156 |

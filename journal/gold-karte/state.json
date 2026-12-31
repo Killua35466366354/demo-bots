@@ -34,72 +34,6 @@
    "eur_rate": 1.062785,
    "opened_utc": "2026-12-30T05:47:35",
    "quelle_opened_utc": "2026-12-30T05:32:25"
-  },
-  "00000000-7e10-d75b-049c-70210015549e": {
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7e10-d75b-049c-70210015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.04,
-   "stop": 3555.76,
-   "ziel": 3476.72,
-   "margin_eur": 6.64,
-   "risiko_eur": 1.51,
-   "karte": {
-    "trade": "00000000-7e10-d75b-049c-70210015549e",
-    "einsatz": 1.0,
-    "erwartet": 0.1649,
-    "gruende": {
-     "Tag: Mi": -0.07,
-     "Andere Bots: einig": 0.067,
-     "Zone: oben": 0.066
-    },
-    "karte": "2026-12-01",
-    "ziel_eur": 1.6533
-   },
-   "dealId": "00000000-7de4-f8b5-049c-701d0015549e",
-   "entry": 3516.02,
-   "stop_start": 3555.76,
-   "stop_quelle": 3555.76,
-   "ziel_quelle": 3476.72,
-   "quelle_konto": "…3678",
-   "lot": 1.0,
-   "eur_rate": 1.059575,
-   "opened_utc": "2026-12-30T17:02:50",
-   "quelle_opened_utc": "2026-12-30T17:02:03"
-  },
-  "00000000-7e10-d779-049c-70210015549e": {
-   "quelle": "gold-grossbox",
-   "quelle_deal": "00000000-7e10-d779-049c-70210015549e",
-   "epic": "GOLD",
-   "richtung": -1,
-   "size": 0.08,
-   "stop": 3555.79,
-   "ziel": null,
-   "margin_eur": 13.27,
-   "risiko_eur": 3.02,
-   "karte": {
-    "trade": "00000000-7e10-d75b-049c-70210015549e",
-    "einsatz": 1.0,
-    "erwartet": 0.1649,
-    "gruende": {
-     "Tag: Mi": -0.07,
-     "Andere Bots: einig": 0.067,
-     "Zone: oben": 0.066
-    },
-    "karte": "2026-12-01",
-    "ziel_eur": 3.3067
-   },
-   "dealId": "00000000-7de4-f8c8-049c-701d0015549e",
-   "entry": 3515.88,
-   "stop_start": 3555.79,
-   "stop_quelle": 3555.79,
-   "ziel_quelle": null,
-   "quelle_konto": "…3678",
-   "lot": 1.0,
-   "eur_rate": 1.059575,
-   "opened_utc": "2026-12-30T17:02:50",
-   "quelle_opened_utc": "2026-12-30T17:02:04"
   }
  },
  "gesehen": {
@@ -107,11 +41,21 @@
    "bot": "gold-grossbox",
    "zeit": "2026-12-31T01:02:20",
    "grund": "Quelle beim Broker schon zu"
+  },
+  "00000000-7e10-d75b-049c-70210015549e": {
+   "bot": "gold-grossbox",
+   "zeit": "2026-12-31T02:47:22",
+   "grund": "Quelle beim Broker schon zu"
+  },
+  "00000000-7e10-d779-049c-70210015549e": {
+   "bot": "gold-grossbox",
+   "zeit": "2026-12-31T02:47:22",
+   "grund": "Quelle beim Broker schon zu"
   }
  },
- "summe_eur": -7.41,
- "summe_r": -1.5583,
- "trades": 21,
+ "summe_eur": -11.95,
+ "summe_r": -3.5703,
+ "trades": 23,
  "hoechst": 500.0,
  "vorab": "VORAB_gold_karte_bot.yaml",
  "versuche": {},
@@ -213,5 +157,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-31T02:02:43"
+ "stand": "2026-12-31T02:47:22"
 }

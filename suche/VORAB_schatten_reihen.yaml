@@ -1,0 +1,46 @@
+# Schatten-Labor: neue Quellen für VIX, VIX3M und die US-Zinsen.
+#
+# Diese Datei ergänzt suche/VORAB_schatten.yaml und ändert dort nichts. Fassungen, Kosten, Hürden, Zählbeginn und Holm bleiben,
+# nur die Herkunft der neuen Tage ist eine andere. Code: suche/schatten.py (lade_quellen, hole_vol, hole_zins).
+#
+# Warum: Die Reihen kamen von FRED, der Datenbank der Notenbank in St. Louis. Deren Bedingungen erlauben keine Abrufe durch
+# Programme. Das hat die Prüfung aller Kursquellen im Projekt am 31.12.2026 gezeigt. FRED selbst hat diese Werte nur
+# übernommen, hier kommen sie jetzt von den Stellen, die sie veröffentlichen.
+#
+# Festgelegt am 31.12.2026. Bis dahin hat das Schatten-Labor noch nichts gezählt und noch nie einen Monat dieser fünf Reihen
+# nachgeladen. Bekannt war vorher nur der Vergleich der Werte (unten unter grundlage), kein Ergebnis einer Strategie. Kiron
+# stimmt den Quellen mit seinem Merge zu. Ohne seinen Merge gilt diese Datei nicht.
+
+format: 1
+schatten_reihen:
+  cboe:                          # VIX und VIX3M, die Börse berechnet beide selbst
+    adresse: "https://cdn.cboe.com/api/global/us_indices/daily_prices/{name}_History.csv"
+    reihen: {VIXCLS: VIX, VXVCLS: VIX3M}
+    nicht_aufheben: >-
+      Die Datei wird bei jeder Zählung frisch gelesen. Die Werte stehen nur im Arbeitsordner der Rechnung, nie im
+      Projektordner und nie in diesem Repo.
+  finanzministerium:             # US-Renditen, 10 und 2 Jahre und die reale Rendite 10 Jahre
+    adresse: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/{datei}-{jahr}.csv"
+    ab_jahr: 2026                # die Grunddateien enden im November 2026
+    reihen:
+      DGS10: [par-yield-curve-rates, "10 Yr"]
+      DGS2: [par-yield-curve-rates, "2 Yr"]
+      DFII10: [par-real-yield-curve-rates, "10 YR"]
+    neues_jahr: >-
+      Die Datei eines neuen Jahres gibt es erst ab der ersten Veröffentlichung im Januar. Fehlt sie beim Laden des Dezembers,
+      zählt der Dezember ohne sie. Fehlt ein älteres Jahr, wird nichts gespeichert.
+  alte_tage: >-
+    Die Grunddateien vom 19.11.2026 (Projektordner, daten/fred/) gelten weiter, ihre Prüfsummen stehen in den versiegelten
+    Regeldateien der Runden. Aus den neuen Quellen kommen nur Tage nach dem letzten Tag der Grunddatei.
+  abgleich:                      # bei jeder Zählung, je Reihe, auf den Tagen, die beide haben
+    gleich_bis: 0.005            # Punkte, die Werte haben zwei Nachkommastellen
+    tage_mindestens: 150
+    anders_hoechstens: 0.01      # Anteil der gemeinsamen Tage
+  wenn_etwas_durchfaellt: >-
+    Passt eine Reihe nicht, bricht der Bau des Arbeitsordners ab. Bekommt eine Reihe keine neuen Werte, fehlt sie im
+    Arbeitsordner, und die Zählung bricht ab. Kiron bekommt eine Zeile. Die Zahlen hier werden danach nicht angepasst.
+  grundlage: >-
+    Vergleich vom 31.12.2026 mit den Grunddateien. VIX 4.279 gemeinsame Tage seit 2010, VIX3M 4.246, die drei Renditen je
+    1.218 Tage seit 2022. Kein einziger Tag ist anders, und keine Quelle hat einen Tag, der der anderen fehlt.
+  bleibt: DIX kommt weiter von squeezemetrics (Abruf durch Programme ist dort erlaubt), die Funding-Sätze weiter von Binance.
+  nie_von_selbst: Diese Datei ändert sich nie. Eine andere Quelle oder andere Zahlen bekommen eine neue Datei.

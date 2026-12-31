@@ -445,3 +445,4 @@ Jede Zeile wird nur angehängt. Prüfsummen stehen hier, bevor gerechnet wird.
 - 2026-12-26 07:58 UTC: VORAB_aufstieg_nachtgebuehr_ergaenzung sha256 315c1a266d969906752b79bcbe64e852d50e6feee99eb61ea96030dc54e2df2e
 - 2026-12-31 08:04 UTC: VORAB_ruecksetzer_lagen sha256 65c0444b261b4a5052698d340dca6a85d9eb6609ef4c189189fc32813a4c5116 (drei Zeichen und ein Einsatz nach Lage für die Rücksetzer und Noise Nasdaq, nur Rückblick, kein Bot. Festgelegt vor der Rechnung)
 - 2026-12-31 10:37 UTC: VORAB_vorteil sha256 959d0f92e6cb865ec941cc5258c0cc98e7736bbe0dd1ed528cadcc5dfcece951
+- 2026-12-31 19:25 UTC: VORAB_schatten_reihen sha256 8914d72f85007d360712fde457abe433b49af4b3452332b2b517523d2e69750b

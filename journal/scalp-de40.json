@@ -4,7 +4,7 @@
  "epic": "DE40",
  "konto": "…5310",
  "konto_name": "Account 1",
- "stand": "2026-12-31T07:48:46",
+ "stand": "2026-12-31T08:18:38",
  "start": "2026-11-10T12:43:38",
  "regel": "Erste 15-Min.-Kerze ab 09:00 Uhr Berlin: grün Long, rot Short, Einstieg danach, Stop am anderen Ende der Kerze, Ziel 10 R, sonst raus um 17:30 Uhr Berlin. Nur wenn der Kurs auf der Seite von Jahres-, Quartals-, Monats- und Wochen-Open liegt (Long darüber, Short darunter). 1 R = 5 €.",
  "vorab": "suche/VORAB_scalping_opens.yaml",
@@ -12,17 +12,17 @@
  "standby": null,
  "offen": null,
  "letzte_entscheidung": {
-  "zeit": "2026-12-30T08:18:44",
-  "tag": "2026-12-30",
-  "action": "open",
-  "why": "Signal",
+  "zeit": "2026-12-31T08:18:38",
+  "tag": "2026-12-31",
+  "action": "none",
+  "why": "Filter: Kurs 26469.7 nicht auf der Short-Seite des jahr-Opens 24503.7",
   "opens": {
    "jahr": 24503.7,
    "quartal": 25095.0,
    "monat": 25450.0,
    "woche": 26452.0
   },
-  "kurs_filter": 26591.2
+  "kurs_filter": 26469.7
  },
  "zusammenfassung": {
   "trades": 10,

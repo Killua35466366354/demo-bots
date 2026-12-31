@@ -22,7 +22,7 @@ Verglichen wird jeder Demo-Trade mit dem halben Vorteil aus dem Rückblick, denn
 | Nasdaq Noise Long | noch kein Trade | 0 | – | 62 % | 34 % | – | 0 % | 57 von 237 |
 | Tag nach einem VIX-Sprung | in Ordnung | 15 | 67 % | 54 % | 50 % | 4,93 | 0 % | 20 von 156 |
 | Tokio-Ausbruch USD/JPY | in Ordnung | 5 | 60 % | 45 % | 40 % | 2,32 | 0 % | 0 von 7 |
-| US100 vor dem Börsenstart | in Ordnung | 3 | 33 % | 31 % | 27 % | 4,77 | 0 % | 1 von 80 |
+| US100 vor dem Börsenstart | in Ordnung | 3 | 33 % | 31 % | 27 % | 4,77 | 0 % | 0 von 80 |
 | Williams %R | in Ordnung | 4 | 100 % | 71 % | 60 % | – | 0 % | 14 von 169 |
 
 Ohne Linie, weil eine geprüfte Trade-Liste fehlt oder der Bot andere kopiert: gold-ausbruch4h-vier, gold-karte, gold-praezise, pine-k5, r5-ruecksetzer-us30, uebung-gold-hoch15, uebung-krypto-us100, v1-regelmaessig, verbund.

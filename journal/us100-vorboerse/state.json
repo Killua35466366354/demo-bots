@@ -5,34 +5,29 @@
  "trades": 3,
  "maerkte": {
   "US100": {
-   "trade": null,
-   "versuch": null,
-   "orders": {
+   "trade": {
+    "id": "US100 2026-12-31 long",
+    "markt": "US100",
+    "epic": "US100",
+    "richtung": 1,
+    "grenze": "2026-12-31 14:15:00",
+    "dealId": "00000000-7e21-31bc-049c-701a0015549e",
+    "size": 0.052,
+    "entry": 27464.7,
+    "stop": 27363.8,
+    "stop_plan": 27363.8,
+    "dist": 100.9,
     "tag": "2026-12-31",
-    "gelegt_utc": "2026-12-31T14:17:16",
-    "long": {
-     "tag": "2026-12-31",
-     "size": 0.052,
-     "dist": 100.9,
-     "lot": 1.0,
-     "eur_rate": 1.057815,
-     "dealId": "00000000-7e21-2ee6-049c-701a0015549e",
-     "level": 27464.7,
-     "stop": 27363.8,
-     "ziel": null
-    },
-    "short": {
-     "tag": "2026-12-31",
-     "size": 0.052,
-     "dist": 100.9,
-     "lot": 1.0,
-     "eur_rate": 1.057815,
-     "dealId": "00000000-7e21-2eed-049c-701a0015549e",
-     "level": 27363.8,
-     "stop": 27464.7,
-     "ziel": null
-    }
+    "opened_utc": "2026-12-31 14:18:01.359000",
+    "satz_nacht": 0.0,
+    "lot": 1.0,
+    "eur_rate": 1.057815,
+    "order_level": 27464.7,
+    "rutschen_ein": 0.0,
+    "zweite": false
    },
+   "versuch": null,
+   "orders": null,
    "letzter_tag": "2026-12-31",
    "letzte_pruefung": {
     "tag": "2026-12-31",
@@ -57,5 +52,5 @@
   "ausfuehrungen": 5,
   "punkte": 3.3
  },
- "stand": "2026-12-31T14:17:16"
+ "stand": "2026-12-31T14:31:42"
 }

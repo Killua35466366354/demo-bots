@@ -29,7 +29,7 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 2026-11 | 8 | -8,12 | -81 € |
 | 2026-12 | 7 | -3,21 | -32 € |
 
-**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 273 Trades, +30,77 R, Gewinnfaktor 1,21. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 152 von 100 Demo-Trades, 58 von 61 Tagen.
+**Gruppe aller Bots (19 feste Mitglieder, davon 1 herausgefallen, suche/VORAB_aufstieg_alle.yaml):** 274 Trades, +30,65 R, Gewinnfaktor 1,21. Aufstieg: ohne Hand-Bots und Hand-Ausstiege: 152 von 100 Demo-Trades, 58 von 61 Tagen.
 Ohne Hand-Bots und Hand-Ausstiege (suche/VORAB_aufstieg_regel.yaml, 18 feste Mitglieder): 152 Trades, -0,07 R, Gewinnfaktor 1,00.
 Ist die Gruppe am 10.03.2027 nicht reif, endet sie als Weg zu echtem Geld (suche/VORAB_prueftage.yaml).
 Aus der Gruppe gefallen: pine-tp3 (Gewinnfaktor 0.52 nach 49 Trades).
@@ -72,6 +72,6 @@ Diese Bots haben ein festes Konto (suche/mitnutzer.py). Sie stehen nicht in der 
 | US100 vor dem Börsenstart | Account 2 | 2026-12-28 | 3 | +7,69 R | 4,77 | +38,57 | übt (3 von 100 Trades) | suche/VORAB_us100_vorboerse.yaml | 3 von 100 Demo-Trades, 3 von 61 Tagen |
 | Ausbruch aus dem 2-Std.-Band | Account 4 | 2026-12-25 | 1 | +0,23 R | – | +1,11 | läuft (1 von 40 Trades) | suche/VORAB_band_ausbruch2h.yaml | 1 von 100 Demo-Trades, 6 von 61 Tagen |
 | Nachlegen beim Comeback | Account 1 | 2026-12-25 | 3 | +0,80 R | 25,01 | +3,98 | Urteil nach VORAB_aufstieg_alle.yaml (einzeln): 100 Demo-Trades, 61 Tage, Gewinnfaktor 1,3 | suche/VORAB_nachlegen_bot.yaml | 3 von 100 Demo-Trades, 6 von 61 Tagen |
-| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 121 | +30,84 R | 1,40 | +156,92 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 121 von 100 Demo-Trades, 51 von 61 Tagen. Hand-Bot, Regel-Ausstiege 106 Trades +3,43 R, Hand-Ausstiege 15 Trades +27,41 R |
+| Pine-Gold Hand auf Account 5 | Account 5 | 2026-11-10 | 122 | +30,73 R | 1,40 | +156,34 | Demo-Vorwärtstest, Urteil nach 40 Trades | suche/VORAB_pine5m_abfang4h.yaml | 122 von 100 Demo-Trades, 51 von 61 Tagen. Hand-Bot, Regel-Ausstiege 107 Trades +3,31 R, Hand-Ausstiege 15 Trades +27,41 R |
 
 Der Gold-Bot zählt hier ab 2026-11-03 09:05 UTC (seit dem Stop 1 x ATR). Der Wochenbericht zählt alle seine Demo-Trades seit dem 31.10.2026, darum kann dort ein Trade mehr stehen.

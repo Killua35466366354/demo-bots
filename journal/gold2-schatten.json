@@ -131,31 +131,37 @@
    "usd_oz": -19.42,
    "r": -1.0,
    "why": "stop"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-31 05:00:00",
+   "in": "2026-12-31 06:00:00",
+   "out": "2026-12-31 07:00:00",
+   "in_px": 3568.36,
+   "out_px": 3560.51,
+   "stop_usd": 23.56,
+   "usd_oz": 7.85,
+   "r": 0.333,
+   "why": "ziel"
   }
  ],
  "start": "2026-11-02 12:00:00",
- "cursor": "2026-12-31 06:00:00",
- "updated_utc": "2026-12-31T07:11:27+00:00",
+ "cursor": "2026-12-31 07:00:00",
+ "updated_utc": "2026-12-31T08:11:39+00:00",
  "open_detail": {
   "side": "short",
-  "signal": "2026-12-31 05:00:00",
-  "atr": 15.71,
-  "in": "2026-12-31 06:00:00",
-  "in_px": 3568.36,
-  "stop": 3591.92,
-  "ziel": 3560.51,
-  "stunden": 1,
-  "jetzt_r": -0.08,
-  "stand": "offen"
+  "signal": "2026-12-31 07:00:00",
+  "atr": 15.16,
+  "stand": "wartet auf die Füllung zur nächsten Eröffnung"
  },
  "richtung": -1,
  "summary": {
-  "trades": 11,
-  "win_pct": 63.6,
-  "sum_r": -1.69,
-  "pf_r": 0.58,
-  "usd_oz": -56.31,
-  "konto_eur": 241.46,
+  "trades": 12,
+  "win_pct": 66.7,
+  "sum_r": -1.36,
+  "pf_r": 0.66,
+  "usd_oz": -48.46,
+  "konto_eur": 243.07,
   "konto_start_eur": 250.0,
   "vorwaerts_ziel": "Auswertung nach 30 Trades: Summe R über 0 und Gewinnfaktor mindestens 1,2"
  },
@@ -167,7 +173,7 @@
  "termine_bis": "2027-12-10 13:30:00",
  "warnungen": [],
  "forexfactory": {
-  "abgerufen_utc": "2026-12-31T07:11:27+00:00",
+  "abgerufen_utc": "2026-12-31T08:11:39+00:00",
   "naechste": [],
   "nicht_in_termine_yaml": [
    "2026-12-30 19:00 FOMC Meeting Minutes"
@@ -185,6 +191,6 @@
  },
  "open": {
   "side": -1,
-  "t_sig": "2026-12-31 05:00:00"
+  "t_sig": "2026-12-31 07:00:00"
  }
 }

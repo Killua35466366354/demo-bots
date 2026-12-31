@@ -1,7 +1,72 @@
 {
  "format": 1,
  "start": "2026-12-25T19:06:06",
- "kopien": {},
+ "kopien": {
+  "00000000-7e12-4c16-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7e12-4c16-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.14,
+   "stop": 3531.27,
+   "ziel": 3512.59,
+   "margin_eur": 23.25,
+   "risiko_eur": 1.56,
+   "plan": {
+    "trade": "00000000-7e12-4c16-049c-70210015549e",
+    "einsatz": 1.0,
+    "anteil": 0.327273,
+    "quelle_entry": 3521.93,
+    "erster_stop": 3531.27,
+    "tief_ab": "2026-12-30T20:20:00",
+    "signal_ab": "2026-12-30T23:55:00",
+    "stand_r": 0.261,
+    "ziel_eur": 1.6363649999999998
+   },
+   "dealId": "00000000-7df6-4a34-049c-70190015549e",
+   "entry": 3519.49,
+   "stop_start": 3531.27,
+   "stop_quelle": 3531.27,
+   "ziel_quelle": 3512.59,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.059715,
+   "opened_utc": "2026-12-31T00:05:35",
+   "quelle_opened_utc": "2026-12-30T20:16:55"
+  },
+  "00000000-7e12-4c2a-049c-70210015549e": {
+   "quelle": "gold-grossbox",
+   "quelle_deal": "00000000-7e12-4c2a-049c-70210015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.3,
+   "stop": 3531.27,
+   "ziel": null,
+   "margin_eur": 49.82,
+   "risiko_eur": 3.33,
+   "plan": {
+    "trade": "00000000-7e12-4c16-049c-70210015549e",
+    "einsatz": 1.0,
+    "anteil": 0.672727,
+    "quelle_entry": 3521.93,
+    "erster_stop": 3531.27,
+    "tief_ab": "2026-12-30T20:20:00",
+    "signal_ab": "2026-12-30T23:55:00",
+    "stand_r": 0.261,
+    "ziel_eur": 3.363635
+   },
+   "dealId": "00000000-7df6-4a43-049c-70190015549e",
+   "entry": 3519.49,
+   "stop_start": 3531.27,
+   "stop_quelle": 3531.27,
+   "ziel_quelle": null,
+   "quelle_konto": "…3678",
+   "lot": 1.0,
+   "eur_rate": 1.059715,
+   "opened_utc": "2026-12-31T00:05:35",
+   "quelle_opened_utc": "2026-12-30T20:16:55"
+  }
+ },
  "gesehen": {},
  "summe_eur": 3.76,
  "summe_r": 0.9894,
@@ -16,7 +81,7 @@
    "stop": 3594.93,
    "dist": 27.22,
    "opened_utc": "2026-12-30T05:32:25",
-   "bis": "2026-12-30T23:40:00"
+   "bis": "2026-12-31T00:00:00"
   },
   "00000000-7e10-d75b-049c-70210015549e": {
    "quelle": "gold-grossbox",
@@ -26,7 +91,7 @@
    "stop": 3555.76,
    "dist": 39.52,
    "opened_utc": "2026-12-30T17:02:03",
-   "bis": "2026-12-30T23:40:00",
+   "bis": "2026-12-31T00:00:00",
    "tief_ab": "2026-12-30T19:15:00"
   },
   "00000000-7e12-4c16-049c-70210015549e": {
@@ -37,12 +102,14 @@
    "stop": 3531.27,
    "dist": 9.34,
    "opened_utc": "2026-12-30T20:16:55",
-   "bis": "2026-12-30T23:40:00",
-   "tief_ab": "2026-12-30T20:20:00"
+   "bis": "2026-12-30T23:50:00",
+   "tief_ab": "2026-12-30T20:20:00",
+   "signal_ab": "2026-12-30T23:55:00",
+   "erledigt": "2026-12-31T00:05:35"
   }
  },
  "vorab": "VORAB_nachlegen_bot.yaml",
- "stand": "2026-12-30T23:47:28",
+ "stand": "2026-12-31T00:05:35",
  "versuche": {},
  "standby": null,
  "hedging_versuch": "2026-12-25T19:06:06",

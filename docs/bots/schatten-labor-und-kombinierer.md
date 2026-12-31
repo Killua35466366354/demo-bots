@@ -39,8 +39,11 @@
 - **Fremde Reihen** (seit 23.12.2026): 15 der 53 Fassungen lesen VIX, VIX3M, US-Zinsen (`DGS10`, `DGS2`, `DFII10`), DIX oder
   die Funding-Sätze von Binance. Bis dahin lud das Labor nur den DIX nach. Die anderen Dateien endeten am 18.11.2026 oder
   früher, neun Fassungen hätten ohne Warnung null Trades gezählt und vier falsche (gefunden vom Verbesserungs-Komitee, bevor
-  zum ersten Mal gezählt wurde). `nachladen` holt jetzt alle als neue Dateien nach `strategie-suche/daten/monate/`, aus
-  denselben Quellen wie in den versiegelten Regeldateien. `daten/fred/` und `krypto/funding/` bleiben unberührt, denn ihre
+  zum ersten Mal gezählt wurde). `nachladen` holt Zinsen, DIX und Funding als neue Dateien nach
+  `strategie-suche/daten/monate/`. Seit dem 31.12.2026 kommen die Zinsen vom US-Finanzministerium und VIX und VIX3M von Cboe
+  (`suche/VORAB_schatten_reihen.yaml`), weil FRED keine Abrufe durch Programme erlaubt. Die Werte von Cboe liest `daten` jedes
+  Mal frisch und legt sie nur in den Arbeitsordner, der darum nie im Repo oder im Kursordner liegen darf. Passt eine neue
+  Quelle auf den gemeinsamen Tagen nicht zur Grunddatei, bricht `daten` ab. `daten/fred/` und `krypto/funding/` bleiben unberührt, denn ihre
   Prüfsummen stehen in versiegelten Regeldateien. `daten` nimmt die alten Werte von dort und hängt nur neuere Tage an.
   `zaehlen` bricht ab, wenn eine Reihe seit dem Zählbeginn mehr als 5 Tage ohne Wert ist (Funding 1 Tag), auch am Ende. Das
   Datum des letzten Werts steht in `suche/ergebnis_schatten.json` unter `fremde_reihen_bis`. Eine neue Reihe gehört in `REIHEN`

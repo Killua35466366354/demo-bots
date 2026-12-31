@@ -269,9 +269,9 @@ class Welt:
         self.konto.anmeldungen += 1
         return self.konto
 
-    def lauf(self, jetzt, send=True, token=TOKEN):
+    def lauf(self, jetzt, send=True, token=TOKEN, kurse_ruhen=None):
         lauf = sb.run(self.st, jetzt, send_orders=send, get=self.netz, token=token, client_fn=self.client_fn,
-                      konto=KONTO1)
+                      konto=KONTO1, kurse_ruhen=kurse_ruhen)
         if send:
             self.st = lauf.st
         return lauf
@@ -415,7 +415,7 @@ def test_meldung_wird_fall_und_besteht_den_filter_noch_am_abend():
     (k,) = w.st["kandidaten"]
     assert (k["id"], k["form"], k["tag_d"], k["einstieg_tag"], k["status"]) == (
         "ABC 2026-12-07", "NT 10-Q", "2026-12-07", "2026-12-08", "bereit")
-    assert k["preis_d"] == 40.0 and k["umsatz_median_mio"] == 40.0
+    assert set(k) == {"id", "ticker", "cik", "firma", "form", "tag_d", "einstieg_tag", "status", "seit"}   # nie Kurs, Umsatz
     assert w.st["zaehler"] == {"meldungen": 3, "ohne_ticker": 2}
     assert w.netz.tiingo_abrufe == [("ABC", "2026-09-28", "2026-12-07")]
     assert w.logins == 0 and TOKEN not in json.dumps(lauf.log)
@@ -821,6 +821,75 @@ def test_alarm_von_tiingo_endet_mit_dem_fall_und_zaehlt_nicht_fuer_den_naechsten
     w.netz.tiingo["TEU"] = 500
     w.lauf(ny("2026-12-08", "21:00"))                          # neuer Fall, neuer Ausfall: die Uhr beginnt neu
     assert w.st["kandidaten"][0]["ticker"] == "TEU" and "alarm" not in w.st
+
+
+def test_kurse_von_tiingo_stehen_in_keiner_datei(tmp_path, monkeypatch, capsys):
+    """Von der Meldung bis zum Ausstieg, bestanden, zu billig und zu wenig Umsatz: Weder die Dateien im Journal noch die
+    Ausgabe des Laufs (öffentlich bei GitHub) nennen einen Kurs oder Umsatz von Tiingo."""
+    kurse = {"ABC": 41.2357, "CHEAP": 3.1379, "THIN": 47.9153}
+    w = Welt()
+    w.netz.tage[sb.url_tag("2026-12-07")] = verzeichnis([("NT 10-Q", "ABC CORP", 222, "2026-12-07"),
+                                                         ("NT 10-Q", "BILLIG", 999, "2026-12-07"),
+                                                         ("NT 10-Q", "DUENN", 1010, "2026-12-07")])
+    stueck = {"ABC": 1_000_003, "CHEAP": 1_000_003, "THIN": 100_003}
+    for t, preis in kurse.items():
+        w.netz.tiingo[t] = tiingo_reihe("2026-12-07", preis=preis, stueck=stueck[t])
+    j, karte = tmp_path / "spaetmelder-short", tmp_path / "spaetmelder-short.json"
+    echt = sb.run
+
+    def ein_lauf(state, jetzt, **k):
+        return echt(w.st, uhr[0], get=w.netz, client_fn=w.client_fn, konto=KONTO1, token=TOKEN, kurse_ruhen=None)
+    monkeypatch.setattr(sb, "run", ein_lauf)
+    monkeypatch.setattr(sb, "JDIR", j)
+    monkeypatch.setattr(sb, "schreiben", lambda lauf, _s=sb.schreiben: _s(lauf, j, karte))
+    ausgabe = ""
+    for tag, zeit in (("2026-12-07", "10:00"), ("2026-12-07", "21:00"), ("2026-12-08", "09:31"),
+                      ("2027-03-05", "15:41")):
+        uhr = [ny(tag, zeit)]
+        if tag == "2027-03-05":                                                # die SEC-Tage dazwischen sind hier egal
+            w.st["sec"]["gesehen_bis"] = "2027-03-04"
+        assert sb.main([]) == 0
+        w.st = json.loads((j / "state.json").read_text(encoding="utf-8"))
+        ausgabe += capsys.readouterr().out
+    faelle = [json.loads(z) for z in (j / "ereignisse.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {f["ticker"]: f["ergebnis"] for f in faelle} == {
+        "ABC": "eroeffnet", "CHEAP": "zu_billig", "THIN": "zu_wenig_umsatz"}
+    assert len((j / "trades.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+    alles = ausgabe + "".join(f.read_text(encoding="utf-8") for f in [*j.iterdir(), karte])
+    for t, preis in kurse.items():
+        assert str(preis) not in alles and f"{preis:.2f}" not in alles
+        assert str(round(preis * stueck[t] / 1e6, 2)) not in alles
+    assert "preis_d" not in alles and "umsatz_median" not in alles
+
+
+def test_abrufe_bei_tiingo_ruhen_ohne_alarm_und_ohne_trade():
+    w = Welt()
+    w.lauf(ny("2026-12-07", "10:00"), kurse_ruhen="Pause")
+    for tag, uhr in (("2026-12-07", "21:00"), ("2026-12-08", "01:00"), ("2026-12-08", "09:31")):
+        lauf = w.lauf(ny(tag, uhr), kurse_ruhen="Pause")
+        (k,) = w.st["kandidaten"]                              # der Fall wird weiter gelesen und gezählt
+        assert k["status"] == "kurse" and k["warte"] == "Pause" and "alarm" not in w.st
+    lauf = w.lauf(ny("2026-12-08", "10:16"), kurse_ruhen="Pause")
+    assert [(e["ergebnis"], e["text"].endswith("(Pause)")) for e in lauf.ereignisse] == [("ohne_kurse", True)]
+    assert w.netz.tiingo_n() == 0 and w.logins == 0 and w.konto.posts() == []
+
+
+def test_ein_offenes_paar_schliesst_auch_wenn_die_abrufe_ruhen():
+    w = Welt()
+    w.bis_paar()
+    w.st["paare"][0]["aus_tag"] = "2026-12-09"
+    lauf = w.lauf(ny("2026-12-09", "15:41"), kurse_ruhen="Pause")
+    assert len(lauf.fertige) == 1 and w.st["paare"] == []
+
+
+def test_im_betrieb_ruhen_die_abrufe_bis_eine_neue_quelle_versiegelt_ist():
+    """Der freie Zugang von Tiingo erlaubt kein Speichern (Bedingungen vom 03.12.2026). Wer die Quelle wechselt, braucht
+    eine neue Regeldatei und ändert diesen Test zusammen mit KURSE_RUHEN."""
+    assert sb.KURSE_RUHEN
+    netz = Welt()
+    lauf = sb.run({}, ny("2026-12-07", "21:00"), get=netz.netz, token=TOKEN, client_fn=netz.client_fn, konto=KONTO1)
+    assert lauf.kurse_ruhen == sb.KURSE_RUHEN
+    assert sb.KURSE_RUHEN in sb.cockpit(lauf.st, [], {})["hinweis"]
 
 
 def test_alarm_ohne_tiingo_schluessel_nur_wenn_ein_fall_wartet():

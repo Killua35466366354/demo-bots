@@ -48,7 +48,7 @@ Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthch
 
 Repository-Secrets (Settings, Secrets and variables, Actions): `CAPITAL_API_KEY`, `CAPITAL_IDENTIFIER`,
 `CAPITAL_API_PASSWORD`, dazu optional `TELEGRAM_BOT_TOKEN` und `TELEGRAM_CHAT_ID` für Meldungen und `HC_PING_KEY` für die
-Alarme. `NTFY_THEMA` und `NTFY_TOKEN` braucht der Gold-Hand-Bot (ruht), `TIINGO_TOKEN` braucht Short nach Spätmeldung.
+Alarme. `NTFY_THEMA` und `NTFY_TOKEN` braucht der Gold-Hand-Bot (ruht), `TIINGO_TOKEN` braucht Short nach Spätmeldung (Abrufe ruhen).
 Repository-Variable `GOLD_BOT_ENABLED` = `true`.
 
 Lokal testen: `pip install -r requirements.txt` und dann `python -m pytest -q`.

@@ -38,7 +38,8 @@
   speichern. Der Bot muss aber über Nacht behalten, ob ein Fall den Filter bestanden hat. Meldungen der SEC liest und zählt
   er weiter, Fälle enden als `ohne_kurse`, ein offenes Paar führt er normal zu Ende. Weiter geht es mit einer Quelle, die
   das Speichern erlaubt, und einer neuen versiegelten Regeldatei. Kurs und Umsatz einer Aktie schreibt er in keine Datei
-  mehr. In sieben Fällen vom Dezember 2026 stehen sie noch in `ereignisse.jsonl`.
+  mehr. Aus den neun Fällen vom Dezember 2026 in `ereignisse.jsonl` sind die beiden Felder entfernt, alles andere steht
+  dort wie vorher.
 - Fehlt das Tagesverzeichnis nach Form (`form.<JJJJMMTT>.idx`), liest er das nach Firmen (`company.<JJJJMMTT>.idx`).
   Es hat dieselben Zeilen (geprüft an fünf Tagen mit 1 bis 125 Spätmeldungen). Vom 07. bis 11.12.2026 gab es bei der
   SEC nur dieses, und der Bot las nichts. Eine Datei, die es nicht gibt, beantwortet die SEC mit 403 und "AccessDenied",

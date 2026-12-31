@@ -32,6 +32,13 @@
   `company_tickers_exchange.json` der SEC. Kurse und Stückzahlen von Tiingo (nicht bereinigt, Secret `TIINGO_TOKEN`,
   höchstens 10 Abrufe je Lauf, 45 je Stunde, 900 je Tag und 480 Aktien im Monat). Fehlt der Kurs vom Tag D noch, fragt
   er nach einer Stunde wieder, bis 10:15 New York am Einstiegstag (danach `ohne_kurse`). Yahoo wird nicht benutzt.
+- Seit dem PR vom 31.12.2026 ruhen die Abrufe bei Tiingo (`KURSE_RUHEN` in `suche/spaetmelder_bot.py`), der Bot eröffnet
+  so lange nichts Neues. Der freie Zugang verbietet seit den Bedingungen vom 03.12.2026
+  ([tiingo.com/tos](https://www.tiingo.com/tos), 1.6(a) und 1.6(c)), Kurse oder daraus gerechnete Ergebnisse dauerhaft zu
+  speichern. Der Bot muss aber über Nacht behalten, ob ein Fall den Filter bestanden hat. Meldungen der SEC liest und zählt
+  er weiter, Fälle enden als `ohne_kurse`, ein offenes Paar führt er normal zu Ende. Weiter geht es mit einer Quelle, die
+  das Speichern erlaubt, und einer neuen versiegelten Regeldatei. Kurs und Umsatz einer Aktie schreibt er in keine Datei
+  mehr. In sieben Fällen vom Dezember 2026 stehen sie noch in `ereignisse.jsonl`.
 - Fehlt das Tagesverzeichnis nach Form (`form.<JJJJMMTT>.idx`), liest er das nach Firmen (`company.<JJJJMMTT>.idx`).
   Es hat dieselben Zeilen (geprüft an fünf Tagen mit 1 bis 125 Spätmeldungen). Vom 07. bis 11.12.2026 gab es bei der
   SEC nur dieses, und der Bot las nichts. Eine Datei, die es nicht gibt, beantwortet die SEC mit 403 und "AccessDenied",

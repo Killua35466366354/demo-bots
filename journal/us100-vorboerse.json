@@ -2,42 +2,30 @@
  "bot": "us100-vorboerse",
  "name": "US100 vor dem Börsenstart",
  "konto": "Account 2",
- "stand": "2026-12-31T14:31:42",
+ "stand": "2026-12-31T14:46:47",
  "start": "2026-12-28T14:16:53",
  "pausiert": null,
- "status": "Kauf offen ab 27464.7, Stop 27363.8, Schluss um 16 Uhr New York",
+ "status": "kein Trade offen. 2026-12-31: Stop-Orders liegen",
  "regel": "Spanne von 8:30 New York bis kurz vor dem Börsenstart. Dann liegen zwei Stop-Orders an beiden Enden, der Stop liegt am anderen Ende, kein Ziel, um 16 Uhr New York zu. Höchstens ein Ausbruch am Tag, 5 € Risiko.",
  "backtest": "Übungs-Bot, kein versiegelter Test bestanden. Rückblick Januar 2024 bis Oktober 2026 760 Trades, Gewinnfaktor 1,18 bei einem Punkt Rutschen und 1,10 bei drei Punkten. Jeder sechste Lauf mit verschobenen Wochen war so gut, es kann Glück sein.",
  "vorab": "suche/VORAB_us100_vorboerse.yaml",
  "vorab_ok": true,
- "offen": [
-  {
-   "id": "US100 2026-12-31 long",
-   "markt": "US100",
-   "epic": "US100",
-   "richtung": 1,
-   "entry": 27464.7,
-   "stop": 27363.8,
-   "size": 0.052,
-   "dist": 100.9,
-   "opened_utc": "2026-12-31 14:18:01.359000"
-  }
- ],
+ "offen": [],
  "zusammenfassung": {
-  "trades": 3,
-  "pf_r": 4.767,
-  "summe_r": 7.69,
-  "trefferquote": 0.333,
-  "summe_eur": 38.57,
+  "trades": 4,
+  "pf_r": 3.178,
+  "summe_r": 6.67,
+  "trefferquote": 0.25,
+  "summe_eur": 33.51,
   "je_markt": {
    "US100": {
-    "trades": 3,
-    "summe_r": 7.692
+    "trades": 4,
+    "summe_r": 6.671
    }
   },
-  "urteil": "übt (3 von 100 Trades)"
+  "urteil": "übt (4 von 100 Trades)"
  },
- "rutschen_punkte": 0.66,
+ "rutschen_punkte": 0.77,
  "letzte_trades": [
   {
    "id": "US100 2026-12-28 short",
@@ -130,10 +118,40 @@
    "rutschen_ein": 0.4,
    "rutschen_stop": null,
    "exit_geprueft": true
+  },
+  {
+   "id": "US100 2026-12-31 long",
+   "markt": "US100",
+   "epic": "US100",
+   "richtung": 1,
+   "grenze": "2026-12-31 14:15:00",
+   "dealId": "00000000-7e21-31bc-049c-701a0015549e",
+   "size": 0.052,
+   "entry": 27464.7,
+   "stop": 27363.8,
+   "dist": 100.9,
+   "opened_utc": "2026-12-31 14:18:01.359000",
+   "spaet_min": null,
+   "kerzen": null,
+   "seite": "Kauf",
+   "exit": 27361.7,
+   "grund": "stop",
+   "closed_utc": "2026-12-31T14:40:03",
+   "naechte": 0,
+   "r_roh": -1.021,
+   "gebuehr_r": 0.0,
+   "r": -1.021,
+   "pnl_waehrung": -5.36,
+   "pnl_eur": -5.06,
+   "tag": "2026-12-31",
+   "order_level": 27464.7,
+   "zweite": false,
+   "rutschen_ein": 0.0,
+   "rutschen_stop": 2.1
   }
  ],
  "blick": {
   "markt": "US100",
-  "kurs": 27487.9
+  "kurs": 27390.1
  }
 }

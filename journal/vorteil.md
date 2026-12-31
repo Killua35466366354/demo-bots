@@ -17,12 +17,12 @@ Verglichen wird jeder Demo-Trade mit dem halben Vorteil aus dem Rückblick, denn
 | Gold-Zonen Bruch | in Ordnung | 11 | 9 % | 18 % | 13 % | 0,73 | 9 % | 0 von 36 |
 | Nasdaq Eröffnungskerze | in Ordnung | 1 | 0 % | 34 % | 32 % | 0,00 | 5 % | 36 von 98 |
 | Gold Groß-Box | in Ordnung | 11 | 46 % | 50 % | 45 % | 0,51 | 4 % | 0 von 21 |
+| US100 vor dem Börsenstart | in Ordnung | 4 | 25 % | 31 % | 27 % | 3,18 | 2 % | 0 von 80 |
 | Ausbruch aus dem 2-Std.-Band | in Ordnung | 1 | 100 % | 54 % | 45 % | – | 0 % | 3 von 37 |
 | Nachlegen beim Comeback | in Ordnung | 3 | 67 % | 44 % | 30 % | 25,01 | 0 % | 0 von 26 |
 | Nasdaq Noise Long | noch kein Trade | 0 | – | 62 % | 34 % | – | 0 % | 57 von 237 |
 | Tag nach einem VIX-Sprung | in Ordnung | 15 | 67 % | 54 % | 50 % | 4,93 | 0 % | 20 von 156 |
 | Tokio-Ausbruch USD/JPY | in Ordnung | 5 | 60 % | 45 % | 40 % | 2,32 | 0 % | 0 von 7 |
-| US100 vor dem Börsenstart | in Ordnung | 3 | 33 % | 31 % | 27 % | 4,77 | 0 % | 0 von 80 |
 | Williams %R | in Ordnung | 4 | 100 % | 71 % | 60 % | – | 0 % | 14 von 169 |
 
 Ohne Linie, weil eine geprüfte Trade-Liste fehlt oder der Bot andere kopiert: gold-ausbruch4h-vier, gold-karte, gold-praezise, pine-k5, r5-ruecksetzer-us30, uebung-gold-hoch15, uebung-krypto-us100, v1-regelmaessig, verbund.

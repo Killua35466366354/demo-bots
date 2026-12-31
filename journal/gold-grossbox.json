@@ -2,10 +2,10 @@
  "bot": "gold-grossbox",
  "name": "Gold Groß-Box (Runde 12d)",
  "konto": "Account 6 …3678",
- "stand": "2026-12-31T01:46:45",
+ "stand": "2026-12-31T02:02:02",
  "start": "2026-11-10T18:47:49",
  "pausiert": null,
- "status": "2 offen (Verkauf ab 3516.24, Verkauf ab 3518.02), große Box: Verkauf, Tagestrend abwärts",
+ "status": "1 offen (Verkauf ab 3516.24), große Box: Verkauf, Tagestrend abwärts",
  "regel": "Große Box aus Runde 12d: 1-Std.-SuperTrend 20/2 und 4-Std.-Strukturbruch gleich, Einstiege nur in Boxrichtung (Boxbeginn, 15-Min.-SuperTrend 20/1,75, 15-Min.-Strukturbruch) und nur mit dem Tagestrend, höchstens 3 offen. Ein Drittel bei 1 R, dann Einstand, der Rest bis zur neuen Box. 5 € Risiko je Trade.",
  "fassung_ab": "2026-12-25T17:33:04",
  "backtest": "Nur mit dem Tagestrend: 01/2024 bis 10/2026 876 Trades (5,9 je Woche), GF 1,34, +142 R, 1,5-fache Kosten 1,26, größter Rückgang 54 R. 2022 und 2023 GF 1,05. Kein Beweis: Es ist die beste von 32 Fassungen, und 2015 bis 2018 half der Trend nicht. Ohne den Tagestrend, Bewertung 2024-26: 11/2024 bis 10/2026 945 Trades (9,1 je Woche), GF 1,25, +113 R, 1,5x Spread 1,19. Größter Rückgang 68 R. Ab 01/2024 GF 1,13, unter der Hürde 1,2. 2024-26 war ein starker Gold-Aufwärtstrend. Berichtigt am 23.12.2026 (Sommer-Uhr, vorher GF 1,21 und +93 R). In den Kerzen fehlt der 25.09.2026. Mit diesem Tag und dem echten Ende der letzten Trades sind es GF 1,23 und +104 R.",
@@ -36,94 +36,24 @@
      "offen": true
     }
    ]
-  },
-  {
-   "id": "2026-12-31T01:15",
-   "art": "c",
-   "richtung": -1,
-   "einstieg_zeit": "2026-12-31 01:15:00",
-   "dist": 17.73,
-   "tp1": false,
-   "einstand": null,
-   "teile": [
-    {
-     "size": 0.09,
-     "entry": 3518.02,
-     "stop": 3535.75,
-     "ziel": 3500.29,
-     "offen": true
-    },
-    {
-     "size": 0.19,
-     "entry": 3518.15,
-     "stop": 3535.88,
-     "ziel": null,
-     "offen": true
-    }
-   ]
   }
  ],
  "zusammenfassung": {
-  "trades": 9,
-  "pf_r": 0.877,
-  "summe_r": -0.36,
-  "trefferquote": 0.556,
-  "summe_eur": -1.61,
-  "urteil": "läuft (9 von 40 Trades)"
+  "trades": 10,
+  "pf_r": 0.656,
+  "summe_r": -1.37,
+  "trefferquote": 0.5,
+  "summe_eur": -6.31,
+  "urteil": "läuft (10 von 40 Trades)"
  },
  "alle_seit_start": {
-  "trades": 60,
-  "pf_r": 1.531,
-  "summe_r": 11.0,
-  "trefferquote": 0.6,
-  "summe_eur": 52.02
+  "trades": 61,
+  "pf_r": 1.46,
+  "summe_r": 9.99,
+  "trefferquote": 0.59,
+  "summe_eur": 47.32
  },
  "letzte_trades": [
-  {
-   "id": "2026-12-28T00:00",
-   "art": "c",
-   "signal": "2026-12-28 00:00:00",
-   "einstieg_zeit": "2026-12-28 00:00:00",
-   "opened_utc": "2026-12-28T00:03:11",
-   "dist": 17.99,
-   "richtung": -1,
-   "seite": "Verkauf",
-   "size": 0.28,
-   "size_geplant": 0.28,
-   "entry": 3617.01,
-   "exit": 3635.06,
-   "closed_utc": "2026-12-28T01:01:50",
-   "r": -1.003,
-   "pnl_usd": -5.05,
-   "pnl_eur": -4.72,
-   "teile": [
-    {
-     "dealId": "00000000-7d6d-f828-049c-70210015549e",
-     "size": 0.09,
-     "entry": 3617.01,
-     "exit": 3635.06,
-     "grund": "stop",
-     "ziel_nr": 1,
-     "closed_utc": "2026-12-28T01:01:50",
-     "selbst": false,
-     "geschaetzt": false
-    },
-    {
-     "dealId": "00000000-7d6d-f846-049c-70210015549e",
-     "size": 0.19,
-     "entry": 3617.01,
-     "exit": 3635.06,
-     "grund": "stop",
-     "ziel_nr": 2,
-     "closed_utc": "2026-12-28T01:01:50",
-     "selbst": false,
-     "geschaetzt": false
-    }
-   ],
-   "erstes_ziel": false,
-   "tagestrend": -1,
-   "tagestrend_tag": "2026-12-24"
-  },
   {
    "id": "2026-12-28T01:45",
    "art": "b",
@@ -535,13 +465,58 @@
    "erstes_ziel": true,
    "tagestrend": -1,
    "tagestrend_tag": "2026-12-29"
+  },
+  {
+   "id": "2026-12-31T01:15",
+   "art": "c",
+   "signal": "2026-12-31 01:15:00",
+   "einstieg_zeit": "2026-12-31 01:15:00",
+   "opened_utc": "2026-12-31T01:16:53",
+   "dist": 17.73,
+   "richtung": -1,
+   "seite": "Verkauf",
+   "size": 0.28,
+   "size_geplant": 0.28,
+   "entry": 3518.11,
+   "exit": 3535.87,
+   "closed_utc": "2026-12-31T02:02:02",
+   "r": -1.002,
+   "pnl_usd": -4.97,
+   "pnl_eur": -4.7,
+   "teile": [
+    {
+     "dealId": "00000000-7e14-d367-049c-70210015549e",
+     "size": 0.09,
+     "entry": 3518.02,
+     "exit": 3535.84,
+     "grund": "stop",
+     "ziel_nr": 1,
+     "closed_utc": "2026-12-31T02:02:02",
+     "selbst": false,
+     "geschaetzt": false
+    },
+    {
+     "dealId": "00000000-7e14-d381-049c-70210015549e",
+     "size": 0.19,
+     "entry": 3518.15,
+     "exit": 3535.89,
+     "grund": "stop",
+     "ziel_nr": 2,
+     "closed_utc": "2026-12-31T02:02:02",
+     "selbst": false,
+     "geschaetzt": false
+    }
+   ],
+   "erstes_ziel": false,
+   "tagestrend": -1,
+   "tagestrend_tag": "2026-12-30"
   }
  ],
  "blick": {
-  "kerzen": 2105,
+  "kerzen": 2106,
   "tagestrend": "abwärts",
-  "letzte_kerze": "2026-12-31 01:30:00",
-  "kurs": 3528.78,
+  "letzte_kerze": "2026-12-31 01:45:00",
+  "kurs": 3533.47,
   "grosse_box": "Verkauf",
   "modell_offen": [
    {
@@ -550,13 +525,6 @@
     "art": "a",
     "einstieg": 3519.6,
     "stop": 3556.16
-   },
-   {
-    "einstieg_zeit": "2026-12-31 01:15:00",
-    "richtung": -1,
-    "art": "c",
-    "einstieg": 3514.91,
-    "stop": 3532.64
    }
   ]
  }

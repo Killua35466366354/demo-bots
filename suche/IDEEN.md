@@ -689,3 +689,6 @@ auf denselben Jahren rechnen.
 **Wie sucht man Regeln für das nächste Jahr aus?** (Kirons Auftrag vom 25.12.2026, 19:02 UTC). Zehn Arten auf 9.864 mechanischen Fassungen, sechs Märkte, je Jahr nur mit dem Wissen von damals (2018, 2019, 2022 bis 2026), 0 von 10
 bestanden. Der beste Rückblick versprach bei 20 € üblicher Woche 544 € im Jahr und brachte im Mittel −36 €. Am nächsten kam, wer mehrere Belege zugleich verlangt (p 0,0055, nötig 0,005). Der Rückblick erkennt Verlierer gut und Gewinner kaum,
 vom Anpassen kommt ein Zehntel an. Daraus entstand die Strategie-Werkstatt (`docs/bots/strategie-werkstatt.md`). Mit denselben Kerzen nicht noch einmal nach einer besseren Art auszusuchen suchen.
+
+**Wann verdienen die Rücksetzer und Noise Nasdaq?** (Kirons Frage vom 26.12.2026, 08:23 UTC). 294 Trades nach Monat, Wochentag, Uhrzeit, Ruhe, Trend und VIX zerlegt, dann drei Zeichen und ein Einsatz nach Lage versiegelt geprüft, 0 von 4
+bestanden (`suche/ergebnis_ruecksetzer_lagen.md`). Monate sind Zufall. In den nie angesehenen Jahren 2019 und 2021 waren gerade die Rücksetzer-Käufe die besten, die das Zeichen gestrichen hätte. Kein Bot ändert sich. Nicht noch einmal auf 2015 bis 10/2026 rechnen.

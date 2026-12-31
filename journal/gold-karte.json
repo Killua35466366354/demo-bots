@@ -2,9 +2,9 @@
  "bot": "gold-karte",
  "name": "Gold-Karte",
  "konto": "Account 3",
- "stand": "2026-12-31T03:02:56",
+ "stand": "2026-12-31T06:17:11",
  "start": "2026-12-25T12:34:59",
- "status": "0 Kopien offen, gedachter Kontostand 487.66 € nach 24 fertigen Kopien",
+ "status": "1 Kopie offen, gedachter Kontostand 487.66 € nach 24 fertigen Kopien",
  "regel": "Kopiert Groß-Box, Gold-Bot C/B, Gold-Zonen und den Gold 4-Std.-Ausbruch, klar schlechte Trades nur mit halbem Einsatz. Welche das sind, sagt eine Karte aus 22 Lagen (Uhrzeit, Trends, Unruhe, Stop, andere offene Gold-Trades, Dollar und mehr), die jeden Monat neu lernt. 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
  "test": "Kein bestandener Test. Rückblick Januar 2024 bis Oktober 2026: Aus 500 € werden 2.703 € mit Karte und 2.015 € ohne, tiefster Rückgang 54 % statt 60 %, Gewinnfaktor 1,27 statt 1,22. Nur 2026 wäre es ohne Karte mehr gewesen (789 € statt 740 €). Geplant sind rund 15 € im Monat.",
@@ -23,7 +23,20 @@
  "risiko_naechste_kopie_eur": 4.88,
  "hedging": true,
  "standby": null,
- "offen": [],
+ "offen": [
+  {
+   "quelle": "gold-cb",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3565.19,
+   "stop": 3583.5,
+   "ziel": null,
+   "size": 0.28,
+   "risiko_eur": 4.84,
+   "margin_eur": 47.12,
+   "opened_utc": "2026-12-31T06:17:11"
+  }
+ ],
  "zusammenfassung": {
   "trades": 13,
   "summe_r": -2.54,

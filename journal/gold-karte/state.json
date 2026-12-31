@@ -1,7 +1,41 @@
 {
  "format": 1,
  "start": "2026-12-25T12:34:59",
- "kopien": {},
+ "kopien": {
+  "00000000-7ddf-5c74-049b-eb710015549e": {
+   "quelle": "gold-cb",
+   "quelle_deal": "00000000-7ddf-5c74-049b-eb710015549e",
+   "epic": "GOLD",
+   "richtung": -1,
+   "size": 0.28,
+   "stop": 3583.5,
+   "ziel": null,
+   "margin_eur": 47.12,
+   "risiko_eur": 4.84,
+   "karte": {
+    "trade": "00000000-7ddf-5c74-049b-eb710015549e",
+    "einsatz": 1.0,
+    "erwartet": 0.0682,
+    "gruende": {
+     "Uhr: 0 bis 7": 0.084,
+     "Andere Bots: allein": -0.049,
+     "4-Std.-Trend: mit": 0.045
+    },
+    "karte": "2026-12-01",
+    "ziel_eur": 4.88
+   },
+   "dealId": "00000000-7de8-a7ac-049c-701d0015549e",
+   "entry": 3565.19,
+   "stop_start": 3583.5,
+   "stop_quelle": 3583.5,
+   "ziel_quelle": null,
+   "quelle_konto": "…3150",
+   "lot": 1.0,
+   "eur_rate": 1.059335,
+   "opened_utc": "2026-12-31T06:17:11",
+   "quelle_opened_utc": "2026-12-31T06:11:35"
+  }
+ },
  "gesehen": {
   "00000000-7e12-4c16-049c-70210015549e": {
    "bot": "gold-grossbox",
@@ -123,5 +157,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-31T03:02:56"
+ "stand": "2026-12-31T06:17:11"
 }

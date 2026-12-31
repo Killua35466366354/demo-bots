@@ -2,9 +2,9 @@
  "bot": "verbund",
  "name": "Verbund-Bot",
  "konto": "Account 3",
- "stand": "2026-12-31T05:32:17",
+ "stand": "2026-12-31T06:17:09",
  "start": "2026-12-23T23:49:27",
- "status": "2 Kopien offen, gedachter Kontostand 474.62 € nach 28 fertigen Kopien",
+ "status": "3 Kopien offen, gedachter Kontostand 474.62 € nach 28 fertigen Kopien",
  "regel": "Kopiert die Trades von 19 Demo-Bots mit 1 % Risiko vom eigenen gedachten Kontostand, Start 500 €. In guten Zeiten setzt er mehr ein, in schlechten weniger oder nichts. Pausiert ein Bot, bekommen die anderen seinen Anteil. Sind sich mehrere Strategien einig, setzt er mehr ein, bis zu einer festen Grenze. Stop, Ziel und Ausstieg wie die Quelle.",
  "backtest": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
  "test": "Rückblick mit 17 der 19 Bots (Auskunft, an denselben Monaten ausgesucht, mit Kopier-Kosten): Mai 2025 bis Oktober 2026 werden aus 1.000 € 3.628 €, mit gleichem Einsatz für jeden Trade 2.136 €. Tiefster Rückgang 36 %. Bleibt nur der halbe Vorteil, werden aus 1.000 € rund 680 €.",
@@ -62,6 +62,18 @@
    "risiko_eur": 5.05,
    "margin_eur": 116.47,
    "opened_utc": "2026-12-31T05:32:17"
+  },
+  {
+   "quelle": "gold-cb",
+   "epic": "GOLD",
+   "richtung": -1,
+   "entry": 3565.05,
+   "stop": 3583.5,
+   "ziel": null,
+   "size": 0.43,
+   "risiko_eur": 7.49,
+   "margin_eur": 72.36,
+   "opened_utc": "2026-12-31T06:17:09"
   }
  ],
  "zusammenfassung": {

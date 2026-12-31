@@ -903,6 +903,23 @@ jobs:
           fi
           python -m suche.kombinierer --schreiben
 
+      # Vorteils-Wächter (Kirons Worte vom 26.12.2026 08:36 UTC, suche/vorteil.py, Regeln suche/VORAB_vorteil.yaml): merkt, wenn ein Bot auf Demo
+      # die Trades nicht mehr so gewinnt wie im Rückblick, und zählt mit, ob er zurückkommt. NUR ANZEIGE: liest das Journal über
+      # suche/vergleich.py, spricht mit keinem Broker, keine Order, kein Bot liest das Ergebnis. Schreibt journal/vorteil.json und
+      # journal/vorteil.md, sie ändern sich nur mit einem neuen Trade und einmal am Tag. Ein Fehler hier hält nichts auf und zählt nicht zu
+      # den fünfundzwanzig Testgruppen.
+      - name: Vorteils-Wächter (nur Anzeige)
+        id: vorteil
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          TESTS_OK: ${{ steps.tests_ok.outputs.cache-hit }}
+        run: |
+          if [ "$TESTS_OK" != "true" ]; then
+            python -m pytest -q tests/test_vorteil.py
+          fi
+          python -m suche.vorteil --schreiben
+
       # Kunden-Stimmung von Capital.com (Idee 6 aus Kirons Ideen-Buch, 18.11.2026, suche/stimmung.py): liest je Lauf,
       # wie viel Prozent der Kunden auf den Märkten der Bots long sind, und hängt eine Zeile an journal/stimmung.jsonl
       # an. Nur lesen: keine Order, kein Bot liest die Datei, keine Regel hängt daran. Ausgewertet wird erst nach der

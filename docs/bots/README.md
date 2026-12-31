@@ -118,6 +118,8 @@ Wer als Nächstes geht, entscheiden die festen Regeln nach 15 und 40 Trades, nic
   25.12.2026). Beschreibung in [nachlegen.md](nachlegen.md).
 - **Kein Bot, nur Papier:** `gold-aufpasser` bewertet jeden Trade der vier Gold-Bots und zählt in Euro mit, was weniger Einsatz bei Warnung gebracht
   hätte (Kirons Worte vom 25.12.2026 19:14 UTC). Er handelt nicht und zählt bei den Bots nicht mit. Beschreibung in [gold-aufpasser.md](gold-aufpasser.md).
+- **Kein Bot, nur Anzeige:** der Vorteils-Wächter (`suche/vorteil.py`) merkt, wenn ein Bot auf Demo die Trades nicht mehr so gewinnt wie im Rückblick
+  oder ungewöhnlich lange gar nicht handelt (Kirons Worte vom 26.12.2026 08:36 UTC). Beschreibung in [vorteil.md](vorteil.md).
 - **Standby seit 03.12.2026** (Kirons Wort "die zu viel Minus machen auf standby"): Vortag GBP/USD, Vortag EUR/USD, der
   Mess-Bot Vortag EUR/USD 1-ATR und `krypto-ausbruch4h`, alle Bots ohne Gold mit -2 R oder weniger seit Start. Die drei
   Vortag-Bots sind seit dem 12.12.2026 beendet (Kirons Wahl auf der Karte, `BEENDET` geht vor dem Standby, ihre Einträge

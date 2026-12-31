@@ -107,7 +107,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
 | Workflow | Takt | Was |
 |---|---|---|
 | `gold-bot.yml` | jede Stunde zur Minute 11 | Gold-Bot C/B (`gold-cb`), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) |
-| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Mit der Nachricht, Nachlegen beim Comeback, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
+| `demo-bots.yml` | alle 15 Minuten | Prüfung nach 15/40 Trades, Rücksetzer, London-Bot und Noise-Bot Nasdaq, Gold-Hand, Groß-Box, Gold-Staffel mit genaueren Einstiegen, Gold 4-Std.-Ausbruch und sein Zwilling mit vier Startzeiten, 4-Std.-Ausbruch DAX/FTSE/Nikkei, Bollinger Krypto, Vorhersage-Modell Indizes, VIX-Sprung, Williams %R, Tokio-Ausbruch USD/JPY, 4-Std.-Ausbruch Krypto, Short nach Spätmeldung, fünf Übungs-Bots auf Gold und Krypto, Öl nach einem Kriegsschock, US100 vor dem Börsenstart, Ausbruch aus dem 2-Std.-Band, Bündel ohne Gold, Gold-Bündel, V1 mit wachsendem Einsatz, V1 mit regelmäßigen Bots, Verbund-Bot, Gold-Karte, Wochenplan, Mit der Nachricht, Nachlegen beim Comeback, Schlusskurse nachprüfen, einmal je Stunde Abgleich Konto gegen Buch (`suche/abgleich.py`), Vergleich, Vorteils-Wächter, Kunden-Stimmung (nur mitschreiben, `suche/stimmung.py`), Wache |
 | `pine5m.yml` | alle 5 Minuten | Pine-Gold-Bots, Scalper, die alte Gold-Staffel (öffnet seit dem 25.12.2026 nichts Neues), Gold-Zonen, Wache |
 | `tests.yml` | bei jedem PR | alle Tests |
 
@@ -207,6 +207,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Nachlegen beim Comeback, setzt ein zweites Mal auf Trades von sieben Bots, die aus dem Minus zurückkommen (`nachlegen`) | [docs/bots/nachlegen.md](docs/bots/nachlegen.md) |
 | Mit der Nachricht, kopiert 15 Bots nur nach großen US-Zahlen und nur in deren Richtung (`mit-nachricht`) | [docs/bots/mit-nachricht.md](docs/bots/mit-nachricht.md) |
 | Gold-Aufpasser, nur Papier, bewertet jeden Trade der vier Gold-Bots und zählt mit, was weniger Einsatz bei Warnung gebracht hätte (`gold-aufpasser`) | [docs/bots/gold-aufpasser.md](docs/bots/gold-aufpasser.md) |
+| Vorteils-Wächter, nur Anzeige, merkt, wenn ein Bot auf Demo die Trades nicht mehr so gewinnt wie im Rückblick, wann er zurück ist und ob er ungewöhnlich lange nicht handelt (`vorteil`) | [docs/bots/vorteil.md](docs/bots/vorteil.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Strategie-Werkstatt, sucht und prüft jeden Monat neue Ideen, kein Bot und keine Order (`werkstatt/`) | [docs/bots/strategie-werkstatt.md](docs/bots/strategie-werkstatt.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |
@@ -267,6 +268,9 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 - Jeder Rückblick druckt die Nachrichten-Tabelle der damaligen Zeit (Kirons Auftrag vom 24.12.2026), das Programm liegt im Projektordner
   `strategie-suche/nachrichten/` mit eigener `LIESMICH.md`. Sie ist Auskunft und nie eine Regel. Gerechnet wird mit dem Termin, den man
   vorher kannte, nicht mit dem, an dem die Zahl am Ende kam.
+- Ein neuer Bot mit einer Trade-Liste ab 2022 und mindestens 40 Trades bekommt beim Start seine Linie beim Vorteils-Wächter
+  (`python -m suche.vorteil linie <trades.csv>`, als eigene versiegelte Datei `suche/VORAB_vorteil_<name>.yaml`, siehe [docs/bots/vorteil.md](docs/bots/vorteil.md)).
+  So fällt auf, wenn er nachlässt. Die Linie schaltet nichts ab.
 - Eine Regel mit Kerzen ab einer Stunde wird vor dem Start auf Demo auch mit verschobener Startzeit der Kerzen gerechnet
   (Lehre 70). Verdient nur eine Startzeit, war es wohl Glück. Das ist Auskunft und keine Hürde, es steht vorab in der
   VORAB-Datei und gilt nicht für Regeln, die an einer echten Börsenzeit hängen.

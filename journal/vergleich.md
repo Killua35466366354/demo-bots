@@ -9,8 +9,8 @@ Nur Demokonten. Verglichen wird in R (1 R = Risiko bis zum Stop). Soll = Schnitt
 | 3 | Trend-Rücksetzer US100 | behalten | 2 | +0,02 | 1,10 | +0,10 | 1,9 Trades, +0,19 R | 2 von 100 Demo-Trades, 57 von 61 Tagen |
 | 4 | Nasdaq Noise Long | behalten | 0 | +0,00 | – | +0,00 | 1,7 Trades, +0,19 R | 0 von 100 Demo-Trades, 57 von 61 Tagen |
 | 5 | London GBP/USD (Standby) | labor | 0 | +0,00 | – | +0,00 | 4,4 Trades, +0,49 R | 0 von 100 Demo-Trades, 56 von 61 Tagen |
-| 6 | Gold 4-Std.-Ausbruch, vier Startzeiten | zwilling | 1 | -0,01 | 0,00 | -0,03 | – | Zwilling: 1 von 40 Trades |
-| 7 | Trend-Rücksetzer US500 | behalten | 2 | -0,15 | 0,46 | -0,55 | 2,1 Trades, +0,47 R | 2 von 100 Demo-Trades, 57 von 61 Tagen |
+| 6 | Trend-Rücksetzer US500 | behalten | 2 | -0,15 | 0,46 | -0,55 | 2,1 Trades, +0,47 R | 2 von 100 Demo-Trades, 57 von 61 Tagen |
+| 7 | Gold 4-Std.-Ausbruch, vier Startzeiten | zwilling | 2 | -0,34 | 0,00 | -1,30 | – | Zwilling: 2 von 40 Trades |
 | 8 | Trend-Rücksetzer Dow | labor | 3 | -1,30 | 0,00 | -2,75 | 1,9 Trades, +0,16 R | 3 von 100 Demo-Trades, 56 von 61 Tagen |
 | 9 | Noise USD/JPY | labor | 15 | -0,21 | 0,42 | -1,86 | – | – |
 | 10 | Gold-Hand-Bot | abgeschaltet | 2 | -2,03 | 0,00 | -9,94 | – | – |

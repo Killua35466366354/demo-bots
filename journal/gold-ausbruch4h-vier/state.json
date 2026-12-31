@@ -2,43 +2,9 @@
  "format": 1,
  "bot": "gold-ausbruch4h-vier",
  "start": "2026-12-22T06:18:05",
- "summe_r": -0.0135,
- "trades": 1,
- "runden": [
-  {
-   "id": "2026-12-30T13:00",
-   "stuecke": [
-    {
-     "id": "2026-12-30T13:00",
-     "versatz": 120,
-     "risiko_eur": 0.9469,
-     "r": -0.526,
-     "pnl_eur": -0.5,
-     "richtung": -1,
-     "opened_utc": "2026-12-30T13:02:06",
-     "closed_utc": "2026-12-31T05:01:58",
-     "grund": "zeit"
-    },
-    {
-     "id": "2026-12-30T18:00",
-     "versatz": 180,
-     "risiko_eur": 1.0166,
-     "r": -0.438,
-     "pnl_eur": -0.44,
-     "richtung": -1,
-     "opened_utc": "2026-12-30T18:01:52",
-     "closed_utc": "2026-12-31T10:01:58",
-     "grund": "zeit"
-    },
-    {
-     "id": "2026-12-30T20:00",
-     "versatz": 60,
-     "risiko_eur": 1.0019,
-     "r": null
-    }
-   ]
-  }
- ],
+ "summe_r": -0.3378,
+ "trades": 2,
+ "runden": [],
  "stuecke": {
   "0": {
    "format": 1,
@@ -62,27 +28,15 @@
   "60": {
    "format": 1,
    "start": "2026-12-22T06:18:05",
-   "trade": {
-    "id": "2026-12-30T20:00",
-    "richtung": -1,
-    "grenze": "2026-12-30 20:00:00",
-    "dealId": "00000000-7e12-3da8-049c-70750015549e",
-    "size": 0.01,
-    "entry": 3520.11,
-    "stop": 3626.31,
-    "dist": 106.2,
-    "opened_utc": "2026-12-30T20:02:20",
-    "spaet_min": 2.3,
-    "kerzen": 3
-   },
+   "trade": null,
    "summe_r": 0.0,
    "trades": 0,
-   "letzte_grenze": "2026-12-31 08:00:00",
+   "letzte_grenze": "2026-12-31 12:00:00",
    "letzte_pruefung": {
-    "grenze": "2026-12-31 08:00:00",
-    "ergebnis": "ein Stück dieser Startzeit ist offen, höchstens eines gleichzeitig"
+    "grenze": "2026-12-31 12:00:00",
+    "ergebnis": "das letzte Stück endete erst nach dem Schluss dieser Kerze"
    },
-   "letzter_schluss": "2026-12-30T08:01:59"
+   "letzter_schluss": "2026-12-31T12:01:53"
   },
   "120": {
    "format": 1,
@@ -119,11 +73,11 @@
  },
  "zwilling": {
   "status": "sammelt",
-  "text": "Zwilling: 1 von 40 Trades",
+  "text": "Zwilling: 2 von 40 Trades",
   "zwilling": {
-   "trades": 1,
+   "trades": 2,
    "pf": 0.0,
-   "summe_r": -0.01
+   "summe_r": -0.34
   },
   "original": {
    "trades": 1,
@@ -131,5 +85,5 @@
    "summe_r": 0.0
   }
  },
- "stand": "2026-12-31T11:01:58"
+ "stand": "2026-12-31T12:01:53"
 }

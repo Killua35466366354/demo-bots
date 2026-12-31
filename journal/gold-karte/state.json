@@ -2,38 +2,38 @@
  "format": 1,
  "start": "2026-12-25T12:34:59",
  "kopien": {
-  "00000000-7ddf-5c74-049b-eb710015549e": {
-   "quelle": "gold-cb",
-   "quelle_deal": "00000000-7ddf-5c74-049b-eb710015549e",
+  "00000000-7e21-00cc-049c-701a0015549e": {
+   "quelle": "gold-zonen",
+   "quelle_deal": "00000000-7e21-00cc-049c-701a0015549e",
    "epic": "GOLD",
    "richtung": -1,
-   "size": 0.28,
-   "stop": 3583.5,
-   "ziel": null,
-   "margin_eur": 47.12,
-   "risiko_eur": 4.84,
+   "size": 0.77,
+   "stop": 3594.9,
+   "ziel": 3462.3,
+   "margin_eur": 130.63,
+   "risiko_eur": 4.79,
    "karte": {
-    "trade": "00000000-7ddf-5c74-049b-eb710015549e",
+    "trade": "00000000-7e21-00cc-049c-701a0015549e",
     "einsatz": 1.0,
-    "erwartet": 0.0682,
+    "erwartet": 0.0262,
     "gruende": {
-     "Uhr: 0 bis 7": 0.084,
-     "Andere Bots: allein": -0.049,
-     "4-Std.-Trend: mit": 0.045
+     "Vortagskerze: mit": -0.07,
+     "Seite: Verkauf": -0.044,
+     "Zone: oben": 0.041
     },
     "karte": "2026-12-01",
-    "ziel_eur": 4.88
+    "ziel_eur": 4.83
    },
-   "dealId": "00000000-7de8-a7ac-049c-701d0015549e",
-   "entry": 3565.19,
-   "stop_start": 3583.5,
-   "stop_quelle": 3583.5,
-   "ziel_quelle": null,
-   "quelle_konto": "…3150",
+   "dealId": "00000000-7dea-a66f-049c-701d0015549e",
+   "entry": 3588.3,
+   "stop_start": 3594.9,
+   "stop_quelle": 3594.9,
+   "ziel_quelle": 3462.3,
+   "quelle_konto": "…2606",
    "lot": 1.0,
-   "eur_rate": 1.059335,
-   "opened_utc": "2026-12-31T06:17:11",
-   "quelle_opened_utc": "2026-12-31T06:11:35"
+   "eur_rate": 1.057565,
+   "opened_utc": "2026-12-31T14:20:58",
+   "quelle_opened_utc": "2026-12-31T14:09:18"
   }
  },
  "gesehen": {
@@ -53,9 +53,9 @@
    "grund": "Quelle beim Broker schon zu"
   }
  },
- "summe_eur": -12.34,
- "summe_r": -3.6489,
- "trades": 24,
+ "summe_eur": -17.28,
+ "summe_r": -4.6691,
+ "trades": 25,
  "hoechst": 500.0,
  "vorab": "VORAB_gold_karte_bot.yaml",
  "versuche": {},
@@ -146,8 +146,8 @@
   "stichtag": "2026-12-01",
   "trades": 7429,
   "voll": {
-   "trades": 15,
-   "summe_r": 2.66
+   "trades": 16,
+   "summe_r": 1.64
   },
   "klar_schlecht": {
    "trades": 0,
@@ -157,5 +157,5 @@
  "standby": null,
  "hedging": true,
  "raus": {},
- "stand": "2026-12-31T06:17:11"
+ "stand": "2026-12-31T14:20:58"
 }

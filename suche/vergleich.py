@@ -1084,6 +1084,8 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
         sammeln["kern"] = {bid: alle_trades[bid] for bid in drin}
     letzte = max((str(t.get("closed_utc")) for ts in alle_trades.values() for t in ts if t.get("closed_utc")), default=None)
     wunsch, wunsch_fehler, wunsch_trades = _wunsch(rg_alle, tag, rh, rp, rn)
+    if sammeln is not None:
+        sammeln["alle"] = {**wunsch_trades, **alle_trades}      # jeder Bot, auch ohne Gruppe (suche/vorteil.py)
     starts.update({b["id"]: wb._ts(b["start"]) for b in wunsch if b.get("start")})
     # ---- Gruppe aller Bots (VORAB_aufstieg_alle.yaml): Mitglieder fest seit dem Siegel, auch abgeschaltete zählen ----
     gruppe = None

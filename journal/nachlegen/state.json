@@ -2,7 +2,13 @@
  "format": 1,
  "start": "2026-12-25T19:06:06",
  "kopien": {},
- "gesehen": {},
+ "gesehen": {
+  "00000000-7e21-00cc-049c-701a0015549e": {
+   "bot": "gold-zonen",
+   "zeit": "2026-12-31T15:03:20",
+   "grund": "Kurs schlechter als beim ersten Kauf"
+  }
+ },
  "summe_eur": 3.98,
  "summe_r": 1.368,
  "trades": 5,
@@ -16,7 +22,7 @@
    "stop": 162.214,
    "dist": 0.223,
    "opened_utc": "2026-12-31T05:21:26",
-   "bis": "2026-12-31T14:40:00"
+   "bis": "2026-12-31T14:55:00"
   },
   "00000000-7e21-00cc-049c-701a0015549e": {
    "quelle": "gold-zonen",
@@ -26,12 +32,14 @@
    "stop": 3594.9,
    "dist": 13.22,
    "opened_utc": "2026-12-31T14:09:18",
-   "bis": "2026-12-31T14:40:00",
-   "tief_ab": "2026-12-31T14:15:00"
+   "bis": "2026-12-31T14:50:00",
+   "tief_ab": "2026-12-31T14:15:00",
+   "signal_ab": "2026-12-31T14:55:00",
+   "erledigt": "2026-12-31T15:03:20"
   }
  },
  "vorab": "VORAB_nachlegen_bot.yaml",
- "stand": "2026-12-31T14:47:28",
+ "stand": "2026-12-31T15:03:20",
  "versuche": {},
  "standby": null,
  "hedging_versuch": "2026-12-25T19:06:06",

@@ -207,7 +207,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Nachlegen beim Comeback, setzt ein zweites Mal auf Trades von sieben Bots, die aus dem Minus zurückkommen (`nachlegen`) | [docs/bots/nachlegen.md](docs/bots/nachlegen.md) |
 | Mit der Nachricht, kopiert 15 Bots nur nach großen US-Zahlen und nur in deren Richtung (`mit-nachricht`) | [docs/bots/mit-nachricht.md](docs/bots/mit-nachricht.md) |
 | Gold-Aufpasser, nur Papier, bewertet jeden Trade der vier Gold-Bots und zählt mit, was weniger Einsatz bei Warnung gebracht hätte (`gold-aufpasser`) | [docs/bots/gold-aufpasser.md](docs/bots/gold-aufpasser.md) |
-| Vorteils-Wächter, nur Anzeige, merkt, wenn ein Bot auf Demo die Trades nicht mehr so gewinnt wie im Rückblick, und wann er zurück ist (`vorteil`) | [docs/bots/vorteil.md](docs/bots/vorteil.md) |
+| Vorteils-Wächter, nur Anzeige, merkt, wenn ein Bot auf Demo die Trades nicht mehr so gewinnt wie im Rückblick, wann er zurück ist und ob er ungewöhnlich lange nicht handelt (`vorteil`) | [docs/bots/vorteil.md](docs/bots/vorteil.md) |
 | Schatten-Labor und Kombinierer | [docs/bots/schatten-labor-und-kombinierer.md](docs/bots/schatten-labor-und-kombinierer.md) |
 | Strategie-Werkstatt, sucht und prüft jeden Monat neue Ideen, kein Bot und keine Order (`werkstatt/`) | [docs/bots/strategie-werkstatt.md](docs/bots/strategie-werkstatt.md) |
 | Gruppen aller Bots | [docs/bots/README.md](docs/bots/README.md) |

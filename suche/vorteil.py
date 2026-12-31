@@ -11,6 +11,10 @@ erwarten. Läuft ein Bot so weiter, bleibt die Fehlsumme klein. Fällt sie bis z
 dass ein Bot, der halb so gut ist wie im Rückblick, sie im ersten Jahr nur in 10 von 100 Fällen trifft. Dasselbe rechnet er für alle Bots
 zusammen, dort fällt ein verlorener Vorteil viel schneller auf als bei einem einzelnen.
 
+Dazu zeigt er, wie lange ein Bot schon nichts mehr gehandelt hat. Ist das länger als jede Pause im Rückblick (suche/vorteil_pausen.json), steht
+"handelt nicht" im Bericht. So fällt auch ein Fehler auf, für den noch niemand eine Meldung geschrieben hat (`suche/wache.py` kennt nur
+bekannte Gründe). Auch das ist nur Anzeige und keine Regel.
+
     python -m suche.vorteil                      # Stand anzeigen
     python -m suche.vorteil --schreiben          # dazu journal/vorteil.json und journal/vorteil.md
     python -m suche.vorteil linie <trades.csv>   # Linie für neue Bots aus Rückblick-Trades (Spalten bot, ein, r)"""
@@ -28,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 J = ROOT / "journal"
 VORAB = ROOT / "suche" / "VORAB_vorteil.yaml"
 KEY = "VORAB_vorteil sha256 "
+PAUSEN = ROOT / "suche" / "vorteil_pausen.json"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -157,6 +162,11 @@ def linie_gruppe(trades: pd.DataFrame, saat: int = 20261231, laeufe: int = 2000,
     return round(float(-np.quantile(tief, fehlalarm)), 1)
 
 
+def laengste_pause(ein: pd.Series) -> float:
+    """Die längste Zeit in Kalendertagen zwischen zwei Einstiegen im Rückblick."""
+    return round(float(ein.sort_values().diff().max() / pd.Timedelta(days=1)), 1)
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Stand und Bericht
 
@@ -171,18 +181,40 @@ def regel() -> dict | None:
     return rg
 
 
-def demo_trades() -> tuple[dict[str, list[dict]], dict[str, str]]:
-    """(Trades je Bot, Name je Bot, der noch handelt) aus suche/vergleich.py. Hat ein Bot eine neue Fassung (`fassung_ab`), zählt er ab da."""
+def demo_trades() -> tuple[dict[str, list[dict]], dict[str, str], dict[str, str]]:
+    """(Trades je Bot, Name je Bot, der noch handelt, sein Start) aus suche/vergleich.py. Hat ein Bot eine neue Fassung (`fassung_ab`), zählt er ab da."""
     from suche import vergleich as vg
     from suche import wochenbericht as wb
     sammeln: dict = {}
     v = vg.vergleich(sammeln=sammeln)
     alle = {bid: vg.seit_fassung(ts, (wb._read(J / f"{bid}.json", {}) or {}).get("fassung_ab")) for bid, ts in sammeln["alle"].items()}
-    return alle, {b["id"]: b["name"] for b in v["rangliste"] + v["wunsch"] if b.get("aktiv", True) and not b.get("standby")}
+    aktiv = [b for b in v["rangliste"] + v["wunsch"] if b.get("aktiv", True) and not b.get("standby")]
+    return alle, {b["id"]: b["name"] for b in aktiv}, {b["id"]: b.get("start") or b.get("seit") for b in aktiv}
 
 
-def stand(rg: dict, trades: dict[str, list[dict]], namen: dict[str, str], jetzt: pd.Timestamp) -> dict:
-    bots = {bid: {"name": namen[bid], **bot_stand(trades.get(bid, []), z, rg["zurueck"], jetzt)} for bid, z in rg["linien"].items() if bid in namen}
+def mit_position() -> set[str]:
+    """Bots, die gerade einen Trade halten. Ist ein Zustand nicht lesbar, gilt keiner als offen, dann wirkt eine Pause höchstens zu lang."""
+    from suche import abgleich
+    try:
+        return {p["bot"] for p in abgleich.buch(J).values()}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return set()
+
+
+def pause(trades: list[dict], start, offen: bool, grenze: float | None, jetzt: pd.Timestamp) -> dict:
+    """Volle Kalendertage seit dem letzten Schluss (ohne Trade seit dem Start), 0 mit offenem Trade. `still`: länger als jede Pause im Rückblick.
+    Ganze Tage, damit sich journal/vorteil.json nicht bei jedem Lauf ändert."""
+    w = _paare(trades)
+    zuletzt = w[-1][0] if w else None if start is None else _zeit(start)
+    tage = 0 if offen else None if zuletzt is None else max(0, (jetzt.normalize() - zuletzt.normalize()).days)
+    return {"pause_tage": tage, "pause_rueckblick_tage": grenze, "still": bool(tage is not None and grenze is not None and tage > grenze)}
+
+
+def stand(rg: dict, trades: dict[str, list[dict]], namen: dict[str, str], starts: dict[str, str], jetzt: pd.Timestamp) -> dict:
+    grenzen, offen = json.loads(PAUSEN.read_text(encoding="utf-8"))["laengste_pause_tage"], mit_position()
+    bots = {bid: {"name": namen[bid], **bot_stand(trades.get(bid, []), z, rg["zurueck"], jetzt),
+                  **pause(trades.get(bid, []), starts.get(bid), bid in offen, grenzen.get(bid), jetzt)}
+            for bid, z in rg["linien"].items() if bid in namen}
     letzter = max((t[0] for ts in trades.values() for t in _paare(ts)), default=None)
     return {"letzter_trade_utc": letzter, "gruppe": gruppe_stand(trades, rg["linien"], rg["gruppe"], jetzt), "bots": bots,
             "ohne_linie": sorted(b for b, ts in trades.items() if b not in rg["linien"] and ts and b in namen)}
@@ -198,16 +230,20 @@ STATUS = {"ok": "in Ordnung", "wartet": "noch kein Trade", "marke": "LÄSST NACH
 def bericht(s: dict) -> str:
     g = s["gruppe"]
     marken = [b for b in s["bots"].values() if b["marke"]]
+    still = [b for b in s["bots"].values() if b["still"]]
     kopf = ("Kein Bot hat eine Marke." if not marken else
             f"{len(marken)} Bot{'s' if len(marken) > 1 else ''} mit Marke: " + ", ".join(b["name"] for b in marken) + ".")
     z = ["# Vorteils-Wächter", "", kopf + (" Alle Bots zusammen liegen unter ihrer Linie." if g["marke"] else
-                                         f" Alle Bots zusammen haben {g['verbraucht_pct']} % ihrer Linie verbraucht."), "",
+                                         f" Alle Bots zusammen haben {g['verbraucht_pct']} % ihrer Linie verbraucht."),
+         "Kein Bot steht ungewöhnlich lange still." if not still else
+         "**Handelt nicht, bitte das Programm prüfen:** " + ", ".join(f"{b['name']} ({_de(b['pause_tage'])} Tage)" for b in still) + ".", "",
          "Verglichen wird jeder Demo-Trade mit dem halben Vorteil aus dem Rückblick, denn halb so gut ist das, was wir erwarten. Bei 100 % bekommt ein Bot die "
-         "Marke. Auch ein Bot, der so gut ist wie erwartet, trifft seine Linie im ersten Jahr in 10 von 100 Fällen. Regeln in `suche/VORAB_vorteil.yaml`.", "",
-         "| Bot | Stand | Trades | Treffer | im Rückblick | ohne Gewinn unter | Gewinnfaktor | Linie verbraucht |", "|---|---|---|---|---|---|---|---|"]
+         "Marke. Auch ein Bot, der so gut ist wie erwartet, trifft seine Linie im ersten Jahr in 10 von 100 Fällen. Regeln in `suche/VORAB_vorteil.yaml`. "
+         "Die Pause sind die Tage seit dem letzten Trade, daneben steht die längste Pause seit 2022 im Rückblick.", "",
+         "| Bot | Stand | Trades | Treffer | im Rückblick | ohne Gewinn unter | Gewinnfaktor | Linie verbraucht | Pause |", "|---|---|---|---|---|---|---|---|---|"]
     for b in sorted(s["bots"].values(), key=lambda b: (-b["verbraucht_pct"], b["name"])):
         z.append(f"| {b['name']} | {STATUS[b['status']]} | {b['trades']} | {_de(b['treffer_pct'])} % | {_de(b['treffer_rueckblick_pct'])} % | "
-                 f"{_de(b['treffer_null_pct'])} % | {_de(b['pf'], 2)} | {b['verbraucht_pct']} % |".replace("– %", "–"))
+                 f"{_de(b['treffer_null_pct'])} % | {_de(b['pf'], 2)} | {b['verbraucht_pct']} % | {_de(b['pause_tage'])} von {_de(b['pause_rueckblick_tage'])} |".replace("– %", "–"))
     for b in marken:
         m = b["marke"]
         z += ["", f"**{b['name']}** hat seine Marke seit {m['seit']:%d.%m.%Y}. Seitdem {m['trades']} Trades mit {_de(m['summe_r'], 1)} R."
@@ -225,7 +261,8 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 2 and argv[0] == "linie":
         t = pd.read_csv(argv[1], parse_dates=["ein"])
-        print(json.dumps({"linien": {b: linie(x) for b, x in t.groupby("bot")}, "gruppe_h": linie_gruppe(t)}, ensure_ascii=False, indent=1))
+        print(json.dumps({"linien": {b: linie(x) for b, x in t.groupby("bot")}, "gruppe_h": linie_gruppe(t),
+                          "laengste_pause_tage": {b: laengste_pause(x.ein) for b, x in t.groupby("bot")}}, ensure_ascii=False, indent=1))
         return 0
     rg = regel()
     if rg is None:

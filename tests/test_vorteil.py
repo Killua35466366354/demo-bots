@@ -117,7 +117,8 @@ def test_bericht_nennt_marke_und_karte_und_schreibt_nur_zwei_dateien(tmp_path, m
     t = {"us500-ruecksetzer": [trade("2027-01-05", -h - 1), trade("2027-01-06", -h)], "gold-cb": [trade("2027-01-05", 2.0)], "kopierer": [trade("2027-01-05", 1.0)]}
     monkeypatch.setattr(vt, "regel", lambda: RG)
     monkeypatch.setattr(vt, "J", tmp_path)
-    monkeypatch.setattr(vt, "demo_trades", lambda: (t, {"us500-ruecksetzer": "Rücksetzer", "gold-cb": "Gold", "kopierer": "Kopierer"}))
+    monkeypatch.setattr(vt, "demo_trades", lambda: (t, {"us500-ruecksetzer": "Rücksetzer", "gold-cb": "Gold", "kopierer": "Kopierer"},
+                                                    {"gold-cb": "2026-11-03"}))
     assert vt.main(["--schreiben"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == ["vorteil.json", "vorteil.md"]
     text, s = (tmp_path / "vorteil.md").read_text(encoding="utf-8"), json.loads((tmp_path / "vorteil.json").read_text(encoding="utf-8"))
@@ -135,6 +136,35 @@ def test_kein_bot_und_kein_broker():
 
 def test_vergleich_liefert_jeden_bot():
     """Der Wächter braucht die Trades aller Bots, nicht nur die der Gruppe."""
-    trades, namen = vt.demo_trades()
-    assert set(namen) and all(isinstance(ts, list) for ts in trades.values())
+    trades, namen, starts = vt.demo_trades()
+    assert set(namen) == set(starts) and all(isinstance(ts, list) for ts in trades.values())
     assert "gold-cb" in trades
+
+
+def test_pause_zaehlt_ab_dem_letzten_schluss_und_offene_trades_sind_keine():
+    jetzt = pd.Timestamp("2027-01-31")
+    t = [trade("2027-01-05", 1.0), trade("2027-01-11", -1.0)]
+    assert vt.pause(t, "2026-11-01", False, 19.0, jetzt) == {"pause_tage": 20, "pause_rueckblick_tage": 19.0, "still": True}
+    assert vt.pause(t, "2026-11-01", False, 19.0, jetzt + pd.Timedelta(hours=23))["pause_tage"] == 20       # derselbe Tag, dieselbe Datei
+    assert not vt.pause(t, "2026-11-01", False, 25.0, jetzt)["still"]
+    assert vt.pause(t, "2026-11-01", True, 5.0, jetzt)["pause_tage"] == 0
+    assert vt.pause([], "2027-01-01", False, 25.0, jetzt) == {"pause_tage": 30, "pause_rueckblick_tage": 25.0, "still": True}
+    assert not vt.pause([], None, False, 25.0, jetzt)["still"] and not vt.pause(t, None, False, None, jetzt)["still"]
+
+
+def test_jeder_bot_mit_linie_hat_eine_laengste_pause():
+    grenzen = json.loads(vt.PAUSEN.read_text(encoding="utf-8"))["laengste_pause_tage"]
+    assert set(vt.regel()["linien"]) == set(grenzen) and all(5 < x < 300 for x in grenzen.values())
+    assert vt.laengste_pause(pd.Series(pd.to_datetime(["2026-01-10", "2026-01-01", "2026-01-04"]))) == 6.0
+
+
+def test_bericht_nennt_einen_stillen_bot(tmp_path, monkeypatch):
+    monkeypatch.setattr(vt, "J", tmp_path)                                 # im echten Journal kann ein Bot gerade einen Trade halten
+    t = {"gold-cb": [trade("2027-01-05", 2.0)], "gold-zonen": [trade("2027-03-01", 1.0)]}
+    s = vt.stand(RG, t, {"gold-cb": "Gold", "gold-zonen": "Zonen"}, {}, pd.Timestamp("2027-03-10"))
+    text = vt.bericht(s)
+    assert s["bots"]["gold-cb"]["still"] and "**Handelt nicht, bitte das Programm prüfen:** Gold (" in text and "Zonen (" not in text
+    (tmp_path / "gold-state.json").write_text(json.dumps({"open_trade": {"dealId": "x", "size": 1}}), encoding="utf-8")
+    assert vt.stand(RG, t, {"gold-cb": "Gold"}, {}, pd.Timestamp("2027-03-10"))["bots"]["gold-cb"]["pause_tage"] == 0
+    (tmp_path / "gold-state.json").write_text("kaputt", encoding="utf-8")
+    assert vt.mit_position() == set()

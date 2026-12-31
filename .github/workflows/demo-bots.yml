@@ -906,7 +906,7 @@ jobs:
       # Vorteils-Wächter (Kirons Worte vom 26.12.2026 08:36 UTC, suche/vorteil.py, Regeln suche/VORAB_vorteil.yaml): merkt, wenn ein Bot auf Demo
       # die Trades nicht mehr so gewinnt wie im Rückblick, und zählt mit, ob er zurückkommt. NUR ANZEIGE: liest das Journal über
       # suche/vergleich.py, spricht mit keinem Broker, keine Order, kein Bot liest das Ergebnis. Schreibt journal/vorteil.json und
-      # journal/vorteil.md, sie ändern sich nur mit einem neuen Trade oder einer neuen Woche. Ein Fehler hier hält nichts auf und zählt nicht zu
+      # journal/vorteil.md, sie ändern sich nur mit einem neuen Trade und einmal am Tag. Ein Fehler hier hält nichts auf und zählt nicht zu
       # den fünfundzwanzig Testgruppen.
       - name: Vorteils-Wächter (nur Anzeige)
         id: vorteil

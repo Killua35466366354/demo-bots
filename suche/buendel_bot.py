@@ -70,6 +70,7 @@ import json
 import math
 import os
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -128,6 +129,7 @@ ZUORDNUNG = pd.Timedelta(minutes=5)    # so weit darf die Eröffnung beim Broker
 NACHPRUEFEN = pd.Timedelta(days=30)    # so lange sucht er eine als geschätzt gebuchte Kopie noch unter seinen Positionen
 GESEHEN_TAGE = 3                       # so lange merkt er sich Trades, die er nicht kopiert hat
 HEDGING_WIEDER = pd.Timedelta(hours=1)
+NOCHMAL_LESEN = 1.5                    # Sekunden bis zur zweiten Lesung, bevor eine Quelle als beim Broker zu gilt
 FMT = "%Y-%m-%dT%H:%M:%S"
 SEITE = {1: "Kauf", -1: "Verkauf"}
 REGEL = ("Kopiert jeden neuen Trade von 9 Demo-Bots (Gold-Bot C/B, Gold-Zonen, Gold 4-Std.-Ausbruch, Rücksetzer US500 "
@@ -398,6 +400,14 @@ def _rund(x: float, q) -> float:
 # --------------------------------------------------------------------------------------------------------------------
 # Ein Lauf
 
+class Abgebrochen(RuntimeError):
+    """Ein Lauf ist mittendrin gescheitert. Trägt den Stand bis dahin: Was er schon beim Broker getan hat, muss ins Buch."""
+
+    def __init__(self, lauf: Lauf, fehler: Exception):
+        super().__init__(f"{type(fehler).__name__}: {str(fehler)[:300]}")
+        self.ergebnis = (lauf.st, lauf.log, lauf.fertige)
+
+
 class Lauf:
     """Ein Lauf. Alle Order-, Änderungs- und Schließ-Aufrufe gehen über diese Klasse, damit ein Trockenlauf
     (send_orders=False) nichts beim Broker ändert."""
@@ -425,6 +435,7 @@ class Lauf:
         self.fertige: list[dict] = []
         self.kurse: dict = {}
         self.quotes: dict = {}
+        self.warten: set[str] = set()       # Trades, die dieser Lauf nicht kopieren darf, der nächste sieht wieder nach
         g = regel["geld"]
         self.kapital, self.risiko, self.faktor = float(g["kapital_eur"]), float(g["risiko_eur"]), float(g["max_risiko_faktor"])
         self.risiko_anteil = None if g.get("risiko_anteil") is None else float(g["risiko_anteil"])
@@ -433,7 +444,7 @@ class Lauf:
         self.bremse = None if w.get("bremse_rueckgang") is None else float(w["bremse_rueckgang"])   # None: keine Bremse
         self.frei_danach = float(w.get("frei_danach_eur", 0))
         self.frist = pd.Timedelta(minutes=int(regel["kopieren"]["frist_minuten"]))
-        for k, v in (("format", 1), ("start", self.stamp), ("kopien", {}), ("gesehen", {}), ("summe_eur", 0.0),
+        for k, v in (("format", 1), ("start", self.stamp), ("kopien", {}), ("gesehen", {}), ("fertig", {}), ("summe_eur", 0.0),
                      ("summe_r", 0.0), ("trades", 0)):
             self.st.setdefault(k, v)
         self.st.setdefault("hoechst", self.stand())
@@ -501,6 +512,7 @@ class Lauf:
         grenze = self.now - pd.Timedelta(days=GESEHEN_TAGE)
         self.st["gesehen"] = {k: v for k, v in self.st["gesehen"].items()
                               if k in noch_offen or (_zeit(v.get("zeit")) or self.now) >= grenze}
+        self.st["fertig"] = {k: t for k, t in self.st["fertig"].items() if k in noch_offen or (_zeit(t) or self.now) >= grenze}
 
     # ---- Hedging ----
 
@@ -551,6 +563,8 @@ class Lauf:
             rec.update(r_roh=rec["r"], gebuehr_r=round(g, 4), r=round(r, 4), eur=round(eur, 2))
         self.fertige.append(rec)
         del self.st["kopien"][k["quelle_deal"]]
+        # je Trade der Quelle höchstens eine Kopie, auch wenn die Quelle noch offen und jünger als 30 Minuten ist
+        self.st["fertig"][k["quelle_deal"]] = self.stamp
         self.ev("Kopie zu", quelle=k["quelle"], dealId=k["dealId"], kurs=rec["exit"], grund=grund, r=rec["r"],
                 eur=rec["eur"], geschaetzt=geschaetzt)
         self.st["summe_eur"] = round(float(self.st["summe_eur"]) + eur, 2)
@@ -701,6 +715,7 @@ class Lauf:
                 "eur_rate": q.eur_rate, "opened_utc": t["opened_utc"], "wieder_seit": self.stamp,
                 **{f: t[f] for f in PLAENE if t.get(f)}}
             self.st["gesehen"].pop(qd, None)
+            self.st["fertig"].pop(qd, None)
             vergeben.add(did)
             self.st["summe_eur"] = round(float(self.st["summe_eur"]) - float(t.get("eur") or 0), 2)
             self.st["summe_r"] = round(float(self.st["summe_r"]) - float(t.get("r") or 0), 4)
@@ -711,6 +726,68 @@ class Lauf:
                  "eur": t.get("eur")})
             self.ev("Kopie wieder geführt", quelle=t["quelle"], quelle_deal=qd, alt=t.get("dealId"), dealId=did,
                     zurueck_r=t.get("r"), zurueck_eur=t.get("eur"))
+
+    def unklare(self, eigene: dict) -> None:
+        """Eine Order ohne Antwort kann trotzdem angekommen sein. Liegt genau eine passende Position da, die keinem anderen Bot gehört, führt er
+        sie als Kopie. Ein zweites Mal gesendet wird nie."""
+        for qd, k in list(self.st["versuche"].items()):
+            k = k if isinstance(k, dict) else {}            # bis 01.01.2027 stand hier nur die Uhrzeit
+            did = None if qd in self.st["kopien"] else passende_position(
+                k, eigene, {x["dealId"] for x in self.st["kopien"].values()} | self.fremd, self.sperr)
+            if did is not None:
+                entry = _num((eigene[did].get("position") or {}).get("level")) or k["entry"]
+                self.st["kopien"][qd] = {**k, "dealId": did, "entry": entry}
+                self.st["gesehen"].pop(qd, None)
+                self.ev("Order ohne Antwort liegt beim Broker", quelle=k["quelle"], quelle_deal=qd, dealId=did, entry=entry)
+            elif qd not in self.st["kopien"]:
+                self.merke(qd, k.get("quelle") or "?", "Order im letzten Lauf ohne Antwort, nicht wiederholt")
+            del self.st["versuche"][qd]
+
+    def uebernehmen(self, deals: list[dict], quell_pos: dict, eigene: dict) -> None:
+        """Eine Position dieses Kontos, die in keinem Buch steht und genau zu einem offenen Trade einer Quelle passt (Markt, Richtung,
+        Stop, Ziel, nach der Quelle eröffnet): Die Order ging durch, aber der Stand des Laufs ging verloren. Er führt sie als Kopie, statt sie liegen zu lassen oder den Trade ein zweites Mal zu kopieren. Passen mehrere, kopiert er
+        nichts und lässt alle liegen, der Abgleich meldet sie."""
+        for d in deals:
+            qd, p = d["dealId"], quell_pos.get(d["dealId"])
+            if p is None or qd in {*self.st["kopien"], *self.st["fertig"], *self.st["gesehen"]}:
+                continue
+            pos, mk = p.get("position") or {}, p.get("market") or {}
+            epic, stop = str(mk.get("epic") or pos.get("epic") or ""), _num(pos.get("stopLevel"))
+            auf = _zeit(pos.get("createdDateUTC")) if pos.get("createdDateUTC") else None
+            if not epic or epic in self.sperr or stop is None or auf is None:
+                continue
+            vergeben, ziel = {k["dealId"] for k in self.st["kopien"].values()} | self.fremd, _num(pos.get("profitLevel"))
+            passt = []
+            for did, e in eigene.items():
+                ep, em = e.get("position") or {}, e.get("market") or {}
+                da = _zeit(ep.get("createdDateUTC")) if ep.get("createdDateUTC") else None
+                es, ez = _num(ep.get("stopLevel")), _num(ep.get("profitLevel"))     # am Ziel sieht man die zwei Stücke der Groß-Box
+                if (did not in vergeben and str(em.get("epic") or ep.get("epic") or "") == epic and ep.get("direction") == pos.get("direction")
+                        and es is not None and abs(es - stop) <= 1e-5 * abs(stop) and (ez is None) == (ziel is None)
+                        and (ziel is None or abs(ez - ziel) <= 1e-5 * abs(ziel)) and da is not None and auf <= da <= auf + self.frist + ZUORDNUNG):
+                    passt.append((did, ep, da))
+            if not passt:
+                continue
+            if len(passt) > 1:
+                self.merke(qd, d["bot"], f"{len(passt)} Positionen ohne Buch passen dazu, nachsehen")
+                continue
+            did, ep, da = passt[0]
+            try:
+                q = self.quote(epic)
+                size, entry = float(ep["size"]), float(ep["level"])
+            except Exception as err:        # noqa: BLE001 - der nächste Lauf versucht es wieder, bis dahin keine zweite Order
+                self.ev("Position ohne Buch nicht übernommen", quelle=d["bot"], quelle_deal=qd, dealId=did, fehler=str(err)[:200])
+                self.warten.add(qd)
+                continue
+            seite = 1 if str(pos.get("direction")).upper() == "BUY" else -1
+            self.st["kopien"][qd] = {
+                "quelle": d["bot"], "quelle_deal": qd, "epic": epic, "richtung": seite, "size": size, "stop": _num(ep.get("stopLevel")),
+                "ziel": _num(ep.get("profitLevel")), "margin_eur": round(margin_eur(size, entry, q), 2),
+                "risiko_eur": round(size * abs(entry - stop) * euro_je_punkt(q), 2), "dealId": did, "entry": entry,
+                "stop_start": _num(ep.get("stopLevel")), "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(d["konto"]),
+                "lot": q.lot, "eur_rate": q.eur_rate, "opened_utc": da.strftime(FMT), "quelle_opened_utc": auf.strftime(FMT),
+                "uebernommen": self.stamp}
+            self.ev("Position ohne Buch übernommen", quelle=d["bot"], quelle_deal=qd, dealId=did, epic=epic, size=size, entry=entry)
 
     # ---- Standby ----
 
@@ -819,7 +896,10 @@ class Lauf:
             if not self.send:
                 self.ev("würde kopieren", kurs=kurs, **info)
                 continue
-            self.merke_versuch(qd)
+            kopie = {**info, "entry": kurs, "stop_start": body["stopLevel"], "stop_quelle": stop, "ziel_quelle": ziel,
+                     "quelle_konto": _kurz(d["konto"]), "lot": q.lot, "eur_rate": q.eur_rate, "opened_utc": self.stamp,
+                     "quelle_opened_utc": eroeffnet.strftime(FMT)}
+            self.merke_versuch(qd, kopie)
             try:
                 self.nur_mein_konto()
                 ref = self.client._request("POST", "/positions", json=body).json()["dealReference"]
@@ -829,6 +909,7 @@ class Lauf:
                 continue
             if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
                 self.merke(qd, bot, f"Order abgelehnt ({(conf or {}).get('reason')})")
+                self.st["versuche"].pop(qd, None)
                 continue
             deal = deal_aus_bestaetigung(conf)
             if not deal:
@@ -836,18 +917,25 @@ class Lauf:
                 continue
             entry = _num((conf or {}).get("level")) or kurs
             self.st["versuche"].pop(qd, None)
-            self.st["kopien"][qd] = {**info, "dealId": deal, "entry": entry, "stop_start": body["stopLevel"],
-                                     "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(d["konto"]),
-                                     "lot": q.lot, "eur_rate": q.eur_rate, "opened_utc": self.stamp,
-                                     "quelle_opened_utc": eroeffnet.strftime(FMT)}
+            self.st["kopien"][qd] = {**kopie, "dealId": deal, "entry": entry}
             if available is not None:
                 available -= marg
             self.ev("kopiert", dealId=deal, entry=entry, **info)
 
-    def merke_versuch(self, qd: str) -> None:
-        """Vor dem Senden: Bricht der Lauf mitten in der Order ab, sieht der nächste Lauf den Versuch und sendet nie
-        ein zweites Mal."""
-        self.st.setdefault("versuche", {})[qd] = self.stamp
+    def merke_versuch(self, qd: str, kopie: dict) -> None:
+        """Vor dem Senden: Kommt keine Antwort oder bricht der Lauf mitten in der Order ab, sendet der nächste Lauf nie ein zweites Mal und
+        sucht die Position beim Broker (unklare)."""
+        self.st.setdefault("versuche", {})[qd] = kopie
+
+
+def quell_positionen(client, erwartet: set[str]) -> dict[str, dict]:
+    """Die Positionen des Quellkontos, auf dem der Client gerade steht. Fehlt ein Trade, den das Buch noch offen nennt und der hier kopiert ist,
+    liest er ein zweites Mal: Eine einzelne leere Antwort schließt nie eine Kopie."""
+    hier = {str((p.get("position") or {}).get("dealId") or ""): p for p in client.positions()}
+    if erwartet - set(hier):
+        time.sleep(NOCHMAL_LESEN)
+        hier |= {str((p.get("position") or {}).get("dealId") or ""): p for p in client.positions()}
+    return {did: p for did, p in hier.items() if did}
 
 
 def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path = J,
@@ -870,9 +958,6 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
     lauf.nachbar = nachbar_kopien(lauf.bot_id, konto_name, jdir)
     lauf.neue_regel(Path(vorab).name)
     lauf.st.setdefault("versuche", {})
-    for qd in list(lauf.st["versuche"]):          # Order ohne Antwort im letzten Lauf: nie ein zweites Mal senden
-        lauf.merke(qd, "?", "Order im letzten Lauf ohne Antwort, nicht wiederholt")
-        del lauf.st["versuche"][qd]
     if not konto or konto.endswith(HAUPT_ENDUNG):
         lauf.ev("kein Konto", konto=konto_name)
         lauf.st["stand"] = lauf.stamp
@@ -904,10 +989,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         for qk in sorted({d["konto"] for d in deals}):
             try:
                 client.switch_account(qk)
-                for p in client.positions():
-                    did = str((p.get("position") or {}).get("dealId") or "")
-                    if did:
-                        quell_pos[did] = p
+                quell_pos.update(quell_positionen(client, {d["dealId"] for d in deals if d["konto"] == qk} & set(lauf.st["kopien"])))
                 konten_ok.add(qk)
             except Exception as err:        # noqa: BLE001 - dann bleibt alles dieses Kontos, wie es ist
                 lauf.ev("Quellkonto nicht lesbar", fehler=str(err)[:200])
@@ -916,11 +998,13 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         eigene = {str((p.get("position") or {}).get("dealId")): p for p in client.positions()}
         if gebucht is None:
             gebucht = _lies_jsonl(jdir / lauf.bot_id / "trades.jsonl")
+        lauf.unklare(eigene)
         lauf.nachpruefen(gebucht, eigene, deals)
         lauf.fuehren(deals, gelesen, quell_pos, konten_ok, eigene)
+        lauf.uebernehmen(deals, quell_pos, eigene)
         if regel.get("karte") or regel.get("plan"):
             lauf.einsatz.vorbereiten(jdir)
-        neu = [d for d in deals if d["dealId"] not in lauf.st["kopien"] and d["dealId"] not in lauf.st["gesehen"]]
+        neu = [d for d in deals if d["dealId"] not in {*lauf.st["kopien"], *lauf.st["gesehen"], *lauf.st["fertig"], *lauf.warten}]
         ruht = lauf.standby()
         if neu:
             if ruht:                                     # auch der Hedging-Schalter des Kontos bleibt, wie er ist
@@ -937,6 +1021,10 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         lauf.st["raus"] = raus
         lauf.st["stand"] = lauf.stamp
         return lauf.st, lauf.log, lauf.fertige
+    except Exception as err:
+        lauf.ev("Lauf abgebrochen", fehler=f"{type(err).__name__}: {str(err)[:200]}")
+        lauf.st["stand"] = lauf.stamp
+        raise Abgebrochen(lauf, err) from err
     finally:
         with contextlib.suppress(Exception):
             if vorher and vorher != client.account_id:
@@ -984,6 +1072,11 @@ def _risiko_naechste(st: dict, regel: dict) -> float:
     return round(float(g["risiko_anteil"]) * (float(g["kapital_eur"]) + float(st.get("summe_eur") or 0)), 2)
 
 
+def zaehlt_ab(start: str | None, ab_utc: str | None) -> str | None:
+    """Start für die Karte: der erste Lauf, aber nie vor dem Tag, ab dem die Regeldatei zählt (`ab_utc`). Sonst begännen die 61 Tage zu früh."""
+    return max(start, ab_utc) if start and ab_utc else start
+
+
 def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dict:
     offen = [{k: v.get(k) for k in ("quelle", "epic", "richtung", "entry", "stop", "ziel", "size", "risiko_eur",
                                      "margin_eur", "opened_utc")} for v in (st.get("kopien") or {}).values()]
@@ -995,8 +1088,9 @@ def cockpit(st: dict, alle: list[dict], regel: dict, vorab: Path = VORAB) -> dic
     for feld in PLAENE[1:]:                 # die zwei Stücke eines Groß-Box-Trades zählen als ein Trade
         if regel.get(feld):
             mehr, alle = {feld: st.get(feld)}, gold_karte.je_trade(alle, gold_karte.offene_trades(st, feld), feld)
+    ab_utc = next((regel[f]["ab_utc"] for f in PLAENE if (regel.get(f) or {}).get("ab_utc")), None)
     return {"bot": bot_id(regel), "name": regel.get("name") or NAME, "konto": regel.get("konto_name") or KONTO_NAME,
-            "stand": st.get("stand"), "start": st.get("start"),
+            "stand": st.get("stand"), "start": zaehlt_ab(st.get("start"), ab_utc),
             "status": status(st, regel["geld"]["kapital_eur"]), "regel": text, "backtest": test, "test": test,
             "vorab": f"suche/{vorab.name}", "vorab_ok": vorab_ok(vorab),
             "mitglieder": list((regel.get("mitglieder") or {}).keys()),
@@ -1090,8 +1184,13 @@ def ein_kopierer(client, vorab: Path, dry_run: bool = False, now: datetime | Non
     regel = lade_regel(vorab)
     path = J / bot_id(regel) / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    st, log, fertige = run(client, state, now or datetime.now(timezone.utc), send_orders=not dry_run, regel=regel,
-                           vorab=vorab)
+    try:
+        st, log, fertige = run(client, state, now or datetime.now(timezone.utc), send_orders=not dry_run, regel=regel,
+                               vorab=vorab)
+    except Abgebrochen as err:              # was bis dahin beim Broker geschah, gehört ins Buch, der Lauf gilt trotzdem als gescheitert
+        if not dry_run:
+            schreiben(*err.ergebnis, regel, vorab=vorab)
+        raise
     out = {"bot": bot_id(regel), "ereignisse": log, "fertig": fertige,
            "status": status(st, regel["geld"]["kapital_eur"])}
     print(json.dumps(out, ensure_ascii=False, default=str))

@@ -112,7 +112,7 @@ def spanne(bars: pd.DataFrame, tag: str, jetzt: pd.Timestamp, bid: float) -> tup
 
 
 def _arbeit(m: dict) -> bool:
-    return any(m.get(k) for k in ("trade", "orders", "rest", "versuch"))
+    return any(m.get(k) for k in ("trade", "orders", "rest", "versuch", "nachsehen"))
 
 
 def faellig(st: dict, now: datetime) -> bool:
@@ -187,7 +187,9 @@ class Lauf(tb.Lauf):
         von = pd.Timestamp(orders["gelegt_utc"]) - pd.Timedelta(minutes=5)
         bekannt = {str(ohne), *(self.mst.get("gebucht") or [])}
         je_deal: dict[str, list[dict]] = {}
-        for zeile in r6._aktivitaet(self, _BOT, von, min(self.now, von + pd.Timedelta(hours=23))) or []:
+        zeilen = r6._aktivitaet(self, _BOT, von, min(self.now, von + pd.Timedelta(hours=23)))
+        self.unlesbar = zeilen is None
+        for zeile in zeilen or []:
             if str(zeile.get("dealId")) not in bekannt:
                 je_deal.setdefault(str(zeile.get("dealId")), []).append(zeile)
         schluesse = []
@@ -237,12 +239,15 @@ class Lauf(tb.Lauf):
             if andere in weg:               # beide in einem Takt: die erste Position ist schon zu, zuerst buchen
                 if not self.zwischen_zwei_laeufen(orders, [andere], ohne=str(pos.get("dealId"))):
                     self.ev("erster Trade nicht in der Kontoaktivität", seite=andere, zeilen=r6._roh_kurz(self.aktivitaet_roh))
+                    self.spaeter_nachsehen(orders, [andere], str(pos.get("dealId")))
                 o = {**o, "zweite": True}
             self.position_uebernehmen(o, seite, pos)
             if andere in da and not self.loesche(orders[andere], "der erste Ausbruch zählt"):
                 self.merke_rest(orders, andere)
         elif weg:
             if not self.zwischen_zwei_laeufen(orders, weg):
+                if self.unlesbar or not vorbei:
+                    self.spaeter_nachsehen(orders, weg)
                 if vorbei:
                     self.tag_fertig("kein Ausbruch bis 15 Uhr New York")
                 else:
@@ -384,6 +389,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
         hier = [x for x in client.positions() if (x.get("market") or {}).get("epic") == EPIC]
         tr = lauf.mst.get("trade")
         lauf.abgleich([x for x in hier if tr and str(x["position"].get("dealId")) == tr["dealId"]])
+        lauf.nachsehen(hier)
         lauf.rest_loeschen(hier, liegen)
         if lauf.mst.get("trade") is None:
             lauf.orders_pruefen(hier, liegen)

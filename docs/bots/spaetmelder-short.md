@@ -51,7 +51,7 @@
   war seit Anfang Dezember nicht mehr an der Nasdaq, stand aber noch in der Kürzel-Liste der SEC.
 - Bei Capital.com meldet er sich nur an, wenn etwas fällig ist: ein Einstieg in seiner Frist, ein Ausstieg, ein Teil
   oder eine Order, die er klären muss, oder der tägliche Abgleich ab 15:40 New York, solange ein Paar offen ist.
-- Account 1 teilt er mit der Gold-Staffel und den Scalpern auf DE40, J225 und US100. Dort handelt kein anderer Bot
+- Account 1 teilt er mit `gold-praezise`, `nachlegen`, dem Rest der alten Gold-Staffel und den Scalpern auf DE40, J225 und US100. Dort handelt kein anderer Bot
   Aktien oder US500. Liegt eine fremde Position auf derselben Aktie oder auf US500, öffnet er nichts (`sperre`), damit
   sich nichts verrechnet. Die Kontonummer liest er nach dem Namen aus `journal/konten.json`.
 - Orders werden nie wiederholt. Ohne Bestätigung sucht der nächste Lauf die Position an Markt, Richtung und Größe. Wird

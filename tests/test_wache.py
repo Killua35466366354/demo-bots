@@ -375,7 +375,8 @@ def test_was_kein_ausfall_ist_zaehlt_nicht_und_wie_lange_der_rest_dastehen_darf(
                "keine Order: fremde Gold-Order auf dem Konto; Plan nicht aus dieser Stunde": 3, "SEC nicht lesbar seit x": 26,
                "kein Trade offen. Öl (2027-01-07 14:30): Kriegsschock verpasst, in der Frist kam kein Lauf zum Zug (Stundenkerzen nicht lesbar)": 3,
                "kein Trade offen. 2026-12-28: verpasst, kein Lauf konnte bis 6:45 Uhr Broker-Zeit Orders legen": 26,
-               "kein Trade offen. Letzte Kerze (bis 2026-11-28 03:00 UTC): verfallen: In der Frist kam kein Lauf zum Zug": 72}
+               "kein Trade offen. Letzte Kerze (bis 2026-11-28 03:00 UTC): verfallen: In der Frist kam kein Lauf zum Zug": 72,
+               "kein Trade offen. Gold (2027-12-01 14:30): kein Einstieg, US-Termine in gold/v2/termine.yaml sind abgelaufen": 3}
     for text, stunden in grenzen.items():
         assert wache.STUMM[wache.stumm_art(text)][1].total_seconds() == stunden * 3600, text
     for text in ("wartet auf das nächste Signal", "keine Order: " + frei, "keine Order: Plan älter als 4 Stunden; " + frei,
@@ -461,3 +462,42 @@ def test_unbekannter_lauf_und_kaputte_protokolle_halten_nichts_auf(tmp_path, cap
     assert wache.letztes_ereignis(tmp_path / "leer.jsonl") is None
     gesendet = []
     assert wache.ping("siegel", True, None, senden=lambda *a: gesendet.append(a)) is False and gesendet == []
+
+
+# ---------- Herzschlag: wann hat der Bot zuletzt geprüft? ----------
+
+def _herz(tmp_path, bot, stand, stamp, karte=None):
+    ziel = tmp_path / "journal" / ("gold-state.json" if bot == "gold-cb" else f"{bot}/state.json")
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(json.dumps(stand), encoding="utf-8")
+    (tmp_path / "journal" / f"{bot}.json").write_text(json.dumps(karte or {"status": "wartet auf das nächste Signal"}), encoding="utf-8")
+    gesendet = []
+    wache.lauf("demo-bots", tmp_path, {}, "KEY", stamp=stamp, senden=lambda url, text: gesendet.append((url, text)))
+    return next(text for url, text in gesendet if "/bot-stumm" in url)
+
+
+def test_ein_bot_der_gruen_laeuft_und_nichts_mehr_prueft_faellt_nach_vier_werktagen_auf(tmp_path):
+    ruhig = "jeder Bot kann handeln"
+    stand = {"letzte_grenze": "2026-12-09 15:00:00", "letzte_pruefung": {"grenze": "2026-12-09 15:00:00", "ergebnis": "kein Ausbruch"}}
+    assert _herz(tmp_path, "gold-ausbruch4h", stand, "2026-12-15T14:00Z") == ruhig                # Mittwoch bis Dienstag: 95 Stunden
+    text = _herz(tmp_path, "gold-ausbruch4h", stand, "2026-12-15T15:00Z")
+    assert text.startswith("gold-ausbruch4h läuft, kann aber seit 2026-12-15T15:00Z nicht handeln: keine Kerze und kein Tag mehr geprüft, seit 2026-12-09 15:00")
+    stand["letzte_grenze"] = "2026-12-15 15:00:00"
+    assert _herz(tmp_path, "gold-ausbruch4h", stand, "2026-12-15T15:15Z") == ruhig
+
+
+def test_ein_stiller_markt_neben_einem_laufenden_und_gold_cb_ohne_frische_kerze(tmp_path):
+    maerkte = {"GRXEUR": {"letzte_grenze": "2026-12-16 15:00:00"}, "UKXGBP": {"letzte_grenze": "2026-12-10 15:00:00"}}
+    text = _herz(tmp_path, "welt-ausbruch4h", {"maerkte": maerkte}, "2026-12-16T15:15Z")
+    assert "UKXGBP seit 2026-12-10 15:00" in text and "GRXEUR" not in text
+    assert "gold-cb läuft" in _herz(tmp_path, "gold-cb", {"last_bar": "2026-12-10T21:00:00"}, "2026-12-16T21:15Z")
+
+
+def test_feiertage_standby_und_ein_neuer_bot_sind_still(tmp_path):
+    ruhig = "jeder Bot kann handeln"
+    assert _herz(tmp_path, "gold-cb", {"last_bar": "2026-12-24T18:00:00"}, "2026-12-28T00:15Z") == ruhig               # Weihnachten
+    assert _herz(tmp_path, "gold-cb", {"last_bar": "2027-03-25T20:00:00"}, "2027-03-30T00:15Z") == ruhig               # Ostern
+    tag = {"maerkte": {"UKXGBP": {"letzter_tag": "2027-03-25", "letzte_pruefung": {"tag": "2027-03-25"}}}}
+    assert _herz(tmp_path, "modell-indizes", tag, "2027-03-30T20:45Z") == ruhig                                       # Ostern, Bot mit einem Tag
+    assert _herz(tmp_path, "scalp-de40", {"tag_erledigt": "2026-12-01", "standby": "Standby seit 2026-12-01"}, "2027-03-30T00:30Z").find("scalp-de40") == -1
+    assert _herz(tmp_path, "oel-schock", {}, "2027-03-30T00:45Z").find("oel-schock") == -1

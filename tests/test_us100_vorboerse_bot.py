@@ -428,3 +428,60 @@ def test_workflow_ruft_den_bot_mit_seinen_tests_auf():
     schritt = text.split("id: us100_vorboerse")[1].split("- name:")[0]
     assert "tests/test_us100_vorboerse_bot.py" in schritt and "python -m suche.us100_vorboerse_bot --dry-run" in schritt
     assert "continue-on-error: true" in schritt
+
+
+# ---- die Order ist weg, und der Bot sieht weder Position noch Schluss ----
+
+AUF_UND_ZU = [(9 + 35 / 60, 24030), (9 + 40 / 60, 24075), (9.75, 23990.0), (9 + 50 / 60, 24030), (16, 24030)]
+
+
+def blind(broker, von: int, bis: int, was: str):
+    """Zwischen diesen Minuten (New York) ist die Kontoaktivität nicht lesbar (fehler), noch leer (leer), oder auch die Position fehlt (liste)."""
+    get, positions = broker._get, broker.positions
+
+    def jetzt():
+        return ub.utc_um(TAG, von) <= broker.t <= ub.utc_um(TAG, bis)
+
+    def lies(path, **p):
+        if path == "/history/activity" and jetzt():
+            if was == "fehler":
+                raise RuntimeError("Zeitüberschreitung")
+            return {"activities": []}
+        return get(path, **p)
+    broker._get, broker.positions = lies, lambda: [] if was == "liste" and jetzt() else positions()
+
+
+@pytest.mark.parametrize("was", ["fehler", "leer"])
+@pytest.mark.parametrize("bis", [590, 620])
+def test_schluss_noch_nicht_lesbar_wird_spaeter_gebucht(was, bis):
+    """Zwischen zwei Läufen auf und wieder zu: Ist die Kontoaktivität da gerade nicht lesbar, darf der Verlust nicht im Journal fehlen."""
+    k = tag_kurse(TAG, AUF_UND_ZU)
+    b = pr.Broker(k, KONTO_V)
+    b.gegenorder_schliesst = True
+    blind(b, 580, bis, was)
+    b, st, trades, log = spiel(k, broker=b)
+    assert [(t["grund"], t["zweite"]) for t in trades] == [(ub.GEGENORDER, False)] and trades[0]["r"] == pytest.approx(-1, abs=0.01)
+    assert st["trades"] == 1 and st["maerkte"]["US100"]["nachsehen"] is None and not b.pos and not b.orders
+
+
+def test_position_erst_im_naechsten_lauf_in_der_liste_wird_bis_sechzehn_uhr_gefuehrt():
+    k = tag_kurse(TAG, STEIGT)
+    b = pr.Broker(k, KONTO_V)
+    spiel(k, broker=b)
+    auf = pd.Timestamp(b.acts[0]["dateUTC"])
+    minute = int((auf - ub.utc_um(TAG, 0)).total_seconds() // 60)
+    b = pr.Broker(k, KONTO_V)
+    blind(b, minute, minute + 15, "liste")
+    b, st, trades, log = spiel(k, broker=b)
+    assert [(t["grund"], t["zweite"]) for t in trades] == [("zeit", False)] and not b.pos and not b.orders
+
+
+def test_von_hand_geloeschte_orders_sucht_er_nur_eine_stunde():
+    b = pr.Broker(tag_kurse(TAG, RUHIG), KONTO_V)
+    b.bid = MITTE
+    st, *_ = lauf(b, {}, 556)
+    b.orders.clear()
+    for minute, sucht in ((571, True), (616, True), (631, False)):
+        st, log, trades, _ = lauf(b, st, minute)
+        assert bool(st["maerkte"]["US100"]["nachsehen"]) is sucht and not trades
+    assert not ub.faellig(st, pd.Timestamp(ub.utc_um(TAG, 646)).tz_localize("UTC").to_pydatetime())

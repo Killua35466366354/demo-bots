@@ -168,7 +168,7 @@ class Lauf(bb.Lauf):
         gruppen: dict[str, list[dict]] = {}
         for d in deals:
             b = self.st["beobachtet"].get(trade_von(d))
-            if b and b.get("signal_ab") and not b.get("erledigt") and d["dealId"] in quell_pos:
+            if b and b.get("signal_ab") and not b.get("erledigt") and d["dealId"] in quell_pos and d["dealId"] not in self.warten:
                 gruppen.setdefault(trade_von(d), []).append(d)
         for trade, stuecke in gruppen.items():
             b = self.st["beobachtet"][trade]
@@ -201,10 +201,35 @@ class Lauf(bb.Lauf):
             self.neue(stuecke, quell_pos, konten_ok, {}, available, True)       # True: Eine Gegenposition ohne Hedging ist oben schon ausgeschlossen
             for qd in set(self.st["kopien"]) - vorher:
                 k = self.st["kopien"][qd]
-                k["stop_start"] = b["stop"]
-                k["risiko_eur"] = round(k["size"] * abs(k["entry"] - b["stop"]) * bb.euro_je_punkt(q), 2)
+                self.erster_stop(k)
                 if available is not None:
                     available -= float(k["margin_eur"])
+
+    def erster_stop(self, k: dict) -> None:
+        """1 R der Kopie ist der Abstand zum ersten Stop der Quelle, auch wenn die Order schon den nachgezogenen trägt."""
+        k["stop_start"] = k[FELD]["erster_stop"]
+        k["risiko_eur"] = round(k["size"] * abs(k["entry"] - k["stop_start"]) * (k["lot"] or 1) / (k["eur_rate"] or 1), 2)
+
+    def unklare(self, eigene: dict) -> None:
+        vorher = set(self.st["kopien"])
+        super().unklare(eigene)
+        for qd in set(self.st["kopien"]) - vorher:
+            self.erster_stop(self.st["kopien"][qd])
+
+    def uebernehmen(self, deals: list[dict], quell_pos: dict, eigene: dict) -> None:
+        """Wie bei den Kopierern, aber nur für Trades mit Comeback. So entsteht nach einem verlorenen Stand keine zweite Kopie, und die erste
+        schließt mit ihrer Quelle."""
+        b_von = {d["dealId"]: self.st["beobachtet"].get(trade_von(d)) or {} for d in deals}
+        vorher = set(self.st["kopien"])
+        super().uebernehmen([d for d in deals if b_von[d["dealId"]].get("signal_ab")], quell_pos, eigene)
+        for d in deals:
+            k, b = self.st["kopien"].get(d["dealId"]), b_von[d["dealId"]]
+            if k is None or d["dealId"] in vorher:
+                continue
+            b["erledigt"] = b.get("erledigt") or self.stamp
+            k[FELD] = {"trade": trade_von(d), "anteil": float(d.get("anteil") or 1.0), "quelle_entry": b["entry"], "erster_stop": b["stop"],
+                       "tief_ab": b["tief_ab"], "signal_ab": b["signal_ab"]}
+            self.erster_stop(k)
 
     def pause(self, alle: list[dict]) -> None:
         """Ab pause_ab_r seit dem Start öffnet er nichts Neues mehr, zurück nur mit Kirons Wort. Offene Kopien laufen zu Ende."""
@@ -238,9 +263,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
     lauf = Lauf(client, state, now, regel, send_orders, siegel=bb.vorab_ok(VORAB))
     st = lauf.st
     st["vorab"], st["stand"] = VORAB.name, lauf.stamp
-    for qd in list(st.setdefault("versuche", {})):          # Order ohne Antwort im letzten Lauf: nie ein zweites Mal senden
-        lauf.merke(qd, "?", "Order im letzten Lauf ohne Antwort, nicht wiederholt")
-        del st["versuche"][qd]
+    st.setdefault("versuche", {})
     konten = client.accounts()
     lauf.kontenliste = {str(a["accountId"]) for a in konten if a.get("accountId")}
     da = next((a for a in konten if str(a.get("accountId")) == lauf.konto), None) if lauf.konto else None
@@ -258,7 +281,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         for qk in sorted({d["konto"] for d in deals}):
             try:
                 client.switch_account(qk)
-                quell_pos.update({str((p.get("position") or {}).get("dealId")): p for p in client.positions()})
+                quell_pos.update(bb.quell_positionen(client, {d["dealId"] for d in deals if d["konto"] == qk} & set(st["kopien"])))
                 konten_ok.add(qk)
             except Exception as err:            # noqa: BLE001 - dann bleibt alles dieses Kontos, wie es ist
                 lauf.ev("Quellkonto nicht lesbar", fehler=str(err)[:200])
@@ -267,6 +290,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         eigene = {str((p.get("position") or {}).get("dealId")): p for p in client.positions()}
         lauf.nachbar = fremde_positionen(eigene, st["kopien"], jdir)
         gebucht = bb._lies_jsonl(jdir / BOT_ID / "trades.jsonl")
+        lauf.unklare(eigene)
         lauf.nachpruefen(gebucht, eigene, deals)
         lauf.fuehren(deals, gelesen, quell_pos, konten_ok, eigene)
         lauf.pause([t for t in gebucht if t.get("quelle_deal") not in st["kopien"]] + lauf.fertige)
@@ -279,9 +303,14 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
             if not st.get("hedging") and not eigene:         # umschalten geht beim Broker nur, solange nichts offen ist
                 lauf.hedging_an()
             lauf.signale()
+        lauf.uebernehmen(deals, quell_pos, eigene)
+        if not ruht:
             lauf.nachlegen(deals, quell_pos, konten_ok, available, eigene)
         lauf.aufraeumen({d["dealId"] for d in deals})
         return lauf
+    except Exception as err:
+        lauf.ev("Lauf abgebrochen", fehler=f"{type(err).__name__}: {str(err)[:200]}")
+        raise bb.Abgebrochen(lauf, err) from err
     finally:
         with contextlib.suppress(Exception):
             if vorher and vorher != client.account_id:
@@ -348,6 +377,10 @@ def main(argv: list[str]) -> int:
     client.login()
     try:
         lauf = run(client, alt, datetime.now(timezone.utc), send_orders=not args.dry_run, regel=regel)
+    except bb.Abgebrochen as err:           # was bis dahin beim Broker geschah, gehört ins Buch, der Lauf gilt trotzdem als gescheitert
+        if not args.dry_run:
+            schreiben(*err.ergebnis, regel)
+        raise
     finally:
         with contextlib.suppress(Exception):
             client.logout()

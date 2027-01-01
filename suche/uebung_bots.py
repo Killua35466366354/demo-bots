@@ -568,14 +568,32 @@ def status(bot: Bot, st: dict, r: dict | None) -> str:
             "kein Trade offen, wartet auf die erste Prüfung")
 
 
+def bewertung(bot: Bot, trades: list[dict]) -> dict:
+    """Zählung und Urteil. Steht in der Regeldatei ein Urteil nach 40 und nach 100 Trades, gilt dieses und nicht das übliche (1,2 nach 40)."""
+    b = kb.bewertung(trades)
+    u = (yaml.safe_load(bot.vorab.read_text(encoding="utf-8")) or {}).get("urteil") or {}
+    if "nach_100_gewinnfaktor" not in u:
+        return b
+    r, stoppen = [float(t["r"]) for t in trades], "Vorschlag an Kiron: stoppen"
+    n, pf40, pf100 = len(r), float(u["nach_40_gewinnfaktor"]), float(u["nach_100_gewinnfaktor"])
+    if n >= 100 and ((kb.pf(r[:100]) or 0) < pf100 or sum(r[:100]) <= 0):
+        text = f"nach 100 Trades nicht im Plus, {stoppen}"
+    elif 40 <= n < 100 and (kb.pf(r[:40]) or 0) < pf40:
+        text = f"nach 40 Trades Gewinnfaktor unter {pf40}, {stoppen}"
+    else:
+        text = f"übt ({n} von 100 Trades)" if n < 100 else f"übt weiter ({n} Trades), Aufstieg nur nach den Prüftagen"
+    return {**b, "urteil": text}
+
+
 def cockpit(bot: Bot, st: dict, trades: list[dict], blick: dict) -> dict:
     r = regeln(bot)
     felder = ("id", "markt", "epic", "richtung", "entry", "stop", "ziel", "size", "dist", "opened_utc", "bis_utc")
-    return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": st.get("start"),
+    start, ab = st.get("start"), ((r or {}).get("werte") or {}).get("ab_utc")          # die 61 Tage beginnen nie vor dem Start der Regeldatei
+    return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": max(start, ab) if start and ab else start,
             "uebung": True, "pausiert": st.get("pausiert"), "status": status(bot, st, r), "regel": (r or {}).get("text"),
             "backtest": (r or {}).get("rueckblick"), "vorab": f"suche/{bot.vorab.name}", "vorab_ok": r is not None,
             "offen": [{k: m["trade"].get(k) for k in felder} for m in (st.get("maerkte") or {}).values() if m.get("trade")],
-            "zusammenfassung": kb.bewertung(trades), "letzte_trades": trades[-10:], "blick": blick}
+            "zusammenfassung": bewertung(bot, trades), "letzte_trades": trades[-10:], "blick": blick}
 
 
 def schreiben(bot: Bot, st: dict, log: list[dict], fertige: list[dict], blick: dict, journal: Path = ROOT / "journal") -> bool:

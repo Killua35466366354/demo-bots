@@ -69,6 +69,7 @@ MAX_OFFEN = ts.GROSS_MAX_OFFEN        # 3, wie im Backtest
 MAX_OZ_TRADE, MAX_OZ_GESAMT = 1.0, 3.0
 MAX_RISIKO_FAKTOR = 2.0               # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln
 PAUSE_R = -25.0
+SCHLUSS_WARTEN = pd.Timedelta(hours=1)     # so lange sucht er den Schluss des Teils mit Ziel, dann schätzt er den Stop
 ZWISCHEN_NACH, ZWISCHEN_PF = 15, 0.6
 URTEIL_NACH, URTEIL_PF = 40, 1.2
 MIN_BARS, CHUNKS = sb.MIN_BARS, sb.CHUNKS
@@ -259,7 +260,9 @@ class Lauf:
     def abgleich(self, gold: list[dict]) -> None:
         """Teile, die beim Broker nicht mehr offen sind (Stop oder Ziel), schließen. Der Teil mit Ziel, der am Ziel oder
         besser schloss, zählt als Ziel erreicht (dann Einstand für den Rest). Hat der Bot den Teil vorher selbst
-        geschlossen, ohne dass der Schluss belegt war, zählt sein Grund."""
+        geschlossen, ohne dass der Schluss belegt war, zählt sein Grund. Zeigt der Broker den Schluss des
+        Teils mit Ziel noch nicht, wartet der Bot bis zu einer Stunde darauf. Sonst gälte ein erreichtes Ziel als Stop, und
+        der Rest bekäme nie den Einstand."""
         from suche.demo_bots import broker_exit
         pos = {str(p["position"].get("dealId")): p["position"] for p in gold}
         for tr in self.st["offen"]:
@@ -271,14 +274,19 @@ class Lauf:
                     p = pos[teil["dealId"]]
                     teil["stop"] = _num(p.get("stopLevel")) or teil.get("stop")
                     teil["ziel"] = _num(p.get("profitLevel"))
+                    teil.pop("weg_seit", None)
                     continue
                 level, quelle, _ = belegt_pruefung.nach_versuch(teil, *broker_exit(
                     self.client, {"dealId": teil["dealId"], "opened_utc": tr["opened_utc"]}, self.now.to_pydatetime()))
                 geschaetzt = level is None                 # den richtigen Kurs holt suche/schluss_pruefen.py nach
                 if geschaetzt:
+                    if teil.get("ziel_orig") is not None and self.now - pd.Timestamp(
+                            teil.setdefault("weg_seit", self.stamp)) < SCHLUSS_WARTEN:
+                        self.ev("Teil beim Broker zu, Schlusskurs noch nicht lesbar", trade=tr["id"], dealId=teil["dealId"])
+                        continue
                     level, quelle = teil.get("stop") or teil["entry"], "geschätzt (Stop)"
                 orig, tol = teil.get("ziel_orig"), 0.1 * tr["dist"]
-                zu, selbst = self.stamp, quelle == teil.get("schliessen_versucht")
+                zu, selbst = teil.pop("weg_seit", None) or self.stamp, quelle == teil.get("schliessen_versucht")
                 if selbst:                                 # geschlossen hat ihn schon der Lauf, der es versuchte
                     grund, zu = quelle, teil.get("versucht_utc") or self.stamp
                 elif orig is not None and (quelle == "TP" or d * (level - orig) >= -tol):
@@ -336,7 +344,7 @@ class Lauf:
         q = self.q
         for tr in self.st["offen"]:
             d = tr["richtung"]
-            offene = [t for t in tr["teile"] if t["offen"]]
+            offene = [t for t in tr["teile"] if t["offen"] and not t.get("weg_seit")]
             if not offene:
                 continue
             if tr.get("tp1") and not tr.get("einstand"):
@@ -347,7 +355,7 @@ class Lauf:
                         self.schliesse(tr, t, "einstand")
                         if t["offen"]:
                             tr["einstand"] = None           # nicht geklappt: der nächste Lauf versucht es wieder
-                offene = [t for t in tr["teile"] if t["offen"]]
+                offene = [t for t in offene if t["offen"]]
             if offene and (box_jetzt != d or tr.get("box_ende")):
                 tr["box_ende"] = tr.get("box_ende") or self.stamp
                 self.ev("Box zu Ende", trade=tr["id"], box_jetzt=int(box_jetzt))
@@ -372,6 +380,36 @@ class Lauf:
             seite = "BUY" if d > 0 else "SELL"
             neu = [p for p in neu if p.get("direction") == seite and abs((_num(p.get("size")) or 0) - size) < 1e-9]
         return gold, neu[0] if len(neu) == 1 else None
+
+    def nachsehen(self, gold: list[dict]) -> None:
+        """Eine Order ohne Antwort des Brokers, deren Position auch in der Liste nicht zu sehen war (Netz kurz weg): Der
+        Bot sucht sie bis zu einer Stunde an Richtung und Größe und führt sie dann. Sonst läge sie ohne ihn beim Broker
+        und hielte als "fremde Gold-Position" jeden Einstieg auf, wie vom 13. bis 18.11.2026."""
+        u = self.st.pop("ungeklaert", None)
+        if not u:
+            return
+        tr, d = u["trade"], u["trade"]["richtung"]
+        bekannt = set(u["vorher"]) | {t["dealId"] for x in self.st["offen"] for t in x["teile"]}
+        neu = [p["position"] for p in gold if str(p["position"].get("dealId")) not in bekannt
+               and p["position"].get("direction") == ("BUY" if d > 0 else "SELL")
+               and abs((_num(p["position"].get("size")) or 0) - u["size"]) < 1e-9]
+        if len(neu) != 1:
+            if self.now - pd.Timestamp(u["seit"]) < SCHLUSS_WARTEN:
+                self.st["ungeklaert"] = u
+            else:
+                self.ev("Order ohne Bestätigung liegt nicht beim Broker", trade=tr["id"], teil=u["nr"])
+            return
+        pos = neu[0]
+        da = next((x for x in self.st["offen"] if x["id"] == tr["id"]), None)
+        if da is None:
+            da = tr
+            self.st["offen"].append(tr)
+        level = _num(pos.get("level")) or u["kurs"]
+        ziel = _num(pos.get("profitLevel"))
+        da["teile"].append({"dealId": str(pos.get("dealId")), "size": u["size"], "entry": round(level, 2), "ziel_nr": u["nr"],
+                            "stop": round(_num(pos.get("stopLevel")) or level - d * tr["dist"], 2), "ziel": ziel,
+                            "ziel_orig": ziel, "offen": True, "exit": None, "grund": None, "closed_utc": None})
+        self.ev("Position der Order ohne Bestätigung gefunden", trade=tr["id"], teil=u["nr"], dealId=str(pos.get("dealId")))
 
     def einstieg(self, b: ts.Basis, n: int, trades: list[dict], gold: list[dict], fremde: list[dict],
                  available_eur: float | None) -> None:
@@ -398,7 +436,8 @@ class Lauf:
             gruende.append("Tagestrend nicht lesbar")
         elif self.trend["wert"] != d:
             gruende.append(TREND_AUS)
-        offen = [tr for tr in self.st["offen"] if any(t["offen"] for t in tr["teile"])]
+        # ein Teil, der nur noch auf seinen Schlusskurs wartet, liegt nicht mehr beim Broker und hält kein neues Signal auf
+        offen = [tr for tr in self.st["offen"] if any(t["offen"] and not t.get("weg_seit") for t in tr["teile"])]
         if len(offen) >= MAX_OFFEN:
             gruende.append(f"schon {MAX_OFFEN} Trades offen")
         if any(tr["richtung"] != d for tr in offen):
@@ -412,7 +451,7 @@ class Lauf:
         if sizes is None:
             gruende.append(warum)
         else:
-            offen_oz = sum(t["size"] for tr in offen for t in tr["teile"] if t["offen"]) * (q.lot or 1)
+            offen_oz = sum(t["size"] for tr in offen for t in tr["teile"] if t["offen"] and not t.get("weg_seit")) * (q.lot or 1)
             if offen_oz + sum(sizes) * (q.lot or 1) > MAX_OZ_GESAMT + 1e-9:
                 gruende.append(f"mehr als {MAX_OZ_GESAMT:.0f} Unzen zusammen")
             marge = sum(sizes) * (q.lot or 1) * q.bid * q.margin_pct / 100 / (q.eur_rate or 1)
@@ -443,7 +482,9 @@ class Lauf:
             except Exception as err:            # noqa: BLE001 - kein zweiter Versuch, damit nichts doppelt entsteht
                 self.ev("Order fehlgeschlagen", teil=nr, fehler=str(err)[:200])
                 gold, pos = self.neue_position(gold, vorher, d, size)
-                if pos is None:
+                if pos is None:                 # der nächste Lauf sieht noch einmal nach (nachsehen)
+                    self.st["ungeklaert"] = {"trade": {**tr, "teile": []}, "nr": nr, "size": size, "vorher": sorted(vorher),
+                                             "kurs": q.offer if d > 0 else q.bid, "seit": self.stamp}
                     break
                 self.ev("Position trotzdem beim Broker", teil=nr, dealId=str(pos.get("dealId")))
                 conf = {}
@@ -521,6 +562,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
         q.eur_rate = eur_rate(client, q.currency, {})
         gold = [p for p in client.positions() if p.get("market", {}).get("epic") == EPIC]
         lauf.neue_fassung()
+        lauf.nachsehen(gold)
         lauf.abgleich(gold)
         lauf.buchen()
         meine = {t["dealId"] for tr in lauf.st["offen"] for t in tr["teile"]}

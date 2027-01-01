@@ -27,4 +27,4 @@
   denn das Modell kennt alte Nachrichten schon. Kein öffentliches System hat bisher live bewiesen, dass so etwas nach Kosten Geld verdient.
 - **Neue Strategien je Woche** wählt der News-Checker nur auf dem Papier, aus dem Baukasten `suche/wochen_regeln.py`. 12 Fassungen im Rückblick waren alle im Minus
   (`suche/IDEEN.md`). Gehandelt wird so etwas erst mit eigener Regeldatei und Kirons Merge.
-- **Konto "Account 3"**, geteilt mit `v1-regelmaessig`, `verbund`, `gold-karte` und `krypto-bollinger`. Er läuft als letzter im Schritt `buendel`.
+- **Konto "Account 3"**, geteilt mit `v1-regelmaessig`, `verbund`, `gold-karte`, `mit-nachricht` und `krypto-bollinger`. Er läuft im Schritt `buendel`.

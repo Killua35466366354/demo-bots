@@ -29,7 +29,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    (1,4, seit mit `pine-tp3` ein Mitglied herausfiel, `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch
    die drei Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`, alle drei sind inzwischen beendet). Mess-Bots
    und Zwillinge nie. Den Schritt zu echtem
-   Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
+   Geld entscheidet nur Kiron. **Bis zusammen 1.000 € echtes Geld** gilt für die Bots der Probe statt dieser Hürden
+   `suche/VORAB_echtgeld_start.yaml` im privaten Repo (Kirons Wort vom 24.12.2026), darüber gilt diese Regel unverändert. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
    mit Quelle USER ist nur dann von Hand, wenn das Log des Bots keinen eigenen Schluss zeigt (der Abfänger schließt auch
@@ -125,8 +126,7 @@ Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` 
 richtet `ops/lebenszeichen.py` im privaten Repo ein.
 
 **Abgleich** (`suche/abgleich.py`): vergleicht jede Stunde alle Demokonten mit dem Buch der Bots und meldet, was zwei
-Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. In der ersten Woche schreibt
-er nur mit. Ein neuer Bot schreibt seine offenen Positionen in `journal/<bot>/state.json` so, dass `offene()` sie findet
+Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. Ein neuer Bot schreibt seine offenen Positionen in `journal/<bot>/state.json` so, dass `offene()` sie findet
 (`trade`, `open`, `offen`, `kopien` oder `paare`), sonst gelten sie dort als vergessen.
 
 ## Bots und Konten
@@ -175,7 +175,8 @@ auswerten.
 
 ## Die Bots einzeln
 
-Jeder Bot mit eigener Regeldatei hat seine Beschreibung in einer eigenen Datei in `docs/bots/`. Wer an einem Bot
+Die neueren Bots haben ihre Beschreibung in einer eigenen Datei in `docs/bots/`. Für die älteren (Rücksetzer, Noise, London, Scalper,
+Pine, Gold-Hand) gilt ihre Regeldatei in `suche/`. Wer an einem Bot
 arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Datei und eine Zeile hier.
 
 | Bot | Beschreibung |
@@ -192,7 +193,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Tag nach einem VIX-Sprung (`vix-sprung`) | [docs/bots/vix-sprung.md](docs/bots/vix-sprung.md) |
 | Williams %R US500 und US100 (`williams-us`) | [docs/bots/williams-us.md](docs/bots/williams-us.md) |
 | Tokio-Ausbruch USD/JPY (`tokio-usdjpy`) | [docs/bots/tokio-usdjpy.md](docs/bots/tokio-usdjpy.md) |
-| Short nach Spätmeldung (`spaetmelder-short`) | [docs/bots/spaetmelder-short.md](docs/bots/spaetmelder-short.md) |
+| Short nach Spätmeldung, eröffnet seit dem 31.12.2026 nichts Neues (`spaetmelder-short`) | [docs/bots/spaetmelder-short.md](docs/bots/spaetmelder-short.md) |
 | 4-Std.-Ausbruch Bitcoin und Ether (`krypto-ausbruch4h`) | [docs/bots/krypto-ausbruch4h.md](docs/bots/krypto-ausbruch4h.md) |
 | Fünf Übungs-Bots auf Gold und Krypto (`uebung-*`) | [docs/bots/uebung.md](docs/bots/uebung.md) |
 | Öl nach einem Kriegsschock, startet auf Meldung des Welt-Checkers (`oel-schock`) | [docs/bots/oel-schock.md](docs/bots/oel-schock.md) |
@@ -279,7 +280,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   dem späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine
   einzelne Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die meisten Bots kaufen
   rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
-  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der Kopierer kommt bis zu eine
+  startet zur Minute 11). Eine Kopie der Kopierer kommt bis zu eine
   Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - Eine neue Rechnung, die auf `suche/rueckblick.py` aufbaut, läuft vor dem Versiegeln einmal durch `suche/zukunft_probe.py`. Das
   Programm ersetzt alles nach einem Einstieg durch andere Kurse und schaut, ob alte Trades sich ändern. Die 53 Fassungen des

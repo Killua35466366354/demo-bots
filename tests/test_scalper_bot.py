@@ -220,7 +220,8 @@ class Broker:
         self.posts.append(json)
         self.n += 1
         deal = f"D{self.n}"
-        self.pos[deal] = {"market": {"epic": json["epic"]}, "position": {"dealId": deal, "size": json["size"]}}
+        self.pos[deal] = {"market": {"epic": json["epic"]}, "position": {"dealId": deal, "size": json["size"],
+                                                                        "direction": json["direction"], "level": 20001.0}}
 
         class R:
             def json(self_inner):
@@ -366,16 +367,69 @@ def test_lauf_broker_schliesst_und_keine_zweite_position():
     br = Broker(df)
     br.now = pd.Timestamp("2026-11-10 14:48")
     st = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].st
-    br.pos.clear()                                         # Stop oder Ziel beim Broker
+    br.pos.clear()                                         # Stop beim Broker, so steht er in der Kontoaktivität
+    br.activity = lambda *a, **k: [{"dateUTC": "2026-11-10T15:01:00", "source": "SL", "type": "POSITION", "status": "ACCEPTED",
+                                    "details": {"level": st["offen"]["stop"], "actions": [{"actionType": "POSITION_CLOSED"}]}}]
     br.now = pd.Timestamp("2026-11-10 15:03")
     l = sb.run(br, {"scalp-us100": st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
     assert l.st["offen"] is None and l.st["trades"] == 1 and len(br.posts) == 1
+    assert l.fertige[0]["quelle"] == "SL" and l.fertige[0]["r"] == -1.0
     # eine fremde US100-Position auf dem Konto: kein neuer Trade
     br2 = Broker(df)
     br2.pos["X"] = {"market": {"epic": "US100"}, "position": {"dealId": "X", "size": 1}}
     br2.now = pd.Timestamp("2026-11-10 14:48")
     l = sb.run(br2, {}, br2.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
     assert not br2.posts and l.log[0]["event"].startswith("Position schon offen")
+
+
+def test_order_durch_aber_ohne_bestaetigung_fuehrt_der_naechste_lauf_sie():
+    """Zeitüberschreitung beim Lesen der Bestätigung: Die Position liegt beim Broker, der Bot muss sie um 16:00 New York schließen."""
+    br = Broker(_markt_us100())
+    echt, br.confirm = br.confirm, lambda ref: (_ for _ in ()).throw(TimeoutError("Read timed out"))
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    l = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert [e["event"] for e in l.log] == ["Order fehlgeschlagen"] and l.st["offen"] is None and len(br.pos) == 1
+    br.confirm, br.now = echt, pd.Timestamp("2026-11-10 14:53")
+    l = sb.run(br, {"scalp-us100": json.loads(json.dumps(l.st))}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert l.st["offen"]["dealId"] == "D1" and l.st["offen"]["entry"] == 20001.0 and "ungeklaert" not in l.st
+    assert l.st["offen"]["opened_utc"] == "2026-11-10T14:48:00" and len(br.posts) == 1
+    br.now = pd.Timestamp("2026-11-10 21:03")
+    l = sb.run(br, {"scalp-us100": l.st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert br.closed == ["D1"] and l.fertige[0]["quelle"] == "Zeit" and l.st["trades"] == 1
+
+
+def test_order_nicht_angekommen_der_naechste_lauf_vergisst_sie():
+    br = Broker(_markt_us100())
+    br._request = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("POST /positions -> 500"))
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    st = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].st
+    br.pos["X"] = {"market": {"epic": "US100"}, "position": {"dealId": "X", "size": 1, "direction": "BUY"}}     # fremd: andere Größe
+    br.now = pd.Timestamp("2026-11-10 14:53")
+    l = sb.run(br, {"scalp-us100": st}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    assert [e["event"] for e in l.log] == ["Order ohne Bestätigung liegt nicht beim Broker"]
+    assert l.st["offen"] is None and "ungeklaert" not in l.st
+
+
+def test_stop_beim_broker_aber_schlusskurs_noch_nicht_lesbar(monkeypatch):
+    """Der Bot bucht nie einen Trade ohne R: Er wartet bis zu einer Stunde auf den Kurs, danach gilt der Stop."""
+    from suche import demo_bots
+    br = Broker(_markt_us100())
+    br.now = pd.Timestamp("2026-11-10 14:48")
+    st = sb.run(br, {}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"].st
+    br.pos.clear()
+
+    def spaeter(st, wann, kurs, quelle):
+        monkeypatch.setattr(demo_bots, "broker_exit", lambda *a, **k: (kurs, quelle))
+        br.now = pd.Timestamp(wann)
+        return sb.run(br, {"scalp-us100": json.loads(json.dumps(st))}, br.now.tz_localize("UTC").to_pydatetime())["scalp-us100"]
+    l = spaeter(st, "2026-11-10 20:58", None, "")
+    assert not l.fertige and l.st["offen"] and [e["event"] for e in l.log] == ["Position beim Broker zu, Schlusskurs noch nicht lesbar"]
+    spaet = spaeter(l.st, "2026-11-10 21:03", None, "")                                   # Zeit-Ausstieg: nichts mehr da zum Schließen
+    assert not br.closed and not spaet.fertige and spaet.log == []
+    t = spaeter(spaet.st, "2026-11-10 21:08", st["offen"]["stop"] - 2, "SL").fertige[0]
+    assert t["quelle"] == "SL" and t["r"] < -1 and "exit_geschaetzt" not in t and "weg_seit" not in t
+    t = spaeter(spaet.st, "2026-11-10 21:58", None, "").fertige[0]
+    assert t["quelle"] == "SL" and t["r"] == -1.0 and t["exit_geschaetzt"] is True
 
 
 def test_lauf_verpasst_nach_zehn_minuten():

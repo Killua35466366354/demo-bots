@@ -399,3 +399,51 @@ def test_anmeldung_nur_wenn_etwas_zu_tun_ist(uhr, stand, muss):
     assert tb.faellig({"maerkte": {"USDJPY": stand}}, jetzt) is muss
     samstag = pd.Timestamp("2026-01-17 12:01").tz_localize(tb.ORT).tz_convert("UTC").to_pydatetime()
     assert not tb.faellig({}, samstag)
+
+
+# ---- die Order ist weg, und der Bot sieht weder Position noch Schluss ----
+
+def blind(broker, von: str, bis: str, was: str):
+    """Zwischen diesen Uhrzeiten (Broker-Zeit) ist die Kontoaktivität nicht lesbar (fehler), noch leer (leer), oder auch die Position fehlt (liste)."""
+    get, positions = broker._get, broker.positions
+    a, b = (pd.Timestamp(f"{TAG} {x}").tz_localize(tb.ORT).tz_convert("UTC").tz_localize(None) for x in (von, bis))
+
+    def lies(path, **p):
+        if path == "/history/activity" and a <= broker.t <= b:
+            if was == "fehler":
+                raise RuntimeError("Zeitüberschreitung")
+            return {"activities": []}
+        return get(path, **p)
+    broker._get, broker.positions = lies, lambda: [] if was == "liste" and a <= broker.t <= b else positions()
+
+
+@pytest.mark.parametrize("was", ["fehler", "leer"])
+def test_erster_verlust_noch_nicht_lesbar_wird_spaeter_gebucht(was):
+    """Kauf und Stop zwischen zwei Läufen, der Verkauf läuft weiter: Auch der erste Verlust gehört ins Journal."""
+    k = tag_kurse(TAG, [(8.0, 150.35), (8.1, 150.45), (8.2, 149.8), (20, 149.2)])
+    b = gp.Broker(k, KONTO_V)
+    blind(b, "08:12", "08:40", was)
+    b, st, trades, log = spiel(k, broker=b)
+    assert [(t["richtung"], t["grund"]) for t in trades] == [(1, "stop"), (-1, "zeit")]
+    assert st["trades"] == 2 and st["maerkte"]["USDJPY"]["nachsehen"] is None and not b.pos and not b.orders
+
+
+def test_position_erst_im_naechsten_lauf_in_der_liste_wird_bis_zwanzig_uhr_gefuehrt():
+    k = tag_kurse(TAG, STEIGT)
+    b, *_ = spiel(k)
+    auf = tb.ort(pd.Timestamp(b.acts[0]["dateUTC"]))
+    b = gp.Broker(k, KONTO_V)
+    blind(b, f"{auf:%H:%M}", f"{auf + pd.Timedelta(minutes=15):%H:%M}", "liste")
+    b, st, trades, log = spiel(k, broker=b)
+    assert [t["grund"] for t in trades] == ["zeit"] and not b.pos and not b.orders
+
+
+def test_von_hand_geloeschte_orders_sucht_er_nur_eine_stunde():
+    b = gp.Broker(tag_kurse(TAG, RUHIG), KONTO_V)
+    b.bid = 150.2
+    st, *_ = lauf(b, {}, "06:01")
+    b.orders.clear()
+    for uhr, sucht in (("06:16", True), ("07:01", True), ("07:16", False)):
+        st, log, trades, _ = lauf(b, st, uhr)
+        assert bool(st["maerkte"]["USDJPY"]["nachsehen"]) is sucht and not trades
+    assert not tb.faellig(st, pd.Timestamp(f"{TAG} 07:31").tz_localize(tb.ORT).to_pydatetime())

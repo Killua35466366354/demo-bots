@@ -30,6 +30,8 @@ Projekt-Prüfung vom 11.11.2026, Befunde B-06 und B-09.
    verdeckt. Was Kiron kennt und so lassen will, steht in STUMM_BEKANNT.
    Einige Bots haben keinen solchen Status (Scalper, Pine-Gold, Gold-Hand). Sie schreiben "kein Konto" nur in ihr
    journal/<bot>/log.jsonl. Darum zählt seit dem 23.12.2026 auch das letzte Ereignis dort (STUMM_EREIGNIS, VK-48).
+   Beides erkennt nur Wortlaute, die jemand vorher kannte. Darum schaut die Wache auch nach, wann ein Bot zuletzt wirklich
+   eine Kerze oder einen Tag geprüft hat (HERZ). Steht das in einem Markt vier Werktage still, meldet es derselbe Check.
 
 Die Wache ändert keinen Bot, keine Regel und kein Siegel. Sie nutzt nur die Standardbibliothek, damit ein Fehler in
 einem Bot-Modul sie nicht mitreißt. Jeder eigene Fehler wird ausgegeben und nie weitergereicht.
@@ -83,6 +85,8 @@ STUMM = (
     (re.compile(r"noch nicht veröffentlicht|nicht lesbar|verpasst, kein Lauf"), timedelta(hours=26)),
     # So endet jede Kerze am Wochenende und an Feiertagen, aber auch, wenn Kerzen fehlen oder ein Siegel nicht passt.
     (re.compile(r"verfallen: In der Frist kam kein Lauf"), timedelta(hours=72)),
+    # Gold-Staffel mit genaueren Einstiegen: ohne neue Termine in gold/v2/termine.yaml steigt sie nie wieder ein
+    (re.compile(r"US-Termine in gold/v2/termine\.yaml sind abgelaufen"), timedelta(hours=3)),
 )
 # Dasselbe für Bots ohne Status: Diese Ereignisse schreiben sie bei jedem Lauf als letzte Zeile in ihr log.jsonl, solange
 # der Grund da ist. Ist die Zeile älter als EREIGNIS_ALT, ist er vorbei. "Fehler" fehlt hier, damit scheitert der Schritt.
@@ -93,6 +97,13 @@ EREIGNIS_ALT = timedelta(hours=1)
 # modell-indizes: Cboe schreibt den VIX nach der Frist des Bots (suche/VORAB_modell_indizes_2027.yaml, 22.12.2026).
 STUMM_BEKANNT = {"modell-indizes": re.compile(r"noch nicht veröffentlicht: (VIX|VXV)\w* vom [\d-]+(, (VIX|VXV)\w* vom [\d-]+)*"
                                               r"(, kein Einstieg)?$")}
+
+# Bots, die in jeder Handelszeit mindestens einmal am Tag eine Kerze oder einen Tag prüfen und das in ihren Stand schreiben. Nicht dabei:
+# Kopierer, Groß-Box, Gold-Zonen und gold-praezise, sie schreiben nur bei einem Signal. Endet ein Bot, kommt er hier heraus.
+HERZ = ("gold-cb", "gold-ausbruch4h", "gold-ausbruch4h-vier", "welt-ausbruch4h", "krypto-ausbruch4h", "krypto-bollinger", "modell-indizes",
+        "vix-sprung", "williams-us", "tokio-usdjpy", "scalp-de40", "scalp-us100", "pine-k5", "uebung-coinbase", "uebung-gold-hoch15",
+        "uebung-gold-schub", "uebung-krypto-band4h", "uebung-krypto-us100", "oel-schock", "band-ausbruch2h", "us100-vorboerse")
+HERZ_FRIST = timedelta(hours=96)           # ohne Samstag und Sonntag, so bleiben Ostern, Weihnachten und die goldene Woche in Tokio still
 
 
 # ---------- Siegel ----------
@@ -297,6 +308,39 @@ def stumme(root: Path) -> dict[str, dict]:
     return out
 
 
+def zuletzt_geprueft(stand) -> dict[str, datetime]:
+    """Markt (oder Startzeit) -> wann der Bot dort zuletzt eine Kerze oder einen Tag geprüft hat, ohne Märkte unter ""."""
+    def zeit(x):
+        try:
+            z = datetime.fromisoformat(str(x)) + timedelta(days=len(str(x)) == 10)     # ein Tag ohne Uhrzeit zählt bis zu seinem Ende
+            return z if z.tzinfo else z.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    if not isinstance(stand, dict):
+        return {}
+    teile = {k: v for f in ("maerkte", "stuecke") if isinstance(stand.get(f), dict) for k, v in stand[f].items() if isinstance(v, dict)}
+    out = {}
+    for k, v in (teile or {"": stand}).items():
+        pruefung = v.get("letzte_pruefung") if isinstance(v.get("letzte_pruefung"), dict) else {}
+        werte = [v.get(f) for f in ("letzte_grenze", "letzter_tag", "tag_erledigt", "last_bar", "letzte_kerze")]
+        zeiten = [z for z in map(zeit, [*werte, pruefung.get("grenze"), pruefung.get("tag")]) if z]
+        if zeiten:
+            out[k] = max(zeiten)
+    return out
+
+
+def herzschlag(root: Path, stamp: str) -> dict[str, dict]:
+    """Bot -> Grund, wenn er in einem Markt seit HERZ_FRIST nichts mehr geprüft hat. Im Standby zählt er nicht."""
+    jetzt, out = _zeit(stamp), {}
+    for bot in HERZ if jetzt else ():
+        stand = lesen(root / "journal" / ("gold-state.json" if bot == "gold-cb" else f"{bot}/state.json"))
+        still = [f"{k + ' ' if k else ''}seit {z:%Y-%m-%d %H:%M} UTC" for k, z in sorted(zuletzt_geprueft(stand).items())
+                 if werktags(z, jetzt) >= HERZ_FRIST]
+        if still and not stand.get("standby"):
+            out[bot] = {"frist": 0, "grund": "keine Kerze und kein Tag mehr geprüft, " + ", ".join(still)}
+    return out
+
+
 def stumm_zaehlen(alt, jetzt_da: dict[str, dict], stamp: str) -> dict[str, dict]:
     """Seit wann ein Bot ohne Pause einen Grund mit derselben Frist nennt. Es bleibt der erste Text stehen, damit ein neues
     Datum darin die Datei nicht bei jedem Lauf ändert. Ein Grund mit anderer Frist zählt neu."""
@@ -375,7 +419,7 @@ def lauf(name: str, root: Path = ROOT, steps=None, key: str | None = None, trock
     siegel = siegel_pruefen(root) if name == "demo-bots" else None
     neu = zustand_neu(name, alt, steps, siegel, stamp)
     if name == "demo-bots":
-        stumm = stumm_zaehlen(alt.get("stumm"), {**stumme_ereignisse(root, stamp), **stumme(root)}, stamp)
+        stumm = stumm_zaehlen(alt.get("stumm"), {**herzschlag(root, stamp), **stumme_ereignisse(root, stamp), **stumme(root)}, stamp)
         if stumm:
             neu["stumm"] = stumm
     geaendert = neu != alt

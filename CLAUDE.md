@@ -243,7 +243,8 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
   Kerzen darum nur mit `suche/kurse.py` laden (`kurse.lade`), es rechnet um und prüft die Uhr. Trade-Listen lädt
   `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Fehlt seit 2024 ein ganzer
-  Handelstag, bricht `kurse.lade` ab, `kurse.loecher` prüft jede andere Kursreihe darauf. Ein neues Programm, das Kerzen daran
+  Handelstag, bricht `kurse.lade` ab, `kurse.loecher` prüft jede andere Kursreihe darauf. Vom 20.02. bis 28.07.2023 fehlt in allen
+  Dateien tagsüber jede zweite Stunde. Ein Ergebnis ab 2022 steht darum auch ohne diese Monate da (`kurse.ohne_halbe_tage`). Ein neues Programm, das Kerzen daran
   vorbei lädt, macht `tests/test_kurse.py` rot, bei Trade-Listen merkt der Test es nicht. Hintergrund in
   `strategie-suche/daten/LIESMICH_zeit.md`.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort

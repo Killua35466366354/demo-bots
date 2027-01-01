@@ -3,7 +3,7 @@
 Warum: Die Spalte `utc` der Dateien *_5min.csv.gz steht im europäischen Sommer eine Stunde zu spät (LIESMICH_zeit.md). Das
 stand seit dem 11.11.2026 als Satz da, trotzdem rechneten danach 14 Programme auf der falschen Uhr. Diese Datei rechnet
 immer um und prüft das Ergebnis an der Börse selbst. Fehlt seit 2024 ein ganzer Handelstag, bricht sie ab (Komitee vom
-24.12.2026). Jede neue Rechnung lädt Kerzen und Listen hierüber:
+24.12.2026), ebenso bei fünf halben Tagen in zwei Wochen (01.01.2027). Jede neue Rechnung lädt Kerzen und Listen hierüber:
 
     from suche import kurse
     gold = kurse.lade("XAUUSD", "2024-01-01", "2026-10-30")       # Index in echtem UTC, ohne Zeitzone
@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import sys
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -40,6 +41,9 @@ BEKANNTE_LOECHER = {
     "2026-03-23": {"EURJPY"},                # der 24.03.2026
     "2026-09-24": None,                      # der 25.09.2026, für Gold steht er in XAUUSD_1min_utc.csv.gz
 }
+# Vom 20.02. bis 28.07.2023 fehlt in allen Kursdateien tagsüber jede zweite Stunde (New York, gefunden am 01.01.2027), auch in
+# XAUUSD_1min_utc.csv.gz. Ein Ergebnis ab 2022 steht darum auch ohne diese Monate da, `ohne_halbe_tage` nimmt sie heraus
+HALBE_TAGE = (pd.Timestamp("2023-02-20"), pd.Timestamp("2023-07-29"))
 # Listen, die sich als falsch herausgestellt haben (falsche Uhr, alte Regeln). Prüfsumme -> Name
 FALSCHE_LISTEN = {
     "f77cabede4a49abd320cead38dc1daa72633fd012d34e187a9c5d2d75ffcc9f0": "alle_margin.csv",
@@ -91,6 +95,20 @@ def loecher(zeiten, wochenende: bool = True) -> list[tuple[pd.Timestamp, pd.Time
     return aus
 
 
+def halbe_tage(zeiten) -> pd.DatetimeIndex:
+    """Werktage, an denen zwischen 3 und 16 Uhr New York mindestens drei von 13 Stunden ganz fehlen. Feiertage zählen mit."""
+    ny = pd.DatetimeIndex(zeiten).tz_localize("UTC").tz_convert(NY).tz_localize(None).floor("h").unique()
+    ny = ny[(ny.hour >= 3) & (ny.hour < 16) & (ny.weekday < 5)]
+    je_tag = pd.Series(1, index=ny).groupby(ny.normalize()).size()
+    return pd.DatetimeIndex(je_tag.index[je_tag <= 10])
+
+
+def ohne_halbe_tage(trades: pd.DataFrame, spalte: str = "ein") -> pd.DataFrame:
+    """Dieselben Trades ohne die Monate, in denen jede zweite Stunde fehlt. `spalte` ist die Zeit des Einstiegs."""
+    t = pd.to_datetime(trades[spalte])
+    return trades[(t < HALBE_TAGE[0]) | (t >= HALBE_TAGE[1])]
+
+
 def pruefe_luecken(zeiten, symbol: str) -> None:
     """Bricht ab, wenn seit 2024 ein Handelstag fehlt, den niemand kennt. Am 26.11.2026 fehlten den Terminkontrakten von Yahoo
     33 Stunden, und der Rückblick der Groß-Box lag darum um 6,7 R falsch, ohne dass es jemand sah."""
@@ -101,6 +119,13 @@ def pruefe_luecken(zeiten, symbol: str) -> None:
             continue
         raise FalscheDaten(f"{symbol}: Zwischen {a:%d.%m.%Y %H:%M} und {b:%d.%m.%Y %H:%M} UTC fehlen {h:.0f} Stunden Kerzen. "
                            "Bitte nachladen. Gibt es sie nirgends, kommt der Tag mit Grund in BEKANNTE_LOECHER.")
+    # Feiertage und kurze Ausfälle machen höchstens drei halbe Tage in zehn Werktagen, der Schaden von 2023 zehn von zehn
+    halb = halbe_tage(z[z >= pd.Timestamp("2024-01-01")])
+    for tag in halb:
+        n = ((halb > tag - pd.Timedelta(days=14)) & (halb <= tag)).sum()
+        if n >= 5:
+            raise FalscheDaten(f"{symbol}: In den zwei Wochen bis {tag:%d.%m.%Y} fehlen an {n} Tagen mindestens drei Stunden. "
+                               "Bitte nachladen.")
 
 
 def lade(symbol: str, von=None, bis=None, ordner=None, dax_luecke: bool = True) -> pd.DataFrame:
@@ -118,6 +143,9 @@ def lade(symbol: str, von=None, bis=None, ordner=None, dax_luecke: bool = True) 
         d = d[d.index >= pd.Timestamp(von)]
     if bis is not None:
         d = d[d.index < pd.Timestamp(bis)]
+    if ((d.index >= HALBE_TAGE[0]) & (d.index < HALBE_TAGE[1])).any():
+        warnings.warn(f"{symbol}: Von Februar bis Juli 2023 fehlt jede zweite Stunde. Das Ergebnis auch ohne diese Monate nennen "
+                      "(kurse.ohne_halbe_tage).", stacklevel=2)
     return d
 
 

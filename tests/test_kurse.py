@@ -3,6 +3,7 @@ Kerzen an kurse.lade vorbei laden (Vorschlag VK-50 des Verbesserungs-Komitees)."
 import ast
 import hashlib
 import pathlib
+import warnings
 
 import pandas as pd
 import pytest
@@ -249,3 +250,33 @@ def test_die_sperre_erkennt_jeden_weg(text):
 ])
 def test_die_sperre_laesst_den_rest_in_ruhe(text):
     assert not liest_roh(text)
+
+
+def jede_zweite_stunde(z: pd.DatetimeIndex, von: str, bis: str) -> pd.DatetimeIndex:
+    ny = z.tz_localize("UTC").tz_convert(NY).tz_localize(None)
+    return z[~((ny >= von) & (ny < bis) & (ny.hour % 2 == 1) & (ny.hour > 4) & (ny.hour < 20))]
+
+
+def test_halbe_tage_fallen_auf():
+    """Vom 20.02. bis 28.07.2023 fehlte in allen Dateien jede zweite Stunde, und niemand sah es, weil kein ganzer Tag fehlte."""
+    z = mit_feiertagen(woche(18))
+    kurse.pruefe_luecken(z, "XAUUSD")
+    kurse.pruefe_luecken(jede_zweite_stunde(z, "2024-03-04", "2024-03-07"), "XAUUSD")        # drei Tage sind noch kein Muster
+    kaputt = jede_zweite_stunde(z, "2024-03-04", "2024-03-16")
+    assert kurse.loecher(kaputt) == []
+    assert len(kurse.halbe_tage(kaputt)) - len(kurse.halbe_tage(z)) == 10
+    with pytest.raises(kurse.FalscheDaten, match="mindestens drei Stunden"):
+        kurse.pruefe_luecken(kaputt, "XAUUSD")
+
+
+def test_die_monate_von_2023_warnen_und_lassen_sich_weglassen(tmp_path):
+    echt = woche(18, "2023-01-02", "2024-01-01")
+    datei(tmp_path, "XAUUSD", dateizeit(echt))
+    with pytest.warns(UserWarning, match="jede zweite Stunde"):
+        kurse.lade("XAUUSD", "2023-07-01", ordner=tmp_path)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        kurse.lade("XAUUSD", "2023-08-01", ordner=tmp_path)
+        kurse.lade("XAUUSD", bis="2023-02-01", ordner=tmp_path)
+    t = pd.DataFrame({"ein": ["2023-02-17 15:00", "2023-02-21 15:00", "2023-07-28 15:00", "2023-07-31 15:00"], "r": [1, 2, 3, 4]})
+    assert list(kurse.ohne_halbe_tage(t)["r"]) == [1, 4]

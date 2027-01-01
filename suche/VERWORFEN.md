@@ -5,7 +5,7 @@ Test durchgefallen ist, mit Grund, damit derselbe Fehler nicht noch einmal passi
 `suche/IDEEN.md` nachsehen. Für Gold gibt es dazu die Ideen- und Fehlerliste des Gold-Threads im Projektordner
 (`gold-bot/lernjournal/ideen.jsonl`, `gold-bot/lernjournal/fehler.jsonl`).
 
-Stand 2026-12-31, 583 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
+Stand 2027-01-01, 587 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 `strategie-katalog/verworfen/verworfen.json`). Einträge werden nie gelöscht, nur ergänzt.
 
 ## Lehren
@@ -175,6 +175,8 @@ Stand 2026-12-31, 583 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 163. **Eine Konto-Regel mit den Bots prüfen, mit denen es beginnt.** Die Gold-Pause ab 25 % Minus bestand mit 16 Bots alle sechs Punkte. Mit den sieben Start-Bots und vollem Gold-Einsatz kostete sie 5 bis 13 % der Mitte, weil nur drei andere Bots das Konto wieder hochholen und die Pause rund 580 Tage dauert. In den Maßstab gehören darum immer die wirklichen Start-Bots und der gewählte Einsatz.
 164. **Mit heutigem Wissen findet man immer gute Lagen.** Sucht man je Bot nach dem Ergebnis die besten Lagen aus, bringen sie 31 € extra im Monat. In vertauschten Lagen findet dieselbe Suche im Mittel 24 €. Aus früheren Jahren gelernt bleiben −1,7 €. Wer einen Rückblick mit Kenntnis des Ausgangs zeigt, muss immer die vertauschte Suche daneben stellen.
 165. **Nachbarwerte finden auch Rechenfehler.** Drei Einstellungen des Lage-Erkenners gaben auf den Cent dasselbe Ergebnis. Grund war eine leere Zahl am ersten Kurstag, die den Erkenner stilllegte, ohne dass das Programm abbrach. Gleiche Ergebnisse bei verschiedenen Einstellungen immer nachsehen, und leere Zahlen abfragen, bevor gerechnet wird.
+166. **Halbe Tage in den Kursdaten.** Vom 21.02. bis 28.07.2023 fehlt in den Kursdateien aller Märkte zwischen 5 und 20 Uhr New York jede zweite Stunde, und die Prüfung beim Laden sah es nicht, weil sie nur ganze fehlende Tage sucht. Ein Rückblick ab 2022 nennt sein Ergebnis darum auch ohne diese Monate. Bei den 16 Bots ändert das kein Urteil.
+167. **Eine Idee aus den letzten zwei Jahren an denselben Bedingungen davor prüfen.** Der Zahltag neuer US-Anleihen sah 2025 und 2026 gut aus (Gewinnfaktor 1,32). Dieselbe Bedingung, ein leeres Parkkonto der Notenbank, gab es auch 2015 bis 2020, und dort verlor die Regel (0,89). Stammt eine Idee aus genau den Jahren, in denen man sie prüft, gehören ältere Jahre mit gleicher Lage als Pflicht in die Regeldatei.
 
 ## Einträge
 
@@ -283,6 +285,10 @@ Stand 2026-12-31, 583 Einträge. Gebaut aus dem Strategie-Katalog (Projektordner
 | 105 | Risiko je Trade nach Schwankung | Kombi | – | Schlechter als überall 1 % (Sharpe 0,79 statt 0,82). Kommt nicht wieder. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 106 | Nur die letzten 4 Wochen ansehen | alle | – | Ein guter Monat sagt den nächsten nicht voraus. | von Kiron verworfen | Gewinnfaktor zu klein |
 | 107 | Vortag-Uhrzeit neu gelernt | Devisen | Stunden | Durchgefallen, kein Zwilling. Die Bots bleiben, wie sie sind. | von Kiron verworfen | Gewinnfaktor zu klein |
+| – | DAX, Ausbruch aus der Mittagsspanne vor den US-Nachrichten | DAX | 5 Min., Tageshandel | Gewinnfaktor 0,88, 2026 0,68, 2015 bis 2018 0,96. Alle fünf Nachbarn unter 1. | im Test durchgefallen | Gewinnfaktor zu klein, Kosten |
+| – | Letzte halbe Stunde mit dem Tag, nur bei wenig Options-Gamma | US500 | 5 Min., Tageshandel | Ab 2022 Gewinnfaktor 0,90, 2026 0,66. 2015 bis 2018 war er 1,41 (p 0,004), der Vorteil aus der Forschung ist seitdem weg. Alle sechs Nachbarn unter 1. | im Test durchgefallen | Gewinnfaktor zu klein, nicht stabil über die Jahre |
+| – | US500 gegen die Abweichung eines 60/40-Depots | US500 | Tag | Gewinnfaktor 1,12, seit 2024 1,03, 2026 0,92, 2015 bis 2018 0,76. p 0,11. Nachbarwerte 1,04 bis 1,38. | im Test durchgefallen | Gewinnfaktor zu klein, 2026 schwach, Zufall nicht geschlagen |
+| – | US500 verkaufen am Zahltag neuer US-Staatsanleihen | US500 | Tag | Ab 2022 Gewinnfaktor 1,32, aber 2015 bis 2019 nur 0,83 und 2015 bis 2020 nur 0,89. Zweite Hälfte 0,91, p 0,054 (Holm 0,21), gleicher Wochentag p 0,095. Ohne die fünf besten Trades null. | im Test durchgefallen | nur in den Suchjahren gut, Zufall nicht geschlagen |
 | – | Fahrplan je Bot, doppelt in den Lagen, die früher gut waren | alle Märkte der Bots | Konto | −1,7 € im Monat, p 0,63. Mit Kenntnis des Ausgangs +31 €, aber dieselbe Suche findet in vertauschten Lagen im Mittel 24 €. | im Test durchgefallen | kein Vorteil |
 | – | Mehr Einsatz nach einem Lage-Erkenner (Statistical Jump Model) | alle Märkte der Bots | Konto | −6,5 € im Monat, p 0,84. Auch mit Strafe 25 und 100 im Minus. | im Test durchgefallen | kein Vorteil |
 | – | Mehr Einsatz, wenn Trends einig sind und der Vortag ruhig war | alle Märkte der Bots | Konto | +1,8 € im Monat, p 0,25, 2022/23 und seit 06/2025 im Minus. | im Test durchgefallen | nicht besser als Zufall |

@@ -713,7 +713,7 @@ jobs:
       # Nur Demo, Konto "US500" neben den Übungs-Bots, Öl handelt dort sonst niemand. Die Meldung kommt aus einer kleinen Datei auf dem Zweig
       # welt/schock (nur Zeit, Stufe und Ort, nie main). Gibt es den Zweig nicht oder klappt das Holen nicht, kauft
       # der Bot nichts. Es wird nur eine Datei gelesen, nie Code ausgeführt. Er meldet sich nur an, wenn es etwas zu tun gibt. Regeln
-      # suche/VORAB_oel_schock.yaml, Code suche/oel_schock_bot.py. Schreibt nur journal/oel-schock/ und journal/oel-schock.json.
+      # suche/VORAB_oel_schock_tagesseite.yaml, Code suche/oel_schock_bot.py. Schreibt nur journal/oel-schock/ und journal/oel-schock.json.
       - name: Öl nach einem Kriegsschock (Konto US500)
         id: oel_schock
         if: ${{ !cancelled() }}

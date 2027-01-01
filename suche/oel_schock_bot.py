@@ -13,7 +13,7 @@ Ort in den 30 Tagen davor nicht gab. Der Workflow holt nur diese eine Datei nach
 - Bei minus 4 R seit Start ist für immer Schluss, und ab dem 01.12.2028 öffnet er nichts mehr.
 
 Order, Schluss, Buchen und Abgleich sind die geprüften Teile aus suche/uebung_bots.py und suche/krypto4h_bot.py, der Kalender der New Yorker
-Börse kommt aus suche/spaetmelder_bot.py. Regeln suche/VORAB_oel_schock.yaml, ohne passende Prüfsumme öffnet er nichts. Er schreibt nur
+Börse kommt aus suche/spaetmelder_bot.py. Regeln suche/VORAB_oel_schock_tagesseite.yaml, ohne passende Prüfsumme öffnet er nichts. Er schreibt nur
 journal/oel-schock/ und journal/oel-schock.json. Er meldet sich nur bei Capital.com an, wenn es etwas zu tun gibt.
 
     python -m suche.oel_schock_bot [--dry-run]
@@ -41,7 +41,8 @@ from suche import uebung_regeln as ur
 ROOT = ub.ROOT
 KONTO_NAME = ub.KONTO_NAME                 # geteilt mit den fünf Übungs-Bots und den Index-Bots, Öl handelt dort sonst niemand
 EPIC = "OIL_CRUDE"                         # US Crude Oil Spot
-BOT = ub.Bot("oel-schock", "Öl nach einem Kriegsschock", "kriegsschock", (EPIC,))
+# Zweite Fassung: ab dem 11.01.2027 liest der Welt-Checker die Tageschronik, die Trades zählen ab da neu. VORAB_oel_schock.yaml war die erste.
+BOT = ub.Bot("oel-schock", "Öl nach einem Kriegsschock", "kriegsschock", (EPIC,), fassung="tagesseite")
 BOT_ID, VORAB, KEY = BOT.bot_id, BOT.vorab, BOT.key
 QUELLE = ROOT / ".welt" / "schock.json"
 AUF = time(9, 30)                          # Eröffnung der New Yorker Börse

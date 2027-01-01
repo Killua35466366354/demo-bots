@@ -12,6 +12,10 @@ Vom 23.11. bis 22.12.2026 wären das mit der Großen Box allein rund 210 Läufe 
 
     python -m suche.anstoss [--takt] --bots gold-grossbox,gold-cb >> "$GITHUB_OUTPUT"      schreibt weiter=ja oder weiter=nein
 
+Dazu schreibt es takt=ja, wenn der Lauf im Zwei-Stunden-Takt oder um 6 Uhr dran ist, auch wenn sich zugleich eine Position geändert hat. Nur
+dann meldet demo-bots.yml vor dem Anstoß einen Start an healthchecks.io. Kommt danach eine Stunde lang kein guter Lauf, geht eine E-Mail
+hinaus. Bei jedem Anstoß wäre das falsch: Der nächste Start schöbe die Frist immer weiter hinaus.
+
 Aufgerufen wird es vor "Journal sichern": Es vergleicht das Journal auf der Platte mit dem letzten Commit. Es liest nur, kein Bot
 liest sein Ergebnis, und ein Fehler hier hält nichts auf. Ein Zustand, der sich nicht lesen lässt, stößt nichts an, zählt aber für den
 Takt als offen.
@@ -26,12 +30,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Dieselben elf Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
+# Dieselben fünfzehn Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
 BOTS = {"gold-cb": ("gold-state.json", "gold-trades.jsonl"), "r6-london-gbpusd": ("r6-bots/state.json", "r6-bots/trades.jsonl"),
         **{bot: (f"{bot}/state.json", f"{bot}/trades.jsonl") for bot in (
             "gold-staffel", "gold-zonen", "scalp-de40", "scalp-us100", "gold-grossbox", "gold-ausbruch4h", "welt-ausbruch4h",
-            "modell-indizes", "vix-sprung")}}
-FELDER = ("size", "stop", "stop_level", "tp", "ziel", "ziel_broker", "ziel_level", "offen")
+            "modell-indizes", "vix-sprung", "nachlegen", "band-ausbruch2h", "williams-us", "tokio-usdjpy")}}
+FELDER = ("size", "stop", "stop_level", "tp", "ziel", "ziel_broker", "ziel_level", "offen",
+          "weg_seit")                   # steht nicht mehr in der Liste des Kontos, der Bot bucht den Schluss erst mit Beleg
 TAKT = 2                                 # Stunden
 NACHLAUF = timedelta(hours=3)            # so lange nach einem Schluss läuft der Takt noch weiter, falls die Kopie noch liegt
 TAGESLAUF = 6                            # Stunde in UTC, eine aus dem Takt
@@ -49,7 +54,11 @@ def positionen(st) -> set[str]:
 
 def eigene(bot: str, text: str) -> set[str]:
     st = json.loads(text)
-    return positionen(st["bots"].get(bot) if bot == "r6-london-gbpusd" and st else st)      # dort stehen noch andere Bots
+    if bot == "r6-london-gbpusd" and st:
+        st = st["bots"].get(bot)                     # dort stehen noch andere Bots
+    elif bot == "tokio-usdjpy" and st:               # dort stehen auch seine Stop-Orders, die noch kein Trade sind
+        st = [m.get("trade") for m in st["maerkte"].values()]
+    return positionen(st)
 
 
 def geaendert(bot: str, repo: Path = ROOT) -> bool:
@@ -84,18 +93,23 @@ def erster_lauf_der_stunde(jetzt: datetime) -> bool:
     return not zu and jetzt.minute < 15
 
 
-def weiter(bots: list[str], takt: bool, jetzt: datetime, repo: Path = ROOT) -> bool:
-    def frage(was, bot, wenn_kaputt, *mehr) -> bool:
-        try:
-            return was(bot, *mehr)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as err:
-            print(f"{bot}: Zustand nicht lesbar ({type(err).__name__})", file=sys.stderr)
-            return wenn_kaputt
-    if any([frage(geaendert, b, False, repo) for b in bots]):
-        return True
-    if not bots or not takt or jetzt.hour % TAKT or not erster_lauf_der_stunde(jetzt):
+def frage(was, bot: str, wenn_kaputt: bool, *mehr) -> bool:
+    try:
+        return was(bot, *mehr)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as err:
+        print(f"{bot}: Zustand nicht lesbar ({type(err).__name__})", file=sys.stderr)
+        return wenn_kaputt
+
+
+def im_takt(bots: list[str], jetzt: datetime, repo: Path = ROOT) -> bool:
+    """Ist der Zwei-Stunden-Takt oder der Tageslauf um 6 Uhr dran, egal ob sich gerade etwas geändert hat?"""
+    if not bots or jetzt.hour % TAKT or not erster_lauf_der_stunde(jetzt):
         return False
     return jetzt.hour == TAGESLAUF and jetzt.weekday() < 5 or any(frage(offen, b, True, jetzt, repo) for b in bots)
+
+
+def weiter(bots: list[str], takt: bool, jetzt: datetime, repo: Path = ROOT) -> bool:
+    return any([frage(geaendert, b, False, repo) for b in bots]) or takt and im_takt(bots, jetzt, repo)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -106,8 +120,9 @@ def main(argv: list[str] | None = None) -> int:
     namen = [b.strip() for b in a.bots.split(",") if b.strip()]
     if fremd := [b for b in namen if b not in BOTS]:
         print(f"Unbekannt in ECHTKONTO_BOTS: {', '.join(fremd)}", file=sys.stderr)
-    ja = weiter([b for b in namen if b in BOTS], a.takt, datetime.now(timezone.utc))
-    print(f"weiter={'ja' if ja else 'nein'}")
+    bots, jetzt = [b for b in namen if b in BOTS], datetime.now(timezone.utc)
+    print(f"weiter={'ja' if weiter(bots, a.takt, jetzt) else 'nein'}")
+    print(f"takt={'ja' if a.takt and im_takt(bots, jetzt) else 'nein'}")
     return 0
 
 

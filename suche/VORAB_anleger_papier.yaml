@@ -1,0 +1,30 @@
+# Vorab festgelegt am 02.01.2027 (Berliner Zeit), vor dem ersten gezählten Trade am 04.01.2027. Nur Papier, kein Bot, kein Einsatz, keine Order.
+#
+# Anlass: Von den drei Zeichen aus VORAB_anleger.yaml reicht eines fürs Papier (Art des Verkaufs, 01/2024 bis 10/2026 +5,7 Euro im Monat auf
+# 1.000 Euro, p 0,028, nach Holm über vier Fassungen 0,11). Es zählt jetzt an den echten Demo-Trades nach vorn mit. Nichts wird nachgebessert.
+
+format: 1
+anleger_papier:
+  zeichen: >-
+    Wie art_des_verkaufs in VORAB_anleger.yaml. Fällt der US500 an einem Handelstag um mindestens 1,5 übliche Tagesbewegungen und steigt Gold, gilt
+    für Käufe auf Aktien-Indizes an den 5 Handelstagen danach der 1,5-fache Einsatz. Fällt Gold mit, gilt der halbe. Der jüngste Verkaufstag zählt
+  kurse: Tagesschlüsse aus dem gemeinsamen Kurs-Speicher des privaten Repos (journal/kurse/), Handelstag endet um 17 Uhr in New York
+  trades: >-
+    Echte Demo-Trades auf US100, US500, DAX, Nikkei und FTSE ab 04.01.2027 der Bots modell-indizes, vix-sprung, williams-us, band-ausbruch2h,
+    us100-vorboerse, welt-ausbruch4h, scalp-de40, nachlegen, r7-nasdaq-bot und der Bots in journal/demo-bots. Kopierer zählen nicht mit, sonst
+    zählte jeder Trade mehrmals. Endet ein Bot, zählen seine bisherigen Trades weiter
+  messung: >-
+    Mehrgewinn bei 5 Euro je Trade gegen dasselbe Gesamtrisiko gleichmäßig auf alle Trades. Zufall mit 5.000 Läufen, die Faktoren jedes Bots je
+    Wochentag im Kreis verschoben
+  blicke: 05.07.2027 und 03.01.2028, sonst nie. Dieselben Tage wie beim Wochenplan
+  ja: >-
+    Mindestens 100 Trades mit verändertem Einsatz, Mehrgewinn über 0, erhöhte Trades im Mittel besser als halbierte, p höchstens 0,05 (beim ersten Blick
+    0,025). Dann Vorschlag an den Wochenplan oder ein eigener Übungs-Bot, per PR, den Kiron merged
+  nein: >-
+    Mehrgewinn höchstens 0 am 03.01.2028, oder am 05.07.2027 mit mindestens 100 veränderten Trades höchstens 0. Dann Archiv. Alles dazwischen zählt weiter bis
+    zum zweiten Blick, danach endet die Zählung
+  auskunft: >-
+    Jede Woche darf das Blatt STAND.md zeigen, ob gerade ein Verkaufstag nachwirkt, und wie voll die Wetten der Masse sind. Es ist eine Erklärung und nie ein
+    Grund für mehr oder weniger Einsatz
+  programm: strategie-suche/anleger/stand.py im Projektordner
+  pruefsumme: d74c1bbbfd2c84786eff2db39e5b3a3ffde8da77118cf755bf92e51d8657ff89

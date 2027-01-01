@@ -1,0 +1,86 @@
+# Vorab festgelegt am 02.01.2027 (Berliner Zeit), BEVOR ein Ergebnis ab 2024 nach einem dieser Zeichen gerechnet oder angesehen wurde.
+# Nur Rechnung, kein Bot, kein Konto, keine Order. Programm: suche/anleger.py.
+#
+# Anlass: Kirons Auftrag vom 01.01.2027, 22:25 UTC. "es kann ja in einem Monat oder in ein paar Wochen mehr, halt mit größerem Einsatz
+# reingegangen werden und dann wieder ein bisschen der Einsatz geschränkt werden", "wie die Menschenmassen sich da so, verhalten und wie die
+# reagieren", "wie viel von Gold jetzt wirklich Gold ist im Goldmarkt und was Papiergold ist", "wie würden Leute Panik verkaufen",
+# "Dass du sowas halt eventuell schon früh erkennst". Gemessen wird, ob drei Zeichen dem Einsatz der Bots helfen, wie ihn der Wochenplan stellt.
+#
+# Ehrlich vorab:
+# - Gesucht wurde nur an 2015 bis 2018 und 2022 bis 2023. Angesehen habe ich an den Trades 66 Felder (drei Arten von Verkaufstagen und acht
+#   Lagen der Wetten, je für Indizes, Gold und Dollar/Yen, Käufe und Verkäufe) und an den Kursen drei Schwellen für den Verkaufstag mit 1 bis
+#   10 Tagen danach. Aus so vielen Blicken sehen die besten immer zu gut aus. Mit Schrumpfen auf die Hälfte ist zu rechnen.
+# - Die Jahre ab 2024 kenne ich im Ganzen (Kurse, Bot-Ergebnisse, die fünf Muster aus VORAB_hoher_einsatz), aber nicht nach diesen Zeichen.
+# - Schon durchgefallen und hier nicht wiederholt: Wetten der Fonds als Richtung der nächsten Woche, extreme Wetten allein, Dollar kaufen, wenn
+#   Aktien und Gold zugleich fallen, Gold am Tag nach einem Schock kaufen, VIX-Sprünge, Umschichtung zum Monatsende, gehebelte ETFs am Tagesende.
+#   Neu sind die Art des Verkaufs als Einsatz für Index-Käufe und die Frage, ob Wetten geschlossen oder neu eröffnet werden.
+# - Chance, dass ein echter Vorteil in 34 Monaten auffällt (gezogen aus Vier-Wochen-Stücken der Lernjahre, p höchstens 0,05 ohne Holm): so groß
+#   wie in den Lernjahren 29 bis 56 von 100, halb so groß 13 bis 21 von 100. Ein Nein heißt also eher "nicht belegt" als "falsch".
+# - Die 16 Bots sind heute ausgewählt. Das trifft beide Seiten des Vergleichs gleich.
+
+format: 1
+anleger:
+  zeit: 01.01.2024 bis 30.10.2026, ein Blick
+  trades: Liste des Bot-Rats mit berichtigter Uhr vom 31.12.2026, 16 Bots, nach Kosten und Kopierkosten
+  einsatz:
+    normal: wie im Konto-Programm des Bot-Rats auf 1.000 Euro, die vier Gold-Bots halb
+    stufen: 0,5 und 1,5, dieselben wie im Wochenplan. Fehlt eine Angabe, bleibt der Einsatz normal
+  zeichen:       # alle vor dem Einstieg bekannt, ein Handelstag endet um 17 Uhr in New York
+    verkaufstag: >-
+      Der US500 fällt an einem Handelstag um mindestens 1,5 übliche Tagesbewegungen (Streuung der 60 Tage davor). Steigt Gold am selben Tag oder
+      steht still, flüchten die Leute ins Gold. Fällt Gold mit, verkaufen sie alles, weil sie Bargeld brauchen oder die Zinsen steigen. Gilt für
+      die 5 Handelstage danach, der jüngste Verkaufstag zählt
+    berichte: >-
+      Wochenbericht der US-Aufsicht CFTC, Stand Dienstag, bekannt ab Freitagabend, benutzt ab Sonntagabend für die neue Woche. Liegt von Mittwoch
+      bis Freitag ein US-Feiertag, gilt der Bericht als verspätet und der ältere als zu alt (Grenze 10 Tage). Berichte aus den
+      Haushaltsstillständen (24.12.2018 bis 20.02.2019, 30.09. bis 30.12.2025) gelten als unbekannt. DAX, FTSE und Nikkei nehmen den Bericht des S&P 500
+  regeln:        # Zahlen in Klammern: Lernjahre, streng gelesen, Mittel je Trade und Mehrgewinn im Monat auf 1.000 Euro
+    art_des_verkaufs: >-
+      Nur Käufe auf Aktien-Indizes. Nach einem Verkaufstag mit steigendem Gold 1,5-facher Einsatz, nach einem mit fallendem Gold halber (460 Trades
+      mit +0,07 R, 395 mit -0,08 R, alle anderen +0,04 R, +2,1 Euro). Gedanke: Angst vor einer Nachricht verfliegt, Zwang zu Bargeld und steigende
+      Zinsen halten an
+    wer_steigt_aus: >-
+      Nur Käufe, alle Märkte. Fiel der Kurs von Dienstag bis Dienstag und wurden Wetten geschlossen, sind Aussteiger draußen, 1,5-facher Einsatz.
+      Stieg der Kurs, während Wetten geschlossen wurden, kauften nur Leute zurück, die auf fallende Kurse gesetzt hatten, halber Einsatz (1.097
+      Trades mit +0,16 R, 1.011 mit 0,00 R, +4,8 Euro)
+    klemme_gold: >-
+      Nur Verkäufe auf Gold. Stand die Masse im Bericht davor im untersten Fünftel der letzten 156 Wochen, kauft sie jetzt zurück und stieg der Kurs, dann
+      halber Einsatz (238 Trades mit -0,29 R, +1,3 Euro)
+    alle_drei: die drei Faktoren malgenommen, mindestens 0,5 und höchstens 1,5 (+7,7 Euro)
+  messung:
+    mehrgewinn: >-
+      Euro auf 1.000 Euro mit dem verschobenen Einsatz minus dasselbe Gesamtrisiko gleichmäßig auf alle Trades verteilt
+    lesart: streng gelesen (streng_gelesen aus suche/beweiskraft.py) für jede Hürde, die freundliche Zahl steht daneben
+    kosten_1_5: die halben Kosten noch einmal abgezogen
+    zufall: >-
+      Alle Zeichen gemeinsam um 3 bis n minus 3 ganze Wochen im Kreis verschoben. Wochentag und Klumpen bleiben gleich, und trifft ein Zeichen mehrere
+      Bots auf einmal, bleibt auch das so
+    je_bot: 5.000 Läufe, die Faktoren jedes Bots je Wochentag im Kreis verschoben
+    konto: 4.000 gezogene Jahre auf 1.000 Euro mit den Grenzen des echten Kontos, Gewinn geteilt durch den üblichen tiefsten Rückgang
+    kosten_zahl: >-
+      höchstens 1. Erhöhte Trades in den Lernjahren 0,35 (Art des Verkaufs), 0,77 (wer steigt aus) und 0,82 (alle drei), bei der Klemme für die halbierten
+      0,41. Die Kosten wachsen mit dem Einsatz mit, keine Fassung fällt weg
+  bestanden:     # alle müssen gelten, streng gelesen
+    - mindestens 100 Trades mit verändertem Einsatz
+    - Mehrgewinn über 0, auch mit 1,5-fachen Kosten
+    - Mehrgewinn über 0 bis 31.05.2025, danach und in 2026
+    - Zufall, p höchstens 0,05 nach Holm über vier Fassungen
+    - je Bot, p höchstens 0,05
+    - Gewinn je üblichem Rückgang auf dem Konto mindestens so gut wie gleichmäßig verteilt
+  reicht_fuers_papier: dieselben Hürden, aber beide p höchstens 0,10 ohne Holm
+  folge:
+    bestanden: Vorschlag an den Wochenplan für eine eigene neue Regeldatei, per PR, den Kiron merged. Bis dahin ändert sich kein Einsatz
+    reicht_fuers_papier: Das Zeichen zählt ab der nächsten Woche auf Papier mit, Blicke nach 26 und 52 Wochen
+    durchgefallen: Archiv. Das Zeichen darf als Erklärung im Lagebild stehen, aber nie als Grund für mehr oder weniger Einsatz
+  auskunft: >-
+    Jeder Markt allein, jedes Jahr, beide Hälften jeder Regel (mehr und weniger) getrennt, dazu eine Tafel aus den Kursen ab 2022, wie lange ein
+    Verkaufstag je Art und Markt nachwirkt. Nichts davon ändert das Urteil
+  pruefsummen:
+    programm: 85fbb187106688ad88c25195854d88e1a8861c56cc6b3f612fe324c8dcd18fc9
+    gold: 6d6e84676fd5779fc186449e7a1b4c3f3899dce03e3f4bc6480a4f54078ac566
+    us500: b58fb9701b75cd3ba8bc98323e282dd5938a514d2567775bae492153744c5219
+    us100: 88144ea1f2b680b93b1b7ec1dcef5a491b5756c9790503c512d6f25cc96627e3
+    yen: 943c64701c98cfe051f027e3a29d9f153a74616ab9a2eb7a7f82835c32ce6da3
+    trades: 0e0c64c33007847d980eee9e9f761c02cfe687a1f57f45e29e68fe982dec9d41
+    liste: ad35d3dd61c9fab2a3b718327c9eadfd3075f4861445cb1200430b3ac69d0311
+    konto: d18c71ec5516d907cee45ba50b0a1b26fd40c3b6c9779fc24dc238c5503504c7

@@ -126,7 +126,7 @@ def faellig(st: dict, now: datetime) -> bool:
     """Muss dieser Lauf zu Capital.com? Nur, wenn etwas offen ist oder der Tag ab 6 Uhr Broker-Zeit noch keinen Eintrag hat.
     Sonst spart er sich die Anmeldung, Capital.com begrenzt ihre Zahl."""
     m = (st.get("maerkte") or {}).get(SYM) or {}
-    if any(m.get(k) for k in ("trade", "orders", "rest", "versuch", "ungeklaert")):
+    if any(m.get(k) for k in ("trade", "orders", "rest", "versuch", "ungeklaert", "nachsehen")):
         return True
     t = ort(kb._jetzt(now))
     return t.weekday() < 5 and t.hour >= SPANNE_BIS and m.get("letzter_tag") != str(t.date())
@@ -145,6 +145,7 @@ def _gehoert(pos: dict, o: dict, seite: str) -> bool:
 
 class Lauf(kb.Lauf):
     """Ein Lauf auf Account 7. Schließen, Schlusskurs, Buchen und Abgleich sind die geprüften Teile des Krypto-Bots."""
+    unlesbar = False                       # war die Kontoaktivität beim letzten Blick nicht lesbar?
 
     def __init__(self, client, state: dict, now: datetime, send_orders: bool = True):
         self.client, self.st, self.now, self.send = client, copy.deepcopy(state or {}), kb._jetzt(now), send_orders
@@ -202,7 +203,9 @@ class Lauf(kb.Lauf):
         bekannt = {str(ohne), *(self.mst.get("gebucht") or [])}
         je_deal: dict[str, list[dict]] = {}
         bis = min(self.now, von + pd.Timedelta(hours=23))    # mehr als einen Tag am Stück gibt Capital.com nicht her
-        for zeile in r6._aktivitaet(self, _BOT, von, bis) or []:
+        zeilen = r6._aktivitaet(self, _BOT, von, bis)
+        self.unlesbar = zeilen is None
+        for zeile in zeilen or []:
             if str(zeile.get("dealId")) not in bekannt:
                 je_deal.setdefault(str(zeile.get("dealId")), []).append(zeile)
         schluesse = []
@@ -236,6 +239,35 @@ class Lauf(kb.Lauf):
         self.ev(SEITE[tr["richtung"]] + " ausgelöst", **{k: tr[k] for k in ("id", "dealId", "size", "entry", "stop",
                                                                          "dist", "rutschen_pips")})
 
+    def spaeter_nachsehen(self, orders: dict, seiten: list[str], ohne: str | None = None) -> None:
+        """Eine Order ist weg, aber der Bot sieht weder ihre Position noch ihren Schluss. Die nächsten Läufe sehen noch einmal nach."""
+        if self.send:
+            self.mst["nachsehen"] = {"orders": orders, "seiten": list(seiten), "ohne": ohne, "seit": self.stamp, "tag": self.tag}
+
+    def nachsehen(self, hier: list[dict]) -> None:
+        """Liegt die Position jetzt da, führt der Bot sie. Steht der Schluss jetzt in der Kontoaktivität, bucht er ihn. Nach einer Stunde mit
+        lesbarer Kontoaktivität oder am nächsten Tag hört er auf zu suchen."""
+        n = self.mst.get("nachsehen")
+        if not n:
+            return
+        offen, self.mst["trade"] = self.mst.get("trade"), None
+        kennt = {str(n["ohne"]), str((offen or {}).get("dealId")), *(self.mst.get("gebucht") or [])}
+        pos = [(s, p["position"]) for s in n["seiten"] for p in hier
+               if str(p["position"].get("dealId")) not in kennt and _gehoert(p["position"], n["orders"][s], s)]
+        if pos and not offen:
+            seite, p = pos[0]
+            o, deal, andere = n["orders"][seite], str(p.get("dealId")), [s for s in n["seiten"] if s != seite]
+            # Fehlt auch die andere Order, löste sie vorher aus und ist schon zu: erst buchen, und diese Position ist die zweite (wie orders_pruefen)
+            gefunden = not andere or bool(self.zwischen_zwei_laeufen(n["orders"], andere, ohne=deal))
+            self.position_uebernehmen({**o, "zweite": True} if andere and (gefunden or n["orders"][andere[0]]["dealId"]) else o, seite, p)
+            n.update(seiten=andere or n["seiten"], ohne=deal)
+        else:
+            gefunden = self.zwischen_zwei_laeufen(n["orders"], n["seiten"], ohne=n["ohne"])
+            self.mst["trade"] = offen
+        if self.send and (gefunden or self.tag != n["tag"]
+                          or not self.unlesbar and self.now - pd.Timestamp(n["seit"]) >= kb.SCHLUSS_WARTEN):
+            self.mst["nachsehen"] = None
+
     def merke_rest(self, orders: dict, seite: str) -> None:
         self.mst["rest"] = {**orders[seite], "seite": seite, "gelegt_utc": orders["gelegt_utc"]}
 
@@ -250,14 +282,18 @@ class Lauf(kb.Lauf):
         if treffer:
             seite, pos = treffer[-1]
             andere = "short" if seite == "long" else "long"
-            if andere in weg:               # beide in einem Takt: die erste Position ist schon zu, zuerst buchen
-                self.zwischen_zwei_laeufen(orders, [andere], ohne=str(pos.get("dealId")))
+            ohne = str(pos.get("dealId"))   # beide in einem Takt: die erste Position ist schon zu, zuerst buchen
+            if andere in weg and not self.zwischen_zwei_laeufen(orders, [andere], ohne=ohne):
+                self.spaeter_nachsehen(orders, [andere], ohne)
             self.position_uebernehmen(orders[seite], seite, pos)
             if andere in da and not self.loesche(orders[andere], "der erste Ausbruch zählt"):
                 self.merke_rest(orders, andere)
         elif weg:
             if not self.zwischen_zwei_laeufen(orders, weg):
-                if self.now >= utc_um(orders["tag"], ORDERS_BIS):
+                vorbei = self.now >= utc_um(orders["tag"], ORDERS_BIS)
+                if self.unlesbar or not vorbei:
+                    self.spaeter_nachsehen(orders, weg)
+                if vorbei:
                     self.tag_fertig("kein Ausbruch bis 19 Uhr Broker-Zeit")
                 else:
                     self.ev("Stop-Orders nicht mehr da", weg=weg, grund="beim Broker gelöscht")
@@ -288,7 +324,9 @@ class Lauf(kb.Lauf):
             if pos:
                 self.position_uebernehmen(rest, seite, pos[0])
             else:
-                self.zwischen_zwei_laeufen({seite: rest, "gelegt_utc": rest["gelegt_utc"]}, [seite])
+                einzeln = {seite: rest, "gelegt_utc": rest["gelegt_utc"]}
+                if not self.zwischen_zwei_laeufen(einzeln, [seite]) and self.unlesbar:
+                    self.spaeter_nachsehen(einzeln, [seite])
             if self.send:
                 self.mst["rest"] = None
         v = self.mst.get("versuch")
@@ -309,6 +347,8 @@ class Lauf(kb.Lauf):
                 self.position_uebernehmen(orders[treffer[0][0]], *treffer[0])
             if treffer or self.zwischen_zwei_laeufen(orders, list(SEITEN)):
                 self.tag_fertig("Order ohne Bestätigung hat ausgelöst")
+            elif self.unlesbar:
+                self.spaeter_nachsehen(orders, list(SEITEN))
             if self.send:
                 self.mst["versuch"] = None
 
@@ -403,13 +443,15 @@ class Lauf(kb.Lauf):
                     self.merke_rest(orders, "long")
                 return self.warte("Stop-Orders nicht angenommen")
             orders[seite] = {**plan, "dealId": str(r6.deal_id(res)), "level": level, "stop": stop, "ziel": None}
-        self.mst["orders"], self.mst["versuch"] = orders, None
+        # Neue Orders mit denselben Kursen: Löst eine aus, gehört ihre Position zu ihnen und nicht zu einem alten Versuch (nachsehen)
+        self.mst["orders"], self.mst["versuch"], self.mst["nachsehen"] = orders, None, None
         self.tag_fertig("Stop-Orders liegen", **info)
         self.ev("Stop-Orders gelegt", long=long, short=short, size=plan["size"], **info)
 
     def nachholen(self, seite: str, stop: float, plan: dict, info: dict) -> None:
         """Der Kurs steht schon außerhalb der Spanne: sofort zum Markt, höchstens eine Order am Tag."""
         self.tag_fertig("Ausbruch nachgeholt", **info)
+        self.mst["nachsehen"] = None        # wie in stop_orders
         d = SEITEN[seite]
         vorher = {str(x["position"].get("dealId")) for x in self.client.positions()}
         offen = {**plan, "richtung": d, "stop": stop, "seite": seite, "seit": self.stamp, "vorher": sorted(vorher),
@@ -468,6 +510,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
         if unklar:
             eigene = [x for x in hier if str(x["position"].get("dealId")) not in set(unklar["vorher"])]
         lauf.abgleich(eigene)
+        lauf.nachsehen(hier)
         lauf.rest_loeschen(hier, liegen)
         if lauf.mst.get("trade") is None:
             lauf.orders_pruefen(hier, liegen)

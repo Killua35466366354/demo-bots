@@ -43,7 +43,9 @@ BOT = ub.Bot("band-ausbruch2h", "Ausbruch aus dem 2-Std.-Band", "band2h", ("US10
 BOT_ID, VORAB, KEY = BOT.bot_id, BOT.vorab, BOT.key
 KERZE = pd.Timedelta(hours=2)
 BEGINN = 18                                # Uhr New York, hier beginnt die erste Kerze des Handelstags
-MIT_PAUSE = ("US100", "US500")             # zwischen 17 und 18 Uhr New York ist hier zu, die Kerze ab 16 Uhr hat nur eine Stunde
+# Zwischen 17 und 18 Uhr New York fehlt bei US100 und US500 manchmal die Stundenkerze. In den Kursen des Rückblicks ist dort immer Pause, Capital.com
+# handelt an fast allen Tagen durch (Dezember 2025 bis November 2026 von Montag bis Donnerstag an 184 von 186 Tagen).
+MIT_PAUSE = ("US100", "US500")
 TAGE_BAND, TAGE_TREND = 39, 300            # Kalendertage Stundenkerzen für Band, RSI und ATR und für den Tagestrend
 
 
@@ -188,7 +190,7 @@ class Lauf(ub.Lauf):
             raise ub.Warte("Stundenkerzen nicht lesbar") from err
         st = st[st.index < self.t_g]
         kurz = self.sym in MIT_PAUSE and ur._ort([self.t_g], ur.NY)[0].hour == BEGINN
-        if not len(st) or st.index[-1] != self.t_g - ur.STUNDE * (2 if kurz else 1):
+        if not len(st) or st.index[-1] not in [self.t_g - ur.STUNDE * n for n in ((1, 2) if kurz else (1,))]:
             raise ub.Warte("die letzte Stundenkerze fehlt noch")
         return st
 

@@ -76,10 +76,13 @@ def termin_nah(now: pd.Timestamp, werte: dict, events: pd.DataFrame | None = Non
 
 
 def quelle_lesen(pfad: Path = QUELLE) -> dict[str, dict] | None:
-    """Die offenen Trades der Groß-Box, Schlüssel ist die Deal-ID ihres ersten Teils. None, wenn die Datei nicht lesbar ist."""
+    """Die offenen Trades der Groß-Box, Schlüssel ist die Deal-ID ihres ersten Teils. None, wenn die Datei nicht lesbar ist. Liegt beim
+    Broker kein Teil mehr und fehlt nur noch ein Schlusskurs (weg_seit), ist die Groß-Box raus."""
     try:
         out = {}
         for t in json.loads(pfad.read_text(encoding="utf-8"))["offen"]:
+            if not any(x["offen"] and not x.get("weg_seit") for x in t["teile"]):
+                continue
             d, teil = int(t["richtung"]), t["teile"][0]
             out[str(teil["dealId"])] = {"id": t["id"], "richtung": d, "zeit": pd.Timestamp(t["opened_utc"]),
                                         "stop": round(float(teil["entry"]) - d * float(t["dist"]), 2)}

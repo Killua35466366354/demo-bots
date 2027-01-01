@@ -13,7 +13,7 @@
 - **Seit die Groß-Box selbst nur noch mit dem Tagestrend handelt** (`suche/VORAB_gold_grossbox_trend.yaml`, 25.12.2026), prüft dieser Bot den Trend doppelt. Seine
   Trades ändern sich dadurch nicht. Er unterscheidet sich nur noch durch den früheren Ausstieg, die Pause um die US-Termine und einen Trade zur gleichen Zeit.
 - **Ausstieg:** Stop der Groß-Box, alles raus bei 1,5 R, oder sobald die Groß-Box ganz zu ist. Stop und Ziel liegen beim Broker.
-- **Konto "Account 1"**, geteilt mit den drei Scalpern, Short nach Spätmeldung und dem Rest der alten Staffel. 5 € Risiko je Trade.
+- **Konto "Account 1"**, geteilt mit den drei Scalpern, `nachlegen`, Short nach Spätmeldung und dem Rest der alten Staffel. 5 € Risiko je Trade.
 - **Neun Fassungen gerechnet** (Projektordner `bot-rat/2026-12-25-staffel/`), dies ist die beste. November 2024 bis Oktober 2026
   271 Trades, Gewinnfaktor 1,24, +30 R, 17 von 24 Monaten im Plus. Die alte Staffel kam in derselben Zeit auf 0,95 und -3 R. Geplant wird mit der
   Hälfte, rund 3 € im Monat.

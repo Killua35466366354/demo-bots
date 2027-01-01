@@ -3,7 +3,7 @@
 - Kirons Auftrag vom 25.12.2026 10:03 und 10:05 UTC: Muster in Nachrichten und Strategien suchen, "so spezifischer generell", und die Strategie "soll
   sich immer mit der Zeit und mit den News und allem drum und dran anpassen". Um 11:00 UTC dazu: den Goldfilter "ganz vorsichtig machen", er soll "die Profite am
   besten nicht so krass affecten". Derselbe Code wie die anderen Kopierer (`suche/buendel_bot.py`), Regeln `suche/VORAB_gold_karte_bot.yaml`, als
-  letzter im Schritt `buendel` des 15-Minuten-Laufs, mit derselben Anmeldung.
+  im Schritt `buendel` des 15-Minuten-Laufs, mit derselben Anmeldung.
 - **Übungs-Bot nach Regel 14 in `CLAUDE.md`**, kein bestandener versiegelter Test. Er zählt nie in Gruppe oder Kombi und steigt nur allein auf
   (100 Trades, 61 Tage, Gewinnfaktor 1,3 an den Prüftagen, dazu alle anderen Hürden).
 - **Was er macht:** Er kopiert alle Trades von Groß-Box, Gold-Bot C/B, Gold-Zonen und Gold 4-Std.-Ausbruch. Klar schlechte Trades bekommen nur den halben
@@ -28,7 +28,7 @@
 - **Die strenge Fassung** ließ jeden Trade mit erwartetem Verlust weg. Sie sparte mehr Rückgang (37 statt 87 R), verlor aber ein Viertel der besten Wochen und fiel
   2026 weit zurück (+29 statt +68 R). Verworfen nach Kirons Wort.
 - **Nachrichten sind nicht drin.** Nachrichten-Fassungen für Gold sind am 25.12.2026 durchgefallen. Den Gold-Stillstand erkennt die Karte auch nicht.
-- **Konto "Account 3"**, geteilt mit `v1-regelmaessig`, `verbund`, `krypto-bollinger` und den letzten Kopien von `v1-wachsend`. Zwei Kopierer können dort denselben
+- **Konto "Account 3"**, geteilt mit `v1-regelmaessig`, `verbund`, `wochenplan`, `mit-nachricht`, `krypto-bollinger` und den letzten Kopien von `v1-wachsend`. Zwei Kopierer können dort denselben
   Trade kopieren, `nachbar_kopien` nennt jede fremde Kopie.
 - **Urteil:** Zwischencheck ab 15 Trades (unter 0,6), Urteil nach 40 (ab 1,2 und im Plus). Dazu der eigentliche Vergleich: Sind 40 klar schlechte Trades zu und brachten sie
   der Quelle je Trade mindestens so viel wie die anderen, bringt die Karte nichts, und der Bot-Rat schlägt Kiron vor, den Bot zu stoppen. Die Zahlen stehen in

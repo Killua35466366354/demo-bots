@@ -111,6 +111,7 @@ jobs:
         run: python -m suche.anstoss --bots "$BOTS" >> "$GITHUB_OUTPUT"
 
       - name: Journal sichern
+        if: ${{ always() }}          # auch nach einem Abbruch an der Zeitgrenze
         run: |
           git config user.name "gold-bot"
           git config user.email "gold-bot@users.noreply.github.com"
@@ -119,7 +120,19 @@ jobs:
             echo "Nichts Neues im Journal"
           else
             git commit -m "Gold-Bot: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+            # Bis zu 5 Versuche wie in den anderen Läufen. Die letzten beiden lösen einen Konflikt zugunsten des Laufs: Hat ein PR
+            # dieselbe Zeile im Journal geändert, ginge sonst das ganze Buch dieses Laufs verloren, auch eine neue offene Position.
+            for i in 1 2 3 4 5; do
+              art=""; if [ "$i" -ge 4 ]; then art="-X theirs"; fi
+              if git pull --rebase $art origin "${GITHUB_REF_NAME}" && git push; then
+                if [ -n "$art" ]; then echo "::warning::Journal nach einem Konflikt gesichert, die Zeilen dieses Laufs gelten"; fi
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "Push fehlgeschlagen (Versuch $i), neuer Versuch in $((i * 5)) s"
+              sleep $((i * 5))
+            done
+            exit 1
           fi
 
       # Erst nach dem Sichern, denn das Programm liest den Stand auf main. Ohne das Secret ECHTKONTO_ANSTOSS passiert nichts. Damit

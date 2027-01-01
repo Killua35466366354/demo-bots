@@ -10,7 +10,7 @@ festgelegtes Urteil nach einer bestimmten Zahl von Trades.
 |---|---|---|
 | `gold-bot.yml` | Gold-Bot (Strategien C und B aus `gold/strategies/`, Stop 1 x ATR), dazu Gold-Bot 2.0 und TikTok-Box im Schatten (ohne Order) | jede Stunde zur Minute 11 |
 | `demo-bots.yml` | alle Bots, die mit einem Lauf je Viertelstunde auskommen (Liste in [docs/bots/README.md](docs/bots/README.md)), Prüfung nach 15/40 Trades, Rutsch-Regel und Frist, Abgleich Konto gegen Buch, Vergleich aller Bots, Wache | jeden Tag rund um die Uhr, alle 15 Minuten |
-| `pine5m.yml` | Pine-Gold-Bots, Scalper (Nasdaq, DAX, Nikkei), Gold-Staffel, Gold-Zonen Bruch | alle 5 Minuten |
+| `pine5m.yml` | Pine-Gold-Bots, Scalper (Nasdaq und DAX, Nikkei ruht), alte Gold-Staffel (öffnet nichts Neues), Gold-Zonen Bruch | alle 5 Minuten |
 | `tests.yml` | alle Tests | bei jedem Pull Request |
 
 Angestoßen werden die Läufe von außen über [cron-job.org](https://cron-job.org) (workflow_dispatch). GitHubs eigene
@@ -29,7 +29,7 @@ Jeder der drei Läufe meldet sich am Ende bei [healthchecks.io](https://healthch
 - Check `bot-schritte`: Kein Bot-Schritt ist 3 Läufe in Folge oder 6-mal in 24 Stunden gescheitert. Die Schritte laufen
   mit `continue-on-error`, ein Fehler macht den Lauf also nicht rot.
 - Check `abgleich`: Was auf den Demokonten liegt, stimmt mit den Aufzeichnungen der Bots überein (`suche/abgleich.py`,
-  jede Stunde). In der ersten Woche nach dem Start schreibt der Abgleich nur mit und löst noch keinen Alarm aus.
+  jede Stunde).
 - Check `bot-stumm`: Kein Bot läuft grün, ohne handeln zu können, weil ihm zum Beispiel sein Konto oder eine Datenquelle
   fehlt. Das steht sonst nur in seinem Status.
 

@@ -303,6 +303,13 @@ def test_startkarte_im_journal():
     assert karte["mitglieder"] == list(REGEL["mitglieder"]) and karte["konto"] == "Account 3" and BUENDEL not in json.dumps(karte)
 
 
+def test_die_karte_zaehlt_die_tage_erst_ab_dem_start_der_regeldatei():
+    karte = lambda start: bb.cockpit({"start": start}, [], REGEL, bb.VORAB_WOCHE)["start"]                     # noqa: E731
+    assert karte("2026-12-25T13:50:31") == "2027-01-03T17:00:00" and karte("2027-01-05T08:00:00") == "2027-01-05T08:00:00" and karte(None) is None
+    v1 = bb.lade_regel(bb.VORAB_KARTE)
+    assert bb.cockpit({"start": "2026-12-25T12:34:59"}, [], v1, bb.VORAB_KARTE)["start"] == "2026-12-25T12:34:59"      # ohne ab_utc wie bisher
+
+
 def test_workflow_holt_nur_eine_datei_und_nie_code():
     w = (bb.ROOT / ".github/workflows/demo-bots.yml").read_text(encoding="utf-8")
     assert ("git fetch -q --depth 1 origin welt/woche && git show FETCH_HEAD:woche.json | head -c 60000 > .welt/woche.json "

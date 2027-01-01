@@ -266,6 +266,28 @@ def test_frist_feiertag_und_fehlende_kerze(kurse, monkeypatch):
     assert s.m()["letzte_grenze"] == str(t) and "wartet" not in s.m()
 
 
+@pytest.mark.parametrize("sym", bb.MIT_PAUSE)
+@pytest.mark.parametrize("t", ["2027-01-20 23:00", "2027-02-10 23:00"])
+def test_kerze_bis_18_uhr_zaehlt_mit_und_ohne_pause_beim_broker(kurse, monkeypatch, sym, t):
+    """Capital.com handelt US100 und US500 auch zwischen 17 und 18 Uhr New York. Bis zum 01.01.2027 wartete der Bot dann auf eine Kerze, die schon da
+    war, und prüfte die Grenze um 18 Uhr nie ("die letzte Stundenkerze fehlt noch")."""
+    monkeypatch.setattr(bb.Lauf, "trend", lambda self: 1)
+    t = pd.Timestamp(t)
+    ab = t - pd.Timedelta(hours=1)
+    stunde = kurse[sym].loc[ab - pd.Timedelta(hours=1): ab - MINUTE]
+    assert len(stunde) and not len(kurse[sym].loc[ab: t - MINUTE])
+    ohne_pause = {**kurse, sym: pd.concat([kurse[sym], stunde.set_axis(stunde.index + pd.Timedelta(hours=1))]).sort_index()}
+    for k, letzte in ((kurse, ab - pd.Timedelta(hours=1)), (ohne_pause, ab)):
+        s = Spiel(k, t - pd.Timedelta(hours=4))
+        s.st = {"start": "2026-01-01T00:00:00"}
+        gesehen = []
+        echt = bb.signale
+        monkeypatch.setattr(bb, "signale", lambda st, m, w: gesehen.append(st.index[-1]) or echt(st, m, w))
+        s.lauf(t + MINUTE)
+        monkeypatch.setattr(bb, "signale", echt)
+        assert letzte in gesehen and s.m(sym)["letzte_grenze"] == str(t) and "wartet" not in s.m(sym)
+
+
 def test_gegen_den_tagestrend_nimmt_er_den_ausbruch_nicht(kurse, monkeypatch):
     monkeypatch.setattr(bb.Lauf, "trend", lambda self: -1)
     st = _stunden(kurse["US500"])
@@ -381,3 +403,17 @@ def test_rueckblick_rechnet_mit_den_funktionen_des_bots(kurse):
         for x, t in zip(aus, zeiten):
             assert (x["d"], x["sd"], x["zd"]) == (s.loc[t, "d"], s.loc[t, "sd"], regel["ziel_stops"] * s.loc[t, "sd"])
             assert x["t_max"] == np.datetime64(t + pd.Timedelta(hours=regel["halte_std"]), "ns")
+
+
+@pytest.mark.parametrize("r, text", [
+    ([-1.0] * 10 + [1.0] * 5, "übt (15 von 100 Trades)"),                                   # kein Zwischencheck nach 15, den hat diese Regel nicht
+    ([1.1, -1.0] * 20, "übt (40 von 100 Trades)"),                                          # 1,1 ist nach 40 Trades kein Grund zu stoppen
+    ([0.7, -1.0] * 20, "nach 40 Trades Gewinnfaktor unter 0.8, Vorschlag an Kiron: stoppen"),
+    ([1.1, -1.0] * 50, "übt weiter (100 Trades), Aufstieg nur nach den Prüftagen"),
+    ([0.9, -1.0] * 50, "nach 100 Trades nicht im Plus, Vorschlag an Kiron: stoppen")])
+def test_urteil_auf_der_karte_kommt_aus_der_regeldatei(r, text):
+    """VORAB_band_ausbruch2h.yaml: nach 40 Trades 0,8, nach 100 Trades 1,0. Die Übungs-Bots vom 23.12.2026 behalten ihr Urteil (1,2 nach 40)."""
+    trades = [{"r": x, "markt": "US100", "pnl_eur": 5 * x} for x in r]
+    assert ub.cockpit(bb.BOT, {"maerkte": {}}, trades, {})["zusammenfassung"]["urteil"] == text
+    alt = ub.cockpit(ub.BOTS[0], {"maerkte": {}}, trades, {})["zusammenfassung"]
+    assert alt == ub.kb.bewertung(trades)

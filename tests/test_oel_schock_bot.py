@@ -283,6 +283,14 @@ def test_verpasste_frist_und_stummer_welt_checker_fallen_auf(tmp_path, kurse):
     assert ob.VERPASST in s.status() and wache.STUMM[wache.stumm_art(s.status())][1].total_seconds() == 3 * 3600 and not s.b.calls
 
 
+def test_eine_meldung_nach_der_eroeffnung_kauft_nicht_und_faellt_auf(tmp_path, kurse):
+    s = Spiel(Oel(kurse, "2027-01-11 07:00"))
+    s.lauf(MO + pd.Timedelta(minutes=5), _datei(tmp_path, [], "2027-01-08 07:20"))              # der Morgenlauf kommt heute erst nach der Eröffnung
+    s.lauf(MO + pd.Timedelta(minutes=35), _datei(tmp_path, [_z(MO + pd.Timedelta(minutes=30))], MO + pd.Timedelta(minutes=30)))
+    assert ob.VERPASST in s.status() and "nach der Eröffnung" in s.status() and not s.b.calls
+    assert wache.STUMM[wache.stumm_art(s.status())][1].total_seconds() == 3 * 3600
+
+
 def test_ein_lauf_ohne_netz_kostet_keine_meldung(tmp_path, kurse):
     s = Spiel(Oel(kurse, "2027-01-11 07:00"))
     m = _datei(tmp_path, [_z("2027-01-11 07:20")], "2027-01-11 07:20")
@@ -333,6 +341,12 @@ def test_fremde_positionen_bleiben_liegen(tmp_path, kurse):
     s.lauf(MO + pd.Timedelta(minutes=5), _datei(tmp_path, [_z("2027-01-11 07:20")], "2027-01-11 07:20"))
     s.lauf("2027-01-15 21:05", None)
     assert [c[1] for c in b.calls if c[0] == "DELETE"] == [s.trades[0]["dealId"]] != ["F1"]
+
+
+def test_die_karte_zaehlt_die_tage_erst_ab_dem_start_der_regeldatei(tmp_path):
+    ab = ub.regeln(ob.BOT)["werte"]["ab_utc"]
+    for start, soll in (("2026-12-25T11:04:31", ab), ("2027-02-01T08:00:00", "2027-02-01T08:00:00")):
+        assert ub.cockpit(ob.BOT, {"start": start}, [], {})["start"] == soll
 
 
 def test_journal_passt_zu_abgleich_und_karte(tmp_path, kurse):

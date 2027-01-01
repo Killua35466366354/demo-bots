@@ -228,6 +228,10 @@ def test_er_laeuft_zuletzt_damit_die_anderen_vorrang_haben():
     assert '--regel suche/VORAB_wochenplan_bot.yaml --regel suche/VORAB_mit_nachricht_bot.yaml"' in w and w.count("VORAB_mit_nachricht_bot.yaml\"") == 1
 
 
+def test_die_karte_zaehlt_die_tage_erst_ab_dem_11_januar():
+    assert bb.cockpit({"start": "2026-12-25T19:50:02"}, [], REGEL, bb.VORAB_NACHRICHT)["start"] == "2027-01-11T00:00:00"
+
+
 def test_startkarte_im_journal():
     karte = json.loads((bb.J / "mit-nachricht.json").read_text(encoding="utf-8"))
     assert karte["bot"] == "mit-nachricht" and karte["vorab"] == "suche/VORAB_mit_nachricht_bot.yaml" and karte["vorab_ok"]

@@ -90,7 +90,7 @@ def gruppe_stand(trades: dict[str, list[dict]], linien: dict, g: dict, jetzt: pd
     n: dict = {}
     for bid, z in linien.items():
         for zeit, r in _paare(trades.get(bid, [])):
-            ende = zeit.normalize() + pd.Timedelta(days=7 - zeit.dayofweek)          # Montag 0 Uhr danach
+            ende = zeit.normalize() + pd.Timedelta(days=7 - zeit.weekday())          # Montag 0 Uhr danach
             if ende <= jetzt:
                 woche[ende] = woche.get(ende, 0.0) + (r - z["k"]) / z["streuung"]
                 n[ende] = n.get(ende, 0) + 1
@@ -112,7 +112,7 @@ def gruppe_stand(trades: dict[str, list[dict]], linien: dict, g: dict, jetzt: pd
 # Eine Linie rechnen (für VORAB_vorteil.yaml und für jeden neuen Bot)
 
 def _wochen(ein: pd.Series) -> np.ndarray:
-    return ((ein - ein.min().normalize() + pd.Timedelta(days=int(ein.min().dayofweek))).dt.days // 7).to_numpy()
+    return ((ein - ein.min().normalize() + pd.Timedelta(days=int(ein.min().weekday()))).dt.days // 7).to_numpy()
 
 
 def _tausch(r: np.ndarray, ziel: float) -> float:

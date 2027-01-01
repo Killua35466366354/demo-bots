@@ -398,3 +398,94 @@ def test_startkarte_im_journal_und_beschreibung():
     text = (bb.ROOT / "docs/bots/nachlegen.md").read_text(encoding="utf-8")
     assert all(f"`{b}`" in text for b in REGEL["mitglieder"]) and "nie in Gruppe oder Kombi" in text and "[docs/bots/nachlegen.md]" in (
         bb.ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+
+
+# ---------- Störungen: Was beim Broker geschah, steht danach im Buch, und kein Comeback wird zweimal gekauft ----------
+
+def antwort_fehlt(b):
+    """Die Order kommt beim Broker an, seine Antwort aber nicht beim Bot."""
+    echt = b._request
+
+    def request(method, path, json=None):
+        a = echt(method, path, json)
+        if method == "POST":
+            raise RuntimeError("Zeitüberschreitung")
+        return a
+    b._request = request
+
+
+def test_order_ohne_antwort_wird_gefuehrt_auch_wenn_die_quelle_schon_zu_ist(tmp_path):
+    b, st = nach_dem_comeback(tmp_path)
+    antwort_fehlt(b)
+    zwei = lauf(b, tmp_path, st, 16)
+    assert not zwei.st["kopien"] and "K1" in b.pos[BUENDEL]
+    drei = lauf(b, tmp_path, zwei.st, 31)
+    k = drei.st["kopien"]["Z1"]
+    assert len(b.posts()) == 1 and not drei.st["versuche"] and "Z1" not in drei.st["gesehen"]
+    assert (k["dealId"], k["entry"], k["stop_start"], k["plan"]["trade"]) == ("K1", 4006.3, 3980.0, "Z1")
+    zonen(tmp_path, None)
+    b.kurs["GOLD"] = 4030.0
+    for stand in (drei.st, zwei.st):                  # einmal sah der Bot die Position vorher, einmal schloss die Quelle davor
+        b.pos[BUENDEL]["K1"] = b.pos[BUENDEL].get("K1") or k_pos
+        k_pos = dict(b.pos[BUENDEL]["K1"])
+        (t,) = lauf(b, tmp_path, stand, 46).fertige
+        assert t["grund"] == "Quelle zu" and t["r_roh"] == pytest.approx((4030.0 - 4006.3) / 26.3, abs=1e-3) and not b.pos[BUENDEL]
+
+
+def test_order_ohne_antwort_nimmt_nie_die_position_eines_anderen_bots(tmp_path):
+    b, st = nach_dem_comeback(tmp_path)
+    antwort_fehlt(b)
+    zwei = lauf(b, tmp_path, st, 16)
+    b.pos[BUENDEL]["P9"] = {**b.pos[BUENDEL].pop("K1"), "dealId": "P9"}
+    schreib(tmp_path, "gold-praezise/state.json", {"trade": {"dealId": "P9"}})
+    for stand in (zwei.st, st):
+        drei = lauf(b, tmp_path, stand, 31)
+        assert "P9" not in {k["dealId"] for k in drei.st["kopien"].values()} and "P9" in b.pos[BUENDEL]
+
+
+def test_verlorener_stand_kauft_dasselbe_comeback_nicht_noch_einmal(tmp_path):
+    b, st = nach_dem_comeback(tmp_path)
+    eins = lauf(b, tmp_path, json.loads(json.dumps(st)), 16)         # dieser Stand kommt nie ins Journal
+    zwei = lauf(b, tmp_path, st, 31)
+    felder = ("dealId", "entry", "size", "stop", "stop_start", "ziel", "risiko_eur", "margin_eur", "quelle")
+    alt, neu = eins.st["kopien"]["Z1"], zwei.st["kopien"]["Z1"]
+    assert len(b.posts()) == 1 and [alt[f] for f in felder] == [neu[f] for f in felder]
+    assert all(neu["plan"][f] == alt["plan"][f] for f in neu["plan"]) and zwei.st["beobachtet"]["Z1"]["erledigt"]
+    assert not lauf(b, tmp_path, zwei.st, 46).log and len(b.posts()) == 1
+
+
+def test_eine_position_ohne_comeback_wird_nie_uebernommen(tmp_path):
+    """Dieselbe Lage vor dem Comeback: Die Position kann nicht von diesem Bot sein."""
+    b, st = nach_dem_comeback(tmp_path)
+    lauf(b, tmp_path, json.loads(json.dumps(st)), 16)
+    b.kerzen["GOLD"].pop()
+    zwei = lauf(b, tmp_path, st, 31)
+    assert not zwei.st["kopien"] and "K1" in b.pos[BUENDEL]
+
+
+def test_eine_einzelne_leere_antwort_des_quellkontos_schliesst_keine_kopie(tmp_path, monkeypatch):
+    b, st = nach_dem_comeback(tmp_path)
+    st = lauf(b, tmp_path, st, 16).st
+    echt, leer = b.positions, [1]
+    monkeypatch.setattr(bb.time, "sleep", lambda s: None)
+    b.positions = lambda: [] if b.account_id == QUELLE and leer and leer.pop() else echt()
+    zwei = lauf(b, tmp_path, st, 31)
+    assert not leer and not zwei.fertige and set(zwei.st["kopien"]) == {"Z1"}
+
+
+def test_bricht_ein_lauf_nach_der_order_ab_steht_die_kopie_trotzdem_im_buch(tmp_path, monkeypatch):
+    b, st = nach_dem_comeback(tmp_path)
+    monkeypatch.setattr(nb.Lauf, "aufraeumen", lambda self, offen: {}["kaputt"])
+    with pytest.raises(bb.Abgebrochen) as err:
+        lauf(b, tmp_path, st, 16)
+    st2, log, fertig = err.value.ergebnis
+    assert set(st2["kopien"]) == {"Z1"} and log[-1]["event"] == "Lauf abgebrochen" and not fertig
+    monkeypatch.setattr(nb, "J", tmp_path)
+    monkeypatch.setattr(nb, "run", lambda *a, **k: (_ for _ in ()).throw(err.value))
+    monkeypatch.setattr("gold.bot.capital.CapitalClient", lambda *a, **k: type("C", (), {"login": lambda s: None, "logout": lambda s: None})())
+    monkeypatch.setattr("gold.bot.runner.clean_credentials", lambda env: ("a", "b", "c"))
+    gesichert = {}
+    monkeypatch.setattr(nb, "schreiben", lambda st, log, fertige, regel: gesichert.update(st))
+    with pytest.raises(bb.Abgebrochen):
+        nb.main([])
+    assert set(gesichert["kopien"]) == {"Z1"}

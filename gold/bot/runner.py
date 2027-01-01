@@ -257,7 +257,8 @@ def corrected_exit(t: dict, level: float) -> dict:
 
 def check_bot_closes(client: CapitalClient, path: Path, now: datetime, days: int = 30) -> list[str]:
     """Prüft einmal je Trade den Schlusskurs der Trades nach, die der Bot selbst geschlossen hat (exit_bar gesetzt,
-    noch kein exit_geprueft), und berichtigt die Zeile in gold-trades.jsonl. Ist die Aktivität gerade nicht
+    noch kein exit_geprueft) oder bei denen er den Stop nur schätzte (exit_estimated, die Aktivität zeigte den Schluss
+    beim Broker noch nicht), und berichtigt die Zeile in gold-trades.jsonl. Ist die Aktivität gerade nicht
     lesbar, versucht es der nächste Lauf wieder. Gibt Meldungen für Abweichungen zurück."""
     if not path.exists():
         return []
@@ -269,10 +270,12 @@ def check_bot_closes(client: CapitalClient, path: Path, now: datetime, days: int
             continue
         t = json.loads(line)
         closed = _utc(t.get("closed_utc"))
-        if (t.get("exit_bar") is None or "exit_geprueft" in t or not t.get("dealId") or closed is None
+        geschaetzt = bool(t.get("exit_estimated"))
+        if ((t.get("exit_bar") is None and not geschaetzt) or "exit_geprueft" in t or not t.get("dealId") or closed is None
                 or closed < now_utc - timedelta(days=days)):
             continue
-        level, raw = bot_close_level(client, t["dealId"], t.get("opened_utc"), closed - timedelta(hours=1),
+        level, raw = bot_close_level(client, t["dealId"], t.get("opened_utc"),
+                                     closed - (timedelta(hours=23, minutes=49) if geschaetzt else timedelta(hours=1)),
                                      min(closed + timedelta(minutes=10), now_utc))
         if isinstance(raw, str):
             continue
@@ -280,6 +283,11 @@ def check_bot_closes(client: CapitalClient, path: Path, now: datetime, days: int
             t = {**t, "exit_geprueft": False}
         else:
             new = corrected_exit(t, level)
+            if geschaetzt:
+                new["exit_estimated"] = False
+                # Hier schloss der Broker: Der Kontostand kam schon vom Broker und stimmt, nur der Schlusskurs war geschätzt
+                new["balance_after_eur"] = t.get("balance_after_eur")
+                new["reason"] = REASONS.get((close_activity(raw, t.get("opened_utc")) or {}).get("source"), t.get("reason"))
             if new.get("exit_confirm") is not None:
                 msgs.append(f"Gold-Bot: Schlusskurs vom {t.get('closed_utc')} berichtigt, {new['exit_confirm']} -> "
                             f"{new['exit']} laut Kontoaktivität ({new['pnl_usd']} $, {new['r']} R)")
@@ -423,6 +431,9 @@ def run(client: CapitalClient, limits: GoldLimits, journal_dir: Path, now: datet
     if decision.action != "none":
         if limits.stage >= 1 and send_orders:
             record["results"] = execute(client, decision, deal_id, limits, quote)
+            if any(r["step"] == "close" and r.get("dealStatus") != "ACCEPTED" for r in record["results"]):
+                # Schluss abgelehnt: Die Kerze gilt nicht als verarbeitet, der nächste Lauf holt den Ausstieg nach (catch_up)
+                state["last_bar"] = previous.get("last_bar") or str(bars.index[-2])
             done_close = next((r for r in record["results"]
                                if r["step"] == "close" and r.get("dealStatus") == "ACCEPTED"), None)
             if done_close and gold:

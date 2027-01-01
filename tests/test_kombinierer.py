@@ -77,13 +77,19 @@ def test_satz_ohne_doppelpunkt_und_semikolon():
     assert "+20 €" in satz and ":" not in satz and ";" not in satz and "Nicht dabei" not in satz
 
 
-def _vergleich(mitglieder, draussen):
+def _vergleich(mitglieder, draussen, streng=None):
+    """streng: (Mitglieder ohne Hand-Bots, ihre Trades ohne Hand-Ausstiege) oder None ohne VORAB_aufstieg_regel.yaml."""
     def vergleich(now=None, sammeln=None):
         zeit = {"opened_utc": "2026-12-01T10:00:00", "closed_utc": "2026-12-01T12:00:00"}
         sammeln["gruppe"] = {"gold-cb": [{**zeit, "r": 2.0, "entry": 4000.0, "stop_start": 3980.0}],
                              "pine-tp3": [{**zeit, "r": -3.0, "entry": 4000.0, "stop_start": 3990.0}], "scalp-de40": []}
         sammeln["kern"] = {}
-        return {"gruppe": {"mitglieder": mitglieder, "draussen": [{"id": b, "warum": "Gewinnfaktor"} for b in draussen]}}
+        gruppe = {"mitglieder": mitglieder, "draussen": [{"id": b, "warum": "Gewinnfaktor"} for b in draussen]}
+        sammeln["gruppe_streng"] = None
+        if streng:
+            sammeln["gruppe_streng"] = {b: ts for b, ts in sammeln["gruppe"].items() if b in streng[0]} | streng[1]
+            gruppe["streng"] = {"mitglieder": streng[0], "draussen": []}
+        return {"gruppe": gruppe}
     return vergleich
 
 
@@ -110,6 +116,42 @@ def test_ohne_herausgefallene_trades_kein_vergleich(monkeypatch):
     s = k.stand()
     assert "draussen" not in s and "demo_mit_draussen" not in s["gruppen"] and "Nicht dabei" not in s["satz"]
     assert "Zum Vergleich die Gruppe" not in k.bericht(s)
+
+
+def test_hand_bot_steht_nicht_im_ersten_satz_sondern_daneben(monkeypatch):
+    """pine-k5 zählt für echtes Geld nie in der Gruppe (suche/VORAB_aufstieg_regel.yaml), am 01.01.2027 kam ihr Plus ganz von ihm."""
+    from suche import vergleich as vg
+    monkeypatch.setattr(k, "_gold_duo", lambda now: None)
+    monkeypatch.setattr(vg, "vergleich", _vergleich(["gold-cb", "pine-tp3"], [], (["pine-tp3"], {})))      # gold-cb als Hand-Bot
+    s = k.stand()
+    assert list(s["gruppen"]) == ["demo_streng", "demo_gruppe", "demo_kern"] and s["hand_bots"] == ["gold-cb"]
+    assert [s["gruppen"][g]["ohne_grenzen"]["summe_eur"] for g in ("demo_streng", "demo_gruppe")] == [-30.0, -10.0]
+    assert "stehen bei −30 € nach 1 Trades" in s["satz"] and "Nicht dabei ist gold-cb, weil Kiron dort von Hand" in s["satz"]
+    assert "Mit diesen Trades sind es ohne Grenzen −10 € nach 2 Trades" in s["satz"] and ":" not in s["satz"]
+    assert k.bericht(s).index("## Gruppe aller Bots ohne Hand-Ausstiege") < k.bericht(s).index("## Zum Vergleich die Gruppe mit Kirons")
+
+
+def test_einzelner_hand_ausstieg_und_kein_hand_ausstieg(monkeypatch):
+    from suche import vergleich as vg
+    monkeypatch.setattr(k, "_gold_duo", lambda now: None)
+    alle = ["gold-cb", "pine-tp3"]
+    monkeypatch.setattr(vg, "vergleich", _vergleich(alle, [], (["gold-cb"], {"pine-tp3": []})))
+    s = k.stand()
+    assert s["gruppen"]["demo_streng"]["ohne_grenzen"]["summe_eur"] == 20.0
+    monkeypatch.setattr(vg, "vergleich", _vergleich(alle, [], (alle, {"pine-tp3": []})))             # nur ein Trade von Hand
+    s = k.stand()
+    assert s["hand_bots"] == [] and "Nicht dabei sind die Trades, die Kiron von Hand geschlossen hat." in s["satz"]
+    monkeypatch.setattr(vg, "vergleich", _vergleich(alle, [], (alle, {})))                            # alles wie immer
+    s = k.stand()
+    assert list(s["gruppen"]) == ["demo_gruppe", "demo_kern"] and "von Hand" not in s["satz"] and "hand_bots" not in s
+
+
+def test_strenge_gruppe_wie_im_vergleich():
+    g, v = k.demo_gruppen()
+    if "demo_streng" in g:
+        assert len(g["demo_streng"]) == v["gruppe"]["streng"]["ist"]["trades"]
+        assert sum(x["r"] for x in g["demo_streng"]) == pytest.approx(v["gruppe"]["streng"]["ist"]["summe_r"], abs=0.02)
+        assert "pine-k5" not in {x["id"] for x in g["demo_streng"]}
 
 
 # ---------------------------------------------------------------------------------------------------------------------

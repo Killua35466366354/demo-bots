@@ -939,6 +939,41 @@ def test_broker_stops_are_never_rechecked(tmp_path, monkeypatch):
     assert trades_of(tmp_path) == [line] and client.asked == []
 
 
+def test_estimated_stop_is_corrected_when_the_activity_shows_the_close_later(tmp_path, monkeypatch):
+    bars = hourly_bars(5, n=401, start="2026-10-13 18:00")
+    no_signals_patch(monkeypatch)
+    open_long_state(tmp_path, bars.iloc[:400])
+    client = BrokerClient(bars.iloc[:400], position=None, activities=[])
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW, notify=lambda m: None)
+    [t] = trades_of(tmp_path)
+    assert (t["exit"], t["r"], t["exit_estimated"]) == (3994.7, -1.0, True)
+    client.bars, client.activities = bars, [_close_row(4030.0, "2026-10-30T09:59:58")]
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW + timedelta(hours=1), notify=lambda m: None)
+    [t] = trades_of(tmp_path)
+    assert (t["exit"], t["reason"], t["exit_estimated"], t["exit_confirm"]) == (4030.0, "von Hand geschlossen", False, 3994.7)
+    assert t["pnl_usd"] == 29.7 and t["balance_after_eur"] == 300.0        # Kontostand des Brokers, nicht verschoben
+
+
+def test_a_rejected_close_is_tried_again_in_the_next_run(tmp_path, monkeypatch):
+    bars = hourly_bars(5, n=401, start="2026-10-13 18:00")
+    signal = bars.index[399]
+
+    def c(b, **kw):
+        out = pd.DataFrame({"entry": False, "exit": False}, index=b.index)
+        out.loc[signal, "exit"] = True
+        return out
+    no_signals_patch(monkeypatch)
+    monkeypatch.setattr(runner, "signals_c_long", c)
+    client = BrokerClient(bars.iloc[:400], position=open_long_state(tmp_path, bars.iloc[:400]), activities=[])
+    echt = client.close_position
+    client.close_position = lambda deal_id: {"dealStatus": "REJECTED", "reason": "MARKET_CLOSED"}
+    runner.run(client, GoldLimits(stage=1), tmp_path, NOW, notify=lambda m: None)
+    assert client.position and trades_of(tmp_path) == []
+    client.bars, client.close_position = bars, echt
+    rec = runner.run(client, GoldLimits(stage=1), tmp_path, NOW + timedelta(hours=1), notify=lambda m: None)
+    assert rec["action"] == "close" and client.position is None and len(trades_of(tmp_path)) == 1
+
+
 def test_safety_switch_counts_the_corrected_r(tmp_path, monkeypatch):
     bars = hourly_bars(5, n=400, start="2026-10-13 18:00")
     no_signals_patch(monkeypatch)

@@ -29,7 +29,8 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    (1,4, seit mit `pine-tp3` ein Mitglied herausfiel, `pf_nach_ausfall`). Seit Kirons Wahl vom 21.11.2026 brauchen auch
    die drei Vortag-Bots allein 1,3 (`suche/VORAB_aufstieg_vortag.yaml`, alle drei sind inzwischen beendet). Mess-Bots
    und Zwillinge nie. Den Schritt zu echtem
-   Geld entscheidet nur Kiron. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
+   Geld entscheidet nur Kiron. **Bis zusammen 1.000 € echtes Geld** gilt für die Bots der Probe statt dieser Hürden
+   `suche/VORAB_echtgeld_start.yaml` im privaten Repo (Kirons Wort vom 24.12.2026), darüber gilt diese Regel unverändert. Seit Kirons Wahl vom 10.12.2026 (`suche/VORAB_aufstieg_regel.yaml`) zählen
    Hand-Ausstiege nicht: Jeder Bot, die Kombi und die Gruppe müssen die Hürden auch ohne die Trades bestehen, die Kiron
    von Hand geschlossen hat. `pine-k5` ist ein Hand-Bot, steigt nur allein auf und zählt in Gruppe und Kombi nicht mit. Ein Schluss
    mit Quelle USER ist nur dann von Hand, wenn das Log des Bots keinen eigenen Schluss zeigt (der Abfänger schließt auch
@@ -47,6 +48,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
    `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen
    gelten, bei zwei Zahlen für dasselbe die strengere.
+   Bis zusammen 1.000 € gilt stattdessen die Start-Regel `suche/VORAB_echtgeld_start.yaml` im privaten Repo (Kirons Wort vom
+   24.12.2026, 21:36 UTC): zuerst die Probe auf Demo, dann Kirons eigene Hürde je Bot, seine Startkarte und sein Merge. Die
+   100 Trades, die Prüftage, die reif-Karte und das Gericht zählen für mehr Geld.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
@@ -72,7 +76,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
-    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
+    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027 (seine zweite Fassung handelt ab dem 11.01.2027), `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
     `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert")
     und `nachlegen` auf Kirons Worte vom 25.12.2026 18:03 UTC ("Da kannst du auch früher damit starten", auf Demo dann "direkt im vollen Ausmaß").
     `mit-nachricht` ist der neue der Woche ab dem 11.01.2027.
@@ -125,8 +129,7 @@ Alarme bei healthchecks.io (E-Mail an Kiron): `gold-bot`, `demo-bots`, `pine5m` 
 richtet `ops/lebenszeichen.py` im privaten Repo ein.
 
 **Abgleich** (`suche/abgleich.py`): vergleicht jede Stunde alle Demokonten mit dem Buch der Bots und meldet, was zwei
-Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. In der ersten Woche schreibt
-er nur mit. Ein neuer Bot schreibt seine offenen Positionen in `journal/<bot>/state.json` so, dass `offene()` sie findet
+Lesungen nacheinander nur auf einer Seite steht. Er liest nur, kein Bot richtet sich danach. Ein neuer Bot schreibt seine offenen Positionen in `journal/<bot>/state.json` so, dass `offene()` sie findet
 (`trade`, `open`, `offen`, `kopien` oder `paare`), sonst gelten sie dort als vergessen.
 
 ## Bots und Konten
@@ -175,7 +178,8 @@ auswerten.
 
 ## Die Bots einzeln
 
-Jeder Bot mit eigener Regeldatei hat seine Beschreibung in einer eigenen Datei in `docs/bots/`. Wer an einem Bot
+Die neueren Bots haben ihre Beschreibung in einer eigenen Datei in `docs/bots/`. Für die älteren (Rücksetzer, Noise, London, Scalper,
+Pine, Gold-Hand) gilt ihre Regeldatei in `suche/`. Wer an einem Bot
 arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Datei und eine Zeile hier.
 
 | Bot | Beschreibung |
@@ -192,7 +196,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
 | Tag nach einem VIX-Sprung (`vix-sprung`) | [docs/bots/vix-sprung.md](docs/bots/vix-sprung.md) |
 | Williams %R US500 und US100 (`williams-us`) | [docs/bots/williams-us.md](docs/bots/williams-us.md) |
 | Tokio-Ausbruch USD/JPY (`tokio-usdjpy`) | [docs/bots/tokio-usdjpy.md](docs/bots/tokio-usdjpy.md) |
-| Short nach Spätmeldung (`spaetmelder-short`) | [docs/bots/spaetmelder-short.md](docs/bots/spaetmelder-short.md) |
+| Short nach Spätmeldung, eröffnet seit dem 31.12.2026 nichts Neues (`spaetmelder-short`) | [docs/bots/spaetmelder-short.md](docs/bots/spaetmelder-short.md) |
 | 4-Std.-Ausbruch Bitcoin und Ether (`krypto-ausbruch4h`) | [docs/bots/krypto-ausbruch4h.md](docs/bots/krypto-ausbruch4h.md) |
 | Fünf Übungs-Bots auf Gold und Krypto (`uebung-*`) | [docs/bots/uebung.md](docs/bots/uebung.md) |
 | Öl nach einem Kriegsschock, startet auf Meldung des Welt-Checkers (`oel-schock`) | [docs/bots/oel-schock.md](docs/bots/oel-schock.md) |
@@ -242,7 +246,8 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   `utc` der HistData-Dateien ist nur im europäischen Winter echtes UTC, im Sommer steht jede Kerze eine Stunde zu spät.
   Kerzen darum nur mit `suche/kurse.py` laden (`kurse.lade`), es rechnet um und prüft die Uhr. Trade-Listen lädt
   `kurse.lade_liste` und bricht bei falscher Uhr, doppelten Trades und bekannt falschen Listen ab. Fehlt seit 2024 ein ganzer
-  Handelstag, bricht `kurse.lade` ab, `kurse.loecher` prüft jede andere Kursreihe darauf. Ein neues Programm, das Kerzen daran
+  Handelstag, bricht `kurse.lade` ab, `kurse.loecher` prüft jede andere Kursreihe darauf. Vom 20.02. bis 28.07.2023 fehlt in allen
+  Dateien tagsüber jede zweite Stunde. Ein Ergebnis ab 2022 steht darum auch ohne diese Monate da (`kurse.ohne_halbe_tage`). Ein neues Programm, das Kerzen daran
   vorbei lädt, macht `tests/test_kurse.py` rot, bei Trade-Listen merkt der Test es nicht. Hintergrund in
   `strategie-suche/daten/LIESMICH_zeit.md`.
 - Was schon gerechnet wurde, steht in `suche/IDEEN.md`, in den Dateien `suche/ergebnis_*.md` und im Protokoll. Erst dort
@@ -252,6 +257,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   0 bestanden, 3 Kandidaten).
 - Neue Regeldateien rechnen Holm, die nötige Zahl Trades und andere Auskünfte mit `suche/beweiskraft.py`, statt die
   Funktionen neu zu schreiben. Die alten Kopien in `suche/` bleiben, sie gehören zu versiegelten Rechnungen.
+- Jede neue Regeldatei sagt in ein bis zwei Sätzen, warum die Regel verdienen soll und wann nicht (Kirons Wunsch vom 04.12.2026).
 - Jede neue Regeldatei legt `kosten_zahl` aus `suche/beweiskraft.py` als Sieb fest (VK-37). Die Zahl braucht nur Kosten, Stop,
   Streuung und Trades im Jahr, kein Ergebnis. Fassungen über 1 nennt das Programm und lässt sie weg, bevor es Gewinne
   rechnet, sie zählen dann auch bei Holm nicht mit. Müssen die Trades erst in echten Kursen gezählt werden, dann nach dem
@@ -279,7 +285,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   dem späteren Kaufkurs mit, so wie der Bot es macht, und es zählt das Mittel der Minuten mit Fehlerangabe, weil eine
   einzelne Minute stark springt (`suche/ergebnis_kaufmethoden.md`, berichtigt am 23.12.2026). Die meisten Bots kaufen
   rund zwei Minuten nach der Signalkerze, die des 5-Minuten-Laufs rund vier, `gold-cb` rund 11 Minuten (sein Lauf
-  startet zur Minute 11) und `gold-staffel`, die ihm folgt, rund 13. Eine Kopie der Kopierer kommt bis zu eine
+  startet zur Minute 11). Eine Kopie der Kopierer kommt bis zu eine
   Viertelstunde nach ihrer Quelle. Das ist Auskunft und keine Hürde und steht vorab in der VORAB-Datei.
 - Eine neue Rechnung, die auf `suche/rueckblick.py` aufbaut, läuft vor dem Versiegeln einmal durch `suche/zukunft_probe.py`. Das
   Programm ersetzt alles nach einem Einstieg durch andere Kurse und schaut, ob alte Trades sich ändern. Die 53 Fassungen des

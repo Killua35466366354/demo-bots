@@ -1118,6 +1118,7 @@ def vergleich(now: datetime | None = None, sammeln: dict | None = None) -> dict:
             gruppe["ende"] = rp["gruppe_ende"]["letzter_tag"]
         if sammeln is not None:
             sammeln["gruppe"] = gt
+            sammeln["gruppe_streng"] = gt2             # ohne Hand-Bots und Hand-Ausstiege, None ohne Siegel
     # ---- Beweis-Zeile (VORAB_beweiszeile.yaml), sonst Glücks-Rechnung (VORAB_gluecksrechnung.yaml): erst ab 100 Trades
     # und 61 Tagen, nur Anzeige ----
     einzeln_pf = ((rg_alle or {}).get("einzeln") or {}).get("pf_mindestens")

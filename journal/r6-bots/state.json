@@ -2,7 +2,7 @@
  "bots": {
   "r6-vortag-usdjpy": {
    "status": "beendet am 04.11.2026 (Vergleich 2025 bis heute nicht bestanden: Gewinnfaktor 0,95, vor dem ersten Trade); Konto an r6-vortag-gbpusd übergeben",
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -24,11 +24,11 @@
   },
   "r6-london-gbpusd": {
    "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, im Rückblick kein Vorteil nach Kosten)",
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "konto_id": "…3678",
    "konto": "…3678",
    "konto_name": "Account 6",
-   "kontostand": 1084.93,
+   "kontostand": 1067.77,
    "waehrung": "EUR",
    "start_utc": "2026-11-04T11:47:05.194282",
    "start_kontostand": 1000.0,
@@ -42,14 +42,12 @@
    "tag_erledigt": "2026-12-24",
    "position": null,
    "uebergeben_an": null,
-   "fremd": [
-    "GOLD"
-   ],
+   "fremd": [],
    "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, im Rückblick kein Vorteil nach Kosten)"
   },
   "r6-noise-usdjpy": {
    "status": "abgelöst (nach 15 Demo-Trades Gewinnfaktor 0.42, deutlich unter 0.6); Konto freigegeben",
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -119,7 +117,7 @@
   },
   "r6-vortag-eurusd": {
    "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 3 Demo-Trades alle am Stop, -3,08 R); Konto freigegeben",
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -152,7 +150,7 @@
   },
   "r6-vortag-gbpusd": {
    "status": "beendet am 12.12.2026 (Kirons Wort: 1-Minuten-Prüfung 0 von 8, 4 Demo-Trades alle am Stop, -4,04 R); Konto freigegeben",
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "konto_id": null,
    "konto": null,
    "konto_name": null,
@@ -211,7 +209,7 @@
    "orders": null,
    "status": "beendet am 22.11.2026 (Kirons Wort: größtes Minus nach Pine-Gold TP 3, 4 Trades alle am Stop, -18,09 Euro Spielgeld); Konto freigegeben",
    "position": null,
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "tag_erledigt": "2026-11-20",
    "nachgeprueft": [
     "2026-11-05"
@@ -245,7 +243,7 @@
    "orders": null,
    "status": "beendet am 12.12.2026 (Kirons Wort: Mess-Bot zu Vortag EUR/USD, 3 Demo-Trades alle am Stop, -3,00 R); Konto freigegeben",
    "position": null,
-   "stand_utc": "2026-12-29T19:46:44.744763",
+   "stand_utc": "2027-01-01T21:16:41.505713",
    "tag_erledigt": "2026-12-03",
    "fremd": [],
    "open": null,
@@ -254,35 +252,17 @@
   }
  },
  "zwilling": {
-  "vortag_stop_oco|USDJPY": "2026-12-28",
-  "london_stunde_long|GBPUSD": "2026-12-29",
-  "noise_band|USDJPY": "2026-12-29",
-  "vortag_stop_oco|EURUSD": "2026-12-28",
-  "vortag_stop_oco|GBPUSD": "2026-12-28",
-  "vortag_stop_oco|GBPJPY": "2026-12-28",
-  "vortag_stop_oco|EURUSD|r6-vortag-eurusd-1atr": "2026-12-28"
+  "vortag_stop_oco|USDJPY": "2026-12-31",
+  "london_stunde_long|GBPUSD": "2027-01-01",
+  "noise_band|USDJPY": "2027-01-01",
+  "vortag_stop_oco|EURUSD": "2026-12-31",
+  "vortag_stop_oco|GBPUSD": "2026-12-31",
+  "vortag_stop_oco|GBPJPY": "2026-12-31",
+  "vortag_stop_oco|EURUSD|r6-vortag-eurusd-1atr": "2026-12-31"
  },
  "maerkte": {
   "GBPUSD": {
    "tageswerte": {
-    "2026-12-16": {
-     "atr14": 0.007012857142857154,
-     "atr100": 0.006918899999999994,
-     "schwankung": 1.013579780435786,
-     "bis": "2026-12-15"
-    },
-    "2026-12-17": {
-     "atr14": 0.007670000000000018,
-     "atr100": 0.006929899999999996,
-     "schwankung": 1.1067980778943451,
-     "bis": "2026-12-16"
-    },
-    "2026-12-18": {
-     "atr14": 0.007975714285714293,
-     "atr100": 0.006872099999999995,
-     "schwankung": 1.1605934555251376,
-     "bis": "2026-12-17"
-    },
     "2026-12-21": {
      "atr14": 0.007686428571428586,
      "atr100": 0.0068321999999999975,
@@ -324,29 +304,29 @@
      "atr100": 0.0068558000000000004,
      "schwankung": 1.1040703804495082,
      "bis": "2026-12-28"
+    },
+    "2026-12-30": {
+     "atr14": 0.007867857142857157,
+     "atr100": 0.006886100000000002,
+     "schwankung": 1.1425708518402513,
+     "bis": "2026-12-29"
+    },
+    "2026-12-31": {
+     "atr14": 0.007516428571428583,
+     "atr100": 0.0069047000000000015,
+     "schwankung": 1.0885959667224616,
+     "bis": "2026-12-30"
+    },
+    "2027-01-01": {
+     "atr14": 0.006904285714285744,
+     "atr100": 0.006913900000000004,
+     "schwankung": 0.9986094265589233,
+     "bis": "2026-12-31"
     }
    }
   },
   "USDJPY": {
    "tageswerte": {
-    "2026-12-16": {
-     "atr14": 0.7666428571428595,
-     "atr100": 1.0803899999999995,
-     "schwankung": 0.7095982535407213,
-     "bis": "2026-12-15"
-    },
-    "2026-12-17": {
-     "atr14": 0.7805714285714304,
-     "atr100": 1.0794699999999995,
-     "schwankung": 0.7231061804139353,
-     "bis": "2026-12-16"
-    },
-    "2026-12-18": {
-     "atr14": 0.833357142857145,
-     "atr100": 1.0337199999999995,
-     "schwankung": 0.806172989646273,
-     "bis": "2026-12-17"
-    },
     "2026-12-21": {
      "atr14": 0.8814285714285737,
      "atr100": 1.00812,
@@ -388,9 +368,27 @@
      "atr100": 0.9671199999999996,
      "schwankung": 0.7606531321272002,
      "bis": "2026-12-28"
+    },
+    "2026-12-30": {
+     "atr14": 0.7069999999999997,
+     "atr100": 0.9522299999999996,
+     "schwankung": 0.7424676811274588,
+     "bis": "2026-12-29"
+    },
+    "2026-12-31": {
+     "atr14": 0.6884285714285738,
+     "atr100": 0.9551099999999999,
+     "schwankung": 0.7207845917523362,
+     "bis": "2026-12-30"
+    },
+    "2027-01-01": {
+     "atr14": 0.6722142857142879,
+     "atr100": 0.9531899999999999,
+     "schwankung": 0.705225910588957,
+     "bis": "2026-12-31"
     }
    }
   }
  },
- "stand_utc": "2026-12-29T19:46:44.744763"
+ "stand_utc": "2027-01-01T21:16:41.505713"
 }

@@ -3,259 +3,20 @@
  "name": "Pine-Gold Hand auf Account 5 (Kirons Long A und Short B auf 5 Min., Long und Short gleichzeitig, Kiron geht selbst raus)",
  "konto": "…9086",
  "konto_name": "Account 5",
- "stand": "2026-12-29T19:53:37",
+ "stand": "2027-01-01T21:13:26",
  "start": "2026-11-10T09:28:32",
  "regel": "Kirons Pine A (Long) und B (Short) auf 5-Min.-Gold-Kerzen, Standardwerte, Einstiege 7 bis 20 Uhr UTC, 1 R = 3 x ATR(14), 5 € je R, höchstens 4 Goldpositionen, Long und Short gleichzeitig erlaubt (Hedging). Gold-Prüfer: keine Einstiege 60 Min. vor bis 30 Min. nach wichtigen US-Terminen (keine Sperre nach Kurssprüngen), nichts gegen den Hintergrund (Tag über SMA 50 und 4 Std. über EMA 50). Ohne Stop und Ziel, Kiron geht selbst raus. Trade-Abfänger (seit 10.11.2026): die ersten 4 Std. nichts, danach Stop 0,5 R hinter dem besten Kurs, nur nachgezogen (raus am nächsten Hoch bzw. Tief). Hinweis beim Pine-Ausstiegssignal.",
  "vorab": "suche/VORAB_pine5m_abfang4h.yaml",
  "test": "nicht bestanden (Gewinnfaktor 1,09 mit Hedging, Termin-Pause und Hintergrund, Kontrolle 2022-24 0,76)",
  "offen": [],
  "zusammenfassung": {
-  "trades": 117,
-  "pf_r": 1.343,
-  "summe_r": 26.08,
-  "summe_eur": 129.59,
+  "trades": 126,
+  "pf_r": 1.386,
+  "summe_r": 30.12,
+  "summe_eur": 149.6,
   "urteil": "Demo-Vorwärtstest, Urteil nach 40 Trades"
  },
  "letzte_trades": [
-  {
-   "dealId": "00000000-7c16-246b-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.58,
-   "entry": 3646.96,
-   "dist": 9.19,
-   "einstieg_kerze": "2026-12-21 10:00:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-21T10:08:30",
-   "hinweis": "2026-12-21T12:33:32",
-   "nachzieh": {
-    "seit": "2026-12-21T14:08:36",
-    "bestes": 3621.85,
-    "stop_seit": "2026-12-21T14:18:32"
-   },
-   "abfang": {
-    "zeit": "2026-12-21T14:08:36",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3626.44,
-   "ziel": null,
-   "exit": 3626.5,
-   "quelle": "SL",
-   "closed_utc": "2026-12-21T14:23:28",
-   "r": 2.226,
-   "pnl_eur": 11.08
-  },
-  {
-   "dealId": "00000000-7c17-060b-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.48,
-   "entry": 3642.26,
-   "dist": 11.1,
-   "einstieg_kerze": "2026-12-21 13:15:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-21T13:23:34",
-   "hinweis": "2026-12-21T14:13:26",
-   "nachzieh": {
-    "seit": "2026-12-21T17:23:36",
-    "bestes": 3613.84,
-    "stop_seit": "2026-12-21T18:23:33"
-   },
-   "abfang": {
-    "zeit": "2026-12-21T17:23:36",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3619.39,
-   "ziel": null,
-   "exit": 3619.42,
-   "quelle": "SL",
-   "closed_utc": "2026-12-21T18:28:32",
-   "r": 2.058,
-   "pnl_eur": 10.25
-  },
-  {
-   "dealId": "00000000-7cc7-b7cc-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.47,
-   "entry": 3607.44,
-   "dist": 11.3,
-   "einstieg_kerze": "2026-12-23 08:05:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-23T08:13:44",
-   "nachzieh": {
-    "seit": "2026-12-23T12:18:40",
-    "bestes": 3595.16,
-    "stop_seit": "2026-12-23T12:38:30"
-   },
-   "abfang": {
-    "zeit": "2026-12-23T12:18:40",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3600.81,
-   "ziel": null,
-   "hinweis": "2026-12-23T12:23:34",
-   "exit": 3600.82,
-   "quelle": "SL",
-   "closed_utc": "2026-12-23T12:43:42",
-   "r": 0.586,
-   "pnl_eur": 2.91
-  },
-  {
-   "dealId": "00000000-7cc7-c821-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.47,
-   "entry": 3604.61,
-   "dist": 11.25,
-   "einstieg_kerze": "2026-12-23 08:20:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-23T08:28:27",
-   "hinweis": "2026-12-23T12:23:34",
-   "nachzieh": {
-    "seit": "2026-12-23T12:28:35",
-    "bestes": 3595.16,
-    "stop_seit": "2026-12-23T12:38:30"
-   },
-   "abfang": {
-    "zeit": "2026-12-23T12:28:35",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3600.78,
-   "ziel": null,
-   "exit": 3600.82,
-   "quelle": "SL",
-   "closed_utc": "2026-12-23T12:43:42",
-   "r": 0.337,
-   "pnl_eur": 1.67
-  },
-  {
-   "dealId": "00000000-7cca-abf6-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.42,
-   "entry": 3602.65,
-   "dist": 12.69,
-   "einstieg_kerze": "2026-12-23 18:00:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-23T18:08:36",
-   "nachzieh": {
-    "seit": "2026-12-23T22:13:30",
-    "bestes": 3621.67,
-    "stop_seit": "2026-12-23T23:08:32"
-   },
-   "abfang": {
-    "zeit": "2026-12-23T22:13:30",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3628.01,
-   "ziel": null,
-   "exit": 3628.03,
-   "quelle": "SL",
-   "closed_utc": "2026-12-23T23:18:29",
-   "r": -2.0,
-   "pnl_eur": -9.99
-  },
-  {
-   "dealId": "00000000-7cca-afb8-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.43,
-   "entry": 3602.13,
-   "dist": 12.31,
-   "einstieg_kerze": "2026-12-23 18:05:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-23T18:13:26",
-   "nachzieh": {
-    "seit": "2026-12-23T22:13:30",
-    "bestes": 3621.67,
-    "stop_seit": "2026-12-23T23:08:32"
-   },
-   "abfang": {
-    "zeit": "2026-12-23T22:13:30",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3627.83,
-   "ziel": null,
-   "exit": 3627.88,
-   "quelle": "SL",
-   "closed_utc": "2026-12-23T23:18:29",
-   "r": -2.092,
-   "pnl_eur": -10.37
-  },
-  {
-   "dealId": "00000000-7cce-c346-049c-701f0015549e",
-   "richtung": 1,
-   "size": 0.61,
-   "entry": 3653.21,
-   "dist": 8.7,
-   "einstieg_kerze": "2026-12-24 09:45:00",
-   "strategie": "A Long",
-   "opened_utc": "2026-12-24T09:53:30",
-   "nachzieh": {
-    "seit": "2026-12-24T13:53:32",
-    "bestes": 3643.97,
-    "stop_seit": "2026-12-24T13:58:32"
-   },
-   "abfang": {
-    "zeit": "2026-12-24T13:53:32",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3639.62,
-   "ziel": null,
-   "exit": 3639.57,
-   "quelle": "SL",
-   "closed_utc": "2026-12-24T14:03:36",
-   "r": -1.568,
-   "pnl_eur": -7.78
-  },
-  {
-   "dealId": "00000000-7d1c-e735-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.4,
-   "entry": 3638.99,
-   "dist": 13.35,
-   "einstieg_kerze": "2026-12-24 15:25:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-24T15:33:28",
-   "hinweis": "2026-12-24T16:28:31",
-   "nachzieh": {
-    "seit": "2026-12-24T19:38:43",
-    "bestes": 3637.12,
-    "stop_seit": "2026-12-24T19:38:43"
-   },
-   "abfang": {
-    "zeit": "2026-12-24T19:38:43",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3643.8,
-   "ziel": null,
-   "exit": 3644.71,
-   "quelle": "SL",
-   "closed_utc": "2026-12-27T23:03:32",
-   "r": -0.428,
-   "pnl_eur": -2.14
-  },
-  {
-   "dealId": "00000000-7d88-8478-049c-701f0015549e",
-   "richtung": -1,
-   "size": 0.4,
-   "entry": 3589.55,
-   "dist": 13.19,
-   "einstieg_kerze": "2026-12-28 14:25:00",
-   "strategie": "B Short",
-   "opened_utc": "2026-12-28T14:33:54",
-   "nachzieh": {
-    "seit": "2026-12-28T18:38:45",
-    "bestes": 3583.63,
-    "stop_seit": "2026-12-28T18:53:37"
-   },
-   "abfang": {
-    "zeit": "2026-12-28T18:38:45",
-    "warum": "4 Std. ohne Ausstieg"
-   },
-   "stop": 3590.22,
-   "ziel": null,
-   "exit": 3590.31,
-   "quelle": "SL",
-   "closed_utc": "2026-12-28T19:08:37",
-   "r": -0.058,
-   "pnl_eur": -0.28
-  },
   {
    "dealId": "00000000-7d89-673a-049c-701f0015549e",
    "richtung": -1,
@@ -281,6 +42,245 @@
    "closed_utc": "2026-12-28T23:13:31",
    "r": -0.318,
    "pnl_eur": -1.58
+  },
+  {
+   "dealId": "00000000-7de3-b456-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.39,
+   "entry": 3545.58,
+   "dist": 13.4,
+   "einstieg_kerze": "2026-12-30 14:20:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-30T14:28:33",
+   "hinweis": "2026-12-30T16:18:49",
+   "nachzieh": {
+    "seit": "2026-12-30T18:33:37",
+    "bestes": 3521.14,
+    "stop_seit": "2026-12-30T18:38:31"
+   },
+   "abfang": {
+    "zeit": "2026-12-30T18:33:37",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3528.37,
+   "ziel": null,
+   "exit": 3528.46,
+   "quelle": "SL",
+   "closed_utc": "2026-12-30T18:48:28",
+   "r": 1.278,
+   "pnl_eur": 6.3
+  },
+  {
+   "dealId": "00000000-7de3-c69b-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.4,
+   "entry": 3543.18,
+   "dist": 13.16,
+   "einstieg_kerze": "2026-12-30 14:25:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-30T14:33:33",
+   "hinweis": "2026-12-30T16:18:49",
+   "nachzieh": {
+    "seit": "2026-12-30T18:33:37",
+    "bestes": 3521.14,
+    "stop_seit": "2026-12-30T18:38:31"
+   },
+   "abfang": {
+    "zeit": "2026-12-30T18:33:37",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3528.25,
+   "ziel": null,
+   "exit": 3528.25,
+   "quelle": "SL",
+   "closed_utc": "2026-12-30T18:48:28",
+   "r": 1.134,
+   "pnl_eur": 5.63
+  },
+  {
+   "dealId": "00000000-7de4-2a8e-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.35,
+   "entry": 3550.02,
+   "dist": 15.06,
+   "einstieg_kerze": "2026-12-30 15:05:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-30T15:13:40",
+   "hinweis": "2026-12-30T16:18:49",
+   "nachzieh": {
+    "seit": "2026-12-30T19:13:42",
+    "bestes": 3517.93,
+    "stop_seit": "2026-12-30T20:13:52"
+   },
+   "abfang": {
+    "zeit": "2026-12-30T19:13:42",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3526.08,
+   "ziel": null,
+   "exit": 3526.09,
+   "quelle": "SL",
+   "closed_utc": "2026-12-30T20:23:27",
+   "r": 1.589,
+   "pnl_eur": 7.9
+  },
+  {
+   "dealId": "00000000-7de4-33d5-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.35,
+   "entry": 3548.73,
+   "dist": 14.89,
+   "einstieg_kerze": "2026-12-30 15:10:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-30T15:18:34",
+   "hinweis": "2026-12-30T16:18:49",
+   "nachzieh": {
+    "seit": "2026-12-30T19:18:49",
+    "bestes": 3517.93,
+    "stop_seit": "2026-12-30T20:13:52"
+   },
+   "abfang": {
+    "zeit": "2026-12-30T19:18:49",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3526.0,
+   "ziel": null,
+   "exit": 3526.01,
+   "quelle": "SL",
+   "closed_utc": "2026-12-30T20:23:27",
+   "r": 1.526,
+   "pnl_eur": 7.5
+  },
+  {
+   "dealId": "00000000-7de9-730b-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.44,
+   "entry": 3567.76,
+   "dist": 11.89,
+   "einstieg_kerze": "2026-12-31 09:35:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-31T09:43:29",
+   "hinweis": "2026-12-31T10:43:25",
+   "nachzieh": {
+    "seit": "2026-12-31T13:43:37",
+    "bestes": 3563.06,
+    "stop_seit": "2026-12-31T13:43:37"
+   },
+   "abfang": {
+    "zeit": "2026-12-31T13:43:37",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3569.01,
+   "ziel": null,
+   "exit": 3569.15,
+   "quelle": "SL",
+   "closed_utc": "2026-12-31T13:53:48",
+   "r": -0.117,
+   "pnl_eur": -0.58
+  },
+  {
+   "dealId": "00000000-7de9-faa0-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.54,
+   "entry": 3558.69,
+   "dist": 9.71,
+   "einstieg_kerze": "2026-12-31 11:50:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-31T11:58:42",
+   "nachzieh": {
+    "seit": "2026-12-31T16:03:49",
+    "bestes": 3567.22,
+    "stop_seit": "2026-12-31T16:13:29"
+   },
+   "abfang": {
+    "zeit": "2026-12-31T16:03:49",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3572.07,
+   "ziel": null,
+   "exit": 3572.07,
+   "quelle": "SL",
+   "closed_utc": "2026-12-31T16:18:29",
+   "r": -1.378,
+   "pnl_eur": -6.84
+  },
+  {
+   "dealId": "00000000-7dea-c15f-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.32,
+   "entry": 3584.98,
+   "dist": 16.44,
+   "einstieg_kerze": "2026-12-31 14:25:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-31T14:33:24",
+   "nachzieh": {
+    "seit": "2026-12-31T18:33:38",
+    "bestes": 3570.02,
+    "stop_seit": "2026-12-31T20:58:28"
+   },
+   "abfang": {
+    "zeit": "2026-12-31T18:33:38",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3578.24,
+   "ziel": null,
+   "exit": 3578.24,
+   "quelle": "SL",
+   "closed_utc": "2026-12-31T21:48:50",
+   "r": 0.41,
+   "pnl_eur": 2.05
+  },
+  {
+   "dealId": "00000000-7dea-ea86-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.28,
+   "entry": 3576.34,
+   "dist": 18.36,
+   "einstieg_kerze": "2026-12-31 14:45:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-31T14:53:34",
+   "nachzieh": {
+    "seit": "2026-12-31T18:58:32",
+    "bestes": 3570.02,
+    "stop_seit": "2026-12-31T20:58:28"
+   },
+   "abfang": {
+    "zeit": "2026-12-31T18:58:32",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3579.2,
+   "ziel": null,
+   "exit": 3579.42,
+   "quelle": "SL",
+   "closed_utc": "2026-12-31T21:48:50",
+   "r": -0.168,
+   "pnl_eur": -0.82
+  },
+  {
+   "dealId": "00000000-7dea-f1d8-049c-701f0015549e",
+   "richtung": -1,
+   "size": 0.27,
+   "entry": 3575.23,
+   "dist": 19.23,
+   "einstieg_kerze": "2026-12-31 14:50:00",
+   "strategie": "B Short",
+   "opened_utc": "2026-12-31T14:58:26",
+   "nachzieh": {
+    "seit": "2026-12-31T18:58:32",
+    "bestes": 3570.02,
+    "stop_seit": "2026-12-31T20:58:28"
+   },
+   "abfang": {
+    "zeit": "2026-12-31T18:58:32",
+    "warum": "4 Std. ohne Ausstieg"
+   },
+   "stop": 3579.63,
+   "ziel": null,
+   "exit": 3579.63,
+   "quelle": "SL",
+   "closed_utc": "2026-12-31T21:48:50",
+   "r": -0.229,
+   "pnl_eur": -1.13
   }
  ]
 }

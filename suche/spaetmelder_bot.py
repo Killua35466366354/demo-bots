@@ -25,6 +25,8 @@ Live-Ausführung:
 - Kurse und Umsätze von Tiingo (Tageskurse, nicht bereinigt, Schlüssel im Secret TIINGO_TOKEN). Der freie Zugang
   erlaubt 50 Abrufe in der Stunde, darum höchstens TIINGO_JE_LAUF Abrufe je Lauf. Fehlt der Kurs vom Tag D noch,
   fragt er nach einer Stunde wieder, bis zum Ende der Einstiegsfrist.
+- Seit dem PR vom 31.12.2026 ruhen die Abrufe bei Tiingo (KURSE_RUHEN), bis es eine Kursquelle gibt, die das Speichern erlaubt.
+  Kurs und Umsatz einer Aktie stehen nie in einer Datei des Repos und nie im Protokoll des Laufs.
 - Bei Capital.com meldet er sich nur an, wenn etwas fällig ist: ein Einstieg in seiner Frist, ein Ausstieg, ein Teil,
   der beim Broker fehlt, eine Order ohne Bestätigung oder der tägliche Abgleich ab 15:40 New York.
 - Nur Account 1, den er mit der Gold-Staffel und den Scalpern auf DAX, Nikkei und Nasdaq teilt (andere Märkte). Die
@@ -87,6 +89,12 @@ TAGE_JE_LAUF = 10                     # höchstens so viele Tagesverzeichnisse j
 TIINGO_JE_LAUF, TIINGO_JE_STUNDE, TIINGO_JE_TAG, TIINGO_SYMBOLE_MONAT = 10, 45, 900, 480
 TIINGO_VORLAUF_TAGE = 70              # so viele Kalendertage vor D fragt der Bot Kurse ab (gut 45 Handelstage)
 TIINGO_WARTEN = pd.Timedelta(hours=1)  # fehlt der Kurs vom Tag D noch, fragt er erst nach dieser Zeit wieder
+# Der freie Zugang von Tiingo erlaubt seit den Bedingungen vom 03.12.2026 (https://www.tiingo.com/tos, 1.6(a), 1.6(c))
+# kein dauerhaftes Speichern mehr, auch nicht von Ergebnissen, die aus den Kursen gerechnet sind. Der Bot muss aber bis
+# zum Einstieg am nächsten Tag behalten, ob ein Fall den Filter bestanden hat. Darum fragt er Tiingo nicht mehr, solange
+# hier ein Grund steht. Fälle liest und zählt er weiter, sie enden als ohne_kurse, wie es die Regeldatei für fehlende
+# Kurse vorsieht. Eine neue Quelle braucht eine neue versiegelte Regeldatei, erst dann wird das hier None.
+KURSE_RUHEN: str | None = "Kursquelle wird gewechselt, bis dahin keine neuen Trades"
 SCHLUSS_WARTEN = pd.Timedelta(hours=1)     # so lange sucht er den Schlusskurs beim Broker, dann schätzt er
 UA_SEC = "demo-bots-spaetmelder contact@example.org"
 SEC = "https://www.sec.gov/Archives/edgar"
@@ -446,7 +454,7 @@ class Lauf:
     `client_fn` an, und nur wenn etwas fällig ist."""
 
     def __init__(self, state: dict, now: datetime, send_orders: bool = True, get=None, token: str | None = None,
-                 client_fn=None, konto: str | None = None):
+                 client_fn=None, konto: str | None = None, kurse_ruhen: str | None = KURSE_RUHEN):
         self.st = copy.deepcopy(state or {})
         self.now = sb._jetzt(now)
         self.stamp = self.now.isoformat(timespec="seconds")
@@ -454,6 +462,7 @@ class Lauf:
         self.send = send_orders
         self._get = get
         self.token = (token or "").strip()
+        self.kurse_ruhen = kurse_ruhen
         self.client_fn = client_fn
         self.client = None
         self.konto = KONTO if konto is None else konto
@@ -632,8 +641,8 @@ class Lauf:
 
     def alarm_tiingo(self) -> str | None:
         """Grund für einen Alarm, wenn ein Fall auf Kurse wartet und Tiingo sie nicht liefern kann. Ein Kurs, den Tiingo
-        noch nicht hat, ist kein Ausfall."""
-        if not any(k["status"] == "kurse" for k in self.st["kandidaten"]):
+        noch nicht hat, ist kein Ausfall, und solange die Abrufe ruhen, gibt es keinen."""
+        if self.kurse_ruhen or not any(k["status"] == "kurse" for k in self.st["kandidaten"]):
             return None
         if not self.token:
             return "kein Tiingo-Schlüssel (Secret TIINGO_TOKEN), ein Fall wartet auf Kurse"
@@ -699,6 +708,10 @@ class Lauf:
             for f in ("fehler", "fehler_seit"):
                 self.st["tiingo"].pop(f, None)
             return
+        if self.kurse_ruhen:
+            for k in offen:
+                k["warte"] = self.kurse_ruhen
+            return
         if not self.token:
             for k in offen:
                 k["warte"] = "kein Tiingo-Schlüssel (Secret TIINGO_TOKEN)"
@@ -733,20 +746,19 @@ class Lauf:
             elif code == "bereit":
                 for f in ("warte", "naechster_versuch"):
                     k.pop(f, None)
-                k.update(status="bereit", **info)
-                self.ev("Filter am Tag D bestanden", id=k["id"], **info)
+                k["status"] = "bereit"
+                self.ev("Filter am Tag D bestanden", id=k["id"])
             else:
                 text = {"ohne_kurse": f"weniger als {TAGE_UMSATZ + 1} Handelstage bei Tiingo",
                         "zu_billig": f"Schluss am Tag D unter {PREIS_MIN:.0f} Dollar",
                         "zu_wenig_umsatz": f"Median-Umsatz unter {UMSATZ_MIN / 1e6:.0f} Mio. Dollar"}[code]
-                self.erledigt(k, code, text, **info)
+                self.erledigt(k, code, text)
 
     def erledigt(self, k: dict, code: str, text: str, **info) -> None:
         """Der Fall ist fertig (gehandelt oder nicht). Er zählt im Zustand mit und steht in ereignisse.jsonl."""
         self.st["kandidaten"] = [x for x in self.st["kandidaten"] if x is not k]
         self.zaehle(code)
-        rec = {**{f: k.get(f) for f in ("id", "ticker", "cik", "firma", "form", "tag_d", "einstieg_tag", "preis_d",
-                                         "umsatz_median_mio", "epic")},
+        rec = {**{f: k.get(f) for f in ("id", "ticker", "cik", "firma", "form", "tag_d", "einstieg_tag", "epic")},
                "ergebnis": code, "text": text, "erledigt_utc": self.stamp, **info}
         self.ereignisse.append(rec)
         self.ev("Fall erledigt", id=k["id"], ergebnis=code, text=text)
@@ -986,7 +998,7 @@ class Lauf:
         rate = self.eur or _num(p.get("eur_rate"))
         closed = max(b["closed_utc"] for b in (a, u) if b)
         basis = {f: p.get(f) for f in ("id", "ticker", "epic", "cik", "firma", "form", "tag_d", "einstieg_tag",
-                                       "aus_tag", "opened_utc", "preis_d", "umsatz_median_mio")}
+                                       "aus_tag", "opened_utc")}
         beine = {f"{bein}_{f}": (b or {}).get(f) for bein, b in (("aktie", a), ("us500", u))
                  for f in ("dealId", "size", "entry", "exit", "grund", "closed_utc", "exit_geschaetzt")}
         if u is None:
@@ -1050,8 +1062,7 @@ class Lauf:
             self.gegengewicht(p, {str(x["position"].get("dealId")) for x in alle})
 
     def neues_paar(self, k: dict, epic: str, aktie: dict) -> dict:
-        p = {**{f: k.get(f) for f in ("id", "ticker", "cik", "firma", "form", "tag_d", "einstieg_tag", "preis_d",
-                                       "umsatz_median_mio")},
+        p = {**{f: k.get(f) for f in ("id", "ticker", "cik", "firma", "form", "tag_d", "einstieg_tag")},
              "epic": epic, "aus_tag": tag_nr(k["einstieg_tag"], HALTEN).isoformat(), "opened_utc": aktie["opened_utc"],
              "eur_rate": self.eur, "aktie": aktie, "us500": None}
         self.st["paare"].append(p)
@@ -1192,9 +1203,10 @@ class Lauf:
 
 
 def run(state: dict, now: datetime, send_orders: bool = True, get=None, token: str | None = None, client_fn=None,
-        konto: str | None = None) -> Lauf:
+        konto: str | None = None, kurse_ruhen: str | None = KURSE_RUHEN) -> Lauf:
     """Ein Lauf: Meldungen, Kurse, dann (nur wenn fällig) der Broker, zuletzt die abgelaufenen Fälle."""
-    lauf = Lauf(state, now, send_orders, get=get, token=token, client_fn=client_fn, konto=konto)
+    lauf = Lauf(state, now, send_orders, get=get, token=token, client_fn=client_fn, konto=konto,
+                kurse_ruhen=kurse_ruhen)
     lauf.meldungen()
     lauf.kurse()
     gruende = lauf.faellig()
@@ -1261,7 +1273,7 @@ def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
                            for k in st.get("kandidaten") or []],
             "zaehler": st.get("zaehler") or {}, "sec_gelesen_bis": (st.get("sec") or {}).get("gesehen_bis"),
             "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick,
-            "hinweis": kalender or None}
+            "hinweis": ". ".join(x for x in (KURSE_RUHEN, kalender) if x) or None}
 
 
 def _ohne_zeit(st: dict) -> dict:

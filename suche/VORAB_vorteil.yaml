@@ -1,0 +1,78 @@
+# Vorteils-Wächter: merkt, wenn ein Bot auf Demo die Trades nicht mehr so gewinnt wie im Rückblick. NUR ANZEIGE. Keine Order, kein Bot liest ihn.
+#
+# Kirons Worte vom 26.12.2026 08:36 UTC: "eine Art von System dann auch einrichten, das auf solche zufälligen Strategien schaut und darauf achtet,
+# wenn irgendwelche Strategien aber auch anfangen zu zufällig zu werden und ihre Profitabilität oder ihre Wahrscheinlichkeit verlieren. Also wenn bei
+# 69,5% ist, jetzt aber in den nächsten einem Monat auf 60% oder 55% sinkt, dann kann die Strategie wieder verworfen werden. [...] Die können
+# schlechter performen, das ist kein Problem. Es ist nur wichtig, dass sie dann nicht underperformen [...] also sie dürfen nicht irgendwie unter 1,0
+# gehen, beziehungsweise wenn sie unter 1,0 gehen, dann musst du irgendwie eine Art von Sicherheit haben, wenn du sie nochmal verwenden wollen würdest,
+# dass sie wieder hoch auf 1,0 gehen oder dass es irgendeine bestimmte Zeit gibt, wo sie auf jeden Fall über 1,0 gehen."
+#
+# Warum so und nicht nach einem Monat (Rechnung mit gewürfelten Trades von 16 Bots, Projektordner verbesserung/nachlass-waechter-2026-12-31/, Plan mit
+# Prüfsumme vor jeder Rechnung):
+# - "Gewinnfaktor der letzten 20 Trades unter 1,0" schlägt im ersten Jahr bei 77 von 100 Bots an, die halb so gut sind wie im Rückblick, und bei 78 von
+#   100, die gar keinen Vorteil mehr haben. Dieses Maß kann die beiden nicht unterscheiden.
+# - Von zehn Maßen (Trefferquote und Summe der letzten 20, 40, 60 Trades, vier laufende Summen) war bei gleich vielen Fehlalarmen die laufende
+#   Fehlsumme in R mit dem halben Rückblick-Mittel am besten. Auch sie bemerkt einen einzelnen Bot ohne Vorteil im ersten Jahr nur in rund 17 von 100
+#   Fällen und einen, der so viel verliert, wie wir von ihm erwarten, in 35 von 100. Nach zwei Jahren sind es 51 und 73.
+# - Alle Bots zusammen: Haben alle keinen Vorteil mehr, fällt das im ersten Jahr in 44 von 100 Fällen auf, nach zwei Jahren in 89. Verlieren alle, in 91.
+# - Der Weg zurück: "wieder über 1,0 nach 20 Trades" schaffen 79 von 100 guten und 78 von 100 toten Bots. Hat ein Bot die Hälfte seiner Linie wieder
+#   aufgeholt, sind es nach zwei Jahren 65 gegen 44, und von denen, die wirklich verlieren, 25.
+# Nicht noch einmal gerechnet wurde, ob An- und Ausschalten nach dem eigenen Ergebnis auf alten Jahren mehr verdient (fenster-*, wochen-pause-*,
+# verlust-sperre-* und schatten-schalter in suche/VERWORFEN.md, alles durchgefallen). Darum schaltet dieser Wächter nichts ab.
+#
+# Offen gesagt: Die Demo-Trades bis zum 31.12.2026 waren bekannt, als diese Datei entstand. Die Linien kommen nur aus dem Rückblick 01/2022 bis 10/2026.
+#
+# Für echtes Geld gelten allein die Abschalt-Linien im privaten Repo (VORAB_cusum_abstieg und ihre Nachfolger). Diese Datei ändert daran nichts.
+#
+# Diese Datei ist versiegelt, sobald ihre Prüfsumme im Protokoll steht (journal/strategie-suche-protokoll.md, Schlüssel VORAB_vorteil). Ohne passende
+# Prüfsumme rechnet er nicht. Eine neue Linie oder Regel bekommt eine neue Datei.
+
+vorteil:
+  zaehlung: "Fehlsumme = min(0, Fehlsumme + R - k), Trade für Trade nach Schlusszeit, ab dem Demo-Start des Bots oder ab seiner jetzigen Fassung"
+  k: "halbes Mittel aus dem Rückblick, denn halb so gut wird erwartet"
+  marke: "Fehlsumme bei -h oder tiefer. h liegt so, dass ein halb so guter Bot es im ersten Jahr in 10 von 100 Läufen trifft"
+  linien_aus: >-
+    suche/vorteil.py linie, 2.000 Läufe aus ganzen Kalenderwochen, Saat 20261231, Trades 03.01.2022 bis 30.10.2026 nach den eigenen Kosten des Bots.
+    Groß-Box nur mit dem Tagestrend, wie sie seit dem 25.12.2026 handelt. scalp-de40 ohne den falschen Trade vom 24.12.2025.
+
+  folge:
+    marke: >-
+      Der Bot handelt auf Demo unverändert weiter, denn nur so sieht man, ob er zurückkommt. Jede Karte für echtes Geld nennt die Marke, und solange sie
+      steht, wird der Bot dort nicht empfohlen. Das Verbesserungs-Komitee sucht in der nächsten Mittwochsrunde den Grund (Fehler im Programm, Kosten,
+      Markt). Entscheiden tut Kiron.
+    karte: "Kiron bekommt eine Karte, ob der Bot endet"
+    gruppe: "Kiron bekommt eine Karte, ob die Bots mit echtem Geld pausieren"
+
+  zurueck:                          # beides muss gelten, dann beginnt die Zählung wieder bei null
+    trades: 20                      # mindestens so viele Trades seit der Marke
+    anteil: 0.5                     # und seit der Marke die Hälfte von h wieder verdient, also klar über Gewinnfaktor 1,0
+    monate: 12                      # ist er so lange nicht zurück oder verliert er noch einmal h, steht die Karte an
+
+  gruppe:                           # alle Bots mit Linie zusammen, je fertiger Woche, jeder Trade (R - k) durch die Streuung seines Bots
+    h: 108.7
+    zurueck_trades: 100
+    zurueck_anteil: 0.5
+
+  linien:                           # quote: Anteil der Gewinner im Rückblick. quote_null: ab hier abwärts verdient der Bot nichts mehr
+    band-ausbruch2h:       {trades: 566, mittel: 0.157, streuung: 1.0758, quote: 0.5389, quote_null: 0.4486, k: 0.0785, h: 22.5}
+    gold-ausbruch4h:       {trades: 244, mittel: 0.0534, streuung: 0.4868, quote: 0.5164, quote_null: 0.4421, k: 0.0267, h: 6.1}
+    gold-cb:               {trades: 355, mittel: 0.304, streuung: 2.705, quote: 0.2451, quote_null: 0.1881, k: 0.152, h: 37.8}
+    gold-grossbox:         {trades: 1545, mittel: 0.1018, streuung: 1.5243, quote: 0.4951, quote_null: 0.4472, k: 0.0509, h: 68.1}
+    gold-zonen:            {trades: 332, mittel: 0.2806, streuung: 2.8633, quote: 0.1777, quote_null: 0.1327, k: 0.1403, h: 36.5}
+    modell-indizes:        {trades: 823, mittel: 0.0539, streuung: 0.2947, quote: 0.5942, quote_null: 0.4749, k: 0.0269, h: 10.8}
+    nachlegen:             {trades: 846, mittel: 0.2851, streuung: 1.5986, quote: 0.4397, quote_null: 0.3009, k: 0.1426, h: 39.5}
+    r5-ruecksetzer-us100:  {trades: 67, mittel: 0.1074, streuung: 0.355, quote: 0.7164, quote_null: 0.5388, k: 0.0537, h: 2.6}
+    r7-nasdaq-noise-long:  {trades: 45, mittel: 0.1359, streuung: 0.3075, quote: 0.6222, quote_null: 0.3443, k: 0.068, h: 1.6}
+    scalp-de40:            {trades: 180, mittel: 0.3305, streuung: 2.4866, quote: 0.3167, quote_null: 0.2363, k: 0.1652, h: 32.5}
+    scalp-us100:           {trades: 297, mittel: 0.0691, streuung: 1.9006, quote: 0.3367, quote_null: 0.3148, k: 0.0346, h: 22.5}
+    tokio-usdjpy:          {trades: 1200, mittel: 0.1124, streuung: 1.4577, quote: 0.4475, quote_null: 0.3946, k: 0.0562, h: 38.6}
+    us100-vorboerse:       {trades: 1205, mittel: 0.1226, streuung: 2.167, quote: 0.3062, quote_null: 0.2718, k: 0.0613, h: 57.9}
+    us500-ruecksetzer:     {trades: 69, mittel: 0.0839, streuung: 0.4046, quote: 0.7391, quote_null: 0.6265, k: 0.0419, h: 2.8}
+    vix-sprung:            {trades: 492, mittel: 0.0158, streuung: 0.2504, quote: 0.5407, quote_null: 0.4975, k: 0.0079, h: 8.4}
+    welt-ausbruch4h:       {trades: 590, mittel: 0.0053, streuung: 0.435, quote: 0.4949, quote_null: 0.4869, k: 0.0027, h: 9.4}
+    williams-us:           {trades: 164, mittel: 0.0828, streuung: 0.4291, quote: 0.7134, quote_null: 0.602, k: 0.0414, h: 5.6}
+
+  ohne_linie: >-
+    Bots ohne geprüfte Trade-Liste ab 2022 mit mindestens 40 Trades und Bots, die andere kopieren. Für sie gelten ihre eigenen Regeldateien. Ein neuer
+    Bot bekommt seine Linie beim Start in einer eigenen versiegelten Datei suche/VORAB_vorteil_<name>.yaml mit demselben Aufbau (`vorteil`, darin
+    `linien` und bei Bedarf `gruppe`), gerechnet mit demselben Befehl.

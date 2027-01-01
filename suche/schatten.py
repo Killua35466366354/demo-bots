@@ -10,7 +10,7 @@ Zählbeginn. Das Labor meldet nur: Frühzeichen (Auskunft) und Kandidat (dann ei
 Bot. Kein KI-Modell, nur festes Rechnen.
 
 Aufruf:
-    python -m suche.schatten --festlegen                      Prüfsumme der Regeldatei ins Protokoll
+    python -m suche.schatten --festlegen [reihen]             Prüfsumme der Regeldatei ins Protokoll
     python -m suche.schatten nachladen <Kursordner> <JJJJ-MM>   neuen HistData- und Krypto-Monat als neue Dateien holen
     python -m suche.schatten daten <Kursordner> <Arbeit>        Arbeitsordner (npz) aus Grunddateien und Monaten bauen
     python -m suche.schatten zaehlen <Arbeit>                   vorwärts zählen, schreibt suche/ergebnis_schatten.*
@@ -18,8 +18,10 @@ Aufruf:
                                                                 zu prüfen (kein Ergebnis, schreibt nichts ins Repo)
 
 Monatsdateien: <Kursordner>/monate/<SYMBOL>_5min_<JJJJ-MM>.csv.gz (HistData), <Kursordner>/krypto/roh/ (Binance) und seit
-23.12.2026 alle fremden Reihen: <Kursordner>/monate/<REIHE>_<JJJJ-MM>.csv (VIX, VIX3M und US-Zinsen von FRED, DIX von
+23.12.2026 die fremden Reihen: <Kursordner>/monate/<REIHE>_<JJJJ-MM>.csv (US-Zinsen vom US-Finanzministerium, DIX von
 squeezemetrics, der neueste Stand gilt) und <Kursordner>/monate/<COIN>-fundingRate-<JJJJ-MM>.zip (Binance).
+VIX und VIX3M liest "daten" jedes Mal frisch bei Cboe und legt sie nur in den Arbeitsordner, nie in den Kursordner. Quellen
+und Abgleich stehen in suche/VORAB_schatten_reihen.yaml (seit 31.12.2026, vorher FRED, das keine Abrufe durch Programme will).
 Die Grunddateien <Kursordner>/<SYMBOL>_5min.csv.gz, fred/ und krypto/funding/ werden nie überschrieben, ihre Prüfsummen
 stehen in versiegelten Regeldateien. Endet eine fremde Reihe zu früh, bricht "zaehlen" ab, statt still zu wenig zu zählen.
 """
@@ -48,17 +50,20 @@ KEY = "VORAB_schatten sha256 "
 ERGEBNIS = ROOT / "suche" / "ergebnis_schatten"
 BINANCE = "https://data.binance.vision/data/spot/monthly/klines/{s}/5m/{s}-5m-{m}.zip"
 FUNDING = "https://data.binance.vision/data/futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{m}.zip"
-FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={n}&cosd=2010-01-01"
-FRED_REIHEN = ("VIXCLS", "VXVCLS", "DGS10", "DGS2", "DFII10")     # alle, die eine gezählte Fassung liest
-# Reihe -> (Adresse, erste Spalte, Spalte mit dem Wert)
-REIHEN = {**{n: (FRED_URL.format(n=n), "observation_date", n) for n in FRED_REIHEN},
-          "DIX": ("https://squeezemetrics.com/monitor/static/DIX.csv", "date", "dix")}
+DIX_URL = "https://squeezemetrics.com/monitor/static/DIX.csv"
+VOL_REIHEN = ("VIXCLS", "VXVCLS")                                 # Cboe, immer frisch gelesen und nie aufgehoben
+ZINS_REIHEN = ("DGS10", "DGS2", "DFII10")                         # US-Finanzministerium
+GRUND_REIHEN = VOL_REIHEN + ZINS_REIHEN                           # alle mit versiegelter Grunddatei in fred/
+# Reihe -> (erste Spalte, Spalte mit dem Wert), alle, die eine gezählte Fassung liest
+REIHEN = {**{n: ("observation_date", n) for n in GRUND_REIHEN}, "DIX": ("date", "dix")}
 LUECKE_REIHE = pd.Timedelta(days=5)                      # ein Feiertag neben dem Wochenende sind 4 Tage ohne neuen Wert
 LUECKE_FUNDING = pd.Timedelta(days=1)                    # Binance rechnet alle 8 Stunden ab
 ZUSATZ = ROOT / "suche" / "VORAB_schatten_modell_breit.yaml"
 KEY_Z = "VORAB_schatten_modell_breit sha256 "
 EICHUNG = ROOT / "suche" / "VORAB_schatten_eichung.yaml"
 KEY_E = "VORAB_schatten_eichung sha256 "
+QUELLEN = ROOT / "suche" / "VORAB_schatten_reihen.yaml"
+KEY_Q = "VORAB_schatten_reihen sha256 "
 
 
 def lade_vorab(pruefen: bool = True) -> dict:
@@ -82,6 +87,14 @@ def lade_eichung(pruefen: bool = True) -> dict:
     if pruefen and last_value(journal_lines(), KEY_E) != sha256_text(text):
         raise SystemExit(f"{EICHUNG.name} passt nicht zur Prüfsumme im Protokoll. Erst versiegeln, dann rechnen.")
     return yaml.safe_load(text)["schatten_eichung"]
+
+
+def lade_quellen(pruefen: bool = True) -> dict:
+    """suche/VORAB_schatten_reihen.yaml: woher VIX, VIX3M und US-Zinsen kommen und wie sie zur Grunddatei passen müssen."""
+    text = QUELLEN.read_text(encoding="utf-8")
+    if pruefen and last_value(journal_lines(), KEY_Q) != sha256_text(text):
+        raise SystemExit(f"{QUELLEN.name} passt nicht zur Prüfsumme im Protokoll. Erst versiegeln, dann laden.")
+    return yaml.safe_load(text)["schatten_reihen"]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -453,7 +466,7 @@ def _letzte_kerze(datei: pathlib.Path) -> str | None:
 
 
 def _letzter_wert(quelle, spalte: str) -> str | None:
-    """Letzter Tag einer fremden Reihe, an dem sie wirklich einen Wert hat (FRED schreibt Feiertage als leere Zeile)."""
+    """Letzter Tag einer fremden Reihe, an dem sie wirklich einen Wert hat (die Grunddateien haben Feiertage als leere Zeile)."""
     try:
         df = pd.read_csv(quelle)
         da = df[pd.to_numeric(df[spalte], errors="coerce").notna()]
@@ -462,12 +475,45 @@ def _letzter_wert(quelle, spalte: str) -> str | None:
         return None
 
 
+def _als_reihe(n: str, tage: pd.Series, werte: pd.Series) -> pd.DataFrame:
+    """Im Format der Grunddateien in fred/ (observation_date als Text, NAME), nach Tag geordnet, ohne leere Werte."""
+    df = pd.DataFrame({"observation_date": pd.to_datetime(tage, format="%m/%d/%Y").dt.strftime("%Y-%m-%d"),
+                       n: pd.to_numeric(werte, errors="coerce")}).dropna()
+    return df.drop_duplicates("observation_date", keep="last").sort_values("observation_date").reset_index(drop=True)
+
+
+def hole_vol(s, n: str, q: dict) -> pd.DataFrame | None:
+    """VIX oder VIX3M aus der öffentlichen Datei von Cboe. None, wenn die Seite nicht liefert, was sie soll."""
+    r = s.get(q["cboe"]["adresse"].format(name=q["cboe"]["reihen"][n]), timeout=60)
+    if not r.ok or not r.text.startswith("DATE,"):
+        return None
+    df = pd.read_csv(io.StringIO(r.text))
+    return _als_reihe(n, df["DATE"], df["CLOSE"])
+
+
+def hole_zins(s, n: str, q: dict, monat: str) -> pd.DataFrame | None:
+    """Eine Rendite aus den Jahresdateien des US-Finanzministeriums, vom Jahr der Grunddatei bis zum Monat. Im Januar gibt
+    es die Datei des neuen Jahres erst ab der ersten Veröffentlichung, dann zählt der Dezember ohne sie."""
+    jahr, mon = (int(x) for x in monat.split("-"))
+    datei, spalte = q["finanzministerium"]["reihen"][n]
+    teile = []
+    for j in range(q["finanzministerium"]["ab_jahr"], jahr + 1 + (mon == 12)):
+        r = s.get(q["finanzministerium"]["adresse"].format(datei=datei, jahr=j), timeout=60)
+        if r.ok and r.text.startswith("Date,"):
+            teile.append(pd.read_csv(io.StringIO(r.text)))
+        elif j <= jahr:                                  # ein fehlendes altes Jahr wäre eine Lücke
+            return None
+    df = pd.concat(teile, ignore_index=True)
+    return _als_reihe(n, df["Date"], df[spalte])
+
+
 def nachladen(kurs: pathlib.Path, monat: str) -> list[str]:
     import requests
 
     from suche import daten as hd
     from suche import rueckblick_daten as rd
     from suche import youtube_runde as yr
+    q = lade_quellen(pruefen=True)
     jahr, mon = (int(x) for x in monat.split("-"))
     (kurs / "monate").mkdir(parents=True, exist_ok=True)
     s, out = requests.Session(), []
@@ -509,19 +555,55 @@ def nachladen(kurs: pathlib.Path, monat: str) -> list[str]:
             out.append(f"{binance} Funding {monat}: geladen")
         else:
             out.append(f"{binance} Funding {monat}: bei Binance noch nicht da")
-    for n, (url, erste, spalte) in REIHEN.items():       # VIX, Zinsen und DIX, jeder neue Stand als neue Datei
+    for n in (*ZINS_REIHEN, "DIX"):                      # jeder neue Stand als neue Datei. VIX und VIX3M holt erst "daten"
+        erste, spalte = REIHEN[n]
         ziel = kurs / "monate" / f"{n}_{monat}.csv"
         if ziel.exists() and monat_vollstaendig(_letzter_wert(ziel, spalte), monat, 0):
             continue
-        r = s.get(url, timeout=120)
-        letzter = _letzter_wert(io.StringIO(r.text), spalte) if r.ok and r.text.startswith(erste + ",") else None
+        if n == "DIX":
+            r = s.get(DIX_URL, timeout=120)
+            text = r.text if r.ok and r.text.startswith(erste + ",") else ""
+        else:
+            df = hole_zins(s, n, q, monat)
+            text = "" if df is None else df.to_csv(index=False)
+        letzter = _letzter_wert(io.StringIO(text), spalte)
         if letzter is None:
             out.append(f"{n} {monat}: nicht geladen")
         elif not monat_vollstaendig(letzter, monat, 4):
             out.append(f"{n} {monat}: erst bis {letzter}, nicht gespeichert")
         else:
-            ziel.write_text(r.text, encoding="utf-8")
+            ziel.write_text(text, encoding="utf-8")
             out.append(f"{n} {monat}: geladen bis {letzter}")
+    return out
+
+
+def _baue_grund_reihen(kurs: pathlib.Path, arbeit: pathlib.Path) -> list[dict]:
+    """VIX, VIX3M und Zinsen: Die Grunddatei gilt, wie sie versiegelt ist, dazu nur neuere Tage aus der neuen Quelle. Passt
+    die neue Quelle auf den gemeinsamen Tagen nicht zur Grunddatei, bricht der Bau ab (suche/VORAB_schatten_reihen.yaml)."""
+    import requests
+    q, s, out = lade_quellen(pruefen=True), requests.Session(), []
+    for n in GRUND_REIHEN:
+        basis, ziel = kurs / "fred" / f"{n}.csv", arbeit / "fred" / f"{n}.csv"
+        if not basis.exists():
+            continue
+        ziel.unlink(missing_ok=True)                     # nie mit dem Stand eines früheren Laufs weiterrechnen
+        monate = sorted((kurs / "monate").glob(f"{n}_*.csv"))
+        if n in VOL_REIHEN:
+            herkunft, neu = "Cboe, frisch gelesen", hole_vol(s, n, q)
+        else:
+            herkunft, neu = (monate[-1].name, pd.read_csv(monate[-1])) if monate else ("", None)
+        if neu is None:                                  # dann fehlt die Reihe im Arbeitsordner, und "zaehlen" bricht ab
+            out.append({n: "keine neuen Werte bekommen, die Reihe fehlt im Arbeitsordner"})
+            continue
+        df = pd.read_csv(basis, dtype=str)               # als Text, damit jeder alte Wert Zeichen für Zeichen bleibt
+        beide = df.astype({n: float}).merge(neu, on="observation_date", suffixes=("", "_neu")).dropna()
+        anders = int((~np.isclose(beide[n], beide[f"{n}_neu"], atol=q["abgleich"]["gleich_bis"])).sum())
+        if len(beide) < q["abgleich"]["tage_mindestens"] or anders > q["abgleich"]["anders_hoechstens"] * len(beide):
+            raise SystemExit(f"{n}: die neue Quelle passt nicht zur versiegelten Grunddatei, {anders} von {len(beide)} "
+                             "gemeinsamen Tagen sind anders. Nicht zählen (suche/VORAB_schatten_reihen.yaml).")
+        ziel.parent.mkdir(exist_ok=True)
+        pd.concat([df, neu[neu["observation_date"] > df["observation_date"].iloc[-1]]]).to_csv(ziel, index=False)
+        out.append({n: herkunft, "bis": _letzter_wert(ziel, n), "gemeinsame Tage": len(beide), "davon anders": anders})
     return out
 
 
@@ -529,6 +611,9 @@ def baue_arbeit(kurs: pathlib.Path, arbeit: pathlib.Path) -> list[dict]:
     """Grunddatei plus alle Monatsdateien je Markt zusammen, dann genau dieselbe Umrechnung wie in den Tests."""
     from suche import rueckblick_daten as rd
     from suche import youtube_runde as yr
+    if any(o.resolve() in (arbeit.resolve(), *arbeit.resolve().parents) for o in (kurs, ROOT)):
+        raise SystemExit("Der Arbeitsordner enthält Werte von Cboe, die nicht aufgehoben werden. Er darf darum nicht im "
+                         "Kursordner und nicht im Repo liegen.")
     arbeit.mkdir(parents=True, exist_ok=True)
     out = []
     alt = rd.DATEN, yr.KRYPTO_ROH
@@ -553,20 +638,7 @@ def baue_arbeit(kurs: pathlib.Path, arbeit: pathlib.Path) -> list[dict]:
                     out.append(yr.baue_krypto(sym, arbeit))
         finally:
             rd.DATEN, yr.KRYPTO_ROH = alt
-    for n in FRED_REIHEN:                                # die Grunddatei gilt, wie sie versiegelt ist, dazu nur neuere Tage
-        basis, monate = kurs / "fred" / f"{n}.csv", sorted((kurs / "monate").glob(f"{n}_*.csv"))
-        teile = [pd.read_csv(x, dtype=str) for x in ([basis] if basis.exists() else []) + monate[-1:]]
-        if not teile:
-            continue
-        df, neu = teile[0], teile[-1]
-        beide = df.merge(neu, on="observation_date", suffixes=("", "_neu"))
-        werte = [pd.to_numeric(beide[x], errors="coerce") for x in (n, f"{n}_neu")]
-        anders = int((~np.isclose(*werte, equal_nan=True)).sum())
-        df = pd.concat([df, neu[neu["observation_date"] > df["observation_date"].iloc[-1]]])
-        (arbeit / "fred").mkdir(exist_ok=True)
-        df.to_csv(arbeit / "fred" / f"{n}.csv", index=False)
-        out.append({n: monate[-1].name if monate else "nur Grunddatei", "bis": _letzter_wert(arbeit / "fred" / f"{n}.csv", n),
-                    "gemeinsame Tage": len(beide), "davon anders": anders})
+    out += _baue_grund_reihen(kurs, arbeit)
     zips = [*(kurs / "krypto" / "funding").glob("*.zip"), *(kurs / "monate").glob("*-fundingRate-*.zip")]
     if zips:
         (arbeit / "funding").mkdir(exist_ok=True)
@@ -584,7 +656,8 @@ def baue_arbeit(kurs: pathlib.Path, arbeit: pathlib.Path) -> list[dict]:
 
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "--festlegen":
-        zeile = KEY + sha256_text(VORAB.read_text(encoding="utf-8"))
+        datei, key = (QUELLEN, KEY_Q) if argv[1:] == ["reihen"] else (VORAB, KEY)
+        zeile = key + sha256_text(datei.read_text(encoding="utf-8"))
         journal_add(zeile)
         print(zeile)
         return 0
@@ -599,12 +672,14 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "zaehlen":
         v = lade_vorab(pruefen=True)
         z, eich = lade_zusatz(pruefen=True), lade_eichung(pruefen=True)
+        lade_quellen(pruefen=True)
         ab = v["schatten"]["zaehlt_ab"]
         reihen = pruefe_reihen(pathlib.Path(argv[1]), ab)      # nie mit stehen gebliebenen Reihen zählen
         erg, tr, bis = zaehle(pathlib.Path(argv[1]), v, ab, z=z, eich=eich)
         kopf = {"modus": "Vorwärts-Zählung", "vorab_sha256": sha256_text(VORAB.read_text(encoding="utf-8")),
                 "zusatz_sha256": sha256_text(ZUSATZ.read_text(encoding="utf-8")),
-                "eichung_sha256": sha256_text(EICHUNG.read_text(encoding="utf-8")), "fremde_reihen_bis": reihen}
+                "eichung_sha256": sha256_text(EICHUNG.read_text(encoding="utf-8")),
+                "reihen_sha256": sha256_text(QUELLEN.read_text(encoding="utf-8")), "fremde_reihen_bis": reihen}
         schreibe(erg, tr, bis, ab, ERGEBNIS, kopf)
         st = pd.Series([e["stufe"] for e in erg.values()]).value_counts().to_dict()
         journal_add(f"schatten zählung bis {bis}: {len(erg)} Fassungen, {len(tr)} Trades, Stufen "

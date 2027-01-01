@@ -8,7 +8,9 @@
   `scalp-us100`). War ein Trade mindestens einen halben Stop-Abstand im Minus und schließt danach eine 5-Minuten-Kerze einen viertel Stop-Abstand im Plus, setzt er
   ein zweites Mal auf denselben Trade. Stop, Ziel und Ausstieg wie die Quelle. Die Quellen handeln unverändert weiter.
 - **Einsatz:** 5 € vom eigenen Kaufkurs bis zum ersten Stop der Quelle, fest. Höchstens vier Trades zugleich, die zwei Stücke der Groß-Box zählen als einer.
-- **Eine Entscheidung je Trade.** Ist das Comeback älter als 30 Minuten, der Kurs schlechter als beim ersten Kauf, der Markt zu oder schon vier offen, gibt es für
+- **Er legt nur nach, solange der erste Trade nicht wieder im Minus ist.** Bei einem Kauf liegt sein Kurs also über dem ersten Einstieg, bei einem Verkauf darunter. Der Satz
+  "nie zu einem schlechteren Kurs als ihr erster Kauf" in der Regeldatei meint genau das.
+- **Eine Entscheidung je Trade.** Ist das Comeback älter als 30 Minuten, der erste Trade schon wieder im Minus, der Markt zu oder schon vier offen, gibt es für
   diesen Trade keine Kopie mehr. Der Grund steht in `journal/nachlegen/log.jsonl` (`nicht kopiert`).
 - **Konto "Account 1"**, geteilt mit den Scalpern, `gold-praezise` und `spaetmelder-short`. Ein Scalper öffnet nichts, solange auf seinem Markt eine fremde Position
   liegt. Darum kopiert der Bot dort nur den eigenen Trade des Scalpers und nie Index-Trades anderer Bots. `Account 4` ging nicht, dort wartet `gold-ausbruch4h`,

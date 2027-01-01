@@ -131,20 +131,68 @@
    "usd_oz": -19.42,
    "r": -1.0,
    "why": "stop"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-31 05:00:00",
+   "in": "2026-12-31 06:00:00",
+   "out": "2026-12-31 07:00:00",
+   "in_px": 3568.36,
+   "out_px": 3560.51,
+   "stop_usd": 23.56,
+   "usd_oz": 7.85,
+   "r": 0.333,
+   "why": "ziel"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-31 07:00:00",
+   "in": "2026-12-31 08:00:00",
+   "out": "2026-12-31 08:00:00",
+   "in_px": 3564.25,
+   "out_px": 3556.67,
+   "stop_usd": 22.74,
+   "usd_oz": 7.58,
+   "r": 0.333,
+   "why": "ziel"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-31 08:00:00",
+   "in": "2026-12-31 09:00:00",
+   "out": "2026-12-31 10:00:00",
+   "in_px": 3558.63,
+   "out_px": 3551.15,
+   "stop_usd": 22.44,
+   "usd_oz": 7.48,
+   "r": 0.333,
+   "why": "ziel"
+  },
+  {
+   "side": "short",
+   "signal": "2026-12-31 10:00:00",
+   "in": "2026-12-31 11:00:00",
+   "out": "2026-12-31 14:00:00",
+   "in_px": 3550.66,
+   "out_px": 3573.58,
+   "stop_usd": 22.92,
+   "usd_oz": -22.92,
+   "r": -1.0,
+   "why": "stop"
   }
  ],
  "start": "2026-11-02 12:00:00",
- "cursor": "2026-12-29 18:00:00",
- "updated_utc": "2026-12-29T19:11:27+00:00",
+ "cursor": "2026-12-31 21:00:00",
+ "updated_utc": "2026-12-31T22:11:28+00:00",
  "open_detail": null,
  "richtung": -1,
  "summary": {
-  "trades": 11,
-  "win_pct": 63.6,
+  "trades": 15,
+  "win_pct": 66.7,
   "sum_r": -1.69,
-  "pf_r": 0.58,
-  "usd_oz": -56.31,
-  "konto_eur": 241.46,
+  "pf_r": 0.66,
+  "usd_oz": -56.32,
+  "konto_eur": 241.39,
   "konto_start_eur": 250.0,
   "vorwaerts_ziel": "Auswertung nach 30 Trades: Summe R über 0 und Gewinnfaktor mindestens 1,2"
  },
@@ -156,10 +204,8 @@
  "termine_bis": "2027-12-10 13:30:00",
  "warnungen": [],
  "forexfactory": {
-  "abgerufen_utc": "2026-12-29T19:11:27+00:00",
-  "naechste": [
-   "2026-12-30 19:00 FOMC Meeting Minutes"
-  ],
+  "abgerufen_utc": "2026-12-31T22:11:28+00:00",
+  "naechste": [],
   "nicht_in_termine_yaml": [
    "2026-12-30 19:00 FOMC Meeting Minutes"
   ],

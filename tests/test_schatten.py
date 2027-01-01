@@ -140,7 +140,7 @@ def test_nachladen_speichert_keinen_teilmonat_und_ersetzt_ihn_spaeter(tmp_path, 
     kurs = tmp_path / "kurs"
     (kurs / "monate").mkdir(parents=True)
     (kurs / "SPXUSD_5min.csv.gz").write_bytes(b"")                          # nur die Grunddatei zählt als Markt
-    for n, (_url, erste, spalte) in sch.REIHEN.items():                         # schon ganz da, kein Netz im Test
+    for n, (erste, spalte) in sch.REIHEN.items():                               # schon ganz da, kein Netz im Test
         (kurs / "monate" / f"{n}_2026-11.csv").write_text(f"{erste},{spalte}\n2026-11-30,1.0\n", encoding="utf-8")
     monkeypatch.setattr(rd, "MAERKTE", ["SPXUSD"])
     bis = {"wert": "2026-11-13 21:55"}
@@ -248,7 +248,7 @@ ZAEHLT_AB = "2026-11-23"
 
 
 def _reihe(n, bis, von="2026-11-02", ohne=(), wert=1.0):
-    _url, erste, spalte = sch.REIHEN[n]
+    erste, spalte = sch.REIHEN[n]
     tage = [t.date().isoformat() for t in pd.bdate_range(von, bis)]
     return f"{erste},{spalte}\n" + "".join(f"{t},{'' if t in ohne else wert}\n" for t in tage)
 
@@ -345,12 +345,23 @@ class _Netz:
         return type("Antwort", (), {"ok": inhalt is not None, "content": roh, "text": roh.decode("latin-1")})()
 
 
+def _cboe(bis, wert=5.0):
+    """Wie die Datei von Cboe: Datum amerikanisch, vier Kurse je Tag."""
+    return "DATE,OPEN,HIGH,LOW,CLOSE\n" + "".join(f"{t:%m/%d/%Y},1,99,1,{wert}\n" for t in pd.bdate_range("2026-01-02", bis))
+
+
+def _zins(jahr, bis=None, wert=5.0):
+    """Wie eine Jahresdatei des Finanzministeriums: neuester Tag zuerst, nominal und real in einem Kopf."""
+    tage = pd.bdate_range(f"{jahr}-01-02", bis or f"{jahr}-12-31")[::-1]
+    return 'Date,"1 Mo","2 Yr","10 Yr","10 YR"\n' + "".join(f"{t:%m/%d/%Y},1,{wert},{wert},{wert}\n" for t in tage)
+
+
 def _kurs(tmp_path):
     kurs = tmp_path / "kurs"
     for o in ("fred", "krypto/roh", "krypto/funding", "monate"):
         (kurs / o).mkdir(parents=True)
-    for n in sch.FRED_REIHEN:
-        (kurs / "fred" / f"{n}.csv").write_text(_reihe(n, "2026-11-18", wert=5.0), encoding="utf-8")
+    for n in sch.GRUND_REIHEN:
+        (kurs / "fred" / f"{n}.csv").write_text(_reihe(n, "2026-11-18", von="2026-01-02", wert=5.0), encoding="utf-8")
     (kurs / "krypto" / "funding" / "BTCUSDT-fundingRate-2026-10.zip").write_bytes(_funding_zip("2026-10"))
     return kurs
 
@@ -362,20 +373,58 @@ def test_nachladen_holt_reihen_und_funding_als_neue_dateien(tmp_path, monkeypatc
     kurs = _kurs(tmp_path)
     fest = {p: p.read_bytes() for o in ("fred", "krypto/funding") for p in (kurs / o).iterdir()}
     monkeypatch.setattr(rd, "MAERKTE", [])
-    da = {f"id={n}&": _reihe(n, "2026-12-29") for n in sch.FRED_REIHEN}
-    netz = _Netz({**da, "DIX.csv": _reihe("DIX", "2026-12-18"), "BTCUSDT-fundingRate-2026-12": _funding_zip("2026-12")})
+    netz = _Netz({"rates-2026.csv": _zins(2026, "2026-12-29"), "DIX.csv": _reihe("DIX", "2026-12-18"),
+                  "BTCUSDT-fundingRate-2026-12": _funding_zip("2026-12")})     # die Datei 2027 gibt es noch nicht
     monkeypatch.setattr(requests, "Session", lambda: netz)
     out = sch.nachladen(kurs, "2026-12")
-    assert "VIXCLS 2026-12: geladen bis 2026-12-29" in out and "BTCUSDT Funding 2026-12: geladen" in out
+    assert "DGS10 2026-12: geladen bis 2026-12-29" in out and "BTCUSDT Funding 2026-12: geladen" in out
     assert "DIX 2026-12: erst bis 2026-12-18, nicht gespeichert" in out and "ETHUSDT Funding 2026-12: bei Binance noch nicht da" in out
     assert not (kurs / "monate" / "DIX_2026-12.csv").exists()
-    netz.da.update({f"id={n}&": _reihe(n, "2027-01-05") for n in sch.FRED_REIHEN}, **{"DIX.csv": _reihe("DIX", "2027-01-05")})
+    netz.da.update({"rates-2026.csv": _zins(2026), "rates-2027.csv": _zins(2027, "2027-01-05"), "DIX.csv": _reihe("DIX", "2027-01-05")})
     out = sch.nachladen(kurs, "2026-12")                                     # die letzten Tage fehlten, also noch einmal
-    assert "VIXCLS 2026-12: geladen bis 2027-01-05" in out and "DIX 2026-12: geladen bis 2027-01-05" in out
+    assert "DFII10 2026-12: geladen bis 2027-01-05" in out and "DIX 2026-12: geladen bis 2027-01-05" in out
     netz.gefragt.clear()
     sch.nachladen(kurs, "2026-12")
-    assert not [u for u in netz.gefragt if "fred" in u or "DIX" in u or "BTCUSDT-fundingRate" in u]   # jetzt ist alles da
+    assert not [u for u in netz.gefragt if "treasury" in u or "DIX" in u or "BTCUSDT-fundingRate" in u]   # jetzt ist alles da
     assert {p: p.read_bytes() for o in ("fred", "krypto/funding") for p in (kurs / o).iterdir()} == fest
+
+
+def test_zinsen_ohne_ein_altes_jahr_werden_nicht_gespeichert(tmp_path, monkeypatch):
+    import requests
+
+    from suche import rueckblick_daten as rd
+    kurs = _kurs(tmp_path)
+    monkeypatch.setattr(rd, "MAERKTE", [])
+    monkeypatch.setattr(requests, "Session", lambda: _Netz({"rates-2027.csv": _zins(2027, "2027-02-26")}))
+    assert "DGS2 2027-02: nicht geladen" in sch.nachladen(kurs, "2027-02")
+    assert not list((kurs / "monate").iterdir())
+
+
+def test_kein_abruf_bei_fred_und_nichts_von_cboe_im_kursordner(tmp_path, monkeypatch):
+    """FRED verbietet Abrufe durch Programme, die Werte von Cboe werden nicht aufgehoben (suche/VORAB_schatten_reihen.yaml)."""
+    import requests
+
+    from suche import rueckblick_daten as rd
+    kurs = _kurs(tmp_path)
+    (kurs / "krypto" / "roh").rmdir()
+    monkeypatch.setattr(rd, "MAERKTE", [])
+    netz = _Netz({"VIX_History": _cboe("2027-01-04"), "VIX3M_History": _cboe("2027-01-04"), "rates-2026.csv": _zins(2026)})
+    monkeypatch.setattr(requests, "Session", lambda: netz)
+    sch.nachladen(kurs, "2026-12")
+    assert not [u for u in netz.gefragt if "cboe" in u]
+    sch.baue_arbeit(kurs, tmp_path / "arbeit")
+    assert len([u for u in netz.gefragt if "cboe" in u]) == 2 and not [u for u in netz.gefragt if "fred" in u.lower()]
+    assert sorted(x.name for x in (kurs / "monate").iterdir()) == [f"{n}_2026-12.csv" for n in sorted(sch.ZINS_REIHEN)]
+    assert "stlouisfed" not in inspect.getsource(sch) + str(sch.lade_quellen())
+
+
+@pytest.mark.parametrize("ort", ["kurs/arbeit", "kurs"])
+def test_arbeitsordner_liegt_nie_im_kursordner_oder_im_repo(tmp_path, ort):
+    kurs = _kurs(tmp_path)
+    for ziel in (tmp_path / ort, sch.ROOT / "arbeit"):
+        with pytest.raises(SystemExit, match="nicht im Kursordner"):
+            sch.baue_arbeit(kurs, ziel)
+    assert not (sch.ROOT / "arbeit").exists()
 
 
 def test_fehlerseite_statt_reihe_wird_nicht_gespeichert(tmp_path, monkeypatch):
@@ -384,23 +433,52 @@ def test_fehlerseite_statt_reihe_wird_nicht_gespeichert(tmp_path, monkeypatch):
     from suche import rueckblick_daten as rd
     kurs = _kurs(tmp_path)
     monkeypatch.setattr(rd, "MAERKTE", [])
-    monkeypatch.setattr(requests, "Session", lambda: _Netz({"fred": "<html>Wartung</html>", "fundingRate": "<html>"}))
+    seite = "<html>Wartung</html>"
+    monkeypatch.setattr(requests, "Session", lambda: _Netz({"treasury": seite, "DIX": seite, "cboe": seite, "fundingRate": "<html>"}))
     out = sch.nachladen(kurs, "2026-12")
-    assert "VIXCLS 2026-12: nicht geladen" in out and not list((kurs / "monate").iterdir())
+    assert {"DGS10 2026-12: nicht geladen", "DIX 2026-12: nicht geladen"} <= set(out) and not list((kurs / "monate").iterdir())
+    arbeit = tmp_path / "arbeit"
+    (arbeit / "fred").mkdir(parents=True)
+    (arbeit / "fred" / "VIXCLS.csv").write_text(_reihe("VIXCLS", "2026-12-30"), encoding="utf-8")   # Stand eines früheren Laufs
+    (kurs / "krypto" / "roh").rmdir()
+    out = sch.baue_arbeit(kurs, arbeit)
+    assert {"VIXCLS": "keine neuen Werte bekommen, die Reihe fehlt im Arbeitsordner"} in out
+    assert not list((arbeit / "fred").iterdir())                             # dann bricht "zaehlen" ab
 
 
-def test_arbeitsordner_behaelt_die_versiegelten_werte_und_haengt_neue_tage_an(tmp_path):
+def _arbeit_aus_quellen(tmp_path, monkeypatch, vix):
+    import requests
     kurs = _kurs(tmp_path)
-    for n in sch.FRED_REIHEN:
-        (kurs / "monate" / f"{n}_2026-11.csv").write_text(_reihe(n, "2026-12-02", wert=6.0), encoding="utf-8")
-        (kurs / "monate" / f"{n}_2026-12.csv").write_text(_reihe(n, "2027-01-04", wert=7.0), encoding="utf-8")
+    for n in sch.ZINS_REIHEN:
+        for monat, bis, wert in (("2026-11", "2026-12-02", 6.0), ("2026-12", "2027-01-04", 7.0)):
+            alt, neu = (_reihe(n, b, von=v, wert=w) for v, b, w in (("2026-01-02", "2026-11-18", 5.0), ("2026-11-19", bis, wert)))
+            (kurs / "monate" / f"{n}_{monat}.csv").write_text(alt + neu.split("\n", 1)[1], encoding="utf-8")
     (kurs / "monate" / "BTCUSDT-fundingRate-2026-11.zip").write_bytes(_funding_zip("2026-11"))
     (kurs / "krypto" / "roh").rmdir()                                        # keine Krypto-Kerzen in diesem Test
-    arbeit = tmp_path / "arbeit"
+    monkeypatch.setattr(requests, "Session", lambda: _Netz({"VIX_History": vix, "VIX3M_History": _cboe("2027-01-04")}))
+    return kurs, tmp_path / "arbeit"
+
+
+def test_arbeitsordner_behaelt_die_versiegelten_werte_und_haengt_neue_tage_an(tmp_path, monkeypatch):
+    vix = _cboe("2026-11-18").replace("03/04/2026,1,99,1,5.0", "03/04/2026,1,99,1,5.5")   # ein Tag anders, die Grunddatei gilt
+    vix += _cboe("2027-01-04", wert=7.0).split("11/18/2026,1,99,1,7.0\n")[1]
+    kurs, arbeit = _arbeit_aus_quellen(tmp_path, monkeypatch, vix)
     out = sch.baue_arbeit(kurs, arbeit)
-    w = pd.read_csv(arbeit / "fred" / "VIXCLS.csv", index_col=0)["VIXCLS"]
-    assert (w[:"2026-11-18"] == 5.0).all() and (w["2026-11-19":] == 7.0).all() and w.index[-1] == "2027-01-04"
-    assert w.index.is_unique and w.index.is_monotonic_increasing
-    zeile = next(z for z in out if "VIXCLS" in z)
-    assert zeile["VIXCLS"] == "VIXCLS_2026-12.csv" and zeile["gemeinsame Tage"] == zeile["davon anders"] == 13
+    for n in ("VIXCLS", "DGS10"):
+        w = pd.read_csv(arbeit / "fred" / f"{n}.csv", index_col=0)[n]
+        assert (w[:"2026-11-18"] == 5.0).all() and (w["2026-11-19":] == 7.0).all() and w.index[-1] == "2027-01-04"
+        assert w.index.is_unique and w.index.is_monotonic_increasing
+        assert (arbeit / "fred" / f"{n}.csv").read_text().startswith((kurs / "fred" / f"{n}.csv").read_text())
+    vol, zins = (next(z for z in out if n in z) for n in ("VIXCLS", "DGS10"))
+    assert vol["VIXCLS"] == "Cboe, frisch gelesen" and (vol["gemeinsame Tage"], vol["davon anders"]) == (229, 1)
+    assert zins["DGS10"] == "DGS10_2026-12.csv" and (zins["gemeinsame Tage"], zins["davon anders"]) == (229, 0)
     assert sorted(x.name for x in (arbeit / "funding").iterdir()) == [f"BTCUSDT-fundingRate-2026-{m}.zip" for m in (10, 11)]
+
+
+@pytest.mark.parametrize("vix", [_cboe("2027-01-04", wert=5.1),                                         # andere Werte
+                                 _cboe("2027-01-04").replace("/2026,1,99,1", "/2020,1,99,1")])           # kaum gemeinsame Tage
+def test_quelle_die_nicht_zur_grunddatei_passt_bricht_ab(tmp_path, monkeypatch, vix):
+    kurs, arbeit = _arbeit_aus_quellen(tmp_path, monkeypatch, vix)
+    with pytest.raises(SystemExit, match="VIXCLS: die neue Quelle passt nicht"):
+        sch.baue_arbeit(kurs, arbeit)
+    assert not (arbeit / "fred" / "VIXCLS.csv").exists()

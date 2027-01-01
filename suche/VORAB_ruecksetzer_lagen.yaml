@@ -1,0 +1,60 @@
+# Bessere Zeiten für die zwei Trend-Rücksetzer (US500, US100) und Noise Nasdaq long.
+#
+# Nur Auswertung von Rückblick-Trades. Kein Bot, kein Konto, keine Order, kein Geld. Versiegelt, sobald die Prüfsumme im
+# Protokoll steht (Schlüssel VORAB_ruecksetzer_lagen). Danach wird einmal gerechnet.
+ruecksetzer_lagen:
+  anlass: >-
+    Kiron, 26.12.2026 08:23 UTC: "Vielleicht analysiere und versuche zu verstehen, was den Trend Rücksetzer ausmacht. Und was
+    den Trendrücksetzer US 500 und 100 ausmacht und was den Nasdaq Noise Long ausmacht. Und ob die halt, keine Ahnung, erst
+    Profit machen, wenn sie in bestimmten Monaten benutzt werden oder kann man die anders anpassen, um dort eventuell mehr
+    Gewinn zu machen ... dann kann es ja vielleicht schon raussuchen, wann diese richtigen Zeiten wären. Und wie man die
+    identifizieren könnte."
+  programm: suche/ruecksetzer_lagen.py
+  programm_sha256: bcb435b4b9f3e66580c3ba6328b8f770ec1ebccd57f2bf9ca52febb32e61e8c4
+  trades:
+    alle: gesamtschau-2026-12-25/teil2/quellen/bots/trades.csv.gz
+    alle_sha256: f25ebdcf103d089bf990bdf48c5b22baa8ae988c8ccfa12f8c16afae4c13485c
+    kosten: verbesserung/minus-2026-12-25/trades_14_bots.csv.gz
+    kosten_sha256: 5b209f900a98ffa6d16b4018ebd8beebe9c8adc9560945bd50ddfac50ad113a3
+  gefunden_an: >-
+    294 Trades aus 2015 bis 2018 und 2022 bis 10/2026, am 26.12.2026 zerlegt nach Monat, Wochentag, Uhrzeit, Ruhe des Markts,
+    Abstand zum 200-Tage-Schnitt, VIX, Lauf über 5 und 20 Tage und Abstand zum 60-Tage-Hoch. Die drei Zeichen sind die besten
+    aus diesen Aufteilungen. Dieselben Trades können sie darum nicht einfach bestätigen. Monate waren reiner Zufall und
+    werden nicht noch einmal gerechnet.
+  noch_nie_angesehen: >-
+    Die Trades von 2019, 2020 und 2021 nach diesen Lagen. 2019 und 2021 zählen als Probe der Richtung. 2020 steht wegen Corona
+    nur als Auskunft daneben. Diese Probe ist eine zusätzliche Hürde, sie ersetzt nie die Bewertung ab 2022.
+  zeichen:                                # gemessen am letzten fertigen Handelstag vor dem Kauf, Tageskerze bis 15 Uhr New York
+    abstand: "Rücksetzer kauft nur, wenn der Kurs mehr als 3 % über seinem 200-Tage-Schnitt liegt. Verkäufe bleiben."
+    rueckgang: "Rücksetzer kauft nur, wenn der Kurs in 5 Tagen höchstens 3 % gefallen ist. Verkäufe bleiben."
+    nahe_hoch: "Noise Long kauft nur, wenn der Kurs mehr als 1 % und weniger als 5 % unter dem Hoch der letzten 60 Tage liegt."
+  einsatz:                                # vierte Fassung, alle drei Bots zusammen, kein Trade fällt weg
+    satz: "Doppelter Einsatz in guter Lage (abstand, nahe_hoch), halber in schlechter, einfacher bei Verkäufen."
+    gut: 2.0
+    schlecht: 0.5
+    mindestens_mal: 1.25                  # so viel mehr Summe ab 2022 bei gleichem größten Rückgang wie mit festem Einsatz
+  gebuehr_je_nacht: 0.000224
+  huerden:
+    je_zeichen: >-
+      Alle zugleich, ab 2022, der Bot mit Zeichen: mindestens 100 Trades, Gewinnfaktor ab 1,2, mit 1,5-fachen Kosten ab 1,0,
+      beide Hälften und 2026 über 1,0. Dazu die Summe nicht kleiner als ohne Zeichen (sonst spart es nur Trades), in 2019 und
+      2021 zusammen je Kauf mehr in guter als in schlechter Lage, und der Zufall geschlagen.
+    einsatz: >-
+      Bei gleichem größten Rückgang ab 2022 mindestens das 1,25-fache der Summe mit festem Einsatz, mehr als gleich viel
+      Einsatz ohne Lage in 2015 bis 2018 und in 2019 und 2021 zusammen, und der Zufall geschlagen.
+  zufall:
+    satz: >-
+      Käufe, die höchstens 7 Tage auseinander liegen, zählen als ein Fall. Die Ergebnisse der Fälle werden gemischt. In jedem
+      Lauf darf sich der Zufall aus allen angesehenen Aufteilungen (jede Spanne zwischen den Kanten, Monate, Wochentage,
+      Stunden, je mindestens 10 Fälle auf beiden Seiten) die beste aussuchen. p ist der Anteil der Läufe, in denen sie so
+      stark ist wie das Zeichen. Danach Holm über alle vier Fassungen.
+    laeufe: 20000
+    mindestens_faelle: 10
+    saat: 20261231
+  vorher_klar: >-
+    nahe_hoch hatte ab 2022 nur 22 Trades und kann die Hürde von 100 Trades nicht schaffen. Es kann höchstens Kandidat werden.
+  folgen:
+    bestanden: "Zwilling neben dem unveränderten Bot nach VORAB_zwilling.yaml, eigene Regeldatei, eigener PR, Kiron merged."
+    kandidat: "Alles gehalten außer der Zahl der Trades. Kein Bot, das Zeichen wird je Demo-Trade nur mitgezählt."
+    durchgefallen: "Eintrag in suche/VERWORFEN.md, auf diesen Jahren nicht noch einmal. Kein Bot ändert sich."
+  nie: "Kein Nachbessern der Grenzen nach dem Ergebnis, kein laufender Bot ändert seine Regel."

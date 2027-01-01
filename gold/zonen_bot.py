@@ -402,9 +402,10 @@ class Lauf:
                 self.ev("Order wiedergefunden (Bestätigung fehlte)", zone=o["name"], dealId=o["dealId"])
         self.fremde_orders = sorted(str(w.get("dealId")) for w in fremd)
 
-    def abgleich(self, gold: list[dict], wo_ids: set[str]) -> None:
+    def abgleich(self, gold: list[dict], wo_ids: set[str], m5: pd.DataFrame) -> None:
         """1. Ist der offene Trade beim Broker zu (Stop oder Ziel)? 2. Ist eine Order nicht mehr da: gefüllt (neuer
-        Trade), gefüllt und schon wieder zu (aus der Kontoaktivität) oder abgelaufen?"""
+        Trade), gefüllt und schon wieder zu (aus der Kontoaktivität) oder abgelaufen? Kann sie gefüllt haben und die
+        Aktivität zeigt noch keinen Schluss, bleibt sie bis zu einer Stunde im Zustand (warten)."""
         pos = {str(p["position"].get("dealId")): p["position"] for p in gold}
         tr = self.st.get("trade")
         if tr:
@@ -436,6 +437,8 @@ class Lauf:
         rest = []
         for o in self.st["orders"]:
             if o["dealId"] in wo_ids:
+                for feld in ("weg_seit", "suche_ab", "fuellung"):
+                    o.pop(feld, None)
                 rest.append(o)
                 continue
             d = o["d"]
@@ -447,12 +450,53 @@ class Lauf:
                     continue
                 zu = self.gefuellt_und_zu(o)
                 if zu is None:                              # Kontoaktivität nicht lesbar: nächster Lauf sieht nach
+                    o["suche_ab"] = self.suche_ab(o).isoformat(timespec="seconds")     # auch ab dann, nicht erst ab jetzt
                     rest.append(o)
                     continue
                 if zu:
                     continue
+                if self.warten(o, m5):                      # vielleicht gefüllt, der Schluss ist nur noch nicht lesbar
+                    rest.append(o)
+                    continue
+                if o.get("fuellung"):                       # sicher gefüllt, auch nach einer Stunde kein Schlusskurs
+                    f = o["fuellung"]
+                    self.zwischen_laeufen(o, f["kurs"], pd.Timestamp(f["zeit"]), o["stop"], "stop", pd.Timestamp(o["weg_seit"]),
+                                          f.get("dealId"), einstieg_geschaetzt=False, exit_geschaetzt=True)
+                    continue
             self.ev("Order nicht mehr beim Broker (abgelaufen oder gelöscht)", zone=o["name"], seite=SEITE[d])
         self.st["orders"] = rest
+
+    def suche_ab(self, o: dict) -> pd.Timestamp:
+        """Ab hier kann die Order gefüllt haben: seit dem Legen bzw. kurz vor dem letzten Lauf, der sie noch sah."""
+        if o.get("suche_ab"):
+            return pd.Timestamp(o["suche_ab"])
+        gelegt = pd.Timestamp(o["gelegt_utc"])
+        return max(gelegt, pd.Timestamp(self.vorher) - pd.Timedelta(minutes=10)) if self.vorher else gelegt
+
+    def warten(self, o: dict, m5: pd.DataFrame) -> bool:
+        """Order weg, keine Position, kein Schluss in der Kontoaktivität. Der Broker zeigt einen Schluss manchmal erst
+        Minuten später. Steht die Füllung schon dort oder war der Kurs an der Linie, sucht der Bot bis zu einer Stunde
+        weiter und legt so lange keine neue Order. War der Kurs nicht dort, kann sie nicht gefüllt haben (False)."""
+        if not o.get("weg_seit"):
+            if not (o.get("fuellung") or self.linie_erreicht(o, m5)):
+                return False
+            o["suche_ab"], o["weg_seit"] = self.suche_ab(o).isoformat(timespec="seconds"), self.stamp
+            self.ev("Order beim Broker weg, Kurs war an der Linie, Schluss noch nicht lesbar", zone=o["name"], seite=SEITE[o["d"]])
+        return self.now - pd.Timestamp(o["weg_seit"]) < SCHLUSS_WARTEN
+
+    def linie_erreicht(self, o: dict, m5: pd.DataFrame) -> bool:
+        """War der Kurs seit dem letzten Lauf (höchstens eine Stunde) an der Linie? Mit demselben Spielraum wie passt().
+        Ohne Kerzen aus dieser Zeit weiß der Bot es nicht und nimmt es an, solange der Markt offen ist."""
+        d, q = o["d"], self.q
+        ab = max(self.suche_ab(o), self.now - SCHLUSS_WARTEN).floor("5min")
+        rand = o["linie"] + d * 0.1 * abs(o["linie"] - o["stop"])
+        neu = m5[m5.index >= ab]
+        if not len(neu):
+            return bool(q.tradeable or not len(m5))
+        werte = [float(neu["ask_low"].min()) if d > 0 else float(neu["high"].max())]
+        if q.bid > 0 and q.offer > 0:
+            werte.append(q.offer if d > 0 else q.bid)
+        return any(d * (w - rand) <= 0 for w in werte)
 
     def schluss_beim_broker(self, tr: dict) -> tuple[float | None, str]:
         """Schlusskurs und Quelle (SL, TP, ...) aus der Kontoaktivität zu dieser Position. Der Broker gibt je Abruf
@@ -493,7 +537,7 @@ class Lauf:
         opened = self.now                                   # Zeit der Füllung: nur, wenn sie seit dem letzten Lauf liegt
         with contextlib.suppress(Exception):
             t = utc_naive(p.get("createdDateUTC"))
-            ab = (pd.Timestamp(self.vorher) if self.vorher else pd.Timestamp(o["gelegt_utc"])) - pd.Timedelta(minutes=1)
+            ab = pd.Timestamp(o.get("suche_ab") or self.vorher or o["gelegt_utc"]) - pd.Timedelta(minutes=1)
             if ab <= t <= self.now:
                 opened = t
         luecke = d * (entry - o["innen"]) < 0               # Füllung jenseits der inneren Linie: sofort schließen
@@ -512,9 +556,9 @@ class Lauf:
     def gefuellt_und_zu(self, o: dict) -> bool | None:
         """Order weg und keine Position: Hat sie gefüllt, und Stop oder Ziel haben schon zwischen zwei Läufen getroffen?
         Aus der Kontoaktivität seit dem Legen bzw. seit dem letzten Lauf (höchstens ein Tag). Dann wird der Trade
-        gebucht (True). False: dort steht kein Schluss. None: Die Aktivität ist nicht lesbar."""
-        von = max(pd.Timestamp(o["gelegt_utc"]), self.now - pd.Timedelta(hours=23, minutes=59),
-                  (pd.Timestamp(self.vorher) - pd.Timedelta(minutes=10)) if self.vorher else pd.Timestamp(o["gelegt_utc"]))
+        gebucht (True). False: dort steht kein Schluss, eine Füllung merkt sich die Order dann (fuellung). None: Die
+        Aktivität ist nicht lesbar."""
+        von = max(self.suche_ab(o), self.now - pd.Timedelta(hours=23, minutes=59))
         try:
             acts = self.client._get("/history/activity", **{"from": von.strftime(FMT), "to": self.now.strftime(FMT),
                                                             "detailed": "true"}).get("activities", [])
@@ -523,28 +567,40 @@ class Lauf:
             return None
         alte = set(self.st.get("letzte_deals") or [])       # schon gebuchte Trades: ihr Schluss zählt hier nie
         rows = [{"dateUTC": a.get("dateUTC"), "source": a.get("source"), "level": _num((a.get("details") or {}).get("level")),
+                 "dealId": a.get("dealId"), "size": (a.get("details") or {}).get("size"),
+                 "direction": (a.get("details") or {}).get("direction"),
                  "actions": [x.get("actionType") for x in (a.get("details") or {}).get("actions", [])]}
                 for a in acts if a.get("epic") == EPIC and a.get("type", "POSITION") == "POSITION"
                 and a.get("status", "ACCEPTED") == "ACCEPTED" and str(a.get("dealId")) not in alte]
         rows = sorted((r for r in rows if r["level"] is not None), key=lambda r: str(r["dateUTC"] or ""))
         zu = [r for r in rows if r["source"] in ("SL", "TP", "CLOSE_OUT") or "POSITION_CLOSED" in r["actions"]]
-        if not zu:
-            return False
         auf = [r for r in rows if "POSITION_OPENED" in r["actions"]]
         d = o["d"]
+        if not zu:
+            meine = [r for r in auf if self.passt(o, {**r, "direction": r["direction"] or ("BUY" if d > 0 else "SELL")})]
+            if meine:
+                o["fuellung"] = {"kurs": meine[0]["level"], "zeit": str(meine[0]["dateUTC"] or self.stamp),
+                                 "dealId": meine[0]["dealId"]}
+            return False
         entry = auf[0]["level"] if auf else o["linie"]
         opened = pd.Timestamp(auf[0]["dateUTC"]) if auf and auf[0]["dateUTC"] else pd.Timestamp(o["gelegt_utc"])
         closed = pd.Timestamp(zu[-1]["dateUTC"]) if zu[-1]["dateUTC"] else self.now
+        grund = "ziel" if zu[-1]["source"] == "TP" else "stop" if zu[-1]["source"] == "SL" else "beim Broker"
+        self.zwischen_laeufen(o, entry, opened, float(zu[-1]["level"]), grund, closed, None, einstieg_geschaetzt=not auf)
+        return True
+
+    def zwischen_laeufen(self, o: dict, entry: float, opened: pd.Timestamp, level: float, grund: str, closed: pd.Timestamp,
+                         deal_id: str | None, **mehr) -> None:
+        """Bucht einen Trade, der zwischen zwei Läufen gefüllt hat und schon wieder zu ist."""
+        d = o["d"]
         luecke = d * (entry - o["innen"]) < 0
         r_usd = abs(o["linie"] - o["stop"]) if luecke else abs(entry - o["stop"])
         tr = {"id": f"{opened:%Y-%m-%dT%H:%M}", "zone": o["name"], "richtung": d, "linie": o["linie"],
-              "innen": o["innen"], "dealId": None, "size": o["size"], "entry": round(float(entry), 2),
+              "innen": o["innen"], "dealId": deal_id, "size": o["size"], "entry": round(float(entry), 2),
               "stop_plan": o["stop"], "ziel": o.get("ziel"), "r_usd": round(float(r_usd), 2),
               "opened_utc": opened.isoformat(timespec="seconds"), "bestes": None, "einstand": None}
         self.verbrauche(o["name"], "gehandelt")
-        grund = "ziel" if zu[-1]["source"] == "TP" else "stop" if zu[-1]["source"] == "SL" else "beim Broker"
-        self.abschluss(tr, float(zu[-1]["level"]), grund, closed, einstieg_geschaetzt=not auf, zwischen_zwei_laeufen=True)
-        return True
+        self.abschluss(tr, float(level), grund, closed, **mehr, zwischen_zwei_laeufen=True)
 
     # ---- Führung des offenen Trades ----
 
@@ -638,7 +694,8 @@ class Lauf:
         plan, q = self.st.get("plan"), self.q
         if not plan:
             return
-        live = {o["name"] for o in self.st["orders"] if o["dealId"] in wo_ids and not o.get("loeschen")}
+        live = {o["name"] for o in self.st["orders"]
+                if (o["dealId"] in wo_ids and not o.get("loeschen")) or o.get("weg_seit")}   # weg: erst die Aktivität abwarten
         neu = m5[m5.index >= pd.Timestamp(plan["gerechnet_bis"])]
         for k in plan["kandidaten"]:
             name, d, linie = k["name"], k["d"], k["linie"]
@@ -705,6 +762,8 @@ class Lauf:
             if kand:
                 soll = min(kand, key=lambda k: abs((q.offer if k["d"] > 0 else q.bid) - k["linie"]))
         for o in list(self.st["orders"]):
+            if o.get("weg_seit"):                           # beim Broker schon weg, der Bot sucht noch den Schluss
+                continue
             if soll is not None and o["name"] == soll["name"]:
                 o.pop("loeschen", None)
                 continue
@@ -806,7 +865,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
         wo_ids = {str(w.get("dealId")) for w in wo}
         lauf.zuordnen(wo)
         m5 = lauf.kerzen5()
-        lauf.abgleich(gold, wo_ids)
+        lauf.abgleich(gold, wo_ids, m5)
         lauf.fuehren(m5)                                    # vor dem neuen Plan: das Ziel gilt zur Zeit der Füllung
         tr = lauf.st.get("trade")
         meine = ({tr["dealId"]} if tr else set()) | lauf.eigene_zu
@@ -830,7 +889,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
 def blick_auf(st: dict, q) -> dict:
     """Was der Bot gerade sieht (für das Cockpit): Kurs, Plan und wartende Zonen."""
     plan = st.get("plan") or {}
-    liegt = {o["name"] for o in st.get("orders", [])}
+    liegt = {o["name"] for o in st.get("orders", []) if not o.get("weg_seit")}
     wartend = [{"zone": k["name"], "seite": SEITE[k["d"]], "linie": round(k["linie"], 2), "stop": round(k["stop"], 2),
                 "noch_kerzen": k["rest"],
                 "stand": ("Order liegt" if k["name"] in liegt else
@@ -855,6 +914,8 @@ def status(st: dict) -> str:
         return (f"{SEITE[tr['richtung']]} offen ab {tr['entry']:.2f}, Stop {tr['stop']:.2f}"
                 + (f", Ziel {tr['ziel']:.2f}" if tr.get("ziel") else "") + (", Stop am Einstieg" if tr.get("einstand") else ""))
     orders = st.get("orders") or []
+    if any(o.get("weg_seit") for o in orders):
+        return "Order beim Broker weg, der Bot sucht Füllung und Schluss in der Kontoaktivität"
     if orders:
         return "Order liegt: " + ", ".join(f"{SEITE[o['d']]} bei {o['linie']:.2f} (Stop {o['stop']:.2f})" for o in orders)
     if st.get("keine_order"):
@@ -872,7 +933,7 @@ def cockpit(st: dict, alle_trades: list[dict], blick: dict) -> dict:
             "offen": [{k: tr.get(k) for k in ("id", "zone", "richtung", "entry", "stop", "ziel", "ziel_r", "size", "r_usd",
                                              "opened_utc", "bestes", "einstand")}] if tr else [],
             "orders": [{k: o.get(k) for k in ("name", "d", "linie", "stop", "ziel", "size", "gelegt_utc", "gilt_bis")}
-                       for o in st.get("orders") or []],
+                       for o in st.get("orders") or [] if not o.get("weg_seit")],
             "zusammenfassung": bewertung(alle_trades), "letzte_trades": alle_trades[-10:], "blick": blick}
 
 

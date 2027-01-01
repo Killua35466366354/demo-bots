@@ -2,43 +2,60 @@
  "bot": "uebung-gold-hoch15",
  "name": "Übung: Gold über dem 15-Tage-Hoch",
  "konto": "US500",
- "stand": "2026-12-29T15:32:22",
+ "stand": "2026-12-31T14:20:33",
  "start": "2026-12-24T00:04:31",
  "uebung": true,
  "pausiert": null,
- "status": "Gold: Verkauf offen ab 3562.64, Stop 3583.76, Ziel 3487.58, Ausstieg spätestens 2027-01-05 15:30 UTC",
+ "status": "kein Trade offen. Gold (2026-12-31): keine Lage",
  "regel": "Gold steigt über das höchste Hoch der letzten 15 Tage plus 0,09 % und war in der Stunde davor noch darunter, dann Kauf. Verkauf gespiegelt am tiefsten Tief. Nur mit dem Tagestrend (Schluss über dem EMA 50 und EMA 50 höher als vor fünf Tagen). Stop 0,6 %, Ziel 2,1 %, höchstens sieben Tage, 5 Euro Risiko.",
  "backtest": "Kein versiegelter Test. Rückblick 2024 bis Oktober 2026 mit 112 Trades, Gewinnfaktor 1,88 und plus 65 R. Vor 2024 nur 1,01. Fast der ganze Gewinn kommt aus Käufen in einem steigenden Goldmarkt.",
  "vorab": "suche/VORAB_uebung_gold_hoch15.yaml",
  "vorab_ok": true,
- "offen": [
+ "offen": [],
+ "zusammenfassung": {
+  "trades": 1,
+  "pf_r": 0.0,
+  "summe_r": -1.01,
+  "trefferquote": 0.0,
+  "summe_eur": -4.77,
+  "je_markt": {
+   "GOLD": {
+    "trades": 1,
+    "summe_r": -1.012
+   }
+  },
+  "urteil": "läuft (1 von 40 Trades)"
+ },
+ "letzte_trades": [
   {
    "id": "GOLD 2026-12-29T15:30",
    "markt": "GOLD",
    "epic": "GOLD",
    "richtung": -1,
+   "grenze": "2026-12-29 15:30:00",
+   "dealId": "00000000-7dc9-6b2c-049c-a0c30015549e",
+   "size": 0.24,
    "entry": 3562.64,
    "stop": 3583.76,
-   "ziel": 3487.58,
-   "size": 0.24,
    "dist": 21.37434,
    "opened_utc": "2026-12-29T15:32:22",
-   "bis_utc": "2027-01-05 15:30:00"
+   "spaet_min": 2.4,
+   "kerzen": null,
+   "seite": "Verkauf",
+   "exit": 3583.87,
+   "grund": "stop",
+   "closed_utc": "2026-12-31T14:09:29",
+   "naechte": 2,
+   "r_roh": -0.993,
+   "gebuehr_r": 0.018,
+   "r": -1.012,
+   "pnl_waehrung": -5.1,
+   "pnl_eur": -4.77
   }
  ],
- "zusammenfassung": {
-  "trades": 0,
-  "pf_r": null,
-  "summe_r": 0.0,
-  "trefferquote": null,
-  "summe_eur": 0.0,
-  "je_markt": {},
-  "urteil": "läuft (0 von 40 Trades)"
- },
- "letzte_trades": [],
  "blick": {
   "GOLD": {
-   "kurs": 3562.39
+   "kurs": 3589.3
   }
  }
 }

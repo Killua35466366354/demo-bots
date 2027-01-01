@@ -2,45 +2,34 @@
  "format": 1,
  "start": "2026-12-25T19:06:06",
  "kopien": {},
- "gesehen": {},
- "summe_eur": -0.16,
- "summe_r": 0.1972,
- "trades": 2,
- "hoechst": 500.71,
+ "gesehen": {
+  "00000000-7e21-00cc-049c-701a0015549e": {
+   "bot": "gold-zonen",
+   "zeit": "2026-12-31T15:03:20",
+   "grund": "Kurs schlechter als beim ersten Kauf"
+  }
+ },
+ "summe_eur": 3.98,
+ "summe_r": 1.368,
+ "trades": 5,
+ "hoechst": 504.67,
  "beobachtet": {
-  "00000000-7db8-6f9e-049c-70210015549e": {
-   "quelle": "gold-grossbox",
+  "00000000-7e21-00cc-049c-701a0015549e": {
+   "quelle": "gold-zonen",
    "epic": "GOLD",
    "richtung": -1,
-   "entry": 3590.3,
-   "stop": 3617.61,
-   "dist": 27.31,
-   "opened_utc": "2026-12-29T12:01:54",
-   "bis": "2026-12-29T19:40:00"
-  },
-  "00000000-7db9-b63d-049c-70210015549e": {
-   "quelle": "gold-grossbox",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3577.68,
-   "stop": 3598.75,
-   "dist": 21.07,
-   "opened_utc": "2026-12-29T14:46:58",
-   "bis": "2026-12-29T19:40:00"
-  },
-  "00000000-7da1-07a1-049c-701e0015549e": {
-   "quelle": "gold-ausbruch4h",
-   "epic": "GOLD",
-   "richtung": -1,
-   "entry": 3545.7,
-   "stop": 3626.25,
-   "dist": 80.55,
-   "opened_utc": "2026-12-29T19:02:07",
-   "bis": "2026-12-29T19:40:00"
+   "entry": 3581.68,
+   "stop": 3594.9,
+   "dist": 13.22,
+   "opened_utc": "2026-12-31T14:09:18",
+   "bis": "2026-12-31T14:50:00",
+   "tief_ab": "2026-12-31T14:15:00",
+   "signal_ab": "2026-12-31T14:55:00",
+   "erledigt": "2026-12-31T15:03:20"
   }
  },
  "vorab": "VORAB_nachlegen_bot.yaml",
- "stand": "2026-12-29T19:47:24",
+ "stand": "2026-12-31T18:02:32",
  "versuche": {},
  "standby": null,
  "hedging_versuch": "2026-12-25T19:06:06",

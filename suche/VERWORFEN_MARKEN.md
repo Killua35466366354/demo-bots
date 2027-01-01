@@ -1,7 +1,7 @@
 # Marken zum Verworfen-Archiv
 
-Von 553 Einträgen in `suche/VERWORFEN.md` lassen sich 239 mit Trades und Gewinnfaktor einordnen. 141 davon sind klar
-schlecht, 87 hatten zu wenig Daten für ein sicheres Nein.
+Von 571 Einträgen in `suche/VERWORFEN.md` lassen sich 241 mit Trades und Gewinnfaktor einordnen. 141 davon sind klar
+schlecht, 89 hatten zu wenig Daten für ein sicheres Nein.
 
 - **Klar schlecht:** Selbst mit viel Pech im Test liegt der wahre Vorteil unter 0,15 R je Trade. Nicht wieder testen.
 - **Zu wenig Daten:** Der Test hatte unter etwa 620 Trades und konnte einen kleinen Vorteil nicht sicher erkennen. Das
@@ -11,7 +11,7 @@ schlecht, 87 hatten zu wenig Daten für ein sicheres Nein.
 
 Gerechnet mit `suche/beweiskraft.py` (Funktion `marke`), grobe Umrechnung mit 1,5 R Streuung je Trade. Für Regeln mit sehr
 vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur einen laufenden Bot verändern
-(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (230) bekommen keine Marke. Diese Datei baut
+(69), Tests in Prozent (15) und Einträge ohne beide Zahlen (246) bekommen keine Marke. Diese Datei baut
 `strategie-katalog/marken_bauen.py` im Projektordner, nie von Hand ändern.
 
 ## Zu wenig Daten
@@ -31,6 +31,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | Chancenfenster auf zehn Coins | 435 | 1,60 |
 | Nach einer Zolldrohung von Trump kaufen | 35 | 1,58 |
 | Geduld mit sinkendem Ziel | 463 | 1,53 |
+| gold-cb Idee 81: weitere Bestätigungen zum 15-Minuten-Einstieg (Idee 18) | 62 | 1,52 |
 | Gold nach einem plötzlichen Sprung mit der Bewegung gehen | 212 | 1,48 |
 | Kupfer gegen seine letzten vier Wochen, nur wenn Gold still ist | 103 | 1,45 |
 | Gold-Sprung mit sichtbarem Grund, mit der Bewegung gehen | 140 | 1,44 |
@@ -50,6 +51,7 @@ vielen kleinen Gewinnen (Geduld-Familie) passt sie nicht gut. Einträge, die nur
 | VIX-Sprung mit Geduld-Ausstieg | 124 | 1,33 |
 | Ruhiger Termin-Bot: Tag vor einem Börsenfeiertag und Tag vor dem EZB-Entscheid | 140 | 1,33 |
 | Scalping-Runde 2: Tokio-Fix, Londoner Fix, Eröffnungskerze, letzte halbe Stunde, US-Zahlen | 143 | 1,33 |
+| Gold weit weg vom 20-Tage-Schnitt, mit der Bewegung (Umkehr von weit-weg-zurück) | 90 | 1,32 |
 | Gold-Ausbruch nach dreimal hoch und runter im Handelstag | 206 | 1,31 |
 | 4-Std.-Ausbruch mit Ziel 1 R | 393 | 1,30 |
 | Vorhersage-Modell mit mehr Merkmalen, strenger | 601 | 1,30 |

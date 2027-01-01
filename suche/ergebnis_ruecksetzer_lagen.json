@@ -1,0 +1,534 @@
+{
+ "abstand": {
+  "faelle": 86,
+  "aufteilungen": 132,
+  "staerke": 2.045,
+  "p_allein": 0.026598670066496674,
+  "p": 0.6905154742262887,
+  "fund_je_100": {
+   "0.1": 2,
+   "0.2": 9,
+   "0.3": 30,
+   "0.4": 66
+  },
+  "ab2022": {
+   "ohne": {
+    "trades": 136,
+    "summe_r": 12.983,
+    "je_trade_r": 0.0955,
+    "pf": 1.89,
+    "rueckgang_r": 3.377
+   },
+   "mit": {
+    "trades": 124,
+    "summe_r": 15.094,
+    "je_trade_r": 0.1217,
+    "pf": 2.461,
+    "rueckgang_r": 2.749
+   },
+   "kauf_gut": {
+    "trades": 89,
+    "summe_r": 12.766,
+    "je_trade_r": 0.1434,
+    "pf": 2.661,
+    "rueckgang_r": 2.749
+   },
+   "kauf_schlecht": {
+    "trades": 12,
+    "summe_r": -2.111,
+    "je_trade_r": -0.1759,
+    "pf": 0.504,
+    "rueckgang_r": 2.377
+   }
+  },
+  "vergleich": {
+   "ohne": {
+    "trades": 68,
+    "summe_r": 0.062,
+    "je_trade_r": 0.0009,
+    "pf": 1.005,
+    "rueckgang_r": 5.099
+   },
+   "mit": {
+    "trades": 54,
+    "summe_r": 0.694,
+    "je_trade_r": 0.0129,
+    "pf": 1.066,
+    "rueckgang_r": 5.099
+   },
+   "kauf_gut": {
+    "trades": 46,
+    "summe_r": 0.574,
+    "je_trade_r": 0.0125,
+    "pf": 1.056,
+    "rueckgang_r": 5.099
+   },
+   "kauf_schlecht": {
+    "trades": 14,
+    "summe_r": -0.631,
+    "je_trade_r": -0.0451,
+    "pf": 0.793,
+    "rueckgang_r": 2.03
+   }
+  },
+  "ungesehen": {
+   "ohne": {
+    "trades": 51,
+    "summe_r": 10.086,
+    "je_trade_r": 0.1978,
+    "pf": 2.911,
+    "rueckgang_r": 2.069
+   },
+   "mit": {
+    "trades": 46,
+    "summe_r": 7.637,
+    "je_trade_r": 0.166,
+    "pf": 2.453,
+    "rueckgang_r": 2.069
+   },
+   "kauf_gut": {
+    "trades": 38,
+    "summe_r": 7.559,
+    "je_trade_r": 0.1989,
+    "pf": 2.632,
+    "rueckgang_r": 2.069
+   },
+   "kauf_schlecht": {
+    "trades": 5,
+    "summe_r": 2.449,
+    "je_trade_r": 0.4898,
+    "pf": 100.955,
+    "rueckgang_r": 0.024
+   }
+  },
+  "corona2020": {
+   "ohne": {
+    "trades": 20,
+    "summe_r": -3.473,
+    "je_trade_r": -0.1736,
+    "pf": 0.506,
+    "rueckgang_r": 4.179
+   },
+   "mit": {
+    "trades": 17,
+    "summe_r": -3.185,
+    "je_trade_r": -0.1873,
+    "pf": 0.471,
+    "rueckgang_r": 3.719
+   },
+   "kauf_gut": {
+    "trades": 13,
+    "summe_r": -2.854,
+    "je_trade_r": -0.2195,
+    "pf": 0.456,
+    "rueckgang_r": 3.389
+   },
+   "kauf_schlecht": {
+    "trades": 3,
+    "summe_r": -0.288,
+    "je_trade_r": -0.0961,
+    "pf": 0.715,
+    "rueckgang_r": 1.013
+   }
+  },
+  "huerden": {
+   "trades_100": true,
+   "pf_1_2": true,
+   "kosten_1_5": true,
+   "haelfte_1": true,
+   "haelfte_2": true,
+   "2026": true,
+   "summe_nicht_kleiner": true,
+   "ungesehen_gleiche_richtung": false
+  },
+  "pf_kosten_1_5": 2.247,
+  "holm": false,
+  "holm_noetig": 0.0125,
+  "bestanden": false,
+  "kandidat": false
+ },
+ "rueckgang": {
+  "faelle": 86,
+  "aufteilungen": 132,
+  "staerke": 1.479,
+  "p_allein": 0.07654617269136543,
+  "p": 0.9813009349532523,
+  "fund_je_100": {
+   "0.1": 2,
+   "0.2": 7,
+   "0.3": 23,
+   "0.4": 54
+  },
+  "ab2022": {
+   "ohne": {
+    "trades": 136,
+    "summe_r": 12.983,
+    "je_trade_r": 0.0955,
+    "pf": 1.89,
+    "rueckgang_r": 3.377
+   },
+   "mit": {
+    "trades": 116,
+    "summe_r": 13.163,
+    "je_trade_r": 0.1135,
+    "pf": 2.17,
+    "rueckgang_r": 2.701
+   },
+   "kauf_gut": {
+    "trades": 81,
+    "summe_r": 10.834,
+    "je_trade_r": 0.1338,
+    "pf": 2.259,
+    "rueckgang_r": 2.701
+   },
+   "kauf_schlecht": {
+    "trades": 20,
+    "summe_r": -0.179,
+    "je_trade_r": -0.009,
+    "pf": 0.946,
+    "rueckgang_r": 2.685
+   }
+  },
+  "vergleich": {
+   "ohne": {
+    "trades": 68,
+    "summe_r": 0.062,
+    "je_trade_r": 0.0009,
+    "pf": 1.005,
+    "rueckgang_r": 5.099
+   },
+   "mit": {
+    "trades": 55,
+    "summe_r": 3.261,
+    "je_trade_r": 0.0593,
+    "pf": 1.405,
+    "rueckgang_r": 2.809
+   },
+   "kauf_gut": {
+    "trades": 47,
+    "summe_r": 3.142,
+    "je_trade_r": 0.0668,
+    "pf": 1.404,
+    "rueckgang_r": 2.682
+   },
+   "kauf_schlecht": {
+    "trades": 13,
+    "summe_r": -3.199,
+    "je_trade_r": -0.2461,
+    "pf": 0.419,
+    "rueckgang_r": 4.075
+   }
+  },
+  "ungesehen": {
+   "ohne": {
+    "trades": 51,
+    "summe_r": 10.086,
+    "je_trade_r": 0.1978,
+    "pf": 2.911,
+    "rueckgang_r": 2.069
+   },
+   "mit": {
+    "trades": 41,
+    "summe_r": 4.682,
+    "je_trade_r": 0.1142,
+    "pf": 1.891,
+    "rueckgang_r": 2.069
+   },
+   "kauf_gut": {
+    "trades": 33,
+    "summe_r": 4.604,
+    "je_trade_r": 0.1395,
+    "pf": 1.994,
+    "rueckgang_r": 2.069
+   },
+   "kauf_schlecht": {
+    "trades": 10,
+    "summe_r": 5.404,
+    "je_trade_r": 0.5404,
+    "pf": 221.559,
+    "rueckgang_r": 0.024
+   }
+  },
+  "corona2020": {
+   "ohne": {
+    "trades": 20,
+    "summe_r": -3.473,
+    "je_trade_r": -0.1736,
+    "pf": 0.506,
+    "rueckgang_r": 4.179
+   },
+   "mit": {
+    "trades": 11,
+    "summe_r": -1.074,
+    "je_trade_r": -0.0976,
+    "pf": 0.639,
+    "rueckgang_r": 1.798
+   },
+   "kauf_gut": {
+    "trades": 7,
+    "summe_r": -0.743,
+    "je_trade_r": -0.1061,
+    "pf": 0.661,
+    "rueckgang_r": 1.361
+   },
+   "kauf_schlecht": {
+    "trades": 9,
+    "summe_r": -2.399,
+    "je_trade_r": -0.2666,
+    "pf": 0.409,
+    "rueckgang_r": 4.063
+   }
+  },
+  "huerden": {
+   "trades_100": true,
+   "pf_1_2": true,
+   "kosten_1_5": true,
+   "haelfte_1": true,
+   "haelfte_2": true,
+   "2026": true,
+   "summe_nicht_kleiner": true,
+   "ungesehen_gleiche_richtung": false
+  },
+  "pf_kosten_1_5": 2.001,
+  "holm": false,
+  "holm_noetig": 0.05,
+  "bestanden": false,
+  "kandidat": false
+ },
+ "nahe_hoch": {
+  "faelle": 79,
+  "aufteilungen": 146,
+  "staerke": 1.962,
+  "p_allein": 0.025148742562871855,
+  "p": 0.8026598670066497,
+  "fund_je_100": {
+   "0.1": 4,
+   "0.2": 44,
+   "0.3": 94,
+   "0.4": 100
+  },
+  "ab2022": {
+   "ohne": {
+    "trades": 45,
+    "summe_r": 6.118,
+    "je_trade_r": 0.1359,
+    "pf": 3.137,
+    "rueckgang_r": 1.176
+   },
+   "mit": {
+    "trades": 22,
+    "summe_r": 5.649,
+    "je_trade_r": 0.2568,
+    "pf": 9.741,
+    "rueckgang_r": 0.222
+   },
+   "kauf_gut": {
+    "trades": 22,
+    "summe_r": 5.649,
+    "je_trade_r": 0.2568,
+    "pf": 9.741,
+    "rueckgang_r": 0.222
+   },
+   "kauf_schlecht": {
+    "trades": 23,
+    "summe_r": 0.468,
+    "je_trade_r": 0.0204,
+    "pf": 1.211,
+    "rueckgang_r": 1.216
+   }
+  },
+  "vergleich": {
+   "ohne": {
+    "trades": 45,
+    "summe_r": 2.175,
+    "je_trade_r": 0.0483,
+    "pf": 1.573,
+    "rueckgang_r": 0.964
+   },
+   "mit": {
+    "trades": 24,
+    "summe_r": 2.108,
+    "je_trade_r": 0.0878,
+    "pf": 2.152,
+    "rueckgang_r": 1.161
+   },
+   "kauf_gut": {
+    "trades": 24,
+    "summe_r": 2.108,
+    "je_trade_r": 0.0878,
+    "pf": 2.152,
+    "rueckgang_r": 1.161
+   },
+   "kauf_schlecht": {
+    "trades": 21,
+    "summe_r": 0.068,
+    "je_trade_r": 0.0032,
+    "pf": 1.034,
+    "rueckgang_r": 1.264
+   }
+  },
+  "ungesehen": {
+   "ohne": {
+    "trades": 33,
+    "summe_r": 2.58,
+    "je_trade_r": 0.0782,
+    "pf": 1.96,
+    "rueckgang_r": 1.161
+   },
+   "mit": {
+    "trades": 18,
+    "summe_r": 1.493,
+    "je_trade_r": 0.0829,
+    "pf": 1.932,
+    "rueckgang_r": 0.975
+   },
+   "kauf_gut": {
+    "trades": 18,
+    "summe_r": 1.493,
+    "je_trade_r": 0.0829,
+    "pf": 1.932,
+    "rueckgang_r": 0.975
+   },
+   "kauf_schlecht": {
+    "trades": 15,
+    "summe_r": 1.087,
+    "je_trade_r": 0.0724,
+    "pf": 2.003,
+    "rueckgang_r": 0.696
+   }
+  },
+  "corona2020": {
+   "ohne": {
+    "trades": 14,
+    "summe_r": 1.956,
+    "je_trade_r": 0.1397,
+    "pf": 3.978,
+    "rueckgang_r": 0.267
+   },
+   "mit": {
+    "trades": 7,
+    "summe_r": 0.649,
+    "je_trade_r": 0.0927,
+    "pf": 2.663,
+    "rueckgang_r": 0.258
+   },
+   "kauf_gut": {
+    "trades": 7,
+    "summe_r": 0.649,
+    "je_trade_r": 0.0927,
+    "pf": 2.663,
+    "rueckgang_r": 0.258
+   },
+   "kauf_schlecht": {
+    "trades": 7,
+    "summe_r": 1.307,
+    "je_trade_r": 0.1868,
+    "pf": 5.902,
+    "rueckgang_r": 0.267
+   }
+  },
+  "huerden": {
+   "trades_100": false,
+   "pf_1_2": true,
+   "kosten_1_5": true,
+   "haelfte_1": true,
+   "haelfte_2": true,
+   "2026": true,
+   "summe_nicht_kleiner": false,
+   "ungesehen_gleiche_richtung": true
+  },
+  "pf_kosten_1_5": 8.917,
+  "holm": false,
+  "holm_noetig": 0.0167,
+  "bestanden": false,
+  "kandidat": false
+ },
+ "einsatz_nach_lage": {
+  "ab2022": {
+   "fest": {
+    "trades": 181,
+    "summe_r": 19.101,
+    "je_trade_r": 0.1055,
+    "pf": 2.094,
+    "rueckgang_r": 3.321
+   },
+   "nach_lage": {
+    "trades": 181,
+    "summe_r": 38.337,
+    "je_trade_r": 0.2118,
+    "pf": 2.7,
+    "rueckgang_r": 5.783
+   },
+   "einsatz_im_mittel": 1.517,
+   "mehr_als_gleich_viel_einsatz_r": 9.369,
+   "summe_r_bei_gleichem_rueckgang": 22.016
+  },
+  "vergleich": {
+   "fest": {
+    "trades": 113,
+    "summe_r": 2.238,
+    "je_trade_r": 0.0198,
+    "pf": 1.129,
+    "rueckgang_r": 5.099
+   },
+   "nach_lage": {
+    "trades": 113,
+    "summe_r": 5.201,
+    "je_trade_r": 0.046,
+    "pf": 1.193,
+    "rueckgang_r": 10.198
+   },
+   "einsatz_im_mittel": 1.465,
+   "mehr_als_gleich_viel_einsatz_r": 1.924,
+   "summe_r_bei_gleichem_rueckgang": 2.6
+  },
+  "ungesehen": {
+   "fest": {
+    "trades": 84,
+    "summe_r": 12.665,
+    "je_trade_r": 0.1508,
+    "pf": 2.59,
+    "rueckgang_r": 2.129
+   },
+   "nach_lage": {
+    "trades": 84,
+    "summe_r": 19.95,
+    "je_trade_r": 0.2375,
+    "pf": 2.462,
+    "rueckgang_r": 4.531
+   },
+   "einsatz_im_mittel": 1.548,
+   "mehr_als_gleich_viel_einsatz_r": 0.349,
+   "summe_r_bei_gleichem_rueckgang": 9.374
+  },
+  "corona2020": {
+   "fest": {
+    "trades": 34,
+    "summe_r": -1.517,
+    "je_trade_r": -0.0446,
+    "pf": 0.803,
+    "rueckgang_r": 4.179
+   },
+   "nach_lage": {
+    "trades": 34,
+    "summe_r": -4.231,
+    "je_trade_r": -0.1244,
+    "pf": 0.666,
+    "rueckgang_r": 7.063
+   },
+   "einsatz_im_mittel": 1.441,
+   "mehr_als_gleich_viel_einsatz_r": -2.045,
+   "summe_r_bei_gleichem_rueckgang": -2.503
+  },
+  "p": 0.8255587220638968,
+  "huerden": {
+   "mehr_bei_gleichem_rueckgang_ab2022": false,
+   "vergleich_nicht_schlechter": true,
+   "ungesehen_gleiche_richtung": true
+  },
+  "holm": false,
+  "holm_noetig": 0.025,
+  "bestanden": false,
+  "kandidat": false
+ }
+}

@@ -1,10 +1,20 @@
 # Kombinierer, Stand 2027-01-01
 
-Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei +283 € nach 279 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 100 davon genommen und +1 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 90 Trades und +60 € gewesen. Nicht dabei ist pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +136 € nach 328 Trades und mit den Regeln eines echten Kontos −97 €.
+Die Demo-Bots der Gruppe zusammen als ein Konto mit 1.000 € und 10 € Risiko je Trade stehen bei −11 € nach 153 Trades. Mit den Regeln eines echten Kontos (höchstens 3 offene Trades, einer je Markt) hätte es 71 davon genommen und +32 € gebracht. Mit Margin-Ampel (höchstens 30 % des Kontos als Sicherheitsgeld gebunden) wären es 61 Trades und +100 € gewesen. Nicht dabei ist pine-k5, weil Kiron dort von Hand aussteigt. Mit diesen Trades sind es ohne Grenzen +283 € nach 279 Trades. Nicht dabei ist auch pine-tp3, weil dort die Verluste zu groß waren. Zählt man auch diese Trades mit, sind es ohne Grenzen +136 € nach 328 Trades und mit den Regeln eines echten Kontos −97 €.
 
 Ein Konto, ein Topf von 1.000 €, jeder Trade riskiert 10 € (1 R). Die Regeln stehen in suche/VORAB_schatten.yaml und suche/VORAB_kombinierer_margin.yaml (Margin-Ampel). Margin ist das Sicherheitsgeld, das der Broker für offene Trades festhält. Seit dem 22.12.2026 zählt dafür der erste Stop eines Trades, nicht der nachgezogene (suche/VORAB_kombinierer_margin_stop.yaml). Nur Demokonten, nur Auskunft, kein Bot liest diese Datei. Es zählen nur geschlossene Trades mit Stop. Schließt ein Trade, der noch offen ist, kann sich nachträglich ändern, welche anderen das Konto genommen hätte.
 
-## Gruppe aller Bots (wie im Demo-Vergleich), ohne pine-tp3
+## Gruppe aller Bots ohne Hand-Ausstiege, so zählt sie für echtes Geld
+
+| Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
+|---|---|---|---|---|---|---|
+| ohne Grenzen | 153 von 153 | – | −11 € | −178 € | −5 € (−0,6 %) | 2.892 € |
+| Regeln eines echten Kontos | 71 von 153 | schon genug offen 37, Markt schon belegt 43, Tagesstopp 2 | +32 € | −83 € | +16 € (1,6 %) | 1.831 € |
+| weitere Kontoregeln (nur Vergleich) | 114 von 153 | Markt schon belegt 34, Tagesstopp 5 | +22 € | −138 € | +11 € (1,1 %) | 2.892 € |
+| Kontoregeln mit Margin-Ampel 30 % | 61 von 153 | schon genug offen 36, Markt schon belegt 46, zu wenig Margin frei 10 | +100 € | −63 € | +50 € (5,0 %) | 307 € |
+| mit Margin-Ampel 50 % (nur Vergleich) | 63 von 153 | schon genug offen 36, Markt schon belegt 46, zu wenig Margin frei 8 | +95 € | −63 € | +48 € (4,8 %) | 361 € |
+
+## Zum Vergleich die Gruppe mit Kirons Hand-Ausstiegen (wie im Demo-Vergleich), ohne pine-tp3
 
 | Regeln | Trades genommen | verpasst | Summe | größter Rückgang | Schnitt je Monat | größte Margin |
 |---|---|---|---|---|---|---|

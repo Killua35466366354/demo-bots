@@ -30,12 +30,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Dieselben elf Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
+# Dieselben vierzehn Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
 BOTS = {"gold-cb": ("gold-state.json", "gold-trades.jsonl"), "r6-london-gbpusd": ("r6-bots/state.json", "r6-bots/trades.jsonl"),
         **{bot: (f"{bot}/state.json", f"{bot}/trades.jsonl") for bot in (
             "gold-staffel", "gold-zonen", "scalp-de40", "scalp-us100", "gold-grossbox", "gold-ausbruch4h", "welt-ausbruch4h",
-            "modell-indizes", "vix-sprung")}}
-FELDER = ("size", "stop", "stop_level", "tp", "ziel", "ziel_broker", "ziel_level", "offen")
+            "modell-indizes", "vix-sprung", "nachlegen", "band-ausbruch2h", "williams-us")}}
+FELDER = ("size", "stop", "stop_level", "tp", "ziel", "ziel_broker", "ziel_level", "offen",
+          "weg_seit")                   # steht nicht mehr in der Liste des Kontos, der Bot bucht den Schluss erst mit Beleg
 TAKT = 2                                 # Stunden
 NACHLAUF = timedelta(hours=3)            # so lange nach einem Schluss läuft der Takt noch weiter, falls die Kopie noch liegt
 TAGESLAUF = 6                            # Stunde in UTC, eine aus dem Takt

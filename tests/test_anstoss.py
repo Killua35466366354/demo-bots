@@ -43,7 +43,8 @@ def box(**teil):
 
 @pytest.mark.parametrize("neu,erwartet", [
     (BOX, False), ({**BOX, "letzter_lauf": "2"}, False),            # nur die Zeit des Laufs ist neu
-    (box(kurs=3570.0), False), (box(stop=3576.6), True), (box(offen=False), True), (box(ziel=3530.0), True), ({"offen": []}, True)])
+    (box(kurs=3570.0), False), (box(stop=3576.6), True), (box(offen=False), True), (box(ziel=3530.0), True), ({"offen": []}, True),
+    (box(weg_seit="2026-12-23T11:46:00+00:00"), True)])             # beim Broker schon zu, im Buch noch offen
 def test_nur_eine_aenderung_an_einer_position_zaehlt(repo, neu, erwartet):
     setze(repo, "gold-grossbox", neu)
     assert anstoss.weiter(["gold-grossbox"], False, MITTAG, repo) is erwartet
@@ -55,6 +56,17 @@ def test_erster_zustand(repo):
     assert not anstoss.geaendert("welt-ausbruch4h", repo) and not anstoss.geaendert("vix-sprung", repo)
     setze(repo, "welt-ausbruch4h", {"maerkte": {"GRXEUR": {"trade": {"dealId": "w", "stop": 1.0}}}})
     assert anstoss.geaendert("welt-ausbruch4h", repo)
+
+
+@pytest.mark.parametrize("bot,leer,voll", [
+    ("nachlegen", {"kopien": {}}, {"kopien": {"q1": {"dealId": "n", "quelle_deal": "q1", "stop": 1.0}}}),
+    ("band-ausbruch2h", {"maerkte": {"US100": {"trade": None}}}, {"maerkte": {"US100": {"trade": {"dealId": "b", "stop": 1.0}}}}),
+    ("williams-us", {"maerkte": {"US500": {"trade": None}}}, {"maerkte": {"US500": {"trade": {"dealId": "w", "stop": 1.0}}}})])
+def test_die_bots_der_zweiten_runde(repo, bot, leer, voll):
+    setze(repo, bot, leer)
+    assert not anstoss.weiter([bot], False, MITTAG, repo)
+    setze(repo, bot, voll)
+    assert anstoss.weiter([bot], False, MITTAG, repo) and anstoss.offen(bot, MITTAG, repo)
 
 
 def test_bei_london_zaehlen_die_anderen_bots_derselben_datei_nicht(repo):

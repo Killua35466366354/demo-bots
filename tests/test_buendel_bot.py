@@ -1370,3 +1370,69 @@ def test_zwei_stuecke_mit_demselben_stop_werden_am_ziel_unterschieden(tmp_path):
     assert len(b.posts()) == 2
     st, _, _ = lauf(b, j, now=JETZT + timedelta(minutes=15))
     assert len(b.posts()) == 2 and {q: k["dealId"] for q, k in st["kopien"].items()} == {q: k["dealId"] for q, k in alt["kopien"].items()}
+
+
+# ---- Mehrere Programme auf einem Konto (Gegenprobe vom 01.01.2027) ----
+
+def _lauf_von(b, ort, vorab, minuten, schreibe=True):
+    """Ein Lauf des Kopierers dieser Regeldatei, der danach sein Buch schreibt wie im 15-Minuten-Lauf."""
+    regel = bb.lade_regel(vorab)
+    b.uhr = JETZT + timedelta(minutes=minuten)
+    konten = type(b).accounts
+    b.accounts = lambda: [{**a, "accountName": regel["konto_name"]} if a["accountId"] == BUENDEL else a for a in konten(b)]
+    p = ort / bb.bot_id(regel) / "state.json"
+    st, log, fertig = bb.run(b, json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}, b.uhr, jdir=ort,
+                             konten_daten={"haupt": HAUPT}, regel=regel, vorab=vorab)
+    if schreibe:
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(json.dumps(st), encoding="utf-8")
+    return st, log, fertig
+
+
+def _gold_cb(b, ort, deal="G1"):
+    b.pos[HAUPT]["G1"] = {"dealId": "G1", "epic": "GOLD", "direction": "BUY", "level": 4000.0, "size": 1, "stopLevel": 3980.0, "profitLevel": 4040.0,
+                          "createdDateUTC": (JETZT - timedelta(minutes=4)).strftime("%Y-%m-%dT%H:%M:%S.120")}
+    (ort / "gold-state.json").write_text(json.dumps({"open_trade": {"dealId": deal} if deal else None}), encoding="utf-8")
+
+
+def test_ein_ruhendes_buendel_fasst_die_position_des_bot_kontos_nie_an(tmp_path, monkeypatch):
+    """Auf "Vortag USDJPY" kopiert ab dem 04.01.2027 ein anderes Programm dieselben Quellen mit demselben Stop und Ziel."""
+    monkeypatch.setattr(bb.standby_liste, "grund", lambda b: "ruht" if b in ("buendel9", "gold-buendel") else None)
+    b = Broker()
+    _gold_cb(b, tmp_path)
+    b.pos[BUENDEL]["ECHT"] = {**b.pos[HAUPT]["G1"], "dealId": "ECHT", "level": 4000.4, "size": 0.03,
+                              "createdDateUTC": (JETZT - timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S.500")}
+    st, _, _ = _lauf_von(b, tmp_path, bb.VORAB_GOLD, 0)
+    b.pos[HAUPT]["G1"]["stopLevel"] = 3995.0
+    _lauf_von(b, tmp_path, bb.VORAB_GOLD, 15)
+    (tmp_path / "gold-state.json").write_text(json.dumps({"open_trade": None}), encoding="utf-8")
+    _, _, fertig = _lauf_von(b, tmp_path, bb.VORAB_GOLD, 30)
+    assert not st["kopien"] and not fertig and b.pos[BUENDEL]["ECHT"]["stopLevel"] == 3980.0
+
+
+def test_der_zweite_kopierer_laesst_dem_ersten_seine_order_ohne_antwort(tmp_path, monkeypatch):
+    """Account 3, derselbe Schritt: V1 sendet und bekommt keine Antwort, die Position liegt. Sekunden später läuft die Gold-Karte."""
+    monkeypatch.setattr(bb, "V1_KONTO", BUENDEL)
+    b = Broker()
+    _gold_cb(b, tmp_path)
+    echt, einmal = b.confirm, [1]
+
+    def confirm(ref):
+        if einmal and einmal.pop():
+            raise RuntimeError("502 Bad Gateway")
+        return echt(ref)
+    b.confirm = confirm
+    _lauf_von(b, tmp_path, bb.VORAB_V1, 0)
+    karte, _, _ = _lauf_von(b, tmp_path, bb.VORAB_KARTE, 0.3)
+    v1, _, _ = _lauf_von(b, tmp_path, bb.VORAB_V1, 15)
+    assert v1["kopien"]["G1"]["dealId"] == "K1" and "K1" not in {k["dealId"] for k in karte["kopien"].values()}
+
+
+def test_nach_verlorenem_stand_nimmt_kein_kopierer_die_position_eines_anderen(tmp_path, monkeypatch):
+    """Nur V1 hatte gekauft. Mit der Nachricht hätte diesen Trade nach seiner Regel nie genommen und darf ihn auch nicht übernehmen."""
+    monkeypatch.setattr(bb, "V1_KONTO", BUENDEL)
+    b = Broker()
+    _gold_cb(b, tmp_path)
+    _lauf_von(b, tmp_path, bb.VORAB_V1, 0, schreibe=False)
+    st, log, _ = _lauf_von(b, tmp_path, bb.VORAB_NACHRICHT, 15)
+    assert not st["kopien"] and "kann aber auch" in st["gesehen"]["G1"]["grund"] and len(b.posts()) == 1

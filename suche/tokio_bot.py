@@ -255,8 +255,12 @@ class Lauf(kb.Lauf):
         pos = [(s, p["position"]) for s in n["seiten"] for p in hier
                if str(p["position"].get("dealId")) not in kennt and _gehoert(p["position"], n["orders"][s], s)]
         if pos and not offen:
-            gefunden = True
-            self.position_uebernehmen(n["orders"][pos[0][0]], *pos[0])
+            seite, p = pos[0]
+            o, deal, andere = n["orders"][seite], str(p.get("dealId")), [s for s in n["seiten"] if s != seite]
+            # Fehlt auch die andere Order, löste sie vorher aus und ist schon zu: erst buchen, und diese Position ist die zweite (wie orders_pruefen)
+            gefunden = not andere or bool(self.zwischen_zwei_laeufen(n["orders"], andere, ohne=deal))
+            self.position_uebernehmen({**o, "zweite": True} if andere and (gefunden or n["orders"][andere[0]]["dealId"]) else o, seite, p)
+            n.update(seiten=andere or n["seiten"], ohne=deal)
         else:
             gefunden = self.zwischen_zwei_laeufen(n["orders"], n["seiten"], ohne=n["ohne"])
             self.mst["trade"] = offen
@@ -439,13 +443,15 @@ class Lauf(kb.Lauf):
                     self.merke_rest(orders, "long")
                 return self.warte("Stop-Orders nicht angenommen")
             orders[seite] = {**plan, "dealId": str(r6.deal_id(res)), "level": level, "stop": stop, "ziel": None}
-        self.mst["orders"], self.mst["versuch"] = orders, None
+        # Neue Orders mit denselben Kursen: Löst eine aus, gehört ihre Position zu ihnen und nicht zu einem alten Versuch (nachsehen)
+        self.mst["orders"], self.mst["versuch"], self.mst["nachsehen"] = orders, None, None
         self.tag_fertig("Stop-Orders liegen", **info)
         self.ev("Stop-Orders gelegt", long=long, short=short, size=plan["size"], **info)
 
     def nachholen(self, seite: str, stop: float, plan: dict, info: dict) -> None:
         """Der Kurs steht schon außerhalb der Spanne: sofort zum Markt, höchstens eine Order am Tag."""
         self.tag_fertig("Ausbruch nachgeholt", **info)
+        self.mst["nachsehen"] = None        # wie in stop_orders
         d = SEITEN[seite]
         vorher = {str(x["position"].get("dealId")) for x in self.client.positions()}
         offen = {**plan, "richtung": d, "stop": stop, "seite": seite, "seit": self.stamp, "vorher": sorted(vorher),

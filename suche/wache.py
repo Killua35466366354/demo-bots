@@ -104,6 +104,8 @@ HERZ = ("gold-cb", "gold-ausbruch4h", "gold-ausbruch4h-vier", "welt-ausbruch4h",
         "vix-sprung", "williams-us", "tokio-usdjpy", "scalp-de40", "scalp-us100", "pine-k5", "uebung-coinbase", "uebung-gold-hoch15",
         "uebung-gold-schub", "uebung-krypto-band4h", "uebung-krypto-us100", "oel-schock", "band-ausbruch2h", "us100-vorboerse")
 HERZ_FRIST = timedelta(hours=96)           # ohne Samstag und Sonntag, so bleiben Ostern, Weihnachten und die goldene Woche in Tokio still
+# Diese beiden schreiben bei offenem Trade nichts. Er darf sieben Tage (suche/VORAB_uebung_gold_hoch15.yaml) und fünf Handelstage liegen.
+HERZ_LANG = {"uebung-gold-hoch15": timedelta(hours=168), "oel-schock": timedelta(hours=168)}
 
 
 # ---------- Siegel ----------
@@ -335,7 +337,7 @@ def herzschlag(root: Path, stamp: str) -> dict[str, dict]:
     for bot in HERZ if jetzt else ():
         stand = lesen(root / "journal" / ("gold-state.json" if bot == "gold-cb" else f"{bot}/state.json"))
         still = [f"{k + ' ' if k else ''}seit {z:%Y-%m-%d %H:%M} UTC" for k, z in sorted(zuletzt_geprueft(stand).items())
-                 if werktags(z, jetzt) >= HERZ_FRIST]
+                 if werktags(z, jetzt) >= HERZ_LANG.get(bot, HERZ_FRIST)]
         if still and not stand.get("standby"):
             out[bot] = {"frist": 0, "grund": "keine Kerze und kein Tag mehr geprüft, " + ", ".join(still)}
     return out

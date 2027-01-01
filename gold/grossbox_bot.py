@@ -268,6 +268,9 @@ class Lauf:
         for tr in self.st["offen"]:
             d = tr["richtung"]
             for teil in tr["teile"]:
+                if teil.get("geschaetzt") and teil["dealId"] in pos:      # die Liste war einmal leer, das Stück liegt noch da
+                    teil.update(offen=True, geschaetzt=False, exit=None, grund=None, closed_utc=None)
+                    self.ev("Teil doch noch beim Broker", trade=tr["id"], dealId=teil["dealId"])
                 if not teil["offen"]:
                     continue
                 if teil["dealId"] in pos:                  # Stop und Ziel so, wie sie beim Broker stehen
@@ -474,7 +477,7 @@ class Lauf:
                     ziele=[None if a is None else round(a, 2) for a in abst])
             return
         for nr, (size, abstand) in enumerate(zip(sizes, abst), start=1):
-            vorher = {str(p["position"].get("dealId")) for p in gold}
+            vorher = {str(p["position"].get("dealId")) for p in gold} | {t["dealId"] for t in tr["teile"]}      # die Liste kann hinken
             order = {"size": size, "stop_dist": round(dist, 2),
                      "tp_dist": None if abstand is None else round(max(abstand, q.min_dist or 0), 2)}
             try:

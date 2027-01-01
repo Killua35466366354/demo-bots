@@ -189,6 +189,26 @@ def nachbar_kopien(eigen: str, konto_name: str, jdir: Path = J) -> list[dict]:
     return [k for b in andere for k in fremde_kopien(eigen, jdir, (b,)).values()]
 
 
+def nachbar_versuche(eigen: str, konto_name: str, jdir: Path = J) -> list[dict]:
+    """Die Orders der anderen Kopierer dieses Kontos, auf die noch keine Antwort kam. Ihre Position kann schon liegen, steht aber in keinem Buch."""
+    out: list[dict] = []
+    for b in ALLE_KOPIERER:
+        if b == eigen or _norm(KONTO_NAME if b in BUENDEL else V1_KONTO_NAME) != _norm(konto_name):
+            continue
+        pfad = jdir / b / "state.json"
+        with contextlib.suppress(OSError, ValueError, AttributeError):
+            daten = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
+            out += [k for k in (daten.get("versuche") or {}).values() if isinstance(k, dict)]
+    return out
+
+
+def kopieren_auch(eigen: str, konto_name: str, quelle: str) -> list[str]:
+    """Die anderen Kopierer dieses Kontos, die nicht ruhen und dieselbe Quelle kopieren. Eine Position ohne Buch kann dann auch ihre sein."""
+    regeln = [lade_regel(p) for p in LAUFENDE_REGELN]
+    return [bot_id(r) for r in regeln if bot_id(r) != eigen and _norm(r.get("konto_name")) == _norm(konto_name)
+            and quelle in (r.get("mitglieder") or {}) and not standby_liste.grund(bot_id(r))]
+
+
 def konto_id(konten_daten: dict | None = None) -> str:
     """Die volle Kontonummer von "Vortag USDJPY" aus journal/konten.json, gesucht nach dem Namen. Leer, wenn es das
     Konto dort nicht genau einmal gibt. Die Nummer wird nie abgetippt und nie ausgegeben."""
@@ -429,6 +449,7 @@ class Lauf:
         self.kontenliste: set[str] = set()  # alle Konten, die der Broker nennt, für die Endung unter quelle_konto
         self.fremde: dict[str, dict] = {}   # offene Kopien der anderen Bündel auf diesem Konto (fremde_kopien)
         self.nachbar: list[dict] = []       # offene Kopien aller Kopierer auf diesem Konto (nachbar_kopien)
+        self.nachbar_offen: list[dict] = [] # Orders der anderen Kopierer ohne Antwort (nachbar_versuche)
         self.doppelt = bool((regel.get("kopieren") or {}).get("doppelt_auf_konto"))    # Verbund-Bot: auch, was V1 dort kopiert
         self.erster_lauf = not (state or {}).get("start")
         self.log: list[dict] = []
@@ -745,8 +766,11 @@ class Lauf:
 
     def uebernehmen(self, deals: list[dict], quell_pos: dict, eigene: dict) -> None:
         """Eine Position dieses Kontos, die in keinem Buch steht und genau zu einem offenen Trade einer Quelle passt (Markt, Richtung,
-        Stop, Ziel, nach der Quelle eröffnet): Die Order ging durch, aber der Stand des Laufs ging verloren. Er führt sie als Kopie, statt sie liegen zu lassen oder den Trade ein zweites Mal zu kopieren. Passen mehrere, kopiert er
-        nichts und lässt alle liegen, der Abgleich meldet sie."""
+        Stop, Ziel, nach der Quelle eröffnet): Die Order ging durch, aber der Stand des Laufs ging verloren. Er führt sie als Kopie, statt
+        sie liegen zu lassen oder den Trade ein zweites Mal zu kopieren. Passen mehrere oder kann sie auch einem anderen Kopierer dieses
+        Kontos gehören, kopiert er nichts und lässt alle liegen, der Abgleich meldet sie. Was zu einer Order eines anderen Kopierers passt,
+        auf die noch keine Antwort kam, gehört ihm: Er findet sie im nächsten Lauf selbst (unklare)."""
+        seine = {did for did in eigene for k in self.nachbar_offen if passende_position(k, {did: eigene[did]}, set(), self.sperr)}
         for d in deals:
             qd, p = d["dealId"], quell_pos.get(d["dealId"])
             if p is None or qd in {*self.st["kopien"], *self.st["fertig"], *self.st["gesehen"]}:
@@ -756,7 +780,7 @@ class Lauf:
             auf = _zeit(pos.get("createdDateUTC")) if pos.get("createdDateUTC") else None
             if not epic or epic in self.sperr or stop is None or auf is None:
                 continue
-            vergeben, ziel = {k["dealId"] for k in self.st["kopien"].values()} | self.fremd, _num(pos.get("profitLevel"))
+            vergeben, ziel = {k["dealId"] for k in self.st["kopien"].values()} | self.fremd | seine, _num(pos.get("profitLevel"))
             passt = []
             for did, e in eigene.items():
                 ep, em = e.get("position") or {}, e.get("market") or {}
@@ -770,6 +794,10 @@ class Lauf:
                 continue
             if len(passt) > 1:
                 self.merke(qd, d["bot"], f"{len(passt)} Positionen ohne Buch passen dazu, nachsehen")
+                continue
+            andere = kopieren_auch(self.bot_id, self.konto_name, d["bot"])
+            if andere:
+                self.merke(qd, d["bot"], f"Position ohne Buch passt dazu, kann aber auch {', '.join(andere)} gehören, nachsehen")
                 continue
             did, ep, da = passt[0]
             try:
@@ -786,7 +814,9 @@ class Lauf:
                 "risiko_eur": round(size * abs(entry - stop) * euro_je_punkt(q), 2), "dealId": did, "entry": entry,
                 "stop_start": _num(ep.get("stopLevel")), "stop_quelle": stop, "ziel_quelle": ziel, "quelle_konto": _kurz(d["konto"]),
                 "lot": q.lot, "eur_rate": q.eur_rate, "opened_utc": da.strftime(FMT), "quelle_opened_utc": auf.strftime(FMT),
-                "uebernommen": self.stamp}
+                "uebernommen": self.stamp,
+                # ohne den alten Plan, aber so, dass die Zählung je Trade und in Prozent vom Konto ihn mitnimmt
+                **({self.plan_feld: {"trade": str(d.get("trade") or qd), "konto_eur": self.stand()}} if self.einsatz is not None else {})}
             self.ev("Position ohne Buch übernommen", quelle=d["bot"], quelle_deal=qd, dealId=did, epic=epic, size=size, entry=entry)
 
     # ---- Standby ----
@@ -956,6 +986,7 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
             k["quelle_konto"] = _kurz(k["quelle_konto"])
     lauf.fremde = fremde_kopien(lauf.bot_id, jdir, lauf.nachbarn)
     lauf.nachbar = nachbar_kopien(lauf.bot_id, konto_name, jdir)
+    lauf.nachbar_offen = nachbar_versuche(lauf.bot_id, konto_name, jdir)
     lauf.neue_regel(Path(vorab).name)
     lauf.st.setdefault("versuche", {})
     if not konto or konto.endswith(HAUPT_ENDUNG):
@@ -1001,11 +1032,12 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
         lauf.unklare(eigene)
         lauf.nachpruefen(gebucht, eigene, deals)
         lauf.fuehren(deals, gelesen, quell_pos, konten_ok, eigene)
-        lauf.uebernehmen(deals, quell_pos, eigene)
+        ruht = lauf.standby()
+        if not ruht:                                     # wer ruht, öffnet nichts: Was ohne Buch daliegt, ist nicht seins (Probe des Bot-Kontos)
+            lauf.uebernehmen(deals, quell_pos, eigene)
         if regel.get("karte") or regel.get("plan"):
             lauf.einsatz.vorbereiten(jdir)
         neu = [d for d in deals if d["dealId"] not in {*lauf.st["kopien"], *lauf.st["gesehen"], *lauf.st["fertig"], *lauf.warten}]
-        ruht = lauf.standby()
         if neu:
             if ruht:                                     # auch der Hedging-Schalter des Kontos bleibt, wie er ist
                 for d in neu:

@@ -493,6 +493,14 @@ def test_ein_stiller_markt_neben_einem_laufenden_und_gold_cb_ohne_frische_kerze(
     assert "gold-cb läuft" in _herz(tmp_path, "gold-cb", {"last_bar": "2026-12-10T21:00:00"}, "2026-12-16T21:15Z")
 
 
+def test_zwei_bots_duerfen_mit_offenem_trade_laenger_schweigen(tmp_path):
+    for bot, markt in (("oel-schock", "OIL_CRUDE"), ("uebung-gold-hoch15", "GOLD")):
+        stand = {"maerkte": {markt: {"letzte_grenze": "2027-01-11 14:30:00", "trade": {"dealId": "D1"}}}}
+        assert _herz(tmp_path, bot, stand, "2027-01-15T21:05Z") == "jeder Bot kann handeln"       # fünfter Handelstag, Ausstieg
+        assert _herz(tmp_path, bot, stand, "2027-01-19T12:00Z") == "jeder Bot kann handeln"
+        assert f"{bot} läuft, kann aber" in _herz(tmp_path, bot, stand, "2027-01-20T14:30Z")
+
+
 def test_feiertage_standby_und_ein_neuer_bot_sind_still(tmp_path):
     ruhig = "jeder Bot kann handeln"
     assert _herz(tmp_path, "gold-cb", {"last_bar": "2026-12-24T18:00:00"}, "2026-12-28T00:15Z") == ruhig               # Weihnachten

@@ -314,6 +314,23 @@ def test_positionen_nach_der_order_nicht_lesbar(welt):
     assert [x["event"] for x in log].count("Positionen nicht lesbar") == 2
 
 
+def test_teil_2_bekommt_nie_die_nummer_von_teil_1(welt):
+    """Nach Teil 1 ist die Liste nicht lesbar, nach Teil 2 zeigt sie erst Teil 1. Neu ist er darin trotzdem nicht, der Bot kennt ihn schon."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    echt = k.positions
+
+    def positions():
+        n = sum(c[0] == "POST" for c in k.calls)
+        if n == 1:
+            raise RuntimeError("Netz weg")
+        return echt()[:1] if n == 2 else echt()
+
+    k.positions = positions
+    st, *_ = gb.run(k, {}, NOW)
+    assert {t["dealId"] for t in st["offen"][0]["teile"]} == set(k.pos) and len(k.pos) == 2
+
+
 @pytest.mark.parametrize("teil", [1, 2])
 def test_order_ohne_antwort_findet_der_naechste_lauf(welt, teil):
     """Bestätigung und Liste der Positionen kommen nicht, die Order ist aber durch. Der nächste Lauf führt die Position,
@@ -595,6 +612,24 @@ def test_teil_mit_ziel_ohne_schluss_gilt_nach_einer_stunde_als_stop(welt):
     st, *_ = gb.run(k, st, NOW + timedelta(minutes=75))
     teil = st["offen"][0]["teile"][0]
     assert (teil["offen"], teil["grund"], teil["geschaetzt"]) == (False, "stop", True) and "weg_seit" not in teil
+
+
+def test_eine_leere_liste_vergisst_kein_stueck(welt):
+    """Der Broker liefert einmal eine leere Liste. Teil 1 wartet auf seinen Schluss, Teil 2 gilt als Stop. Steht Teil 2 danach wieder
+    da, führt ihn der Bot weiter, sonst öffnet er nach einer gedrehten Box die Gegenrichtung neben dem eigenen Stück."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    welt["trades"], echt, k.positions = [], k.positions, lambda: []
+    st, *_ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert [t["offen"] for t in st["offen"][0]["teile"]] == [True, False]
+    k.positions = echt
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=30))
+    assert [t["offen"] for t in st["offen"][0]["teile"]] == [True, True] and not fertig
+    assert "Teil doch noch beim Broker" in {x["event"] for x in log} and "weg_seit" not in st["offen"][0]["teile"][0]
+    welt["box"] = -1
+    st, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=45))
+    assert not k.pos and [x["grund"] for x in fertig[0]["teile"]] == ["neue_box", "neue_box"]
 
 
 def test_ein_teil_der_auf_seinen_schluss_wartet_haelt_kein_neues_signal_auf(welt):

@@ -303,8 +303,8 @@ def run(client, state: dict, now: datetime, send_orders: bool = True, jdir: Path
             if not st.get("hedging") and not eigene:         # umschalten geht beim Broker nur, solange nichts offen ist
                 lauf.hedging_an()
             lauf.signale()
-        lauf.uebernehmen(deals, quell_pos, eigene)
         if not ruht:
+            lauf.uebernehmen(deals, quell_pos, eigene)
             lauf.nachlegen(deals, quell_pos, konten_ok, available, eigene)
         lauf.aufraeumen({d["dealId"] for d in deals})
         return lauf

@@ -140,6 +140,13 @@ def test_quelle_lesen_kennt_das_journal_der_grossbox(tmp_path):
     teile = [{"dealId": "A", "entry": 4000.0, "offen": False}, {"dealId": "B", "entry": 4000.0, "offen": True}]
     p.write_text(json.dumps({"offen": [{"id": "x", "richtung": -1, "opened_utc": "2026-10-13T10:01:02", "dist": 20.0, "teile": teile}]}))
     assert gp.quelle_lesen(p) == {"A": {"id": "x", "richtung": -1, "zeit": pd.Timestamp("2026-10-13 10:01:02"), "stop": 4020.0}}
+    teile[0].update(offen=True, weg_seit="2026-10-13 11:00:00")      # Teil 1 wartet auf seinen Schlusskurs, der Rest liegt noch
+    trade = {"id": "x", "richtung": -1, "opened_utc": "2026-10-13T10:01:02", "dist": 20.0, "teile": teile}
+    p.write_text(json.dumps({"offen": [trade]}))
+    assert list(gp.quelle_lesen(p)) == ["A"]
+    teile[1]["offen"] = False                                # neue Box: beim Broker liegt nichts mehr, nur der Kurs von Teil 1 fehlt
+    p.write_text(json.dumps({"offen": [trade]}))
+    assert gp.quelle_lesen(p) == {}
     p.write_text(json.dumps({"offen": [{"id": "x"}]}))
     assert gp.quelle_lesen(p) is None                        # lieber warten als falsch schließen
     echt = gp.quelle_lesen()

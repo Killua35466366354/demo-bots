@@ -485,3 +485,23 @@ def test_von_hand_geloeschte_orders_sucht_er_nur_eine_stunde():
         st, log, trades, _ = lauf(b, st, minute)
         assert bool(st["maerkte"]["US100"]["nachsehen"]) is sucht and not trades
     assert not ub.faellig(st, pd.Timestamp(ub.utc_um(TAG, 646)).tz_localize("UTC").to_pydatetime())
+
+
+def test_die_zweite_position_wird_auch_dann_sofort_geschlossen_wenn_sie_spaet_in_der_liste_steht():
+    """Beide Orders haben ausgelöst, ein Lauf lang zeigt der Broker weder Position noch Schluss."""
+    b = pr.Broker(tag_kurse(TAG, RUHIG), KONTO_V)
+    b.bid = MITTE
+    st, *_ = lauf(b, {}, 556)
+    b.t = ub.utc_um(TAG, 575)
+    b.kerze(MITTE, HOCH + 15, MITTE, HOCH + 10)
+    b.t += pd.Timedelta(minutes=5)
+    b.kerze(HOCH, HOCH, TIEF - 10, TIEF - 8)
+    get, pos = b._get, b.positions
+    b.positions = lambda: []
+    b._get = lambda path, **p: {"activities": []} if path == "/history/activity" else get(path, **p)
+    st, *_ = lauf(b, st, 586)
+    b.positions, b._get, alle = pos, get, []
+    for minute in (601, 616):
+        st, _, trades, _ = lauf(b, st, minute)
+        alle += trades
+    assert not b.pos and [t["zweite"] for t in alle] == [False, True] and not st["maerkte"]["US100"]["trade"]

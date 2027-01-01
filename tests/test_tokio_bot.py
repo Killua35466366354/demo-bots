@@ -447,3 +447,29 @@ def test_von_hand_geloeschte_orders_sucht_er_nur_eine_stunde():
         st, log, trades, _ = lauf(b, st, uhr)
         assert bool(st["maerkte"]["USDJPY"]["nachsehen"]) is sucht and not trades
     assert not tb.faellig(st, pd.Timestamp(f"{TAG} 07:31").tz_localize(tb.ORT).to_pydatetime())
+
+
+def test_neue_orders_beenden_das_nachsehen_nach_der_alten():
+    """6:01 kommt keine Antwort, 6:16 ist die Kontoaktivität nicht lesbar, und der Bot legt neue Orders mit denselben Kursen. Löst eine aus, gehört
+    die Position zu ihnen: Die andere Order wird gelöscht, sonst gäbe es einen zweiten Trade am selben Tag."""
+    b = gp.Broker(tag_kurse(TAG, RUHIG), KONTO_V)
+    b.bid = 150.2
+    echt, get = b._request, b._get
+    b._request = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("Zeitüberschreitung"))
+    st, *_ = lauf(b, {}, "06:01")
+    b._request = echt
+
+    def kaputt(path, **p):
+        if path == "/history/activity":
+            raise RuntimeError("Zeitüberschreitung")
+        return get(path, **p)
+    b._get = kaputt
+    st, *_ = lauf(b, st, "06:16")
+    b._get = get
+    assert st["maerkte"]["USDJPY"]["orders"] and not st["maerkte"]["USDJPY"].get("nachsehen")
+    b.kerze(b.t, 150.3, 150.45, 150.3, 150.45)               # der Kauf löst aus
+    st, *_ = lauf(b, st, "06:31")
+    assert st["maerkte"]["USDJPY"]["trade"] and not b.orders
+    b.kerze(b.t, 150.1, 150.1, 149.9, 149.9)                 # fällt durch bis unter den Stop
+    lauf(b, st, "06:46")
+    assert not b.pos

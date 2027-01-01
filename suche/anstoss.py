@@ -30,11 +30,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Dieselben vierzehn Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
+# Dieselben fünfzehn Bots wie echtgeld/quelle.py im Repo portfolio-manager: Zustand und Datei der geschlossenen Trades
 BOTS = {"gold-cb": ("gold-state.json", "gold-trades.jsonl"), "r6-london-gbpusd": ("r6-bots/state.json", "r6-bots/trades.jsonl"),
         **{bot: (f"{bot}/state.json", f"{bot}/trades.jsonl") for bot in (
             "gold-staffel", "gold-zonen", "scalp-de40", "scalp-us100", "gold-grossbox", "gold-ausbruch4h", "welt-ausbruch4h",
-            "modell-indizes", "vix-sprung", "nachlegen", "band-ausbruch2h", "williams-us")}}
+            "modell-indizes", "vix-sprung", "nachlegen", "band-ausbruch2h", "williams-us", "tokio-usdjpy")}}
 FELDER = ("size", "stop", "stop_level", "tp", "ziel", "ziel_broker", "ziel_level", "offen",
           "weg_seit")                   # steht nicht mehr in der Liste des Kontos, der Bot bucht den Schluss erst mit Beleg
 TAKT = 2                                 # Stunden
@@ -54,7 +54,11 @@ def positionen(st) -> set[str]:
 
 def eigene(bot: str, text: str) -> set[str]:
     st = json.loads(text)
-    return positionen(st["bots"].get(bot) if bot == "r6-london-gbpusd" and st else st)      # dort stehen noch andere Bots
+    if bot == "r6-london-gbpusd" and st:
+        st = st["bots"].get(bot)                     # dort stehen noch andere Bots
+    elif bot == "tokio-usdjpy" and st:               # dort stehen auch seine Stop-Orders, die noch kein Trade sind
+        st = [m.get("trade") for m in st["maerkte"].values()]
+    return positionen(st)
 
 
 def geaendert(bot: str, repo: Path = ROOT) -> bool:

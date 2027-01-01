@@ -61,7 +61,9 @@ def test_erster_zustand(repo):
 @pytest.mark.parametrize("bot,leer,voll", [
     ("nachlegen", {"kopien": {}}, {"kopien": {"q1": {"dealId": "n", "quelle_deal": "q1", "stop": 1.0}}}),
     ("band-ausbruch2h", {"maerkte": {"US100": {"trade": None}}}, {"maerkte": {"US100": {"trade": {"dealId": "b", "stop": 1.0}}}}),
-    ("williams-us", {"maerkte": {"US500": {"trade": None}}}, {"maerkte": {"US500": {"trade": {"dealId": "w", "stop": 1.0}}}})])
+    ("williams-us", {"maerkte": {"US500": {"trade": None}}}, {"maerkte": {"US500": {"trade": {"dealId": "w", "stop": 1.0}}}}),
+    ("tokio-usdjpy", {"maerkte": {"USDJPY": {"trade": None, "orders": {"long": {"dealId": "o1"}, "short": {"dealId": "o2"}}}}},
+     {"maerkte": {"USDJPY": {"trade": {"dealId": "t", "stop": 1.0}, "orders": {"short": {"dealId": "o2"}}}}})])
 def test_die_bots_der_zweiten_runde(repo, bot, leer, voll):
     setze(repo, bot, leer)
     assert not anstoss.weiter([bot], False, MITTAG, repo)

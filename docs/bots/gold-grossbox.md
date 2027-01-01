@@ -19,7 +19,7 @@
   (`suche/VORAB_aufstieg_alle.yaml`), darum bleibt `seit` stehen.
 - **Wer ihm folgt:** `gold-praezise`, `gold-karte`, `verbund` und `wochenplan` machen seine Trades nach und bekommen jetzt ebenfalls nur noch die mit
   dem Trend. Auch die Unruhe-Zählung (`suche/unruhe_gold_vorwaerts.py`) sieht ab da weniger Trades.
-- **Störungen:** Kommt auf eine Order keine Antwort, sucht der Bot ihre Position bis zu einer Stunde beim Broker und führt sie dann. Zeigt der Broker
+- **Störungen:** Kommt auf eine Order keine Antwort, sucht der Bot ihre Position bis zu einer Stunde beim Broker und führt sie dann. Fehlt ein offener Teil in der Liste des Brokers, liest er nach 1,5 Sekunden ein zweites Mal. Zeigt der Broker
   den Schluss des Teils mit Ziel noch nicht, wartet er bis zu einer Stunde darauf und schätzt erst dann den Stop. Eine Lücke bleibt: Füllt eine Order
   ohne Antwort und trifft sie vor dem nächsten Lauf schon ihren Stop, fehlen diese −1 R im Buch.
 - **Prüfen:** `tests/test_grossbox_bot.py` und `test_neue_fassung_…` in `tests/test_vergleich.py`. Rechnung im Projektordner

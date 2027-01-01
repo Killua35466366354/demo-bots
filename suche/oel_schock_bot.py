@@ -92,6 +92,12 @@ def passende(meldungen: dict | None, t_g: pd.Timestamp, w: dict) -> list[dict]:
     return [z for z in (meldungen or {}).get("zeilen", []) if von <= z["zeit"] <= t_g and z["stufe"] in w["stufen"]]
 
 
+def zu_spaet(meldungen: dict | None, t_g: pd.Timestamp, w: dict) -> list[dict]:
+    """Neue Ereignisse von heute, die erst nach der Eröffnung geschrieben wurden. Sie lösen nie etwas aus, der Status nennt sie aber."""
+    bis = t_g.normalize() + pd.Timedelta(days=1)
+    return [z for z in (meldungen or {}).get("zeilen", []) if t_g < z["zeit"] < bis and z["stufe"] in w["stufen"]]
+
+
 def vorbei(t_g: pd.Timestamp, w: dict) -> bool:
     return t_g >= pd.Timestamp(w["ende_utc"])
 
@@ -133,6 +139,8 @@ def ohne_broker(st: dict, meldungen: dict | None, now: pd.Timestamp, r: dict | N
             return st
         if passende(meldungen, t_g, w) or m.get("wartet"):
             text = f"{VERPASST}, in der Frist kam kein Lauf zum Zug" + (f" ({m['wartet']})" if m.get("wartet") else "")
+        elif spaet := zu_spaet(meldungen, t_g, w):
+            text = f"{VERPASST}, die Meldung kam erst um {spaet[0]['zeit']:%H:%M} UTC, nach der Eröffnung"
         elif not frisch:
             text = STUMM_TEXT + ("" if meldungen is None else f", zuletzt gelesen {meldungen['gelesen']:%d.%m. %H:%M} UTC")
         else:

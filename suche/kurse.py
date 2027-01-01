@@ -98,7 +98,7 @@ def loecher(zeiten, wochenende: bool = True) -> list[tuple[pd.Timestamp, pd.Time
 def halbe_tage(zeiten) -> pd.DatetimeIndex:
     """Werktage, an denen zwischen 3 und 16 Uhr New York mindestens drei von 13 Stunden ganz fehlen. Feiertage zählen mit."""
     ny = pd.DatetimeIndex(zeiten).tz_localize("UTC").tz_convert(NY).tz_localize(None).floor("h").unique()
-    ny = ny[(ny.hour >= 3) & (ny.hour < 16) & (ny.weekday < 5)]
+    ny = ny[(ny.hour >= 3) & (ny.hour < 16) & (ny.day_of_week < 5)]
     je_tag = pd.Series(1, index=ny).groupby(ny.normalize()).size()
     return pd.DatetimeIndex(je_tag.index[je_tag <= 10])
 

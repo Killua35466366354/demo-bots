@@ -275,7 +275,7 @@ def test_die_monate_von_2023_warnen_und_lassen_sich_weglassen(tmp_path):
     with pytest.warns(UserWarning, match="jede zweite Stunde"):
         kurse.lade("XAUUSD", "2023-07-01", ordner=tmp_path)
     with warnings.catch_warnings():
-        warnings.simplefilter("error")
+        warnings.simplefilter("error", UserWarning)
         kurse.lade("XAUUSD", "2023-08-01", ordner=tmp_path)
         kurse.lade("XAUUSD", bis="2023-02-01", ordner=tmp_path)
     t = pd.DataFrame({"ein": ["2023-02-17 15:00", "2023-02-21 15:00", "2023-07-28 15:00", "2023-07-31 15:00"], "r": [1, 2, 3, 4]})

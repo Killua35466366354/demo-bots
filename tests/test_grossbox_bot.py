@@ -200,6 +200,7 @@ def welt(monkeypatch):
     from gold.bot import konten, rules
     from suche import krypto4h_bot
     monkeypatch.setattr(krypto4h_bot, "stundenkerzen", stunden)
+    monkeypatch.setattr(gb.time, "sleep", lambda s: None)
     monkeypatch.setattr(konten, "load", lambda *a: {})
     monkeypatch.setattr(rules, "bars_from_prices", lambda prices, now, tf: welt["kerzen"])
     monkeypatch.setattr(gb, "modell", modell)
@@ -630,6 +631,19 @@ def test_eine_leere_liste_vergisst_kein_stueck(welt):
     welt["box"] = -1
     st, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=45))
     assert not k.pos and [x["grund"] for x in fertig[0]["teile"]] == ["neue_box", "neue_box"]
+
+
+def test_eine_einzelne_leere_antwort_schliesst_keinen_teil(welt):
+    """Vor `weg_seit` liest der Bot ein zweites Mal, denn das Bot-Konto verkauft seine Kopie, sobald das Feld dasteht."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    welt["trades"], echt, antworten = [], k.positions, [[]]
+    k.positions = lambda: antworten.pop(0) if antworten else echt()
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    teile = st["offen"][0]["teile"]
+    assert [t["offen"] for t in teile] == [True, True] and not fertig and not antworten
+    assert not any("weg_seit" in t or t.get("geschaetzt") for t in teile), log
 
 
 def test_ein_teil_der_auf_seinen_schluss_wartet_haelt_kein_neues_signal_auf(welt):

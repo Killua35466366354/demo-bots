@@ -45,6 +45,7 @@ import json
 import math
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -69,6 +70,7 @@ MAX_OFFEN = ts.GROSS_MAX_OFFEN        # 3, wie im Backtest
 MAX_OZ_TRADE, MAX_OZ_GESAMT = 1.0, 3.0
 MAX_RISIKO_FAKTOR = 2.0               # Runden auf die kleinste Größe darf das Risiko höchstens verdoppeln
 PAUSE_R = -25.0
+NOCHMAL_LESEN = 1.5                        # Sekunden bis zur zweiten Lesung, bevor ein Teil als beim Broker zu gilt
 SCHLUSS_WARTEN = pd.Timedelta(hours=1)     # so lange sucht er den Schluss des Teils mit Ziel, dann schätzt er den Stop
 ZWISCHEN_NACH, ZWISCHEN_PF = 15, 0.6
 URTEIL_NACH, URTEIL_PF = 40, 1.2
@@ -542,6 +544,18 @@ class Lauf:
         self.trend = self.st["trend"] = {"wert": wert, "tag": tag, "gilt_bis": str(ende if self.now < ende else ende + pd.Timedelta(days=1))}
 
 
+def gold_positionen(client, erwartet: set[str]) -> list[dict]:
+    """Die Goldpositionen des Kontos. Fehlt ein Teil, den das Buch noch offen nennt, liest der Bot ein zweites Mal: Eine einzelne leere
+    Antwort schließt nie einen Teil, und das Bot-Konto, das auf `weg_seit` hört, verkauft nicht mit."""
+    def lesen() -> dict[str, dict]:
+        return {str(p["position"].get("dealId")): p for p in client.positions() if p.get("market", {}).get("epic") == EPIC}
+    hier = lesen()
+    if erwartet - set(hier):
+        time.sleep(NOCHMAL_LESEN)
+        hier |= lesen()
+    return list(hier.values())
+
+
 def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[dict, list[dict], list[dict], dict]:
     """Ein Lauf. Rückgabe: neuer Stand, Ereignisse, fertige Trades, Blick (für das Cockpit)."""
     from gold.bot import konten
@@ -563,7 +577,8 @@ def run(client, state: dict, now: datetime, send_orders: bool = True) -> tuple[d
     try:
         lauf.q = q = quote_from_market(client.market(EPIC), None)
         q.eur_rate = eur_rate(client, q.currency, {})
-        gold = [p for p in client.positions() if p.get("market", {}).get("epic") == EPIC]
+        gold = gold_positionen(client, {t["dealId"] for tr in lauf.st["offen"] for t in tr["teile"]
+                                        if t["offen"] and not t.get("weg_seit")})
         lauf.neue_fassung()
         lauf.nachsehen(gold)
         lauf.abgleich(gold)

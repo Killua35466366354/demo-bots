@@ -705,3 +705,8 @@ Gewinnfaktor 1,32 mit 90 Trades, besser als 83 von 100 Zufallsläufen). Mitgehen
 
 **Veraltet der Stop eines Bots?** (Anlass Gold-Idee 4, deren fester Stop 2026 viel zu eng war). Bei allen 17 Bots mit Trade-Liste ist der Stop so weit wie 2022, gemessen an der üblichen Stundenbewegung. Nur `uebung-gold-hoch15` hat einen
 festen Anteil vom Kurs, ein mitwachsender Stop war dort nicht besser.
+
+**Wer verkauft gerade und warum?** (Kirons Auftrag vom 01.01.2027, 22:25 UTC). Ergebnis `suche/ergebnis_anleger.md`. Drei Zeichen für den Einsatz, 0 von 4 Fassungen ganz bestanden. Eines reicht fürs Papier. Steigt Gold an einem schlechten
+Börsentag, flüchten die Leute ins Gold, und Käufe auf Aktien-Indizes brachten in den fünf Tagen danach ab 2024 +0,29 R je Trade. Fällt Gold mit, wird alles verkauft, und es waren +0,03 R (sonst +0,09). Mehrgewinn 5,7 € im Monat auf 1.000 €, p 0,028, nach
+Holm 0,11. Es zählt ab 04.01.2027 an den Demo-Trades mit (`suche/VORAB_anleger_papier.yaml`), Blicke am 05.07.2027 und 03.01.2028. Ob an der Terminbörse Wetten geschlossen oder eröffnet werden, half nicht (−2,1 €). An 73 von 100
+Verkaufstagen seit 2024 fiel Gold mit, 2015 bis 2018 waren es 36. Nicht noch einmal auf denselben Jahren rechnen.

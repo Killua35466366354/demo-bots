@@ -48,6 +48,9 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
    Trades auf einem gedachten kleinen Konto mit echten Kontoregeln, `suche/VORAB_echtgeld_tor.yaml`, für Gruppe und Kombi
    `suche/VORAB_echtgeld_tor_gruppe.yaml`) und das Gericht nach `court/RUBRIC.md`, Abschnitt 2.4. Alle Hürden müssen
    gelten, bei zwei Zahlen für dasselbe die strengere.
+   Bis zusammen 1.000 € gilt stattdessen die Start-Regel `suche/VORAB_echtgeld_start.yaml` im privaten Repo (Kirons Wort vom
+   24.12.2026, 21:36 UTC): zuerst die Probe auf Demo, dann Kirons eigene Hürde je Bot, seine Startkarte und sein Merge. Die
+   100 Trades, die Prüftage, die reif-Karte und das Gericht zählen für mehr Geld.
 7. **Eine Woche live** (`suche/VORAB_eine_woche.yaml`): 7 Tage ab Start, Kontoübergabe oder letzter Regeländerung
    keine Regeländerung und keine Abschaltung. Gilt nicht für `gold-cb`.
 8. **Zwilling-Regel** (`suche/VORAB_zwilling.yaml`): Verbesserungen laufen als Zwilling neben dem unveränderten Bot,
@@ -73,7 +76,7 @@ liest zuerst diese Datei. Sie beschreibt den Stand der Projekt-Prüfung vom 11.1
     auch für ihn, und seine reif-Karte sagt, dass er nie einen versiegelten Test bestanden hat. Höchstens ein neuer pro
     Woche, Ausnahme sind die fünf `uebung-*` vom 23.12.2026 (Kirons Auftrag um 22:39 UTC, alle fünf auf einmal) und der
     Verbund-Bot (sein Auftrag um 22:42 bis 22:46 UTC, sofort auf Demo), dazu `gold-praezise` und `v1-regelmaessig` vom 25.12.2026 (sein
-    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027, `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
+    Auftrag um 07:28 UTC, sie lösen zwei Bots ab). `gold-karte` ist der neue der Woche ab dem 28.12.2026, `oel-schock` der der Woche ab dem 04.01.2027 (seine zweite Fassung handelt ab dem 11.01.2027), `us100-vorboerse` und `band-ausbruch2h` kommen schon ab dem 28.12.2026 dazu und gleich mit vollem Einsatz (Kirons Wort vom 25.12.2026, 18:03 UTC, früher starten, vorher gründlich mit alten Kursen prüfen). Dazu kommt
     `wochenplan` ab dem 03.01.2027 (Kirons Auftrag vom 25.12.2026 13:01 UTC, "baue dieses System auch ausführlich rein. Sodass es funktioniert")
     und `nachlegen` auf Kirons Worte vom 25.12.2026 18:03 UTC ("Da kannst du auch früher damit starten", auf Demo dann "direkt im vollen Ausmaß").
     `mit-nachricht` ist der neue der Woche ab dem 11.01.2027.
@@ -254,6 +257,7 @@ arbeitet, liest zuerst diese Datei. Kommt ein Bot dazu, bekommt er eine neue Dat
   0 bestanden, 3 Kandidaten).
 - Neue Regeldateien rechnen Holm, die nötige Zahl Trades und andere Auskünfte mit `suche/beweiskraft.py`, statt die
   Funktionen neu zu schreiben. Die alten Kopien in `suche/` bleiben, sie gehören zu versiegelten Rechnungen.
+- Jede neue Regeldatei sagt in ein bis zwei Sätzen, warum die Regel verdienen soll und wann nicht (Kirons Wunsch vom 04.12.2026).
 - Jede neue Regeldatei legt `kosten_zahl` aus `suche/beweiskraft.py` als Sieb fest (VK-37). Die Zahl braucht nur Kosten, Stop,
   Streuung und Trades im Jahr, kein Ergebnis. Fassungen über 1 nennt das Programm und lässt sie weg, bevor es Gewinne
   rechnet, sie zählen dann auch bei Holm nicht mit. Müssen die Trades erst in echten Kursen gezählt werden, dann nach dem

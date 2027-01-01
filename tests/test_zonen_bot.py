@@ -797,6 +797,120 @@ def test_kontoaktivitaet_nicht_lesbar_dann_bleibt_die_order_im_zustand(welt):
     assert any(e["event"] == "Kontoaktivität nicht lesbar" for e in log)
 
 
+# Gefüllt und am Stop beendet zwischen zwei Läufen, und der Broker zeigt den Schluss erst später (Fund vom 01.01.2027)
+AUF = {"epic": "GOLD", "dealId": "P1", "dateUTC": "2026-03-04T15:04:10", "source": "SYSTEM", "type": "POSITION",
+       "status": "ACCEPTED", "details": {"level": 3989.9, "size": 0.38, "direction": "BUY",
+                                         "actions": [{"actionType": "POSITION_OPENED"}]}}
+ZU = {"epic": "GOLD", "dealId": "P1", "dateUTC": "2026-03-04T15:04:30", "source": "SL", "type": "POSITION",
+      "status": "ACCEPTED", "details": {"level": 3975.8, "actions": [{"actionType": "POSITION_CLOSED"}]}}
+AN_DER_LINIE = {"k1500": (3999.0, 3975.0)}                        # Tief der Kerze von 15:00, die Kauf-Linie ist 3990
+
+
+def weg(welt, aktivitaet, kandidaten=(LANG, KURZ), **kw):
+    """Die Kauf-Order liegt, beim nächsten Lauf ist sie weg. Rückgabe: Konto, Stand, Ereignisse, gebuchte Trades."""
+    welt["plan"]["kandidaten"] = list(kandidaten)
+    k = Konto()
+    st, *_ = lauf(k, {}, NOW)
+    k.wo.clear()
+    k.aktivitaet = aktivitaet
+    st, log, fertig, blick = lauf(k, st, NOW + MIN5, **kw)
+    assert "Order liegt" not in [z["stand"] for z in blick["zonen"]] or not st["orders"][0].get("weg_seit")
+    return k, st, log, fertig
+
+
+@pytest.mark.parametrize("erst", [[], [AUF]], ids=["nichts zu sehen", "nur die Füllung zu sehen"])
+@pytest.mark.parametrize("spaeter", [2, 5, 12])
+def test_schluss_erst_spaeter_lesbar_dann_wird_der_trade_trotzdem_gebucht(welt, erst, spaeter):
+    k, st, log, fertig = weg(welt, erst, **AN_DER_LINIE)
+    assert fertig == [] and len(st["orders"]) == 1 and st["verbraucht"] == {} and "sucht Füllung" in zb.status(st)
+    assert any(e["event"].startswith("Order beim Broker weg") for e in log)
+    for i in range(2, spaeter):                                   # so lange keine zweite Order und kein Löschversuch
+        st, log, fertig, _ = lauf(k, st, NOW + i * MIN5, **AN_DER_LINIE)
+        assert fertig == [] and log == [] and len(k.posts()) == 1 and k.geloescht() == []
+    k.aktivitaet = [AUF, ZU]
+    st, log, (t,), _ = lauf(k, st, NOW + spaeter * MIN5, **AN_DER_LINIE)
+    assert t["grund"] == "stop" and t["exit"] == 3975.8 and t["entry"] == 3989.9 and not t.get("exit_geschaetzt")
+    assert t["r"] == round((3975.8 - 3989.9) / 13.9, 3) and t["opened_utc"] == "2026-03-04T15:04:10"
+    assert st["verbraucht"][LANG["name"]]["grund"] == "gehandelt" and st["trades"] == 1
+    assert [o["name"] for o in st["orders"]] == [KURZ["name"]]    # erst jetzt ist die nächste Zone dran
+
+
+def test_schluss_nie_lesbar_aber_die_fuellung_dann_zaehlt_nach_einer_stunde_der_stop(welt):
+    k, st, log, fertig = weg(welt, [AUF], **AN_DER_LINIE)
+    for i in range(2, 13):
+        st, log, fertig, _ = lauf(k, st, NOW + i * MIN5)
+        assert fertig == [] and len(k.posts()) == 1
+    st, log, (t,), _ = lauf(k, st, NOW + 13 * MIN5)
+    assert t["grund"] == "stop" and t["exit"] == 3976.0 and t["exit_geschaetzt"] and t["dealId"] == "P1"
+    assert t["r"] == -1.0 and st["letzte_deals"] == ["P1"] and st["verbraucht"][LANG["name"]]["grund"] == "gehandelt"
+    k.aktivitaet = [AUF, ZU]                                      # taucht der Schluss danach auf, zählt er nicht noch einmal
+    k.wo.clear()
+    st, log, fertig, _ = lauf(k, st, NOW + 14 * MIN5)
+    assert fertig == [] and st["trades"] == 1
+
+
+def test_kurs_an_der_linie_aber_nie_eine_fuellung_dann_geht_es_nach_einer_stunde_weiter(welt):
+    k, st, log, fertig = weg(welt, [], **AN_DER_LINIE)
+    for i in range(2, 13):
+        st, log, fertig, _ = lauf(k, st, NOW + i * MIN5, **AN_DER_LINIE)
+        assert len(k.posts()) == 1 and st["orders"][0]["name"] == LANG["name"]
+    st, log, fertig, _ = lauf(k, st, NOW + 13 * MIN5, **AN_DER_LINIE)
+    assert any(e["event"].startswith("Order nicht mehr beim Broker") for e in log) and fertig == [] and st["trades"] == 0
+
+
+@pytest.mark.parametrize("nah", [False, True])
+def test_verkaufs_order_wartet_nur_wenn_der_kurs_an_der_linie_war(welt, nah):
+    kerze = {"k1500": (4019.0 if nah else 4018.0, 3999.0)}         # Verkaufs-Linie 4020, Spielraum 1,40 $ wie bei passt()
+    k, st, log, fertig = weg(welt, [], kandidaten=(KURZ,), **kerze)
+    assert bool(st["orders"][0].get("weg_seit")) is nah and len(k.posts()) == (1 if nah else 2)
+
+
+def test_order_taucht_wieder_auf_dann_ist_nichts_gewesen(welt):
+    k, st, log, fertig = weg(welt, [], **AN_DER_LINIE)
+    k.wo["W1"] = {"epic": "GOLD", "direction": "BUY", "level": 3990.0}
+    st["orders"][0]["dealId"] = "W1"
+    st, log, fertig, _ = lauf(k, st, NOW + 2 * MIN5)
+    assert not {"weg_seit", "suche_ab", "fuellung"} & set(st["orders"][0]) and len(k.posts()) == 1
+    assert zb.status(st).startswith("Order liegt")
+
+
+def test_position_taucht_spaeter_auf_dann_wird_sie_der_trade(welt):
+    k, st, log, fertig = weg(welt, [], **AN_DER_LINIE)
+    k.pos["P1"] = {"dealId": "P1", "direction": "BUY", "size": 0.38, "level": 3989.9, "stopLevel": 3976.0,
+                   "profitLevel": 4130.0, "createdDateUTC": "2026-03-04T15:04:10"}
+    st, log, fertig, _ = lauf(k, st, NOW + 4 * MIN5)
+    assert st["trade"]["dealId"] == "P1" and st["trade"]["opened_utc"] == "2026-03-04T15:04:10" and st["orders"] == []
+
+
+def test_fuellung_einer_fremden_position_zaehlt_nicht(welt):
+    fremd = copy.deepcopy(AUF)
+    fremd["details"]["size"] = 0.5
+    k, st, log, fertig = weg(welt, [fremd])                       # Kurs nie an der Linie: sofort neu gelegt wie bisher
+    assert fertig == [] and len(k.posts()) == 2 and "fuellung" not in st["orders"][0]
+
+
+def test_ohne_kerzen_weiss_der_bot_es_nicht_und_wartet(welt):
+    welt["plan"]["kandidaten"] = [LANG]
+    k = Konto()
+    st, *_ = lauf(k, {}, NOW)
+    k.wo.clear()
+    k.m5 = []
+    st, log, fertig, _ = lauf(k, st, NOW + MIN5, kerzen=False)
+    assert st["orders"][0]["weg_seit"] and fertig == [] and len(k.posts()) == 1
+
+
+def test_kontoaktivitaet_lange_nicht_lesbar_dann_zaehlt_der_trade_trotzdem(welt):
+    k, st, log, fertig = weg(welt, None, **AN_DER_LINIE)
+    for i in range(2, 6):
+        st, log, fertig, _ = lauf(k, st, NOW + i * MIN5)
+        assert fertig == [] and len(k.posts()) == 1
+    gefragt, holen = [], k._get
+    k._get = lambda path, **p: (gefragt.append(p.get("from")) if "activity" in path else None) or holen(path, **p)
+    k.aktivitaet = [AUF, ZU]
+    st, log, (t,), _ = lauf(k, st, NOW + 6 * MIN5)
+    assert t["grund"] == "stop" and t["exit"] == 3975.8 and gefragt == ["2026-03-04T15:03:00"]
+
+
 def test_fremde_gold_position_wird_nie_uebernommen(welt):
     welt["plan"]["kandidaten"] = [LANG]
     k = Konto()

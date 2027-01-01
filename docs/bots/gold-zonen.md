@@ -18,3 +18,8 @@
 - Seit dem 22.12.2026 bucht er einen Schluss zum Markt nur mit Beleg (`suche/schluss.py`), wie die Groß-Box. Fehlt der
   Beleg, merkt er sich den Grund (`schliessen_versucht`). Der nächste Lauf schließt wieder oder liest den Schlusskurs aus
   der Kontoaktivität. Der Broker nennt solche Schlüsse USER, trotzdem zählt der Grund des Bots.
+- Seit dem 01.01.2027 wartet er, wenn seine Order beim Broker weg ist, der Kurs an der Linie war und die Kontoaktivität
+  noch keinen Schluss zeigt (`weg_seit` in `state.json`). Der Broker zeigt einen Schluss manchmal erst nach Minuten. Der
+  Bot sucht bis zu einer Stunde weiter und legt so lange keine neue Order. Findet er nur die Füllung, zählt nach der
+  Stunde der Stop (`exit_geschaetzt`). Vorher hätte er einen solchen Trade nie gebucht und dieselbe Zone noch einmal
+  gehandelt. Vorgekommen ist das bis dahin nicht.

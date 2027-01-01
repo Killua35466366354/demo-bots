@@ -2,7 +2,7 @@
 
 - `gold/ausbruch4h_bot.py`, Regeln `suche/VORAB_gold_ausbruch4h_bot.yaml` (versiegelt am 11.11.2026). Der nächste
   Kandidat der Gold-Matrix (`ausbruch.4h.trend_hoch.swing_4h.zeit_4h`) auf Account 4. Der Kern-Bot Vortag
-  EUR/USD, der das Konto mitnutzte, ist seit dem 12.12.2026 beendet. Der Test ist knapp nicht bestanden (`suche/ergebnis_gold_matrix.md`). Der Bot läuft als Vorwärtstest
+  EUR/USD, der das Konto mitnutzte, ist seit dem 12.12.2026 beendet. Seit dem 28.12.2026 handelt dort auch `band-ausbruch2h`. Der Test ist knapp nicht bestanden (`suche/ergebnis_gold_matrix.md`). Der Bot läuft als Vorwärtstest
   auf Kirons Wahl vom 11.11.2026, Urteil nach 40 Trades. Im Test brachte ein Trade im Schnitt nur +0,15 R.
 - Signal, Tagestrend, Sperre und Stop-Abstand rechnen die Funktionen des Tests (`suche/gold_matrix.py`). Alle Zahlen
   der Regel kommen aus den versiegelten Dateien der Gold-Matrix. `tests/test_ausbruch4h_bot.py` und

@@ -16,7 +16,9 @@
   (höchstens 3 offen, einer je Markt, Tagesstopp 3 %, Bremse 20 %). Die Trades kommen aus `suche/vergleich.py`
   (`sammeln`), es gibt keine zweite Liste. Ergebnis in `journal/kombinierer.md`. Fällt ein Bot mit schlechtem
   Gewinnfaktor aus der Gruppe, fehlen dort alle seine Trades. Seit dem 23.12.2026 nennt der Bericht ihn und zeigt dieselbe
-  Rechnung mit ihm daneben (am 23.12. ohne `pine-tp3` +309 €, mit ihm +163 €).
+  Rechnung mit ihm daneben (am 23.12. ohne `pine-tp3` +309 €, mit ihm +163 €). Seit dem 01.01.2027 beginnt der Bericht mit der Gruppe, wie sie für
+  echtes Geld zählt, ohne `pine-k5` und ohne Hand-Ausstiege (`suche/VORAB_aufstieg_regel.yaml`, Gruppe `demo_streng`), und nennt
+  die Zahl mit ihnen daneben (am 01.01.2027 −11 € ohne und +283 € mit).
 - **Margin-Ampel** (seit 20.11.2026, Kirons Ja, `suche/VORAB_kombinierer_margin.yaml`): zwei weitere Regeln im
   Kombinierer. Ein Trade zählt nur, wenn die Margin aller offenen Trades mit ihm höchstens 30 % (zum Vergleich 50 %)
   des Kontostands ist. Margin = 10 € mal Einstieg durch Stop-Abstand durch Hebel (30 Devisen, 20 Gold und Indizes).

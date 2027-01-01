@@ -41,6 +41,7 @@ KONTO_NAME = "Account 1"
 RISIKO_EUR = 5.0                        # 1 R = 5 € (wie die Pine-Bots)
 ZIEL_R = 10.0
 FENSTER = pd.Timedelta(minutes=10)      # später als 10 Min. nach der Einstiegszeit: an dem Tag kein Trade
+SCHLUSS_WARTEN = pd.Timedelta(hours=1)  # so lange darf der Schlusskurs in der Kontoaktivität fehlen, dann gilt der Stop
 NY = sc.NY
 OPEN_SPALTEN = ("jahr", "quartal", "monat", "woche")
 
@@ -280,10 +281,20 @@ class Lauf:
 
     def abgleich(self, positionen: list[dict], q) -> None:
         from suche.demo_bots import broker_exit
+        plan = self.st.pop("ungeklaert", None)
+        if plan and not self.st["offen"]:    # Order ohne Bestätigung: liegt sie jetzt als Position da?
+            neu = [p["position"] for p in positionen
+                   if p["position"].get("direction") == ("BUY" if plan["richtung"] > 0 else "SELL")
+                   and abs((_num(p["position"].get("size")) or 0) - plan["size"]) < 1e-9]
+            if len(neu) == 1:
+                self.fuehre(str(neu[0].get("dealId")), _num(neu[0].get("level")), plan)
+            else:
+                self.ev("Order ohne Bestätigung liegt nicht beim Broker", tag=plan["tag"], gefunden=len(neu))
         tr = self.st["offen"]
         if not tr:
             return
         if tr["dealId"] in {str(p["position"].get("dealId")) for p in positionen}:
+            tr.pop("weg_seit", None)
             return
         level, quelle = broker_exit(self.client, {"dealId": tr["dealId"], "opened_utc": tr["opened_utc"]},
                                     self.now.to_pydatetime())
@@ -291,11 +302,19 @@ class Lauf:
             level, quelle, geschaetzt = belegt_pruefung.nach_versuch(tr, level, quelle)
             if geschaetzt:
                 tr["exit_geschaetzt"] = True
+        elif level is None and tr.get("stop") is not None:      # der Broker zeigt einen Schluss manchmal erst nach Minuten
+            seit = tr.setdefault("weg_seit", self.stamp)
+            if self.now - pd.Timestamp(seit) < SCHLUSS_WARTEN:
+                if seit == self.stamp:
+                    self.ev("Position beim Broker zu, Schlusskurs noch nicht lesbar", dealId=tr["dealId"])
+                return
+            level, quelle, tr["exit_geschaetzt"] = tr["stop"], "SL", True
+        tr.pop("weg_seit", None)
         self.buche(tr, level, quelle or "Broker", q)
 
     def zeit_aus(self, q) -> None:
         tr = self.st["offen"]
-        if not tr or self.now < pd.Timestamp(tr["aus_utc"]):
+        if not tr or tr.get("weg_seit") or self.now < pd.Timestamp(tr["aus_utc"]):
             return
         if not self.send:
             self.ev("würde schließen (Zeit)", dealId=tr["dealId"])
@@ -391,22 +410,30 @@ class Lauf:
         if not self.send:
             self.ev("würde öffnen", **info, kurs=sig["entry"])
             return
+        plan = {"richtung": d, "size": size, "entry": sig["entry"], "stop": sig["stop"], "ziel": sig["ziel"],
+                "seit": self.stamp, "aus_utc": z["aus"].strftime("%Y-%m-%dT%H:%M:%S"), "tag": tag}
         try:
             ref = self.client._request("POST", "/positions", json=body).json()["dealReference"]
             conf = self.client.confirm(ref)
         except Exception as err:            # noqa: BLE001 - kein zweiter Versuch, damit nichts doppelt entsteht
             self.ev("Order fehlgeschlagen", **info, fehler=str(err)[:200])
+            self.st["ungeklaert"] = plan     # vielleicht ist sie doch durch: Der nächste Lauf sucht sie beim Broker
             return
         if str((conf or {}).get("dealStatus") or "").upper() == "REJECTED":
             self.ev("Order abgelehnt", **info, grund=(conf or {}).get("reason"))
             return
         deal = str(((conf or {}).get("affectedDeals") or [{}])[0].get("dealId") or (conf or {}).get("dealId"))
-        level = _num((conf or {}).get("level")) or sig["entry"]
-        dist = None if sig["stop"] is None else abs(level - sig["stop"])
-        self.st["offen"] = {"dealId": deal, "richtung": d, "size": size, "entry": round(level, 4), "stop": sig["stop"],
-                            "ziel": sig["ziel"], "dist": None if dist is None else round(dist, 4),
-                            "opened_utc": self.stamp, "aus_utc": z["aus"].strftime("%Y-%m-%dT%H:%M:%S"), "tag": tag}
-        self.ev("eröffnet", **info, dealId=deal, entry=round(level, 4))
+        self.fuehre(deal, _num((conf or {}).get("level")), plan)
+
+    def fuehre(self, deal: str, level: float | None, plan: dict) -> None:
+        """Ab jetzt führt der Bot diese Position: Stop und Ziel liegen beim Broker, er selbst schließt zur Zeit."""
+        level = level or plan["entry"]
+        dist = None if plan["stop"] is None else abs(level - plan["stop"])
+        self.st["offen"] = {"dealId": deal, "richtung": plan["richtung"], "size": plan["size"], "entry": round(level, 4),
+                            "stop": plan["stop"], "ziel": plan["ziel"], "dist": None if dist is None else round(dist, 4),
+                            "opened_utc": plan["seit"], "aus_utc": plan["aus_utc"], "tag": plan["tag"]}
+        self.ev("eröffnet", tag=plan["tag"], richtung=plan["richtung"], size=plan["size"], stop=plan["stop"],
+                ziel=plan["ziel"], dealId=deal, entry=round(level, 4))
 
 
 def _num(x) -> float | None:

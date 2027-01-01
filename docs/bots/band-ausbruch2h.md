@@ -28,7 +28,9 @@
   214 statt 317 €. Der Stop schützt nicht vor einer Kurslücke am Wochenende, am 19.04.2026 verloren zwei Trades zusammen 25 statt 10 €.
 - **Urteil:** nach 40 Trades nur ein grober Check (Gewinnfaktor unter 0,8), nach 100 Trades Gewinnfaktor ab 1,0.
 - **Konto:** Account 4 neben `gold-ausbruch4h`, das nur Gold handelt.
-- **Kerzen:** Stundenkerzen von Capital.com, daraus baut er die 2-Stunden-Kerzen. Zwischen 17 und 18 Uhr New York haben US100 und US500 Pause, die
-  Kerze ab 16 Uhr hat dort nur eine Stunde. Den Tagestrend fragt er nur bei einem Ausbruch ab, weil er 300 Tage Kerzen braucht.
+- **Kerzen:** Stundenkerzen von Capital.com, daraus baut er die 2-Stunden-Kerzen. Zwischen 17 und 18 Uhr New York haben US100 und US500 in den
+  Kursen des Rückblicks Pause, bei Capital.com nicht. Der Bot nimmt die Kerze ab 16 Uhr mit einer oder mit zwei Stunden. Bis zum 01.01.2027 wartete er
+  dort auf eine Kerze, die schon da war, und prüfte die Grenze um 18 Uhr bei beiden nie. Den Tagestrend fragt er nur bei einem Ausbruch ab, weil er
+  300 Tage Kerzen braucht.
 - **Frist:** Bis 25 Minuten nach dem Ende der Kerze darf er kaufen, sonst verfällt das Signal.
 - **Prüfen:** `tests/test_band2h_bot.py`. Suche und Auswahl liegen im Projektordner `bot-rat/2026-12-25-billige-maerkte/`.

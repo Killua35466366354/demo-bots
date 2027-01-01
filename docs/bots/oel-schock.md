@@ -1,11 +1,15 @@
 # Öl nach einem Kriegsschock
 
-- `suche/oel_schock_bot.py`, Regeln `suche/VORAB_oel_schock.yaml`, Journal `journal/oel-schock/`. Eigener Schritt im 15-Minuten-Lauf nach
-  den fünf Übungs-Bots. Kirons Worte vom 25.12.2026 07:24 UTC: Bots direkt mit dem Welt-Checker verbinden, "sodass, wenn bestimmte News
+- `suche/oel_schock_bot.py`, Regeln `suche/VORAB_oel_schock_tagesseite.yaml`, Journal `journal/oel-schock/`. Eigener Schritt im 15-Minuten-Lauf
+  nach den fünf Übungs-Bots. Kirons Worte vom 25.12.2026 07:24 UTC: Bots direkt mit dem Welt-Checker verbinden, "sodass, wenn bestimmte News
   kommen, das dann gekauft wird", nur bei seltenen, großen Nachrichten und mit Geduld.
 - **Übungs-Bot nach Regel 14 in `CLAUDE.md`**, kein bestandener versiegelter Test. Er zählt nie in Gruppe oder Kombi, rückt nie als Ersatz
   nach und steigt nur allein auf. Mit rund 12 Trades im Jahr dauern 40 Trades für ein Urteil über drei Jahre, und er endet vorher. Er ist zum
   Lernen da und kommt nicht zu echtem Geld.
+- **Zweite Fassung ab dem 11.01.2027** (versiegelt am 01.01.2027, vor dem ersten Trade): Die Nachrichten-Dateien der ersten Fassung
+  (`suche/VORAB_oel_schock.yaml`) enden am 10.01.2027. Gelesen wird ab dann die Tageschronik der englischen Wikipedia, dieselbe Quelle wie im
+  Rückblick. Der Trade selbst ist gleich geblieben. Die Zählung beginnt am 11.01. neu (`fassung_ab` in der Karte), nur die Verlustgrenze von
+  minus 4 R zählt Trades der ersten Fassung mit. Die Chronik ist dünner als eine Suche, dafür kommt jeden Tag ein Eintrag.
 - **Wer die Nachrichten liest:** nicht der Bot, sondern der Welt-Checker, jeden Werktag gegen 8:17 Uhr Berlin, bevor er Kurse sieht. Er
   nennt nur, was geschah und wo. Ein Angriff mit einem großen Ölland, ein gesperrter Seeweg, eine getroffene Ölanlage oder getroffene
   Tanker. Das Programm im Projektordner `welt-schock/` rechnet aus seinem Buch, ob es dasselbe am selben Ort 30 Tage lang nicht gab. Ein

@@ -200,6 +200,7 @@ def welt(monkeypatch):
     from gold.bot import konten, rules
     from suche import krypto4h_bot
     monkeypatch.setattr(krypto4h_bot, "stundenkerzen", stunden)
+    monkeypatch.setattr(gb.time, "sleep", lambda s: None)
     monkeypatch.setattr(konten, "load", lambda *a: {})
     monkeypatch.setattr(rules, "bars_from_prices", lambda prices, now, tf: welt["kerzen"])
     monkeypatch.setattr(gb, "modell", modell)
@@ -312,6 +313,63 @@ def test_positionen_nach_der_order_nicht_lesbar(welt):
     st, log, _, _ = gb.run(k, {}, NOW)
     assert {t["dealId"] for t in st["offen"][0]["teile"]} == set(k.pos) and len(k.pos) == 2
     assert [x["event"] for x in log].count("Positionen nicht lesbar") == 2
+
+
+def test_teil_2_bekommt_nie_die_nummer_von_teil_1(welt):
+    """Nach Teil 1 ist die Liste nicht lesbar, nach Teil 2 zeigt sie erst Teil 1. Neu ist er darin trotzdem nicht, der Bot kennt ihn schon."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    echt = k.positions
+
+    def positions():
+        n = sum(c[0] == "POST" for c in k.calls)
+        if n == 1:
+            raise RuntimeError("Netz weg")
+        return echt()[:1] if n == 2 else echt()
+
+    k.positions = positions
+    st, *_ = gb.run(k, {}, NOW)
+    assert {t["dealId"] for t in st["offen"][0]["teile"]} == set(k.pos) and len(k.pos) == 2
+
+
+@pytest.mark.parametrize("teil", [1, 2])
+def test_order_ohne_antwort_findet_der_naechste_lauf(welt, teil):
+    """Bestätigung und Liste der Positionen kommen nicht, die Order ist aber durch. Der nächste Lauf führt die Position,
+    statt sie fünf Tage lang für fremd zu halten (13. bis 18.11.2026)."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    echt = {"positions": k.positions, "confirm": k.confirm}
+
+    def still(name):
+        def antwort(*a):
+            if sum(c[0] == "POST" for c in k.calls) >= teil:
+                raise RuntimeError("Netz weg")
+            return echt[name](*a)
+        return antwort
+
+    k.positions, k.confirm = still("positions"), still("confirm")
+    st, *_ = gb.run(k, {}, NOW)
+    k.positions, k.confirm = echt["positions"], echt["confirm"]
+    welt["trades"] = []
+    st, log, _, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert {t["dealId"] for tr in st["offen"] for t in tr["teile"]} == set(k.pos) and len(k.pos) == teil
+    assert [t["ziel"] for t in st["offen"][0]["teile"]] == [4020.3, None][:teil] and st["offen"][0]["size_geplant"] == 0.27
+    assert "fremde Gold-Position" not in {x["event"] for x in log} and "ungeklaert" not in st
+
+
+def test_order_ohne_antwort_die_nie_ankam_ist_nach_einer_stunde_vergessen(welt):
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    _teil2(k, "weg")
+    st, *_ = gb.run(k, {}, NOW)
+    welt["trades"] = []
+    for minuten in (15, 30, 45, 60, 75):
+        st, log, _, _ = gb.run(k, st, NOW + timedelta(minutes=minuten))
+    assert "ungeklaert" not in st and len(st["offen"][0]["teile"]) == 1
+    fremd = {"dealId": "HAND", "direction": "BUY", "size": 0.18, "level": 4000.0, "stopLevel": 3980.0}
+    k.fremd = [{"market": {"epic": "GOLD"}, "position": fremd}]
+    st, log, _, _ = gb.run(k, st, NOW + timedelta(minutes=90))
+    assert "fremde Gold-Position" in {x["event"] for x in log} and len(st["offen"][0]["teile"]) == 1
 
 
 def test_nie_auf_dem_hauptkonto(welt):
@@ -522,6 +580,105 @@ def test_ein_teil_ohne_lesbaren_schluss_ist_als_geschaetzt_markiert(welt):
     _, _, fertig, _ = gb.run(k, {"offen": [tr]}, NOW)
     assert [(x["grund"], x["selbst"], x["geschaetzt"]) for x in fertig[0]["teile"]] == [
         ("ziel", False, False), ("stop", False, True)]
+
+
+def test_ziel_erst_spaeter_lesbar_gibt_trotzdem_den_einstand(welt):
+    """Der Broker zeigt den Schluss am ersten Ziel erst einen Lauf später (so am 31.12.2026 bei gold-praezise). Der Bot
+    wartet darauf, statt den Teil als Stop zu buchen, und setzt dann den Stop des Rests auf den Einstieg."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    eins, zwei = [t["dealId"] for t in st["offen"][0]["teile"]]
+    welt["trades"] = []
+    k.pos.pop(eins)
+    k.bid, k.offer = 4021.0, 4021.3
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert st["offen"][0]["teile"][0]["offen"] and not fertig and k.pos[zwei]["stopLevel"] == 3980.3
+    assert "Teil beim Broker zu, Schlusskurs noch nicht lesbar" in {x["event"] for x in log}
+    k.acts = {eins: _zu(4020.3, "TP")}
+    st, *_ = gb.run(k, st, NOW + timedelta(minutes=30))
+    assert st["offen"][0]["teile"][0]["grund"] == "ziel" and k.pos[zwei]["stopLevel"] == 4000.3
+
+
+def test_teil_mit_ziel_ohne_schluss_gilt_nach_einer_stunde_als_stop(welt):
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    eins = st["offen"][0]["teile"][0]["dealId"]
+    welt["trades"] = []
+    k.pos.pop(eins)
+    for minuten in (15, 30, 45, 60):
+        st, *_ = gb.run(k, st, NOW + timedelta(minutes=minuten))
+        assert st["offen"][0]["teile"][0]["offen"]
+    st, *_ = gb.run(k, st, NOW + timedelta(minutes=75))
+    teil = st["offen"][0]["teile"][0]
+    assert (teil["offen"], teil["grund"], teil["geschaetzt"]) == (False, "stop", True) and "weg_seit" not in teil
+
+
+def test_eine_leere_liste_vergisst_kein_stueck(welt):
+    """Der Broker liefert einmal eine leere Liste. Teil 1 wartet auf seinen Schluss, Teil 2 gilt als Stop. Steht Teil 2 danach wieder
+    da, führt ihn der Bot weiter, sonst öffnet er nach einer gedrehten Box die Gegenrichtung neben dem eigenen Stück."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    welt["trades"], echt, k.positions = [], k.positions, lambda: []
+    st, *_ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert [t["offen"] for t in st["offen"][0]["teile"]] == [True, False]
+    k.positions = echt
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=30))
+    assert [t["offen"] for t in st["offen"][0]["teile"]] == [True, True] and not fertig
+    assert "Teil doch noch beim Broker" in {x["event"] for x in log} and "weg_seit" not in st["offen"][0]["teile"][0]
+    welt["box"] = -1
+    st, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=45))
+    assert not k.pos and [x["grund"] for x in fertig[0]["teile"]] == ["neue_box", "neue_box"]
+
+
+def test_eine_einzelne_leere_antwort_schliesst_keinen_teil(welt):
+    """Vor `weg_seit` liest der Bot ein zweites Mal, denn das Bot-Konto verkauft seine Kopie, sobald das Feld dasteht."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    welt["trades"], echt, antworten = [], k.positions, [[]]
+    k.positions = lambda: antworten.pop(0) if antworten else echt()
+    st, log, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    teile = st["offen"][0]["teile"]
+    assert [t["offen"] for t in teile] == [True, True] and not fertig and not antworten
+    assert not any("weg_seit" in t or t.get("geschaetzt") for t in teile), log
+
+
+def test_ein_teil_der_auf_seinen_schluss_wartet_haelt_kein_neues_signal_auf(welt):
+    """Beide Teile sind am Stop zu, die Kontoaktivität zeigt es noch nicht, und die Gegenrichtung gibt ein Signal. Das kommt nach einem
+    Stop oft vor und darf nicht an einem Trade scheitern, der beim Broker gar nicht mehr liegt."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    alte = [t["dealId"] for t in st["offen"][0]["teile"]]
+    k.pos.clear()
+    welt["trades"], welt["box"] = [_signal(d=-1)], -1
+    st["letzte_kerze"] = None
+    st["trend"] = None
+    welt["trend"] = -1
+    st, log, _, _ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert not [x for x in log if x["event"] == "Einstieg ausgelassen"], log
+    k.acts = {d: _zu(3980.3, "SL") for d in alte}
+    welt["trades"] = []
+    st, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=30))
+    assert [x["grund"] for x in fertig[0]["teile"]] == ["stop", "stop"] and {tr["richtung"] for tr in st["offen"]} == {-1}
+
+
+def test_neue_box_schliesst_den_rest_auch_waehrend_er_auf_den_schluss_wartet(welt):
+    """Dreht die große Box in dieser Zeit, schließt der Rest sofort. Den verschwundenen Teil fasst der Bot nicht an."""
+    welt["trades"] = [_signal(d=1)]
+    k = Konto()
+    st, *_ = gb.run(k, {}, NOW)
+    eins, zwei = [t["dealId"] for t in st["offen"][0]["teile"]]
+    welt["trades"], welt["box"] = [], -1
+    k.pos.pop(eins)
+    st, *_ = gb.run(k, st, NOW + timedelta(minutes=15))
+    assert [c for c in k.calls if c[0] == "DELETE"] == [("DELETE", zwei)]
+    k.acts = {eins: _zu(4020.3, "TP")}
+    _, _, fertig, _ = gb.run(k, st, NOW + timedelta(minutes=30))
+    assert [x["grund"] for x in fertig[0]["teile"]] == ["ziel", "neue_box"]
 
 
 def test_stop_nach_einem_versuch_heisst_weiter_stop(welt):

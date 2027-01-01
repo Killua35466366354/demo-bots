@@ -2,7 +2,7 @@
  "bot": "v1-regelmaessig",
  "name": "V1 mit regelmäßigen Bots",
  "konto": "Account 3",
- "stand": "2026-12-30T11:02:53",
+ "stand": "2027-01-01T23:04:43",
  "start": "2026-12-25T09:19:13",
  "status": "0 Kopien offen, gedachter Kontostand 1001.34 € nach 6 fertigen Kopien",
  "regel": "Kopiert jeden neuen Trade von drei Bots, die im Rückblick viel und regelmäßig verdient haben (Gold 4-Std.-Ausbruch, Vorhersage-Modell Indizes, Tag nach einem VIX-Sprung), mit 2 % Risiko vom eigenen gedachten Kontostand, Start 1.000 €. Gewinne gehen zurück ins Konto. Kauf oder Verkauf, Stop und Ziel wie die Quelle, raus, wenn die Quelle rausgeht. Keine Bremse, nur die Grenze des Brokers.",
@@ -176,7 +176,8 @@
    "r": -0.0147,
    "eur": -0.29,
    "r_roh": -0.0123,
-   "gebuehr_r": 0.0024
+   "gebuehr_r": 0.0024,
+   "exit_geprueft": true
   }
  ]
 }

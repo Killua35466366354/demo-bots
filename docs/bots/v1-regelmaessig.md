@@ -17,6 +17,6 @@
 - **Schwäche:** `modell-indizes` und `vix-sprung` kaufen vor allem US-Indizes. Fällt der Markt, verlieren beide zusammen.
   `vix-sprung` öffnet immer alle fünf Indizes zugleich. Im Rückblick lagen so bis zu 22 % des Kontos auf einmal im Risiko, und der schlimmste Tag
   kostete 8,4 % (04.04.2025, bei 1.000 € also 84 €). Der Rückgang von 5,8 % zeigt das nicht.
-- **Konto "Account 3"**, geteilt mit `krypto-bollinger`, `verbund` und den letzten Kopien von `v1-wachsend`. Zwei Kopierer können dort denselben
+- **Konto "Account 3"**, geteilt mit `krypto-bollinger`, `verbund`, `gold-karte`, `wochenplan`, `mit-nachricht` und den letzten Kopien von `v1-wachsend`. Zwei Kopierer können dort denselben
   Trade kopieren. `nachbar_kopien` nennt darum jede Kopie jedes anderen Kopierers, auch wenn zwei auf dieselbe Quelle zeigen.
 - **Urteil:** Zwischencheck ab 15 Kopien (unter 0,6), Urteil nach 40 (ab 1,2 und im Plus). Die Kopien von `v1-wachsend` zählen nicht mit.

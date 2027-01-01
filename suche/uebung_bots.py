@@ -587,9 +587,11 @@ def bewertung(bot: Bot, trades: list[dict]) -> dict:
 
 def cockpit(bot: Bot, st: dict, trades: list[dict], blick: dict) -> dict:
     r = regeln(bot)
+    ab = ((r or {}).get("werte") or {}).get("ab_utc")
+    if ab and st.get("start"):
+        st = {**st, "start": max(st["start"], ab)}      # die 61 Tage beginnen nie vor dem Start der Regeldatei
     felder = ("id", "markt", "epic", "richtung", "entry", "stop", "ziel", "size", "dist", "opened_utc", "bis_utc")
-    start, ab = st.get("start"), ((r or {}).get("werte") or {}).get("ab_utc")          # die 61 Tage beginnen nie vor dem Start der Regeldatei
-    return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": max(start, ab) if start and ab else start,
+    return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": st.get("start"),
             "uebung": True, "pausiert": st.get("pausiert"), "status": status(bot, st, r), "regel": (r or {}).get("text"),
             "backtest": (r or {}).get("rueckblick"), "vorab": f"suche/{bot.vorab.name}", "vorab_ok": r is not None,
             "offen": [{k: m["trade"].get(k) for k in felder} for m in (st.get("maerkte") or {}).values() if m.get("trade")],

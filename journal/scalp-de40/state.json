@@ -1,11 +1,8 @@
 {
  "format": 1,
  "offen": null,
- "tag_erledigt": "2026-12-31",
+ "tag_erledigt": "2027-01-01",
  "opens": {
-  "jahr:2026": 24503.7,
-  "quartal:2026Q4": 25095.0,
-  "monat:2026-12": 25450.0,
   "woche:2026W53": 26452.0
  },
  "trades": 10,
@@ -13,19 +10,19 @@
  "summe_pct": -0.8512,
  "summe_eur": -8.81,
  "letzte_entscheidung": {
-  "zeit": "2026-12-31T08:18:38",
-  "tag": "2026-12-31",
+  "zeit": "2027-01-01T08:18:58",
+  "tag": "2027-01-01",
   "action": "none",
-  "why": "Filter: Kurs 26469.7 nicht auf der Short-Seite des jahr-Opens 24503.7",
+  "why": "erste Kerze fehlt",
   "opens": {
-   "jahr": 24503.7,
-   "quartal": 25095.0,
-   "monat": 25450.0,
+   "jahr": null,
+   "quartal": null,
+   "monat": null,
    "woche": 26452.0
   },
-  "kurs_filter": 26469.7
+  "kurs_filter": null
  },
- "stand": "2027-01-01T08:03:40",
+ "stand": "2027-01-01T08:18:58",
  "start": "2026-11-10T12:43:38",
  "standby": null
 }

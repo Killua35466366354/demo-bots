@@ -67,10 +67,11 @@ class Bot:
     regel: str                         # hoch15, schub, vorbild, band, aufschlag
     maerkte: tuple[str, ...]
     konto_name: str = KONTO_NAME
+    fassung: str = ""                  # Zusatz im Namen der Regeldatei, wenn eine neue Fassung die erste ablöst
 
     @property
     def vorab(self) -> Path:
-        return ROOT / "suche" / f"VORAB_{self.bot_id.replace('-', '_')}.yaml"
+        return ROOT / "suche" / f"VORAB_{self.bot_id.replace('-', '_')}{self.fassung and '_' + self.fassung}.yaml"
 
     @property
     def key(self) -> str:
@@ -592,7 +593,8 @@ def cockpit(bot: Bot, st: dict, trades: list[dict], blick: dict) -> dict:
         st = {**st, "start": max(st["start"], ab)}      # die 61 Tage beginnen nie vor dem Start der Regeldatei
     felder = ("id", "markt", "epic", "richtung", "entry", "stop", "ziel", "size", "dist", "opened_utc", "bis_utc")
     return {"bot": bot.bot_id, "name": bot.name, "konto": bot.konto_name, "stand": st.get("stand"), "start": st.get("start"),
-            "uebung": True, "pausiert": st.get("pausiert"), "status": status(bot, st, r), "regel": (r or {}).get("text"),
+            "uebung": True, **({"fassung_ab": r["fassung_ab"]} if (r or {}).get("fassung_ab") else {}),
+            "pausiert": st.get("pausiert"), "status": status(bot, st, r), "regel": (r or {}).get("text"),
             "backtest": (r or {}).get("rueckblick"), "vorab": f"suche/{bot.vorab.name}", "vorab_ok": r is not None,
             "offen": [{k: m["trade"].get(k) for k in felder} for m in (st.get("maerkte") or {}).values() if m.get("trade")],
             "zusammenfassung": bewertung(bot, trades), "letzte_trades": trades[-10:], "blick": blick}

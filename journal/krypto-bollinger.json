@@ -2,11 +2,11 @@
  "bot": "krypto-bollinger",
  "name": "Bollinger Krypto umgedreht (Bitcoin, Ether)",
  "konto": "Account 3",
- "stand": "2027-01-02T00:03:44",
+ "stand": "2027-01-02T01:01:59",
  "start": "2026-11-20T12:33:05",
  "pausiert": null,
  "standby": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
- "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2027-01-02 00:00 UTC): Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
+ "status": "Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil). kein Trade offen. Letzte Kerze (bis 2027-01-02 01:00 UTC): Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
  "regel": "Bollinger und RSI auf Bitcoin und Ether, umgedreht (Fassung bollinger_umkehr_krypto_weit): Schließt eine Stundenkerze unter dem unteren Bollinger-Band (20, 2) mit RSI 14 unter 30, verkauft der Bot, über dem oberen Band mit RSI über 70 kauft er. Stop 1,5 ATR der Stundenkerzen, Ziel 2 R, Ausstieg spätestens nach 24 Stunden. Höchstens ein Trade je Markt, 5 € Risiko.",
  "backtest": "Test NICHT bestanden (suche/ergebnis_notizen_runde.md): 2024 bis 2026 1.150 Trades (etwa 7,8 je Woche), Gewinnfaktor 1,07, neuere Hälfte 0,98, 2026 1,00, Bitcoin 0,97 und Ether 1,18. Auf 1.000 € mit 10 € je Trade im Rückblick etwa 16 € im Monat. Kirons Wahl vom 20.11.2026: eine der zwei stärksten Fassungen live testen.",
  "vorab": "suche/VORAB_krypto_bollinger_bot.yaml",
@@ -292,73 +292,73 @@
   }
  ],
  "blick": {
-  "naechste_stunde_endet_utc": "2027-01-02 01:00:00",
+  "naechste_stunde_endet_utc": "2027-01-02 02:00:00",
   "maerkte": {
    "BTCUSD": {
     "epic": "BTCUSD",
     "letzte_pruefung": {
-     "grenze": "2027-01-02 00:00:00",
+     "grenze": "2027-01-02 01:00:00",
      "ergebnis": "Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
      "richtung": -1,
-     "schluss": 47294.6,
-     "mitte": 48922.1625,
-     "oben": 50172.966177,
-     "unten": 47671.358823,
-     "rsi": 21.951116,
-     "atr": 425.119346,
-     "dist": 637.679018
+     "schluss": 46743.6,
+     "mitte": 48806.7775,
+     "oben": 50374.306339,
+     "unten": 47239.248661,
+     "rsi": 18.420535,
+     "atr": 463.807249,
+     "dist": 695.710874
     },
     "signal": {
      "markt": "BTCUSD",
-     "grenze": "2027-01-02 00:00:00",
+     "grenze": "2027-01-02 01:00:00",
      "richtung": -1,
-     "dist": 637.679018,
-     "ziel_abstand": 1275.358037,
+     "dist": 695.710874,
+     "ziel_abstand": 1391.421748,
      "ok": true,
      "warten": false,
      "ergebnis": "Verkauf: Schluss unter dem unteren Band, umgedreht",
      "tage": 40,
-     "schluss": 47294.6,
-     "mitte": 48922.1625,
-     "oben": 50172.966177,
-     "unten": 47671.358823,
-     "rsi": 21.951116,
-     "atr": 425.119346
+     "schluss": 46743.6,
+     "mitte": 48806.7775,
+     "oben": 50374.306339,
+     "unten": 47239.248661,
+     "rsi": 18.420535,
+     "atr": 463.807249
     },
-    "kurs": 47203.0
+    "kurs": 46817.3
    },
    "ETHUSD": {
     "epic": "ETHUSD",
     "letzte_pruefung": {
-     "grenze": "2027-01-02 00:00:00",
+     "grenze": "2027-01-02 01:00:00",
      "ergebnis": "Signal, aber kein Einstieg: Standby seit 2026-12-25 (Kirons Wort vom 25.12.2026 09:10 UTC: verworfen, die Kosten sind so groß wie der Vorteil)",
      "richtung": -1,
-     "schluss": 1547.41,
-     "mitte": 1599.3885,
-     "oben": 1638.078481,
-     "unten": 1560.698519,
-     "rsi": 27.747444,
-     "atr": 15.205679,
-     "dist": 22.808519
+     "schluss": 1532.26,
+     "mitte": 1596.676,
+     "oben": 1645.003632,
+     "unten": 1548.348368,
+     "rsi": 24.386716,
+     "atr": 15.924559,
+     "dist": 23.886839
     },
     "signal": {
      "markt": "ETHUSD",
-     "grenze": "2027-01-02 00:00:00",
+     "grenze": "2027-01-02 01:00:00",
      "richtung": -1,
-     "dist": 22.808519,
-     "ziel_abstand": 45.617038,
+     "dist": 23.886839,
+     "ziel_abstand": 47.773678,
      "ok": true,
      "warten": false,
      "ergebnis": "Verkauf: Schluss unter dem unteren Band, umgedreht",
      "tage": 40,
-     "schluss": 1547.41,
-     "mitte": 1599.3885,
-     "oben": 1638.078481,
-     "unten": 1560.698519,
-     "rsi": 27.747444,
-     "atr": 15.205679
+     "schluss": 1532.26,
+     "mitte": 1596.676,
+     "oben": 1645.003632,
+     "unten": 1548.348368,
+     "rsi": 24.386716,
+     "atr": 15.924559
     },
-    "kurs": 1542.8
+    "kurs": 1535.1
    }
   }
  }
